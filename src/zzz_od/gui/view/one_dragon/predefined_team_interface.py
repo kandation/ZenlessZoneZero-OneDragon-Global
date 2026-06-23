@@ -30,7 +30,7 @@ from one_dragon.i18n import Lng
 
 
 class TeamNameValidator(QValidator):
-    """限制编队名称：中文最多 7 个 / 英文最多 14 个（混合按宽度计）"""
+    """Limit team name: Chinese max 7 / English max 14 (mixed counted by width)."""
 
     MAX_WIDTH = 14
 
@@ -113,7 +113,7 @@ class TeamSettingCard(SettingCardBase):
 
             self.auto_battle_btn.set_items(auto_battle_list, team.auto_battle)
 
-        agent_opts = ([ConfigItem(label=gt('代理人'), value='unknown')]
+        agent_opts = ([ConfigItem(label=gt('Proxy'), value='unknown')]
                       + [ConfigItem(label=i.value.agent_name, value=i.value.agent_id) for i in AgentEnum])
 
         self.agent_1_btn.set_items(agent_opts, team.agent_id_list[0])

@@ -158,7 +158,7 @@ class ChargePlanCard(DraggableListItem):
 
     def init_notorious_hunt_buff_num_opt(self) -> None:
         """
-        初始化不透明度下拉框
+        Initialize opacity dropdown
         """
         config_list = [config_enum.value for config_enum in NotoriousHuntBuffEnum]
         self.notorious_hunt_buff_num_opt.set_items(config_list, self.plan.notorious_hunt_buff_num)
@@ -166,7 +166,7 @@ class ChargePlanCard(DraggableListItem):
 
     def init_predefined_team_opt(self) -> None:
         """
-        初始化预备编队的下拉框
+        Initialize the predefined team dropdown
         """
         config_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                        [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])
@@ -193,7 +193,7 @@ class ChargePlanCard(DraggableListItem):
         config: ChargePlanConfig,
     ) -> None:
         """
-        以一个体力计划进行初始化
+        Initialize with a stamina plan
         """
         self.plan = plan
         self.config = config
@@ -278,7 +278,7 @@ class ChargePlanCard(DraggableListItem):
 
     def update_by_history(self) -> None:
         """
-        根据历史记录更新
+        Update based on history
         """
         history = self.config.get_history_by_uid(self.plan)
         if history is None:
@@ -345,7 +345,7 @@ class DoubleRewardEventConfigCard(MultiLineSettingCard):
 
     def init_with_plan(self, plan: ChargePlanItem) -> None:
         """
-        以双倍活动配置初始化。
+        Initialize with double activity configuration.
         """
         self.plan = plan
         self.plan.tab_name = '训练'
@@ -376,7 +376,7 @@ class DoubleRewardEventConfigCard(MultiLineSettingCard):
 
     def init_predefined_team_opt(self) -> None:
         """
-        初始化预备编队的下拉框。
+        Initialize the dropdown of the predefined team.
         """
         config_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                        [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])
@@ -474,12 +474,12 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
         self.cancel_btn.clicked.connect(self._on_cancel_clicked)
 
         self.remove_all_completed_btn = PushButton(
-            icon=FluentIcon.DELETE, text=gt('删除已完成')
+            icon=FluentIcon.DELETE, text=gt('Delete completed')
         )
         self.remove_all_completed_btn.clicked.connect(self._on_remove_all_completed_clicked)
 
         self.remove_all_btn = PushButton(
-            icon=FluentIcon.DELETE, text=gt('删除所有')
+            icon=FluentIcon.DELETE, text=gt('Delete all')
         )
         self.remove_all_btn.clicked.connect(self._on_remove_all_clicked)
 
@@ -610,10 +610,8 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
 
     def _on_order_changed(self, new_data_list: list) -> None:
         """
-        拖拽改变顺序后的回调
-
         Args:
-            new_data_list: 新顺序的数据列表
+            new_data_list:
         """
         # plan_list
         self.config.plan_list = new_data_list

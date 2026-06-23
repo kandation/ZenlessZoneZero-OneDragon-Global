@@ -23,26 +23,24 @@ class FakePushChannel(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-
         Args:
-            config: 配置字典
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据
-            proxy_url: 代理地址
+            config: Configuration dictionary
+            title: Message title
+            content: Message content
+            image: Image data
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether successful, error message
         """
         return False, '不支持'
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         return False, '不支持'

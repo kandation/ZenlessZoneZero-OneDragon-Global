@@ -34,14 +34,15 @@ RUNTIME_DIR_BACKUP = '.runtime.bak'
 
 
 class LauncherVersionChecker(QThread):
-    """启动器版本信息检查器。
+    """
+    Launcher version information checker.
 
-    该线程在后台获取当前启动器版本号和最新版本信息。
-    运行结束后通过 check_finished 信号发出三个字符串：
+    This thread fetches the current launcher version and latest version info in the background.
+    After completion, emits three strings via the check_finished signal:
         (current_version, latest_stable, latest_beta)
-        - current_version: 当前启动器版本号，如果不存在则为空字符串
-        - latest_stable: 最新稳定版标签
-        - latest_beta: 最新测试版标签
+        - current_version: current launcher version, empty string if not exist
+        - latest_stable: latest stable version tag
+        - latest_beta: latest beta version tag
     """
     check_finished = Signal(str, str, str)
 
@@ -143,12 +144,12 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
 
     def _on_version_check_finished(self, current_version: str, latest_stable: str, latest_beta: str) -> None:
         """
-        版本检查完成后的回调（空字符串表示不存在）
+        Callback after version check finished (empty string indicates not exist)
 
         Args:
-            current_version: 当前启动器版本号
-            latest_stable: 最新稳定版标签
-            latest_beta: 最新测试版标签
+            current_version: current launcher version
+            latest_stable: latest stable version tag
+            latest_beta: latest beta version tag
         """
         # See code.
         self.current_version = current_version
@@ -168,7 +169,7 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
 
     def _update_ui_by_version(self) -> None:
         """
-        根据版本信息更新UI显示
+        UI
         :return:
         """
         # See code.
@@ -210,8 +211,8 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
 
     def check_and_update_display(self) -> None:
         """
-        检查启动器状态并更新显示
-        重写父类方法以实现启动器特有的逻辑
+        Check launcher status and update display
+        Override parent method to implement launcher-specific logic
         :return:
         """
         # See code.
@@ -269,11 +270,11 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
         button_enabled: bool
     ) -> None:
         """
-        统一更新UI状态的方法
-        :param icon: 图标
-        :param message: 提示消息
-        :param button_text: 按钮文本
-        :param button_enabled: 按钮是否启用
+        UI
+        :param icon: 
+        :param message: 
+        :param button_text: 
+        :param button_enabled: 
         :return:
         """
         self.iconLabel.setIcon(icon)
@@ -283,7 +284,7 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
 
     def _select_channel_by_version(self) -> None:
         """
-        根据当前版本自动选择通道(稳定版/测试版)
+        (/)
         :return:
         """
         try:
@@ -304,7 +305,7 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
         ZipDownloaderSettingCard._on_download_click(self)
 
     def _swap_backup(self, backup: bool) -> None:
-        """备份或回滚启动器文件。"""
+        """Backup or rollback launcher files."""
         work_dir = Path(os_utils.get_work_dir())
         action = '备份' if backup else '回滚'
 
@@ -337,7 +338,7 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
 
     def _delete_legacy_files(self) -> None:
         """
-        删除旧版本遗留的文件
+        Delete legacy files from old versions
         :return:
         """
         work_dir = os_utils.get_work_dir()
@@ -357,7 +358,7 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
                     log.error(*log_pt('Delete old version residual file failed %(p0)s: %(p1)s', legacy_file, e))
 
     def _cleanup_backup(self) -> None:
-        """删除备份的启动器文件（以及集成启动器的 .runtime.bak 目录）。"""
+        """Delete backup launcher files (and .runtime.bak directory for integrated launcher)."""
         work_dir = Path(os_utils.get_work_dir())
 
         bak_path = work_dir / self._backup_name
@@ -378,7 +379,7 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
                     log.error(*log_pt('Delete backup directory failed %(p0)s: %(p1)s', RUNTIME_DIR_BACKUP, e))
 
     def _on_download_finish(self, success: bool, message: str) -> None:
-        """下载完成后处理备份：成功则删除备份，失败则回滚。"""
+        """After download completes, handle backup: delete on success, rollback on failure."""
         if success:
             self._cleanup_backup()
 

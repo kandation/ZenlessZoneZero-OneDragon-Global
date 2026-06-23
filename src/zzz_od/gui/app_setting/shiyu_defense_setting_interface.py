@@ -42,7 +42,7 @@ class ShiyuDefenseSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.critical_reset_opt = PushSettingCard(
             icon=FluentIcon.SYNC, title=gt(Lng.UI_CRITICAL_NODE_RESET_RUN_RECORDS),
-            text='重置'
+            text=gt('Reset')
         )
         self.critical_reset_opt.clicked.connect(self._on_critical_reset_clicked)
         content_widget.add_widget(self.critical_reset_opt)

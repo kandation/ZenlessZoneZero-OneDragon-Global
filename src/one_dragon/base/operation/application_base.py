@@ -61,7 +61,7 @@ class Application(Operation):
 
     def handle_init(self) -> None:
         """
-        运行前初始化
+        Initialization before execution
         """
         Operation.handle_init(self)
 
@@ -81,7 +81,7 @@ class Application(Operation):
 
     def execute(self) -> OperationResult:
         """
-        执行应用，并确保异常路径也退出 screen scope。
+        Execute the application, ensuring the screen scope is also exited on error paths.
         """
         self.ctx.screen_loader.enter_scope(self.app_id)
         try:
@@ -91,7 +91,7 @@ class Application(Operation):
 
     def after_operation_done(self, result: OperationResult) -> None:
         """
-        停止后的处理
+        Post-stop processing
         :return:
         """
         Operation.after_operation_done(self, result)
@@ -107,8 +107,7 @@ class Application(Operation):
 
     def _update_record_after_stop(self, result: OperationResult):
         """
-        应用停止后的对运行记录的更新
-        :param result: 运行结果
+        :param result: 
         :return:
         """
         if self.run_record is not None:
@@ -120,7 +119,7 @@ class Application(Operation):
     @property
     def current_execution_desc(self) -> str:
         """
-        当前运行的描述 用于UI展示
+        UI
         :return:
         """
         return ''
@@ -128,7 +127,7 @@ class Application(Operation):
     @property
     def next_execution_desc(self) -> str:
         """
-        下一步运行的描述 用于UI展示
+        UI
         :return:
         """
         return ''
@@ -140,6 +139,6 @@ class Application(Operation):
     @staticmethod
     def after_app_shutdown() -> None:
         """
-        整个脚本运行结束后的清理
+        Cleanup after the entire script finishes running
         """
         _app_preheat_executor.shutdown(wait=False, cancel_futures=True)

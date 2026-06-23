@@ -11,11 +11,10 @@ class VerticalScrollInterface(BaseInterface):
                  nav_text_cn: str, nav_icon: FluentIconBase | QIcon | str = '',
                  parent=None):
         """
-        垂直方向上可滚动的子页面
-        :param content_widget: 内容组件
-        :param object_name: 导航用的唯一键
-        :param nav_text_cn: 子页面在导航处显示的文本
-        :param nav_icon: 子页面在导航处显示的图标
+        :param content_widget: 
+        :param object_name: 
+        :param nav_text_cn: 
+        :param nav_icon: 
         :param parent:
         """
         BaseInterface.__init__(self, object_name=object_name, parent=parent,
@@ -26,7 +25,7 @@ class VerticalScrollInterface(BaseInterface):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         BaseInterface.on_interface_shown(self)
@@ -35,7 +34,7 @@ class VerticalScrollInterface(BaseInterface):
 
     def _init_layout(self) -> None:
         """
-        初始化布局
+        Initialize layout
         :return:
         """
         if self._init:
@@ -81,16 +80,16 @@ class VerticalScrollInterface(BaseInterface):
 
     def get_content_widget(self) -> QWidget:
         """
-        子界面内的内容组件 由子类实现
+        Content widget inside the sub-interface, to be implemented by subclasses
         :return:
         """
         raise NotImplementedError
 
     def get_fixed_top_widget(self) -> QWidget | None:
         """
-        返回固定在滚动区域上方的顶部组件。
+        Return the top widget fixed above the scroll area.
 
-        子类可重写该方法以实现“顶部固定、内容滚动”的布局。
-        默认不显示固定顶部区域。
+        Subclasses can override this method to implement a layout with fixed top and scrollable content.
+        By default, the fixed top area is not displayed.
         """
         return None

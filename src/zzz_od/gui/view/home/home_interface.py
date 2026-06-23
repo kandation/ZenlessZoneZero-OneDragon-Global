@@ -44,7 +44,7 @@ from one_dragon.i18n import Lng
 
 
 class ButtonGroup(QWidget):
-    """显示主页和 GitHub 按钮的竖直按钮组"""
+    """Vertical button group displaying home page and GitHub buttons"""
 
     def __init__(self, ctx: ZContext, parent=None):
         QWidget.__init__(self, parent=parent)
@@ -63,7 +63,7 @@ class ButtonGroup(QWidget):
         # See code.
         home_button = IconButton(
             FluentIcon.HOME.icon(color=QColor("#fff")),
-            tip_title="官网",
+            tip_title=gt('Official Website'),
             tip_content=Lng.UI_K_4654665534,
             isTooltip=True,
         )
@@ -87,7 +87,7 @@ class ButtonGroup(QWidget):
         # See code.
         doc_button = IconButton(
             FluentIcon.LIBRARY.icon(color=QColor("#fff")),
-            tip_title="帮助文档",
+            tip_title=gt('Help Document'),
             tip_content=Lng.UI_K_DDF8E84C81,
             isTooltip=True,
         )
@@ -99,7 +99,7 @@ class ButtonGroup(QWidget):
         # See code.
         chat_button = IconButton(
             FluentIcon.CHAT.icon(color=QColor("#fff")),
-            tip_title="官方频道",
+            tip_title=gt('Official Channel'),
             tip_content=Lng.UI_K_B6C1FCCC1D,
             isTooltip=True,
         )
@@ -110,24 +110,24 @@ class ButtonGroup(QWidget):
 
 
     def open_home(self):
-        """打开主页链接"""
+        """Open home link"""
         QDesktopServices.openUrl(QUrl(self.ctx.project_config.home_page_link))
 
     def open_github(self):
-        """打开 GitHub 链接"""
+        """Open GitHub link"""
         QDesktopServices.openUrl(QUrl(self.ctx.project_config.github_homepage))
 
     def open_chat(self):
-        """打开 频道 链接"""
+        """Open channel link"""
         QDesktopServices.openUrl(QUrl(self.ctx.project_config.qq_link))
 
     def open_doc(self):
-        """打开 腾讯文档 链接, 感谢历任薪王的付出 """
+        """Open Tencent Docs link, thanks to all previous contributors"""
         QDesktopServices.openUrl(QUrl(self.ctx.project_config.doc_link))
 
 
 class BaseThread(QThread):
-    """基础线程类，提供统一的 _is_running 管理"""
+    """Base thread class providing unified _is_running management"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -141,11 +141,11 @@ class BaseThread(QThread):
             self._is_running = False
 
     def _run_impl(self):
-        """子类需要实现的具体逻辑"""
+        """Subclass specific logic implementation"""
         raise NotImplementedError
 
     def stop(self):
-        """安全停止线程"""
+        """Safely stop thread"""
         self._is_running = False
         if self.isRunning():
             self.quit()
@@ -156,7 +156,7 @@ class BaseThread(QThread):
 
 
 class CheckRunner(BaseThread):
-    """通用的检查更新线程"""
+    """General check update thread"""
 
     need_update = Signal(bool)
 
@@ -172,7 +172,7 @@ class CheckRunner(BaseThread):
             log.error(*log_pt('Check runner failed: %(p0)s', e))
 
 class BackgroundImageDownloader(BaseThread):
-    """背景图片下载器"""
+    """Background image downloader"""
     image_downloaded = Signal(bool)
     download_starting = Signal()
 
@@ -246,7 +246,7 @@ class BackgroundImageDownloader(BaseThread):
             log.error(*log_pt('%(p0)s: %(p1)s', self.error_msg, e))
 
     def _extract_media_url(self, data):
-        """提取图片/视频URL"""
+        """/URL"""
         if self.download_type == "version_poster":
             for game in data.get("data", {}).get("games", []):
                 if game.get("biz") != "nap_cn":
@@ -278,7 +278,7 @@ class BackgroundImageDownloader(BaseThread):
         return None
 
     def _save_image(self, content: bytes):
-        """保存图片，确保临时文件被正确清理"""
+        """Save image, ensure temporary files are cleaned up correctly"""
         temp_path: Path = self.save_path.with_suffix(self.save_path.suffix + '.tmp')
         try:
             with temp_path.open('wb') as f:
@@ -294,7 +294,7 @@ class BackgroundImageDownloader(BaseThread):
             raise
 
     def _download_dynamic_background_video(self, video_url: str) -> bool:
-        """下载动态背景视频，确保取消时清理临时文件"""
+        """Download dynamic background video, ensure temporary files are cleaned up on cancel"""
         self.download_starting.emit()
 
         temp_path: Path = self.save_path.with_suffix(self.save_path.suffix + '.tmp')
@@ -340,7 +340,7 @@ class BackgroundImageDownloader(BaseThread):
         return True
 
 class HomeInterface(BaseInterface):
-    """主页界面"""
+    """Home interface"""
 
     def __init__(self, ctx: ZContext, parent=None):
         # See code.
@@ -429,12 +429,12 @@ class HomeInterface(BaseInterface):
         QTimer.singleShot(0, self._update_start_button_style_from_banner)
 
     def _apply_button_group_shadows(self) -> None:
-        """给首页右侧悬浮图标加硬阴影，增强在复杂背景上的辨识度。"""
+        """Apply hard shadow to floating icons on the right side of the home page to enhance visibility on complex backgrounds"""
         for button in self.button_group.buttons:
             apply_shadow(button)
 
     def _init_check_runners(self):
-        """初始化检查更新的线程"""
+        """Initialize check update threads"""
         self._check_code_runner = CheckRunner(
             self.ctx,
             lambda ctx: not ctx.git_service.is_current_branch_latest()[0],
@@ -513,12 +513,12 @@ class HomeInterface(BaseInterface):
         )
 
     def showEvent(self, event) -> None:
-        """首次显示首页时立即应用标题栏样式，避免需要切页后才生效。"""
+        """Apply title bar style immediately when the home page is first shown to avoid needing to switch pages for it to take effect"""
         QWidget.showEvent(self, event)
         self._set_title_bar_home_mode(True)
 
     def _on_dynamic_background_download_start(self) -> None:
-        """在后台下载新的视频前释放当前播放器占用"""
+        """Release current player before downloading new video in background"""
         if not self._banner_widget:
             return
 
@@ -529,7 +529,7 @@ class HomeInterface(BaseInterface):
             self._banner_widget.release_media()
 
     def on_interface_shown(self) -> None:
-        """界面显示时启动检查更新的线程"""
+        """Start check update threads when interface is shown"""
         super().on_interface_shown()
 
         if self._banner_widget:
@@ -580,14 +580,14 @@ class HomeInterface(BaseInterface):
         self._refresh_ready_state()
 
     def on_interface_leave(self) -> None:
-        """视觉切换前恢复 margin 和标题栏，避免新页面闪烁旧样式。"""
+        """Restore margin and title bar before visual transition to prevent new page from flickering old style"""
         if self.main_window and self._saved_area_margins is not None:
             self.main_window.areaLayout.setContentsMargins(self._saved_area_margins)
             self._saved_area_margins = None
             self._set_title_bar_home_mode(False)
 
     def on_interface_hidden(self) -> None:
-        """界面隐藏时的清理工作"""
+        """Cleanup when interface is hidden"""
         super().on_interface_hidden()
         if self._banner_widget:
             self._banner_widget.pause_media()
@@ -602,7 +602,7 @@ class HomeInterface(BaseInterface):
 
     def _need_to_update_code(self, with_new: bool):
         if not with_new:
-            self._show_info_bar(gt("代码已是最新版本"), gt("Enjoy it & have fun!"))
+            self._show_info_bar(gt('Code is Up to Date'), gt("Enjoy it & have fun!"))
             return
         else:
             self._show_info_bar("有新版本啦", "稍安勿躁~")
@@ -616,7 +616,7 @@ class HomeInterface(BaseInterface):
             self._show_info_bar("有新启动器啦", "到[设置-资源下载]更新吧~", 5000)
 
     def _show_info_bar(self, title: str, content: str, duration: int = 20000):
-        """显示信息条（手动定位，避免标题栏遮挡）"""
+        """Show info bar (manually positioned to avoid title bar obstruction)"""
         bar = InfoBar.success(
             title=gt(title),
             content=gt(content),
@@ -656,7 +656,7 @@ class HomeInterface(BaseInterface):
         return None
 
     def _on_start_game(self):
-        """启动一条龙按钮点击事件处理"""
+        """Handle start game button click"""
         self._refresh_ready_state()
         issues = check_pre_flight(self.ctx)
         if issues:
@@ -679,21 +679,20 @@ class HomeInterface(BaseInterface):
             self.main_window.switchTo(target)
 
     def _on_button_enter(self, event):
-        """按钮悬停事件"""
+        """Handle button hover event"""
         self.start_button.setIcon(self._yellow_icon)
         # enterEvent
         PillPushButton.enterEvent(self.start_button, event)
 
     def _on_button_leave(self, event):
-        """按钮离开悬停事件"""
+        """Button leave hover event"""
         self.start_button.setIcon(self._black_icon)
         # leaveEvent
         PillPushButton.leaveEvent(self.start_button, event)
 
     def reload_banner(self, show_notification: bool = False) -> None:
         """
-        刷新主页背景显示
-        :param show_notification: 是否显示提示
+        :param show_notification: 
         :return:
         """
         # widget
@@ -712,7 +711,7 @@ class HomeInterface(BaseInterface):
             log.error(*log_pt('Error refreshing background: %(p0)s', e))
 
     def choose_banner_media(self) -> str:
-        """选择主页背景媒体文件"""
+        """Select homepage background media file"""
         # See code.
         custom_banner_path = Path(os_utils.get_path_under_work_dir('custom', 'assets', 'ui')) / 'banner'
         ui_dir = Path(os_utils.get_path_under_work_dir('assets', 'ui'))
@@ -738,14 +737,14 @@ class HomeInterface(BaseInterface):
             return str(index_banner_path)
 
     def _check_banner_reload_signal(self):
-        """检查背景重新加载信号"""
+        """Check background reload signal"""
         if self.ctx.signal.reload_banner != self._last_reload_banner_signal:
             if self.ctx.signal.reload_banner:
                 self._update_start_button_style_from_banner()
             self._last_reload_banner_signal = self.ctx.signal.reload_banner
 
     def _update_start_button_style_from_banner(self) -> None:
-        """从当前背景取主色，应用到启动按钮。"""
+        """Extract dominant color from current background and apply it to the start button"""
         if not hasattr(self, 'start_button'):
             return
 
@@ -761,7 +760,7 @@ class HomeInterface(BaseInterface):
         self._apply_button_style(theme_color)
 
     def _set_title_bar_home_mode(self, enable: bool) -> None:
-        """切换标题栏首页模式。启用时额外检查当前页是否为首页，避免误伤其他页面。"""
+        """Switch title bar to home mode. When enabled, additionally check if the current page is home to avoid affecting other pages"""
         if not self.main_window or not hasattr(self.main_window, "titleBar"):
             return
         if enable:
@@ -772,14 +771,14 @@ class HomeInterface(BaseInterface):
         self.main_window.titleBar.set_home_mode(enable)
 
     def _get_theme_color(self) -> tuple[int, int, int]:
-        """获取主题色，优先使用自定义颜色，否则从 Banner 读取"""
+        """Get theme color, prefer custom color, otherwise read from banner"""
         if self.ctx.custom_config.custom_theme_color:
             return self.ctx.custom_config.theme_color
 
         return self._banner_widget.theme_color
 
     def _apply_button_style(self, theme_color: tuple[int, int, int]) -> None:
-        """应用样式到启动按钮"""
+        """Apply style to start button"""
         r, g, b = theme_color
         foreground = get_foreground_color(r, g, b)
         theme_bg = f"rgb({r}, {g}, {b})"

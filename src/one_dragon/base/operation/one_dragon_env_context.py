@@ -16,8 +16,8 @@ class OneDragonEnvContext:
 
     def __init__(self):
         """
-        存项目和环境信息的
-        安装器可以使用这个减少引入依赖
+        Store project and environment info
+        Installer can use this to reduce dependencies
         """
         self.installer_dir: Optional[str] = None
 
@@ -49,7 +49,7 @@ class OneDragonEnvContext:
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        App 
         @return:
         """
         ONE_DRAGON_CONTEXT_EXECUTOR.shutdown(wait=False, cancel_futures=True)

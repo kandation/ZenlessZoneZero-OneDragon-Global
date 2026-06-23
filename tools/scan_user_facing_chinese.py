@@ -139,7 +139,10 @@ class _Scanner(ast.NodeVisitor):
                                     self._add(elt, 'fragile_match', str(elt.value), 'keyword in message')
 
         for kw in node.keywords:
-            if kw.arg in {'title', 'content', 'placeholder', 'help', 'text', 'label'}:
+            if kw.arg in {
+                'title', 'content', 'placeholder', 'help', 'text', 'label',
+                'tip_title', 'input_placeholder', 'dialog_title',
+            }:
                 if isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
                     self._add(kw.value, 'user_facing', kw.value.value, f'{kw.arg}=')
 

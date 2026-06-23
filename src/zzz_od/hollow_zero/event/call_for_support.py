@@ -36,7 +36,6 @@ class CallForSupport(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        确定出现事件后调用
         :param ctx:
         """
         event_name = HollowZeroSpecialEvent.CALL_FOR_SUPPORT.value.event_name
@@ -62,7 +61,7 @@ class CallForSupport(ZOperation):
 
     def check_team(self, text: str, rect: Rect) -> OperationRoundResult:
         """
-        判断当前配队 决定选择的角色
+        Determine current team composition to decide selected character
         """
         agent_list = self.ctx.withered_domain.check_agent_list(self.last_screenshot)
 
@@ -113,7 +112,7 @@ class CallForSupport(ZOperation):
 
     def _should_call_backup(self, agent_list: List[Agent], new_agent: Agent) -> Optional[int]:
         """
-        是否应该呼叫增援
+        Whether to call for backup
         """
         targets = self.ctx.withered_domain.challenge_config.target_agents
         start_idx = 0
@@ -165,9 +164,8 @@ class CallForSupport(ZOperation):
 
     def _is_agent_for_target(self, agent: Agent, target: str) -> bool:
         """
-        代理人是否符合目标配队
-        :param agent: 代理人
-        :param target: 目标配队的名称 = 代理人ID or 类型名称
+        :param agent: 
+        :param target:  = ID or 
         :return:
         """
         if agent is None:

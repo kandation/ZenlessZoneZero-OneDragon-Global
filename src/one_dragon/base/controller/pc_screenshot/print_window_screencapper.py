@@ -15,17 +15,18 @@ PW_FLAGS = PW_CLIENTONLY | PW_RENDERFULLCONTENT
 
 
 class PrintWindowScreencapper(GdiScreencapperBase):
-    """使用 PrintWindow API 进行截图的策略"""
+    """PrintWindow API"""
 
     def capture(self, rect: Rect, independent: bool = False) -> MatLike | None:
-        """获取窗口截图
+        """
+        Get a window screenshot.
 
         Args:
-            rect: 截图区域
-            independent: 是否独立截图
+            rect: Screenshot region
+            independent: Whether to take an independent screenshot
 
         Returns:
-            截图数组，失败返回 None
+            Screenshot array, or None if failed
         """
         hwnd = self.game_win.get_hwnd()
         if not hwnd:
@@ -43,12 +44,12 @@ class PrintWindowScreencapper(GdiScreencapperBase):
         return self._capture_shared(hwnd, width, height)
 
     def _do_capture(self, context: GdiCaptureContext) -> bool:
-        """使用 PrintWindow API 执行截图
+        """
+        PrintWindow API 
 
         Args:
-            context: 截图上下文
+            context: 
 
         Returns:
-            是否截图成功
         """
         return ctypes.windll.user32.PrintWindow(context.hwnd, context.mfcDC, PW_FLAGS)

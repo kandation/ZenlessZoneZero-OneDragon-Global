@@ -14,13 +14,13 @@ def download_file(download_url: str, save_file_path: str,
                   proxy: str | None = None, progress_signal: dict[str, str | None] | None = None,
                   progress_callback: Callable[[float, str], None] | None = None) -> bool:
     """
-    下载文件
-    :param download_url: 下载的url
-    :param save_file_path: 保存的文件路径，包含文件名
-    :param proxy: 使用的代理地址
-    :param progress_signal: 进度信号字典，当字典中 'signal' 键的值为 'cancel' 时会取消下载
-    :param progress_callback: 下载进度的回调，进度发生改变时，通过该方法通知调用方。
-    :return: 是否下载成功
+    Download a file
+    :param download_url: Download URL
+    :param save_file_path: Save file path, including filename
+    :param proxy: Proxy address to use
+    :param progress_signal: Progress signal dict, cancels download when dict key 'signal' is 'cancel'
+    :param progress_callback: Download progress callback, notifies caller when progress changes.
+    :return: Whether download was successful
     """
     proxy_handler = (
         urllib.request.ProxyHandler({'http': proxy, 'https': proxy})

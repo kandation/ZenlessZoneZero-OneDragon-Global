@@ -19,7 +19,6 @@ class ChoosePredefinedTeam(ZOperation):
 
     def __init__(self, ctx: ZContext, target_team_idx_list: list[int]):
         """
-        在出战画面使用
         :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name=f"{gt(Lng.OP_SELECT_PREDEFINED_TEAM)} {target_team_idx_list}")

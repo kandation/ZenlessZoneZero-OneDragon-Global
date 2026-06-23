@@ -13,8 +13,8 @@ class DetectContext:
 
     def __init__(self, raw_image: MatLike, run_time: Optional[float] = None):
         """
-        推理过程的上下文
-        用于保存临时变量
+        Context for inference process
+Used to save temporary variables
         """
         self.run_time: float = time.time() if run_time is None else run_time
         """识别时间"""
@@ -51,7 +51,7 @@ class DetectClass:
 
     def __init__(self, class_id: int, class_name: str, category: Optional[str] = None):
         """
-        检测类别
+        Detection categories
         """
         self.class_id: int = class_id
         self.class_name: str = class_name
@@ -65,10 +65,10 @@ class DetectObjectResult:
                  detect_class: DetectClass
                  ):
         """
-        识别到的一个结果
-        :param rect: 目标的位置 xyxy
-        :param score: 得分（置信度）
-        :param detect_class: 检测到的类别
+        A detection result.
+        :param rect: Bounding box in xyxy format.
+        :param score: Confidence score.
+        :param detect_class: Detected class.
         """
         self.x1: int = int(rect[0])
         """目标框的左上角x"""
@@ -88,7 +88,7 @@ class DetectObjectResult:
     @property
     def center(self) -> Tuple[int, int]:
         """
-        中心点的位置
+        Center point coordinates.
         :return:
         """
         return (self.x1 + self.x2) // 2, (self.y1 + self.y2) // 2
@@ -110,7 +110,7 @@ class DetectFrameResult:
                  run_time: Optional[float] = None,
                  ):
         """
-        一帧画面的识别结果
+        Recognition result of a frame
         """
         self.run_time: float = time.time() if run_time is None else run_time
         """识别时间"""
@@ -193,7 +193,6 @@ def xywh2xyxy(x):
 
 def draw_detections(detect_result: DetectFrameResult, mask_alpha=0.3) -> MatLike:
     """
-    在原图上绘制识别结果 返回一张新的图片
     :param detect_result:
     :param mask_alpha:
     :return:

@@ -36,7 +36,7 @@ class Telegram(PushChannel):
                 title="API_HOST",
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="可选"
+                placeholder=gt('Optional')
             )
         ]
 
@@ -56,17 +56,17 @@ class Telegram(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 Telegram 机器人
+        Push message to Telegram bot
 
         Args:
-            config: 配置字典，包含 BOT_TOKEN、USER_ID
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（可选）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing BOT_TOKEN, USER_ID
+            title: Message title
+            content: Message content
+            image: Image data (optional)
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status, error message
         """
         try:
             bot_token = config.get('BOT_TOKEN', '')
@@ -135,13 +135,13 @@ class Telegram(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 Telegram 配置
+        Validate Telegram configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation passed, error message
         """
         bot_token = config.get('BOT_TOKEN', '')
         user_id = config.get('USER_ID', '')

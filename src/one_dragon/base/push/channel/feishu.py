@@ -43,7 +43,7 @@ class FeiShu(PushChannel):
                 title=gt(Lng.UI_K_C583C81D67),
                 icon="CERTIFICATE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入飞书机器人的Webhook地址后缀",
+                placeholder=gt('Enter Feishu robot webhook URL suffix'),
                 required=True
             ),
             PushChannelConfigField(
@@ -51,14 +51,14 @@ class FeiShu(PushChannel):
                 title=gt(Lng.UI_K_C6FE6ADD91),
                 icon="CERTIFICATE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="创建机器人时勾选签名校验显示的密钥",
+                placeholder=gt('Secret displayed when creating a bot with signature verification enabled'),
             ),
             PushChannelConfigField(
                 var_suffix="APPID",
                 title=gt(Lng.UI_K_9E72B73E4F),
                 icon="APPLICATION",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="非必填，填写则用于发送图片",
+                placeholder=gt('Optional, fill to send image'),
                 required=False
             ),
             PushChannelConfigField(
@@ -66,7 +66,7 @@ class FeiShu(PushChannel):
                 title=gt(Lng.UI_K_2D672BA3A7),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="非必填，填写则用于发送图片",
+                placeholder=gt('Optional, fill to send image'),
                 required=False
             )
         ]
@@ -87,17 +87,17 @@ class FeiShu(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到飞书/Lark机器人
+        Push message to Feishu/Lark bot
 
         Args:
-            config: 配置字典，包含 CHANNEL、KEY、APPID、APPSECRET
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（可选，需要APPID和APPSECRET）
-            proxy_url: 代理地址
+            config: Configuration dictionary, containing CHANNEL, KEY, APPID, APPSECRET
+            title: Message title
+            content: Message content
+            image: Image data (optional, requires APPID and APPSECRET)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether successful, error message
         """
         try:
             key = config.get('KEY', '')
@@ -170,16 +170,16 @@ class FeiShu(PushChannel):
 
     def _upload_image(self, image: MatLike, app_id: str, app_secret: str, base_url: str) -> str | None:
         """
-        上传图片到飞书/Lark
+        Upload image to Feishu/Lark
 
         Args:
-            image: 图片数据
-            app_id: 自建应用ID
-            app_secret: 自建应用Secret
-            base_url: 基础域名
+            image: Image data
+            app_id: Self-built application ID
+            app_secret: Self-built application Secret
+            base_url: Base domain
 
         Returns:
-            str | None: 图片的image_key，失败返回None
+            str | None: Image key, None on failure
         """
         try:
             # tenant_access_token
@@ -243,13 +243,13 @@ class FeiShu(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证飞书配置
+        Validate Feishu configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         key = config.get('KEY', '')
         channel = config.get('CHANNEL', '')

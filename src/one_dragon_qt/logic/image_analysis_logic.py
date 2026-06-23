@@ -11,13 +11,12 @@ from one_dragon.utils import cv2_utils
 
 class ImageAnalysisLogic:
     """
-    CV流水线可视化调试器的UI逻辑层 (前台)
-    负责响应界面事件，调用核心CV服务，并管理界面状态
+    UI logic layer (foreground) of CV pipeline visual debugger. Responsible for responding to UI events, calling core CV services, and managing UI state.
     """
 
     def __init__(self, ctx: OneDragonContext):
         """
-        业务逻辑的初始化
+        Initialize business logic
         """
         self.ctx: OneDragonContext = ctx
         self.cv_service = ctx.cv_service  # See code.
@@ -34,13 +33,13 @@ class ImageAnalysisLogic:
 
     def get_available_step_names(self) -> list[str]:
         """
-        获取所有可用步骤的名称
+        Get names of all available steps
         """
         return list(self.available_steps.keys())
 
     def add_step(self, step_name: str):
         """
-        往流水线中添加一个步骤
+        Add a step to the pipeline
         """
         if step_name in self.available_steps:
             step_class = self.available_steps[step_name]
@@ -48,28 +47,28 @@ class ImageAnalysisLogic:
 
     def remove_step(self, index: int):
         """
-        从流水线中删除一个步骤
+        Remove a step from the pipeline
         """
         if 0 <= index < len(self.pipeline.steps):
             self.pipeline.steps.pop(index)
 
     def move_step_up(self, index: int):
         """
-        上移一个步骤
+        Move a step up
         """
         if index > 0 and index < len(self.pipeline.steps):
             self.pipeline.steps.insert(index - 1, self.pipeline.steps.pop(index))
 
     def move_step_down(self, index: int):
         """
-        下移一个步骤
+        Move a step down
         """
         if index >= 0 and index < len(self.pipeline.steps) - 1:
             self.pipeline.steps.insert(index + 1, self.pipeline.steps.pop(index))
 
     def execute_pipeline(self) -> tuple[np.ndarray, list[str]]:
         """
-        执行流水线
+        Execute the pipeline
         """
         if self.context is None or self.context.source_image is None:
             return None, ["请先加载图片"]
@@ -87,13 +86,13 @@ class ImageAnalysisLogic:
 
     def toggle_display(self):
         """
-        切换显示的图像
+        Toggle displayed image
         """
         self.current_view_index = (self.current_view_index + 1) % len(self.view_options)
 
     def get_current_view_name(self) -> str:
         """
-        获取当前视图的名称
+        Get current view name
         """
         if not self.view_options:
             return "无"
@@ -101,7 +100,7 @@ class ImageAnalysisLogic:
 
     def load_image_from_path(self, file_path: str) -> bool:
         """
-        从文件路径加载图片，并初始化相关状态
+        Load image from file path and initialize related state.
         """
         try:
             source_image = cv2_utils.read_image(file_path)
@@ -114,8 +113,8 @@ class ImageAnalysisLogic:
 
     def load_image_from_array(self, image_array: np.ndarray) -> bool:
         """
-        从 numpy 数组加载图片，并初始化相关状态
-        :param image_array: RGB 格式的 numpy 数组
+        Load image from numpy array and initialize related state.
+:param image_array: RGB format numpy array
         """
         try:
             if image_array is None:
@@ -127,8 +126,8 @@ class ImageAnalysisLogic:
 
     def _init_context_with_image(self, source_image: np.ndarray) -> bool:
         """
-        使用图片初始化 context
-        :param source_image: RGB 格式的图片
+        context
+        :param source_image: RGB
         """
         self.context = CvPipelineContext(source_image, service=self.cv_service, debug_mode=True)
 
@@ -140,7 +139,7 @@ class ImageAnalysisLogic:
 
     def get_display_image(self) -> np.ndarray:
         """
-        获取当前用于显示的图像
+        Get the current display image
         """
         if self.context is None:
             return None
@@ -157,8 +156,7 @@ class ImageAnalysisLogic:
 
     def get_color_info_at(self, image_x: int, image_y: int) -> dict | None:
         """
-        获取图片上某个坐标点的颜色信息
-        它会同时返回当前显示图像和原始图像的颜色
+        Get color information at a coordinate point on the image. It returns the color of both the current displayed image and the original image.
         """
         if self.context is None:
             return None
@@ -210,7 +208,7 @@ class ImageAnalysisLogic:
 
     def get_pipeline_code(self) -> str:
         """
-        生成整个流水线的代码
+        Generate code for the entire pipeline
         """
         return CvCodeGenerator.generate_code(self.pipeline.steps)
 
@@ -248,13 +246,13 @@ class ImageAnalysisLogic:
 
     def get_screen_names(self) -> list[str]:
         """
-        获取所有画面的名称，用于UI下拉框
+        Get all screen names for UI dropdown.
         """
         return list(self.ctx.screen_loader.screen_info_map.keys())
 
     def get_area_names_by_screen(self, screen_name: str) -> list[str]:
         """
-        根据画面名称，获取其下所有区域的名称
+        Get area names under a given screen.
         """
         screen = self.ctx.screen_loader.get_screen(screen_name)
         if screen is None:
@@ -266,13 +264,13 @@ class ImageAnalysisLogic:
 
     def get_template_info_list(self) -> list[TemplateInfo]:
         """
-        获取所有模板的信息
+        Get information of all templates
         """
         return self.ctx.template_loader.get_all_template_info_from_disk(need_raw=True, need_config=True)
 
     def save_contour_as_template(self, template_name: str, contour_index: int) -> bool:
         """
-        将当前上下文中的某个轮廓保存为模板
+        Save a contour from the current context as a template
         """
         if self.context is None or not self.context.contours or not (0 <= contour_index < len(self.context.contours)):
             return False
@@ -291,12 +289,12 @@ class ImageAnalysisLogic:
 
     def get_hsv_analysis_in_rect(self, left: int, top: int, right: int, bottom: int) -> dict | None:
         """
-        获取矩形区域内的HSV分析结果
-        :param left: 矩形左边界
-        :param top: 矩形上边界
-        :param right: 矩形右边界
-        :param bottom: 矩形下边界
-        :return: HSV分析结果字典
+        HSV
+        :param left: 
+        :param top: 
+        :param right: 
+        :param bottom: 
+        :return: HSV
         """
         if self.context is None or self.context.source_image is None:
             return None

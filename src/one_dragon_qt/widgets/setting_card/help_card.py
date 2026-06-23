@@ -12,7 +12,7 @@ class HelpCard(HyperlinkCard):
                  parent=None):
         super().__init__(
             url,
-            text or gt('点此查看指南'),
+            text or gt('Click to View Guide'),
             FluentIcon.HELP,
             gt(title or Lng.UI_K_9E1BB02B03),
             gt(content or Lng.UI_K_B000479A6A),

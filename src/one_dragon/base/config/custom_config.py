@@ -36,7 +36,7 @@ class CustomConfig(YamlConfig):
     @property
     def ui_language(self) -> str:
         """
-        界面语言
+        UI language
         :return:
         """
         return self.get('ui_language', UILanguageEnum.AUTO.value.value)
@@ -44,7 +44,7 @@ class CustomConfig(YamlConfig):
     @ui_language.setter
     def ui_language(self, new_value: str) -> None:
         """
-        界面语言
+        UI language
         :return:
         """
         self.update('ui_language', new_value)
@@ -52,7 +52,7 @@ class CustomConfig(YamlConfig):
     @property
     def theme(self) -> str:
         """
-        主题
+        Theme
         :return:
         """
         return self.get('theme', ThemeEnum.AUTO.value.value)
@@ -60,7 +60,7 @@ class CustomConfig(YamlConfig):
     @theme.setter
     def theme(self, new_value: str) -> None:
         """
-        主题
+        Theme
         :return:
         """
         self.update('theme', new_value)
@@ -68,7 +68,7 @@ class CustomConfig(YamlConfig):
     @property
     def custom_banner(self) -> bool:
         """
-        自定义主页背景
+        Custom homepage background
         :return:
         """
         return self.get('custom_banner', False)
@@ -76,7 +76,7 @@ class CustomConfig(YamlConfig):
     @custom_banner.setter
     def custom_banner(self, new_value: bool) -> None:
         """
-        自定义主页背景
+        Custom homepage background
         :return:
         """
         self.update('custom_banner', new_value)
@@ -84,7 +84,7 @@ class CustomConfig(YamlConfig):
     @property
     def background_type(self) -> str:
         """
-        主页背景类型（版本海报/静态背景/动态背景/无）
+        Homepage background type (version poster / static background / dynamic background / none)
         """
         return self.get('background_type', BackgroundTypeEnum.STATIC.value.value)
 
@@ -95,7 +95,7 @@ class CustomConfig(YamlConfig):
     @property
     def last_version_poster_fetch_time(self) -> str:
         """
-        上次获取版本海报的时间
+        Last fetch time of version poster
         """
         return self.get('last_version_poster_fetch_time', '')
 
@@ -106,7 +106,7 @@ class CustomConfig(YamlConfig):
     @property
     def last_static_background_fetch_time(self) -> str:
         """
-        上次获取静态背景的时间
+        Last fetch time of static background
         """
         return self.get('last_static_background_fetch_time', '')
 
@@ -117,7 +117,7 @@ class CustomConfig(YamlConfig):
     @property
     def last_dynamic_background_fetch_time(self) -> str:
         """
-        上次获取动态背景的时间
+        Last fetch time of dynamic background
         """
         return self.get('last_dynamic_background_fetch_time', '')
 
@@ -127,7 +127,7 @@ class CustomConfig(YamlConfig):
 
     @property
     def custom_theme_color(self) -> bool:
-        """是否使用自定义主题色"""
+        """Whether to use custom theme color"""
         return self.get('custom_theme_color', False)
 
     @custom_theme_color.setter
@@ -137,14 +137,14 @@ class CustomConfig(YamlConfig):
     @property
     def theme_color_str(self) -> str:
         """
-        全局主题色，格式为 "r,g,b"
+        Global theme color, format is "r,g,b"
         """
         return self.get('global_theme_color', '')
 
     @property
     def theme_color(self) -> tuple[int, int, int]:
         """
-        全局主题色 (r, g, b)
+        (r, g, b)
         """
         color_str = self.theme_color_str
         if color_str:
@@ -160,7 +160,7 @@ class CustomConfig(YamlConfig):
     @theme_color.setter
     def theme_color(self, new_value: tuple) -> None:
         """
-        全局主题色 (r, g, b)
+        (r, g, b)
         """
         color_str = f"{new_value[0]},{new_value[1]},{new_value[2]}"
         self.update('global_theme_color', color_str)

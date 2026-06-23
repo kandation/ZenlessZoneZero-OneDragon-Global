@@ -1,6 +1,6 @@
 """
-阿里云 WebTracking 客户端
-通过 HTTP GET 请求向 SLS 上传遥测数据
+WebTracking 
+ HTTP GET  SLS
 """
 from typing import Dict, Any
 from urllib.parse import urlencode
@@ -12,7 +12,7 @@ from one_dragon.utils.log_utils import log
 
 
 class AliyunWebTrackingClient:
-    """简易的阿里云 WebTracking 发送器"""
+    """WebTracking"""
 
     def __init__(self, endpoint: str):
         self.endpoint = endpoint.strip()
@@ -20,7 +20,7 @@ class AliyunWebTrackingClient:
             raise ValueError("Aliyun WebTracking endpoint is required")
 
     def send(self, event_name: str, properties: Dict[str, Any]) -> None:
-        """发送事件到阿里云 SLS"""
+        """Send event to Alibaba Cloud SLS"""
         try:
             payload = self._build_payload(event_name, properties)
             response = requests.get(self.endpoint, params=payload, timeout=3)
@@ -31,7 +31,7 @@ class AliyunWebTrackingClient:
             log.debug(*log_pt('Failed to send event to Aliyun WebTracking: %(p0)s', exc))
 
     def _build_payload(self, event_name: str, properties: Dict[str, Any]) -> Dict[str, str]:
-        """将属性打平并转换成字符串"""
+        """Flatten properties and convert to string"""
         payload: Dict[str, str] = {}
         payload["event_name"] = event_name
 
@@ -44,7 +44,7 @@ class AliyunWebTrackingClient:
 
     @staticmethod
     def _value_to_string(value: Any) -> str:
-        """将值转换为适合 WebTracking 的字符串"""
+        """WebTracking"""
         if value is None:
             return ""
         if isinstance(value, (str, int, float, bool)):

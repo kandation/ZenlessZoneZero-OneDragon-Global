@@ -14,7 +14,7 @@ def construct_map_from_yolo_result(
         name_2_entry: dict[str, HollowZeroEntry]
 ) -> Optional[HollowZeroMap]:
     """
-    根据识别结果构造地图
+    Construct the map based on recognition results
     """
     nodes: List[HollowZeroMapNode] = []
     unknown = name_2_entry['未知']
@@ -143,7 +143,7 @@ def construct_map_from_nodes(
 
 def _at_left(node_1: HollowZeroMapNode, node_2: HollowZeroMapNode) -> bool:
     """
-    1在2左边
+    12
     :param node_1:
     :param node_2:
     :return:
@@ -154,7 +154,7 @@ def _at_left(node_1: HollowZeroMapNode, node_2: HollowZeroMapNode) -> bool:
 
 def _at_right(node_1: HollowZeroMapNode, node_2: HollowZeroMapNode) -> bool:
     """
-    1在2右边
+    12
     :param node_1:
     :param node_2:
     :return:
@@ -165,7 +165,7 @@ def _at_right(node_1: HollowZeroMapNode, node_2: HollowZeroMapNode) -> bool:
 
 def _above(node_1: HollowZeroMapNode, node_2: HollowZeroMapNode) -> bool:
     """
-    1在2上边
+    12
     :param node_1:
     :param node_2:
     :return:
@@ -176,7 +176,7 @@ def _above(node_1: HollowZeroMapNode, node_2: HollowZeroMapNode) -> bool:
 
 def _under(node_1: HollowZeroMapNode, node_2: HollowZeroMapNode) -> bool:
     """
-    1在2上边
+    12
     :param node_1:
     :param node_2:
     :return:
@@ -213,11 +213,11 @@ def _add_directed_edge(edges: dict[int, List[int]], x: int, y: int) -> None:
 
 def is_same_map(map_1: HollowZeroMap, map_2: HollowZeroMap) -> bool:
     """
-    判断两个地图是否同一个地图
-    通常情况下，两个地图的差异是在一步移动之后产生的，因此大部分节点都应该一致
-    当相同节点数量 >= 1/2 地图节点时，认为地图一致
-    :param map_1: 地图1
-    :param map_2: 地图2
+    Determine whether two maps are the same map
+    Usually, the difference between two maps is caused by a one-step move, so most nodes should be consistent
+    When the number of same nodes >= 1/2 of map nodes, the maps are considered identical
+    :param map_1: Map 1
+    :param map_2: Map 2
     :return:
     """
     node_cnt_1 = len(map_1.nodes)
@@ -243,7 +243,7 @@ def is_same_map(map_1: HollowZeroMap, map_2: HollowZeroMap) -> bool:
 
 def merge_map(ctx: ZContext, map_list: List[HollowZeroMap]):
     """
-    将多个地图合并成一个
+    Merge multiple maps into one
     """
     nodes: List[HollowZeroMapNode] = []
     max_check_time: Optional[float] = None
@@ -284,7 +284,7 @@ def merge_map(ctx: ZContext, map_list: List[HollowZeroMap]):
 
 def is_same_node_pos(x: HollowZeroMapNode, y: HollowZeroMapNode) -> bool:
     """
-    判断两个节点的坐标是否一致
+    Check if two node positions are the same
     """
     if x is None or y is None:
         return False
@@ -294,7 +294,7 @@ def is_same_node_pos(x: HollowZeroMapNode, y: HollowZeroMapNode) -> bool:
 
 def is_same_node(x: HollowZeroMapNode, y: HollowZeroMapNode) -> bool:
     """
-    判断两个节点是否同一个节点
+    Check if two nodes are the same node
     """
     if x is None or y is None:
         return False
@@ -303,10 +303,9 @@ def is_same_node(x: HollowZeroMapNode, y: HollowZeroMapNode) -> bool:
 
 def get_node_index(current_map: HollowZeroMap, node: HollowZeroMapNode) -> int:
     """
-    获取某个节点 在地图上的下标
-    @param current_map: 地图
-    @param node: 节点
-    @return: 下标
+    @param current_map: 
+    @param node: 
+    @return:
     """
     for i in range(len(current_map.nodes)):
         if is_same_node(current_map.nodes[i], node):

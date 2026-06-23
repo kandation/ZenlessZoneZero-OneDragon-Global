@@ -26,15 +26,15 @@ class SuibianTempleCraftDispatch(ZOperation):
         chosen_item_list: list[str],
     ):
         """
-        随便观 - 制造 - 派驻
+        Suibian Temple - Craft - Dispatch
 
-        需要在随便观制造坊选择商品和邦布的页面调用，完成后退出这个页面。
-        返回结果的 data=done_craft
+Must be called from Suibian Temple crafting workshop product and Boo selection page. Exits this page after completion.
+Return data=done_craft in result.
 
-        操作步骤
-        1. 先处理邦布电量不足 or 未选择邦布，选择一个邦布。无法选择则退出。
-        2. 选择一个有材料可制造的商品。无法选择则退出。
-        3. 点击开始制造，处理后续的弹窗确认。
+Steps:
+1. Handle Boo insufficient energy or no Boo selected, select a Boo. If unable to select, exit.
+2. Select a product with materials available to craft. If unable to select, exit.
+3. Click 'Start Crafting', handle subsequent popup confirmations.
         """
         ZOperation.__init__(
             self, ctx, op_name=f"{gt(Lng.GAME_K_4FF67D888A, 'game')} {gt(Lng.OP_K_C102373506, 'game')}"

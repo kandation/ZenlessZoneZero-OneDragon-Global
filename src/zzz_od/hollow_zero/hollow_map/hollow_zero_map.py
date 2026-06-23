@@ -53,15 +53,13 @@ class HollowZeroMap:
     @property
     def is_valid_map(self) -> bool:
         """
-        判断一个地图是否合法
-        判断 [当前] 节点是否存在
+        [] 
         :return:
         """
         return self.current_idx is not None
 
     def contains_entry(self, entry_name: str) -> bool:
         """
-        是否保护某个类型的格子
         :param entry_name:
         :return:
         """
@@ -80,7 +78,7 @@ class HollowZeroMap:
 
     def init_path_related(self) -> None:
         """
-        初始化寻路相关信息
+        Initialize pathfinding related information
         :return:
         """
         for node in self.nodes:

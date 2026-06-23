@@ -9,7 +9,6 @@ from one_dragon.base.geometry.rectangle import Rect
 
 def distance_between(pos1: Point, pos2: Point) -> float:
     """
-    计算两点之间的距离
     :param pos1:
     :param pos2:
     :return:
@@ -21,10 +20,9 @@ def distance_between(pos1: Point, pos2: Point) -> float:
 
 def get_angle_by_pts(from_pos: Point, to_pos: Point) -> float:
     """
-    计算两点形成向量的角度
-    :param from_pos: 起始点
-    :param to_pos: 结束点
-    :return: 角度 正右方为0 顺时针为正
+    :param from_pos: 
+    :param to_pos: 
+    :return:  0
     """
     x1, y1 = from_pos.x, from_pos.y
     x2, y2 = to_pos.x, to_pos.y
@@ -54,15 +52,15 @@ def get_angle_by_pts(from_pos: Point, to_pos: Point) -> float:
 
 def calculate_direction_angle(current_pos: Point, next_pos: Point) -> float:
     """
-    计算从current_pos看向next_pos的方向角度 正右方是0度 逆时针为正
-    注意：使用OpenCV坐标系 (y轴向下为正)
+    Calculate the direction angle from current_pos to next_pos. Positive right is 0 degrees, counterclockwise is positive.
+    Note: Uses OpenCV coordinate system (y-axis points downward).
 
     Args:
-        current_pos: 当前位置 Point 对象
-        next_pos: 目标位置 Point 对象
+        current_pos: Current position Point object
+        next_pos: Target position Point object
 
     Returns:
-        float: 方向角度（0-360度，正右方为0度，逆时针为正）
+        float: Direction angle (0-360 degrees, 0 at positive right, counterclockwise positive)
     """
     # See code.
     dx = next_pos.x - current_pos.x
@@ -92,7 +90,6 @@ def calculate_direction_angle(current_pos: Point, next_pos: Point) -> float:
 
 def angle_delta(from_angle: float, to_angle: float) -> float:
     """
-    从一个角度转到另一个角度需要的角度 顺时针为正
     :param from_angle:
     :param to_angle:
     :return:
@@ -106,10 +103,9 @@ def angle_delta(from_angle: float, to_angle: float) -> float:
 
 def angle_add(current_angle: float, delta_angle: float) -> float:
     """
-    一个角度加上一个偏移角度
-    :param current_angle: 当前角度 正右方为0 顺时针为正
-    :param delta_angle: 偏移角度 正数往右转 负数往左转
-    :return: 偏移后的角度 正右方为0 顺时针为正
+    :param current_angle:  0 
+    :param delta_angle:   
+    :return:  0
     """
     result_angle = current_angle + delta_angle
     while result_angle >= 360:
@@ -121,7 +117,6 @@ def angle_add(current_angle: float, delta_angle: float) -> float:
 
 def in_rect(point: Point, rect: Rect) -> bool:
     """
-    点是否在矩阵内
     :param point:
     :param rect:
     :return:
@@ -131,13 +126,12 @@ def in_rect(point: Point, rect: Rect) -> bool:
 
 def calculate_overlap_area(r1: Rect, r2: Rect) -> float:
     """
-    计算两个矩形的重叠面积
     Args:
-        r1: 矩形1
-        r2: 矩形2
+        r1: 1
+        r2: 2
 
     Returns:
-        overlap: 重叠面积
+        overlap:
     """
     if r1.x1 > r2.x2 or r1.x2 < r2.x1 or r1.y1 > r2.y2 or r1.y2 < r2.y1:
         # ，0
@@ -160,14 +154,14 @@ def calculate_overlap_area(r1: Rect, r2: Rect) -> float:
 
 def cal_overlap_percent(r1: Rect, r2: Rect, base: Rect | None = None) -> float:
     """
-    计算两个矩形的重叠面积百分比 = 重叠面积 / 两者较小的面积
+    =  / 
     Args:
-        r1: 矩形1
-        r2: 矩形2
-        base: 基于哪个矩形来算
+        r1: 1
+        r2: 2
+        base: 
 
     Returns:
-        percent: 重叠面积百分比
+        percent:
     """
     overlap = calculate_overlap_area(r1, r2)
     if base is None:
@@ -182,7 +176,6 @@ def cal_overlap_percent(r1: Rect, r2: Rect, base: Rect | None = None) -> float:
 
 def coalesce(*args):
     """
-    返回第一个非空元素
     :param args:
     :return:
     """
@@ -191,10 +184,9 @@ def coalesce(*args):
 
 def distance_to_line(target: Point, p1: Point, p2: Point) -> float:
     """
-    目标点到直线的距离
-    :param target: 目标点
-    :param p1: 连线点1
-    :param p2: 连线点2
+    :param target: 
+    :param p1: 1
+    :param p2: 2
     :return:
     """
     x1, y1 = p1.x, p1.y
@@ -217,7 +209,6 @@ def distance_to_line(target: Point, p1: Point, p2: Point) -> float:
 
 def random_in_range(r: Union[List[float], float]) -> float:
     """
-    在范围内随机一个数
     :param r:
     :return:
     """

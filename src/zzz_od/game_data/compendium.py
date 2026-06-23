@@ -106,7 +106,7 @@ class Coffee:
     @property
     def without_benefit(self) -> bool:
         """
-        这种咖啡没有增益
+        This coffee has no benefit
         :return:
         """
         return self.mission_type is None
@@ -122,7 +122,7 @@ class CompendiumService:
 
     def reload(self) -> None:
         """
-        重新加载数据
+        Reload data
         :return:
         """
         self._load_all_compendium()
@@ -130,7 +130,7 @@ class CompendiumService:
 
     def _load_all_compendium(self) -> None:
         """
-        加载副本
+        Load compendium
         :return:
         """
         file_path = os.path.join(
@@ -244,7 +244,7 @@ class CompendiumService:
 
     def get_same_category_mission_type_list(self, mission_type_name: str) -> list[CompendiumMissionType] | None:
         """
-        获取与副本相同分类的全部列表
+        Get the full list of mission types in the same category as the instance
         """
         for tab in self.data.tab_list:
             for category in tab.category_list:
@@ -277,7 +277,7 @@ class CompendiumService:
 
     def _load_coffee(self) -> None:
         """
-        加载咖啡相关数据
+        Load coffee-related data
         :return:
         """
         file_path = os.path.join(
@@ -331,7 +331,7 @@ class CompendiumService:
 
     def get_lost_void_mission_name_list(self) -> list[str]:
         """
-        迷失之地的关卡名称列表
+        List of mission names in Lost Void
         :return:
         """
         mission_name_list: list[str] = []

@@ -14,7 +14,7 @@ class CityFundApp(ZApplication):
 
     def __init__(self, ctx: ZContext):
         """
-        领取大月卡
+        Claim the big battle pass
         """
         ZApplication.__init__(
             self,

@@ -21,7 +21,7 @@ class OpenGame(Operation):
     @operation_node(Lng.OP_OPEN_GAME, is_start_node=True, screenshot_before_round=False)
     def open_game(self) -> OperationRoundResult:
         """
-        打开游戏
+        Open the game.
         :return:
         """
         if self.ctx.game_account_config.game_path == '':

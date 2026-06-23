@@ -62,18 +62,18 @@ class WorldPatrolService:
 
     def cut_mini_map_with_dynamic_rect(self, screen: MatLike) -> tuple[MiniMapWrapper, Rect | None]:
         """
-        截取小地图
+        Capture mini-map
 
-        优先复用当前大世界类型对应的动态裁剪区域缓存；没有缓存时通过"地图"按钮模板匹配计算裁剪区域；
-        匹配失败时使用`大世界/小地图`静态框兜底。
-        注意: 2.8版本更新后, 勘域小地图相对于普通的要更往下17px, 静态框来源于勘域小地图
+        Prefer to reuse the dynamic crop region cache corresponding to the current open-world type; if no cache exists, calculate the crop region by template matching the "Map" button;
+        If matching fails, fall back to the static rectangle `OpenWorld/Minimap`.
+        Note: After version 2.8 update, the exploration mini-map is 17px lower than the normal one; the static rectangle is derived from the exploration mini-map.
 
         Args:
-            screen: 游戏画面
+            screen: Game screen
 
         Returns:
-            MiniMapWrapper: 小地图图片
-            Rect | None: 动态裁剪区域；静态兜底时返回 None
+            MiniMapWrapper: Mini-map image
+            Rect | None: Dynamic crop region; returns None for static fallback
         """
         current_screen_name = self.ctx.screen_loader.current_screen_name
         mini_map_screen_name = current_screen_name if current_screen_name in ['大世界-普通', '大世界-勘域'] else None
@@ -189,14 +189,12 @@ class WorldPatrolService:
 
     def save_world_patrol_large_map(self, area: WorldPatrolArea, large_map: WorldPatrolLargeMap) -> bool:
         """
-        保存一个区域的地图
-
         Args:
-            area: 区域
-            large_map: 地图
+            area: 
+            large_map: 
 
         Returns:
-            bool: 是否保存成功
+            bool:
         """
         if area is None or large_map is None:
             log.error('area or large_map is None')
@@ -217,13 +215,11 @@ class WorldPatrolService:
 
     def delete_world_patrol_large_map(self, area: WorldPatrolArea) -> bool:
         """
-        删除一个区域的地图
-
         Args:
-            area: 区域
+            area: 
 
         Returns:
-            bool: 是否删除成功
+            bool:
         """
         target = None
         for i in self.large_map_list:
@@ -244,14 +240,14 @@ class WorldPatrolService:
         return True
 
     def get_world_patrol_routes(self) -> list[WorldPatrolRoute]:
-        """获取所有路线"""
+        """Get all routes"""
         routes = []
         for area in self.area_list:
             routes.extend(self.get_world_patrol_routes_by_area(area))
         return routes
 
     def get_world_patrol_routes_by_area(self, area: WorldPatrolArea) -> list[WorldPatrolRoute]:
-        """获取指定区域的所有路线"""
+        """Get all routes for a specified area"""
         routes = []
         route_dir = area_route_dir(area)
 
@@ -275,7 +271,7 @@ class WorldPatrolService:
         return routes
 
     def save_world_patrol_route(self, route: WorldPatrolRoute) -> bool:
-        """保存世界巡逻路线"""
+        """Save world patrol route"""
         try:
             route_dir = area_route_dir(route.tp_area)
             os.makedirs(route_dir, exist_ok=True)
@@ -293,14 +289,14 @@ class WorldPatrolService:
             return False
 
     def get_next_route_idx(self, area: WorldPatrolArea) -> int:
-        """获取指定区域的下一个路线索引"""
+        """Get the next route index for a specified area"""
         routes = self.get_world_patrol_routes_by_area(area)
         if not routes:
             return 1
         return max(route.idx for route in routes) + 1
 
     def delete_world_patrol_route(self, route: WorldPatrolRoute) -> bool:
-        """删除世界巡逻路线"""
+        """Delete world patrol route"""
         try:
             route_dir = area_route_dir(route.tp_area)
             filename = f'{route.idx:02d}.yml'
@@ -319,7 +315,7 @@ class WorldPatrolService:
             return False
 
     def get_world_patrol_route_lists(self) -> list[WorldPatrolRouteList]:
-        """获取所有路线列表"""
+        """Get all route lists"""
         route_lists = []
         list_dir = route_list_dir()
 
@@ -340,7 +336,7 @@ class WorldPatrolService:
         return route_lists
 
     def save_world_patrol_route_list(self, route_list: WorldPatrolRouteList) -> bool:
-        """保存路线列表"""
+        """Save route list"""
         try:
             list_dir = route_list_dir()
             os.makedirs(list_dir, exist_ok=True)
@@ -358,7 +354,7 @@ class WorldPatrolService:
             return False
 
     def delete_world_patrol_route_list(self, route_list: WorldPatrolRouteList) -> bool:
-        """删除路线列表"""
+        """Delete route list"""
         try:
             list_dir = route_list_dir()
             filename = f'{route_list.name}.yml'
@@ -378,13 +374,11 @@ class WorldPatrolService:
 
     def get_route_large_map(self, route: WorldPatrolRoute) -> WorldPatrolLargeMap | None:
         """
-        获取路线对应的大地图
-
         Args:
-            route: 路线
+            route: 
 
         Returns:
-            WorldPatrolLargeMap: 大地图
+            WorldPatrolLargeMap:
         """
         for lm in self.large_map_list:
             if lm.area_full_id == route.tp_area.full_id:
@@ -393,13 +387,11 @@ class WorldPatrolService:
 
     def get_route_tp_icon(self, route: WorldPatrolRoute) -> WorldPatrolLargeMapIcon | None:
         """
-        获取路线的传送点
-
         Args:
-            route: 路线
+            route: 
 
         Returns:
-            WorldPatrolLargeMapIcon: 传送点
+            WorldPatrolLargeMapIcon:
         """
         large_map = self.get_route_large_map(route)
         if large_map is None:
@@ -415,14 +407,12 @@ class WorldPatrolService:
 
     def get_route_pos_before_op_idx(self, route: WorldPatrolRoute, op_idx: int) -> Point | None:
         """
-        获取路线 在某个指令之前一个的坐标
-
         Args:
-            route: 路线
-            op_idx: 指定的指令下标
+            route: 
+            op_idx: 
 
         Returns:
-            Point: 坐标
+            Point:
         """
         tp_icon = self.get_route_tp_icon(route)
         if tp_icon is None:
@@ -439,13 +429,11 @@ class WorldPatrolService:
 
     def get_route_last_pos(self, route: WorldPatrolRoute) -> Point | None:
         """
-        获取路线的最后一个点坐标
-
         Args:
-            route: 路线
+            route: 
 
         Returns:
-            Point: 最后一个点坐标
+            Point:
         """
         return self.get_route_pos_before_op_idx(route, len(route.op_list) + 1)
 
@@ -456,15 +444,13 @@ class WorldPatrolService:
             lm_rect: Rect,
     ) -> Point | None:
         """
-        计算当前小地图在大地图上的坐标
-
         Args:
-            large_map: 大地图
-            mini_map: 小地图
-            lm_rect: 大地图上考虑的范围
+            large_map: 
+            mini_map: 
+            lm_rect: 
 
         Returns:
-            Point: 坐标
+            Point:
         """
         result = self.cal_pos_by_icon(large_map, mini_map, lm_rect)
         if result is not None:
@@ -479,15 +465,13 @@ class WorldPatrolService:
             lm_rect: Rect,
     ) -> Point | None:
         """
-        根据出现的图标 计算当前小地图在大地图上的坐标
-
         Args:
-            large_map: 大地图
-            mini_map: 小地图
-            lm_rect: 大地图上考虑的范围
+            large_map: 
+            mini_map: 
+            lm_rect: 
 
         Returns:
-            Point: 坐标
+            Point:
         """
         x1 = lm_rect.x1
         x2 = lm_rect.x2
@@ -584,15 +568,13 @@ class WorldPatrolService:
             lm_rect: Rect,
     ) -> Point | None:
         """
-        根据道路掩码 计算当前小地图在大地图上的坐标
-
         Args:
-            large_map: 大地图
-            mini_map: 小地图
-            lm_rect: 大地图上考虑的范围
+            large_map: 
+            mini_map: 
+            lm_rect: 
 
         Returns:
-            Point: 坐标
+            Point:
         """
         source, rect = cv2_utils.crop_image(large_map.road_mask, lm_rect)
         template = mini_map.road_mask

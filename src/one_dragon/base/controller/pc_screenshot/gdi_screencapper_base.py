@@ -15,7 +15,7 @@ from one_dragon.utils.log_utils import log
 
 @dataclass
 class GdiCaptureContext:
-    """GDI 截图上下文，包含截图所需的参数和资源"""
+    """GDI screenshot context, contains parameters and resources needed for capturing"""
 
     hwnd: int
     width: int
@@ -31,8 +31,8 @@ class GdiCaptureContext:
 
 class GdiScreencapperBase(ScreencapperBase):
     """
-    GDI 截图方法的抽象基类
-    封装 DC、位图等资源的管理逻辑
+    Abstract base class for GDI screenshot method
+    Encapsulates management logic of DC, bitmap and other resources
     """
 
     def __init__(self, game_win: PcGameWindow, standard_width: int, standard_height: int):
@@ -41,10 +41,11 @@ class GdiScreencapperBase(ScreencapperBase):
         self._lock = threading.RLock()
 
     def init(self) -> bool:
-        """初始化 GDI 截图方法，预加载资源
+        """
+        Initialize GDI screenshot method, preload resources
 
         Returns:
-            是否初始化成功
+            Whether initialization succeeded
         """
         self.cleanup()
 
@@ -71,7 +72,7 @@ class GdiScreencapperBase(ScreencapperBase):
             return False
 
     def cleanup(self):
-        """清理 GDI 相关资源"""
+        """GDI"""
         with self._lock:
             # ，
             if not (self.ctx.mfcDC or self.ctx.saveBitMap):
@@ -95,7 +96,7 @@ class GdiScreencapperBase(ScreencapperBase):
             self._clear_fields()
 
     def _clear_fields(self):
-        """清空所有字段"""
+        """Clear all fields"""
         self.ctx.mfcDC = 0
         self.ctx.saveBitMap = 0
         self.ctx.buffer = None
@@ -106,17 +107,15 @@ class GdiScreencapperBase(ScreencapperBase):
     def _capture_shared(
         self, hwnd: int, width: int, height: int, src_x: int = 0, src_y: int = 0
     ) -> MatLike | None:
-        """使用共享资源进行截图的通用流程
-
+        """
         Args:
-            hwnd: 用于获取 DC 的窗口句柄 (0 表示屏幕)
-            width: 截图宽度
-            height: 截图高度
-            src_x: 源区域左上角 X 坐标
-            src_y: 源区域左上角 Y 坐标
+            hwnd:  DC  (0 )
+            width: 
+            height: 
+            src_x:  X 
+            src_y:  Y 
 
         Returns:
-            截图结果
         """
         if width <= 0 or height <= 0:
             return None
@@ -154,14 +153,15 @@ class GdiScreencapperBase(ScreencapperBase):
                     log.debug(*log_nt('ReleaseDC failed'), exc_info=True)
 
     def _capture_with_retry(self, width: int, height: int) -> MatLike | None:
-        """尝试执行截图操作，失败时自动重新初始化 mfcDC 并重试一次
+        """
+        Attempt to execute screenshot operation, automatically reinitialize mfcDC and retry once on failure
 
         Args:
-            width: 请求的截图宽度
-            height: 请求的截图高度
+            width: Requested screenshot width
+            height: Requested screenshot height
 
         Returns:
-            截图数组，失败返回 None
+            Screenshot array, None on failure
         """
         # See code.
         screenshot = self._capture_and_convert_bitmap(self.ctx)
@@ -181,14 +181,12 @@ class GdiScreencapperBase(ScreencapperBase):
         return self._capture_and_convert_bitmap(self.ctx)
 
     def _recreate_bitmap_resources(self, width, height) -> bool:
-        """重新创建位图资源
-
+        """
         Args:
-            width: 位图宽度
-            height: 位图高度
+            width: 
+            height: 
 
         Returns:
-            是否创建成功
         """
         if width <= 0 or height <= 0:
             return False
@@ -228,15 +226,14 @@ class GdiScreencapperBase(ScreencapperBase):
         return True
 
     def _create_bitmap_resources(self, width, height, dc_handle):
-        """创建位图相关资源
-
+        """
         Args:
-            width: 位图宽度
-            height: 位图高度
-            dc_handle: 设备上下文句柄
+            width: 
+            height: 
+            dc_handle: 
 
         Returns:
-            (saveBitMap, buffer, bmpinfo_buffer) 元组
+            (saveBitMap, buffer, bmpinfo_buffer)
         """
         # See code.
         bmpinfo_buffer = ctypes.create_string_buffer(40)
@@ -264,13 +261,14 @@ class GdiScreencapperBase(ScreencapperBase):
         return saveBitMap, pBits, bmpinfo_buffer
 
     def _capture_and_convert_bitmap(self, ctx: GdiCaptureContext) -> MatLike | None:
-        """执行截图并转换为数组
+        """
+        Execute screenshot and convert to array
 
         Args:
-            ctx: 截图上下文
+            ctx: Screenshot context
 
         Returns:
-            截图数组，失败返回 None
+            Screenshot array, None on failure
         """
         if not all(
             [
@@ -311,41 +309,42 @@ class GdiScreencapperBase(ScreencapperBase):
                 log.debug(*log_nt('Failed to restore original DC object'), exc_info=True)
 
     def capture(self, rect: Rect, independent: bool = False) -> MatLike | None:
-        """获取全屏截图并裁剪到窗口区域
+        """
+        Capture full-screen screenshot and crop to window region
 
         Args:
-            rect: 截图区域（窗口在屏幕上的坐标）
-            independent: 是否独立截图
+            rect: Screenshot region (window coordinates on screen)
+            independent: Whether to capture independently
 
         Returns:
-            截图数组，失败返回 None
+            Screenshot array, None on failure
         """
         raise NotImplementedError("子类必须实现 capture 方法")
 
     def _do_capture(self, context: GdiCaptureContext) -> bool:
-        """执行具体的截图操作
+        """
         Args:
-            context: 截图上下文
+            context: 
 
         Returns:
-            是否截图成功
         """
         raise NotImplementedError("子类必须实现 _do_capture 方法")
 
     def _capture_independent(
         self, hwnd: int, width: int, height: int, src_x: int = 0, src_y: int = 0
     ) -> MatLike | None:
-        """独立模式截图，自管理资源
+        """
+        Independent mode screenshot, self-managed resources
 
         Args:
-            hwnd: 用于获取 DC 的窗口句柄 (0 表示屏幕)
-            width: 截图宽度
-            height: 截图高度
-            src_x: 源区域左上角 X 坐标
-            src_y: 源区域左上角 Y 坐标
+            hwnd: Window handle for DC acquisition (0 for screen)
+            width: Screenshot width
+            height: Screenshot height
+            src_x: X coordinate of source region top-left
+            src_y: Y coordinate of source region top-left
 
         Returns:
-            截图数组，失败返回 None
+            Screenshot array, None on failure
         """
         if width <= 0 or height <= 0:
             return None

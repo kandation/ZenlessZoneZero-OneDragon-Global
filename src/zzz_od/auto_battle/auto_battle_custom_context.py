@@ -16,11 +16,10 @@ class AutoBattleCustomContext:
 
     def set_state(self, state_name_list: List[str], time_diff: float, time_diff_add: float, value: int, value_add: int) -> None:
         """
-        设置状态
-        :param state_name_list: 状态名称列表
-        :param time_diff: 状态设置时间与当前时间的便宜量
-        :param value: 状态值
-        :param value_add: 状态叠加值
+        :param state_name_list: 
+        :param time_diff: 
+        :param value: 
+        :param value_add: 
         :return:
         """
         now = time.time()
@@ -31,8 +30,7 @@ class AutoBattleCustomContext:
 
     def clear_state(self, state_name_list: List[str]) -> None:
         """
-        清除状态 批量清除可以更快
-        :param state_name_list: 状态名称列表
+        :param state_name_list: 
         :return:
         """
         self.ctx.auto_battle_context.state_record_service.batch_update_states([

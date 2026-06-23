@@ -163,7 +163,7 @@ class SuibianTempleApp(ZApplication):
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
     @operation_node(Lng.OP_K_367870ED5F)
     def handle_boo_box(self) -> OperationRoundResult:
-        """检查是否启用邦巢购买功能，决定后续流程"""
+        """Check if Boo Nest purchase feature is enabled, determine next steps"""
         if self.config.boo_box_purchase_enabled:
             op = SuibianTempleBooBox(self.ctx)
             return self.round_by_op_result(op.execute())

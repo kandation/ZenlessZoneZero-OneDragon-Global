@@ -19,7 +19,7 @@ from one_dragon.i18n import Lng
 
 
 class TemplateCardWidget(SimpleCardWidget):
-    """单个模板的卡片组件"""
+    """Single template card widget"""
 
     def __init__(self, title: str, template_config: dict, parent=None):
         SimpleCardWidget.__init__(self, parent=parent)

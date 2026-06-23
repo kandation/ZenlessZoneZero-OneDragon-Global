@@ -13,7 +13,7 @@ from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAda
 
 
 class TextSettingCard(SettingCardBase, AdapterInitMixin):
-    """带文本输入框的设置卡片类"""
+    """Setting card class with text input box"""
 
     title: str
 
@@ -76,7 +76,7 @@ class TextSettingCard(SettingCardBase, AdapterInitMixin):
         self.line_edit.editingFinished.connect(self._on_text_changed)
 
     def _toggle_password_visibility(self):
-        """切换密码显示模式"""
+        """Toggle password display mode"""
         if self.toggle_button.isChecked():
             self.line_edit.setEchoMode(QLineEdit.EchoMode.Normal)  # See code.
             self.toggle_button.setIcon(FluentIcon.VIEW)
@@ -85,7 +85,7 @@ class TextSettingCard(SettingCardBase, AdapterInitMixin):
             self.toggle_button.setIcon(FluentIcon.HIDE)
 
     def _on_text_changed(self) -> None:
-        """处理文本更改事件"""
+        """Handle text change event"""
         val = self.line_edit.text()
 
         if self.adapter is not None:
@@ -94,7 +94,7 @@ class TextSettingCard(SettingCardBase, AdapterInitMixin):
         self.value_changed.emit(val)
 
     def setValue(self, value: str, emit_signal: bool = True) -> None:
-        """设置输入框的值"""
+        """Set the value of the input box"""
         if not emit_signal:
             self.line_edit.blockSignals(True)
         self.line_edit.setText(value)
@@ -102,7 +102,7 @@ class TextSettingCard(SettingCardBase, AdapterInitMixin):
             self.line_edit.blockSignals(False)
 
     def getValue(self) -> str:
-        """获取输入框的值"""
+        """Get the value of the input box"""
         return self.line_edit.text()
 
     def default_adapter_value(self) -> str:

@@ -12,7 +12,7 @@ from zzz_od.game_data.agent import AgentEnum, Agent
 class LostVoidInteractNPC(Enum):
 
     """
-    可交互的NPC名称
+    NPC
     """
     MA_LIN = '玛琳'  # See code.
     AO_FEI_LI_YA = '奥菲莉亚'  # See code.
@@ -25,7 +25,7 @@ class LostVoidInteractNPC(Enum):
 class LostVoidBoss(Enum):
 
     """
-    最终入口交互的BOSS名称
+    BOSS name for final portal interaction
     """
     SHENG_GUI = '终结之役·牲鬼'
     JIE_PEI_TUO = '终结之役·杰佩托'
@@ -54,10 +54,9 @@ class LostVoidInteractTarget:
 
 def match_interact_target(ctx: ZContext, ocr_result: str,) -> Optional[LostVoidInteractTarget]:
     """
-    匹配具体的交互目标
-    @param ctx: 上下文
-    @param ocr_result: 识别的交互文本
-    @return: 交互目标
+    @param ctx: 
+    @param ocr_result: 
+    @return:
     """
     # See code.
     ocr_result = ocr_result.replace('<', '')

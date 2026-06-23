@@ -1,7 +1,7 @@
 """
-推送通道配置数据结构定义
+Push channel configuration data structure definition
 
-定义推送通道的字段配置和通道配置的数据结构，用于抽象和规范化不同推送服务的配置参数。
+Defines the field configuration and channel configuration data structures for push channels, used to abstract and standardize configuration parameters for different push services.
 """
 
 from enum import Enum
@@ -10,7 +10,7 @@ from typing import Any, Optional
 
 
 class FieldTypeEnum(Enum):
-    """字段类型枚举，定义支持的UI组件类型"""
+    """Field type enum, defines supported UI component types"""
     TEXT = "text"
     COMBO = "combo"
     KEY_VALUE = "key_value"
@@ -20,9 +20,9 @@ class FieldTypeEnum(Enum):
 @dataclass
 class PushChannelConfigField:
     """
-    推送通道字段配置
+    Push channel config field
 
-    表示推送通道中单个配置字段的元数据，包括字段名、类型、验证规则等。
+Represents metadata for a single configuration field in a push channel, including field name, type, validation rules, etc.
     """
     var_suffix: str
     title: str

@@ -406,9 +406,9 @@ class PushEmailServices:
     @classmethod
     def get_configs(cls, keyword: str):
         """
-        根据关键词、别名、域名查找邮箱服务配置。
-        :param keyword: 用户输入的邮箱服务关键字（如 qq/gmail/163/域名等）
-        :return: 匹配到的邮箱服务配置 dict 或 None
+        Retrieves email service configuration by keyword, alias, domain.
+:param keyword: email service keyword entered by user (e.g., qq/gmail/163/domain, etc.)
+:return: matching email service configuration dict or None
         """
         services = cls.push_email_services
         key = keyword.strip().lower()
@@ -427,7 +427,7 @@ class PushEmailServices:
     @classmethod
     def load_services(cls):
         """
-        加载所有邮箱服务配置。
-        :return: 所有邮箱服务配置的字典
+        Loads all email service configurations.
+:return: dictionary of all email service configurations
         """
         return cls.push_email_services

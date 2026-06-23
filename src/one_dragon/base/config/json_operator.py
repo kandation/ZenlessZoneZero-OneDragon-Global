@@ -10,8 +10,8 @@ class JsonOperator:
 
     def __init__(self, file_path: Optional[str] = None):
         """
-        yml文件的操作器
-        :param file_path: yml文件的路径。不传入时认为是mock，用于测试。
+        Operator for yml file
+        :param file_path: Path to the yml file. If not provided, it is considered a mock for testing.
         """
 
         self.file_path: str = file_path
@@ -24,7 +24,7 @@ class JsonOperator:
 
     def __read_from_file(self) -> None:
         """
-        从yml文件中读取数据
+        yml
         :return:
         """
         if self.file_path is None:
@@ -51,8 +51,7 @@ class JsonOperator:
 
     def save_diy(self, text: str):
         """
-        按自定义的文本格式
-        :param text: 自定义的文本
+        :param text: 
         :return:
         """
         if self.file_path is None:
@@ -73,7 +72,7 @@ class JsonOperator:
 
     def delete(self):
         """
-        删除配置文件
+        Delete the configuration file
         :return:
         """
         if os.path.exists(self.file_path):

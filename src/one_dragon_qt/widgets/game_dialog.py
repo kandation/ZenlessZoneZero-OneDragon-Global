@@ -10,7 +10,6 @@ class GameDialog(MaskDialogBase):
 
     def __init__(self, text: str, parent=None):
         """
-        等待游戏打开时候显示的对话框
         @param text:
         @param parent:
         """

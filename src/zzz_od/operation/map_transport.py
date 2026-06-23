@@ -11,7 +11,7 @@ from one_dragon.i18n import Lng
 
 
 class MapTransport(ZOperation):
-    """在地图界面执行传送（选区域->选传送点->点击传送）"""
+    """Execute teleport on the map interface (select area -> select teleport point -> click teleport)"""
 
     def __init__(self, ctx: ZContext, area_name: str, tp_name: str) -> None:
         ZOperation.__init__(self, ctx,

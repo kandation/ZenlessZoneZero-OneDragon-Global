@@ -8,9 +8,10 @@ from one_dragon.utils.i18_utils import gt
 
 
 class ExpandSettingCardGroup(ExpandSettingCard):
-    """可展开设置卡片组（手风琴式）
+    """
+    Expandable settings card group (accordion style)
 
-    与 SettingCardGroup 有一致的 addSettingCard API。
+    Has the same addSettingCard API as SettingCardGroup.
     """
 
     def __init__(
@@ -28,11 +29,11 @@ class ExpandSettingCardGroup(ExpandSettingCard):
         self._card_sep_pairs: list[tuple[QWidget, GroupSeparator | None]] = []
 
     def addHeaderWidget(self, widget: QWidget) -> None:
-        """在头部 expandButton 左侧添加操作组件"""
+        """expandButton"""
         self.card.addWidget(widget)
 
     def addSettingCard(self, card: QWidget) -> None:
-        """添加设置卡片（自动插入分隔线，去除子卡自身边框）"""
+        """Add settings card (automatically insert separator, remove child card's own border)"""
         sep: GroupSeparator | None = None
         if self._card_sep_pairs:
             sep = GroupSeparator(self.view)
@@ -46,7 +47,7 @@ class ExpandSettingCardGroup(ExpandSettingCard):
         self._adjustViewSize()
 
     def addSettingCards(self, cards: list[QWidget]) -> None:
-        """批量添加设置卡片"""
+        """Add multiple setting cards"""
         for card in cards:
             self.addSettingCard(card)
 
@@ -56,7 +57,7 @@ class ExpandSettingCardGroup(ExpandSettingCard):
         return super().eventFilter(obj, event)
 
     def _update_separators(self) -> None:
-        """根据卡片可见性更新分隔线：仅当当前卡片可见且前面存在可见卡片时才显示分隔线"""
+        """Update separator based on card visibility: only show separator when the current card is visible and there is a visible card before it."""
         has_visible_before = False
         for card, sep in self._card_sep_pairs:
             if sep is not None:

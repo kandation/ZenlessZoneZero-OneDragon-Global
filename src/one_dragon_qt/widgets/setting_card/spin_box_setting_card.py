@@ -10,7 +10,7 @@ from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAda
 
 
 class SpinBoxSettingCardBase(SettingCardBase, AdapterInitMixin):
-    """带微调框的设置卡片基类"""
+    """Base class for setting card with spin box"""
 
     value_changed = Signal(object)
 
@@ -40,11 +40,11 @@ class SpinBoxSettingCardBase(SettingCardBase, AdapterInitMixin):
         self.spin_box.valueChanged.connect(self._on_value_changed)
 
     def _create_spin_box(self) -> Union[SpinBox, DoubleSpinBox]:
-        """创建微调框控件"""
+        """Create the spin box control"""
         raise NotImplementedError()
 
     def _on_value_changed(self) -> None:
-        """处理值更改事件"""
+        """Handle value change event"""
         val = self.spin_box.value()
 
         if isinstance(self.spin_box, DoubleSpinBox):
@@ -56,7 +56,7 @@ class SpinBoxSettingCardBase(SettingCardBase, AdapterInitMixin):
         self.value_changed.emit(val)
 
     def setValue(self, value, emit_signal: bool = True) -> None:
-        """设置输入框的值"""
+        """Set the value of the input box"""
         if not emit_signal:
             self.spin_box.blockSignals(True)
         self.spin_box.setValue(value)
@@ -64,18 +64,18 @@ class SpinBoxSettingCardBase(SettingCardBase, AdapterInitMixin):
             self.spin_box.blockSignals(False)
 
     def set_range(self, minimum: Union[int, float], maximum: Union[int, float]) -> None:
-        """设置微调框的范围"""
+        """Set the range of the spin box"""
         self.spin_box.setRange(minimum, maximum)
 
     def set_step(self, step: Union[int, float]) -> None:
-        """设置微调框的步长"""
+        """Set the step size of the spin box"""
         self.spin_box.setSingleStep(step)
 
     def default_adapter_value(self):
         return 0
 
 class SpinBoxSettingCard(SpinBoxSettingCardBase):
-    """带整数微调框的设置卡片类"""
+    """Setting card class with integer spin box"""
 
     def __init__(self,
                  icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None,
@@ -114,7 +114,7 @@ class SpinBoxSettingCard(SpinBoxSettingCardBase):
 
 
 class DoubleSpinBoxSettingCard(SpinBoxSettingCardBase):
-    """带双精度微调框的设置卡片类"""
+    """Setting card class with double spin box"""
 
     def __init__(self,
                  icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None,

@@ -6,11 +6,9 @@ from functools import lru_cache
 
 def join_dir_path_with_mk(path: str, *subs) -> str:
     """
-    拼接目录路径和子目录
-    如果拼接后的目录不存在 则创建
-    :param path: 目录路径
-    :param subs: 子目录路径 可以传入多个表示多级
-    :return: 拼接后的子目录路径
+    :param path: 
+    :param subs:  
+    :return:
     """
     target_path = path
     for sub in subs:
@@ -24,17 +22,17 @@ def join_dir_path_with_mk(path: str, *subs) -> str:
 
 def get_path_under_work_dir(*sub_paths: str) -> str:
     """
-    获取当前工作目录下的子目录路径
-    :param sub_paths: 子目录路径 可以传入多个表示多级
-    :return: 拼接后的子目录路径
+    :param sub_paths:  
+    :return:
     """
     return join_dir_path_with_mk(get_work_dir(), *sub_paths)
 
 
 def get_resource_path(*sub_paths: str) -> str:
-    """获取资源文件路径。
+    """
+    Get the resource file path.
 
-    优先查找工作目录下的路径，不存在时回退到 PyInstaller _MEIPASS。
+    Priority is given to the path under the working directory. If it does not exist, fall back to PyInstaller _MEIPASS.
     """
     work_path = os.path.join(get_work_dir(), *sub_paths)
     if os.path.exists(work_path):
@@ -49,7 +47,7 @@ def get_resource_path(*sub_paths: str) -> str:
 @lru_cache
 def run_in_exe() -> bool:
     """
-    当前是否在exe中运行
+    exe
     :return:
     """
     return getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS')
@@ -58,8 +56,8 @@ def run_in_exe() -> bool:
 @lru_cache
 def get_work_dir() -> str:
     """
-    返回项目根目录的路径
-    :return: 项目根目录
+    Return the path of the project root directory.
+    :return: Project root directory.
     """
     if run_in_exe():
         return os.getcwd()
@@ -72,7 +70,6 @@ def get_work_dir() -> str:
 
 def get_env(key: str) -> str | None:
     """
-    获取环境变量
     :param key: key
     :return: value
     """
@@ -81,9 +78,8 @@ def get_env(key: str) -> str | None:
 
 def get_env_def(key: str, dft: str) -> str:
     """
-    获取环境变量 获取不到时使用默认值
     :param key: key
-    :param dft: 默认值
+    :param dft: 
     :return: value
     """
     val = get_env(key)
@@ -92,8 +88,7 @@ def get_env_def(key: str, dft: str) -> str:
 
 def now_timestamp_str() -> str:
     """
-    返回当前时间字符串
-    :return: 例如 20230915220515
+    :return:  20230915220515
     """
     current_time = datetime.datetime.now()
     return current_time.strftime("%Y%m%d%H%M%S")
@@ -101,10 +96,10 @@ def now_timestamp_str() -> str:
 
 def get_dt(utc_offset: int | None = None) -> str:
     """
-    返回给定UTC偏移下当前日期字符串
-    默认返回本机时间所对应的日期
-    :param utc_offset: 时区与UTC之间的偏移
-    :return: 例如 20230915
+    UTC
+    
+    :param utc_offset: UTC
+    :return:  20230915
     """
     timezone = None
     if utc_offset is not None:
@@ -115,10 +110,10 @@ def get_dt(utc_offset: int | None = None) -> str:
 
 def add_dt_offset(dt: str, day_offset: int | None = None) -> str:
     """
-    根据一个日期，获取对应星期天的日期
-    :param dt: 日期 yyyyMMdd 格式
-    :param day_offset: 天偏移量
-    :return: 星期天日期 yyyyMMdd 格式
+    Add a day offset to a date.
+    :param dt: Date in yyyyMMdd format
+    :param day_offset: Day offset
+    :return: Date with offset in yyyyMMdd format
     """
     date = datetime.datetime.strptime(dt, "%Y%m%d")
     if day_offset is not None:
@@ -128,9 +123,9 @@ def add_dt_offset(dt: str, day_offset: int | None = None) -> str:
 
 def get_sunday_dt(dt: str) -> str:
     """
-    根据一个日期，获取对应星期天的日期
-    :param dt: 日期 yyyyMMdd 格式
-    :return: 星期天日期 yyyyMMdd 格式
+    Get the Sunday date corresponding to a given date.
+    :param dt: Date in yyyyMMdd format
+    :return: Sunday date in yyyyMMdd format
     """
     date = datetime.datetime.strptime(dt, "%Y%m%d")
     weekday = date.weekday()  # 0，6
@@ -141,9 +136,9 @@ def get_sunday_dt(dt: str) -> str:
 
 def get_monday_dt(dt: str) -> str:
     """
-    根据一个日期，获取对应星期一的日期
-    :param dt: 日期 yyyyMMdd 格式
-    :return: 星期天日期 yyyyMMdd 格式
+    Get the Monday date corresponding to a given date.
+    :param dt: Date in yyyyMMdd format
+    :return: Sunday date in yyyyMMdd format
     """
     date = datetime.datetime.strptime(dt, "%Y%m%d")
     weekday = date.weekday()  # 0，6
@@ -153,7 +148,6 @@ def get_monday_dt(dt: str) -> str:
 
 def is_monday(dt: str) -> bool:
     """
-    是否星期一
     :param dt:
     :return:
     """
@@ -164,7 +158,7 @@ def is_monday(dt: str) -> bool:
 
 def get_current_day_of_week(utc_offset: int | None = None) -> int:
     """
-    获取当前星期几 1~7
+    1~7
     :return:
     """
     dt = get_dt(utc_offset)
@@ -174,9 +168,9 @@ def get_current_day_of_week(utc_offset: int | None = None) -> int:
 
 def dt_day_diff(dt_1: str, dt_2: str) -> int:
     """
-    计算两个dt之间相差多少天
-    :param dt_1: 被减数
-    :param dt_2: 减数
+    dt
+    :param dt_1: 
+    :param dt_2: 
     :return:
     """
     date1 = datetime.datetime.strptime(dt_1, "%Y%m%d")
@@ -187,7 +181,7 @@ def dt_day_diff(dt_1: str, dt_2: str) -> int:
 
 def clear_outdated_debug_files(days: int = 1):
     """
-    清理过期的调试临时文件
+    Clear outdated temporary debug files.
     :return:
     """
     directory = get_path_under_work_dir('.debug')

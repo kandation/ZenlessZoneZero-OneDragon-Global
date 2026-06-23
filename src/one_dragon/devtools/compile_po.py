@@ -7,9 +7,9 @@ from one_dragon.utils import os_utils
 
 def compile_lang(model: str, lang: str):
     """
-    将特定语言的文件编译成mo文件
-    :param model: 模块 不同模块的多语言文本区分
-    :param lang: 语言 cn
+    mo
+    :param model:  
+    :param lang:  cn
     :return: None
     """
     base_dir = os_utils.get_path_under_work_dir('assets', 'text')
@@ -24,11 +24,11 @@ def compile_lang(model: str, lang: str):
 
 def compile_po_files():
     """
-    将不同语言的po文件编译成mo
+    pomo
     :return:
     """
     base_dir = os_utils.get_path_under_work_dir('assets', 'text')
-    for model in ['game', 'ui', 'log']:
+    for model in ['game', 'ocr', 'ui', 'log']:
         for lang in ['zh', 'en', 'th']:
             po_file_path = os.path.join(base_dir, model, '%s.po' % lang)
             if not os.path.exists(po_file_path):

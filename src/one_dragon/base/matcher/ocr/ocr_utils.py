@@ -2,14 +2,14 @@ from typing import List, Optional
 
 from one_dragon.base.matcher.match_result import MatchResult, MatchResultList
 from one_dragon.utils import str_utils
-from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n.ocr_text import ocr_text
 
 
 def merge_ocr_result_to_single_line(ocr_map, join_space: bool = True) -> str:
     """
-    将OCR结果合并成一行 用于过长的文体产生换行
-    :param ocr_map: run_ocr的结果
-    :param join_space: 连接时是否加入空格
+    OCR 
+    :param ocr_map: run_ocr
+    :param join_space: 
     :return:
     """
     lines: List[List[MatchResult]] = []
@@ -43,10 +43,10 @@ def merge_ocr_result_to_single_line(ocr_map, join_space: bool = True) -> str:
 
 def merge_ocr_result_to_multiple_line(ocr_map, join_space: bool = True, merge_line_distance: float = 40) -> dict[str, MatchResultList]:
     """
-    将OCR结果合并成多行 用于过长的文体产生换行
-    :param ocr_map: run_ocr的结果
-    :param join_space: 连接时是否加入空格
-    :param merge_line_distance: 多少行距内合并结果
+    OCR 
+    :param ocr_map: run_ocr
+    :param join_space: 
+    :param merge_line_distance: 
     :return:
     """
     lines = []
@@ -98,15 +98,15 @@ def match_word_list_by_priority(
         ignore_list: Optional[list[str]] = None
 ) -> tuple[str, MatchResultList]:
     """
-    在OCR匹配结果中 找到目标匹配结果
-    最终按传入word_list的顺序 返回第一个匹配的结果
-    :param ocr_result_map: OCR识别结果
-    :param word_list: 按顺序匹配的目标列表
-    :param ignore_list: 目标列表中部分元素只是为了防止匹配错误例如传入 ["领取", "已领取"] 可以防止 "已领取*1" 匹配到 "领取"，而"已领取"又不需要真正匹配
-    :return: 匹配结果
+    Find the target match result in OCR matching results
+    Finally return the first matched result in the order of the input word_list
+    :param ocr_result_map: OCR recognition result
+    :param word_list: Target list matched in order
+    :param ignore_list: Some elements in the target list are only to prevent false matches, e.g., passing ["Claim", "Claimed"] can prevent "Claimed*1" from matching "Claim", while "Claimed" does not need to actually match
+    :return: Match result
     """
     to_match_list: list[str] = [
-        gt(i, 'game') for i in word_list
+        ocr_text(i) for i in word_list
     ]
     match_map: dict[str, MatchResultList] = {}
     for ocr_result, mrl in ocr_result_map.items():

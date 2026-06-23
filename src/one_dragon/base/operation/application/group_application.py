@@ -40,7 +40,7 @@ class GroupApplication(Application):
     @operation_node(Lng.OP_K_721512CD6A, is_start_node=True)
     def get_group_config(self) -> OperationRoundResult:
         """
-        找出需要运行的app
+        app
         """
         self._group_config = self.ctx.app_group_manager.get_group_config(
             instance_idx=self.ctx.current_instance_idx,
@@ -57,7 +57,7 @@ class GroupApplication(Application):
     @operation_node(Lng.OP_K_8185B85CAB)
     def run_app(self) -> OperationRoundResult:
         """
-        运行任务
+        Run the task
         :return:
         """
 

@@ -17,7 +17,7 @@ class Bark(PushChannel):
                 title=gt(Lng.UI_K_020005E248),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 Bark 推送地址或 Key",
+                placeholder=gt('Enter Bark push address or Key'),
                 required=True
             ),
             PushChannelConfigField(
@@ -25,7 +25,7 @@ class Bark(PushChannel):
                 title=gt(Lng.UI_K_42861CE8C8),
                 icon="PHONE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请填写设备码"
+                placeholder=gt('Please enter the device code')
             ),
             PushChannelConfigField(
                 var_suffix="ARCHIVE",
@@ -40,21 +40,21 @@ class Bark(PushChannel):
                 title=gt(Lng.UI_K_40AF36CDCE),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请填写推送分组"
+                placeholder=gt('Please enter the push group')
             ),
             PushChannelConfigField(
                 var_suffix="SOUND",
                 title=gt(Lng.UI_K_F1194D6206),
                 icon="HEADPHONE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请填写铃声名称"
+                placeholder=gt('Please enter the ringtone name')
             ),
             PushChannelConfigField(
                 var_suffix="ICON",
                 title=gt(Lng.UI_K_17B2F68591),
                 icon="PHOTO",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请填写图标的URL"
+                placeholder=gt('Please enter the icon URL')
             ),
             PushChannelConfigField(
                 var_suffix="LEVEL",
@@ -69,7 +69,7 @@ class Bark(PushChannel):
                 title=gt(Lng.UI_K_36F8D5215A),
                 icon="LINK",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请填写推送跳转URL"
+                placeholder=gt('Please enter the push redirect URL')
             )
         ]
 
@@ -89,17 +89,17 @@ class Bark(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 Bark
+        Push message to Bark
 
         Args:
-            config: 配置字典，包含各种Bark配置项
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（Bark暂不支持图片推送）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing various Bark configuration items
+            title: Message title
+            content: Message content
+            image: Image data (Bark does not support image push yet)
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         try:
             bark_push = config.get('PUSH', '')
@@ -163,13 +163,13 @@ class Bark(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 Bark 配置
+        Validate Bark configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation result and error message
         """
         bark_push = config.get('PUSH', '')
 

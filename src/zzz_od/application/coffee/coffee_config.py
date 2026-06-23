@@ -140,7 +140,6 @@ class CoffeeConfig(ApplicationConfig):
 
     def get_coffee_by_day(self, day: int) -> str:
         """
-        根据星期几获取对应的咖啡名称
         :param day: 1~7
         :return:
         """
@@ -162,7 +161,7 @@ class CoffeeConfig(ApplicationConfig):
     @property
     def predefined_team_idx(self) -> int:
         """
-        预备编队 -1代表游戏内默认
+        -1
         @return:
         """
         return self.get('predefined_team_idx', -1)
@@ -174,7 +173,6 @@ class CoffeeConfig(ApplicationConfig):
     @property
     def run_charge_plan_afterwards(self) -> bool:
         """
-        咖啡后 再次挑战体力计划
         @return:
         """
         return self.get('run_charge_plan_afterwards', False)

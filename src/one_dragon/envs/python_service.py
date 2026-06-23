@@ -33,7 +33,7 @@ class PythonService:
 
     def install_default_uv(self, progress_callback: Callable[[float, str], None] | None) -> tuple[bool, str]:
         """
-        使用通用下载服务安装 UV
+        UV
         :param progress_callback:
         :return:
         """
@@ -59,7 +59,7 @@ class PythonService:
 
     def install_standalone_python(self, progress_callback: Callable[[float, str], None] | None) -> bool:
         """
-        使用通用下载服务安装 Python
+        Python
         :param progress_callback:
         :return:
         """
@@ -77,7 +77,7 @@ class PythonService:
 
     def uv_create_venv(self, progress_callback: Callable[[float, str], None] | None) -> bool:
         """
-        使用uv创建虚拟环境
+        uv
         :param progress_callback:
         :return:
         """
@@ -105,7 +105,7 @@ class PythonService:
         groups: list[str] | None = None
     ) -> tuple[bool, str]:
         """
-        使用uv安装环境和依赖
+        uv
         :return:
         """
         msg = gt(Lng.UI_K_4A035DCE9E)
@@ -155,8 +155,7 @@ class PythonService:
         groups: list[str] | None = None
     ) -> bool:
         """
-        检查环境是否与项目同步
-        :param progress_callback: 进度回调
+        :param progress_callback: 
         :return:
         """
         msg = gt(Lng.UI_K_5BEDD4DA6F)
@@ -180,7 +179,7 @@ class PythonService:
 
     def get_os_uv_path(self) -> str | None:
         """
-        获取当前系统环境变量中的uv路径
+        uv
         :return:
         """
         log.debug(gt(Lng.UI_K_EB9B1B7E79))
@@ -192,7 +191,7 @@ class PythonService:
 
     def get_uv_version(self) -> str | None:
         """
-        :return: 当前使用的uv版本
+        :return: uv
         """
         log.debug(gt(Lng.UI_K_D17352B2D3))
         uv_path = self.env_config.uv_path
@@ -207,7 +206,7 @@ class PythonService:
 
     def get_python_version(self) -> str | None:
         """
-        :return: 当前使用的python版本
+        :return: python
         """
         log.debug(gt(Lng.UI_K_C02800327F))
         python_path = self.env_config.python_path
@@ -222,7 +221,7 @@ class PythonService:
 
     def uv_install_python_venv(self, progress_callback: Callable[[float, str], None] | None) -> tuple[bool, str]:
         """
-        完整流程安装python环境
+        python
         :param progress_callback:
         :return:
         """
@@ -251,12 +250,11 @@ class PythonService:
         progress_callback: Callable[[float, str], None] | None = None
     ) -> tuple[str, int] | None:
         """
-        对指定类型的源进行测速 并选择最佳一个
-        :param source_enum_cls: 源的枚举类 (例如 PipSourceEnum, CpythonSourceEnum)
-        :param log_prefix: 日志前缀 (例如 "pip源", "Python下载源")
-        :param config_attr_name: self.env_config 中要更新的属性名 (例如 "pip_source", "cpython_source")
-        :param progress_callback: 进度回调
-        :return: (最佳源的标签, 延迟ms) or None if no sources or all fail
+        :param source_enum_cls:  ( PipSourceEnum, CpythonSourceEnum)
+        :param log_prefix:  ( "pip", "Python")
+        :param config_attr_name: self.env_config  ( "pip_source", "cpython_source")
+        :param progress_callback: 
+        :return: (, ms) or None if no sources or all fail
         """
         msg = gt(f'正在进行{log_prefix}测速...')
         if progress_callback is not None:
@@ -320,8 +318,8 @@ class PythonService:
 
     def choose_best_pip_source(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[str, int] | None:
         """
-        对pip源进行测速 并选择最佳一个
-        :return: (最佳源的标签, 延迟ms) or None if no sources
+        pip 
+        :return: (, ms) or None if no sources
         """
         return self._choose_best_source_by_ping(
             PipSourceEnum,
@@ -332,8 +330,8 @@ class PythonService:
 
     def choose_best_cpython_source(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[str, int] | None:
         """
-        对Python下载源进行测速 并选择最佳一个
-        :return: (最佳源的标签, 延迟ms) or None if no sources
+        Python 
+        :return: (, ms) or None if no sources
         """
         return self._choose_best_source_by_ping(
             CpythonSourceEnum,

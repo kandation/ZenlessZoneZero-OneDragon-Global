@@ -6,7 +6,7 @@ from one_dragon.i18n import Lng
 
 
 class WelcomeDialog(MessageBoxBase):
-    """首次运行时显示的欢迎对话框"""
+    """Welcome dialog shown on first run"""
 
     def __init__(self, parent=None, title=gt(Lng.UI_WELCOME_TO_ONEDRAGON)):
         super().__init__(parent)
@@ -34,11 +34,11 @@ class WelcomeDialog(MessageBoxBase):
         self._start_countdown()
 
     def _setup_buttons(self):
-        """设置按钮布局 由子类实现"""
+        """Set up button layout, to be implemented by subclasses"""
         pass
 
     def _start_countdown(self):
-        """启动倒计时"""
+        """Start the countdown"""
         self.countdown_value = 5
         self.countdown_timer = QTimer(self)
         self.countdown_timer.setInterval(1000)  # 1
@@ -46,7 +46,7 @@ class WelcomeDialog(MessageBoxBase):
         self.countdown_timer.start()
 
     def _update_countdown(self):
-        """更新确认按钮上的倒计时"""
+        """Update the countdown on the confirm button"""
         self.countdown_value -= 1
         if self.countdown_value > 0:
             self.yesButton.setText(f"{gt(Lng.UI_OK)} ({self.countdown_value}s)")

@@ -67,7 +67,7 @@ class DevtoolsScreenshotHelperInterface(AppRunInterface):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         AppRunInterface.on_interface_shown(self)

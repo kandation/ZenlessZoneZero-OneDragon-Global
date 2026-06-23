@@ -12,7 +12,7 @@ from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 
 
 class PushSettingCard(SettingCardBase):
-    """带推送按钮的设置卡片类"""
+    """Setting card class with push button"""
 
     clicked = Signal()
 

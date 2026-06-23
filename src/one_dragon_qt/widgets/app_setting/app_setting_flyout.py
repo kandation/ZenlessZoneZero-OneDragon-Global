@@ -15,14 +15,15 @@ from one_dragon_qt.widgets.teaching_tip import TeachingTip
 
 
 class AppSettingFlyout(FlyoutViewBase):
-    """应用配置弹出框基类。
+    """
+    Base class for app configuration flyout.
 
-    子类需实现:
-    - ``_setup_ui(layout)``: 往 QVBoxLayout 中添加控件。
-    - ``init_config()``: 读取配置并初始化控件值。
+    Subclasses must implement:
+    - ``_setup_ui(layout)``: Add widgets to the QVBoxLayout.
+    - ``init_config()``: Read configuration and initialize widget values.
 
-    基类提供 ``self.card_margins`` 供子类创建 SettingCard 时使用，
-    并自动去掉所有 SettingCard 的边框背景。
+    The base class provides ``self.card_margins`` for subclasses to use when creating SettingCard,
+    and automatically removes all borders and backgrounds from SettingCards.
     """
 
     _current_tip: ClassVar[TeachingTip | None] = None
@@ -66,7 +67,7 @@ class AppSettingFlyout(FlyoutViewBase):
         target: QWidget,
         parent: QWidget | None = None,
     ) -> TeachingTip:
-        """显示配置弹出框，防止重复弹出。"""
+        """Show the configuration flyout, preventing duplicate popups."""
         # ，
         prev = AppSettingFlyout._current_tip
         if prev is not None:

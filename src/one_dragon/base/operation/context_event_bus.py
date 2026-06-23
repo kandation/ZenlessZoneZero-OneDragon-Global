@@ -21,9 +21,8 @@ class ContextEventBus:
 
     def dispatch_event(self, event_id: str, event_obj: Any = None):
         """
-        下发事件
-        :param event_id: 事件ID
-        :param event_obj: 事件体
+        :param event_id: ID
+        :param event_obj: 
         :return:
         """
         if event_id not in self.callbacks:
@@ -34,8 +33,8 @@ class ContextEventBus:
 
     def listen_event(self, event_id: str, callback: Callable[[ContextEventItem], None]):
         """
-        新增监听事件
-        监听的回调，如果耗时过长，应该在自己的线程池的工作，避免阻塞
+        Add a new event listener
+        If the callback is time-consuming, it should work in its own thread pool to avoid blocking
         :param event_id:
         :param callback:
         :return:
@@ -48,7 +47,6 @@ class ContextEventBus:
 
     def unlisten_event(self, event_id: str, callback: Callable[[Any], None]):
         """
-        解除一个事件的监听
         :param event_id:
         :param callback:
         :return:
@@ -62,7 +60,6 @@ class ContextEventBus:
 
     def unlisten_all_event(self, obj: Any):
         """
-        解除一个对象的所有监听
         :param obj:
         :return:
         """
@@ -79,7 +76,7 @@ class ContextEventBus:
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        App 
         @return:
         """
         _od_event_bus_executor.shutdown(wait=False, cancel_futures=True)

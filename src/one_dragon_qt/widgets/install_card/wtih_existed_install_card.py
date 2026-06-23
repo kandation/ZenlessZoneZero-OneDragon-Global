@@ -37,8 +37,8 @@ class WithExistedInstallCard(BaseInstallCard):
 
     def choose_existed_file(self) -> None:
         """
-        选择已有的环境
-        :return:
+        Select existing environment
+:return:
         """
         default_dir = self.get_existed_os_path()
         if default_dir is None:
@@ -54,15 +54,15 @@ class WithExistedInstallCard(BaseInstallCard):
 
     def get_existed_os_path(self) -> Optional[str]:
         """
-        获取系统环境变量中的路径，由子类自行实现
-        :return:
+        Get the path from system environment variables, implemented by subclasses
+:return:
         """
         pass
 
     def on_existed_chosen(self, file_path: str) -> None:
         """
-        选择了本地文件之后的回调，由子类自行实现
-        :param file_path: 本地文件的路径
-        :return:
+        Callback after selecting a local file, implemented by subclasses
+:param file_path: Path of the local file
+:return:
         """
         self.finished.emit(True)

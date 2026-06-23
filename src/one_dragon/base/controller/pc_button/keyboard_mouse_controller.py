@@ -16,8 +16,7 @@ class KeyboardMouseController(PcButtonController):
 
     def tap(self, key: str) -> None:
         """
-        按一次按键
-        :param key: 按键
+        :param key: 
         :return:
         """
         if pc_button_utils.is_mouse_button(key):
@@ -27,8 +26,8 @@ class KeyboardMouseController(PcButtonController):
 
     def press(self, key: str, press_time: float | None = None) -> None:
         """
-        :param key: 按键
-        :param press_time: 持续按键时间
+        :param key: 
+        :param press_time: 
         :return:
         """
         is_mouse = pc_button_utils.is_mouse_button(key)

@@ -18,10 +18,10 @@ from one_dragon.utils.i18_utils import gt
 
 
 class Smtp(PushChannel):
-    """SMTP邮件推送渠道"""
+    """SMTP"""
 
     def __init__(self):
-        """初始化SMTP邮件推送渠道"""
+        """Initialize SMTP email push channel"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="SERVER",
@@ -54,7 +54,7 @@ class Smtp(PushChannel):
                 title=gt(Lng.UI_K_260BE23099),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="将由自己发给自己",
+                placeholder=gt('Will send from self to self'),
                 required=True
             ),
             PushChannelConfigField(
@@ -62,7 +62,7 @@ class Smtp(PushChannel):
                 title=gt(Lng.UI_K_2646B813E8),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="SMTP 登录密码，也可能为特殊口令",
+                placeholder=gt('SMTP login password, may be special token'),
                 required=True
             ),
             PushChannelConfigField(
@@ -70,7 +70,7 @@ class Smtp(PushChannel):
                 title=gt(Lng.UI_K_D48C905ABE),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="可随意填写",
+                placeholder=gt('Can fill arbitrarily'),
                 required=False
             )
         ]
@@ -91,17 +91,17 @@ class Smtp(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到SMTP邮件
+        Push message via SMTP email
 
         Args:
-            config: 配置字典，包含 SERVER、SSL、STARTTLS、EMAIL、PASSWORD 和 NAME
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据
-            proxy_url: 代理地址
+            config: Configuration dictionary containing SERVER, SSL, STARTTLS, EMAIL, PASSWORD and NAME
+            title: Message title
+            content: Message content
+            image: Image data
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status, error message
         """
         try:
             # See code.
@@ -186,13 +186,13 @@ class Smtp(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证SMTP配置
+        Validate SMTP configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation passed, error message
         """
         server = config.get('SERVER', '')
         use_ssl = config.get('SSL', 'true').lower()
@@ -241,16 +241,16 @@ class Smtp(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送合并消息到SMTP邮件，使用 <hr> 分隔每条消息
+        Push merged message to SMTP email, each message separated by <hr>
 
         Args:
-            config: 配置字典
-            title: 邮件标题
-            items: 消息列表
-            proxy_url: 代理地址
+            config: Configuration dictionary
+            title: Email subject
+            items: Message list
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status, error message
         """
         try:
             ok, msg = self.validate_config(config)

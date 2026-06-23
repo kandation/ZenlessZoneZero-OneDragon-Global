@@ -19,7 +19,7 @@ class EnterHddMission(ZOperation):
                  mission_name: str,
                  predefined_team_idx: int = -1):
         """
-        需要刚进来HDD画面时使用
+        HDD
         :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_ENTER_HDD_DUNGEON))

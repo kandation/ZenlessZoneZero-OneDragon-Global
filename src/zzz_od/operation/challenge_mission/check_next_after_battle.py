@@ -19,10 +19,10 @@ class ChooseNextOrFinishAfterBattle(ZOperation):
 
     def __init__(self, ctx: ZContext, try_next: bool, is_agent_plan: bool = False) -> None:
         """
-        在战斗结束画面 尝试点击 【再来一次】 或者 【结束】
-        :param ctx: 上下文
-        :param try_next: 是否尝试点击下一次
-        :param is_agent_plan: 当前是否特训目标(代理人方案培养) 用于判断是否已达成
+        On the battle result screen, try to click [Try Again] or [End].
+        :param ctx: context
+        :param try_next: whether to attempt clicking next
+        :param is_agent_plan: whether currently is agent plan training (for determining if completed)
         """
         ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_K_308E6C59D1))
         self.try_next: bool = try_next

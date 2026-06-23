@@ -35,8 +35,6 @@ class AreaPatrol(ZOperation):
 
     def __init__(self, ctx: ZContext, plan: ChargePlanItem):
         """
-        使用快捷手册传送后
-        用这个进行挑战
         :param ctx:
         """
         ZOperation.__init__(
@@ -233,7 +231,6 @@ class AreaPatrol(ZOperation):
 
 def __debug_charge():
     """
-    测试电量识别
     @return:
     """
     ctx = ZContext()

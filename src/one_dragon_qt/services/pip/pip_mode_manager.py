@@ -15,13 +15,14 @@ from one_dragon_qt.widgets.pip_window import PipWindow
 
 
 class PipModeManager:
-    """画中画模式管理器
+    """
+    Picture-in-picture mode manager
 
-    开启后轮询游戏窗口状态：
-    - 游戏切到后台 -> 自动显示画中画 + 恢复截图
-    - 游戏切到前台 -> 自动隐藏画中画 + 暂停截图
-    - 画中画被点击 -> 游戏切到前台
-    - 画中画被右键关闭 -> 隐藏并暂停截图，下次游戏切前台后重置
+    When enabled, polls the game window state:
+    - Game switches to background -> automatically show PiP and resume capture
+    - Game switches to foreground -> automatically hide PiP and pause capture
+    - PiP is clicked -> bring game to foreground
+    - PiP is closed via right-click -> hide and pause capture, reset when game next comes to foreground
     """
 
     POLL_INTERVAL_MS: int = 200
@@ -42,7 +43,7 @@ class PipModeManager:
         return self._active
 
     def start(self) -> bool:
-        """开启画中画模式。即使游戏尚未启动也会进入轮询等待。"""
+        """Starts the picture-in-picture mode. Enters polling wait even if the game has not started yet."""
         if self._active:
             return True
 
@@ -54,7 +55,7 @@ class PipModeManager:
         return True
 
     def pause(self) -> None:
-        """暂停轮询和截图，保留资源。可通过 resume 恢复。"""
+        """Pauses polling and capture, retains resources. Can be resumed via resume."""
         self._poll_timer.stop()
         if self._worker is not None:
             self._worker.pause()
@@ -62,18 +63,18 @@ class PipModeManager:
             self._pip_window.hide()
 
     def resume(self) -> None:
-        """恢复轮询。"""
+        """Resumes polling."""
         if self._active:
             self._poll_timer.start(self.POLL_INTERVAL_MS)
 
     def stop(self) -> None:
-        """关闭画中画模式，释放所有资源。"""
+        """Stops the picture-in-picture mode, releases all resources."""
         self._active = False
         self._poll_timer.stop()
         self._release_resources()
 
     def _release_resources(self) -> None:
-        """释放截图/worker/window 资源，但不改变 _active 状态。"""
+        """Releases capture/worker/window resources without changing the _active state."""
         if self._worker is not None:
             self._worker.stop()
             if self._pip_window is not None:
@@ -91,12 +92,13 @@ class PipModeManager:
         self._controller = None
 
     def _on_poll(self) -> None:
-        """轮询游戏窗口前台状态。
+        """
+        Polls the foreground state of the game window.
 
-        三个阶段:
-        1. 等待 controller 出现（游戏未启动时）
-        2. 等待游戏窗口就绪并初始化截图控制器
-        3. 前台/后台切换逻辑
+        Three phases:
+        1. Wait for controller to appear (when game is not started)
+        2. Wait for game window to be ready and initialize capture controller
+        3. Foreground/background switching logic
         """
         try:
             self._do_poll()
@@ -154,7 +156,7 @@ class PipModeManager:
         return ctrl
 
     def _create_pip_and_worker(self) -> tuple[PipWindow | None, PipCaptureWorker | None]:
-        """创建画中画窗口和截图线程。"""
+        """Creates the picture-in-picture window and capture thread."""
         if self._screenshot_ctrl is None:
             return None, None
 
@@ -179,7 +181,7 @@ class PipModeManager:
         self._controller.game_win.active()
 
     def _on_pip_closed(self) -> None:
-        """用户右键关闭画中画窗口，暂停截图等待游戏切前台后重置。"""
+        """User right-clicks to close the picture-in-picture window, pauses screenshot and waits for the game to switch to foreground before resetting."""
         self._dismissed = True
         if self._worker is not None:
             self._worker.pause()

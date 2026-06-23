@@ -39,10 +39,10 @@ class CodeInstallCard(BaseInstallCard):
 
     def after_progress_done(self, success: bool, msg: str) -> None:
         """
-        安装结束的回调，由子类自行实现
-        :param success: 是否成功
-        :param msg: 提示信息
-        :return:
+        Callback for installation completion, implemented by subclasses
+:param success: Whether successful
+:param msg: Information message
+:return:
         """
         if success:
             self.check_and_update_display()
@@ -53,8 +53,8 @@ class CodeInstallCard(BaseInstallCard):
 
     def get_display_content(self) -> Tuple[QIcon, str]:
         """
-        获取需要显示的状态，由子类自行实现
-        :return: 显示的图标、文本
+        Get the status to display, implemented by subclasses
+:return: Icon and text to display
         """
         current_branch = self.ctx.git_service.get_current_branch()
         if current_branch is None:

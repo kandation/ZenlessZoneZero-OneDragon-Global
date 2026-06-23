@@ -77,16 +77,16 @@ class ScreenArea:
     @property
     def is_text_area(self) -> bool:
         """
-        是否文本区域
-        :return:
+        Whether it is a text area
+:return:
         """
         return len(self.text) > 0
 
     @property
     def is_template_area(self) -> bool:
         """
-        是否模板区域
-        :return:
+        Whether it is a template area
+:return:
         """
         return len(self.template_id) > 0
 

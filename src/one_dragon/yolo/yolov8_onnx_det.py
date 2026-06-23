@@ -26,13 +26,13 @@ class Yolov8Detector(OnnxModelLoader):
                  keep_result_seconds: float = 2
                  ):
         """
-        yolov8 detect 导出 onnx 后使用
-        参考自 https://github.com/ibaiGorordo/ONNX-YOLOv8-Object-Detection
-        :param model_name: 模型名称 在根目录下会有一个以模型名称创建的子文件夹
-        :param backup_model_name: 备用模型名称 通常是上一个版本的模型 在新版本模型无法下载时兜底使用
-        :param model_parent_dir_path: 放置所有模型的根目录
-        :param gpu: 是否启用GPU运算
-        :param keep_result_seconds: 保留多长时间的识别结果
+        yolov8 detect  onnx 
+         https://github.com/ibaiGorordo/ONNX-YOLOv8-Object-Detection
+        :param model_name:  
+        :param backup_model_name:   
+        :param model_parent_dir_path: 
+        :param gpu: GPU
+        :param keep_result_seconds:
         """
         OnnxModelLoader.__init__(
             self,
@@ -65,18 +65,16 @@ class Yolov8Detector(OnnxModelLoader):
         category_list: Optional[List[str]] = None,
     ) -> DetectFrameResult:
         """
-        对图片进行识别
-
         Args:
-            image: 图片 [h, w, c] rgb通道
-            conf: 置信度阈值
-            iou: iou阈值
-            run_time: 识别时间
-            label_list: 限定识别的标签
-            category_list: 限定识别的标签分类
+            image:  [h, w, c] rgb
+            conf: 
+            iou: iou
+            run_time: 
+            label_list: 
+            category_list: 
 
         Returns:
-            DetectFrameResult: 识别结果
+            DetectFrameResult:
         """
         t1 = time.time()
         context = DetectContext(image, run_time)
@@ -108,7 +106,7 @@ class Yolov8Detector(OnnxModelLoader):
 
     def prepare_input(self, context: DetectContext) -> np.ndarray:
         """
-        推理前的预处理
+        Preprocessing before inference
         """
         input_tensor, scale_height, scale_width = onnx_utils.scale_input_image_u(context.img, self.onnx_input_width, self.onnx_input_height)
         context.scale_height = scale_height
@@ -117,18 +115,17 @@ class Yolov8Detector(OnnxModelLoader):
 
     def inference(self, input_tensor: np.ndarray):
         """
-        图片输入到模型中进行推理
-        :param input_tensor: 输入模型的图片 RGB通道
-        :return: onnx模型推理得到的结果
+        :param input_tensor:  RGB
+        :return: onnx
         """
         outputs = self.run_session(self.output_names, {self.input_names[0]: input_tensor})
         return outputs
 
     def process_output(self, output, context: DetectContext) -> List[DetectObjectResult]:
         """
-        :param output: 推理结果
-        :param context: 上下文
-        :return: 最终得到的识别结果
+        :param output: 
+        :param context: 
+        :return:
         """
         predictions = np.squeeze(output[0]).T
 
@@ -182,10 +179,9 @@ class Yolov8Detector(OnnxModelLoader):
 
     def record_result(self, context: DetectContext, results: List[DetectObjectResult]) -> DetectFrameResult:
         """
-        记录本帧识别结果
-        :param context: 识别上下文
-        :param results: 识别结果
-        :return: 组合结果
+        :param context: 
+        :param results: 
+        :return:
         """
         new_frame = DetectFrameResult(
             raw_image=context.img,
@@ -277,7 +273,6 @@ class Yolov8Detector(OnnxModelLoader):
 
     def _load_detect_classes(self, model_dir_path: str):
         """
-        加载分类
         :param model_dir_path: model_dir_path: str
         :return:
         """

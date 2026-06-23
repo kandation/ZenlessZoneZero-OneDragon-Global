@@ -30,7 +30,7 @@ class PcGameWindow:
 
     def init_win(self) -> None:
         """
-        初始化窗口
+        Initialize window.
         :return:
         """
         if self.win_title is None:
@@ -48,8 +48,7 @@ class PcGameWindow:
 
     def update_win_title(self, new_title: str) -> None:
         """
-        更新窗口标题并清除缓存的窗口句柄
-        :param new_title: 新的窗口标题
+        :param new_title:
         """
         if self.win_title != new_title:
             self.win_title = new_title
@@ -70,7 +69,7 @@ class PcGameWindow:
         return self._hWnd
 
     def _reset_cached_window(self) -> None:
-        """清空缓存窗口对象与句柄，触发后续重新查找窗口。"""
+        """Clear cached window object and handle, triggering subsequent window search."""
         self._win = None
         self._hWnd = None
 
@@ -87,7 +86,7 @@ class PcGameWindow:
     @property
     def is_win_valid(self) -> bool:
         """
-        当前窗口是否正常
+        Whether the current window is valid.
         :return:
         """
         win = self.get_win()
@@ -97,7 +96,7 @@ class PcGameWindow:
     @property
     def is_win_active(self) -> bool:
         """
-        是否当前激活的窗口
+        Whether the current window is active.
         :return:
         """
         win = self.get_win()
@@ -106,7 +105,7 @@ class PcGameWindow:
     @property
     def is_win_scale(self) -> bool:
         """
-        当前窗口是否缩放
+        Whether the current window is scaled.
         :return:
         """
         win_rect = self.win_rect
@@ -117,8 +116,8 @@ class PcGameWindow:
 
     def active(self) -> bool:
         """
-        显示并激活当前窗口
-        :return:
+        Show and activate the current window
+:return:
         """
         win = self.get_win()
         if win is None:
@@ -156,9 +155,8 @@ class PcGameWindow:
     @property
     def win_rect(self) -> Rect | None:
         """
-        获取游戏窗口在桌面上面的位置
-        Win32Window 里是整个window的信息 参考源码获取里面client部分的
-        :return: 游戏窗口信息
+        Win32Window window client
+        :return:
         """
         win = self.get_win()
         hwnd = self.get_hwnd()
@@ -195,9 +193,8 @@ class PcGameWindow:
 
     def get_scaled_game_pos(self, game_pos: Point) -> Point | None:
         """
-        获取当前分辨率下游戏窗口里的坐标
-        :param game_pos: 默认分辨率下的游戏窗口里的坐标
-        :return: 当前分辨率下的游戏窗口里坐标
+        :param game_pos: 
+        :return:
         """
         win = self.get_win()
         rect = self.win_rect
@@ -210,10 +207,9 @@ class PcGameWindow:
 
     def is_valid_game_pos(self, s_pos: Point, rect: Rect = None) -> bool:
         """
-        判断游戏中坐标是否在游戏窗口内
-        :param s_pos: 游戏中坐标 已经缩放
-        :param rect: 窗口位置信息
-        :return: 是否在游戏窗口内
+        :param s_pos:  
+        :param rect: 
+        :return:
         """
         if rect is None:
             rect = self.standard_game_rect
@@ -221,9 +217,8 @@ class PcGameWindow:
 
     def game2win_pos(self, game_pos: Point) -> Point | None:
         """
-        获取在屏幕中的坐标
-        :param game_pos: 默认分辨率下的游戏窗口里的坐标
-        :return: 当前分辨率下的屏幕中的坐标
+        :param game_pos: 
+        :return:
         """
         rect = self.win_rect
         if rect is None:

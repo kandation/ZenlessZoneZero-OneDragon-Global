@@ -92,7 +92,7 @@ class ZContext(OneDragonContext):
                 del self.__dict__[prop]
 
     def _get_win_title(self) -> str:
-        """获取当前配置对应的窗口标题"""
+        """Get the window title for the current configuration"""
         if self.game_account_config.use_custom_win_title:
             return self.game_account_config.custom_win_title
         from one_dragon.base.config.game_account_config import GameRegionEnum
@@ -104,7 +104,7 @@ class ZContext(OneDragonContext):
 
     def on_switch_instance(self) -> None:
         """
-        切换实例后更新 controller 的窗口标题
+        controller
         """
         if self.controller is not None:
             new_win_title = self._get_win_title()
@@ -135,7 +135,7 @@ class ZContext(OneDragonContext):
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        Operations after app shutdown: close all possible resource operations
         """
         if hasattr(self, 'telemetry') and self.telemetry:
             self.telemetry.shutdown()

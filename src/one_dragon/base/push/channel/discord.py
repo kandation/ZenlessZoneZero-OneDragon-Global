@@ -1,7 +1,7 @@
 """
-Discord 机器人推送渠道
+Discord Bot Push Channel
 
-提供通过 Discord 机器人发送文本和图片消息的功能，支持私聊推送。
+Provides functions to send text and image messages via Discord bot, supporting private chat push.
 """
 
 import json
@@ -18,17 +18,17 @@ from one_dragon.utils.i18_utils import gt
 
 
 class Discord(PushChannel):
-    """Discord 机器人推送渠道实现类"""
+    """Implementation class for Discord bot push channel"""
 
     def __init__(self) -> None:
-        """初始化 Discord 推送渠道配置"""
+        """Initialize Discord push channel configuration"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="API_HOST",
                 title=gt(Lng.UI_K_98C186F81A),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="Discord API 地址 (默认使用官方地址)",
+                placeholder=gt('Discord API URL (default uses official URL)'),
                 required=True,
                 default='https://discord.com/api/v9',
             ),
@@ -37,7 +37,7 @@ class Discord(PushChannel):
                 title=gt(Lng.UI_K_7A4BCFD71A),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 Discord 机器人的 Token",
+                placeholder=gt('Enter Discord bot token'),
                 required=True
             ),
             PushChannelConfigField(
@@ -45,7 +45,7 @@ class Discord(PushChannel):
                 title=gt(Lng.UI_K_E53376FA06),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入要接收私信的用户 ID",
+                placeholder=gt('Enter user ID for private message recipient'),
                 required=True
             ),
         ]
@@ -66,17 +66,17 @@ class Discord(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 Discord 机器人
+        Push message to Discord bot
 
         Args:
-            config: 配置字典，包含 BOT_TOKEN、USER_ID、API_HOST
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（可选）
-            proxy_url: 代理地址
+            config: Configuration dictionary, containing BOT_TOKEN, USER_ID, API_HOST
+            title: Message title
+            content: Message content
+            image: Image data (optional)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether successful, error message
         """
         try:
             bot_token = config.get('BOT_TOKEN', '')
@@ -146,13 +146,13 @@ class Discord(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 Discord 配置
+        Validate Discord configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         bot_token = config.get('BOT_TOKEN', '')
         user_id = config.get('USER_ID', '')

@@ -2,28 +2,28 @@ class AtomicOp:
 
     def __init__(self, op_name: str, async_op: bool = False):
         """
-        一个原子指令，没有任何判断，执行后上抛事件
-        :param op_name: 指令名称
-        :param async_op: 是否一个异步操作。
+        An atomic instruction, no judgment, emits an event after execution.
+        :param op_name: instruction name
+        :param async_op: whether it is an asynchronous operation.
         """
         self.op_name: str = op_name
         self.async_op: bool = async_op
 
     def execute(self):
         """
-        执行指令 必要时上抛状态事件
+        Execute command, raise state event if necessary
         """
         pass
 
     def dispose(self) -> None:
         """
-        销毁时 解除事件监听
+        Dispose: remove event listeners.
         :return:
         """
         pass
 
     def stop(self) -> None:
         """
-        停止运行
+        Stop running
         """
         pass

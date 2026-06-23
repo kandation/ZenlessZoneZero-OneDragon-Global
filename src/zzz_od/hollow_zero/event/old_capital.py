@@ -11,7 +11,6 @@ class OldCapital(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        在旧都失物的画面了 选择返回
         :param ctx:
         """
         event_name = HollowZeroSpecialEvent.OLD_CAPITAL.value.event_name

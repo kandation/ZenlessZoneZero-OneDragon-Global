@@ -24,26 +24,22 @@ class ApplicationGroupManager:
 
     def get_group_list(self, instance_idx: int) -> list[str]:
         """
-        获取账号下的分组列表
-
         Args:
-            instance_idx: 账号实例下标
+            instance_idx: 
 
         Returns:
-            list[str]: 分组ID列表
+            list[str]: ID
         """
         return [DEFAULT_GROUP_ID]
 
     def get_group_config(self, instance_idx: int, group_id: str) -> Optional[ApplicationGroupConfig]:
         """
-        获取分组配置
-
         Args:
-            instance_idx: 账号实例下标
-            group_id: 分组ID
+            instance_idx: 
+            group_id: ID
 
         Returns:
-            ApplicationGroupConfig: 分组配置
+            ApplicationGroupConfig:
         """
         key = f'{instance_idx}_{group_id}'
         if key in self._config_cache:
@@ -64,25 +60,21 @@ class ApplicationGroupManager:
         """
         -
         Args:
-            app_id_list: 包含的应用ID列表
+            app_id_list: ID
         """
         self._default_app_id_list = app_id_list
 
     def get_one_dragon_group_config(self, instance_idx: int) -> ApplicationGroupConfig:
         """
-        获取默认应用组的配置
-
         Args:
-            instance_idx: 账号实例下标
+            instance_idx:
         """
         return self.get_group_config(instance_idx=instance_idx, group_id=DEFAULT_GROUP_ID)
 
     def _init_one_dragon_group_config(self, instance_idx: int) -> ApplicationGroupConfig:
         """
-        获取默认应用组的配置
-
         Args:
-            instance_idx: 账号实例下标
+            instance_idx:
         """
         config = ApplicationGroupConfig(instance_idx=instance_idx, group_id=DEFAULT_GROUP_ID)
         need_migration = not config.is_file_exists
@@ -100,8 +92,9 @@ class ApplicationGroupManager:
         return config
 
     def clear_config_cache(self) -> None:
-        """清除配置缓存
+        """
+        Clear the configuration cache
 
-        在刷新应用注册时调用，使配置重新加载。
+        Called when refreshing application registration to force configuration reload.
         """
         self._config_cache.clear()

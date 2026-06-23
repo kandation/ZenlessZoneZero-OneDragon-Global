@@ -27,7 +27,7 @@ class WitheredDomainRunRecord(AppRunRecord):
     @property
     def run_status_under_now(self):
         """
-        基于当前时间显示的运行状态
+        Run status based on current time display
         :return:
         """
         current_dt = self.get_current_dt()
@@ -47,7 +47,7 @@ class WitheredDomainRunRecord(AppRunRecord):
 
     def check_and_update_status(self) -> None:
         """
-        判断并更新状态
+        Check and update status
         """
         current_dt = self.get_current_dt()
         if os_utils.get_sunday_dt(self.dt) != os_utils.get_sunday_dt(current_dt):  # See code.
@@ -89,21 +89,20 @@ class WitheredDomainRunRecord(AppRunRecord):
 
     def add_times(self) -> None:
         """
-        增加通关次数
+        Increment completion count
         :return:
         """
         self.weekly_run_times = self.weekly_run_times + 1
 
     def add_daily_times(self) -> None:
         """
-        增加一次每日进入次数
         @return:
         """
         self.daily_run_times = self.daily_run_times + 1
 
     def is_finished_by_times(self) -> bool:
         """
-        从运行次数看 是否已经完成了
+        Check if completed based on run count
         :return:
         """
         return (self.weekly_run_times >= self.config.weekly_plan_times
@@ -111,14 +110,14 @@ class WitheredDomainRunRecord(AppRunRecord):
 
     def is_finished_by_weekly_times(self) -> bool:
         """
-        从每周运行次数看 是否已经完成了
+        Check if completed based on weekly run count
         :return:
         """
         return self.weekly_run_times >= self.config.weekly_plan_times
 
     def is_finished_by_day(self) -> bool:
         """
-        按天的角度看是否已经完成
+        Check if finished from a daily perspective
         """
         if self.is_finished_by_week():
             return True
@@ -126,7 +125,7 @@ class WitheredDomainRunRecord(AppRunRecord):
 
     def is_finished_by_week(self) -> bool:
         """
-        按周的角度看是否已经完成
+        Check if finished from a weekly perspective
         """
         if self.weekly_run_times < self.config.weekly_plan_times:
             # See code.
@@ -157,8 +156,6 @@ class WitheredDomainRunRecord(AppRunRecord):
     @period_reward_complete.setter
     def period_reward_complete(self, new_value: bool) -> None:
         """
-        在精英怪战斗结束后提示周期奖励满
-        或者通关后 没有显示丁尼奖励
         @param new_value:
         @return:
         """

@@ -15,7 +15,7 @@ from one_dragon.i18n import Lng
 
 
 class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
-    """可动态增删的键值对设置卡片"""
+    """Key-value pair setting card with dynamic add/remove"""
 
     value_changed = Signal(str)
 
@@ -60,7 +60,7 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
         self._add_row(emit_signal=False)
 
     def _add_row(self, key="", value="", emit_signal=True):
-        """添加一行键值对输入"""
+        """Add a row of key-value input"""
         row_widget = QWidget(self)
         row_layout = QHBoxLayout(row_widget)
         row_layout.setContentsMargins(0, 0, 0, 0)
@@ -93,7 +93,7 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
         self._update_all_remove_buttons()
 
     def _remove_row(self, row_widget: QWidget):
-        """移除指定行"""
+        """Remove the specified row"""
         if self.kv_layout.count() <= 1:
             return
 
@@ -104,14 +104,14 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
         self._update_all_remove_buttons()
 
     def _clear_rows(self):
-        """清空所有行"""
+        """Clear all rows"""
         while self.kv_layout.count():
             child = self.kv_layout.takeAt(0)
             if child.widget():
                 child.widget().deleteLater()
 
     def _update_height(self):
-        """根据内容更新卡片高度"""
+        """Update card height based on content"""
         # See code.
         min_height = 100  # See code.
         content_height = self.kv_layout.count() * 40 + 80  # 40px，
@@ -119,7 +119,7 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
         self.setFixedHeight(new_height)
 
     def _update_all_remove_buttons(self):
-        """更新所有删除按钮状态"""
+        """Update all delete button states"""
         should_enable = self.kv_layout.count() > 1
         for i in range(self.kv_layout.count()):
             row_widget = self.kv_layout.itemAt(i).widget()
@@ -129,7 +129,7 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
                     remove_btn.setEnabled(should_enable)
 
     def _block_signals(self, value: bool):
-        """断开所有输入框的信号连接"""
+        """Disconnect all input box signal connections"""
         for i in range(self.kv_layout.count()):
             row_widget = self.kv_layout.itemAt(i).widget()
             if row_widget:
@@ -146,7 +146,7 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
         self.value_changed.emit(val)
 
     def getValue(self) -> str:
-        """获取所有键值对，返回 JSON 格式的字符串"""
+        """Get all key-value pairs, return a string in JSON format."""
         kv_dict = {}
         for i in range(self.kv_layout.count()):
             row_widget = self.kv_layout.itemAt(i).widget()
@@ -160,7 +160,7 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
         return json.dumps(kv_dict, ensure_ascii=False)
 
     def setValue(self, value: str, emit_signal: bool = True):
-        """从 JSON 字符串设置键值对"""
+        """Set key-value pairs from a JSON string."""
         if not emit_signal:
             self._block_signals(True)
 

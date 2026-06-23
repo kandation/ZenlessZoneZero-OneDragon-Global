@@ -18,7 +18,7 @@ if not _SRC_DIR.is_dir():
 
 
 class ZLauncher(RuntimeLauncher):
-    """绝区零启动器"""
+    """Zenless Zone Zero Launcher"""
 
     def __init__(self) -> None:
         RuntimeLauncher.__init__(self, "绝区零 一条龙 启动器", __version__)

@@ -36,7 +36,6 @@ class LostVoidRunRecord(AppRunRecord):
 
     def add_complete_times(self) -> None:
         """
-        每周和每天都增加一次完成次数
         @return:
         """
         self.daily_run_times += 1
@@ -45,49 +44,49 @@ class LostVoidRunRecord(AppRunRecord):
     @property
     def bounty_commission_complete(self) -> bool:
         """
-        是否已经刷满悬赏委托
+        Whether bounty commission is maxed out
         """
         return self.get('bounty_commission_complete', False)
 
     @bounty_commission_complete.setter
     def bounty_commission_complete(self, new_value: bool) -> None:
         """
-        是否已经刷满悬赏委托
+        Whether bounty commission is maxed out
         """
         self.update('bounty_commission_complete', new_value)
 
     @property
     def eval_point_complete(self) -> bool:
         """
-        是否已经刷满业绩点
+        Whether eval points are maxed out
         """
         return self.get('eval_point_complete', False)
 
     @eval_point_complete.setter
     def eval_point_complete(self, new_value: bool) -> None:
         """
-        是否已经刷满业绩点
+        Whether eval points are maxed out
         """
         self.update('eval_point_complete', new_value)
 
     @property
     def period_reward_complete(self) -> bool:
         """
-        是否已经刷满周期奖励
+        Whether period rewards are maxed out
         """
         return self.get('period_reward_complete', False)
 
     @period_reward_complete.setter
     def period_reward_complete(self, new_value: bool) -> None:
         """
-        是否已经刷满周期奖励
+        Whether period rewards are maxed out
         """
         self.update('period_reward_complete', new_value)
 
     @property
     def is_finished_by_week(self) -> bool:
         """
-        按周的角度看是否已经完成
+        Check if finished from a weekly perspective
         """
         if self.config.extra_task == LostVoidTaskEnum.BOUNTY_COMMISSION.value.value:
             # 8000
@@ -105,7 +104,7 @@ class LostVoidRunRecord(AppRunRecord):
     @property
     def is_finished_by_day(self) -> bool:
         """
-        按天的角度看是否已经完成
+        Check if finished from a daily perspective
         """
         if self.is_finished_by_week:
             return True
@@ -115,7 +114,7 @@ class LostVoidRunRecord(AppRunRecord):
     @property
     def run_status_under_now(self):
         """
-        基于当前时间显示的运行状态
+        Run status based on current time display
         :return:
         """
         current_dt = self.get_current_dt()
@@ -135,7 +134,7 @@ class LostVoidRunRecord(AppRunRecord):
 
     def check_and_update_status(self) -> None:
         """
-        判断并更新状态
+        Check and update status
         """
         current_dt = self.get_current_dt()
         if os_utils.get_sunday_dt(self.dt) != os_utils.get_sunday_dt(current_dt):  # See code.
@@ -164,7 +163,7 @@ class LostVoidRunRecord(AppRunRecord):
     @property
     def complete_task_force_with_up(self) -> bool:
         """
-        是否使用了UP代理人完成特遣调查
+        UP
         :return:
         """
         return self.get('complete_task_force_with_up', False)

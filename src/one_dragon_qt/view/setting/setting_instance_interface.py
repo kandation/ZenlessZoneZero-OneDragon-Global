@@ -94,7 +94,7 @@ class InstanceSettingCard(MultiPushSettingCard):
 
     def update_title(self) -> None:
         """
-        更新显示文本
+        Update display text
         """
         title = f"{self.instance.idx:02d}"
         if self.instance.active:
@@ -120,7 +120,7 @@ class InstanceSettingCard(MultiPushSettingCard):
 
     def check_active(self, active_idx: int) -> None:
         """
-        检查是否现在启用的 更新显示
+        Check if currently enabled and update display
         :return:
         """
         active = active_idx == self.instance.idx
@@ -212,7 +212,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
 
     def get_content_widget(self) -> QWidget:
         """
-        子界面内的内容组件 由子类实现
+        Content widget inside the sub-interface, to be implemented by subclasses
         :return:
         """
         self.content_widget = Column()
@@ -226,7 +226,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
 
     def _init_content_widget(self) -> None:
         """
-        重新初始化显示
+        Reinitialize the display
         :return:
         """
         self.instance_card_list = []
@@ -243,7 +243,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
 
     def _refresh_content_widget(self) -> None:
         """
-        重新初始化显示并同步当前账号配置
+        Reinitialize the display and sync current account configuration
         :return:
         """
         self._init_content_widget()
@@ -325,14 +325,14 @@ class SettingInstanceInterface(VerticalScrollInterface):
         self.game_account_opt = TextSettingCard(
             icon=FluentIcon.PEOPLE,
             title=gt(Lng.UI_ACCOUNT),
-            input_placeholder="所有信息都明文保存在本地",
+            input_placeholder=gt('All information is stored locally in plain text'),
         )
         instance_settings_group.addSettingCard(self.game_account_opt)
 
         self.game_password_opt = TextSettingCard(
             icon=FluentIcon.EXPRESSIVE_INPUT_ENTRY,
             title=gt(Lng.UI_PASSWORD),
-            input_placeholder="请自行妥善管理",
+            input_placeholder=gt('Please manage it properly yourself'),
             is_password=True,
         )
         instance_settings_group.addSettingCard(self.game_password_opt)
@@ -345,7 +345,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
             icon=FluentIcon.PEOPLE,
             title=gt(Lng.UI_K_C58F84CCCE),
             content=gt(Lng.UI_K_E8D5A05F68),
-            input_placeholder="填写游戏中切换B服账号时显示的用户名",
+            input_placeholder=gt('Fill in the username displayed when switching BiliBili accounts in-game'),
         )
         instance_settings_group.addSettingCard(self.bilibili_account_name)
 

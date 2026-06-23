@@ -21,10 +21,11 @@ class GamepadTypeEnum(Enum):
 
 
 class GamepadActionEnum(Enum):
-    """后台模式下用手柄按键替代点击的逻辑动作。
+    """
+    Logical action that replaces clicking with gamepad keys in background mode.
 
-    value 是 ConfigItem(显示名, 存储值)。
-    screen 区域的 gamepad_key 引用存储值。
+    value is ConfigItem(display_name, stored_value).
+    The gamepad_key in the screen area references the stored value.
     """
 
     MENU = ConfigItem(Lng.UI_K_4CCBDC5301, 'menu')
@@ -35,7 +36,7 @@ class GamepadActionEnum(Enum):
 
 
 class GameKeyAction(Enum):
-    """游戏按键动作"""
+    """Game key action"""
 
     INTERACT = ConfigItem(Lng.OP_INTERACT, 'interact')
     NORMAL_ATTACK = ConfigItem(Lng.UI_NORMAL_ATTACK, 'normal_attack')
@@ -129,7 +130,7 @@ _ACTION_KEY_DEFAULTS: dict[str, dict[str, list[str]]] = {
 
 
 def _with_key_properties(cls):
-    """根据 _KEY_DEFAULTS 和 _ACTION_KEY_DEFAULTS 动态生成按键 property"""
+    """_KEY_DEFAULTS  _ACTION_KEY_DEFAULTS  property"""
 
     def _create_getter(name: str, default_value: str):
         def getter(self) -> str:
@@ -184,7 +185,7 @@ class GameConfig(BasicGameConfig):
         self._migrate_legacy_gamepad_keys()
 
     def _migrate_legacy_keys(self) -> None:
-        """迁移旧键名到新键名。"""
+        """Migrate legacy key names to new key names."""
         _RENAMES = {'gamepad_type': 'control_method'}
         for old_key, new_key in _RENAMES.items():
             old_val = self.get(old_key)
@@ -193,7 +194,7 @@ class GameConfig(BasicGameConfig):
                 self.update(old_key, None)
 
     def _migrate_legacy_gamepad_keys(self) -> None:
-        """初始化时一次性迁移所有旧数字格式的手柄按键配置。"""
+        """Migrate all legacy numeric format gamepad key configurations at once during initialization."""
         for prefix in ('xbox_key', 'ds4_key'):
             for action in GameKeyAction:
                 prop = f'{prefix}_{action.value.value}'
@@ -248,7 +249,7 @@ class GameConfig(BasicGameConfig):
 
     @property
     def mouse_flash_duration(self) -> float:
-        """后台模式闪切键鼠模式时每步等待时长（秒）"""
+        """Wait time per step (seconds) when switching between background mode and keyboard/mouse mode."""
         return self.get('mouse_flash_duration', 0.05)
 
     @mouse_flash_duration.setter
@@ -256,13 +257,14 @@ class GameConfig(BasicGameConfig):
         self.update('mouse_flash_duration', new_value)
 
     def get_action_keys(self, control_method: str) -> dict[str, str]:
-        """获取指定控制方式的所有按键映射。
+        """
+        Get key mappings for the specified control method.
 
         Args:
-            control_method: ControlMethodEnum 的值，如 'keyboard' / 'xbox' / 'ds4'。
+            control_method: ControlMethodEnum value, e.g. 'keyboard' / 'xbox' / 'ds4'.
 
         Returns:
-            {action_name: key_value}，如 {'dodge': 'shift', 'interact': 'f', ...}
+            {action_name: key_value}, e.g. {'dodge': 'shift', 'interact': 'f', ...}
         """
         prefix = 'key' if control_method == 'keyboard' else f'{control_method}_key'
         return {
@@ -271,11 +273,12 @@ class GameConfig(BasicGameConfig):
         }
 
     def get_gamepad_action_keys(self, gamepad_type: str | None = None) -> dict[str, list[str]]:
-        """获取指定手柄类型的后台模式动作 → 实际按键映射。
+        """
+        Get background mode action to actual key mapping for the specified gamepad type.
 
         Args:
-            gamepad_type: GamepadTypeEnum 的值，如 'xbox' / 'ds4'。
-                          为 None 时使用当前配置的 background_gamepad_type。
+            gamepad_type: GamepadTypeEnum value, e.g. 'xbox' / 'ds4'.
+                          If None, use the current configured background_gamepad_type.
 
         Returns:
             {action_name: [key, ...]}
@@ -303,7 +306,7 @@ class GameConfig(BasicGameConfig):
 
     @property
     def turn_dx(self) -> float:
-        """转向时 每度所需要移动的像素距离。"""
+        """Pixel distance to move per degree when turning."""
         return self.get('turn_dx', -5.5)  # （X）3
 
     @turn_dx.setter
@@ -312,7 +315,7 @@ class GameConfig(BasicGameConfig):
 
     @property
     def gamepad_turn_speed(self) -> float:
-        """后台手柄模式下，右摇杆满偏转对应的 每秒等效鼠标像素距离。"""
+        """Equivalent mouse pixel distance per second when right stick is fully deflected in background gamepad mode."""
         return self.get('gamepad_turn_speed', 1000)
 
     @gamepad_turn_speed.setter

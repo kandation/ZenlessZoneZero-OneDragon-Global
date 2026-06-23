@@ -7,12 +7,12 @@ from cv2.typing import MatLike
 
 def scale_input_image_u(image: MatLike, onnx_input_width: int, onnx_input_height: int) -> Tuple[np.ndarray, int, int]:
     """
-    按照 ultralytics 的方式，将图片缩放至模型使用的大小
-    参考 https://github.com/orgs/ultralytics/discussions/6994?sort=new#discussioncomment-8382661
-    :param image: 输入的图片 RBG通道
-    :param onnx_input_width: 模型需要的图片宽度
-    :param onnx_input_height: 模型需要的图片高度
-    :return: 缩放后的图片 RGB通道
+    Scale the input image to the model's required dimensions using Ultralytics method.
+    Reference: https://github.com/orgs/ultralytics/discussions/6994?sort=new#discussioncomment-8382661
+    :param image: Input image in RGB channels.
+    :param onnx_input_width: Required width for the ONNX model.
+    :param onnx_input_height: Required height for the ONNX model.
+    :return: Scaled image in RGB channels.
     """
     img_height, img_width = image.shape[:2]
 

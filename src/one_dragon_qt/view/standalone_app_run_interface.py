@@ -26,11 +26,12 @@ from one_dragon.i18n import Lng
 
 
 class StandaloneRunInterface(SplitAppRunInterface):
-    """独立应用运行界面基类
+    """
+    Standalone application run interface base class
 
-    左侧为用户手动添加的应用卡片列表，
-    右侧为标准的运行/停止/日志控件。
-    选中某个应用后，点击"开始"即运行该应用。
+    Left side: a list of application cards added manually by the user.
+    Right side: standard run/stop/log controls.
+    After selecting an application, clicking "Start" runs that application.
     """
 
     def __init__(self, ctx: OneDragonContext,
@@ -94,7 +95,7 @@ class StandaloneRunInterface(SplitAppRunInterface):
     # ──  ──
 
     def _get_all_apps(self) -> dict[str, str]:
-        """获取所有已注册的默认组应用 {app_id: app_name}"""
+        """{app_id: app_name}"""
         result: dict[str, str] = {}
         for app_id in self.ctx.run_context.default_group_apps:
             name = self.ctx.run_context.get_application_name(app_id)
@@ -102,7 +103,7 @@ class StandaloneRunInterface(SplitAppRunInterface):
         return result
 
     def _refresh_app_list(self) -> None:
-        """刷新应用列表"""
+        """Refresh the application list"""
         all_apps = self._get_all_apps()
         config = self.ctx.standalone_app_config
 
@@ -166,14 +167,14 @@ class StandaloneRunInterface(SplitAppRunInterface):
         )
 
     def _find_setting_btn(self, app_id: str) -> QWidget | None:
-        """找到对应 app_id 的卡片上的设置按钮"""
+        """Find the settings button on the card corresponding to the app_id."""
         for card in self.app_list_widget._cards:
             if card.app_id == app_id:
                 return card.setting_btn
         return None
 
     def _update_setting_btn_visibility(self) -> None:
-        """根据 app_setting_manager 的注册信息，显示或隐藏卡片的设置按钮"""
+        """Show or hide the card's setting button based on the registration info of app_setting_manager."""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
@@ -183,7 +184,7 @@ class StandaloneRunInterface(SplitAppRunInterface):
 
 
 class AddAppDialog(MessageBoxBase):
-    """添加应用对话框"""
+    """Add application dialog"""
 
     def __init__(self, available_apps: dict[str, str], parent: QWidget):
         super().__init__(parent=parent)

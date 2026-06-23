@@ -60,9 +60,9 @@ class PcControllerBase(ControllerBase):
 
     def init_game_win(self) -> bool:
         """
-        初始化游戏窗口相关内容
+        Initialize game window related content.
         Returns:
-            是否初始化成功
+            Whether initialization was successful
         """
         self.game_win.init_win()
         if self.is_game_window_ready:
@@ -81,24 +81,25 @@ class PcControllerBase(ControllerBase):
 
     def cleanup_after_app_shutdown(self) -> None:
         """
-        清理资源
+        Clean up resources
         """
         self.btn_controller.reset()
         self.screenshot_controller.cleanup()
 
     def active_window(self) -> None:
         """
-        前置窗口
+        Bring window to foreground
         """
         self.game_win.init_win()
         if not self.background_mode:
             self.game_win.active()
 
     def set_window_title(self, new_title: str) -> None:
-        """设置窗口标题。
+        """
+        Set the window title.
 
         Args:
-            new_title: 新的窗口标题
+            new_title: New window title
         """
         self.game_win.update_win_title(new_title)
 
@@ -120,26 +121,26 @@ class PcControllerBase(ControllerBase):
         self.btn_controller = self.keyboard_controller
 
     def btn_tap(self, key: str) -> None:
-        """按键（tap）。后台模式下先发 WM_ACTIVATE 再确保手柄输入模式。"""
+        """Key tap. In background mode, send WM_ACTIVATE first, then ensure gamepad input mode."""
         if self.background_mode:
             self._send_activate()
             self._ensure_gamepad_mode()
         self.btn_controller.tap(key)
 
     def btn_press(self, key: str, press_time: float | None = None) -> None:
-        """按住键。后台模式下先发 WM_ACTIVATE 再确保手柄输入模式。"""
+        """Press and hold a key. In background mode, send WM_ACTIVATE first, then ensure gamepad input mode."""
         if self.background_mode:
             self._send_activate()
             self._ensure_gamepad_mode()
         self.btn_controller.press(key, press_time)
 
     def btn_release(self, key: str) -> None:
-        """释放键。"""
+        """Release a key."""
         self.btn_controller.release(key)
 
     @property
     def is_game_window_ready(self) -> bool:
-        """游戏窗口是否已经准备好了。"""
+        """Whether the game window is ready."""
         return self.game_win.is_win_valid
 
     def close_game(self) -> None:
@@ -163,9 +164,9 @@ class PcControllerBase(ControllerBase):
 
     def enable_foreground_mode(self) -> None:
         """
-        启用前台模式 (默认):
-        - 鼠标点击 → pyautogui
-        - 按键操作 → 键盘 (pynput)
+        ():
+        -  → pyautogui
+        -  →  (pynput)
         """
         self.background_mode = False
         self._game_input_mode = 'keyboard_mouse'
@@ -174,14 +175,14 @@ class PcControllerBase(ControllerBase):
 
     def enable_background_mode(self, gamepad_type: str = 'xbox') -> None:
         """
-        启用后台模式:
-        - 鼠标点击 → PostMessage (WM_ACTIVATE + PostMessage)
-        - 按键操作 → 虚拟手柄 (vgamepad)
-        - gamepad_key 场景 → 手柄按键替代
-        需要先安装 ViGEmBus 驱动和 vgamepad 包。
+        Enable background mode:
+        - Mouse click → PostMessage (WM_ACTIVATE + PostMessage)
+        - Key operations → virtual gamepad (vgamepad)
+        - gamepad_key scenario → gamepad button replacement
+        Requires prior installation of ViGEmBus driver and vgamepad package.
 
         Args:
-            gamepad_type: 'xbox' 或 'ds4'
+            gamepad_type: 'xbox' or 'ds4'
         """
         if not pc_button_utils.is_vgamepad_installed():
             log.error(*log_nt('Failed to enable background mode: vgamepad/ViGEmBus not detected'))
@@ -199,10 +200,11 @@ class PcControllerBase(ControllerBase):
             log.info(*log_nt('Enabled background mode: PostMessage click + Xbox controller'))
 
     def _ensure_mouse_mode(self) -> bool:
-        """确保游戏处于键鼠输入模式。
+        """
+        Ensure the game is in keyboard-mouse input mode.
 
-        游戏使用 Raw Input 检测设备类型，只有窗口在前台时才处理鼠标输入。
-        因此需要极短暂地将游戏窗口切到前台、发送鼠标移动、再切回。
+        The game uses Raw Input to detect device type, and only handles mouse input when the window is in the foreground.
+        Therefore, it is necessary to briefly bring the game window to the foreground, send a mouse move, and then bring it back.
         """
         if self._game_input_mode == 'keyboard_mouse':
             return True
@@ -232,7 +234,7 @@ class PcControllerBase(ControllerBase):
         return True
 
     def _ensure_gamepad_mode(self) -> None:
-        """确保游戏处于手柄输入模式。若当前为键鼠模式，先发一次手柄按键让游戏切换。"""
+        """Ensure the game is in gamepad input mode. If currently in keyboard-mouse mode, send one gamepad key press to let the game switch."""
         if self._game_input_mode == 'gamepad':
             return
         self.btn_controller.tap(self._get_switch_gamepad_key())
@@ -240,19 +242,20 @@ class PcControllerBase(ControllerBase):
         self._game_input_mode = 'gamepad'
 
     def _get_switch_gamepad_key(self) -> str:
-        """获取用于切换到手柄模式的按键（使用右摇杆上推，最不易产生副作用）。"""
+        """Get the key used to switch to gamepad mode (using the right stick push up, which is least likely to cause side effects)."""
         if isinstance(self.btn_controller, Ds4ButtonController):
             return 'ds4_rs_up'
         return 'xbox_rs_up'
 
     def _send_activate(self) -> bool:
-        """发送 WM_ACTIVATE(WA_ACTIVE) 到游戏窗口。
+        """
+        Send WM_ACTIVATE (WA_ACTIVE) to the game window.
 
-        让游戏认为自己被激活，但不实际改变前台窗口。
-        后台 PostMessage 点击前必须调用。
+        Makes the game think it is activated, without actually changing the foreground window.
+        Must be called before background PostMessage clicks.
 
         Returns:
-            是否成功
+            Whether successful
         """
         hwnd = self.game_win.get_hwnd()
         if hwnd is None:
@@ -267,22 +270,23 @@ class PcControllerBase(ControllerBase):
             return False
 
     def _set_cursor_to(self, hwnd: int, cx: int, cy: int) -> None:
-        """将物理光标移动到窗口客户区坐标 (cx, cy) 对应的屏幕位置。"""
+        """Move the physical cursor to the screen position corresponding to the window client area coordinates (cx, cy)."""
         screen_x, screen_y = win32gui.ClientToScreen(hwnd, (cx, cy))
         win32api.SetCursorPos((screen_x, screen_y))
 
     def click(self, pos: Point = None, press_time: float = 0.1, pc_alt: bool = False,
               gamepad_key: str | None = None) -> bool:
-        """点击位置。
+        """
+        Click at a position.
 
         Args:
-            pos: 游戏中的位置 (x,y)
-            press_time: 大于0时长按若干秒
-            pc_alt: 只在PC端有用 使用ALT键进行点击
-            gamepad_key: 后台模式下用手柄按键替代点击的动作名
+            pos: Position in the game (x,y)
+            press_time: If greater than 0, hold for that many seconds
+            pc_alt: Only useful on PC, uses ALT key to click
+            gamepad_key: In background mode, action name to replace click with gamepad button press
 
         Returns:
-            不在窗口区域时不点击 返回False
+            Does not click if outside window area, returns False
         """
         if self.background_mode:
             if gamepad_key:
@@ -292,15 +296,16 @@ class PcControllerBase(ControllerBase):
         return self._foreground_click(pos, press_time, pc_alt)
 
     def _foreground_click(self, pos: Point | None, press_time: float = 0.1, pc_alt: bool = False) -> bool:
-        """前台点击：通过 pyautogui 点击，可选 ALT 解锁光标。
+        """
+        Foreground click: click via pyautogui, optionally use ALT to release cursor.
 
         Args:
-            pos: 游戏中的位置 (x,y)，None 时使用当前鼠标位置
-            press_time: 大于0时长按
-            pc_alt: 是否先按住 ALT 再点击
+            pos: Position in game (x,y). None uses current mouse position.
+            press_time: Long press if greater than 0.
+            pc_alt: Whether to hold ALT before clicking.
 
         Returns:
-            是否成功
+            Whether successful.
         """
         click_pos: Point
         if pos is not None:
@@ -320,17 +325,18 @@ class PcControllerBase(ControllerBase):
         return True
 
     def _gamepad_click(self, gamepad_key: str | None) -> bool:
-        """后台模式下使用手柄按键替代点击。
+        """
+        Background mode: use gamepad button to replace click.
 
-        仅在后台模式且 gamepad_key 不为空时执行手柄按键。
-        gamepad_key 是 GamepadActionEnum 的动作名 (如 'compendium')，
-        通过 self.gamepad_action_keys 解析为实际按键列表 (如 ['xbox_lb', 'xbox_a'])。
+        Only in background mode and when gamepad_key is not empty.
+        gamepad_key is an action name from GamepadActionEnum (e.g. 'compendium'),
+        parsed into actual key list via self.gamepad_action_keys (e.g. ['xbox_lb', 'xbox_a']).
 
         Args:
-            gamepad_key: GamepadActionEnum 的存储值（动作名），由控制器解析为实际按键
+            gamepad_key: Stored value of GamepadActionEnum (action name), parsed by controller into actual keys.
 
         Returns:
-            True 表示已用手柄替代，False 表示未替代
+            True if replaced by gamepad, False otherwise.
         """
         if not self.background_mode or not gamepad_key:
             return False
@@ -354,14 +360,15 @@ class PcControllerBase(ControllerBase):
             return False
 
     def _background_click(self, pos: Point | None, press_time: float = 0) -> bool:
-        """后台点击：用 SetCursorPos 移动光标，再 PostMessage WM_LBUTTONDOWN/UP。
+        """
+        Background click: use SetCursorPos to move cursor, then PostMessage WM_LBUTTONDOWN/UP.
 
         Args:
-            pos: 游戏中的位置 (x,y)，None 时不移动光标
-            press_time: 大于0时长按
+            pos: Position in game (x,y). None does not move cursor.
+            press_time: Long press if greater than 0.
 
         Returns:
-            是否成功
+            Whether successful.
         """
         if not self._ensure_mouse_mode():
             log.error(*log_nt('Cannot switch to keyboard-mouse mode, background click failed'))
@@ -397,12 +404,13 @@ class PcControllerBase(ControllerBase):
             return False
 
     def drag_to(self, start: Point, end: Point, duration: float = 0.5) -> None:
-        """按住拖拽。
+        """
+        Hold and drag.
 
         Args:
-            end: 拖拽目的点
-            start: 拖拽开始点
-            duration: 拖拽持续时间
+            end: Destination point for drag.
+            start: Starting point for drag.
+            duration: Duration of drag.
         """
         if self.background_mode:
             return self._background_drag(start, end, duration)
@@ -410,12 +418,13 @@ class PcControllerBase(ControllerBase):
         return self._foreground_drag(start, end, duration)
 
     def _foreground_drag(self, start: Point, end: Point, duration: float = 0.5) -> None:
-        """前台拖拽：通过 pyautogui 按住拖动。
+        """
+        Foreground drag: hold and drag via pyautogui.
 
         Args:
-            start: 拖拽起点（游戏坐标）
-            end: 拖拽终点（游戏坐标）
-            duration: 拖拽持续时间
+            start: Start point (game coordinates).
+            end: End point (game coordinates).
+            duration: Duration of drag.
         """
         from_pos = self.game_win.game2win_pos(start)
         if from_pos is None:
@@ -429,15 +438,16 @@ class PcControllerBase(ControllerBase):
         drag_mouse(from_pos, to_pos, duration=duration)
 
     def _background_drag(self, start: Point, end: Point, duration: float = 0.5) -> None:
-        """后台拖拽：用 SetCursorPos 移动光标，配合 PostMessage WM_LBUTTONDOWN/UP。
+        """
+        Background drag: use SetCursorPos to move cursor, with PostMessage WM_LBUTTONDOWN/UP.
 
         Args:
-            start: 拖拽起点（游戏坐标）
-            end: 拖拽终点（游戏坐标）
-            duration: 拖拽持续时间
+            start: Start point (game coordinates).
+            end: End point (game coordinates).
+            duration: Duration of drag.
 
         Returns:
-            是否成功
+            Whether successful.
         """
         if not self._ensure_mouse_mode():
             log.error(*log_nt('Cannot switch to keyboard-mouse mode, background drag failed'))
@@ -487,11 +497,12 @@ class PcControllerBase(ControllerBase):
             log.error(*log_nt('Background drag failed'), exc_info=True)
 
     def scroll(self, down: int, pos: Point = None) -> None:
-        """向下滚动。
+        """
+        Scroll down.
 
         Args:
-            down: 负数时为向上滚动
-            pos: 滚动位置 默认分辨率下的游戏窗口里的坐标
+            down: Negative for scrolling up.
+            pos: Scroll position, coordinates in the game window at default resolution.
         """
         if pos is None:
             pos = get_current_mouse_pos()
@@ -502,16 +513,17 @@ class PcControllerBase(ControllerBase):
         win_scroll(down, win_pos)
 
     def input_str(self, to_input: str, interval: float = 0.1) -> None:
-        """输入文本 需要自己先选择好输入框。
+        """
+        Input text. The input box must be selected beforehand.
 
         Args:
-            to_input: 文本
+            to_input: Text to input.
         """
         self.keyboard_controller.keyboard.type(to_input)
 
     def mouse_move(self, game_pos: Point) -> None:
         """
-        鼠标移动到指定的位置
+        Move mouse to specified position
         """
         win_pos = self.game_win.game2win_pos(game_pos)
         if win_pos is not None:
@@ -524,12 +536,13 @@ class PcControllerBase(ControllerBase):
 
 
 def win_click(pos: Point = None, press_time: float = 0.1, primary: bool = True):
-    """点击鼠标。
+    """
+    Click the mouse.
 
     Args:
-        pos: 屏幕坐标
-        press_time: 按住时间
-        primary: 是否点击鼠标主要按键（通常是左键）
+        pos: Screen coordinates
+        press_time: Hold duration
+        primary: Whether to click the primary mouse button (usually left)
     """
     btn = pyautogui.PRIMARY if primary else pyautogui.SECONDARY
     if pos is None:
@@ -542,11 +555,12 @@ def win_click(pos: Point = None, press_time: float = 0.1, primary: bool = True):
 
 
 def win_scroll(clicks: int, pos: Point = None):
-    """向下滚动。
+    """
+    Scroll down.
 
     Args:
-        clicks: 负数时为向上滚动
-        pos: 滚动位置 不传入时为鼠标当前位置
+        clicks: Negative for scroll up
+        pos: Scroll position; if omitted, use current mouse position
     """
     if pos is not None:
         pyautogui.moveTo(pos.x, pos.y)
@@ -556,7 +570,7 @@ def win_scroll(clicks: int, pos: Point = None):
 
 @lru_cache
 def get_mouse_sensitivity():
-    """获取鼠标灵敏度。"""
+    """Get mouse sensitivity."""
     user32 = ctypes.windll.user32
     speed = ctypes.c_int()
     user32.SystemParametersInfoA(0x0070, 0, ctypes.byref(speed), 0)
@@ -564,18 +578,19 @@ def get_mouse_sensitivity():
 
 
 def drag_mouse(start: Point, end: Point, duration: float = 0.5):
-    """按住鼠标左键进行画面拖动。
+    """
+    Drag the screen by holding the left mouse button.
 
     Args:
-        start: 原位置
-        end: 拖动位置
-        duration: 拖动鼠标到目标位置，持续秒数
+        start: Starting position
+        end: Drag target position
+        duration: Duration in seconds to drag the mouse to the target position
     """
     pyautogui.moveTo(start.x, start.y)  # See code.
     pyautogui.dragTo(end.x, end.y, duration=duration)
 
 
 def get_current_mouse_pos() -> Point:
-    """获取鼠标当前坐标。"""
+    """Get the current mouse coordinates."""
     pos = pyautogui.position()
     return Point(pos.x, pos.y)

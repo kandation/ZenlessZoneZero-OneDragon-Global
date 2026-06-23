@@ -14,24 +14,25 @@ from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 
 
 class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
-    """包含多选下拉框的自定义设置卡片类。
+    """
+    Custom setting card class with multi-selection combo box.
 
-    高度与宽度特性：
-    1. 高度自适应：
-       - 默认状态（无选中）：高度固定为 50px，与其他 SettingCard 一致
-       - 有选中项时：根据 combo_box 的高度自动调整，使用 setMinimumHeight
-       - 移除父类的 setFixedHeight(50) 限制，改为 setMaximumHeight(16777215)
+    Height and width characteristics:
+    1. Height auto-adaptation:
+       - Default state (no selection): fixed height 50px, consistent with other SettingCards
+       - When items selected: auto-adjust based on combo_box height using setMinimumHeight
+       - Remove parent's setFixedHeight(50) restriction, change to setMaximumHeight(16777215)
 
-    2. Combo Box 宽度计算：
-       - 自动计算 setting card 可用宽度
-       - 可用宽度 = card总宽度 - 左边内容（图标+标题+间距） - 右边距
-       - 设置 min_width=200（最小宽度）
-       - 设置 max_width=可用宽度（最大宽度，不超过 setting card 宽度）
+    2. Combo Box width calculation:
+       - Auto-calculate available width of setting card
+       - Available width = card total width - left content (icon + title + spacing) - right margin
+       - Set min_width=200 (minimum width)
+       - Set max_width=available width (maximum width, not exceeding setting card width)
 
-    3. 标签显示策略：
-       - 初始显示 200px 宽度
-       - 添加标签后，宽度从 200px 逐步增加到 max_width
-       - 达到 max_width 后，标签自动换行，不会导致 setting card 变宽
+    3. Label display strategy:
+       - Initially display 200px width
+       - After adding labels, width gradually increases from 200px to max_width
+       - Upon reaching max_width, labels auto-wrap without expanding setting card width
     """
 
     value_changed = Signal(list)
@@ -96,7 +97,7 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         OdQtStyleSheet.MULTI_SELECTION_COMBO_BOX.apply(self.combo_box)
 
     def showEvent(self, event: QShowEvent) -> None:
-        """组件显示时计算 combo_box 的最大宽度"""
+        """combo_box"""
         super().showEvent(event)
 
         # See code.
@@ -106,7 +107,7 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
             QTimer.singleShot(0, self._update_combo_box_max_width)
 
     def _initialize_options(self, options_enum: Optional[Iterable[Enum]], options_list: Optional[List[ConfigItem]]) -> None:
-        """从枚举或列表初始化多选下拉框选项。"""
+        """Initialize multi-selection combo box options from an enum or list."""
         if options_enum:
             opts = []
             for opt in options_enum:
@@ -119,7 +120,7 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
             self.combo_box.add_items(options_list)
 
     def eventFilter(self, obj, event: QEvent) -> bool:
-        """处理标题标签的鼠标事件和下拉框的尺寸变化。"""
+        """Handle mouse events for the title label and resize events for the combo box."""
         # See code.
         if obj == self.titleLabel:
             if event.type() == QEvent.Type.Enter:
@@ -135,7 +136,7 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         return super().eventFilter(obj, event)
 
     def _update_card_height(self) -> None:
-        """更新卡片高度以适应 combo_box"""
+        """combo_box"""
         # combo_box （ contentsMargins）
         combo_margins = self.combo_box.contentsMargins()
         dropdown_btn = self.combo_box._dropdown_btn
@@ -151,7 +152,7 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         self.updateGeometry()
 
     def _update_combo_box_max_width(self) -> None:
-        """延迟计算并设置 combo_box 的最大宽度（等待布局完成后）"""
+        """Defer calculation and setting of combo_box max width (after layout is complete)."""
         # setting card
         card_width = self.width()
 
@@ -199,11 +200,11 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
 
     @property
     def with_tooltip(self) -> bool:
-        """是否有tooltip"""
+        """tooltip"""
         return self.tooltip_text is not None and len(self.tooltip_text) > 0
 
     def _show_tooltip(self) -> None:
-        """显示工具提示。"""
+        """Show tooltip."""
         if self.with_tooltip:
             if self._tooltip:
                 self._tooltip.close()
@@ -220,18 +221,18 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
             self._tooltip.show()
 
     def _hide_tooltip(self) -> None:
-        """隐藏工具提示。"""
+        """Hide tooltip."""
         if self._tooltip:
             self._tooltip.close()
             self._tooltip = None
 
     def set_options_by_list(self, options: List[ConfigItem]) -> None:
-        """通过 ConfigItem 列表设置多选下拉框选项。"""
+        """Set multi-selection combo box options via a ConfigItem list."""
         self._opts_list = options.copy()
         self.combo_box.set_items(options)
 
     def _on_selection_changed(self, values: list) -> None:
-        """选择变化时发射信号。"""
+        """Emit signal when selection changes."""
         self._update_desc()
 
         if self.adapter is not None:
@@ -244,7 +245,7 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         QTimer.singleShot(0, self._update_card_height)
 
     def _update_desc(self) -> None:
-        """更新描述显示。"""
+        """Update description display."""
         selected_items = self.combo_box.get_selected_items()
         if selected_items:
             # See code.
@@ -256,11 +257,11 @@ class MultiSelectionComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
             self.setContent("未选择")
 
     def set_value(self, value: list, emit_signal: bool = True) -> None:
-        """设置多选下拉框的值。"""
+        """Set the value of the multi-selection combo box."""
         self.combo_box.set_value(value, emit_signal=emit_signal)
         if not emit_signal:
             self._update_desc()
 
     def get_value(self) -> list:
-        """获取当前选中的值列表。"""
+        """Get the list of currently selected values."""
         return self.combo_box.get_value()

@@ -23,13 +23,12 @@ class SuibianTempleAdventureDispatchDuration(StrEnum):
 class SuibianTempleAdventureDispatch(ZOperation):
 
     """
-    随便观-游历派遣
-    已经选择了副本之后使用
+    -
+    
 
-    1. 选择时间
-    2. 自动选择邦布
-    3. 派遣
-
+    1. 
+    2. 
+    3.
     """
 
     STATUS_CANT_DISPATCH: str = '无法完成派遣'

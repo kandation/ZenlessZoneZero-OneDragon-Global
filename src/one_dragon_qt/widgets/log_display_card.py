@@ -21,7 +21,7 @@ class LogReceiver(logging.Handler):
         self.update = False 
 
     def emit(self, record):
-        """将新日志记录添加到日志队列"""
+        """Add new log record to log queue"""
         # See code.
         if not self.update:
             return
@@ -30,13 +30,13 @@ class LogReceiver(logging.Handler):
         self.new_logs.append(msg)
 
     def get_new_logs(self) -> list[str]:
-        """获取新的日志"""
+        """Get new logs"""
         new_logs = self.new_logs.copy()
         self.new_logs.clear()
         return new_logs
 
     def clear_logs(self):
-        """清空日志队列"""
+        """Clear log queue"""
         self.log_list.clear()
         self.new_logs.clear()
 
@@ -96,7 +96,7 @@ class LogDisplayCard(PlainTextEdit):
             self._error_color = '#E74C3C'  # error keywords (light)
 
     def start(self, clear_log: bool = False):
-        """启动日志显示"""
+        """Start log display"""
         if clear_log:
             self.receiver.clear_logs()
             self.clear()
@@ -111,7 +111,7 @@ class LogDisplayCard(PlainTextEdit):
         self.update_timer.start(self.update_frequency)
 
     def pause(self):
-        """停止日志显示"""
+        """Stop log display"""
         if self.is_running:
             self.is_running = False
         self.is_pause = True
@@ -121,7 +121,7 @@ class LogDisplayCard(PlainTextEdit):
         self.receiver.update = False
 
     def stop(self):
-        """停止日志显示"""
+        """Stop log display"""
         if self.is_running:
             self.is_running = False
         if self.is_pause:
@@ -133,7 +133,7 @@ class LogDisplayCard(PlainTextEdit):
         self.receiver.update = False
 
     def update_logs(self) -> None:
-        """更新日志显示区域"""
+        """Update log display area"""
         new_logs = self.receiver.get_new_logs()
         # See code.
         if len(new_logs) != 0:
@@ -143,30 +143,30 @@ class LogDisplayCard(PlainTextEdit):
             self.verticalScrollBar().setValue(self.verticalScrollBar().maximum())  # See code.
 
     def mousePressEvent(self, event: QMouseEvent):
-        """处理鼠标点击事件"""
+        """Handle mouse press event"""
         self._mouse_button_down = True
         self.auto_scroll = False
         super().mousePressEvent(event)
         self.scroll_reset_timer.stop()
 
     def mouseReleaseEvent(self, event: QMouseEvent):
-        """处理鼠标释放事件"""
+        """Handle mouse release event"""
         self._mouse_button_down = False
         super().mouseReleaseEvent(event)
         self.scroll_reset_timer.start(15000)  # 15
 
     def _on_user_wheel_scroll(self):
-        """处理用户滚轮滚动事件"""
+        """Handle user wheel scroll event"""
         self.auto_scroll = False
         self.scroll_reset_timer.start(15000)  # 15
 
     def _enable_auto_scroll(self):
-        """在用户滚动一段时间后恢复自动滚动"""
+        """Resume auto-scroll after user scrolls for a period"""
         if self.is_running and not self.is_pause and not self.textCursor().hasSelection():
             self.auto_scroll = True
 
     def handle_scroll_change(self, value: int):
-        """处理滚动条值变化事件"""
+        """Handle scrollbar value change event"""
         if self._mouse_button_down:  # ，
             return
 
@@ -186,7 +186,7 @@ class LogDisplayCard(PlainTextEdit):
         return super().eventFilter(obj, event)
 
     def _format_logs(self, log_list: list[str]) -> str:
-        """格式化日志"""
+        """Format logs"""
         formatted_logs = []
         formatted_log = ""
 

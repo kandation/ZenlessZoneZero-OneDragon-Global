@@ -40,7 +40,6 @@ class CheckBoxSettingCard(SettingCardBase):
 
     def _on_value_changed(self, value: Qt.CheckState) -> None:
         """
-        值发生改变时 往外发送信号
         :param value:
         :return:
         """
@@ -49,15 +48,13 @@ class CheckBoxSettingCard(SettingCardBase):
 
     def setContent(self, content: str) -> None:
         """
-        更新左侧详细文本
-        :param content: 文本 中文
+        :param content:  
         :return:
         """
         SettingCard.setContent(self, gt(content))
 
     def setValue(self, bool_value: bool) -> None:
         """
-        设置值
         :param bool_value:
         :return:
         """

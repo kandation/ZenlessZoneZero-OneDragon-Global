@@ -19,7 +19,7 @@ class EngagementRewardApp(ZApplication):
 
     def __init__(self, ctx: ZContext):
         """
-        领取活跃度奖励
+        Claim engagement rewards
         """
         ZApplication.__init__(
             self,

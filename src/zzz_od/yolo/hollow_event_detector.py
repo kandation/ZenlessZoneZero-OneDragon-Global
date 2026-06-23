@@ -17,11 +17,11 @@ class HollowEventDetector(Yolov8Detector):
                  keep_result_seconds: float = 2
                  ):
         """
-        崩铁用的YOLO模型 参考自 https://github.com/ibaiGorordo/ONNX-YOLOv8-Object-Detection
-        :param model_name: 模型名称 在根目录下会有一个以模型名称创建的子文件夹
-        :param model_parent_dir_path: 放置所有模型的根目录
-        :param gpu: 是否启用GPU运算
-        :param keep_result_seconds: 保留多长时间的识别结果
+        YOLO  https://github.com/ibaiGorordo/ONNX-YOLOv8-Object-Detection
+        :param model_name:  
+        :param model_parent_dir_path: 
+        :param gpu: GPU
+        :param keep_result_seconds:
         """
         Yolov8Detector.__init__(
             self,

@@ -8,7 +8,7 @@ class CriticalNode:
 
     def __init__(self, node_cnt: int, start_dt: str, end_dt: str):
         """
-        剧变节点
+        Critical node
         """
         self.node_cnt: int = node_cnt  # See code.
         self.start_dt: str = start_dt  # See code.
@@ -30,7 +30,7 @@ class ShiyuDefenseRunRecord(AppRunRecord):
     @property
     def run_status_under_now(self):
         """
-        基于当前时间显示的运行状态
+        Run status based on current time display
         :return:
         """
         next_node_idx = self.next_node_idx()
@@ -43,8 +43,7 @@ class ShiyuDefenseRunRecord(AppRunRecord):
 
     def next_node_idx(self) -> Optional[int]:
         """
-        当前日期下
-        下一个需要挑战的节点下标
+        Under the current date, the next node index to challenge
         """
         history = self.critical_history
         for i in range(1, self.config.critical_max_node_idx + 1):
@@ -53,7 +52,6 @@ class ShiyuDefenseRunRecord(AppRunRecord):
 
     def add_node_finished(self, node_idx: int) -> None:
         """
-        将某个节点加入完成
         @param node_idx:
         @return:
         """
@@ -67,7 +65,7 @@ class ShiyuDefenseRunRecord(AppRunRecord):
     @property
     def critical_history(self) -> list[int]:
         """
-        获取剧变节点完成情况
+        Get the completion status of critical nodes
         """
         return self.get('critical_history', [])
 

@@ -8,6 +8,7 @@ from one_dragon.base.push.push_channel_config import (
     FieldTypeEnum,
     PushChannelConfigField,
 )
+from one_dragon.utils.i18_utils import gt
 
 
 class ServerChan(PushChannel):
@@ -19,7 +20,7 @@ class ServerChan(PushChannel):
                 title="PUSH_KEY",
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 Server酱 的 PUSH_KEY",
+                placeholder=gt('Enter ServerChan push key'),
                 required=True
             )
         ]
@@ -40,17 +41,17 @@ class ServerChan(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 Server酱
+        Push message to ServerChan
 
         Args:
-            config: 配置字典，包含 PUSH_KEY
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（Server酱暂不支持图片推送）
-            proxy_url: 代理地址
+            config: Configuration dict, containing PUSH_KEY
+            title: Message title
+            content: Message content
+            image: Image data (ServerChan does not support image push yet)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether success, error message
         """
         try:
             sendkey = config.get('PUSH_KEY', '')
@@ -94,13 +95,13 @@ class ServerChan(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 Server酱配置
+        Validate ServerChan configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dict
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         push_key = config.get('PUSH_KEY', '')
 

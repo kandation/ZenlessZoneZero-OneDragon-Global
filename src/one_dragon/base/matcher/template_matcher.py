@@ -26,17 +26,16 @@ class TemplateMatcher:
                        only_best: bool = True,
                        ignore_inf: bool = True) -> MatchResultList:
         """
-        在原图中 匹配模板 如果模板图中有掩码图 会自动使用
-        :param source: 原图
-        :param template_sub_dir: 模板的子文件夹
-        :param template_id: 模板id
-        :param template_type: 模板类型
-        :param threshold: 匹配阈值
-        :param mask: 额外使用的掩码 与原模板掩码叠加
-        :param ignore_template_mask: 是否忽略模板自身的掩码
-        :param only_best: 只返回最好的结果
-        :param ignore_inf: 是否忽略无限大的结果
-        :return: 所有匹配结果
+        :param source: 
+        :param template_sub_dir: 
+        :param template_id: id
+        :param template_type: 
+        :param threshold: 
+        :param mask:  
+        :param ignore_template_mask: 
+        :param only_best: 
+        :param ignore_inf: 
+        :return:
         """
         template: TemplateInfo = self.template_loader.get_template(template_sub_dir, template_id)
         if template is None:
@@ -60,12 +59,11 @@ class TemplateMatcher:
                              knn_distance_percent: float = 0.7
                              ) -> MatchResult | None:
         """
-        使用特征匹配找到模板的位置
         @param source:
         @param template_sub_dir:
         @param template_id:
         @param source_mask:
-        @param knn_distance_percent: 越小要求匹配程度越高
+        @param knn_distance_percent: 
         @return:
         """
         source_kps, source_desc = cv2_utils.feature_detect_and_compute(source, source_mask)
@@ -92,17 +90,17 @@ class TemplateMatcher:
                               only_best: bool = True,
                               ignore_inf: bool = True) -> MatchResultList:
         """
-        使用二值化图像进行模板匹配
-        :param source: 原图
-        :param template_sub_dir: 模板的子文件夹
-        :param template_id: 模板id
-        :param threshold: 匹配阈值
-        :param binary_threshold: 二值化阈值，默认为127
-        :param mask: 额外使用的掩码 与原模板掩码叠加
-        :param ignore_template_mask: 是否忽略模板自身的掩码
-        :param only_best: 只返回最好的结果
-        :param ignore_inf: 是否忽略无限大的结果
-        :return: 所有匹配结果
+        Use binarized image for template matching
+        :param source: Source image
+        :param template_sub_dir: Subdirectory of the template
+        :param template_id: Template ID
+        :param threshold: Matching threshold
+        :param binary_threshold: Binarization threshold, default 127
+        :param mask: Additional mask to superimpose with the template mask
+        :param ignore_template_mask: Whether to ignore the template's own mask
+        :param only_best: Only return the best result
+        :param ignore_inf: Whether to ignore infinite results
+        :return: All matching results
         """
         template: TemplateInfo = self.template_loader.get_template(template_sub_dir, template_id)
         if template is None:
@@ -141,12 +139,12 @@ class TemplateMatcher:
             **kwargs,
     ) -> MatchResultList:
         """
-        裁剪图片后进行模板匹配 自动处理 overlay 坐标偏移
-        :param source: 原图
-        :param rect: 裁剪区域
-        :param template_sub_dir: 模板的子文件夹
-        :param template_id: 模板id
-        :param kwargs: 传递给 match_template 的额外参数
+        overlay 
+        :param source: 
+        :param rect: 
+        :param template_sub_dir: 
+        :param template_id: id
+        :param kwargs:  match_template
         """
         part = cv2_utils.crop_image_only(source, rect)
         bus = getattr(self, 'overlay_debug_bus', None)
@@ -168,12 +166,12 @@ class TemplateMatcher:
             **kwargs,
     ) -> MatchResultList:
         """
-        裁剪图片后进行二值化模板匹配 自动处理 overlay 坐标偏移
-        :param source: 原图
-        :param rect: 裁剪区域
-        :param template_sub_dir: 模板的子文件夹
-        :param template_id: 模板id
-        :param kwargs: 传递给 match_template_binary 的额外参数
+        overlay 
+        :param source: 
+        :param rect: 
+        :param template_sub_dir: 
+        :param template_id: id
+        :param kwargs:  match_template_binary
         """
         part = cv2_utils.crop_image_only(source, rect)
         bus = getattr(self, 'overlay_debug_bus', None)

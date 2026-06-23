@@ -11,9 +11,8 @@ def get_model_category_dir(category: str) -> str:
 
 def get_model_dir(category: str, model_name: str) -> str:
     """
-    获取具体模型的目录
-    :param category: 分类
-    :param model_name: 模型名称
+    :param category: 
+    :param model_name: 
     :return:
     """
     return os_utils.get_path_under_work_dir('assets', 'models', category, model_name)
@@ -21,7 +20,7 @@ def get_model_dir(category: str, model_name: str) -> str:
 
 def get_available_models(category: str) -> List[str]:
     """
-    获取某文件夹下可用的模型列表
+    Get the list of available models in a folder
     """
     result_list: List[str] = []
     dir_path = get_model_category_dir(category)
@@ -34,7 +33,6 @@ def get_available_models(category: str) -> List[str]:
 
 def is_model_existed(category: str, model_name: str) -> bool:
     """
-    判断模型是否存在
     :param category:
     :param model_name:
     :return:

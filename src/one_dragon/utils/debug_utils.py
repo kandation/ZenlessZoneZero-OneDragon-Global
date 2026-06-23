@@ -34,7 +34,7 @@ def get_debug_image(filename, suffix: str = '.png') -> MatLike:
 
 
 def copy_image_to_clipboard(image) -> bool:
-    """将图片复制到剪贴板"""
+    """Copy image to clipboard"""
     try:
         pil_image = Image.fromarray(image)
         with io.BytesIO() as output:
@@ -55,7 +55,7 @@ def copy_image_to_clipboard(image) -> bool:
 
 
 def save_debug_image(image, file_name: Optional[str] = None, prefix: str = '', copy_screenshot: bool = False) -> str:
-    """保存调试图片到文件，可选择是否同时复制到剪贴板"""
+    """Save debug image to file, optionally copy to clipboard simultaneously"""
     if file_name is None:
         file_name = '%s_%d' % (prefix, round(time.time() * 1000))
     path = get_debug_image_path(file_name)

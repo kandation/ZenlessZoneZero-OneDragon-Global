@@ -15,7 +15,7 @@ from one_dragon.i18n import Lng
 
 
 class SourceConfigInterface(VerticalScrollInterface):
-    """源配置界面"""
+    """Source configuration interface"""
 
     finished = Signal(bool)
 
@@ -31,7 +31,7 @@ class SourceConfigInterface(VerticalScrollInterface):
         self.ctx = ctx
 
     def get_content_widget(self) -> QWidget:
-        """获取内容组件"""
+        """Get the content widget"""
         content_widget = Column()
         content_widget.v_layout.setContentsMargins(40, 40, 40, 40)
         content_widget.v_layout.setSpacing(10)
@@ -132,7 +132,7 @@ class SourceConfigInterface(VerticalScrollInterface):
         return advanced_group
 
     def get_links_widget(self) -> QWidget:
-        """创建并返回底部的横向链接按钮行（不带标题）"""
+        """Create and return the bottom horizontal link button row (without title)"""
         links_widget = QWidget()
         links_layout = QHBoxLayout(links_widget)
         links_layout.setContentsMargins(0, 0, 0, 0)
@@ -186,7 +186,7 @@ class SourceConfigInterface(VerticalScrollInterface):
         self._init_config_values()
 
     def _init_config_values(self):
-        """初始化配置值显示"""
+        """Initialize configuration value display"""
         self.repository_type_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('repository_type'))
         self.env_source_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('env_source'))
         self.cpython_source_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('cpython_source'))
@@ -196,7 +196,7 @@ class SourceConfigInterface(VerticalScrollInterface):
         self._update_proxy_ui()
 
     def _update_proxy_ui(self):
-        """更新代理界面显示"""
+        """Update the proxy interface display"""
         current_proxy_type = self.ctx.env_config.proxy_type
         if current_proxy_type == ProxyTypeEnum.PERSONAL.value.value:
             self.proxy_url_input.init_with_adapter(self.ctx.env_config.get_prop_adapter('personal_proxy'))
@@ -212,24 +212,24 @@ class SourceConfigInterface(VerticalScrollInterface):
             self.proxy_url_input.setVisible(False)
 
     def _init_proxy(self):
-        """初始化代理设置"""
+        """Initialize proxy settings"""
         self.ctx.env_config.init_system_proxy()
 
     def on_interface_shown(self):
         VerticalScrollInterface.on_interface_shown(self)
         self._init_config_values()
     def _on_website_clicked(self):
-        """点击官网按钮时打开官网"""
+        """Open the official website when the website button is clicked"""
         webbrowser.open(self.ctx.project_config.home_page_link)
 
     def _on_github_clicked(self):
-        """点击GitHub按钮时打开GitHub仓库"""
+        """GitHubGitHub"""
         webbrowser.open(self.ctx.project_config.github_homepage)
 
     def _on_help_clicked(self):
-        """点击帮助按钮时打开排障文档"""
+        """Open troubleshooting documentation when the help button is clicked"""
         webbrowser.open(self.ctx.project_config.doc_link)
 
     def _on_qq_channel_clicked(self):
-        """点击官方社区按钮时打开官方社区"""
+        """Open the official community when the QQ channel button is clicked"""
         webbrowser.open(self.ctx.project_config.qq_link)

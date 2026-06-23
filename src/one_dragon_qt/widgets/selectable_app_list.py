@@ -1,8 +1,9 @@
-"""可选中的应用列表组件
+"""
+Selectable app list component
 
-展示一组应用卡片，点击选中某个应用，高亮当前选中项。
-支持拖拽排序、添加/移除卡片。
-卡片样式与 AppRunCard 一致，使用 MultiPushSettingCard。
+Displays a group of app cards. Click to select an app, highlight the current selection.
+Supports drag-and-drop sorting, adding/removing cards.
+Card style matches AppRunCard, uses MultiPushSettingCard.
 """
 
 from __future__ import annotations
@@ -24,11 +25,12 @@ from one_dragon_qt.widgets.setting_card.multi_push_setting_card import (
 
 
 class SelectableAppCard(DraggableListItem):
-    """可选中的应用卡片
+    """
+    Selectable app card
 
-    使用 MultiPushSettingCard + DraggableListItem 获得与 AppRunCard 一致的外观和拖拽能力。
-    包含：图标 + 标题 + 设置按钮 + 移除按钮。
-    选中时图标变为蓝色，未选中时透明度降低。
+Uses MultiPushSettingCard + DraggableListItem for consistent appearance and drag capability with AppRunCard.
+Contains: icon + title + settings button + remove button.
+Icon turns blue when selected, opacity reduces when not selected.
     """
 
     clicked = Signal(str)  # app_id
@@ -71,7 +73,7 @@ class SelectableAppCard(DraggableListItem):
         return self._selected
 
     def set_selected(self, selected: bool) -> None:
-        """设置选中状态"""
+        """Set selection state"""
         self._selected = selected
         if selected:
             self._card.iconLabel.setIcon(
@@ -83,7 +85,7 @@ class SelectableAppCard(DraggableListItem):
             self._set_opacity(0.5)
 
     def _set_opacity(self, opacity: float) -> None:
-        """设置卡片透明度"""
+        """Set card opacity"""
         effect = self.graphicsEffect()
         if not isinstance(effect, QGraphicsOpacityEffect):
             effect = QGraphicsOpacityEffect(self)
@@ -97,9 +99,10 @@ class SelectableAppCard(DraggableListItem):
 
 
 class SelectableAppList(DraggableList):
-    """可选中、可拖拽排序的应用列表
+    """
+    Selectable, draggable sorted app list
 
-    支持选中、添加、移除、拖拽排序卡片。
+Supports selection, adding, removing, and drag-and-drop reordering of cards.
     """
 
     app_selected = Signal(str)  # app_id
@@ -114,8 +117,7 @@ class SelectableAppList(DraggableList):
         self.order_changed.connect(self._on_order_changed)
 
     def set_app_list(self, app_list: list[tuple[str, str]]) -> None:
-        """设置应用列表
-
+        """
         Args:
             app_list: [(app_id, app_name), ...]
         """
@@ -128,7 +130,7 @@ class SelectableAppList(DraggableList):
             self._add_card(app_id, app_name)
 
     def add_app(self, app_id: str, app_name: str) -> None:
-        """添加一个应用卡片，如果没有选中项则自动选中"""
+        """Add an app card; auto-select if nothing is currently selected."""
         for card in self._cards:
             if card.app_id == app_id:
                 return
@@ -138,7 +140,7 @@ class SelectableAppList(DraggableList):
             self.app_selected.emit(app_id)
 
     def remove_app(self, app_id: str) -> None:
-        """移除一个应用卡片"""
+        """Remove an app card"""
         for i, card in enumerate(self._cards):
             if card.app_id == app_id:
                 was_selected = card.selected
@@ -156,7 +158,7 @@ class SelectableAppList(DraggableList):
                 break
 
     def select_app(self, app_id: str) -> None:
-        """选中指定应用，未选中的卡片透明度降低"""
+        """Select the specified app; reduce opacity of unselected cards."""
         self._selected_app_id = app_id
         for card in self._cards:
             card.set_selected(card.app_id == app_id)
@@ -200,7 +202,7 @@ class SelectableAppList(DraggableList):
         self.app_removed.emit(app_id)
 
     def _on_order_changed(self, new_data_list: list) -> None:
-        """拖拽排序后重建 _cards 顺序"""
+        """Rebuild _cards order after drag-and-drop sorting."""
         new_cards: list[SelectableAppCard] = []
         card_map = {card.app_id: card for card in self._cards}
         for app_id in new_data_list:

@@ -9,17 +9,17 @@ from one_dragon.base.geometry.rectangle import Rect
 
 
 class MssScreencapper(ScreencapperBase):
-    """使用 MSS 进行截图的策略"""
+    """Strategy for capturing using MSS"""
 
     def __init__(self, game_win: PcGameWindow, standard_width: int, standard_height: int):
         ScreencapperBase.__init__(self, game_win, standard_width, standard_height)
         self.mss_instance: MSSBase | None = None
 
     def init(self) -> bool:
-        """初始化 MSS 截图方法
+        """
+        MSS 
 
         Returns:
-            是否初始化成功
         """
         self.cleanup()
         try:
@@ -30,14 +30,15 @@ class MssScreencapper(ScreencapperBase):
             return False
 
     def capture(self, rect: Rect, independent: bool = False) -> MatLike | None:
-        """截图 如果分辨率和默认不一样则进行缩放
+        """
+        Take a screenshot. Scale if the resolution differs from the default.
 
         Args:
-            rect: 截图区域
-            independent: 是否独立截图
+            rect: Screenshot region
+            independent: Whether to take an independent screenshot
 
         Returns:
-            截图数组，失败返回 None
+            Screenshot array, or None if failed
         """
         monitor = {"top": rect.y1, "left": rect.x1, "width": rect.width, "height": rect.height}
 
@@ -66,7 +67,7 @@ class MssScreencapper(ScreencapperBase):
         return screenshot
 
     def cleanup(self):
-        """清理 MSS 相关资源"""
+        """MSS"""
         if self.mss_instance is not None:
             try:
                 self.mss_instance.close()

@@ -29,7 +29,7 @@ _dodge_check_executor = ThreadPoolExecutor(thread_name_prefix='od_dodge_check', 
 
 class AudioRecorder:
     """
-    音频录制类，用于录制和处理音频数据。
+    Audio recording class, used to record and process audio data.
     """
 
     def __init__(self):
@@ -60,7 +60,7 @@ class AudioRecorder:
 
     def start_running_async(self) -> None:
         """
-        异步启动音频录制。
+        Asynchronously start audio recording.
         """
         with self._run_lock:
             if self.running:
@@ -74,7 +74,7 @@ class AudioRecorder:
 
     def _record_loop(self) -> None:
         """
-        音频录制循环，持续录制音频数据。
+        Audio recording loop, continuously record audio data.
         """
         # QT
         import soundcard as sc
@@ -100,13 +100,13 @@ class AudioRecorder:
 
     def stop_running(self) -> None:
         """
-        停止音频录制。
+        Stop audio recording.
         """
         self.running = False
 
     def clear_audio(self) -> None:
         """
-        清楚当前录音
+        Clear current audio recording
         """
         with self._update_audio_lock:
             self.latest_audio = np.zeros(int(self._sample_rate // 2))
@@ -114,7 +114,7 @@ class AudioRecorder:
 
 class YoloStateEventEnum(Enum):
     """
-    YOLO状态事件枚举类，定义不同的闪避识别事件。
+    YOLO state event enum class, defining different dodge recognition events.
     """
     DODGE_YELLOW = '闪避识别-黄光'
     DODGE_RED = '闪避识别-红光'
@@ -123,7 +123,7 @@ class YoloStateEventEnum(Enum):
 
 class AutoBattleDodgeContext:
     """
-    战斗闪避上下文类，用于管理和处理闪避识别相关的逻辑。
+    Battle dodge context class, used to manage and process dodge recognition related logic.
     """
 
     def __init__(self, ctx: ZContext):
@@ -154,7 +154,7 @@ class AutoBattleDodgeContext:
             auto_op: AutoBattleOperator,
     ) -> None:
         """
-        加载自动战斗操作器时的动作
+        Action when loading the auto-battle operator
         """
         self._check_dodge_interval = auto_op.check_dodge_interval
         self._check_audio_interval = 0.02
@@ -175,7 +175,7 @@ class AutoBattleDodgeContext:
             self,
     ) -> None:
         """
-        初始化上下文，在运行前调用。
+        Initialize the context, call before running.
         """
         # See code.
         self._last_check_dodge_time = 0
@@ -186,7 +186,7 @@ class AutoBattleDodgeContext:
 
     def init_audio_template(self) -> None:
         """
-        加载音频模板。
+        Load audio template.
         """
         if self._audio_template is not None:
             return
@@ -202,11 +202,11 @@ class AutoBattleDodgeContext:
 
     def check_dodge_flash(self, screen: MatLike, screenshot_time: float, audio_future: Future[bool] | None = None) -> bool:
         """
-        识别画面是否有闪光。
-        :param screen: 屏幕截图
-        :param screenshot_time: 截图时间
-        :param audio_future: 音频识别结果的Future对象
-        :return: 是否应该闪避 （识别到闪光或者声音）
+        Check if there is a flash on screen.
+:param screen: Screenshot image.
+:param screenshot_time: Screenshot timestamp.
+:param audio_future: Future object for audio recognition result.
+:return: Whether to dodge (flash or sound detected).
         """
         if not self._check_dodge_flash_lock.acquire(blocking=False):
             return False
@@ -242,9 +242,9 @@ class AutoBattleDodgeContext:
 
     def check_dodge_audio(self, screenshot_time: float) -> bool:
         """
-        识别音频是否有闪避提示。
-        :param screenshot_time: 截图时间
-        :return: 是否识别到音频提示
+        Check if the audio contains a dodge prompt.
+:param screenshot_time: Screenshot timestamp.
+:return: Whether an audio prompt is detected.
         """
         if not self._check_audio_lock.acquire(blocking=False):
             return False
@@ -278,10 +278,10 @@ class AutoBattleDodgeContext:
 
     def get_max_corr(self, x: np.ndarray, y: np.ndarray):
         """
-        计算两个音频信号的最大相关性。
-        :param x: 音频信号x
-        :param y: 音频信号y
-        :return: 最大相关性系数
+        Compute the maximum correlation between two audio signals.
+        :param x: Audio signal x
+        :param y: Audio signal y
+        :return: Maximum correlation coefficient
         """
         y = self._get_filter_wave(y)  # See code.
 
@@ -301,9 +301,9 @@ class AutoBattleDodgeContext:
 
     def _get_filter_wave(self, x: np.ndarray):
         """
-        音频滤波。
-        :param x: 音频信号x
-        :return: 滤波后波形
+        Audio filtering.
+        :param x: Audio signal x
+        :return: Filtered waveform
         """
         wx = filtfilt(self._audio_recorder.filter_b,
                       self._audio_recorder.filter_a,
@@ -312,18 +312,18 @@ class AutoBattleDodgeContext:
 
     def start_context_async(self) -> None:
         """
-        启动上下文，启动音频录制。
+        Start the context, start audio recording.
         """
         self._audio_recorder.start_running_async()
 
     def stop_context(self) -> None:
         """
-        停止上下文，停止音频录制。
+        Stop the context, stop audio recording.
         """
         self._audio_recorder.stop_running()
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        Operations after app shutdown: close all possible resource operations
         """
         _dodge_check_executor.shutdown(wait=False, cancel_futures=True)

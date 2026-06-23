@@ -36,18 +36,15 @@ class StateCalNode:
         state_value_range_max: int = None,
     ):
         """
-        状态计算树的一个节点
-        叶子节点为具体的状态记录器
-        子节点为运算符
-        :param node_type: 节点类型
-        :param op_type: 运算符节点的情况下有值 代表具体运算符
-        :param left_child: 运算符节点的情况下有值 代表左子节点
-        :param right_child: 运算符节点的情况下有值 代表右子节点
-        :param state_recorder: 状态记录器节点的情况下有值 代表状态记录器
-        :param state_time_range_min: 状态记录器节点的情况下有值 代表状态生效的时间区间最小值
-        :param state_time_range_max: 状态记录器节点的情况下有值 代表状态生效的时间区间最大值
-        :param state_value_range_min: 状态记录器节点的情况下有值 代表状态生效的值区间最小值
-        :param state_value_range_max: 状态记录器节点的情况下有值 代表状态生效的值区间最大值
+        :param node_type: 
+        :param op_type:  
+        :param left_child:  
+        :param right_child:  
+        :param state_recorder:  
+        :param state_time_range_min:  
+        :param state_time_range_max:  
+        :param state_value_range_min:  
+        :param state_value_range_max:
         """
         self.node_type: StateCalNodeType = node_type
 
@@ -63,8 +60,7 @@ class StateCalNode:
 
     def in_time_range(self, now: float) -> bool:
         """
-        根据当前时间 判断是否在状态的生效时间范围内
-        :param now: 当前时间
+        :param now: 
         :return:
         """
         if self.node_type == StateCalNodeType.OP:
@@ -105,7 +101,7 @@ class StateCalNode:
     @cached_property
     def usage_states(self) -> set[str]:
         """
-        需要用到的全部场景
+        All scenes that need to be used
         """
         states: set[str] = set()
         if self.state_recorder is not None:
@@ -118,7 +114,7 @@ class StateCalNode:
 
     def dispose(self) -> None:
         """
-        销毁时 将子节点都销毁了
+        On dispose, destroy all child nodes
         :return:
         """
         if self.node_type == StateCalNodeType.OP:
@@ -136,10 +132,10 @@ def construct_state_cal_tree(
     state_getter: Callable[[str], StateRecorder],
 ) -> StateCalNode:
     """
-    根据表达式 构造出状态判断树
-    :param expr_str: 表达式字符串
-    :param state_getter: 状态记录器获取方法
-    :return: 构造成功时，返回状态判断树的根节点；构造失败时，返回原因
+    Construct a state evaluation tree based on an expression
+    :param expr_str: Expression string
+    :param state_getter: Method to get state recorder
+    :return: On success, returns the root node of the state evaluation tree; on failure, returns the reason.
     """
     if len(expr_str) == 0:
         return StateCalNode(StateCalNodeType.TRUE)

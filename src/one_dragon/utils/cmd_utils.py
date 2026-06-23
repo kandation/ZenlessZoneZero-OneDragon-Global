@@ -11,11 +11,10 @@ from one_dragon.utils.log_utils import log
 def run_command(commands: List[str], cwd: Optional[str] = None,
                 message_callback: Optional[Callable[[str], None]] = None) -> Optional[str]:
     """
-    执行命令行
-    :param commands: 需要执行的命令
-    :param cwd: 命令的执行目录
-    :param message_callback: 命令行日志的回调
-    :return 执行结果的 stdout
+    :param commands: 
+    :param cwd: 
+    :param message_callback: 
+    :return  stdout
     """
     command_str = ' '.join(commands)
     log.info(command_str)
@@ -80,8 +79,8 @@ def run_command(commands: List[str], cwd: Optional[str] = None,
 
 def shutdown_sys(seconds: int):
     """
-    使用 shutdown -s -t ${seconds} 来关闭系统
-    :param seconds: 秒
+    shutdown -s -t ${seconds} 
+    :param seconds: 
     :return:
     """
     os.system("shutdown /s /t %d" % seconds)
@@ -89,8 +88,7 @@ def shutdown_sys(seconds: int):
 
 def cancel_shutdown_sys():
     """
-    取消计划的自动关机
-    使用 shutdown /a 命令
+    shutdown /a 
     :return:
     """
     os.system("shutdown /a")

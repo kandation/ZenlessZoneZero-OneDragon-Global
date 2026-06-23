@@ -25,8 +25,8 @@ class CompendiumChooseMissionType(ZOperation):
 
     def __init__(self, ctx: ZContext, mission_type: CompendiumMissionType):
         """
-        已经打开了快捷手册了 选择了 Tab 和 分类
-        目标是 选择一个关卡传送 点击传送后 不会等待画面加载
+        Tab  
+           
         :param ctx:
         """
         ZOperation.__init__(
@@ -97,7 +97,7 @@ class CompendiumChooseMissionType(ZOperation):
     @operation_node(Lng.OP_K_E2BAD34E32, node_max_retry_times=10)
     def choose_mission_type_by_agent(self) -> OperationRoundResult:
         """
-        专门处理"代理人方案培养"的方法
+        Method specifically for handling "Agent Plan Training".
         """
         tab_name = self.mission_type.category.tab.tab_name
         # --，
@@ -124,8 +124,8 @@ class CompendiumChooseMissionType(ZOperation):
 
     def handle_scroll(self, area: Rect) -> OperationRoundResult:
         """
-        处理滑动操作
-        目前看只需要往下滚动即可
+        Handle scroll operation
+        Currently only need to scroll down
         """
         # See code.
         start = area.center + Point(-100, 0)
@@ -135,7 +135,7 @@ class CompendiumChooseMissionType(ZOperation):
 
     def handle_go_button(self, screen, target_point: Point) -> OperationRoundResult:
         """
-        处理前往按钮点击逻辑
+        Handle the go button click logic
         """
         area = self.ctx.screen_loader.get_area('快捷手册', '前往列表')
         go_rect = area.rect

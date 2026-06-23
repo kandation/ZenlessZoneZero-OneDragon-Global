@@ -6,7 +6,7 @@ from one_dragon_qt.utils.layout_utils import Margins
 
 class Row(QWidget):
     """
-    水平布局容器组件，用于将多个组件在水平方向上排列。
+    Horizontal layout container widget for arranging multiple widgets horizontally.
 
     Usage:
         row = Row(spacing=8, margins=Margins(10, 5, 10, 5))

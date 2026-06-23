@@ -191,7 +191,7 @@ class SettingEnvInterface(VerticalScrollInterface):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         VerticalScrollInterface.on_interface_shown(self)
@@ -224,7 +224,7 @@ class SettingEnvInterface(VerticalScrollInterface):
 
     def _on_proxy_changed(self) -> None:
         """
-        代理发生改变
+        Proxy changed
         :return:
         """
         self.ctx.env_config.init_system_proxy()
@@ -234,7 +234,7 @@ class SettingEnvInterface(VerticalScrollInterface):
         self.gh_proxy_url_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('gh_proxy_url'))
 
     def _show_info_bar(self, title: str, content: str, duration: int = 20000):
-        """显示信息条"""
+        """Show info bar"""
         InfoBar.success(
             title=title,
             content=content,
@@ -285,7 +285,7 @@ class SettingEnvInterface(VerticalScrollInterface):
 
     def update_proxy_ui(self) -> None:
         """
-        更新代理设置的UI
+        UI
         :return:
         """
         if self.ctx.env_config.proxy_type == ProxyTypeEnum.GHPROXY.value.value:

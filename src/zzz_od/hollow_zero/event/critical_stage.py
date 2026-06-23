@@ -19,7 +19,6 @@ class CriticalStage(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        确定出现事件后调用
         :param ctx:
         """
         ZOperation.__init__(

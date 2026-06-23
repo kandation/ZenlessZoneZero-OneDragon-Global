@@ -12,7 +12,7 @@ from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 
 
 class MultiPushSettingCard(SettingCardBase):
-    """带多个按钮的设置卡片类"""
+    """Setting card class with multiple buttons"""
 
 
     def __init__(
@@ -49,7 +49,7 @@ class MultiPushSettingCard(SettingCardBase):
 
 
 class MultiLineSettingCard(SettingCardBase):
-    """带多行按钮的设置卡片类"""
+    """Setting card class with multiple rows of buttons"""
 
     def __init__(self,
                  icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str]=None,

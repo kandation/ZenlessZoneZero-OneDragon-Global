@@ -67,7 +67,7 @@ class SettingPushInterface(VerticalScrollInterface):
         self.title_opt = TextSettingCard(
             icon=FluentIcon.MESSAGE,
             title=gt(Lng.UI_CUSTOM_NOTIFICATION_TITLE),
-            input_placeholder=gt('一条龙运行通知')
+            input_placeholder=gt('One-click task notification')
         )
         content_widget.add_widget(self.title_opt)
 
@@ -88,9 +88,9 @@ class SettingPushInterface(VerticalScrollInterface):
         )
         content_widget.add_widget(self.proxy_input_opt)
 
-        self.test_current_btn = PushButton(text=gt('测试当前方式'), icon=FluentIcon.SEND, parent=self)
+        self.test_current_btn = PushButton(text=gt('Test Current Method'), icon=FluentIcon.SEND, parent=self)
         self.test_current_btn.clicked.connect(self._send_test_message)
-        self.test_all_btn = PushButton(text=gt('测试全部'), icon=FluentIcon.SEND_FILL, parent=self)
+        self.test_all_btn = PushButton(text=gt('Test All'), icon=FluentIcon.SEND_FILL, parent=self)
         self.test_all_btn.clicked.connect(self._send_test_all_message)
 
         self.test_notification_card = MultiPushSettingCard(
@@ -118,9 +118,9 @@ class SettingPushInterface(VerticalScrollInterface):
         content_widget.add_widget(channel_group)
 
         # （）
-        self.pwsh_curl_btn = PushButton(text='PowerShell 风格')
+        self.pwsh_curl_btn = PushButton(text=gt('PowerShell style'))
         self.pwsh_curl_btn.clicked.connect(lambda: self._generate_curl('pwsh'))
-        self.unix_curl_btn = PushButton(text='Unix 风格')
+        self.unix_curl_btn = PushButton(text=gt('Unix style'))
         self.unix_curl_btn.clicked.connect(lambda: self._generate_curl('unix'))
         self.curl_btn = MultiPushSettingCard(icon=FluentIcon.CODE, title=gt(Lng.UI_K_1625939B7A), btn_list=[self.pwsh_curl_btn, self.unix_curl_btn])
         self.curl_btn.setVisible(False)
@@ -131,7 +131,7 @@ class SettingPushInterface(VerticalScrollInterface):
             icon=FluentIcon.MESSAGE,
             title=gt(Lng.UI_EMAIL_SERVICE_SELECTION),
             options_list=service_options,
-            input_placeholder='选择后自动填充相关配置'
+            input_placeholder=gt('Auto-fill related configuration after selection')
         )
         self.email_service_opt.value_changed.connect(lambda idx, val: self._on_email_service_selected(val))
         self.email_service_opt.combo_box.setFixedWidth(320)
@@ -163,14 +163,12 @@ class SettingPushInterface(VerticalScrollInterface):
 
     def _create_card(self, channel_id: str, field: PushChannelConfigField) -> QWidget:
         """
-        根据推送渠道所需的配置字段 动态创建配置组件
-
         Args:
-            channel_id: 推送渠道ID
-            field: 配置字段
+            channel_id: ID
+            field: 
 
         Returns:
-            QWidget: 配置组件
+            QWidget:
         """
 
         """"""
@@ -219,19 +217,17 @@ class SettingPushInterface(VerticalScrollInterface):
 
     def _get_channel_field_card_name(self, channel_id: str, field: PushChannelConfigField) -> str:
         """
-        获取推送渠道的配置字段的组件名称
-
         Args:
-            channel_id: 推送渠道ID
-            field: 推送渠道的配置字段
+            channel_id: ID
+            field: 
 
         Returns:
-            str: 组件名称
+            str:
         """
         return f"{channel_id}_{field.var_suffix}_push_card".lower()
 
     def _send_test_message(self):
-        """发送测试消息到当前选择的通知方式"""
+        """Send a test message to the currently selected notification method"""
         selected_method = self.notification_method_opt.getValue()
         test_method = str(selected_method)
         if test_method == "WEBHOOK":
@@ -258,7 +254,7 @@ class SettingPushInterface(VerticalScrollInterface):
             self._show_error_message(f"测试推送失败: {str(e)}")
 
     def _send_test_all_message(self):
-        """发送测试消息到所有已配置的通知方式"""
+        """Send test messages to all configured notification methods"""
         try:
             self._show_success_message("正在向所有已配置的通知方式发送测试消息...")
             ok, msg = self.ctx.push_service.push(
@@ -297,7 +293,7 @@ class SettingPushInterface(VerticalScrollInterface):
                     adapter.set_value(smtp_ssl)
 
     def _update_notification_ui(self):
-        """根据选择的通知方式更新界面"""
+        """Update the UI based on the selected notification method"""
         selected_method = self.notification_method_opt.getValue()
 
         for method_name, method_cards in self.push_channel_cards.items():
@@ -306,7 +302,7 @@ class SettingPushInterface(VerticalScrollInterface):
                 card.setVisible(is_selected)
 
     def _set_proxy_input_visibility(self):
-        """设置代理输入框的可见性"""
+        """Set the visibility of the proxy input box"""
         self.proxy_input_opt.setVisible(self.proxy_opt.getValue() == PushProxy.PERSONAL.value.value)
 
     def on_interface_shown(self) -> None:
@@ -334,7 +330,7 @@ class SettingPushInterface(VerticalScrollInterface):
         self._set_proxy_input_visibility()
 
     def _generate_curl(self, style: str):
-        """生成 cURL 示例命令"""
+        """Generate cURL example command"""
         # See code.
         original_config = self.ctx.push_service.get_channel_config('WEBHOOK')
         config = {}
@@ -360,8 +356,8 @@ class SettingPushInterface(VerticalScrollInterface):
 
     def _validate_webhook_config(self) -> None:
         """
-        验证Webhook配置
-        验证失败时抛出异常
+        Validate Webhook configuration
+        Raise an exception if validation fails
         """
         config = self.ctx.push_service.get_channel_config('WEBHOOK')
         url = config.get('URL')
@@ -384,7 +380,7 @@ class SettingPushInterface(VerticalScrollInterface):
             raise ValueError("请求头不是合法的JSON格式")
 
     def _validate_json_format(self, json_str: str) -> bool:
-        """验证JSON格式的合法性"""
+        """Validate JSON format validity"""
         try:
             json.loads(json_str)
             return True
@@ -392,7 +388,7 @@ class SettingPushInterface(VerticalScrollInterface):
             return False
 
     def _show_success_message(self, message: str):
-        """显示成功消息提示"""
+        """Show a success message"""
         InfoBar.success(
             title=gt(Lng.OP_SUCCESS),
             content=message,
@@ -403,7 +399,7 @@ class SettingPushInterface(VerticalScrollInterface):
         )
 
     def _show_error_message(self, message: str):
-        """显示错误消息提示"""
+        """Show an error message"""
         InfoBar.error(
             title=gt(Lng.UI_ERROR),
             content=message,

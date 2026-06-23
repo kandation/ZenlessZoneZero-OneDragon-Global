@@ -8,22 +8,22 @@ from qfluentwidgets import (FlyoutViewBase, TeachingTip, TeachingTipTailPosition
 
 class ColorInfoWidget(QWidget):
     """
-    单个颜色信息显示控件
+    Single color information display control
     """
 
     def __init__(self, color_info: Dict[str, Any], parent: Optional[QWidget] = None):
         """
-        初始化颜色信息控件
+        Initialize the color information widget
 
-        :param color_info: 颜色信息字典，包含pos, rgb, hsv等信息
-        :param parent: 父控件
+        :param color_info: Color information dictionary, containing pos, rgb, hsv and other information
+        :param parent: Parent widget
         """
         super().__init__(parent)
         self.color_info = color_info
         self._setup_ui()
 
     def _setup_ui(self):
-        """设置UI布局"""
+        """UI"""
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
@@ -89,22 +89,22 @@ class ColorInfoWidget(QWidget):
 
 class MultiColorFlyoutView(FlyoutViewBase):
     """
-    多颜色信息显示的 Flyout 视图
+    Multi-color information display Flyout view
     """
 
     def __init__(self, color_infos: List[Dict[str, Any]], parent: Optional[QWidget] = None):
         """
-        初始化多颜色 Flyout 视图
+        Flyout 
 
-        :param color_infos: 颜色信息列表
-        :param parent: 父控件
+        :param color_infos: 
+        :param parent:
         """
         super().__init__(parent)
         self.color_infos = color_infos
         self._setup_ui()
 
     def _setup_ui(self):
-        """设置UI布局"""
+        """UI"""
         # See code.
         layout = QHBoxLayout(self)
         layout.setContentsMargins(36, 4, 4, 4)
@@ -136,10 +136,8 @@ class MultiColorFlyoutView(FlyoutViewBase):
 
     def _validate_color_info(self, color_info: Dict[str, Any]) -> bool:
         """
-        验证颜色信息是否有效
-
-        :param color_info: 颜色信息字典
-        :return: 是否有效
+        :param color_info: 
+        :return:
         """
         pos = color_info.get('pos')
         rgb = color_info.get('rgb') or color_info.get('display_rgb')
@@ -160,12 +158,10 @@ class ColorTip:
     def show_color_tip(cls, target: QWidget, color_infos: List[Dict[str, Any]],
                        parent: Optional[QWidget] = None) -> TeachingTip:
         """
-        显示多个颜色信息的提示框
-
-        :param target: 目标控件
-        :param color_infos: 颜色信息列表
-        :param parent: 父控件
-        :return: 配置好的 TeachingTip 实例
+        :param target: 
+        :param color_infos: 
+        :param parent: 
+        :return:  TeachingTip
         """
         # See code.
         if cls._current_tip is not None:

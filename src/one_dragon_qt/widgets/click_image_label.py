@@ -10,11 +10,12 @@ from cv2.typing import MatLike
 from qfluentwidgets import ImageLabel
 
 from one_dragon.base.config.config_item import ConfigItem
+from one_dragon.utils.i18_utils import gt
 
 
 class ImageScaleEnum(Enum):
 
-    SCALE_100 = ConfigItem(label='原图', value=1)
+    SCALE_100 = ConfigItem(label=gt('Original image'), value=1)
     SCALE_50 = ConfigItem(label='0.5x', value=0.5)
     X2 = ConfigItem(label='2x', value=2.0)
     X4 = ConfigItem(label='4x', value=4.0)
@@ -49,10 +50,11 @@ class ClickImageLabel(ImageLabel):
                                         self._release_pos.x(), self._release_pos.y())
 
     def set_image(self, image_source: Union[str, MatLike]):
-        """设置要显示的图片.
+        """
+        Set the image to display.
 
         Args:
-            image_source: 图片源，可以是文件路径字符串或OpenCV RGB格式的numpy数组
+            image_source: Image source, can be a file path string or a numpy array in OpenCV RGB format
         """
         if isinstance(image_source, str):
             # See code.
@@ -73,13 +75,14 @@ class ClickImageLabel(ImageLabel):
         self.setImage(pixmap)
 
     def _numpy_to_pixmap(self, image_array: MatLike) -> Optional[QPixmap]:
-        """将OpenCV RGB格式的numpy数组转换为QPixmap.
+        """
+        Convert an OpenCV RGB format numpy array to QPixmap.
 
         Args:
-            image_array: OpenCV RGB格式的图片数组，形状为 (height, width, 3)
+            image_array: Image array in OpenCV RGB format, shape (height, width, 3)
 
         Returns:
-            转换后的QPixmap对象，转换失败时返回None
+            Converted QPixmap object, or None if conversion fails
         """
         try:
             # uint8

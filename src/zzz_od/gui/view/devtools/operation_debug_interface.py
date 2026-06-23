@@ -81,7 +81,7 @@ class OperationDebugInterface(AppRunInterface):
 
     def on_interface_shown(self) -> None:
         """
-        界面显示时 进行初始化
+        Initialize when the interface is shown.
         :return:
         """
         AppRunInterface.on_interface_shown(self)
@@ -97,7 +97,7 @@ class OperationDebugInterface(AppRunInterface):
 
     def _update_auto_battle_config_opts(self) -> None:
         """
-        更新闪避指令，支持子目录中的模板文件
+        Update dodge commands, support template files in subdirectories.
         :return:
         """
         self.config_opt.blockSignals(True)
@@ -119,7 +119,7 @@ class OperationDebugInterface(AppRunInterface):
 
     def _on_del_clicked(self) -> None:
         """
-        删除配置 只删除非 sample 的
+        sample 
         :return:
         """
         item: str = self.config_opt.getValue()

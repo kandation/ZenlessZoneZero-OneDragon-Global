@@ -27,7 +27,6 @@ class LostVoidArtifactPos:
 
     def add_price(self, price: int, rect: Rect) -> bool:
         """
-        添加价格
         @return:
         """
         x_dis = abs(self.rect.center.x - rect.center.x)
@@ -39,7 +38,6 @@ class LostVoidArtifactPos:
 
     def add_buy(self, rect: Rect) -> bool:
         """
-        添加购买按钮
         @return:
         """
         x_dis = abs(self.rect.center.x - rect.center.x)

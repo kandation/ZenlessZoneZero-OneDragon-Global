@@ -20,11 +20,12 @@ from one_dragon.base.config.pip_config import PipConfig
 
 
 class PipWindow(QWidget):
-    """画中画窗口 - 始终置顶的无边框半透明截图预览窗口
+    """
+    Picture-in-picture window - always-on-top borderless semi-transparent screenshot preview window
 
-    纯显示组件：接收 numpy 帧并绘制。宽度可缩放，高度由帧比例决定。
-    左键单击发出 clicked 信号，左键拖拽移动，边缘拖拽缩放，右键关闭。
-    窗口尺寸和位置通过 PipConfig 持久化。
+    Pure display component: receives numpy frames and draws them. Width is scalable, height determined by frame aspect ratio.
+    Left-click emits clicked signal, left-drag moves, edge-drag resizes, right-click closes.
+    Window size and position persisted via PipConfig.
     """
 
     clicked = Signal()
@@ -369,11 +370,11 @@ class PipWindow(QWidget):
         self.move(geo.right() - self.width() - margin, geo.bottom() - self.height() - margin)
 
     def _height_for_width(self, content_w: int) -> int:
-        """根据内容宽度和帧比例，计算对应的窗口高度（含边框）。"""
+        """Calculate the corresponding window height (including border) based on content width and frame aspect ratio."""
         return int(content_w * self._aspect_ratio) + self.BORDER_WIDTH * 2
 
     def _save_geometry(self) -> None:
-        """保存当前内容宽度和位置到 config。"""
+        """Save current content width and position to config."""
         self._config.width = self.width() - self.BORDER_WIDTH * 2
         self._config.x = self.x()
         self._config.y = self.y()

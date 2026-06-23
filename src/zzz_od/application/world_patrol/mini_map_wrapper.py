@@ -62,7 +62,7 @@ class MiniMapWrapper:
 
     @cached_property
     def view_mask(self) -> MatLike:
-        """视野区域的扇形"""
+        """Fan-shaped view area"""
         u = self.yuv_u
         v = self.yuv_v
         u_mask = cv2.inRange(u, np.array([100]), np.array([110]))
@@ -77,12 +77,12 @@ class MiniMapWrapper:
 
     @cached_property
     def view_angle(self) -> float:
-        """视野朝向 正右=0 逆时针=加"""
+        """View direction: right = 0, counterclockwise = increase."""
         return mini_map_angle_utils.calculate(view_mask = self.view_mask, view_angle=TOTAL_VIEW_ANGLE, radius_range=RADIUS_RANGE)[0]
 
     @cached_property
     def road_mask(self) -> MatLike:
-        """道路部分 中间正方形区域"""
+        """Road part: central square area"""
         road_mask = cv2.inRange(self.rgb, np.array([0, 0, 0]), np.array([40, 40, 40]))
 
         rgb_max = np.max(self.rgb, axis=2)
@@ -153,7 +153,7 @@ class MiniMapWrapper:
     def play_mask_found(self) -> bool:
         """
         Returns:
-            bool: 是否能找到玩家的指标
+            bool:
         """
         return np.sum(np.where(self.player_mask > 0)) > 50
 
@@ -161,7 +161,7 @@ class MiniMapWrapper:
     def circle_mask(self) -> MatLike:
         """
         Returns:
-            MatLike: 圆形的掩码图
+            MatLike:
         """
         r = self.rgb.shape[0] // 2
         circle_mask: MatLike = np.zeros((self.rgb.shape[0], self.rgb.shape[1]), dtype=np.uint8)

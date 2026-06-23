@@ -10,17 +10,18 @@ class PcButtonController:
 
     def tap(self, key: str) -> None:
         """
-        按键
+        Press key
         """
         pass
 
     def tap_combo(self, keys: list[str]) -> None:
-        """顺序按下组合键：先按修饰键等待轮盘，再按动作键，最后全部释放。
+        """
+        Press combo keys in sequence: first press modifier key and wait for wheel, then press action key, finally release all.
 
-        例如 ['xbox_lb', 'xbox_a']:
-        1) 按住 LB（不释放）→ 等待 combo_press_time（轮盘出现）
-        2) 按住 A（不释放）→ 等待 key_press_time
-        3) 逐个释放
+        Example ['xbox_lb', 'xbox_a']:
+        1) Hold LB (don't release) → wait for combo_press_time (wheel appears)
+        2) Hold A (don't release) → wait for key_press_time
+        3) Release one by one
         """
         if not keys:
             return
@@ -40,21 +41,21 @@ class PcButtonController:
 
     def press(self, key: str, press_time: float | None = None) -> None:
         """
-        :param key: 按键
-        :param press_time: 持续按键时间。不传入时 代表不松开
+        :param key: Key
+        :param press_time: Duration to hold the key. If not provided, means don't release
         :return:
         """
         pass
 
     def reset(self) -> None:
         """
-        重置状态
+        Reset state
         """
         pass
 
     def release(self, key: str) -> None:
         """
-        施释放按键
+        Release key
         """
         pass
 

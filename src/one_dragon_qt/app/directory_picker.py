@@ -34,7 +34,7 @@ from one_dragon_qt.windows.window import PhosWindow
 
 
 class DirectoryPickerTranslator:
-    """简单的翻译器类"""
+    """Simple translator class"""
 
     def __init__(self, language='zh'):
         self.language = language
@@ -80,7 +80,7 @@ class DirectoryPickerTranslator:
         }
 
     def get_text(self, key, **kwargs):
-        """获取翻译文本"""
+        """Get translated text"""
         text = self.translations.get(self.language, self.translations['zh']).get(key, key)
         if kwargs:
             text = text.format(**kwargs)
@@ -88,7 +88,7 @@ class DirectoryPickerTranslator:
 
     @staticmethod
     def detect_language():
-        """自动检测系统语言"""
+        """Automatically detect system language"""
         try:
             system_locale = locale.getdefaultlocale()[0]
             if system_locale and system_locale.startswith('zh'):
@@ -100,7 +100,7 @@ class DirectoryPickerTranslator:
 
 
 class DirectoryPickerInterface(QWidget):
-    """路径选择器界面"""
+    """Path picker interface"""
 
     def __init__(self, parent=None, icon_path=None, installer_dir: str = ""):
         QWidget.__init__(self, parent=parent)
@@ -123,7 +123,7 @@ class DirectoryPickerInterface(QWidget):
         self._init_ui()
 
     def _init_ui(self):
-        """初始化用户界面"""
+        """Initialize user interface"""
         # See code.
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(40, 10, 40, 40)
@@ -229,7 +229,7 @@ class DirectoryPickerInterface(QWidget):
         main_layout.addStretch(1)
 
     def _on_browse_clicked(self):
-        """浏览按钮点击事件"""
+        """Browse button click event"""
         selected_dir_path = QFileDialog.getExistingDirectory(
             self,
             self.translator.get_text('select_directory'),
@@ -290,7 +290,7 @@ class DirectoryPickerInterface(QWidget):
                 self.confirm_btn.setEnabled(True)
 
     def _on_confirm_clicked(self):
-        """确认按钮点击事件"""
+        """Confirm button click event"""
         if not self.selected_path:
             return
 
@@ -308,14 +308,14 @@ class DirectoryPickerInterface(QWidget):
         self._runner.start()
 
     def _on_unpack_log(self, message: str) -> None:
-        """缓存最后一条日志；由节流计时器决定何时真正刷新 status_label。"""
+        """Cache the last log line; the throttle timer decides when to actually refresh status_label."""
         self._last_log = message
         self._pending_log = message
         if not self._log_timer.isActive():
             self._log_timer.start()
 
     def _flush_log(self) -> None:
-        """节流计时器触发时，将最新日志写入 status_label（ElideMiddle截断）。"""
+        """When the throttle timer fires, write the latest log to status_label (truncated with ElideMiddle)."""
         message = self._pending_log
         avail = self.status_label.width()
         if avail > 0:
@@ -327,7 +327,7 @@ class DirectoryPickerInterface(QWidget):
         self.status_label.setText(elided)
 
     def _on_unpack_progress(self, current: int, total: int) -> None:
-        """更新进度条与计数行。current=-1 表示进入清理阶段。"""
+        """Update progress bar and count line. current=-1 indicates entering cleanup phase."""
         if current == -1:
             # ：，，
             self.bar_stack.setCurrentIndex(1)
@@ -341,7 +341,7 @@ class DirectoryPickerInterface(QWidget):
             self.count_label.setText(self.translator.get_text('copying', current=current, total=total))
 
     def _on_unpack_finished(self, success: bool) -> None:
-        """解包完毕：成功时设定目标目录并关窗；失败时弹错误提示。"""
+        """Unpack finished: on success set target directory and close window; on failure show error popup."""
         window = self.window()
         if not isinstance(window, DirectoryPickerWindow):
             return
@@ -361,14 +361,14 @@ class DirectoryPickerInterface(QWidget):
             window.close()
 
     def _on_language_switch(self):
-        """语言切换按钮点击事件"""
+        """Language switch button click event"""
         current_lang = self.translator.language
         new_lang = 'en' if current_lang == 'zh' else 'zh'
         self.translator = DirectoryPickerTranslator(new_lang)
         self._update_ui_texts()
 
     def _update_ui_texts(self):
-        """更新所有UI文本"""
+        """UI"""
         self.title_label.setText(self.translator.get_text('title'))
         self.path_input.setPlaceholderText(self.translator.get_text('placeholder'))
         self.browse_btn.setText(self.translator.get_text('browse'))
@@ -400,13 +400,13 @@ class DirectoryPickerWindow(PhosWindow):
         self.create_sub_interface()
 
     def exec(self):
-        """模态执行窗口，等待窗口关闭"""
+        """Execute window modally, wait for window close."""
         self._event_loop = QEventLoop()
         self._event_loop.exec()
         return bool(self.selected_directory)
 
     def closeEvent(self, event):
-        """窗口关闭事件处理"""
+        """Window close event handler"""
         # ，
         if not self.selected_directory:
             QApplication.quit()
@@ -419,7 +419,7 @@ class DirectoryPickerWindow(PhosWindow):
 
     def create_sub_interface(self) -> None:
         """
-        创建子页面
+        Create sub interface
         :return:
         """
         # ，

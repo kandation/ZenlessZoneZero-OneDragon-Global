@@ -1,6 +1,6 @@
 """
-遥测管理器
-仅上报日活（app_launched）和应用关闭（app_shutdown），附带版本信息。
+Telemetry manager
+Only reports daily active users (app_launched) and application shutdown (app_shutdown), with version info.
 """
 import platform
 import time
@@ -20,7 +20,7 @@ ALIYUN_WEB_TRACKING_ENDPOINT = (
 
 
 class TelemetryManager:
-    """遥测管理器"""
+    """Telemetry manager"""
 
     def __init__(self, context) -> None:
         self.ctx = context
@@ -37,7 +37,7 @@ class TelemetryManager:
     # ----  ----
 
     def initialize(self) -> bool:
-        """初始化遥测，发送 app_launched"""
+        """Initialize telemetry, send app_launched"""
         try:
             self._user_id = self._generate_user_id()
             self._app_version = self._get_app_version()
@@ -59,7 +59,7 @@ class TelemetryManager:
             return False
 
     def shutdown(self) -> None:
-        """关闭遥测，发送 app_shutdown"""
+        """Shutdown telemetry, send app_shutdown"""
         if not self._initialized:
             return
         try:
@@ -107,7 +107,7 @@ class TelemetryManager:
         return "unknown"
 
     def _get_commit_version(self) -> str:
-        """通过 git_service 获取当前 HEAD 的短 commit hash"""
+        """git_service  HEAD  commit hash"""
         return self.ctx.git_service.get_head_commit_id(short=True) or "unknown"
 
     @staticmethod

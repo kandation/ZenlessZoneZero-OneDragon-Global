@@ -11,8 +11,8 @@ class HollowExitByMenu(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        需要在空洞中 右下角有显示背包时使用
-        如果有对话框的话会卡住
+        Used when in the hollow and the backpack is displayed at the bottom right
+        Will get stuck if there is a dialog
         :param ctx:
         """
         ZOperation.__init__(

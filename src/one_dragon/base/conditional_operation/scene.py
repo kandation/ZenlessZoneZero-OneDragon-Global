@@ -30,10 +30,8 @@ class Scene:
 
     def set_handlers(self, handlers: list[StateHandler]) -> None:
         """
-        更新状态处理器列表
-
         Args:
-            handlers: 新的状态处理器列表
+            handlers:
         """
         self.handlers = handlers
         self.original_data["handlers"] = [i.original_data for i in handlers]
@@ -44,7 +42,7 @@ class Scene:
         op_getter: Callable[[OperationDef], AtomicOp],
     ) -> None:
         """
-        构建场景
+        Build the scene
         """
         for handler in self.handlers:
             handler.build(
@@ -55,7 +53,7 @@ class Scene:
     @cached_property
     def usage_states(self) -> set[str]:
         """
-        当前场景需要用到的所有状态
+        All states required by the current scene
         """
         states: set[str] = set()
         for trigger in self.triggers:
@@ -68,13 +66,10 @@ class Scene:
 
     def match_execution(self, trigger_time: float) -> ExecutionInfo | None:
         """
-        根据触发时间和优先级 获取符合条件的场景下的执行信息
-
         Args:
-            trigger_time: 触发时间
+            trigger_time: 
 
         Returns:
-            符合条件的场景下的执行信息
         """
         for handler in self.handlers:
             info = handler.match_execution(trigger_time)

@@ -11,21 +11,21 @@ class SuibianTempleSalesStall(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        随便观 - 售卖铺
+        Suibian Temple - Sales Stall
 
-        需要在随便观主界面时候调用，完成后返回随便观主界面
+Must be called from Suibian Temple main screen. Returns to Suibian Temple main screen after completion.
 
-        操作步骤
-        0. 前往售卖铺画面
-        1. 点击库存不足，取消售卖
-        2. 点击开始售卖，没有 -> 最后一步
-        3. 库存不足 -> 选择新的商品
-        4. 库存充足 -> 开始售卖 返回了售卖铺画面
-        5. 没有新的商品 -> 最后一步
-        6. 返回随便观
+Steps:
+0. Go to Sales Stall screen
+1. Click insufficient stock, cancel sale
+2. Click 'Start Selling', if not found -> last step
+3. Insufficient stock -> select a new product
+4. Sufficient stock -> start selling, returns to Sales Stall screen
+5. No new product -> last step
+6. Return to Suibian Temple
 
-        Args:
-            ctx: 上下文
+Args:
+    ctx: context
         """
         ZOperation.__init__(
             self, ctx,

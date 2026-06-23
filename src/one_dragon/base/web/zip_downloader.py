@@ -17,10 +17,10 @@ class ZipDownloader(CommonDownloader):
             param: CommonDownloaderParam,
             ) -> None:
         """
-        一个Zip的通用下载器 可提供3个下载源 并检查文件是否存在 如果存在则不进行下载 下载后进行文件解压
+        Zip 3   
 
         Args:
-            param (CommonDownloaderParam): 下载参数
+            param (CommonDownloaderParam):
         """
         CommonDownloader.__init__(
             self,
@@ -66,7 +66,7 @@ class ZipDownloader(CommonDownloader):
 
     def unzip(self) -> bool:
         """
-        对目标压缩包进行解压
+        Unzip the target archive.
         """
         # See code.
         exists = CommonDownloader.is_file_existed(self)
@@ -88,8 +88,8 @@ class ZipDownloader(CommonDownloader):
 
     def is_file_existed(self) -> bool:
         """
-        检查文件是否存在
-        额外判断压缩包是否已经存在了
+        Check if the file exists.
+        Additionally, check if the archive already exists.
         """
         exists = CommonDownloader.is_file_existed(self)
         if exists:

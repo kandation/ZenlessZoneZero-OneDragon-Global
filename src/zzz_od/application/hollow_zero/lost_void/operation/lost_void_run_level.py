@@ -48,38 +48,38 @@ class LostVoidRunLevel(ZOperation):
 
     def __init__(self, ctx: ZContext, region_type: LostVoidRegionType):
         """
-        迷失之地层间移动操作初始化
+        Lost Void inter-level movement operation initialization.
 
-        该操作负责在迷失之地的不同区域间进行移动和交互，根据区域类型执行相应的逻辑：
+        This operation handles movement and interaction between different areas in Lost Void, executing corresponding logic based on area type.
 
-        运行逻辑概述：
-        1. 等待加载 -> 区域类型初始化 -> 根据区域类型进入相应处理流程
-        2. 非战斗区域：识别目标 -> 移动 -> 交互 -> 处理交互结果 -> 返回非战斗区域处理 / 进入下一层
-        3. 战斗区域：进入战斗 -> 自动战斗 -> 战斗结束处理 -> 返回非战斗区域处理 / 进入下一层
+        Operation logic overview:
+        1. Wait for loading -> area type initialization -> enter corresponding process based on area type.
+        2. Non-combat area: identify target -> move -> interact -> handle interaction result -> return to non-combat area processing / enter next level.
+        3. Combat area: enter battle -> auto-battle -> post-battle processing -> return to non-combat area processing / enter next level.
 
-        非战斗区域处理优先级：
-        1. 朝感叹号移动（最高优先级，交互目标）
-        2. 朝距离白点移动（中等优先级，可能进入混合区域的下一个区域）
-        3. 朝下层入口移动（低优先级，进入下一层）
-        4. 无识别目标时：检查右上角文本提示或角色血量变化判断是否进入战斗
+        Non-combat area processing priority:
+        1. Move toward exclamation mark (highest priority, interaction target).
+        2. Move toward distant white dot (medium priority, may enter next area of mixed zone).
+        3. Move toward lower level entrance (low priority, enter next level).
+        4. When no target identified: check upper right text prompt or character HP change to determine if entering combat.
 
-        朝距离白点移动后的处理：
-        1. 重新识别目标，如有目标则回到非战斗区域逻辑
-        2. 无识别目标时：检查右上角文本提示或角色血量变化判断是否进入战斗
+        Processing after moving toward white dot:
+        1. Re-identify target; if target exists, return to non-combat area logic.
+        2. No target identified: check upper right text prompt or character HP change to determine if entering combat.
 
-        战斗区域处理：
-        1. 启动自动战斗系统
-        2. 持续监控战斗状态和目标识别
-        3. 战斗结束后进行目标识别，判断是否脱离战斗状态
+        Combat area processing:
+        1. Start auto-battle system.
+        2. Continuously monitor combat status and target recognition.
+        3. After battle, perform target recognition to determine if combat state is exited.
 
-        交互处理：
-        - 支持多种交互类型：武备选择、通用选择、邦布商店、路径迭换、抽奖机等
-        - 处理对话系统，支持选项选择
-        - 交互后根据结果进行相应的移动调整
+        Interaction handling:
+        - Supports multiple interaction types: weapon selection, general selection, Bangboo shop, path switching, lottery machine, etc.
+        - Handles dialog system with option selection.
+        - After interaction, perform corresponding movement adjustments based on result.
 
-        @param ctx: 游戏上下文对象，包含各种配置和状态信息
-        @param region_type: 当前区域类型，决定初始处理逻辑
-        @return: 成功时返回下一个可能的区域类型作为data
+        @param ctx: game context object containing configurations and state information
+        @param region_type: current region type, determines initial processing logic
+        @return: on success, returns next possible region type as data
         """
         ZOperation.__init__(
             self,
@@ -151,8 +151,6 @@ class LostVoidRunLevel(ZOperation):
     @operation_node(Lng.OP_K_F8B55BF1A2)
     def init_for_region_type(self) -> OperationRoundResult:
         """
-        根据区域类型 跳转到具体的识别逻辑
-
         @return:
         """
         if self.region_type == LostVoidRegionType.ENTRY:
@@ -196,7 +194,7 @@ class LostVoidRunLevel(ZOperation):
         return self.round_success('非战斗区域')
 
     def enter_battle(self, screenshot_time: float | None = None, end_boss_pre_battle: bool = False) -> OperationRoundResult:
-        """更新进入战斗后的公共状态。"""
+        """Update common state after entering battle."""
         if end_boss_pre_battle:
             self.boss_pre_battle = False
 
@@ -208,7 +206,7 @@ class LostVoidRunLevel(ZOperation):
         return self.round_success(status=Lng.STATUS_K_C8458E2D28)
 
     def is_boss_battle_started(self) -> bool:
-        """判断终结之役是否已正式进入战斗。"""
+        """Determine whether the final battle has officially entered combat."""
         return (self.ctx.lost_void.is_boss_health_bar_present(self.last_screenshot)
                 or self.ctx.lost_void.check_battle_encounter(self.last_screenshot, self.last_screenshot_time))
 
@@ -385,7 +383,6 @@ class LostVoidRunLevel(ZOperation):
     @operation_node(Lng.OP_K_511B4B83BB)
     def try_interact(self) -> OperationRoundResult:
         """
-        走到了交互点后 尝试交互
         @return:
         """
         result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-交互')
@@ -435,10 +432,8 @@ class LostVoidRunLevel(ZOperation):
     @operation_node(Lng.OP_K_2D9A519E58)
     def handle_interact(self) -> OperationRoundResult:
         """
-        只有以下情况确认交互完成
-
-        1. 返回大世界
-        2. 出现挑战结果
+        1. 
+        2. 
         @return:
         """
         screen_name = self.check_and_update_current_screen(
@@ -526,7 +521,6 @@ class LostVoidRunLevel(ZOperation):
 
     def try_talk(self, screen: MatLike) -> OperationRoundResult | None:
         """
-        判断是否在对话 并进行点击
         @return:
         """
         # See code.
@@ -577,7 +571,6 @@ class LostVoidRunLevel(ZOperation):
 
     def try_talk_options(self, screen: MatLike) -> OperationRoundResult | None:
         """
-        判断是否有对话选项
         @return:
         """
         area = self.ctx.screen_loader.get_area('迷失之地-大世界', '区域-右侧对话选项')
@@ -622,9 +615,8 @@ class LostVoidRunLevel(ZOperation):
     @operation_node(Lng.OP_K_DC612F1C79, node_max_retry_times=10)
     def after_interact(self) -> OperationRoundResult:
         """
-        交互后
-        1. 在大世界的 先退后 让交互按键消失 再继续后续寻路
-        2. 不在大世界的 可能是战斗后结果画面 也可能是交互进入下层
+        1.    
+        2.   
         @return:
         """
         if self.interact_target is not None:
@@ -657,7 +649,7 @@ class LostVoidRunLevel(ZOperation):
 
     def move_after_interact(self) -> None:
         """
-        交互后 进行的特殊移动
+        Special movement performed after interaction.
         :return:
         """
         if self.interact_target is None:

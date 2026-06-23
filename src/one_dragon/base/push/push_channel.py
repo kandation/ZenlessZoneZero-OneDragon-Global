@@ -38,17 +38,17 @@ class PushChannel(ABC):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息
+        Push message
 
-        Args:
-            config: 配置
-            title: 标题
-            content: 内容
-            image: 图片
-            proxy_url: 代理地址 暂不支持验证
+Args:
+    config: configuration
+    title: title
+    content: content
+    image: image
+    proxy_url: proxy address (authentication not supported yet)
 
-        Returns:
-            tuple[bool, str]: 是否成功、错误信息
+Returns:
+    tuple[bool, str]: success status, error message
         """
         pass
 
@@ -60,17 +60,16 @@ class PushChannel(ABC):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送合并消息。默认实现：将所有文本用分隔符拼接，使用最后一张图片。
-        子类可覆盖此方法以实现特定的合并消息格式（如 OneBot 合并转发）。
+        Push merged message. Default implementation: concatenates all texts using separator, uses the last image. Subclasses can override this method to implement specific merged message formats (e.g., OneBot merged forwarding).
 
-        Args:
-            config: 配置
-            title: 标题
-            items: 消息列表
-            proxy_url: 代理地址
+Args:
+    config: configuration
+    title: title
+    items: message list
+    proxy_url: proxy address
 
-        Returns:
-            tuple[bool, str]: 是否成功、错误信息
+Returns:
+    tuple[bool, str]: success status, error message
         """
         texts = []
         last_image = None
@@ -84,26 +83,24 @@ class PushChannel(ABC):
     @abstractmethod
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证配置
+        Validate config
 
-        Args:
-            config: 配置
+Args:
+    config: configuration
 
-        Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+Returns:
+    tuple[bool, str]: validation success, error message
         """
         pass
 
     def image_to_bytes(self, image: MatLike, max_bytes: int | None = None) -> BytesIO | None:
         """
-        将图片转换为字节数组
-
         Args:
-            image: 图片 RGB格式
-            max_bytes: 图片最大字节数 超过时压缩
+            image:  RGB
+            max_bytes:  
 
         Returns:
-            BytesIO: 图片数据 统一jpeg格式
+            BytesIO:  jpeg
         """
         bgr_image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
         retval, buffer = cv2.imencode('.jpg', bgr_image)
@@ -122,14 +119,14 @@ class PushChannel(ABC):
 
     def _compress_image_bytes(self, bgr_image: MatLike, max_bytes: int) -> BytesIO | None:
         """
-        自动将图片压缩为渐进式 JPG,使用二分搜索质量,尽量贴近 2MB 上限
+        JPG,, 2MB 
 
         Args:
-            bgr_image: 图片数据
-            max_bytes: 最大字节数
+            bgr_image: 
+            max_bytes: 
 
         Returns:
-            BytesIO: 压缩后的图片数据 统一jpeg格式
+            BytesIO:  jpeg
         """
 
         import cv2
@@ -158,14 +155,14 @@ class PushChannel(ABC):
 
     def image_to_base64(self, image: MatLike, max_bytes: int | None = None) -> str | None:
         """
-        将图片转换为 base64 字符串
+        base64 
 
         Args:
-            image: 图片
-            max_bytes: 图片最大字节数 超过时压缩
+            image: 
+            max_bytes:  
 
         Returns:
-            str: 图片 base64 字符串
+            str:  base64
         """
         image_bytes = self.image_to_bytes(image, max_bytes=max_bytes)
         if image_bytes is None:
@@ -175,13 +172,11 @@ class PushChannel(ABC):
 
     def get_proxy(self, proxy_url: str) -> dict | None:
         """
-        获取代理配置
-
         Args:
-            proxy_url: 代理地址
+            proxy_url: 
 
         Returns:
-            dict | None: 代理配置
+            dict | None:
         """
         if proxy_url is not None and proxy_url != "":
             return {"http": proxy_url, "https": proxy_url}

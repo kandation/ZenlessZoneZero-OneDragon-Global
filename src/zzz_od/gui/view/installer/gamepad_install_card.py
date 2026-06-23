@@ -25,10 +25,10 @@ class GamepadInstallCard(BaseInstallCard):
 
     def after_progress_done(self, success: bool, msg: str) -> None:
         """
-        安装结束的回调，由子类自行实现
-        :param success: 是否成功
-        :param msg: 提示信息
-        :return:
+        Callback for installation completion, implemented by subclasses
+:param success: Whether successful
+:param msg: Information message
+:return:
         """
         if success:
             self.check_and_update_display()
@@ -37,8 +37,8 @@ class GamepadInstallCard(BaseInstallCard):
 
     def get_display_content(self) -> Tuple[QIcon, str]:
         """
-        获取需要显示的状态，由子类自行实现
-        :return: 显示的图标、文本
+        Get the status to display, implemented by subclasses
+:return: Icon and text to display
         """
         if not self.ctx.env_config.uv_path:
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.GOLD.value)
@@ -54,8 +54,8 @@ class GamepadInstallCard(BaseInstallCard):
 
     def install_requirements(self, progress_callback: Optional[Callable[[float, str], None]]) -> Tuple[bool, str]:
         """
-        安装依赖
-        :return:
+        Install dependencies
+:return:
         """
         progress_callback(-1, '正在安装...安装过程可能需要安装驱动 正常安装即可')
         if not self.ctx.env_config.uv_path:

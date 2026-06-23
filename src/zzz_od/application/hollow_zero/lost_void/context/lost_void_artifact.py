@@ -15,8 +15,8 @@ class LostVoidArtifact:
     @property
     def display_name(self) -> str:
         """
-        游戏中显示的完整名字
-        :return:
+        Full name displayed in game
+:return:
         """
         if self.category not in ['卡牌', '无详情']:
             return f'[{self.category}]{self.name}'

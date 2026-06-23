@@ -58,7 +58,7 @@ class LostVoidContext:
 
     def load_artifact_data(self) -> None:
         """
-        加载 武备、鸣徽 信息
+        Load W-Engine and Bangboo information
         @return:
         """
         self.all_artifact_list = []
@@ -79,7 +79,7 @@ class LostVoidContext:
 
     def load_investigation_strategy(self) -> None:
         """
-        加载调查策略
+        Load investigation strategy
         :return:
         """
         self.investigation_strategy_list = []
@@ -107,7 +107,7 @@ class LostVoidContext:
 
     def get_auto_op_name(self) -> str:
         """
-        获取所需使用的自动战斗配置文件名
+        Get the auto-battle configuration file name to use
         :return:
         """
         if self.predefined_team_idx == -1:
@@ -123,7 +123,7 @@ class LostVoidContext:
 
     def load_challenge_config(self) -> None:
         """
-        加载挑战配置
+        Load challenge configuration
         :return:
         """
         config: LostVoidConfig = self.ctx.run_context.get_config(
@@ -135,8 +135,7 @@ class LostVoidContext:
 
     def in_normal_world(self, screen: MatLike) -> bool:
         """
-        判断当前画面是否在大世界里
-        @param screen: 游戏画面
+        @param screen: 
         @return:
         """
         result = screen_utils.find_area(self.ctx, screen, '战斗画面', '按键-普通攻击')
@@ -154,16 +153,15 @@ class LostVoidContext:
         return False
 
     def is_boss_health_bar_present(self, screen: MatLike) -> bool:
-        """判断当前画面是否已出现 BOSS 血条。"""
+        """Check if the boss health bar is already on the screen."""
         result = screen_utils.find_area(self.ctx, screen, '迷失之地-大世界', '标识-BOSS血条')
         return result == FindAreaResultEnum.TRUE
 
     def detect_to_go(self, screen: MatLike, screenshot_time: float, ignore_list: list[str] | None = None) -> DetectFrameResult:
         """
-        识别需要前往的内容
-        @param screen: 游戏画面
-        @param screenshot_time: 截图时间
-        @param ignore_list: 需要忽略的类别
+        @param screen: 
+        @param screenshot_time: 
+        @param ignore_list: 
         @return:
         """
         if ignore_list is None or len(ignore_list) == 0:
@@ -180,13 +178,12 @@ class LostVoidContext:
 
     def check_battle_encounter(self, screen: MatLike, screenshot_time: float) -> bool:
         """
-        判断是否进入了战斗
-        1. 识别右上角文本提示
-        2. 识别角色血量扣减
-        3. 识别黄光红光
-        @param screen: 游戏截图
-        @param screenshot_time: 截图时间
-        @return: 是否进入了战斗
+        1. 
+        2. 
+        3. 
+        @param screen: 
+        @param screenshot_time: 
+        @return:
         """
         auto_op = self.ctx.auto_battle_context.auto_op
         state_record_service = self.ctx.auto_battle_context.state_record_service
@@ -216,8 +213,7 @@ class LostVoidContext:
 
     def check_battle_encounter_in_period(self, total_check_seconds: float) -> bool:
         """
-        持续一段时间检测是否进入战斗
-        @param total_check_seconds: 总共检测的秒数
+        @param total_check_seconds: 
         @return:
         """
         start = time.time()
@@ -236,8 +232,7 @@ class LostVoidContext:
 
     def get_artifact_by_full_name(self, name_full_str: str) -> LostVoidArtifact | None:
         """
-        根据完整名称 获取对应的藏品 名称需要完全一致
-        :param name_full_str: 识别的文本 [类型]名称
+        :param name_full_str:  []
         :return:
         """
         for artifact in self.all_artifact_list:
@@ -249,9 +244,9 @@ class LostVoidContext:
 
     def match_artifact_by_ocr_full(self, name_full_str: str) -> LostVoidArtifact | None:
         """
-        使用 [类型]名称 的文本匹配 藏品
-        :param name_full_str: 识别的文本 [类型]名称
-        :return 藏品
+        []  
+        :param name_full_str:  []
+        :return
         """
         name_full_str = name_full_str.strip()
         name_full_str = name_full_str.replace('[', '')
@@ -288,12 +283,12 @@ class LostVoidContext:
 
     def check_artifact_priority_input(self, input_str: str) -> tuple[list[str], str]:
         """
-        校验优先级的文本输入
-        当前采用“文本驱动”策略：
-        - 只做去空行清洗
-        - 不再强依赖本地藏品清单进行合法性过滤
+        Verify the text input for priority
+        Currently uses a "text-driven" strategy:
+        - Only strip empty lines
+        - No longer strictly rely on local artifact list for validity filtering
         :param input_str:
-        :return: 匹配的藏品和错误信息
+        :return: matched artifacts and error messages
         """
         if input_str is None or len(input_str) == 0:
             return [], ''
@@ -309,10 +304,8 @@ class LostVoidContext:
 
     def check_region_type_priority_input(self, input_str: str) -> tuple[list[str], str]:
         """
-        校验优先级的文本输入
-        错误的输入会被过滤掉
         :param input_str:
-        :return: 匹配的区域类型和错误信息
+        :return:
         """
         if input_str is None or len(input_str) == 0:
             return [], ''
@@ -337,12 +330,12 @@ class LostVoidContext:
         screen_name: str = '迷失之地-通用选择',
     ) -> list[LostVoidArtifactPos]:
         """
-        识别画面中出现的藏品
-        - 通用选择
-        - 邦布商店
-        :param screen: 游戏画面
-        :param to_choose_gear_branch: 是否识别战术棱镜
-        :param screen_name: 当前界面名称，用于读取“区域-藏品名称”
+        Identify artifacts appearing on the screen
+        - General selection
+        - Bangboo shop
+        :param screen: game screen
+        :param to_choose_gear_branch: whether to identify tactical prism
+        :param screen_name: current interface name, used to read "area-artifact name"
         :return:
         """
         # See code.
@@ -442,10 +435,10 @@ class LostVoidContext:
         screen_name: str,
     ) -> list[LostVoidArtifactPos]:
         """
-        从“区域-藏品名称”OCR结果构建候选：
-        1. []/【】结构 => 主选
-        2. 其他文本 => 次选
-        并按X坐标聚合为每卡一个候选，保留坐标用于点击。
+        “-”OCR：
+        1. []/【】 => 
+        2.  => 
+        X，。
         """
         try:
             area = self.ctx.screen_loader.get_area(screen_name, '区域-藏品名称')
@@ -501,7 +494,7 @@ class LostVoidContext:
 
     def _create_artifact_from_ocr_text(self, ocr_text: str) -> tuple[LostVoidArtifact | None, bool]:
         """
-        从OCR文本提取候选藏品信息
+        OCR
         :return: (artifact, is_primary_name)
         """
         if ocr_text is None:
@@ -542,11 +535,11 @@ class LostVoidContext:
     @staticmethod
     def _pick_better_candidate(left: LostVoidArtifactPos, right: LostVoidArtifactPos) -> LostVoidArtifactPos:
         """
-        同x聚合时的候选优先级：
-        1. 主选（[]）优先
-        2. 已知等级（S/A/B）优先
-        3. OCR文本更长优先
-        4. y更小（更靠上）优先
+        Candidate priority when aggregating by same X:
+        1. Primary ([]) first
+        2. Known grade (S/A/B) first
+        3. Longer OCR text first
+        4. Smaller y (higher on screen) first
         """
         left_known = left.artifact.level in ['S', 'A', 'B']
         right_known = right.artifact.level in ['S', 'A', 'B']
@@ -596,12 +589,12 @@ class LostVoidContext:
 
     def _is_priority_rule_match(self, artifact_pos: LostVoidArtifactPos, priority_rule: str) -> bool:
         """
-        判断某个候选是否命中优先级规则
-        支持：
-        1. 分类：`通用`
-        2. 分类 + 名称：`通用 喷水枪`
-        3. 分类 + 等级：`通用 A`
-        4. 纯文本（用于次选）：`啦啦啦`
+        Check if a candidate matches a priority rule
+        Supports:
+        1. Category: `General`
+        2. Category + name: `General Water Gun`
+        3. Category + grade: `General A`
+        4. Plain text (for secondary): `Lalala`
         """
         if priority_rule is None:
             return False
@@ -644,15 +637,14 @@ class LostVoidContext:
             consider_priority_new: bool = False,
     ) -> list[LostVoidArtifactPos]:
         """
-        根据优先级 返回需要选择的藏品
-        :param artifact_list: 识别到的藏品结果
-        :param choose_num: 需要选择的数量
-        :param consider_priority_1: 是否考虑优先级1的内容
-        :param consider_priority_2: 是否考虑优先级2的内容
-        :param consider_not_in_priority: 是否考虑优先级以外的选项
-        :param ignore_idx_list: 需要忽略的下标
-        :param consider_priority_new: 是否优先选择NEW类型 最高优先级
-        :return: 按优先级选择的结果
+        :param artifact_list: 
+        :param choose_num: 
+        :param consider_priority_1: 1
+        :param consider_priority_2: 2
+        :param consider_not_in_priority: 
+        :param ignore_idx_list: 
+        :param consider_priority_new: NEW 
+        :return:
         """
         def fmt_artifact(pos: LostVoidArtifactPos, idx: int | None = None) -> str:
             prefix = f'#{idx} ' if idx is not None else ''
@@ -771,10 +763,10 @@ class LostVoidContext:
 
     def remove_overlapping_artifacts(self, artifact_list: list[LostVoidArtifactPos]) -> list[LostVoidArtifactPos]:
         """
-        去掉横坐标太近的藏品，保留y坐标较小的（位置较高的）
+        Remove artifacts with too close X coordinates, keep those with smaller y (higher position)
 
-        :param artifact_list: 待处理的藏品列表
-        :return: 去重后的藏品列表
+        :param artifact_list: list of artifacts to process
+        :return: deduplicated list of artifacts
         """
         if len(artifact_list) <= 1:
             return artifact_list
@@ -816,8 +808,7 @@ class LostVoidContext:
 
     def get_entry_by_priority(self, entry_list: list[MoveTargetWrapper]) -> MoveTargetWrapper | None:
         """
-        根据优先级 返回一个前往的入口
-        多个相同入口时选择最右 (因为丢失寻找目标的时候是往左转找)
+        ()
         :param entry_list:
         :return:
         """

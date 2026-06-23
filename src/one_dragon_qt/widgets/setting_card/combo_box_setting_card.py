@@ -19,7 +19,7 @@ from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAda
 
 
 class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
-    """包含下拉框的自定义设置卡片类。"""
+    """Custom setting card class containing a dropdown box."""
 
 
     value_changed = Signal(int, object)
@@ -71,7 +71,7 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         self.combo_box.currentIndexChanged.connect(self._on_index_changed)
 
     def _initialize_options(self, options_enum: Optional[Iterable[Enum]], options_list: Optional[List[ConfigItem]]) -> None:
-        """从枚举或列表初始化下拉框选项。"""
+        """Initializes combo box options from an enum or list."""
         if options_enum:
             for opt in options_enum:
                 if isinstance(opt.value, ConfigItem):
@@ -83,7 +83,7 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
                 self.combo_box.addItem(opt_item.ui_text, userData=opt_item.value)
 
     def eventFilter(self, obj, event: QEvent) -> bool:
-        """处理标题标签的鼠标事件。"""
+        """Handles mouse events on the title label."""
         if obj == self.titleLabel:
             if event.type() == QEvent.Type.Enter:
                 self._show_tooltip()
@@ -94,13 +94,13 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
     @property
     def with_tooltip(self) -> bool:
         """
-        是否有tooltip
+        tooltip
         @return:
         """
         return self.tooltip_text is not None and len(self.tooltip_text) > 0
 
     def _show_tooltip(self) -> None:
-        """显示工具提示。"""
+        """Show tooltip."""
         if self.with_tooltip:
             if self._tooltip:
                 self._tooltip.close()
@@ -117,13 +117,13 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
             self._tooltip.show()
 
     def _hide_tooltip(self) -> None:
-        """隐藏工具提示。"""
+        """Hide tooltip."""
         if self._tooltip:
             self._tooltip.close()
             self._tooltip = None
 
     def set_options_by_list(self, options: List[ConfigItem]) -> None:
-        """通过 ConfigItem 列表设置下拉框选项。"""
+        """Sets combo box options from a list of ConfigItem."""
         self.combo_box.blockSignals(True)
         self.combo_box.clear()
         self._opts_list.clear()
@@ -135,7 +135,7 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         self.combo_box.blockSignals(False)
 
     def _on_index_changed(self, index: int) -> None:
-        """索引变化时发射信号。"""
+        """Emit signal when index changes."""
         if index == self.last_index:
             return
 
@@ -149,7 +149,7 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         self.value_changed.emit(index, val)
 
     def _update_desc(self) -> None:
-        """更新描述显示。"""
+        """Update description display."""
         if self.combo_box.currentIndex() >= 0:
             desc = self._opts_list[self.combo_box.currentIndex()].ui_desc
             if desc is None or len(desc) == 0:
@@ -157,7 +157,7 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
             self.setContent(desc)
 
     def setValue(self, value: object, emit_signal: bool = True) -> None:
-        """设置下拉框的值。"""
+        """Set the value of the combo box."""
         if not emit_signal:
             self.combo_box.blockSignals(True)
 
@@ -176,5 +176,5 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         self._update_desc()
 
     def getValue(self) -> object:
-        """获取当前选中的值。"""
+        """Get currently selected value."""
         return self.combo_box.itemData(self.combo_box.currentIndex())

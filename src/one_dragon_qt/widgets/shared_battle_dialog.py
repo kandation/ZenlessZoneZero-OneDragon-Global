@@ -37,7 +37,7 @@ class BattleInfo:
 class SharedConfigDialog(FramelessDialog):
     def __init__(self, parent=None):
         """
-        TODO 改造成资源下载
+        TODO 
         @param parent:
         """
         FramelessDialog.__init__(self, parent)

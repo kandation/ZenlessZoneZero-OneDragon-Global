@@ -12,7 +12,7 @@ from one_dragon.i18n import Lng
 
 
 class ImageDisplayLabel(QLabel):
-    """内部图片显示标签，支持绘制选择框."""
+    """Internal image display label, supports drawing selection box."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -48,20 +48,22 @@ class ImageDisplayLabel(QLabel):
 
 
 class OptimizedImageDisplayLabel(QScrollArea):
-    """优化的图片显示标签，支持点击、框选两种模式，带滚动条.
+    """
+    Optimized image display label, supports click and box-select modes, with scrollbar.
 
-    支持从文件路径或OpenCV RGB格式图片数组加载图片，提供多种交互模式。
-    所有选择区域坐标基于原始图片坐标系。
+    Supports loading images from file path or OpenCV RGB format image array, provides multiple interaction modes.
+    All selection area coordinates are based on the original image coordinate system.
     """
 
     area_selected = Signal(int, int, int, int)  # x, y, width, height ()
     point_clicked = Signal(int, int)  # x, y ()
 
     def __init__(self, parent=None):
-        """初始化图片显示标签.
+        """
+        .
 
         Args:
-            parent: 父窗口组件
+            parent:
         """
         QScrollArea.__init__(self, parent)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -98,10 +100,11 @@ class OptimizedImageDisplayLabel(QScrollArea):
         self.saved_scale_factor: Optional[float] = None
 
     def set_image(self, image_source: Union[str, np.ndarray]):
-        """设置要显示的图片.
+        """
+        Set the image to display.
 
         Args:
-            image_source: 图片源，可以是文件路径字符串或OpenCV RGB格式的numpy数组
+            image_source: Image source, can be a file path string or a numpy array in OpenCV RGB format
         """
         # See code.
         should_preserve_state = False
@@ -157,13 +160,14 @@ class OptimizedImageDisplayLabel(QScrollArea):
         self.previous_image_size = self.original_pixmap.size() if self.original_pixmap else None
 
     def _numpy_to_pixmap(self, image_array: np.ndarray) -> Optional[QPixmap]:
-        """将OpenCV RGB格式的numpy数组转换为QPixmap.
+        """
+        Convert an OpenCV RGB format numpy array to QPixmap.
 
         Args:
-            image_array: OpenCV RGB格式的图片数组，形状为 (height, width, 3)
+            image_array: Image array in OpenCV RGB format, shape (height, width, 3)
 
         Returns:
-            转换后的QPixmap对象，转换失败时返回None
+            Converted QPixmap object, or None if conversion fails
         """
         try:
             # uint8
@@ -195,10 +199,11 @@ class OptimizedImageDisplayLabel(QScrollArea):
             return None
 
     def set_scale_factor(self, factor: float):
-        """设置缩放因子.
+        """
+        Set the scale factor.
 
         Args:
-            factor: 缩放因子，1.0表示原始大小
+            factor: Scale factor, 1.0 means original size
         """
         self.scale_factor = factor
         self.update_display()
@@ -206,9 +211,10 @@ class OptimizedImageDisplayLabel(QScrollArea):
         self.update()
 
     def fit_to_window(self):
-        """适应窗口大小.
+        """
+        Fit to window size.
 
-        自动计算最佳缩放比例，使图片完整显示在可用区域内。
+        Automatically calculate the best scaling ratio to display the image completely within the available area.
         """
         if self.original_pixmap is None:
             return
@@ -230,9 +236,10 @@ class OptimizedImageDisplayLabel(QScrollArea):
         self.update_display()
 
     def update_display(self):
-        """更新图片显示.
+        """
+        Update image display.
 
-        根据当前缩放因子重新缩放并显示图片。
+        Rescale and display the image according to the current scale factor.
         """
         if self.original_pixmap is None:
             return
@@ -254,27 +261,30 @@ class OptimizedImageDisplayLabel(QScrollArea):
         self.image_label.resize(scaled_pixmap.size())
 
     def get_scale_percent(self) -> int:
-        """获取当前缩放百分比.
+        """
+        Get the current scale percent.
 
         Returns:
-            当前缩放百分比，100表示原始大小
+            Current scale percent, 100 means original size
         """
         return int(self.scale_factor * 100)
 
     def set_interaction_mode(self, mode: str):
-        """设置交互模式.
+        """
+        .
 
         Args:
-            mode: 交互模式 "click", "select"
+            mode:  "click", "select"
         """
         self.interaction_mode = mode
         if mode != "select":
             self.clear_selection()
 
     def clear_selection(self):
-        """清除选择区域.
+        """
+        Clear selection area.
 
-        清除当前的选择区域并重新绘制界面。
+        Clear the current selection area and redraw the interface.
         """
         self.selection_start = None
         self.selection_end = None
@@ -351,13 +361,14 @@ class OptimizedImageDisplayLabel(QScrollArea):
         QScrollArea.mouseReleaseEvent(self, event)
 
     def map_to_original_coords(self, label_pos: QPoint) -> Optional[QPoint]:
-        """将图片标签坐标转换为原图坐标.
+        """
+        Convert image label coordinates to original image coordinates.
 
         Args:
-            label_pos: 图片标签坐标系中的点
+            label_pos: Point in the image label coordinate system
 
         Returns:
-            原图坐标系中的点，如果转换失败返回None
+            Point in the original image coordinate system, returns None if conversion fails
         """
         if self.image_label.pixmap() is None or self.original_pixmap is None:
             return None
@@ -388,13 +399,14 @@ class OptimizedImageDisplayLabel(QScrollArea):
         return None
 
     def map_from_original_coords(self, original_pos: QPoint) -> Optional[QPoint]:
-        """将原图坐标转换为图片标签坐标.
+        """
+        Convert original image coordinates to image label coordinates.
 
         Args:
-            original_pos: 原图坐标系中的点
+            original_pos: Point in the original image coordinate system
 
         Returns:
-            图片标签坐标系中的点，如果转换失败返回None
+            Point in the image label coordinate system, returns None if conversion fails
         """
         if self.image_label.pixmap() is None:
             return None
@@ -420,10 +432,11 @@ class OptimizedImageDisplayLabel(QScrollArea):
 
 
     def resizeEvent(self, event):
-        """窗口大小改变时重新适应.
+        """
+        .
 
         Args:
-            event: 窗口大小改变事件
+            event:
         """
         QScrollArea.resizeEvent(self, event)
         # ，
@@ -433,20 +446,22 @@ class OptimizedImageDisplayLabel(QScrollArea):
 
 
 class ImageViewerWidget(QWidget):
-    """优化的图片查看器组件.
+    """
+    Optimized image viewer component.
 
-    提供完整的图片查看功能，包括缩放控制、区域选择等。
-    支持从文件路径或OpenCV RGB格式图片数组加载图片。
+    Provides complete image viewing functionality, including zoom control, area selection, etc.
+    Supports loading images from file path or OpenCV RGB format image array.
     """
 
     area_selected = Signal(int, int, int, int)  # x, y, width, height ()
     point_clicked = Signal(int, int)  # x, y ()
 
     def __init__(self, parent=None):
-        """初始化图片查看器组件.
+        """
+        .
 
         Args:
-            parent: 父窗口组件
+            parent:
         """
         QWidget.__init__(self, parent)
         self.current_mode = "click"  # "click", "select"
@@ -459,9 +474,10 @@ class ImageViewerWidget(QWidget):
         self.setup_ui()
 
     def setup_ui(self):
-        """设置界面.
+        """
+        Set up the interface.
 
-        创建并布局所有UI组件。
+        Create and layout all UI components.
         """
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -534,56 +550,61 @@ class ImageViewerWidget(QWidget):
         layout.addWidget(self.image_label)
 
     def set_image(self, image_source: Union[str, np.ndarray]):
-        """设置要显示的图片.
+        """
+        Set the image to display.
 
         Args:
-            image_source: 图片源，可以是文件路径字符串或OpenCV RGB格式的numpy数组
+            image_source: Image source, can be a file path string or a numpy array in OpenCV RGB format
         """
         self.image_label.set_image(image_source)
         # See code.
         self.scale_spinbox.setValue(self.image_label.get_scale_percent())
 
     def on_scale_changed(self, value: int):
-        """缩放比例改变.
+        """
+        .
 
         Args:
-            value: 新的缩放百分比
+            value:
         """
         scale_factor = value / 100.0
         self.image_label.set_scale_factor(scale_factor)
 
     def zoom_in(self):
-        """放大图片.
+        """
+        Zoom in the image.
 
-        将缩放比例增加10%。
+        Increase the scale factor by 10%.
         """
         current_value = self.scale_spinbox.value()
         new_value = min(1000, current_value + 10)
         self.scale_spinbox.setValue(new_value)
 
     def zoom_out(self):
-        """缩小图片.
+        """
+        Zoom out the image.
 
-        将缩放比例减少10%。
+        Decrease the scale factor by 10%.
         """
         current_value = self.scale_spinbox.value()
         new_value = max(10, current_value - 10)
         self.scale_spinbox.setValue(new_value)
 
     def fit_to_window(self):
-        """适应窗口大小.
+        """
+        Fit to window size.
 
-        自动调整图片缩放比例以适应当前窗口大小。
+        Automatically adjust the image scale to fit the current window size.
         """
         self.image_label.fit_to_window()
         self.scale_spinbox.setValue(self.image_label.get_scale_percent())
 
     def show_original_size(self):
-        """显示原图大小（100%缩放）."""
+        """Show original size (100% zoom)."""
         self.scale_spinbox.setValue(100)
 
     def on_mode_changed(self):
-        """模式改变回调."""
+        """."""
         current_data = self.mode_combo.currentData()
         self.current_mode = current_data
 
@@ -602,41 +623,45 @@ class ImageViewerWidget(QWidget):
             self.clear_selection()
 
     def on_area_selected(self, x: int, y: int, width: int, height: int):
-        """区域选择回调.
+        """
+        Area selection callback.
 
-        Args:
-            x: 选择区域左上角X坐标（原图坐标系）
-            y: 选择区域左上角Y坐标（原图坐标系）
-            width: 选择区域宽度
-            height: 选择区域高度
+Args:
+    x: X coordinate of the top-left corner of the selected area (original image coordinate system)
+    y: Y coordinate of the top-left corner of the selected area (original image coordinate system)
+    width: Width of the selected area
+    height: Height of the selected area
         """
         if self.current_mode == "select" and self.selection_label is not None:
             self.selection_label.setText(f"{gt(Lng.UI_K_97D03D4621)}: ({x}, {y}, {width}, {height})")
             self.area_selected.emit(x, y, width, height)
 
     def on_point_clicked(self, x: int, y: int):
-        """点击事件回调.
+        """
+        Click event callback.
 
-        Args:
-            x: 点击位置X坐标（原图坐标系）
-            y: 点击位置Y坐标（原图坐标系）
+Args:
+    x: X coordinate of the click position (original image coordinate system)
+    y: Y coordinate of the click position (original image coordinate system)
         """
         self.point_clicked.emit(x, y)
 
     def clear_selection(self):
-        """清除选择.
+        """
+        Clear selection.
 
-        清除当前的选择区域。
+Clear the current selection area.
         """
         self.image_label.clear_selection()
         if self.current_mode == "select" and self.selection_label is not None:
             self.selection_label.setText(gt(Lng.UI_K_EC0CBD918D))
 
     def set_interaction_mode(self, mode: str):
-        """设置交互模式.
+        """
+        .
 
         Args:
-            mode: 交互模式 "click", "select"
+            mode:  "click", "select"
         """
         # See code.
         if mode == "click":
@@ -645,10 +670,11 @@ class ImageViewerWidget(QWidget):
             self.mode_combo.setCurrentText(gt(Lng.UI_K_F546255948))
 
     def set_selection_enabled(self, enabled: bool):
-        """设置是否启用区域选择（兼容性方法）.
+        """
+        Set whether to enable area selection (compatibility method).
 
-        Args:
-            enabled: 是否启用区域选择功能
+Args:
+    enabled: Whether to enable the area selection function
         """
         # API，
         if enabled:

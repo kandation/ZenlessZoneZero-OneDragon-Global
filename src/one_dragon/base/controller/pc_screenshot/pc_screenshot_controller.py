@@ -19,8 +19,8 @@ from one_dragon.utils.log_utils import log
 
 class PcScreenshotController:
     """
-    截图控制器
-    使用策略模式管理不同的截图方法
+    Screenshot controller
+    Uses strategy pattern to manage different screenshot methods
     """
 
     def __init__(
@@ -39,14 +39,15 @@ class PcScreenshotController:
         self.active_strategy_name: str | None = None
 
     def get_screenshot(self, independent: bool = False, resize: bool = True) -> MatLike | None:
-        """根据初始化的方法获取截图
+        """
+        Take a screenshot using the initialized method.
 
         Args:
-            independent: 是否独立截图（不进行初始化，使用临时的截图器）
-            resize: 是否缩放到标准分辨率
+            independent: Whether to take an independent screenshot (no initialization, use a temporary screencapper)
+            resize: Whether to resize to standard resolution
 
         Returns:
-            截图数组，失败返回 None
+            Screenshot array, or None if failed
         """
         if not self.active_strategy_name and not independent:
             log.error(*log_nt('Screenshot method not initialized, call init_screenshot() first'))
@@ -86,13 +87,14 @@ class PcScreenshotController:
         return None
 
     def init_screenshot(self, method: str) -> str | None:
-        """初始化截图方法，带有回退机制
+        """
+        Initialize the screenshot method with fallback.
 
         Args:
-            method: 首选的截图方法
+            method: Preferred screenshot method
 
         Returns:
-            成功初始化的方法名称，全部失败返回 None
+            The name of the successfully initialized method, or None if all fail
         """
         # ，
         if (
@@ -116,23 +118,24 @@ class PcScreenshotController:
         return None
 
     def cleanup_resources(self):
-        """清理所有截图策略的资源"""
+        """Clean up resources of all screenshot strategies"""
         for strategy in self.strategies.values():
             strategy.cleanup()
         self.active_strategy_name = None
 
     def cleanup(self):
-        """清理资源"""
+        """Clean up resources"""
         self.cleanup_resources()
 
     def _get_method_priority_list(self, method: str) -> list:
-        """获取截图方法的优先级列表
+        """
+        Get the priority list of screenshot methods.
 
         Args:
-            method: 首选方法
+            method: Preferred method
 
         Returns:
-            方法名称列表，按优先级排序
+            List of method names sorted by priority
         """
         default_priority = [
             ScreenshotMethodEnum.PRINT_WINDOW.value.value,

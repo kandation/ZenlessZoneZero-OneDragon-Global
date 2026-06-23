@@ -126,9 +126,8 @@ class LostVoidBangbooStore(ZOperation):
 
     def get_artifact_pos(self, screen: MatLike) -> List[LostVoidArtifactPos]:
         """
-        获取藏品的位置
-        @param screen: 游戏画面
-        @return: 识别到的藏品
+        @param screen: 
+        @return:
         """
         artifact_pos_list: list[LostVoidArtifactPos] = self.ctx.lost_void.get_artifact_pos(
             screen,
@@ -176,8 +175,7 @@ class LostVoidBangbooStore(ZOperation):
 
     def check_min_blood_valid(self, screen: MatLike) -> bool:
         """
-        识别当前血量是否满足购买
-        @param screen: 游戏画面
+        @param screen: 
         @return:
         """
         min_blood = self.ctx.lost_void.challenge_config.store_blood_min
@@ -204,7 +202,6 @@ class LostVoidBangbooStore(ZOperation):
     @operation_node(Lng.OP_K_5CE14D24BA)
     def after_confirm(self) -> OperationRoundResult:
         """
-        处理可能出现的武备升级环节
         @return:
         """
         screen_name = self.check_and_update_current_screen(self.last_screenshot)

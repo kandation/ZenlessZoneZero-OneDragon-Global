@@ -14,17 +14,17 @@ class OcrMatcher:
 
     def update_use_gpu(self, use_gpu: bool) -> None:
         """
-        更新是否使用gpu
+        gpu
         Args:
-            use_gpu: 是否使用gpu
+            use_gpu: gpu
         """
         pass
 
     def is_use_gpu(self) -> bool:
         """
-        是否使用gpu
+        gpu
         Returns:
-            是否使用gpu
+            gpu
         """
         return False
 
@@ -42,11 +42,9 @@ class OcrMatcher:
 
     def run_ocr_single_line(self, image: MatLike, threshold: float | None = None, strict_one_line: bool = True) -> str:
         """
-        单行文本识别 手动合成一行 按匹配结果从左到右 从上到下
-        理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
-        :param image: 图片
-        :param threshold: 阈值
-        :param strict_one_line: True时认为当前只有单行文本 False时依赖程序合并成一行
+        :param image: 
+        :param threshold: 
+        :param strict_one_line: True False
         :return:
         """
         raise NotImplementedError('由具体的OCR实现提供')
@@ -54,10 +52,10 @@ class OcrMatcher:
     def run_ocr(self, image: MatLike, threshold: float | None = None,
                 merge_line_distance: float = -1) -> dict[str, MatchResultList]:
         """
-        对图片进行OCR 返回所有匹配结果
-        :param image: 图片
-        :param threshold: 匹配阈值
-        :param merge_line_distance: 多少行距内合并结果 -1为不合并 理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
+        OCR 
+        :param image: 
+        :param threshold: 
+        :param merge_line_distance:  -1  
         :return: {key_word: []}
         """
         raise NotImplementedError('由具体的OCR实现提供')
@@ -69,15 +67,15 @@ class OcrMatcher:
             merge_line_distance: float = -1,
     ) -> list[OcrMatchResult]:
         """
-        对图片进行OCR 返回所有识别结果
+        OCR 
 
         Args:
-            image: 图片
-            threshold: 匹配阈值
-            merge_line_distance: 多少行距内合并结果 -1为不合并 理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
+            image: 
+            threshold: 
+            merge_line_distance:  -1  
 
         Returns:
-            ocr_result_list: 识别结果列表
+            ocr_result_list:
         """
         raise NotImplementedError('由具体的OCR实现提供')
 
@@ -89,11 +87,11 @@ class OcrMatcher:
             merge_line_distance: float = -1,
     ) -> dict[str, MatchResultList]:
         """
-        裁剪图片后进行OCR 自动处理 overlay 坐标偏移
-        :param image: 原图
-        :param rect: 裁剪区域
-        :param threshold: 匹配阈值
-        :param merge_line_distance: 多少行距内合并结果 -1为不合并
+        OCR  overlay 
+        :param image: 
+        :param rect: 
+        :param threshold: 
+        :param merge_line_distance:  -1
         :return: {key_word: []}
         """
         from one_dragon.utils import cv2_utils

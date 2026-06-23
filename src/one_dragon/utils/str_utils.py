@@ -9,10 +9,10 @@ _WITH_CHINESE_PATTERN = re.compile(r'[\u4e00-\u9fff]+')
 
 def find(source: str, target: str, ignore_case: bool = False) -> int:
     """
-    字符串find的封装 在原目标串中招目标字符串
-    :param source: 原字符串
-    :param target: 目标字符串
-    :param ignore_case: 是否忽略大小写
+    find 
+    :param source: 
+    :param target: 
+    :param ignore_case: 
     :return:
     """
     if source is None or target is None:
@@ -26,13 +26,13 @@ def find(source: str, target: str, ignore_case: bool = False) -> int:
 def find_by_lcs(source: str, target: str, percent: float = 0.3,
                 ignore_case: bool = True) -> bool:
     """
-    根据最长公共子序列长度和一定阈值 判断字符串是否有包含关系。
-    用于OCR结果和目标的匹配
-    :param source: OCR目标
-    :param target: OCR结果
-    :param percent: 最长公共子序列长度 需要占 source长度 的百分比
-    :param ignore_case: 是否忽略大小写
-    :return: 是否包含
+    Determine if strings have a containment relationship based on LCS length and a threshold.
+    Used for matching OCR results with targets.
+    :param source: OCR target
+    :param target: OCR result
+    :param percent: Percentage of source length the LCS must occupy
+    :param ignore_case: Whether to ignore case
+    :return: Whether source is contained in target
     """
     if source is None or target is None or len(source) == 0 or len(target) == 0:
         return False
@@ -46,10 +46,9 @@ def find_by_lcs(source: str, target: str, percent: float = 0.3,
 
 def longest_common_subsequence_length(str1: str, str2: str) -> int:
     """
-    找两个字符串的最长公共子序列长度
     :param str1:
     :param str2:
-    :return: 长度
+    :return:
     """
     m = len(str1)
     n = len(str2)
@@ -70,10 +69,9 @@ def longest_common_subsequence_length(str1: str, str2: str) -> int:
 
 def get_positive_digits(v: str, err: Optional[int] = None) -> Optional[int]:
     """
-    返回字符串中的数字部分 不包含符号
-    :param v: 字符串
-    :param err: 原字符串中没有数字的话返回的值
-    :return: 字符串中的数字
+    :param v: 
+    :param err: 
+    :return:
     """
     try:
         return int(remove_not_digit(v))
@@ -83,10 +81,9 @@ def get_positive_digits(v: str, err: Optional[int] = None) -> Optional[int]:
 
 def get_positive_float(v: str, err: Optional[int] = None) -> Optional[float]:
     """
-    返回字符串中的数字部分 不包含符号
-    :param v: 字符串
-    :param err: 原字符串中没有数字的话返回的值
-    :return: 字符串中的数字
+    :param v: 
+    :param err: 
+    :return:
     """
     try:
         fix = re.sub(r'[^\d.]+', '', v)
@@ -97,7 +94,6 @@ def get_positive_float(v: str, err: Optional[int] = None) -> Optional[float]:
 
 def remove_not_digit(v: str) -> str:
     """
-    移除字符串中的非数字部分
     :param v:
     :return:
     """
@@ -107,11 +103,11 @@ def remove_not_digit(v: str) -> str:
 def find_best_match_by_lcs(word: str, target_word_list: List[str],
                            lcs_percent_threshold: Optional[float] = None) -> Optional[int]:
     """
-    在目标词中，找出LCS比例最大的
-    :param word: 候选词
-    :param target_word_list: 目标词列表
-    :param lcs_percent_threshold: 要求的LCS阈值
-    :return: 最符合的目标词的下标
+    Find the target word with the highest LCS ratio from a list.
+    :param word: Candidate word
+    :param target_word_list: List of target words
+    :param lcs_percent_threshold: Required LCS threshold
+    :return: Index of the best matching target word
     """
     target_idx: Optional[int] = None
     target_lcs_percent: Optional[float] = None
@@ -132,7 +128,7 @@ def find_best_match_by_lcs(word: str, target_word_list: List[str],
 
 def find_best_match_by_difflib(word: str, target_word_list: List[str], cutoff=0.6) -> Optional[int]:
     """
-    在目标列表中，找出最相近的一个词语对应的下标
+    Find the index of the most similar word in a target list using difflib.
     :param word:
     :param target_word_list:
     :return:
@@ -146,7 +142,7 @@ def find_best_match_by_difflib(word: str, target_word_list: List[str], cutoff=0.
 
 def find_in_list_with_fuzzy(target: str, word_list: list[str], cutoff: float = 0.6) -> int | None:
     """
-    精确匹配优先 + 兜底模糊匹配，返回目标在列表中的索引
+    Exact match first, fallback to fuzzy match, return index in list.
     """
     # See code.
     if target in word_list:
@@ -157,7 +153,6 @@ def find_in_list_with_fuzzy(target: str, word_list: list[str], cutoff: float = 0
 
 def find_most_similar(str_list1: List[str], str_list2: List[str]) -> Tuple[Optional[int], Optional[int]]:
     """
-    多个字符串之间的匹配 找出最匹配的一组下标
     :param str_list1:
     :param str_list2:
     :return:
@@ -180,14 +175,14 @@ def find_most_similar(str_list1: List[str], str_list2: List[str]) -> Tuple[Optio
 
 def with_chinese(s: str) -> bool:
     """
-    判断一个字符串是否包含中文
+    Check if a string contains Chinese characters
     """
     return _WITH_CHINESE_PATTERN.search(s) is not None
 
 
 def levenshtein_distance(s1: str, s2: str) -> int:
     """
-    计算两个字符串之间的 Levenshtein 编辑距离
+    Levenshtein
     """
     if len(s1) < len(s2):
         return levenshtein_distance(s2, s1)
@@ -214,11 +209,11 @@ def find_best_match_by_similarity(
     threshold: float = 0.5
 ) -> Tuple[Optional[str], float]:
     """
-    在目标列表中，根据编辑距离找出与OCR文本最相似的一个
-    :param ocr_text: OCR识别出的文本
-    :param target_texts: 目标文本列表
-    :param threshold: 相似度阈值，高于此值才被认为有效
-    :return: (最佳匹配的文本, 相似度分数)
+    Find the most similar text to OCR text from a target list based on edit distance.
+    :param ocr_text: Text recognized by OCR
+    :param target_texts: List of target texts
+    :param threshold: Similarity threshold above which the match is considered valid
+    :return: (best matching text, similarity score)
     """
     if not ocr_text or not target_texts:
         return None, 0.0
@@ -254,19 +249,19 @@ def is_target_after_ocr_list(
         cutoff: float = 0.6,
 ) -> bool:
     """
-    根据已知的顺序列表，判断目标字符串是否在当前识别的文本列表后方出现
+    Determine if the target string appears after the currently recognized text list based on a known ordered list.
 
-    通常用于一堆副本中找目标副本的位置
+    Usually used to find the position of a target instance among a set of instances.
 
     Args:
-        target_cn: 目标字符串
-        order_cn_list: 已知的有序列表
-        ocr_result_list: 当前画面识别的文本列表
-        gt_mode: 多语言模式
-        cutoff: 相似度阈值
+        target_cn: Target string
+        order_cn_list: Known ordered list
+        ocr_result_list: List of texts recognized from the current screen
+        gt_mode: Multi-language mode
+        cutoff: Similarity threshold
 
     Returns:
-        bool: 目标字符串是否在当前识别的文本列表后方出现
+        bool: Whether the target string appears after the currently recognized text list
     """
     found_target: bool = False  # See code.
     found_before_target: bool = False  # See code.
@@ -283,9 +278,8 @@ def is_target_after_ocr_list(
 
 def remove_whitespace(v: str | None) -> str:
     """
-    移除字符串中的所有空白字符
-    :param v: 原始字符串
-    :return: 清理空白字符后的字符串
+    :param v: 
+    :return:
     """
     if v is None:
         return ""

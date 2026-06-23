@@ -22,7 +22,7 @@ class InstallRunner(QThread):
 
     def run(self):
         """
-        运行 最后发送结束信号
+        Run and finally send end signal
         :return:
         """
         result = self.method(self.progress_callback)
@@ -30,9 +30,8 @@ class InstallRunner(QThread):
 
     def progress_callback(self, progress: float, message: str) -> None:
         """
-        进度回调
-        :param progress: 当前进度 0~1 的小数
-        :param message: 当前信息
+        :param progress:  0~1 
+        :param message: 
         :return:
         """
         self.progress_changed.emit(progress, message)
@@ -49,7 +48,7 @@ class DisplayChecker(QThread):
 
     def run(self):
         """
-        运行 最后发送结束信号
+        Run and finally send end signal
         :return:
         """
         result = self.method()
@@ -102,8 +101,8 @@ class BaseInstallCard(MultiPushSettingCard):
 
     def start_progress(self) -> None:
         """
-        开始运行
-        :return:
+        Start running
+:return:
         """
         if self.install_runner.isRunning():
             log.warning(*log_nt("I know you're anxious but hold on, running now"))
@@ -113,9 +112,8 @@ class BaseInstallCard(MultiPushSettingCard):
 
     def update_progress(self, progress: float, message: str) -> None:
         """
-        安装过程中的进度回调
-        :param progress: 当前进度
-        :param message: 进度信息
+        :param progress: 
+        :param message: 
         :return:
         """
         self.progress_changed.emit(progress, message)
@@ -123,8 +121,8 @@ class BaseInstallCard(MultiPushSettingCard):
 
     def on_progress_done(self, success: bool, msg: str) -> None:
         """
-        安装结束的回调 发送结束信号
-        :return:
+        Callback for installation completion, sends finish signal
+:return:
         """
         if success:
             self.progress_changed.emit(100, None)
@@ -136,17 +134,17 @@ class BaseInstallCard(MultiPushSettingCard):
 
     def after_progress_done(self, success: bool, msg: str) -> None:
         """
-        安装结束的回调，由子类自行实现
-        :param success: 是否成功
-        :param msg: 提示信息
-        :return:
+        Callback for installation completion, implemented by subclasses
+:param success: Whether successful
+:param msg: Information message
+:return:
         """
         pass
 
     def check_and_update_display(self) -> None:
         """
-        检查状态并更新显示
-        :return:
+        Check status and update display
+:return:
         """
         if self.display_checker.isRunning():
             log.warning(*log_nt("I know you're anxious but hold on, running now"))
@@ -156,16 +154,15 @@ class BaseInstallCard(MultiPushSettingCard):
 
     def get_display_content(self) -> Tuple[QIcon, str]:
         """
-        获取需要显示的状态，由子类自行实现
-        :return: 显示的图标、文本
+        Get the status to display, implemented by subclasses
+:return: Icon and text to display
         """
         pass
 
     def update_display(self, icon: Optional[QIcon], message: str):
         """
-        更新显示
-        :param icon: 图标
-        :param message: 文本
+        :param icon: 
+        :param message: 
         :return:
         """
         if message is not None:

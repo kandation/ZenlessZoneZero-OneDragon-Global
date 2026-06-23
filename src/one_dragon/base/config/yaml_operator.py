@@ -37,8 +37,8 @@ class YamlOperator:
 
     def __init__(self, file_path: str | None = None):
         """
-        yml文件的操作器
-        :param file_path: yml文件的路径。不传入时认为是mock，用于测试。
+        Operator for yml file
+        :param file_path: Path to the yml file. If not provided, it is considered a mock for testing.
         """
 
         self.file_path: str | None = file_path
@@ -51,7 +51,7 @@ class YamlOperator:
 
     def __read_from_file(self) -> None:
         """
-        从yml文件中读取数据
+        yml
         :return:
         """
         if self.file_path is None:
@@ -75,8 +75,7 @@ class YamlOperator:
 
     def save_diy(self, text: str):
         """
-        按自定义的文本格式
-        :param text: 自定义的文本
+        :param text: 
         :return:
         """
         if self.file_path is None:
@@ -102,7 +101,7 @@ class YamlOperator:
 
     def delete(self):
         """
-        删除配置文件
+        Delete the configuration file
         :return:
         """
         if self.file_path is None:
@@ -114,7 +113,7 @@ class YamlOperator:
     @property
     def is_file_exists(self) -> bool:
         """
-        配置文件是否存在
+        Whether the configuration file exists
         :return:
         """
         return bool(self.file_path) and os.path.exists(self.file_path)

@@ -21,7 +21,7 @@ class AutoBattleApp(ZApplication):
 
     def __init__(self, ctx: ZContext):
         """
-        识别后进行闪避
+        Dodge after recognition
         """
         ZApplication.__init__(
             self,
@@ -32,15 +32,15 @@ class AutoBattleApp(ZApplication):
 
     def handle_init(self) -> None:
         """
-        执行前的初始化 由子类实现
-        注意初始化要全面 方便一个指令重复使用
+        Initialization before execution, implemented by subclasses
+        Note that initialization should be comprehensive for easy reuse of a command
         """
         pass
 
     @operation_node(Lng.OP_K_32D63583BB, is_start_node=True)
     def check_gamepad(self) -> OperationRoundResult:
         """
-        检测手柄
+        Detect gamepad
         :return:
         """
         gamepad_type = self.ctx.battle_assistant_config.control_method
@@ -63,7 +63,7 @@ class AutoBattleApp(ZApplication):
     @operation_node(Lng.OP_K_F7FF5E031D)
     def load_op(self) -> OperationRoundResult:
         """
-        加载战斗指令
+        Load battle commands
         :return:
         """
         try:
@@ -91,7 +91,7 @@ class AutoBattleApp(ZApplication):
     @operation_node(Lng.OP_K_0508FF47CA, mute=True)
     def check_screen(self) -> OperationRoundResult:
         """
-        识别当前画面 并进行点击
+        Recognize current screen and perform clicks
         :return:
         """
         self.ctx.auto_battle_context.check_battle_state(self.last_screenshot, self.last_screenshot_time)

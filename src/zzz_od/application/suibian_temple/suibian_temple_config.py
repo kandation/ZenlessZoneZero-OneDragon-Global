@@ -12,7 +12,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def yum_cha_sin(self) -> bool:
-        """饮茶仙-开关"""
+        """-"""
         return self.get('yum_cha_sin', True)
 
     @yum_cha_sin.setter
@@ -21,7 +21,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def yum_cha_sin_period_refresh(self) -> bool:
-        """饮茶仙-定期采办-是否刷新"""
+        """Yum Cha Sin - Regular Procurement - Whether to refresh"""
         return self.get('yum_cha_sin_period_refresh', True)
 
     @yum_cha_sin_period_refresh.setter
@@ -30,7 +30,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def adventure_duration(self) -> str:
-        """游历-时间"""
+        """-"""
         return self.get('adventure_duration', SuibianTempleAdventureDispatchDuration.HOUR_20.name)
 
     @adventure_duration.setter
@@ -39,7 +39,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def adventure_mission_1(self) -> str:
-        """游历-任务1"""
+        """-1"""
         return self.get('adventure_mission_1', SuibianTempleAdventureMission.RESEARCH_3_4.name)
 
     @adventure_mission_1.setter
@@ -48,7 +48,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def adventure_mission_2(self) -> str:
-        """游历-任务2"""
+        """-2"""
         return self.get('adventure_mission_2', SuibianTempleAdventureMission.RESEARCH_2_4.name)
 
     @adventure_mission_2.setter
@@ -57,7 +57,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def adventure_mission_3(self) -> str:
-        """游历-任务3"""
+        """-3"""
         return self.get('adventure_mission_3', SuibianTempleAdventureMission.RESEARCH_1_4.name)
 
     @adventure_mission_3.setter
@@ -66,7 +66,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def adventure_mission_4(self) -> str:
-        """游历-任务4"""
+        """-4"""
         return self.get('adventure_mission_4', SuibianTempleAdventureMission.COMMUNITY_3_4.name)
 
     @adventure_mission_4.setter
@@ -75,7 +75,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def craft_drag_times(self) -> int:
-        """制造-最大下拉次数"""
+        """-"""
         return self.get('craft_drag_times', 10)
 
     @craft_drag_times.setter
@@ -84,7 +84,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def good_goods_purchase_enabled(self) -> bool:
-        """好物铺购买-开关"""
+        """-"""
         return self.get('good_goods_purchase_enabled', False)
 
     @good_goods_purchase_enabled.setter
@@ -93,7 +93,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def boo_box_purchase_enabled(self) -> bool:
-        """邦巢-购买"""
+        """-"""
         return self.get('boo_box_purchase_enabled', False)
 
     @boo_box_purchase_enabled.setter
@@ -102,7 +102,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def boo_box_adventure_price(self) -> str:
-        """邦巢-游历-最低价格"""
+        """--"""
         return self.get('boo_box_adventure_price', BangbooPrice.S4.name)
 
     @boo_box_adventure_price.setter
@@ -111,7 +111,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def boo_box_craft_price(self) -> str:
-        """邦巢-制造-最低价格"""
+        """--"""
         return self.get('boo_box_craft_price', BangbooPrice.S4.name)
 
     @boo_box_craft_price.setter
@@ -120,7 +120,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def boo_box_sell_price(self) -> str:
-        """邦巢-售卖-最低价格"""
+        """--"""
         return self.get('boo_box_sell_price', BangbooPrice.S4.name)
 
     @boo_box_sell_price.setter
@@ -129,7 +129,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def pawnshop_omnicoin_enabled(self) -> bool:
-        """德丰大押-百宝通-开关"""
+        """--"""
         return self.get('pawnshop_omnicoin_enabled', True)
 
     @pawnshop_omnicoin_enabled.setter
@@ -138,7 +138,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def pawnshop_omnicoin_priority(self) -> list[str]:
-        """德丰大押-百宝通-优先级"""
+        """Defeng Pawnshop - Omnicoin - Priority"""
         return self.get('pawnshop_omnicoin_priority', [
             i.name
             for i in PawnshopOmnicoinGoods
@@ -150,7 +150,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def pawnshop_crest_enabled(self) -> bool:
-        """德丰大押-云纹徽-开关"""
+        """--"""
         return self.get('pawnshop_crest_enabled', True)
 
     @pawnshop_crest_enabled.setter
@@ -159,7 +159,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def pawnshop_crest_priority(self) -> list[str]:
-        """德丰大押-云纹徽-优先级"""
+        """Defeng Pawnshop - Cloud Pattern Crest - Priority"""
         return self.get('pawnshop_crest_priority', [
             i.name
             for i in PawnshopCrestGoods
@@ -171,7 +171,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def pawnshop_crest_unlimited_denny_enabled(self) -> bool:
-        """德丰大押-云纹徽-不限购丁尼-开关"""
+        """Defeng Pawnshop - Cloud Pattern Crest - Unlimited Denny - Switch"""
         return self.get('pawnshop_crest_unlimited_denny_enabled', False)
 
     @pawnshop_crest_unlimited_denny_enabled.setter
@@ -180,7 +180,7 @@ class SuibianTempleConfig(ApplicationConfig):
 
     @property
     def auto_manage_enabled(self) -> bool:
-        """自动托管-开关"""
+        """-"""
         return self.get('auto_manage_enabled', True)
 
     @auto_manage_enabled.setter

@@ -5,7 +5,7 @@ from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 
 class HorizontalSettingCardGroup(QWidget):
-    """水平布局的设置卡片组，用于在一行中显示多个设置卡片"""
+    """Horizontal layout setting card group, used to display multiple setting cards in one row."""
 
     def __init__(
         self,
@@ -30,12 +30,12 @@ class HorizontalSettingCardGroup(QWidget):
                 self.add_card(card)
 
     def add_card(self, card: QWidget) -> None:
-        """添加设置卡片到布局中"""
+        """Add a setting card to the layout"""
         card.setParent(self)
         # See code.
         self.h_layout.addWidget(card, 1, Qt.AlignmentFlag.AlignTop)
 
     def add_cards(self, cards: list[QWidget]) -> None:
-        """批量添加设置卡片"""
+        """Add multiple setting cards"""
         for card in cards:
             self.add_card(card)

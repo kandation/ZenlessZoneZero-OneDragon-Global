@@ -1,7 +1,7 @@
 """
-PushDeer 推送渠道
+PushDeer push channel
 
-提供通过 PushDeer 服务发送消息的功能，支持自定义服务地址。
+Provides functionality to send messages via PushDeer service, supports custom service URL.
 """
 
 import requests
@@ -16,17 +16,17 @@ from one_dragon.utils.i18_utils import gt
 
 
 class PushDeer(PushChannel):
-    """PushDeer 推送渠道实现类"""
+    """PushDeer"""
 
     def __init__(self) -> None:
-        """初始化 PushDeer 推送渠道配置"""
+        """PushDeer"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="KEY",
                 title=gt(Lng.UI_K_FCA9203C3A),
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 PushDeer 的 KEY",
+                placeholder=gt('Enter PushDeer key'),
                 required=True
             ),
             PushChannelConfigField(
@@ -34,7 +34,7 @@ class PushDeer(PushChannel):
                 title=gt(Lng.UI_K_F31CD83842),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 PushDeer 的 推送URL",
+                placeholder=gt('Enter PushDeer push URL'),
                 required=False
             )
         ]
@@ -55,17 +55,17 @@ class PushDeer(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 PushDeer
+        Push message to PushDeer
 
         Args:
-            config: 配置字典，包含 KEY、URL
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（暂不支持）
-            proxy_url: 代理地址
+            config: Configuration dictionary, contains KEY, URL
+            title: Message title
+            content: Message content
+            image: Image data (not supported yet)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         try:
             push_key = config.get('KEY', '')
@@ -104,13 +104,13 @@ class PushDeer(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 PushDeer 配置
+        Validate PushDeer configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation status and error message
         """
         push_key = config.get('KEY', '')
 

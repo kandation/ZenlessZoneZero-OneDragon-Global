@@ -20,7 +20,7 @@ class OpenAndEnterGame(Operation):
     @operation_node(Lng.OP_OPEN_GAME, is_start_node=True, screenshot_before_round=False)
     def open_game(self) -> OperationRoundResult:
         """
-        打开游戏
+        Open the game.
         :return:
         """
         hdr_op = DisableAutoHDR(self.ctx)

@@ -59,7 +59,7 @@ class PivotNavigatorInterface(BaseInterface):
 
     def create_sub_interface(self):
         """
-        创建下面的子页面
+        Create sub-pages below.
         :return:
         """
         pass
@@ -85,26 +85,26 @@ class PivotNavigatorInterface(BaseInterface):
             current_widget.on_interface_shown()
 
     def on_interface_shown(self) -> None:
-        """子界面显示时 进行初始化"""
+        """Initialize when child interface is shown"""
         current_widget = self.stacked_widget.currentWidget()
         if isinstance(current_widget, PageStackWrapper | BaseInterface):
             current_widget.on_interface_shown()
 
     def on_interface_hidden(self) -> None:
-        """子界面隐藏时的回调"""
+        """Callback when child interface is hidden"""
         current_widget = self.stacked_widget.currentWidget()
         if isinstance(current_widget, PageStackWrapper | BaseInterface):
             current_widget.on_interface_hidden()
 
     def push_setting_interface(self, title: str, content: QWidget) -> None:
-        """在当前子页面的 PageStackWrapper 中推入二级设置界面。"""
+        """Push a secondary settings interface into the PageStackWrapper of the current sub-page."""
         current_widget = self.stacked_widget.currentWidget()
         if isinstance(current_widget, PageStackWrapper):
             current_widget.push_setting(title, content)
             self.secondary_state_changed.emit(True)
 
     def pop_setting_interface(self) -> None:
-        """重置当前子页面的 PageStackWrapper 到根页面。"""
+        """Reset the PageStackWrapper of the current sub-page to the root page."""
         current_widget = self.stacked_widget.currentWidget()
         if isinstance(current_widget, PageStackWrapper):
             current_widget.reset_to_root()

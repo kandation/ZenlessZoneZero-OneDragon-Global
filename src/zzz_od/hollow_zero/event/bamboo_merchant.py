@@ -25,7 +25,6 @@ class BambooMerchant(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        在邦布商人的画面了 尽量购买
         :param ctx:
         """
         ZOperation.__init__(

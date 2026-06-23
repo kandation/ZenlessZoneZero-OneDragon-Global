@@ -1,10 +1,10 @@
 """
-可拖动列表组件演示
+Draggable list component demo
 
-演示 DraggableList 组件的使用方法。
-展示如何创建可拖动交换位置的列表，支持自定义列表行内容。
-采用 Fluent Design 风格设计。
-支持主题切换功能。
+Demonstrates usage of DraggableList component.
+Shows how to create a list with draggable swap positions, supports custom list row content.
+Designed with Fluent Design style.
+Supports theme switching.
 """
 
 import sys
@@ -34,7 +34,7 @@ from one_dragon.utils.i18_utils import gt
 
 
 class TaskItem:
-    """任务项数据类"""
+    """Task item data class"""
 
     def __init__(self, id: str, title: str, priority: str):
         self.id = id
@@ -46,7 +46,7 @@ class TaskItem:
 
 
 class TaskItemWidget(CardWidget):
-    """任务项的自定义显示组件"""
+    """Custom display widget for task item"""
 
     def __init__(self, task: TaskItem, parent=None):
         super().__init__(parent=parent)
@@ -76,7 +76,7 @@ class TaskItemWidget(CardWidget):
         layout.addWidget(self.drag_hint)
 
     def _set_priority_style(self, priority: str):
-        """设置优先级标签的样式"""
+        """Set priority label style"""
         priority_map = {
             "高": ("🔴 高", "#d13438"),
             "中": ("🟡 中", "#ff8c00"),
@@ -98,13 +98,13 @@ class TaskItemWidget(CardWidget):
             self.priority_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
     def update_task(self, task: TaskItem):
-        """更新显示的任务信息"""
+        """Update displayed task info"""
         self.title_label.setText(task.title)
         self._set_priority_style(task.priority)
 
 
 class NoEffectDialog(MessageBoxBase):
-    """测试对话框 - 验证 DraggableList 在对话框中的表现"""
+    """-  DraggableList"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -112,7 +112,7 @@ class NoEffectDialog(MessageBoxBase):
         self.yesButton.setText("确定")
         self.cancelButton.setText("取消")
 
-        self.titleLabel = SubtitleLabel(text="DraggableList 对话框测试")
+        self.titleLabel = SubtitleLabel(text=gt('DraggableList dialog test'))
         self.viewLayout.addWidget(self.titleLabel)
 
         # See code.
@@ -138,7 +138,7 @@ class NoEffectDialog(MessageBoxBase):
         self.viewLayout.addStretch(1)
 
     def _add_test_tasks(self):
-        """添加测试任务"""
+        """Add test tasks"""
         test_tasks = [
             TaskItem("1", "对话框任务A", "高"),
             TaskItem("2", "对话框任务B", "中"),
@@ -151,15 +151,15 @@ class NoEffectDialog(MessageBoxBase):
             self.test_drag_list.add_item(task, widget)
 
     def _on_order_changed(self, data_list: list):
-        """顺序改变时的回调"""
+        """Callback when order changes"""
         print(f"对话框列表顺序已更新: {data_list}")
 
 
 class DraggableListDemo(FluentWindow):
-    """可拖动列表演示窗口"""
+    """Draggable list demo window"""
 
     def __init__(self) -> None:
-        """初始化演示窗口"""
+        """Initialize demo window"""
         super().__init__()
         self.setWindowTitle("DraggableList - 可拖动列表演示")
         self.resize(700, 500)  # See code.
@@ -192,7 +192,7 @@ class DraggableListDemo(FluentWindow):
         self._update_theme_btn()
 
     def _create_demo_section(self, layout: QVBoxLayout) -> None:
-        """创建组件演示区域"""
+        """Create component demo area"""
         # See code.
         title_label = SubtitleLabel("DraggableList 组件演示")
         layout.addWidget(title_label)
@@ -273,7 +273,7 @@ class DraggableListDemo(FluentWindow):
         layout.addLayout(btn_layout)
 
     def _add_sample_tasks(self) -> None:
-        """添加示例任务"""
+        """Add sample tasks"""
         sample_tasks = [
             TaskItem("1", "完成需求分析文档", "高"),
             TaskItem("2", "设计系统架构", "高"),
@@ -292,7 +292,7 @@ class DraggableListDemo(FluentWindow):
             self.drag_list.add_item(task, widget)
 
     def _on_order_changed(self, data_list: list) -> None:
-        """当顺序改变时更新显示"""
+        """Update display when order changes"""
         task_count = len(data_list)
         order_text = " → ".join([f"{task.title[:4]}..." for task in data_list[:5]])
         if task_count > 5:
@@ -312,7 +312,7 @@ class DraggableListDemo(FluentWindow):
         )
 
     def _add_new_task(self) -> None:
-        """添加新任务"""
+        """Add new task"""
         task_count = self.drag_list.get_item_count()
         new_task = TaskItem(
             str(task_count + 1),
@@ -326,7 +326,7 @@ class DraggableListDemo(FluentWindow):
         self._on_order_changed(self.drag_list.get_data_list())
 
     def _reset_list(self) -> None:
-        """重置列表"""
+        """Reset list"""
         self.drag_list.clear()
         self._add_sample_tasks()
 
@@ -344,21 +344,21 @@ class DraggableListDemo(FluentWindow):
         )
 
     def _toggle_theme(self) -> None:
-        """切换主题"""
+        """Toggle theme"""
         current_theme = qconfig.theme
         new_theme = Theme.DARK if current_theme == Theme.LIGHT else Theme.LIGHT
         setTheme(new_theme)
         self._update_theme_btn()
 
     def _update_theme_btn(self) -> None:
-        """更新主题按钮文本"""
+        """Update theme button text"""
         if qconfig.theme == Theme.LIGHT:
             self.theme_btn.setText("🌙 切换到暗色主题")
         else:
             self.theme_btn.setText("☀️ 切换到亮色主题")
 
     def _open_test_dialog(self) -> None:
-        """打开测试对话框"""
+        """Open test dialog"""
         dialog = NoEffectDialog(parent=self)
         result = dialog.exec()
 
@@ -375,7 +375,7 @@ class DraggableListDemo(FluentWindow):
 
 
 def main() -> None:
-    """主函数"""
+    """Main function"""
     app = QApplication(sys.argv)
     window = DraggableListDemo()
     window.show()

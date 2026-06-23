@@ -3,10 +3,11 @@ from qfluentwidgets import FluentIcon
 from one_dragon.base.operation.one_dragon_context import OneDragonContext
 from one_dragon_qt.services.pip.pip_mode_manager import PipModeManager
 from one_dragon_qt.widgets.navigation_button import NavigationToggleButton
+from one_dragon.utils.i18_utils import gt
 
 
 class PipButton(NavigationToggleButton):
-    """画中画导航按钮，封装画中画模式的全部开关逻辑。"""
+    """Picture-in-picture navigation button, encapsulates all toggle logic for PIP mode."""
 
     def __init__(self, ctx: OneDragonContext, parent=None) -> None:
         self.ctx = ctx
@@ -14,7 +15,7 @@ class PipButton(NavigationToggleButton):
 
         super().__init__(
             object_name='pip_button',
-            text='画中画',
+            text=gt('Picture-in-Picture'),
             icon_off=FluentIcon.PLAY,
             icon_on=FluentIcon.PLAY_SOLID,
             tooltip_off='画中画已关闭，点击开启后游戏切到后台自动显示画中画',

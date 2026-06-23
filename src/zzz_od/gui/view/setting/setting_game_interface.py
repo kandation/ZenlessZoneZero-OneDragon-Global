@@ -96,7 +96,7 @@ class SettingGameInterface(VerticalScrollInterface):
         return basic_group
 
     def _get_background_mode_group(self) -> ExpandSettingCardGroup:
-        """后台模式开关 + 手柄动作键配置组（Xbox 和 DS4 各一套）。"""
+        """Background mode toggle + controller action button configuration group (one set for Xbox and DS4 each)."""
         background_group = ExpandSettingCardGroup(
             icon=FluentIcon.ROBOT,
             title=gt(Lng.UI_K_C34D6B3981),
@@ -176,7 +176,7 @@ class SettingGameInterface(VerticalScrollInterface):
         self.launch_argument_advance = TextSettingCard(
             icon=FluentIcon.COMMAND_PROMPT,
             title=gt(Lng.UI_ADVANCED_PARAMETERS),
-            input_placeholder='如果你不知道这是做什么的 请不要填写'
+            input_placeholder=gt("If you don't know what this is for, leave it blank")
         )
         launch_argument_group.addSettingCard(self.launch_argument_advance)
 
@@ -278,7 +278,7 @@ class SettingGameInterface(VerticalScrollInterface):
             card.init_with_adapter(self.ctx.game_config.get_prop_adapter(f'ds4_key_{action.value.value}'))
 
     def _toggle_gamepad_cards(self, index: int) -> None:
-        """根据头部下拉框切换 Xbox/DS4 卡片可见性"""
+        """Xbox/DS4"""
         is_xbox = index == 0
 
         self.xbox_key_press_time_opt.setVisible(is_xbox)
@@ -290,7 +290,7 @@ class SettingGameInterface(VerticalScrollInterface):
             card.setVisible(not is_xbox)
 
     def _toggle_action_cards(self) -> None:
-        """根据配置切换 Xbox/DS4 动作键卡片可见性。"""
+        """Toggle visibility of Xbox/DS4 action button cards based on configuration."""
         is_xbox = self.ctx.game_config.background_gamepad_type == GamepadTypeEnum.XBOX.value.value
         for card in self._xbox_action_cards.values():
             card.setVisible(is_xbox)
@@ -298,7 +298,7 @@ class SettingGameInterface(VerticalScrollInterface):
             card.setVisible(not is_xbox)
 
     def _on_background_mode_changed(self, value: bool) -> None:
-        """后台模式开关变更时检查 vgamepad 是否可用。"""
+        """Check if vgamepad is available when the background mode toggle changes."""
         if value and not pc_button_utils.is_vgamepad_installed():
             self.background_mode_switch.setValue(False, emit_signal=False)
             self.ctx.game_config.background_mode = False
@@ -309,7 +309,7 @@ class SettingGameInterface(VerticalScrollInterface):
             )
 
     def _on_control_method_changed(self, _index: int, value: str) -> None:
-        """操控方式变更时检查 vgamepad 是否可用。"""
+        """Check if vgamepad is available when the control method changes."""
         if value != ControlMethodEnum.KEYBOARD.value.value and not pc_button_utils.is_vgamepad_installed():
             self.control_method_opt.setValue(ControlMethodEnum.KEYBOARD.value.value, emit_signal=False)
             self.ctx.game_config.control_method = ControlMethodEnum.KEYBOARD.value.value

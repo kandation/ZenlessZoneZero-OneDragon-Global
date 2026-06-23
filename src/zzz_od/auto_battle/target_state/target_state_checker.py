@@ -15,13 +15,12 @@ from zzz_od.game_data.target_state import DetectionTask, TargetStateDef, TargetC
 
 class TargetStateChecker:
     """
-    一个完全由数据驱动的通用目标状态检测器
+    A fully data-driven generic target state checker
     """
 
     def __init__(self, ctx: ZContext):
         """
-        初始化检测器
-        :param ctx: 全局上下文
+        :param ctx:
         """
         self.ctx: ZContext = ctx
         self._check_way_handlers = {
@@ -34,11 +33,11 @@ class TargetStateChecker:
 
     def run_task(self, screen: MatLike, task: DetectionTask, debug_mode: bool = False) -> Tuple[CvPipelineContext, List[Tuple[str, Any]]]:
         """
-        运行一个检测任务组，并返回所有解读出的状态
-        :param screen: 屏幕截图
-        :param task: 检测任务组的定义
-        :param debug_mode: 是否开启CV流水线的调试模式
-        :return: CV结果上下文, 状态元组列表 (state_name, result)
+        Run a detection task group and return all interpreted states.
+        :param screen: screenshot
+        :param task: definition of the detection task group
+        :param debug_mode: whether to enable debug mode of the CV pipeline
+        :return: CV result context, list of state tuples (state_name, result)
         """
         # See code.
         start_time = time.time()
@@ -62,8 +61,8 @@ class TargetStateChecker:
 
     def _interpret_result(self, cv_result: CvPipelineContext, state_def: TargetStateDef) -> Any:
         """
-        根据单个状态定义，解读一份CV结果。
-        现在返回True, (True, value), False, 或 None
+        Interpret a CV result according to a single state definition.
+        Now returns True, (True, value), False, or None
         """
         if cv_result is None or not cv_result.is_success:
             # CV，
@@ -79,7 +78,7 @@ class TargetStateChecker:
 
     def _check_contour_count(self, cv_result: CvPipelineContext, state_def: TargetStateDef, _start_time: float) -> bool | None:
         """
-        处理 CONTOUR_COUNT_IN_RANGE
+        CONTOUR_COUNT_IN_RANGE
         """
         # :
         if cv_result.check_timeout():
@@ -96,7 +95,7 @@ class TargetStateChecker:
 
     def _check_ocr_as_number(self, cv_result: CvPipelineContext, state_def: TargetStateDef, _start_time: float) -> tuple | bool | None:
         """
-        处理 OCR_RESULT_AS_NUMBER
+        OCR_RESULT_AS_NUMBER
         """
         # :
         if cv_result.check_timeout():
@@ -117,7 +116,7 @@ class TargetStateChecker:
 
     def _check_ocr_text_contains(self, cv_result: CvPipelineContext, state_def: TargetStateDef, _start_time: float) -> bool | None:
         """
-        处理 OCR_TEXT_CONTAINS
+        OCR_TEXT_CONTAINS
         """
         # :
         if cv_result.check_timeout():
@@ -177,8 +176,8 @@ class TargetStateChecker:
 
     def _check_map_contour_length_to_percent(self, cv_result: CvPipelineContext, state_def: TargetStateDef, _start_time: float) -> tuple | bool | None:
         """
-        处理 MAP_CONTOUR_LENGTH_TO_PERCENT (最终逻辑)
-        计算轮廓的【外接矩形宽度】与【遮罩图像宽度】的比值
+        Handle MAP_CONTOUR_LENGTH_TO_PERCENT (final logic)
+        Calculate the ratio of the outline's bounding rectangle width to the mask image width
         """
         # :
         if cv_result.check_timeout():
@@ -224,8 +223,7 @@ class TargetStateChecker:
 
     def _check_ocr_text_similarity(self, cv_result: CvPipelineContext, state_def: TargetStateDef, _start_time: float) -> bool | None:
         """
-        处理 OCR_TEXT_SIMILARITY
-        使用编辑距离计算相似度
+        OCR_TEXT_SIMILARITY
         """
         # :
         if cv_result.check_timeout():

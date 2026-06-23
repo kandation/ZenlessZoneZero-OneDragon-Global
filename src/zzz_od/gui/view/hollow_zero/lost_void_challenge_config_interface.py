@@ -190,7 +190,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         VerticalScrollInterface.on_interface_shown(self)
@@ -200,7 +200,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _update_whole_display(self) -> None:
         """
-        根据画面图片，统一更新界面的显示
+        Update the overall display based on the screen image.
         :return:
         """
         chosen = self.chosen_config is not None
@@ -290,7 +290,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _update_existed_yml_options(self) -> None:
         """
-        更新已有的yml选项
+        yml
         :return:
         """
         self.existed_yml_btn.blockSignals(True)
@@ -304,7 +304,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_choose_existed_yml(self, idx: int):
         """
-        选择了已有的yml
+        yml
         :param idx:
         :return:
         """
@@ -313,7 +313,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_create_clicked(self):
         """
-        创建一个新的
+        Create a new one
         :return:
         """
         if self.chosen_config is not None:
@@ -326,7 +326,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_copy_clicked(self):
         """
-        复制一个
+        Copy one
         :return:
         """
         if self.chosen_config is None:
@@ -337,7 +337,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_save_clicked(self) -> None:
         """
-        保存配置
+        Save configuration
         :return:
         """
         if self.chosen_config is None:
@@ -348,7 +348,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_delete_clicked(self) -> None:
         """
-        删除
+        Delete
         :return:
         """
         _title = '删除确认'
@@ -367,7 +367,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_cancel_clicked(self) -> None:
         """
-        取消编辑
+        Cancel editing
         :return:
         """
         if self.chosen_config is None:
@@ -432,7 +432,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_chase_new_mode_toggled(self, checked: bool) -> None:
         """
-        追新模式切换
+        Chase new mode toggle
         """
         if self.chosen_config is None:
             return
@@ -454,7 +454,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_team_info_changed(self, team: PredefinedTeamInfo) -> None:
         """
-        更新手动选取的配队
+        Update manually selected team
         """
         if self.chosen_config is None:
             return

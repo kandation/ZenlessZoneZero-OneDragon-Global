@@ -25,13 +25,10 @@ class AutoBattleStateRecordService(StateRecordService):
     @lru_cache(maxsize=None)
     def get_state_recorder(self, state_name: str) -> Optional[StateRecorder]:
         """
-        获取状态记录器
-
         Args:
-            state_name: 状态名称
+            state_name: 
 
         Returns:
-            状态记录器
         """
         if self.is_valid_state(state_name):
             return StateRecorder(state_name, mutex_list=self.mutex_list.get(state_name, None))
@@ -42,13 +39,11 @@ class AutoBattleStateRecordService(StateRecordService):
     @lru_cache(maxsize=None)
     def is_valid_state(self, state_name: str) -> bool:
         """
-        判断一个状态是否合法
-
         Args:
-            state_name: 状态名称
+            state_name: 
 
         Returns:
-            bool: 是否合法
+            bool:
         """
         if state_name in self.all_state_event_ids:
             return True
@@ -60,7 +55,7 @@ class AutoBattleStateRecordService(StateRecordService):
     @cached_property
     def all_state_event_ids(self) -> list[str]:
         """
-        目前可用的状态事件ID
+        ID
         """
         event_ids = []
 
@@ -132,7 +127,7 @@ class AutoBattleStateRecordService(StateRecordService):
     @cached_property
     def mutex_list(self) -> dict[str, list[str]]:
         """
-        初始化状态互斥列表
+        Initialize state mutex list
         """
         all_mutex_list: dict[str, list[str]] = {}
 

@@ -1,6 +1,6 @@
 """
-Qt 颜色处理工具函数
-提供 Qt GUI 相关的颜色计算、转换等功能
+Qt color processing utility functions
+Provides Qt GUI related color calculation, conversion, etc.
 """
 import math
 
@@ -10,17 +10,17 @@ from PySide6.QtGui import QColor, QImage
 
 
 def calculate_luminance(r: int, g: int, b: int) -> float:
-    """计算颜色的相对亮度 (ITU-R BT.709)"""
+    """(ITU-R BT.709)"""
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
 def get_foreground_color(r: int, g: int, b: int, threshold: float = 160) -> str:
-    """根据背景色返回合适的前景色 "#000000" 或 "#FFFFFF" """
+    """Return ``#000000`` or ``#FFFFFF`` based on background luminance."""
     return "#000000" if calculate_luminance(r, g, b) >= threshold else "#FFFFFF"
 
 
 def _qimage_to_rgb_array(image: QImage) -> np.ndarray | None:
-    """将 QImage 转为 RGB numpy 数组 (H, W, 3)"""
+    """Convert QImage to RGB numpy array (H, W, 3)."""
     image = image.convertToFormat(QImage.Format.Format_RGB888)
     w, h = image.width(), image.height()
     bytes_per_line = image.bytesPerLine()
@@ -31,13 +31,13 @@ def _qimage_to_rgb_array(image: QImage) -> np.ndarray | None:
 
 def extract_dominant_hue(image: QImage | None, max_dim: int = 200) -> float | None:
     """
-    从图片提取主色调色相
+    Extract the dominant hue from an image
 
-    使用 cv2 + numpy 向量化计算。
-    图片先缩放到 max_dim 以内，然后批量转 HSV 并做加权圆周平均。
+    Uses cv2 + numpy vectorized computation.
+    The image is first scaled to within max_dim, then batch converted to HSV and weighted circular mean is computed.
 
     Returns:
-        色相角度 0-360，灰色图或无效图片返回 None
+        Hue angle 0-360, returns None for grayscale or invalid images
     """
     if image is None or image.isNull():
         return None
@@ -84,9 +84,9 @@ def extract_dominant_hue(image: QImage | None, max_dim: int = 200) -> float | No
 def hue_to_theme_color(hue: float, saturation: float = 0.6,
                        value: float = 0.7) -> tuple[int, int, int]:
     """
-    根据色相生成主题色 (HSV 空间)
+    Generate a theme color based on hue (HSV space)
 
-    S 和 V 使用固定值，不依赖图片原始亮度。
+    S and V use fixed values, independent of the original image brightness.
     """
     color = QColor.fromHsvF(hue / 360.0, saturation, value)
     return color.red(), color.green(), color.blue()

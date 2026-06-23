@@ -28,6 +28,7 @@ from one_dragon.base.screen import screen_utils
 from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.base.screen.screen_utils import FindAreaResultEnum, OcrClickResultEnum
 from one_dragon.utils import debug_utils, str_utils
+from one_dragon.i18n.ocr_text import ocr_text
 from one_dragon.utils.i18_utils import coalesce_gt, gt
 from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
@@ -52,28 +53,28 @@ class NodeStateProxy:
     @property
     def status(self) -> str | None:
         """
-        节点的返回状态
+        Return status of the node
         """
         return self.result.status if self.result is not None else None
 
     @property
     def data(self) -> Any | None:
         """
-        节点的返回数据
+        Return data of the node
         """
         return self.result.data if self.result is not None else None
 
     @property
     def is_success(self) -> bool:
         """
-        节点是否成功
+        Whether the node succeeded
         """
         return self.result.is_success if self.result is not None else False
 
     @property
     def is_fail(self) -> bool:
         """
-        节点是否失败
+        Whether the node failed
         """
         return self.result.is_fail if self.result is not None else False
 
@@ -93,16 +94,17 @@ class Operation(OperationBase):
             need_check_game_win: bool = True,
             op_to_enter_game: OperationBase | None = None
     ):
-        """初始化操作实例。
+        """
+        Initialize an operation instance.
 
         Args:
-            ctx: 用于管理操作状态的OneDragonContext实例。
-            node_max_retry_times: 每个节点的最大重试次数。默认为3。
-            op_name: 操作名称。默认为''。
-            timeout_seconds: 操作超时时间（秒）。默认为-1（无超时）。
-            op_callback: 操作完成后执行的回调函数。默认为None。
-            need_check_game_win: 是否检查游戏窗口。默认为True。
-            op_to_enter_game: 用于进入游戏的操作实例。默认为None。
+            ctx: OneDragonContext instance for managing operation state.
+            node_max_retry_times: Max retry times per node. Default is 3.
+            op_name: Operation name. Default is ''.
+            timeout_seconds: Operation timeout (seconds). Default is -1 (no timeout).
+            op_callback: Callback function after operation completion. Default is None.
+            need_check_game_win: Whether to check the game window. Default is True.
+            op_to_enter_game: Operation instance for entering the game. Default is None.
         """
         OperationBase.__init__(self)
 
@@ -182,10 +184,11 @@ class Operation(OperationBase):
         """已保存节点状态的字典"""
 
     def _init_before_execute(self):
-        """在操作开始前初始化执行状态。
+        """
+        Initialize execution state before the operation starts.
 
-        此方法重置执行相关的属性并设置事件监听器。
-        应在每次操作执行前调用。
+        This method resets execution-related properties and sets up event listeners.
+        Should be called before each operation execution.
         """
         now = time.time()
 
@@ -206,6 +209,8 @@ class Operation(OperationBase):
         self._previous_round_result = None
         self.node_status.clear()
 
+        self.ctx.sync_ocr_text_language()
+
         # See code.
         self.ctx.run_context.event_bus.unlisten_all_event(self)
         self.ctx.run_context.event_bus.listen_event(ApplicationRunContextStateEventEnum.PAUSE, self._on_pause)
@@ -215,9 +220,8 @@ class Operation(OperationBase):
 
     def _analyse_node_annotations(self) -> tuple[OperationNode, list[OperationNode], list[OperationEdge]]:
         """
-        扫描类方法的操作节点和边注解
         Returns:
-            tuple[OperationNode, list[OperationNode], list[OperationEdge]]: 起始节点 节点列表 边列表
+            tuple[OperationNode, list[OperationNode], list[OperationEdge]]:
         """
         start_node: OperationNode | None = None
         node_list: list[OperationNode] = []
@@ -268,13 +272,14 @@ class Operation(OperationBase):
         return start_node, node_list, edge_list
 
     def _init_network(self) -> None:
-        """初始化操作节点网络。
+        """
+        Initialize the operation node network.
 
-        此方法通过以下步骤构建操作图：
-        1. 从注解添加节点和边
-        2. 从子类实现添加节点和边
-        3. 构建用于图遍历的内部数据结构
-        4. 确定起始节点
+        This method builds the operation graph by:
+        1. Adding nodes and edges from annotations
+        2. Adding nodes and edges from subclass implementations
+        3. Building internal data structures for graph traversal
+        4. Determining the starting node
         """
         # See code.
         self._node_edges_map.clear()
@@ -319,13 +324,11 @@ class Operation(OperationBase):
 
     def _add_check_game_node(self, start_node: OperationNode) -> OperationNode:
         """
-        在起始节点前 增加游戏窗口检查节点
         Args:
-            start_node: 当前的起始节点
+            start_node: 
 
         Returns:
-            OperationNode: 新的起始节点
-
+            OperationNode:
         """
         if self.need_check_game_win and start_node is not None:
             check_game_window = OperationNode(Lng.OP_K_C64C0A02ED, lambda _: self.check_game_window(), screenshot_before_round=False)
@@ -347,19 +350,19 @@ class Operation(OperationBase):
 
     def _add_node(self, node: OperationNode):
         """
-        增加一个节点
         Args:
-            node: 节点
+            node:
         """
         if node.cn in self._node_map:
             raise ValueError(f'存在重复的节点 {node.cn}')
         self._node_map[node.cn] = node
 
     def check_game_window(self) -> OperationRoundResult:
-        """检查游戏窗口是否准备就绪。
+        """
+        Check if the game window is ready.
 
         Returns:
-            OperationRoundResult: 如果游戏窗口准备就绪则成功，否则失败。
+            OperationRoundResult: Success if the game window is ready, otherwise failure.
         """
         if self.ctx.is_game_window_ready:
             return self.round_success()
@@ -367,10 +370,11 @@ class Operation(OperationBase):
             return self.round_fail('未打开游戏窗口 %s' % self.ctx.controller.game_win.win_title)
 
     def open_and_enter_game(self) -> OperationRoundResult:
-        """打开并进入游戏。
+        """
+        Open and enter the game.
 
         Returns:
-            OperationRoundResult: 基于游戏进入操作的结果。
+            OperationRoundResult: Based on the result of the game entry operation.
         """
         if self.op_to_enter_game is None:
             return self.round_fail('未提供打开游戏方式')
@@ -378,18 +382,20 @@ class Operation(OperationBase):
             return self.round_by_op_result(self.op_to_enter_game.execute())
 
     def handle_init(self):
-        """处理执行前的初始化。
+        """
+        Handle initialization before execution.
 
-        此方法应由子类实现以进行自定义初始化。
-        注意：初始化应该全面，以便操作可以重复使用。
+        This method should be implemented by subclasses for custom initialization.
+        Note: Initialization should be comprehensive so that the operation can be reused.
         """
         pass
 
     def execute(self) -> OperationResult:
-        """循环执行操作直到完成。
+        """
+        Execute the operation in a loop until completion.
 
         Returns:
-            OperationResult: 操作执行的最终结果。
+            OperationResult: Final result of the operation execution.
         """
         try:
             self._init_before_execute()
@@ -489,10 +495,11 @@ class Operation(OperationBase):
         return op_result
 
     def _execute_one_round(self) -> OperationRoundResult:
-        """执行当前操作节点的一轮。
+        """
+        Execute one round of the current operation node.
 
         Returns:
-            OperationRoundResult: 执行当前节点的结果。
+            OperationRoundResult: Result of executing the current node.
         """
         if self._current_node is None:
             return self.round_fail('当前节点为空')
@@ -525,13 +532,14 @@ class Operation(OperationBase):
         return current_round_result
 
     def _get_next_node(self, current_round_result: OperationRoundResult):
-        """根据当前轮结果找到下一个节点。
+        """
+        Find the next node based on the current round result.
 
         Args:
-            current_round_result: 当前轮执行的结果。
+            current_round_result: Result of the current round execution.
 
         Returns:
-            OperationNode or None: 要执行的下一个节点，如果没有下一个节点则为None。
+            OperationNode or None: The next node to execute, or None if there is no next node.
         """
         if self._current_node is None:
             return None
@@ -565,24 +573,26 @@ class Operation(OperationBase):
             return None
 
     def _reset_status_for_new_node(self) -> None:
-        """进入新节点时重置状态。
+        """
+        Reset status when entering a new node.
 
-        此方法为下一个节点执行初始化节点特定状态。
+        This method initializes node-specific state for the next node.
         """
         self.node_retry_times = 0  # See code.
         self._current_node_start_time = time.time()  # See code.
         self.node_clicked = False  # See code.
 
     def _on_pause(self, e=None):
-        """操作暂停时触发的回调。
+        """
+        Callback triggered when the operation is paused.
 
-        注意：由于暂停触发时操作可能仍在执行，
-        _execute_one_round会检查暂停状态并再次触发on_pause
-        以确保暂停回调正确生效。
-        子类应确保多次触发不会造成问题。
+        Note: Since the operation may still be executing when pause is triggered,
+        _execute_one_round checks the pause state and triggers on_pause again
+        to ensure the pause callback takes effect correctly.
+        Subclasses should ensure multiple triggers do not cause issues.
 
         Args:
-            e: 事件参数（可选）。
+            e: Event parameter (optional).
         """
         if self.ctx.run_context.is_context_running:
             return
@@ -591,17 +601,19 @@ class Operation(OperationBase):
         self.handle_pause()
 
     def handle_pause(self) -> None:
-        """处理暂停处理。
+        """
+        Handle pause processing.
 
-        此方法应由子类实现以进行自定义暂停处理。
+        This method should be implemented by subclasses for custom pause handling.
         """
         pass
 
     def _on_resume(self, e=None):
-        """操作恢复时触发的回调。
+        """
+        Callback triggered when the operation resumes.
 
         Args:
-            e: 事件参数（可选）。
+            e: Event parameter (optional).
         """
         if not self.ctx.run_context.is_context_running:
             return
@@ -611,41 +623,44 @@ class Operation(OperationBase):
         self.handle_resume()
 
     def handle_resume(self) -> None:
-        """处理恢复处理。
+        """
+        Handle resume processing.
 
-        此方法应由子类实现以进行自定义恢复处理。
+        This method should be implemented by subclasses for custom resume handling.
         """
         pass
 
     @property
     def operation_usage_time(self) -> float:
-        """获取操作执行时间（不包括暂停时间）。
+        """
+        Get the operation execution time (excluding pause time).
 
         Returns:
-            float: 实际执行时间（秒）。
+            float: Actual execution time (seconds).
         """
         return time.time() - self.operation_start_time - self.pause_total_time
 
     def screenshot(self):
-        """截图并保存在内存中。
+        """
+        Captures a screenshot and stores it in memory.
 
-        此方法包装截图功能并将最后一张截图保存在内存中
-        以用于错误处理。
+        This method wraps the screenshot functionality and saves the last screenshot in memory for error handling.
 
         Returns:
-            np.ndarray: 截图图像。
+            np.ndarray: The screenshot image.
         """
         self.last_screenshot_time, self.last_screenshot = self.ctx.controller.screenshot()
         return self.last_screenshot
 
     def save_screenshot(self, prefix: str | None = None) -> str:
-        """保存最后一张截图并对UID进行遮罩。
+        """
+        Saves the last screenshot and masks the UID.
 
         Args:
-            prefix: 文件名的可选前缀。默认为类名。
+            prefix: Optional prefix for the filename. Defaults to the class name.
 
         Returns:
-            str: 保存截图的文件路径。
+            str: The file path of the saved screenshot.
         """
         if self.last_screenshot is None:
             return ''
@@ -655,18 +670,20 @@ class Operation(OperationBase):
 
     @cached_property
     def display_name(self) -> str:
-        """获取此操作的显示名称。
+        """
+        Gets the display name for this operation.
 
         Returns:
-            str: 格式化的显示名称。
+            str: The formatted display name.
         """
         return '指令[ %s ]' % self.op_name
 
     def after_operation_done(self, result: OperationResult):
-        """处理操作完成后的处理。
+        """
+        Handles post-operation processing.
 
         Args:
-            result: 最终操作结果。
+            result: The final operation result.
         """
         self.ctx.unlisten_all_event(self)
         if result.success:
@@ -774,74 +791,79 @@ class Operation(OperationBase):
 
     def round_success(self, status: str | None = None, data: Any = None,
                       wait: float | None = None, wait_round_time: float | None = None) -> OperationRoundResult:
-        """创建成功的轮次结果。
+        """
+        Creates a successful round result.
 
         Args:
-            status: 可选状态消息。默认为None。
-            data: 可选返回数据。默认为None。
-            wait: 等待时间（秒）。默认为None。
-            wait_round_time: 等待直到轮次时间达到此值，如果设置了wait则忽略。默认为None。
+            status: Optional status message. Defaults to None.
+            data: Optional return data. Defaults to None.
+            wait: Wait time in seconds. Defaults to None.
+            wait_round_time: Wait until the round time reaches this value; ignored if wait is set. Defaults to None.
 
         Returns:
-            OperationRoundResult: 具有指定参数的成功结果。
+            OperationRoundResult: A success result with the specified parameters.
         """
         self._after_round_wait(wait=wait, wait_round_time=wait_round_time)
         return OperationRoundResult(result=OperationRoundResultEnum.SUCCESS, status=status, data=data)
 
     def round_wait(self, status: str | None = None, data: Any = None,
                    wait: float | None = None, wait_round_time: float | None = None) -> OperationRoundResult:
-        """创建等待的轮次结果。
+        """
+        Creates a wait round result.
 
         Args:
-            status: 可选状态消息。默认为None。
-            data: 可选返回数据。默认为None。
-            wait: 等待时间（秒）。默认为None。
-            wait_round_time: 等待直到轮次时间达到此值，如果设置了wait则忽略。默认为None。
+            status: Optional status message. Defaults to None.
+            data: Optional return data. Defaults to None.
+            wait: Wait time in seconds. Defaults to None.
+            wait_round_time: Wait until the round time reaches this value; ignored if wait is set. Defaults to None.
 
         Returns:
-            OperationRoundResult: 具有指定参数的等待结果。
+            OperationRoundResult: A wait result with the specified parameters.
         """
         self._after_round_wait(wait=wait, wait_round_time=wait_round_time)
         return OperationRoundResult(result=OperationRoundResultEnum.WAIT, status=status, data=data)
 
     def round_retry(self, status: str | None = None, data: Any = None,
                     wait: float | None = None, wait_round_time: float | None = None) -> OperationRoundResult:
-        """创建重试的轮次结果。
+        """
+        Creates a retry round result.
 
         Args:
-            status: 可选状态消息。默认为None。
-            data: 可选返回数据。默认为None。
-            wait: 等待时间（秒）。默认为None。
-            wait_round_time: 等待直到轮次时间达到此值，如果设置了wait则忽略。默认为None。
+            status: Optional status message. Defaults to None.
+            data: Optional return data. Defaults to None.
+            wait: Wait time in seconds. Defaults to None.
+            wait_round_time: Wait until the round time reaches this value; ignored if wait is set. Defaults to None.
 
         Returns:
-            OperationRoundResult: 具有指定参数的重试结果。
+            OperationRoundResult: A retry result with the specified parameters.
         """
         self._after_round_wait(wait=wait, wait_round_time=wait_round_time)
         return OperationRoundResult(result=OperationRoundResultEnum.RETRY, status=status, data=data)
 
     def round_fail(self, status: str | None = None, data: Any = None,
                    wait: float | None = None, wait_round_time: float | None = None) -> OperationRoundResult:
-        """创建失败的轮次结果。
+        """
+        Creates a failed round result.
 
         Args:
-            status: 可选状态消息。默认为None。
-            data: 可选返回数据。默认为None。
-            wait: 等待时间（秒）。默认为None。
-            wait_round_time: 等待直到轮次时间达到此值，如果设置了wait则忽略。默认为None。
+            status: Optional status message. Defaults to None.
+            data: Optional return data. Defaults to None.
+            wait: Wait time in seconds. Defaults to None.
+            wait_round_time: Wait until the round time reaches this value; ignored if wait is set. Defaults to None.
 
         Returns:
-            OperationRoundResult: 具有指定参数的失败结果。
+            OperationRoundResult: A failure result with the specified parameters.
         """
         self._after_round_wait(wait=wait, wait_round_time=wait_round_time)
         return OperationRoundResult(result=OperationRoundResultEnum.FAIL, status=status, data=data)
 
     def _after_round_wait(self, wait: float | None = None, wait_round_time: float | None = None):
-        """每轮操作后的等待。
+        """
+        Wait after each round of operation.
 
         Args:
-            wait: 等待时间（秒）。默认为None。
-            wait_round_time: 等待直到轮次时间达到此值，如果设置了wait则忽略。默认为None。
+            wait: Wait time in seconds. Defaults to None.
+            wait_round_time: Wait until the round time reaches this value; ignored if wait is set. Defaults to None.
         """
         if wait is not None and wait > 0:
             time.sleep(wait)
@@ -852,17 +874,18 @@ class Operation(OperationBase):
 
     def round_by_op_result(self, op_result: OperationResult, status: str | None = None, retry_on_fail: bool = False,
                            wait: float | None = None, wait_round_time: float | None = None) -> OperationRoundResult:
-        """根据操作结果获取当前轮次结果。
+        """
+        Gets the current round result based on the operation result.
 
         Args:
-            op_result: 要转换的操作结果。
-            status: 可选的状态覆盖值。如果提供，则优先使用此值代替 op_result.status。默认为None。
-            retry_on_fail: 失败时是否重试。默认为False。
-            wait: 等待时间（秒）。默认为None。
-            wait_round_time: 等待直到轮次时间达到此值，如果设置了wait则忽略。默认为None。
+            op_result: The operation result to convert.
+            status: Optional status override. If provided, this value takes precedence over op_result.status. Defaults to None.
+            retry_on_fail: Whether to retry on failure. Defaults to False.
+            wait: Wait time in seconds. Defaults to None.
+            wait_round_time: Wait until the round time reaches this value; ignored if wait is set. Defaults to None.
 
         Returns:
-            OperationRoundResult: 转换后的轮次结果。
+            OperationRoundResult: The converted round result.
         """
         # status  op_result.status
         status = status if status is not None else op_result.status
@@ -892,24 +915,25 @@ class Operation(OperationBase):
         crop_first: bool = True,
         center_x: bool = False,
     ) -> OperationRoundResult:
-        """在屏幕上查找并点击目标区域。
+        """
+        Finds and clicks a target area on the screen.
 
         Args:
-            screen: 截图图像。默认为None（将截取新截图）。
-            screen_name: 屏幕名称。默认为None。
-            area_name: 区域名称。默认为None。
-            pre_delay: 点击前等待时间（秒）。默认为0.3秒。
-            success_wait: 成功后等待时间（秒）。默认为None。
-            success_wait_round: 成功后等待直到轮次时间达到此值，如果设置了success_wait则忽略。默认为None。
-            retry_wait: 失败后等待时间（秒）。默认为None。
-            retry_wait_round: 失败后等待直到轮次时间达到此值，如果设置了retry_wait则忽略。默认为None。
-            until_find_all: 点击直到找到所有目标 [(屏幕, 区域)]。默认为None。
-            until_not_find_all: 点击直到未找到所有目标 [(屏幕, 区域)]。默认为None。
-            crop_first: 在传入区域时 是否先裁剪再进行文本识别
-            center_x: 模板区域点击时是否固定使用游戏中心点的 x 坐标
+            screen: The screenshot image. Defaults to None (will take a new screenshot).
+            screen_name: The screen name. Defaults to None.
+            area_name: The area name. Defaults to None.
+            pre_delay: Pre-click wait time in seconds. Defaults to 0.3 seconds.
+            success_wait: Wait time after success in seconds. Defaults to None.
+            success_wait_round: Wait after success until round time reaches this value; ignored if success_wait is set. Defaults to None.
+            retry_wait: Wait time after failure in seconds. Defaults to None.
+            retry_wait_round: Wait after failure until round time reaches this value; ignored if retry_wait is set. Defaults to None.
+            until_find_all: Click until all targets are found [(screen, area)]. Defaults to None.
+            until_not_find_all: Click until all targets are not found [(screen, area)]. Defaults to None.
+            crop_first: Whether to crop first before text recognition when passing an area.
+            center_x: Whether to always use the game center x-coordinate when clicking the template area.
 
         Returns:
-            OperationRoundResult: 点击结果。
+            OperationRoundResult: The click result.
         """
         if screen is None:
             screen = self.last_screenshot
@@ -988,20 +1012,20 @@ class Operation(OperationBase):
         crop_first: bool = True,
     ) -> OperationRoundResult:
         """
-        检查是否能在屏幕上找到目标区域。
+        Checks whether the target area can be found on the screen.
 
         Args:
-            screen: 截图图像。
-            screen_name: 屏幕名称。
-            area_name: 区域名称。
-            success_wait: 成功后等待时间（秒）。默认为None。
-            success_wait_round: 成功后等待直到轮次时间达到此值，如果设置了success_wait则忽略。默认为None。
-            retry_wait: 失败后等待时间（秒）。默认为None。
-            retry_wait_round: 失败后等待直到轮次时间达到此值，如果设置了retry_wait则忽略。默认为None。
-            crop_first: 在传入区域时 是否先裁剪再进行文本识别
+            screen: The screenshot image.
+            screen_name: The screen name.
+            area_name: The area name.
+            success_wait: Wait time after success in seconds. Defaults to None.
+            success_wait_round: Wait after success until round time reaches this value; ignored if success_wait is set. Defaults to None.
+            retry_wait: Wait time after failure in seconds. Defaults to None.
+            retry_wait_round: Wait after failure until round time reaches this value; ignored if retry_wait is set. Defaults to None.
+            crop_first: Whether to crop first before text recognition when passing an area.
 
         Returns:
-            OperationRoundResult: 匹配结果。
+            OperationRoundResult: The match result.
         """
         result = screen_utils.find_area(
             ctx=self.ctx,
@@ -1030,21 +1054,21 @@ class Operation(OperationBase):
         crop_first: bool = True,
     ) -> OperationRoundResult:
         """
-        使用二值化图像检查是否能在屏幕上找到目标区域。
+        Checks whether the target area can be found on the screen using a binary image.
 
         Args:
-            screen: 截图图像。
-            screen_name: 屏幕名称。
-            area_name: 区域名称。
-            binary_threshold: 二值化阈值，默认为127。
-            success_wait: 成功后等待时间（秒）。默认为None。
-            success_wait_round: 成功后等待直到轮次时间达到此值，如果设置了success_wait则忽略。默认为None。
-            retry_wait: 失败后等待时间（秒）。默认为None。
-            retry_wait_round: 失败后等待直到轮次时间达到此值，如果设置了retry_wait则忽略。默认为None。
-            crop_first: 在传入区域时 是否先裁剪再进行识别
+            screen: The screenshot image.
+            screen_name: The screen name.
+            area_name: The area name.
+            binary_threshold: The binary threshold. Defaults to 127.
+            success_wait: Wait time after success in seconds. Defaults to None.
+            success_wait_round: Wait after success until round time reaches this value; ignored if success_wait is set. Defaults to None.
+            retry_wait: Wait time after failure in seconds. Defaults to None.
+            retry_wait_round: Wait after failure until round time reaches this value; ignored if retry_wait is set. Defaults to None.
+            crop_first: Whether to crop first before recognition when passing an area.
 
         Returns:
-            OperationRoundResult: 匹配结果。
+            OperationRoundResult: The match result.
         """
         result = screen_utils.find_area_binary(
             ctx=self.ctx,
@@ -1069,14 +1093,15 @@ class Operation(OperationBase):
             start_ratio: float = 0.9,
             end_ratio: float = 0.1,
     ) -> None:
-        """在指定区域内滚动屏幕。
+        """
+        Scrolls the screen within the specified area.
 
         Args:
-            screen_name: 屏幕名称。默认为None。
-            area_name: 区域名称。默认为None。
-            direction: 滚动方向，'down' 表示往下滚（从下往上滑），'up' 表示往上滚（从上往下滑）
-            start_ratio: 起始位置比例（距顶部的比例）。默认0.9，即区域底部10%处
-            end_ratio: 结束位置比例（距顶部的比例）。默认0.1，即区域顶部10%处
+            screen_name: The screen name. Defaults to None.
+            area_name: The area name. Defaults to None.
+            direction: The scroll direction. 'down' means scroll down (swipe from bottom to top), 'up' means scroll up (swipe from top to bottom).
+            start_ratio: The start position ratio (from the top). Defaults to 0.9, i.e., 10% from the bottom of the area.
+            end_ratio: The end position ratio (from the top). Defaults to 0.1, i.e., 10% from the top of the area.
         """
         if screen_name is None or area_name is None:
             return
@@ -1093,20 +1118,21 @@ class Operation(OperationBase):
             success_wait: float | None = None, success_wait_round: float | None = None,
             retry_wait: float | None = None, retry_wait_round: float | None = None
     ) -> OperationRoundResult:
-        """点击特定区域。
+        """
+        Clicks on a specific area.
 
         Args:
-            screen_name: 屏幕名称。
-            area_name: 区域名称。
-            click_left_top: 是否点击左上角。默认为False。
-            pre_delay: 点击前等待时间（秒）。默认为0.0秒。
-            success_wait: 成功后等待时间（秒）。默认为None。
-            success_wait_round: 成功后等待直到轮次时间达到此值，如果设置了success_wait则忽略。默认为None。
-            retry_wait: 失败后等待时间（秒）。默认为None。
-            retry_wait_round: 失败后等待直到轮次时间达到此值，如果设置了retry_wait则忽略。默认为None。
+            screen_name: The screen name.
+            area_name: The area name.
+            click_left_top: Whether to click the top-left corner. Defaults to False.
+            pre_delay: Pre-click wait time in seconds. Defaults to 0.0 seconds.
+            success_wait: Wait time after success in seconds. Defaults to None.
+            success_wait_round: Wait after success until round time reaches this value; ignored if success_wait is set. Defaults to None.
+            retry_wait: Wait time after failure in seconds. Defaults to None.
+            retry_wait_round: Wait after failure until round time reaches this value; ignored if retry_wait is set. Defaults to None.
 
         Returns:
-            OperationRoundResult: 点击结果。
+            OperationRoundResult: The click result.
         """
         area = self.ctx.screen_loader.get_area(screen_name, area_name)
         if area is None:
@@ -1140,25 +1166,26 @@ class Operation(OperationBase):
         crop_first: bool = True,
         remove_whitespace: bool = False,
     ) -> OperationRoundResult:
-        """使用OCR在区域内查找目标文本并点击。
+        """
+        Use OCR to find the target text in the area and click.
 
         Args:
-            screen: 游戏截图。
-            target_cn: 要查找的目标文本。
-            area: 要搜索的目标区域。默认为None（搜索整个屏幕）。
-            crop_first: 在传入区域时 是否先裁剪再进行文本识别
-            lcs_percent: 文本匹配阈值。默认为0.5。
-            pre_delay: 点击前等待时间（秒）。默认为0.3秒。
-            success_wait: 成功后等待时间（秒）。默认为None。
-            success_wait_round: 成功后等待直到轮次时间达到此值，如果设置了success_wait则忽略。默认为None。
-            retry_wait: 失败后等待时间（秒）。默认为None。
-            retry_wait_round: 失败后等待直到轮次时间达到此值，如果设置了retry_wait则忽略。默认为None。
-            color_range: 文本匹配的颜色范围。默认为None。
-            offset: 点击位置的偏移量。默认为None。
-            remove_whitespace: 文本匹配前是否清洗空白字符。默认为False。
+            screen: Game screenshot.
+            target_cn: Target text to find.
+            area: Target area to search. Default is None (search whole screen).
+            crop_first: Whether to crop first before text recognition when area is provided.
+            lcs_percent: Text matching threshold. Default is 0.5.
+            pre_delay: Wait time before clicking (seconds). Default is 0.3 seconds.
+            success_wait: Wait time after success (seconds). Default is None.
+            success_wait_round: Wait until round time reaches this value after success, ignored if success_wait is set. Default is None.
+            retry_wait: Wait time after failure (seconds). Default is None.
+            retry_wait_round: Wait until round time reaches this value after failure, ignored if retry_wait is set. Default is None.
+            color_range: Color range for text matching. Default is None.
+            offset: Click position offset. Default is None.
+            remove_whitespace: Whether to clean whitespace before text matching. Default is False.
 
         Returns:
-            OperationRoundResult: 点击结果。
+            OperationRoundResult: Click result.
         """
         if color_range is None and area is not None:
             color_range = area.color_range
@@ -1188,7 +1215,7 @@ class Operation(OperationBase):
             ocr_result_list.append(ocr_result)
             mrl_list.append(mrl)
 
-        results = difflib.get_close_matches(gt(target_cn, 'game'), ocr_result_list, n=1)
+        results = difflib.get_close_matches(ocr_text(target_cn), ocr_result_list, n=1)
         if results is None or len(results) == 0:
             return self.round_retry(f'找不到 {target_cn}', wait=retry_wait, wait_round_time=retry_wait_round)
 
@@ -1196,7 +1223,7 @@ class Operation(OperationBase):
             idx: int = ocr_result_list.index(result)
             ocr_result = ocr_result_list[idx]
             mrl = mrl_list[idx]
-            if str_utils.find_by_lcs(gt(target_cn, 'game'), ocr_result, percent=lcs_percent):
+            if str_utils.find_by_lcs(ocr_text(target_cn), ocr_result, percent=lcs_percent):
                 to_click = mrl.max.center
                 break
 
@@ -1228,25 +1255,26 @@ class Operation(OperationBase):
         offset: Point | None = None,
         crop_first: bool = True,
     ) -> OperationRoundResult:
-        """使用OCR按优先级在区域内查找文本并点击。
+        '''
+        OCR。
 
         Args:
-            screen: 游戏截图。
-            target_cn_list: 按优先级排序的目标文本列表。
-            ignore_cn_list: 要忽略的文本列表。目标列表中的某些元素仅用于防止匹配错误，例如["领取", "已领取"]可以防止"已领取*1"匹配到"领取"，而"已领取"不需要实际匹配。默认为None。
-            area: 要搜索的目标区域。默认为None。
-            crop_first: 在传入区域时 是否先裁剪再进行文本识别
-            pre_delay: 点击前等待时间（秒）。默认为0.3秒。
-            success_wait: 成功后等待时间（秒）。默认为None。
-            success_wait_round: 成功后等待直到轮次时间达到此值，如果设置了success_wait则忽略。默认为None。
-            retry_wait: 失败后等待时间（秒）。默认为None。
-            retry_wait_round: 失败后等待直到轮次时间达到此值，如果设置了retry_wait则忽略。默认为None。
-            color_range: 文本匹配的颜色范围。默认为None。
-            offset: 点击位置的偏移量。默认为None。
+            screen: 。
+            target_cn_list: 。
+            ignore_cn_list: 。，["", ""]"*1"""，""。None。
+            area: 。None。
+            crop_first:  
+            pre_delay: （）。0.3。
+            success_wait: （）。None。
+            success_wait_round: ，success_wait。None。
+            retry_wait: （）。None。
+            retry_wait_round: ，retry_wait。None。
+            color_range: 。None。
+            offset: 。None。
 
         Returns:
-            OperationRoundResult: 点击结果。
-        """
+            OperationRoundResult: 。
+        '''
         if screen is None:
             screen = self.last_screenshot
 
@@ -1292,28 +1320,29 @@ class Operation(OperationBase):
         offset: Point | None = None,
         crop_first: bool = True,
     ) -> OperationRoundResult:
-        """使用OCR按优先级查找文本并点击，支持为不同目标指定不同的返回动作。
+        """
+        OCR，。
 
         Args:
-            target_action_list: 目标文本和动作的元组列表。列表顺序决定优先级。
-                每个元组为 (目标文本, OperationRoundResultEnum)。
-                支持的动作: SUCCESS（进入下一节点）、WAIT（继续当前节点）、RETRY（重试）。
-                示例: [('出战', OperationRoundResultEnum.SUCCESS), ('下一步', OperationRoundResultEnum.WAIT)]
-            screen: 游戏截图。默认为None（使用 last_screenshot）。
-            area: 要搜索的目标区域。默认为None（搜索整个屏幕）。
-            crop_first: 在传入区域时 是否先裁剪再进行文本识别。默认为True。
-            pre_delay: 点击前等待时间（秒）。默认为0.3秒。
-            success_wait: 匹配到 SUCCESS 动作后等待时间（秒）。默认为None。
-            success_wait_round: 匹配到 SUCCESS 动作后等待直到轮次时间达到此值。默认为None。
-            wait_wait: 匹配到 WAIT 动作后等待时间（秒）。默认为None。
-            wait_wait_round: 匹配到 WAIT 动作后等待直到轮次时间达到此值。默认为None。
-            retry_wait: 未匹配到任何目标时等待时间（秒）。默认为None。
-            retry_wait_round: 未匹配到任何目标时等待直到轮次时间达到此值。默认为None。
-            color_range: 文本匹配的颜色范围。默认为None。
-            offset: 点击位置的偏移量。默认为None。
+            target_action_list: 。。
+                 (, OperationRoundResultEnum)。
+                : SUCCESS（）、WAIT（）、RETRY（）。
+                : [('', OperationRoundResultEnum.SUCCESS), ('', OperationRoundResultEnum.WAIT)]
+            screen: 。None（ last_screenshot）。
+            area: 。None（）。
+            crop_first:  。True。
+            pre_delay: （）。0.3。
+            success_wait:  SUCCESS （）。None。
+            success_wait_round:  SUCCESS 。None。
+            wait_wait:  WAIT （）。None。
+            wait_wait_round:  WAIT 。None。
+            retry_wait: （）。None。
+            retry_wait_round: 。None。
+            color_range: 。None。
+            offset: 。None。
 
         Returns:
-            OperationRoundResult: 根据匹配目标返回对应的结果类型。
+            OperationRoundResult: 。
         """
         if screen is None:
             screen = self.last_screenshot
@@ -1365,21 +1394,22 @@ class Operation(OperationBase):
         retry_wait: float | None = None, retry_wait_round: float | None = None,
         color_range: list[list[int]] | None = None,
     ) -> OperationRoundResult:
-        """使用OCR在区域内查找目标文本。
+        """
+        Use OCR to find the target text in the area.
 
         Args:
-            screen: 游戏截图。
-            target_cn: 要查找的目标文本。
-            area: 要搜索的目标区域。默认为None。
-            lcs_percent: 文本匹配阈值。默认为0.5。
-            success_wait: 成功后等待时间（秒）。默认为None。
-            success_wait_round: 成功后等待直到轮次时间达到此值，如果设置了success_wait则忽略。默认为None。
-            retry_wait: 失败后等待时间（秒）。默认为None。
-            retry_wait_round: 失败后等待直到轮次时间达到此值，如果设置了retry_wait则忽略。默认为None。
-            color_range: 文本匹配的颜色范围。默认为None。
+            screen: Game screenshot.
+            target_cn: Target text to find.
+            area: Target area to search. Default is None.
+            lcs_percent: Text matching threshold. Default is 0.5.
+            success_wait: Wait time after success (seconds). Default is None.
+            success_wait_round: Wait until round time reaches this value after success, ignored if success_wait is set. Default is None.
+            retry_wait: Wait time after failure (seconds). Default is None.
+            retry_wait_round: Wait until round time reaches this value after failure, ignored if retry_wait is set. Default is None.
+            color_range: Color range for text matching. Default is None.
 
         Returns:
-            OperationRoundResult: 匹配结果。
+            OperationRoundResult: Matching result.
         """
         if screen_utils.find_by_ocr(self.ctx, screen, target_cn,
                                     lcs_percent=lcs_percent,
@@ -1391,18 +1421,19 @@ class Operation(OperationBase):
     def round_by_goto_screen(self, screen: np.ndarray | None = None, screen_name: str | None = None,
                              success_wait: float | None = None, success_wait_round: float | None = None,
                              retry_wait: float | None = 1, retry_wait_round: float | None = None) -> OperationRoundResult:
-        """从当前屏幕导航到目标屏幕。
+        """
+        Navigate from the current screen to the target screen.
 
         Args:
-            screen: 游戏截图。默认为None（将截取新截图）。
-            screen_name: 目标屏幕名称。默认为None。
-            success_wait: 成功后等待时间（秒）。默认为None。
-            success_wait_round: 成功后等待时间减去当前轮执行时间。默认为None。
-            retry_wait: 不成功时等待时间（秒）。默认为1。
-            retry_wait_round: 不成功时等待时间减去当前轮执行时间。默认为None。
+            screen: Game screenshot. Default is None (will take a new screenshot).
+            screen_name: Target screen name. Default is None.
+            success_wait: Wait time after success (seconds). Default is None.
+            success_wait_round: Success wait time minus current round execution time. Default is None.
+            retry_wait: Wait time on failure (seconds). Default is 1.
+            retry_wait_round: Failure wait time minus current round execution time. Default is None.
 
         Returns:
-            OperationRoundResult: 导航结果。
+            OperationRoundResult: Navigation result.
         """
         if screen is None:
             screen = self.last_screenshot
@@ -1427,11 +1458,12 @@ class Operation(OperationBase):
             return self.round_retry(result.status, wait=retry_wait, wait_round_time=retry_wait_round)
 
     def update_screen_after_operation(self, screen_name: str, area_name: str) -> None:
-        """点击某个区域后尝试更新当前画面。
+        """
+        Try to update the current screen after clicking an area.
 
         Args:
-            screen_name: 屏幕名称。
-            area_name: 区域名称。
+            screen_name: Screen name.
+            area_name: Area name.
         """
         area = self.ctx.screen_loader.get_area(screen_name, area_name)
         if area.goto_list is not None and len(area.goto_list) > 0:
@@ -1444,15 +1476,15 @@ class Operation(OperationBase):
         crop_first: bool = True,
     ) -> str:
         """
-        识别当前画面的名称并保存起来。
+        Identify the name of the current screen and save it.
 
         Args:
-            screen: 游戏截图。默认为None。
-            screen_name_list: 传入时只判断这里的画面。默认为None。
-            crop_first: 是否先裁剪再进行文本识别
+            screen: Game screenshot. Default is None.
+            screen_name_list: If provided, only check screens in this list. Default is None.
+            crop_first: Whether to crop first before text recognition.
 
         Returns:
-            str: 画面名称。
+            str: Screen name.
         """
         if screen is None:
             screen = self.last_screenshot
@@ -1466,14 +1498,15 @@ class Operation(OperationBase):
         return current_screen_name
 
     def check_screen_with_can_go(self, screen: np.ndarray, screen_name: str) -> tuple[str, bool]:
-        """识别当前画面的名称并判断能否前往目标画面。
+        """
+        Identify the current screen name and determine if it can go to the target screen.
 
         Args:
-            screen: 游戏截图。
-            screen_name: 目标画面名称。
+            screen: Game screenshot.
+            screen_name: Target screen name.
 
         Returns:
-            tuple[str, bool]: 当前画面名称和能否前往目标画面。
+            tuple[str, bool]: Current screen name and whether it can go to the target screen.
         """
         current_screen_name = self.check_and_update_current_screen(screen)
         route = self.ctx.screen_loader.get_screen_route(current_screen_name, screen_name)
@@ -1481,13 +1514,14 @@ class Operation(OperationBase):
         return current_screen_name, can_go
 
     def check_current_can_go(self, screen_name: str) -> bool:
-        """判断当前画面能否前往目标画面（需要已识别当前画面）。
+        """
+        Determine if the current screen can go to the target screen (requires current screen to be identified).
 
         Args:
-            screen_name: 目标画面名称。
+            screen_name: Target screen name.
 
         Returns:
-            bool: 能否前往目标画面。
+            bool: Whether it can go to the target screen.
         """
         current_screen_name = self.ctx.screen_loader.current_screen_name
         route = self.ctx.screen_loader.get_screen_route(current_screen_name, screen_name)
@@ -1496,32 +1530,33 @@ class Operation(OperationBase):
     @property
     def previous_node(self) -> NodeStateProxy:
         """
-        获取一个代理对象，用于安全地访问上一个节点的执行状态和结果。
+        Get a proxy object for safely accessing the execution state and result of the previous node.
 
-        在节点的执行函数中，可以通过 `self.previous_node` 来获取前一个节点的信息，
-        这对于根据上一步的结果来决定当前步骤的行为非常有用。
+    In the node's execution function, the previous node's information can be accessed via `self.previous_node`,
+    which is useful for determining the behavior of the current step based on the previous step's result.
 
-        Returns:
-            NodeStateProxy: 一个包含上一个节点状态和结果的代理对象。
+    Returns:
+        NodeStateProxy: A proxy containing state and result of the previous node.
 
-        Example:
-            @operation_node(Lng.OP_K_C2DDF07BC7)
-            def process_node(self) -> OperationRoundResult:
-                # 检查上一个节点是否成功，并且状态是'前置完成'
-                if self.previous_node.is_success and self.previous_node.status == '前置完成':
-                    print(f'来自节点: {self.previous_node.name}')
-                    # 使用上一个节点返回的数据
-                    prev_data = self.previous_node.data
-                    # ... 进行处理 ...
-                return self.round_success()
+    Example:
+        @operation_node(Lng.OP_K_C2DDF07BC7)
+        def process_node(self) -> OperationRoundResult:
+            # Check if the previous node succeeded and its status is 'precondition completed'
+            if self.previous_node.is_success and self.previous_node.status == 'precondition completed':
+                print(f'From node: {self.previous_node.name}')
+                # Use data returned by the previous node
+                prev_data = self.previous_node.data
+                # ... process ...
+            return self.round_success()
         """
         return NodeStateProxy(self._previous_node, self._previous_round_result)
 
     @property
     def current_node(self) -> NodeStateProxy:
-        """获取当前执行的节点的代理对象。
+        """
+        Get the proxy object of the currently executing node.
 
         Returns:
-            NodeStateProxy: 一个包含当前节点的代理对象。
+            NodeStateProxy: A proxy object containing the current node.
         """
         return NodeStateProxy(self._current_node)

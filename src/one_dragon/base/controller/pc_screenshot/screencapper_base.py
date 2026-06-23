@@ -7,7 +7,7 @@ from one_dragon.base.geometry.rectangle import Rect
 
 
 class ScreencapperBase(ABC):
-    """截图方法的抽象基类"""
+    """Abstract base class for screenshot methods"""
 
     def __init__(self, game_win: PcGameWindow, standard_width: int, standard_height: int):
         self.game_win: PcGameWindow = game_win
@@ -16,27 +16,29 @@ class ScreencapperBase(ABC):
 
     @abstractmethod
     def init(self) -> bool:
-        """初始化截图器
+        """
+        Initialize the screencapper.
 
         Returns:
-            是否初始化成功
+            Whether initialization succeeded
         """
         raise NotImplementedError
 
     @abstractmethod
     def capture(self, rect: Rect, independent: bool = False) -> MatLike | None:
-        """执行截图
+        """
+        Take a screenshot.
 
         Args:
-            rect: 截图区域
-            independent: 是否独立截图
+            rect: Screenshot region
+            independent: Whether to take an independent screenshot
 
         Returns:
-            截图图像，失败返回 None
+            Screenshot image, or None if failed
         """
         raise NotImplementedError
 
     @abstractmethod
     def cleanup(self):
-        """清理截图器使用的资源"""
+        """Clean up resources used by the screenshotter"""
         raise NotImplementedError

@@ -15,10 +15,11 @@ from one_dragon_qt.widgets.setting_card.multi_push_setting_card import (
 
 
 class GamepadActionKeyCard(MultiPushSettingCard, AdapterInitMixin):
-    """手柄动作键卡片：修饰键 + 按钮。
+    """
+    Gamepad action key card: modifier + button.
 
-    用于后台模式手柄动作键配置，一张卡片包含两个下拉框（修饰键、按钮），
-    组合值以 list[str] 格式存储，如 ['xbox_lb', 'xbox_a'] 表示 LB+A。
+Used for background mode gamepad action key configuration. One card contains two dropdowns (modifier, button).
+The combined value is stored as list[str], e.g. ['xbox_lb', 'xbox_a'] represents LB+A.
     """
 
     value_changed = Signal(list)
@@ -60,7 +61,7 @@ class GamepadActionKeyCard(MultiPushSettingCard, AdapterInitMixin):
         self.button_combo.currentIndexChanged.connect(self._on_combo_changed)
 
     def _on_combo_changed(self, _index: int) -> None:
-        """任一下拉框变化时，组合值并同步 adapter。"""
+        """When either dropdown changes, combine values and sync adapter."""
         if self._updating:
             return
         value = self.getValue()
@@ -71,7 +72,7 @@ class GamepadActionKeyCard(MultiPushSettingCard, AdapterInitMixin):
         self.value_changed.emit(value)
 
     def setValue(self, value: object, emit_signal: bool = True) -> None:
-        """从存储值设置两个下拉框。"""
+        """Set the two dropdowns from the stored value."""
         self._updating = True
         keys = value if isinstance(value, list) else []
         modifier_val = keys[0] if len(keys) >= 2 else ''
@@ -89,7 +90,7 @@ class GamepadActionKeyCard(MultiPushSettingCard, AdapterInitMixin):
             self.value_changed.emit(self.getValue())
 
     def getValue(self) -> list[str]:
-        """获取当前组合值。"""
+        """Get the current combined value."""
         modifier = self.modifier_combo.currentData() or ''
         button = self.button_combo.currentData() or ''
         if modifier:

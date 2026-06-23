@@ -5,7 +5,7 @@ from typing import List, Dict, Any
 
 class TargetCheckWay(Enum):
     """
-    定义如何解读CV流水线返回的结果
+    Defines how to interpret results returned by the CV pipeline
     """
 
     CONTOUR_COUNT_IN_RANGE = "contour_count_in_range"
@@ -22,7 +22,7 @@ class TargetCheckWay(Enum):
 @dataclass
 class TargetStateDef:
     """
-    状态解读器：定义如何从一份CV结果中提取一个具体的状态。
+    State interpreter: defines how to extract a specific state from a CV result.
     """
 
     state_name: str
@@ -35,7 +35,7 @@ class TargetStateDef:
 @dataclass
 class DetectionTask:
     """
-    检测任务组：定义一次完整的、可调度的检测活动。
+    Detection task group: defines a complete, schedulable detection activity.
     """
 
     task_id: str

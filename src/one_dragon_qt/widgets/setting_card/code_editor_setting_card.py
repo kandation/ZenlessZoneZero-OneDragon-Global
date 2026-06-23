@@ -35,7 +35,7 @@ from one_dragon.i18n import Lng
 
 
 class TemplateVariables:
-    """模板变量配置类"""
+    """Template variables configuration class"""
 
     VARIABLES = [
         {"key": "$title", "name": "标题变量", "icon": FluentIcon.TAG},
@@ -48,12 +48,12 @@ class TemplateVariables:
 
     @classmethod
     def get_variables(cls):
-        """获取所有变量配置"""
+        """Get all variable configurations"""
         return cls.VARIABLES
 
 
 class TemplateVariableMenu(RoundMenu):
-    """模板变量选择菜单"""
+    """Template variable selection menu"""
 
     # See code.
     variable_selected = Signal(str)  # See code.
@@ -65,7 +65,7 @@ class TemplateVariableMenu(RoundMenu):
         self._setup_menu()
 
     def _setup_menu(self):
-        """设置菜单项"""
+        """Set up menu items"""
         # See code.
         variables = TemplateVariables.get_variables()
 
@@ -93,12 +93,12 @@ class TemplateVariableMenu(RoundMenu):
         self.addAction(full_template_action)
 
     def get_template_content(self) -> str:
-        """获取完整模板内容供父组件使用"""
+        """Get full template content for use by parent component"""
         return '{\n  "title": "$title",\n  "content": "$content",\n  "image": "$image"\n}'
 
 
 class LineNumberArea(QWidget):
-    """行号区域"""
+    """Line number area"""
 
     def __init__(self, editor):
         super().__init__(editor)
@@ -112,7 +112,7 @@ class LineNumberArea(QWidget):
         self.update_line_numbers(event)
 
     def update_line_numbers(self, event):
-        """使用BodyLabel更新行号显示"""
+        """BodyLabel"""
         # See code.
         for label in self.line_labels:
             label.deleteLater()
@@ -146,7 +146,7 @@ class LineNumberArea(QWidget):
 
 
 class CodeEditor(PlainTextEdit):
-    """支持行号和tab缩进的代码编辑器"""
+    """A code editor supporting line numbers and tab indentation."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -163,7 +163,7 @@ class CodeEditor(PlainTextEdit):
         self.setTabStopDistance(40)
 
     def refresh_theme(self):
-        """刷新主题相关的显示"""
+        """Refresh theme-related display"""
         self.line_number_area.update()
         # ，
         if hasattr(self, 'document') and self.document():
@@ -173,7 +173,7 @@ class CodeEditor(PlainTextEdit):
                 highlighter.rehighlight()
 
     def line_number_area_width(self):
-        """计算行号区域宽度"""
+        """Calculate line number area width"""
         digits = 1
         max_num = max(1, self.blockCount())
         while max_num >= 10:
@@ -183,11 +183,11 @@ class CodeEditor(PlainTextEdit):
         return space
 
     def update_line_number_area_width(self, newBlockCount):
-        """更新行号区域宽度"""
+        """Update line number area width"""
         self.setViewportMargins(self.line_number_area_width(), 0, 4, 0)
 
     def update_line_number_area(self, rect, dy):
-        """更新行号区域"""
+        """Update line number area"""
         if dy:
             self.line_number_area.scroll(0, dy)
         else:
@@ -197,13 +197,13 @@ class CodeEditor(PlainTextEdit):
             self.update_line_number_area_width(0)
 
     def resizeEvent(self, e):
-        """调整大小事件"""
+        """Resize event"""
         super().resizeEvent(e)
         cr = self.contentsRect()
         self.line_number_area.setGeometry(QRect(cr.left(), cr.top(), self.line_number_area_width(), cr.height()))
 
     def keyPressEvent(self, e: QKeyEvent):
-        """处理按键事件，支持tab缩进"""
+        """Handles key press events, supporting tab indentation."""
         if e.key() == Qt.Key.Key_Tab:
             cursor = self.textCursor()
 
@@ -303,10 +303,10 @@ class CodeEditor(PlainTextEdit):
 
 
 class JsonEditorMixin:
-    """Json编辑器功能混入类，提供通用操作方法"""
+    """Mixin class for JSON editor functionality, providing common operation methods."""
 
     def _format_json(self):
-        """格式化 JSON 内容"""
+        """JSON"""
         try:
             current_text = self.editor.toPlainText().strip()
             if current_text:
@@ -321,7 +321,7 @@ class JsonEditorMixin:
             log.error(*log_nt('Failed to format JSON'), exc_info=True)
 
     def _compact_json(self, text: str) -> str:
-        """将JSON内容紧凑化（去除空格和换行）"""
+        """Compacts JSON content by removing spaces and newlines."""
         try:
             if text.strip():
                 parsed_json = json.loads(text)
@@ -335,7 +335,7 @@ class JsonEditorMixin:
             return text
 
     def _is_compact_json(self, text: str) -> bool:
-        """判断JSON是否是紧凑格式（无多余空格和换行）"""
+        """Checks if JSON is in compact format (no extra spaces or newlines)."""
         try:
             if not text.strip():
                 return False
@@ -348,23 +348,23 @@ class JsonEditorMixin:
             return False
 
     def _show_template_menu(self):
-        """显示模板变量菜单"""
+        """Show template variable menu"""
         # See code.
         button_pos = self.template_btn.mapToGlobal(self.template_btn.rect().bottomLeft())
         # ， exec()
         self.template_menu.popup(button_pos)
 
     def _insert_variable(self, variable: str):
-        """在光标位置插入变量"""
+        """Insert variable at cursor position"""
         self.editor.insertPlainText(variable)
 
     def _insert_template(self):
-        """插入完整模板"""
+        """Insert full template"""
         template_content = self.template_menu.get_template_content()
         self.editor.insertPlainText(template_content)
 
     def _create_template_menu_and_button(self, button_layout):
-        """创建模板按钮和菜单的通用方法"""
+        """Common method to create template button and menu"""
         # See code.
         self.template_btn = ToolButton(FluentIcon.TAG, self)
         self.template_btn.clicked.connect(self._show_template_menu)
@@ -385,7 +385,7 @@ class JsonEditorMixin:
 
 
 class BaseCodeEditorDialog(MessageBoxBase):
-    """代码编辑器弹窗基类，提供编辑器、标题和按钮的基础布局。"""
+    """Base class for code editor dialog, providing basic layout with editor, title, and buttons."""
 
     def __init__(self, parent=None, title: str = "代码编辑器",
                  placeholder: str = "", initial_code: str = ""):
@@ -412,7 +412,7 @@ class BaseCodeEditorDialog(MessageBoxBase):
         self.cancelButton.setText(gt(Lng.UI_CANCEL))
 
     def _setup_editor_layout(self) -> None:
-        """子类重写此方法来设置高亮器和编辑器布局。"""
+        """Subclasses override this method to set up the highlighter and editor layout."""
         self.viewLayout.addWidget(self.editor)
 
     def get_text(self) -> str:
@@ -420,7 +420,7 @@ class BaseCodeEditorDialog(MessageBoxBase):
 
 
 class JsonCodeEditorDialog(BaseCodeEditorDialog, JsonEditorMixin):
-    """JSON 代码编辑器弹窗对话框"""
+    """JSON code editor dialog."""
 
     def __init__(self, parent=None, title: str = "代码编辑器", adapter=None):
         self.adapter = adapter
@@ -476,13 +476,13 @@ class JsonCodeEditorDialog(BaseCodeEditorDialog, JsonEditorMixin):
 
 
 class PythonCodeEditorDialog(BaseCodeEditorDialog):
-    """Python 代码编辑器弹窗"""
+    """Python code editor dialog."""
 
     def __init__(self, parent=None, title: str = "Python 脚本编辑器",
                  initial_code: str = "", script_path: str = ""):
         self._script_path = script_path
         super().__init__(parent=parent, title=title,
-                         placeholder="# 输入 Python 脚本",
+                         placeholder=gt('Enter Python script'),
                          initial_code=initial_code)
         self.yesButton.setText(gt(Lng.UI_SAVE))
         self.cancelButton.setText(gt(Lng.UI_CANCEL))
@@ -515,7 +515,7 @@ class PythonCodeEditorDialog(BaseCodeEditorDialog):
 
 
 class JsonHighlighter(QSyntaxHighlighter):
-    """ JSON 语法高亮器 """
+    """JSON"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -523,7 +523,7 @@ class JsonHighlighter(QSyntaxHighlighter):
         self.update_colors()
 
     def update_colors(self):
-        """根据主题更新颜色"""
+        """Update colors according to theme"""
         self.highlighting_rules = []
 
         if isDarkTheme():
@@ -575,7 +575,7 @@ class JsonHighlighter(QSyntaxHighlighter):
 
 
 class PythonHighlighter(QSyntaxHighlighter):
-    """Python 语法高亮器"""
+    """Python syntax highlighter."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -583,7 +583,7 @@ class PythonHighlighter(QSyntaxHighlighter):
         self.update_colors()
 
     def update_colors(self):
-        """根据主题更新颜色"""
+        """Update colors according to theme"""
         self.highlighting_rules = []
 
         if isDarkTheme():
@@ -669,7 +669,7 @@ class PythonHighlighter(QSyntaxHighlighter):
 
 
 class CodeEditorSettingCard(SettingCardBase, AdapterInitMixin, JsonEditorMixin):
-    """ 带代码编辑器的设置卡片 """
+    """Setting card with code editor"""
 
     value_changed = Signal(str)
 
@@ -762,7 +762,7 @@ class CodeEditorSettingCard(SettingCardBase, AdapterInitMixin, JsonEditorMixin):
             self.editor.blockSignals(False)
 
     def _pop_editor(self):
-        """弹出代码编辑器窗口"""
+        """Pop up code editor window"""
         # ，
         dialog = JsonCodeEditorDialog(
             parent=self.window(),

@@ -17,7 +17,7 @@ from one_dragon.utils.i18_utils import gt
 
 
 class DriveDiscDismantleSettingFlyout(AppSettingFlyout):
-    """驱动盘拆解配置弹出框"""
+    """Drive disc dismantle configuration popup"""
 
     def _setup_ui(self, layout: QVBoxLayout) -> None:
         self.level_opt = ComboBoxSettingCard(

@@ -153,7 +153,6 @@ class HollowRunner(ZOperation):
 
     def _handle_event(self, screen: MatLike, event_name: str) -> OperationRoundResult:
         """
-        识别到事件时 进行处理
         :param event_name:
         :return:
         """
@@ -191,10 +190,9 @@ class HollowRunner(ZOperation):
 
     def try_move_by_map(self, screen: MatLike, screen_time: float, current_map: HollowZeroMap) -> Optional[OperationRoundResult]:
         """
-        识别到地图后 尝试自动寻路并移动
-        :param screen: 游戏画面
-        :param screen_time: 截图时间
-        :param current_map: 分析得到的地图
+        :param screen: 
+        :param screen_time: 
+        :param current_map: 
         :return:
         """
         target_node: HollowZeroMapNode = self.ctx.withered_domain.get_next_to_move(current_map)
@@ -256,10 +254,9 @@ class HollowRunner(ZOperation):
 
     def get_map_node_pos_to_click(self, screen: MatLike, node: HollowZeroMapNode) -> Point:
         """
-        获取格子的点击位置 要避开画面上可能出现的选项
-        :param screen: 游戏画面
-        :param node: 需要点击的格子
-        :return: 需要点击的位置
+        :param screen: 
+        :param node: 
+        :return:
         """
         # See code.
         opt = hollow_event_utils.check_entry_opt_pos_at_right(self.ctx, screen, set())
@@ -297,7 +294,6 @@ class HollowRunner(ZOperation):
 
     def _check_extra_task_finished(self, screen: MatLike, current_map: HollowZeroMap) -> bool:
         """
-        判断额外业绩是否刷完了
         :param screen:
         :param current_map:
         :return:
@@ -353,7 +349,7 @@ class HollowRunner(ZOperation):
 
     def _save_debug_image(self, screen: MatLike,enforce:bool = False) -> None:
         """
-        保存图片用于优化模型
+        Save image for model optimization
         """
         if not ( self.ctx.env_config.is_debug or enforce ):
             return

@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from colorama import Fore, Style, init
+from one_dragon.utils.i18_utils import gt
 
 if TYPE_CHECKING:
     from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
@@ -42,23 +43,23 @@ def verify_working_directory():
 
     # See code.
     if any('\u4e00' <= char <= '\u9fff' for char in cwd):
-        print_message("路径包含中文字符", "ERROR")
+        print_message(gt('Path contains Chinese characters'), "ERROR")
         sys.exit(1)
     if ' ' in cwd:
-        print_message("路径中存在空格", "ERROR")
+        print_message(gt('Spaces present in path'), "ERROR")
         sys.exit(1)
-    print_message("目录核验通过", "PASS")
+    print_message(gt('Directory Verification Passed'), "PASS")
 
     return cwd
 
 def configure_environment(ctx: OneDragonEnvContext, cwd):
     uv_path = ctx.env_config.uv_path
     if not uv_path or not os.path.exists(uv_path):
-        print_message("获取 UV 路径失败，请运行安装程序。", "ERROR")
+        print_message(gt('Failed to get UV path, please run the installer.'), "ERROR")
         sys.exit(1)
 
     # See code.
-    print_message("开始配置环境变量...", "INFO")
+    print_message(gt('Start configuring environment variables...'), "INFO")
     os.environ.update({
         'PYTHONPATH': os.path.join(cwd, "src"),
         'UV_DEFAULT_INDEX': ctx.env_config.pip_source,
@@ -229,19 +230,19 @@ def execute_python_script(
             ["powershell", "-Command", full_command],
             creationflags=subprocess.CREATE_NO_WINDOW if no_windows else 0
         )
-        print_message("一条龙 正在启动中，大约 3+ 秒...", "INFO")
+        print_message(gt('One-click task is starting, about 3+ seconds...'), "INFO")
 
 def fetch_latest_code(ctx: OneDragonEnvContext) -> None:
     """
-    获取最新代码
+    Fetch the latest code.
     """
     if not ctx.env_config.auto_update_code:
-        print_message("未开启代码自动更新 跳过", "INFO")
+        print_message(gt('Auto code update not enabled, skipping'), "INFO")
         return
-    print_message("开始获取最新代码...", "INFO")
+    print_message(gt('Start fetching latest code...'), "INFO")
     success, msg = ctx.git_service.fetch_latest_code()
     if success:
-        print_message("最新代码获取成功", "PASS")
+        print_message(gt('Latest code fetched successfully'), "PASS")
     else:
         print_message(f'代码更新失败 {msg}', "ERROR")
 

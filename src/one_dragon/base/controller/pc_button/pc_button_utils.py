@@ -12,7 +12,6 @@ except Exception:
 @lru_cache
 def is_mouse_button(key: str) -> bool:
     """
-    是否鼠标按键
     :param key:
     :return:
     """
@@ -22,7 +21,7 @@ def is_mouse_button(key: str) -> bool:
 @lru_cache
 def is_xbox_button(key: str) -> bool:
     """
-    是否xbox按键
+    xbox
     :param key:
     :return:
     """
@@ -32,7 +31,7 @@ def is_xbox_button(key: str) -> bool:
 @lru_cache
 def is_ds4_button(key: str) -> bool:
     """
-    是否ds4按键
+    ds4
     :param key:
     :return:
     """
@@ -71,7 +70,7 @@ def get_keyboard_button(key: str) -> Union[keyboard.KeyCode, keyboard.Key, str]:
 @lru_cache
 def is_vgamepad_installed() -> bool:
     """
-    是否安装了虚拟手柄库
+    Whether the virtual gamepad library is installed
     :return:
     """
     return _VGAMEPAD_INSTALLED

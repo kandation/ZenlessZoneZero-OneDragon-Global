@@ -4,7 +4,7 @@ from one_dragon.version import __version__
 
 
 class ZLauncher(ExeLauncher):
-    """绝区零启动器"""
+    """Zenless Zone Zero Launcher"""
 
     def __init__(self):
         ExeLauncher.__init__(self, "绝区零 一条龙 启动器", __version__)

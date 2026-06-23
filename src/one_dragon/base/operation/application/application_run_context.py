@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 
 class ApplicationRunContextStateEnum(StrEnum):
-    """应用运行上下文状态枚举。"""
+    """Application run context state enumeration."""
 
     STOP = "STOP"  # See code.
     RUNNING = "RUNNING"  # See code.
@@ -34,7 +34,7 @@ class ApplicationRunContextStateEnum(StrEnum):
 
 
 class ApplicationRunContextStateEventEnum(StrEnum):
-    """应用运行上下文状态事件枚举。"""
+    """Application run context state event enumeration."""
 
     START = "start"  # See code.
     PAUSE = "pause"  # See code.
@@ -46,18 +46,19 @@ CONFIG = TypeVar('CONFIG', bound="ApplicationConfig")
 RECORD = TypeVar('RECORD', bound="AppRunRecord")
 
 class ApplicationRunContext:
-    """应用运行上下文管理类。
+    """
+    Application run context management class.
 
-    负责管理应用的生命周期、状态转换、实例创建和运行调度。
-    提供应用注册、状态查询、异步运行等功能，并维护当前运行的应用信息。
+    Responsible for managing the application lifecycle, state transitions, instance creation, and run scheduling.
+    Provides functions such as application registration, status query, async execution, and maintains the currently running application information.
 
     Attributes:
-        _application_factory_map: 应用工厂映射表，存储app_id到工厂的对应关系
-        _run_state: 当前运行状态
-        _executor: 线程池执行器，用于异步运行应用
-        current_app_id: 当前运行的应用ID
-        current_instance_idx: 当前运行的实例下标
-        current_group_id: 当前运行的组ID
+        _application_factory_map: Application factory mapping, stores the mapping from app_id to factory
+        _run_state: Current running state
+        _executor: Thread pool executor for async application execution
+        current_app_id: Currently running application ID
+        current_instance_idx: Currently running instance index
+        current_group_id: Currently running group ID
     """
 
     def __init__(
@@ -65,9 +66,9 @@ class ApplicationRunContext:
         ctx: OneDragonContext
     ):
         """
-        初始化应用运行上下文。
+        Initialize the application run context.
 
-        创建空的工厂映射表、设置初始状态为停止、初始化线程池和事件总线。
+        Create an empty factory mapping, set the initial state to stopped, initialize the thread pool and event bus.
         """
         self.ctx: OneDragonContext = ctx
         self._application_factory_map: dict[str, ApplicationFactory] = {}
@@ -95,13 +96,13 @@ class ApplicationRunContext:
         default_group: bool = False,
     ):
         """
-        注册应用工厂。
+        Register application factories.
 
-        将应用工厂或工厂列表注册到上下文中，后续可以通过app_id创建对应的应用实例。
+Register application factories or a list of factories into the context, so that corresponding application instances can be created later via app_id.
 
-        Args:
-            factory: 应用工厂实例或工厂列表
-            default_group: 应用是否属于默认应用组，默认为False
+Args:
+    factory: Application factory instance or list of factories
+    default_group: Whether the application belongs to the default application group, default is False
         """
         if isinstance(factory, list):
             for f in factory:
@@ -114,23 +115,25 @@ class ApplicationRunContext:
                 self.default_group_apps.append(factory.app_id)
 
     def clear_applications(self) -> None:
-        """清空所有已注册的应用工厂
+        """
+        Clear all registered application factories.
 
-        在刷新应用注册前调用，清空现有的注册信息。
+Called before refreshing application registrations, clears existing registration info.
         """
         self._application_factory_map.clear()
         self.default_group_apps.clear()
 
     @property
     def notify_app_map(self) -> dict[str, str]:
-        """返回需要通知的应用字典: {app_id: app_name}。
+        """
+        Return the dictionary of applications that need notification: {app_id: app_name}.
 
-        说明:
-            1. 通过工厂的 need_notify 标记判断是否需要通知。
-            2. 若应用没有设置 app_name，则使用 app_id 作为值兜底。
+Notes:
+    1. Determine whether notification is needed via the `need_notify` flag of the factory.
+    2. If an application does not have an app_name set, use app_id as fallback value.
 
-        Returns:
-            dict[str,str]: need_notify 为 True 的应用映射，按 app_id 排序。
+Returns:
+    dict[str,str]: Mapping of applications where need_notify is True, sorted by app_id.
         """
         tmp: list[tuple[str, str]] = []
         for app_id, factory in self._application_factory_map.items():
@@ -142,25 +145,25 @@ class ApplicationRunContext:
 
     def is_app_registered(self, app_id: str) -> bool:
         """
-        检查应用是否已注册。
+        Check whether an application is registered.
 
-        Args:
-            app_id: 应用ID
+Args:
+    app_id: Application ID
 
-        Returns:
-            bool: 应用是否已注册
+Returns:
+    bool: Whether the application is registered
         """
         return app_id in self._application_factory_map
 
     def is_app_need_notify(self, app_id: str) -> bool:
         """
-        检查应用是否需要通知。
+        Check whether an application needs notification.
 
-        Args:
-            app_id: 应用ID
+Args:
+    app_id: Application ID
 
-        Returns:
-            bool: 应用是否需要通知，如果应用未注册则返回False
+Returns:
+    bool: Whether the application needs notification, returns False if not registered
         """
         factory = self._application_factory_map.get(app_id)
         return factory.need_notify if factory else False
@@ -169,17 +172,17 @@ class ApplicationRunContext:
         self, app_id: str, instance_idx: int, group_id: str
     ) -> Application:
         """
-        创建应用实例。
+        Create an application instance.
 
-        通过已注册的工厂创建指定参数的应用实例。
+Create an application instance with the specified parameters via the registered factory.
 
-        Args:
-            app_id: 应用ID
-            instance_idx: 账号实例下标
-            group_id: 应用组ID，可将应用分组运行
+Args:
+    app_id: Application ID
+    instance_idx: Account instance index
+    group_id: Application group ID, allows grouping applications for execution
 
-        Returns:
-            Application: 创建的应用实例
+Returns:
+    Application: Created application instance
         """
         if app_id not in self._application_factory_map:
             raise Exception(f"应用未注册 {app_id}")
@@ -188,13 +191,11 @@ class ApplicationRunContext:
 
     def get_application_name(self, app_id: str) -> str:
         """
-        获取应用名称
-
         Args:
-            app_id: 应用ID
+            app_id: ID
 
         Returns:
-            str: 应用名称
+            str:
         """
         if app_id not in self._application_factory_map:
             raise Exception(f"应用未注册 {app_id}")
@@ -208,20 +209,20 @@ class ApplicationRunContext:
         group_id: Optional[str] = None,
     ) -> CONFIG:
         """
-        获取配置实例。
+        Get a configuration instance.
 
-        通过已注册的工厂获取指定参数的应用配置。
+Get the application configuration with the specified parameters via the registered factory.
 
-        Args:
-            app_id: 应用ID 为空时使用当前运行的
-            instance_idx: 账号实例下标 为空时使用当前运行的
-            group_id: 应用组ID 为空时使用当前运行的，不同应用组可以有不同的应用配置
+Args:
+    app_id: Application ID, uses current running if empty
+    instance_idx: Account instance index, uses current running if empty
+    group_id: Application group ID, uses current running if empty; different groups can have different configurations
 
-        Returns:
-            ApplicationConfig: 应用配置对象
+Returns:
+    ApplicationConfig: Application configuration object
 
-        Raises:
-            Exception: 如果注册应用无需配置(ApplicationFactory.create_config未实现)时，调用本方法会抛出异常
+Raises:
+    Exception: If the registered application does not require configuration (ApplicationFactory.create_config not implemented), calling this method raises an exception
         """
         if app_id is None:
             app_id = self.current_app_id
@@ -245,19 +246,19 @@ class ApplicationRunContext:
         instance_idx: Optional[int] = None,
     ) -> RECORD:
         """
-        获取运行记录实例。
+        Get a run record instance.
 
-        通过已注册的工厂获取指定参数的应用运行记录。
+Get the application run record with the specified parameters via the registered factory.
 
-        Args:
-            app_id: 应用ID 为空时使用当前运行的
-            instance_idx: 账号实例下标 为空时使用当前运行的
+Args:
+    app_id: Application ID, uses current running if empty
+    instance_idx: Account instance index, uses current running if empty
 
-        Returns:
-            AppRunRecord: 运行记录对象
+Returns:
+    AppRunRecord: Run record object
 
-        Raises:
-            Exception: 如果子类应用无需配置(ApplicationFactory.create_run_record未实现)时，调用本方法会抛出异常
+Raises:
+    Exception: If the subclass application does not require configuration (ApplicationFactory.create_run_record not implemented), calling this method raises an exception
         """
         if app_id is None:
             app_id = self.current_app_id
@@ -276,42 +277,42 @@ class ApplicationRunContext:
     @property
     def is_context_stop(self) -> bool:
         """
-        检查上下文是否处于停止状态。
+        Check whether the context is in a stopped state.
 
-        Returns:
-            bool: 是否处于停止状态
+Returns:
+    bool: Whether it is in a stopped state
         """
         return self._run_state == ApplicationRunContextStateEnum.STOP
 
     @property
     def is_context_running(self) -> bool:
         """
-        检查上下文是否处于运行状态。
+        Check whether the context is in a running state.
 
-        Returns:
-            bool: 是否处于运行状态
+Returns:
+    bool: Whether it is in a running state
         """
         return self._run_state == ApplicationRunContextStateEnum.RUNNING
 
     @property
     def is_context_pause(self) -> bool:
         """
-        检查上下文是否处于暂停状态。
+        Check whether the context is in a paused state.
 
-        Returns:
-            bool: 是否处于暂停状态
+Returns:
+    bool: Whether it is in a paused state
         """
         return self._run_state == ApplicationRunContextStateEnum.PAUSE
 
     def start_running(self) -> bool:
         """
-        开始运行。
+        Start running.
 
-        将上下文状态设置为运行，初始化控制器并发送开始事件。
-        只有在停止状态下才能开始运行。
+Set the context state to running, initialize the controller, and send a start event.
+Only allowed to start running from stopped state.
 
-        Returns:
-            bool: 是否成功开始运行
+Returns:
+    bool: Whether the start was successful
         """
         if not self.is_context_stop:
             log.error(*log_nt('Please stop other running functions first before starting'))
@@ -331,9 +332,9 @@ class ApplicationRunContext:
 
     def stop_running(self):
         """
-        停止运行。
+        Stop running.
 
-        将上下文状态设置为停止，如果正在运行则先暂停，然后发送停止事件。
+Set the context state to stopped. If currently running, pause first, then send a stop event.
         """
         if self.is_context_stop:
             return
@@ -347,9 +348,9 @@ class ApplicationRunContext:
 
     def switch_context_pause_and_run(self):
         """
-        切换暂停和运行状态。
+        Toggle between pause and running states.
 
-        根据当前状态在暂停和运行之间切换，并发送相应的事件。
+Switch between paused and running based on the current state, and send corresponding events.
         """
         if self._run_state == ApplicationRunContextStateEnum.RUNNING:
             log.info(*log_nt('Paused running'))
@@ -383,18 +384,18 @@ class ApplicationRunContext:
         init_timeout: int = 60,
     ) -> bool:
         """
-        同步运行指定的应用。
+        Run the specified application synchronously.
 
-        设置当前运行信息，创建应用实例并执行，最后清理运行状态。
+Set the current running info, create an application instance and execute it, then clean up the running state.
 
-        Args:
-            app_id: 应用ID
-            instance_idx: 账号实例下标
-            group_id: 应用组ID，可将应用分组运行
-            init_timeout: 等待初始化的超时时间(秒)
+Args:
+    app_id: Application ID
+    instance_idx: Account instance index
+    group_id: Application group ID, allows grouping applications for execution
+    init_timeout: Timeout (seconds) waiting for initialization
 
-        Returns:
-            bool: 是否成功启动运行（不关心运行结果）
+Returns:
+    bool: Whether the run was successfully started (does not concern the execution result)
         """
         start_time = time.time()
         while not self.ctx.ready_for_application:
@@ -443,19 +444,19 @@ class ApplicationRunContext:
         init_timeout: int = 60,
     ) -> bool:
         """
-        异步运行指定的应用。
+        Run the specified application asynchronously.
 
-        使用线程池在后台运行应用，不阻塞主线程。
-        只有在上下文处于停止状态时才能启动异步运行。
+        Uses a thread pool to run the application in the background without blocking the main thread.
+        Asynchronous execution can only be started when the context is in the stopped state.
 
         Args:
-            app_id: 应用ID
-            instance_idx: 账号实例下标
-            group_id: 应用组ID，可将应用分组运行
-            init_timeout: 等待初始化的超时时间(秒)
+            app_id: Application ID
+            instance_idx: Account instance index
+            group_id: Application group ID, allows grouping applications for execution
+            init_timeout: Timeout for waiting initialization (seconds)
 
         Returns:
-            bool: 是否成功提交到线程池（不关心运行结果）
+            bool: Whether successfully submitted to the thread pool (result not tracked)
         """
         if not self.is_context_stop:
             return False
@@ -470,9 +471,8 @@ class ApplicationRunContext:
 
     def check_and_update_all_run_record(self, instance_idx: int) -> None:
         """
-        检查并刷新账号实例下的所有运行记录
         Args:
-            instance_idx: 账号实例下标
+            instance_idx:
         """
         for app_id in self._application_factory_map.keys():
             try:
@@ -484,9 +484,9 @@ class ApplicationRunContext:
 
     def after_app_shutdown(self) -> None:
         """
-        整个脚本运行结束后的清理
+        Cleanup after the entire script finishes
 
-        关闭应用运行上下文，包括停止当前运行任务、清除运行状态。
+        Close the application run context, including stopping current running tasks and clearing run state.
         """
         # ，
         self.stop_running()

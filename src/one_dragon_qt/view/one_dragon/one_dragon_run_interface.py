@@ -103,7 +103,7 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
     def _init_app_list(self) -> None:
         """
-        初始化应用列表
+        Initialize app list
         :return:
         """
         self.app_run_list.set_app_list(
@@ -156,7 +156,6 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
     def _on_after_done_changed(self, idx: int, value: str) -> None:
         """
-        结束后的操作
         :param value:
         :return:
         """
@@ -187,10 +186,10 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
     def _on_app_list_changed(self, new_app_list: list[ApplicationGroupConfigItem]) -> None:
         """
-        应用列表改变后的回调（拖拽排序或置顶）
+        Callback after app list changes (drag to sort or pin)
 
         Args:
-            new_app_list: 新顺序的应用列表
+            new_app_list: App list in new order
         """
         # app_list
         self.config.app_list = new_app_list
@@ -198,7 +197,6 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
     def _on_app_card_run(self, app_id: str) -> None:
         """
-        运行某个特殊的应用
         :param app_id:
         :return:
         """
@@ -208,7 +206,6 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
     def on_app_switch_run(self, app_id: str, value: bool) -> None:
         """
-        应用运行状态切换
         :param app_id:
         :param value:
         :return:
@@ -217,14 +214,14 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
     def _on_instance_event(self, event) -> None:
         """
-        实例变更 这是context的事件 不能改UI
+        context UI
         :return:
         """
         self._context_event_signal.instance_changed.emit()
 
     def _on_instance_changed(self) -> None:
         """
-        实例变更 这是signal 可以改ui
+        signal ui
         :return:
         """
         self._init_app_list()
@@ -236,14 +233,14 @@ class OneDragonRunInterface(SplitAppRunInterface):
         pass
 
     def _on_notify_setting_clicked(self) -> None:
-        """处理通知设置按钮被点击，委托给 app_setting_manager。"""
+        """Handle notification setting button click, delegate to app_setting_manager."""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
         window.app_setting_manager.show_notify_setting(parent=self)
 
     def on_app_setting_clicked(self, app_id: str) -> None:
-        """处理应用设置按钮被点击，委托给 app_setting_manager"""
+        """Handle app setting button click, delegate to app_setting_manager."""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
@@ -258,7 +255,7 @@ class OneDragonRunInterface(SplitAppRunInterface):
         )
 
     def on_app_notify_clicked(self, app_id: str) -> None:
-        """处理应用通知设置按钮被点击，委托给 app_setting_manager。"""
+        """Handle app notification setting button click, delegate to app_setting_manager."""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
@@ -272,7 +269,7 @@ class OneDragonRunInterface(SplitAppRunInterface):
         )
 
     def _update_setting_btn_visibility(self) -> None:
-        """根据 app_setting_manager 的注册信息，显示或隐藏卡片的设置按钮"""
+        """Show or hide the card's setting button based on the registration info of app_setting_manager."""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
@@ -282,14 +279,14 @@ class OneDragonRunInterface(SplitAppRunInterface):
             card.set_notify_visible(card.app.app_id in self.ctx.notify_config.app_map)
 
     def _find_app_card_setting_btn(self, app_id: str):
-        """找到对应 app_id 的卡片的设置按钮"""
+        """Find the setting button of the card corresponding to the given app_id."""
         for card in self.app_run_list._app_cards:
             if card.app.app_id == app_id:
                 return card.setting_btn
         return None
 
     def _find_app_card_notify_btn(self, app_id: str):
-        """找到对应 app_id 的卡片的通知设置按钮"""
+        """Find the notification setting button of the card corresponding to the given app_id."""
         for card in self.app_run_list._app_cards:
             if card.app.app_id == app_id:
                 return card.more_btn

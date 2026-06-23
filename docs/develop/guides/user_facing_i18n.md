@@ -48,5 +48,6 @@ Report: `.debug/i18n/chinese_scan.json`
 ## Related
 
 - UI / game catalogs: `assets/text/ui/`, `assets/text/game/`
+- **Game OCR / `zzz_od`:** [game_ocr_i18n.md](game_ocr_i18n.md) — use `ocr_text()`, not `gt(..., 'game')`
 - Logs: `docs/develop/guides/log_i18n.md`
 - Comments: `tools/translate_comment_docs.py`

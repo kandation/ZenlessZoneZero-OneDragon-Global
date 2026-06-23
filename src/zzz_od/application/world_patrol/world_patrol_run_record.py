@@ -30,25 +30,25 @@ class WorldPatrolRunRecord(AppRunRecord):
         self.save()
 
     def reset_round_timing(self) -> None:
-        """重置本轮的计时字段，不影响 finished、completed_rounds 等持久化记录。"""
+        """Reset this round's timing fields without affecting persistent records like finished, completed_rounds, etc."""
         self.round_start_time = None
         self.round_wait_seconds = 0.0
         self.round_wait_start_time = None
 
     def reset_finished(self) -> None:
-        """清空当日已完成路线列表，不影响其他记录字段。"""
+        """Clear the list of completed routes for the day, does not affect other record fields."""
         self.finished = []
         self.update('finished', self.finished, False)
         self.save()
 
     def inc_completed_rounds(self) -> None:
-        """当日已完成轮数 +1，下次启动据此决定从第几轮继续。"""
+        """Daily completed rounds +1, next start uses this to decide which round to continue from."""
         self.completed_rounds += 1
         self.update('completed_rounds', self.completed_rounds, False)
         self.save()
 
     def set_routes_per_round(self, count: int) -> None:
-        """记录本次任务执行的路线数。"""
+        """Record the number of routes executed in this task."""
         self.routes_per_round = count
         self.update('routes_per_round', self.routes_per_round, False)
         self.save()

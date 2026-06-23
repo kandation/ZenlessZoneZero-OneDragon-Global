@@ -10,10 +10,9 @@ from zzz_od.hollow_zero.game_data.hollow_zero_resonium import Resonium
 
 def get_to_choose_list(ctx: ZContext, screen: MatLike, target_cn: str, target_lcs_percent: float = 1) -> List[MatchResult]:
     """
-    识别画面上的鸣徽
     :param screen:
     :param target_cn:
-    :return: 按钮的位置 + data=对应鸣徽
+    :return:  + data=
     """
     result_list: List[MatchResult] = []
 
@@ -44,10 +43,9 @@ def get_to_choose_list(ctx: ZContext, screen: MatLike, target_cn: str, target_lc
 
 def choose_resonium_by_priority(item_list: List[Resonium], priority_list: List[str], only_priority: bool = False):
     """
-    按优先级 找出第一个
     :param item_list:
     :param priority_list:
-    :param only_priority: 结果只保留优先级的
+    :param only_priority: 
     :return:
     """
     idx_list: List[int] = []  # See code.

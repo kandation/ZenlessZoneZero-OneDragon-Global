@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class CvPipeline:
     """
-    一个图像处理流水线
+    An image processing pipeline
     """
 
     def __init__(self):
@@ -18,13 +18,13 @@ class CvPipeline:
 
     def execute(self, source_image: np.ndarray, service: 'CvService | None' = None, debug_mode: bool = True, start_time: float | None = None, timeout: float | None = None) -> CvPipelineContext:
         """
-        按顺序执行流水线中的所有步骤，并记录时间
-        :param source_image: 原始输入图像
-        :param service: CvService 的引用
-        :param debug_mode: 是否为调试模式
-        :param start_time: 流水线开始执行的时间
-        :param timeout: 允许的执行时间（秒），None表示无限制
-        :return: 包含所有结果的上下文
+        Execute all steps in the pipeline sequentially and record timing.
+        :param source_image: Original input image
+        :param service: Reference to CvService
+        :param debug_mode: Whether debug mode is enabled
+        :param start_time: Time when pipeline execution started
+        :param timeout: Allowed execution time in seconds, None for no limit
+        :return: Context containing all results
         """
         context = CvPipelineContext(source_image, service=service, debug_mode=debug_mode, start_time=start_time, timeout=timeout)
         pipeline_start_time = context.start_time  # context

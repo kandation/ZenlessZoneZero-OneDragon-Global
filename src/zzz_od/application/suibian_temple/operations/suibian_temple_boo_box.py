@@ -24,18 +24,18 @@ class SuibianTempleBooBox(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        随便观 - 邦巢
+        Suibian Temple - Bangboo Nest
 
-        需要在随便观主界面时调用，完成后返回随便观主界面
+        Must be called from Suibian Temple main interface, returns to Suibian Temple main interface after completion
 
-        操作步骤
-        1. 前往邻里街坊
-        2. 进入邦巢
-        3. 检查邦布，有S级就购买，没有就刷新
-        4. 次数用尽后返回随便观主界面
+        Steps
+        1. Go to Neighborhood
+        2. Enter Bangboo Nest
+        3. Check bangboo, buy if S-rank, refresh otherwise
+        4. Exhaust attempts, return to Suibian Temple main interface
 
         Args:
-            ctx: 上下文
+            ctx: context
         """
         ZOperation.__init__(self, ctx,
                             op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_2B40493127, "game")}')
@@ -84,7 +84,7 @@ class SuibianTempleBooBox(ZOperation):
     @operation_node(Lng.OP_K_8F5E3E8AB3)
     def check_bangboo(self) -> OperationRoundResult:
         """
-        检查邦布的主逻辑：有S级就购买，没有S级就刷新
+        Main logic for checking bangboo: buy if S-rank, refresh if no S-rank
         """
         # See code.
         in_boobox_interface = False
@@ -215,7 +215,7 @@ class SuibianTempleBooBox(ZOperation):
     @node_from(from_name=Lng.OP_K_8711C56C7B, status=Lng.STATUS_K_BA44FE943B)
     @operation_node(Lng.OP_K_C3F01AB0B9)
     def click_hire(self) -> OperationRoundResult:
-        """点击右下角的聘用按钮"""
+        """Click the hire button at the bottom right"""
         click_result = self.round_by_find_and_click_area(
             self.last_screenshot,
             '随便观-邦巢',
@@ -232,7 +232,7 @@ class SuibianTempleBooBox(ZOperation):
     @node_from(from_name=Lng.OP_K_C3F01AB0B9, status=Lng.OP_K_C3F01AB0B9)
     @operation_node(Lng.OP_K_36A6249FD8)
     def handle_purchase_animation(self) -> OperationRoundResult:
-        """处理购买流程：点击跳过按钮，然后检测确认按钮"""
+        """Handle purchase process: click skip button, then detect confirm button"""
         result = self.round_by_find_area(self.last_screenshot, '随便观-邦巢', '标题-无法聘用')
         if result.is_success:
             result = self.round_by_find_and_click_area(self.last_screenshot, '随便观-邦巢', '取消', success_wait=1)
@@ -263,7 +263,7 @@ class SuibianTempleBooBox(ZOperation):
     @node_from(from_name=Lng.OP_K_36A6249FD8, status=Lng.STATUS_K_EC0F964D79)
     @operation_node(Lng.OP_K_B27E27406E)
     def return_interface(self) -> OperationRoundResult:
-        """返回邦巢界面"""
+        """Return to the Boo Box interface"""
         ocr_result_map = self.ctx.ocr.run_ocr(self.last_screenshot)
 
         target_word_list: list[str] = ['返回']

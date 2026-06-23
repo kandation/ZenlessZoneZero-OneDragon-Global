@@ -13,10 +13,9 @@ class BaseInterface(QWidget):
                  nav_icon: FluentIconBase | QIcon | str,
                  parent=None):
         """
-        包装一个子页面需要有的内容
-        :param object_name: 导航用的唯一键
-        :param nav_text_cn: 出现在导航上的中文
-        :param nav_icon: 出现在导航上的图标
+        :param object_name: 
+        :param nav_text_cn: 
+        :param nav_icon:
         """
         QWidget.__init__(self, parent=parent)
         self.nav_text: str = gt(nav_text_cn)
@@ -25,21 +24,21 @@ class BaseInterface(QWidget):
 
     def on_interface_leave(self) -> None:
         """
-        视觉切换前调用，用于恢复 margin/标题栏等必须同步的视觉状态
+        Called before visual switching, to restore margin/title bar and other visual states that must be synchronized
         :return:
         """
         pass
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         pass
 
     def on_interface_hidden(self) -> None:
         """
-        子界面隐藏时的回调
+        Callback when a child interface is hidden
         :return:
         """
         pass
@@ -56,17 +55,15 @@ class BaseInterface(QWidget):
             parent=None,
     ):
         """
-        通用的提示
-
         Args:
-            title: 标题
-            content: 内容
-            icon: 图标
-            orient: 提示显示的方向
-            is_closable: 是否可关闭
-            duration: 持续时间 ms
-            position: 提示显示的位置
-            parent: 父控件
+            title: 
+            content: 
+            icon: 
+            orient: 
+            is_closable: 
+            duration:  ms
+            position: 
+            parent:
         """
         return InfoBar.new(
             icon=icon,

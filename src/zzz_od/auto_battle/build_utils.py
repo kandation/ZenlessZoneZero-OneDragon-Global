@@ -5,7 +5,7 @@ from zzz_od.context.zzz_context import ZContext
 
 def build_all_merge():
     """
-    构建所有合并后的文件
+    Build all merged files
     """
     ctx = ZContext()
     config_list = get_auto_battle_op_config_list('auto_battle')

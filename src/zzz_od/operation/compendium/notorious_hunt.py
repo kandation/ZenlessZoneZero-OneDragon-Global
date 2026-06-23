@@ -49,8 +49,6 @@ class NotoriousHunt(ZOperation):
     def __init__(self, ctx: ZContext, plan: ChargePlanItem,
                  use_charge_power: bool = False):
         """
-        使用快捷手册传送后
-        用这个进行挑战
         :param ctx:
         """
         ZOperation.__init__(
@@ -83,7 +81,7 @@ class NotoriousHunt(ZOperation):
 
     def _match_mission_type(self, target_name: str, ocr_result: str) -> bool:
         """
-        匹配任务类型名称（支持别名双向查找）
+        Match mission type name (supports bidirectional alias lookup).
         """
         names = [target_name]
         hunt_category = self.ctx.compendium_service.get_category_data('训练', '恶名狩猎')
@@ -172,10 +170,10 @@ class NotoriousHunt(ZOperation):
     @operation_node(Lng.OP_K_89D65214BC, node_max_retry_times=10)
     def decide_notorious_hunt(self) -> OperationRoundResult:
         """
-        恶名狩猎周期挑战
+        Notorious Hunt Cycle Challenge
 
-        出现'深度追猎-信息'，说明周期挑战'剩余次数'已经用完，直接标记完成
-        通过识别剩余奖励次数决定本次可运行次数，周期挑战不用消耗体力
+        When 'Deep Hunt - Info' appears, it means the cycle challenge's 'remaining attempts' are exhausted, so directly mark as complete.
+        Determine the runnable count by recognizing the remaining reward attempts. Cycle challenge does not consume stamina.
         """
 
         if self.use_charge_power:
@@ -212,10 +210,10 @@ class NotoriousHunt(ZOperation):
     @operation_node(Lng.OP_K_85C02FFA2C)
     def decide_by_use_power(self) -> OperationRoundResult:
         """
-        恶名狩猎深度追猎
+        Notorious Hunt Deep Hunt
 
-        出现'深度追猎-信息'，且点亮'深度追猎-ON'后，才可正式开始
-        区域对应文本"剩余奖励次数"会变成"电量消耗"，深度追猎需要消耗体力
+        It can officially start only when 'Deep Hunt - Info' appears and 'Deep Hunt - ON' is lit.
+        The corresponding text for the area changes from "Remaining reward attempts" to "Power consumption". Deep Hunt consumes stamina.
         """
 
         # "-ON"
@@ -463,7 +461,7 @@ class NotoriousHunt(ZOperation):
 
 
 def __debug_charge():
-    """测试剩余次数识别。"""
+    """Test remaining attempts recognition."""
     ctx = ZContext()
     ctx.init()
     from one_dragon.utils import debug_utils

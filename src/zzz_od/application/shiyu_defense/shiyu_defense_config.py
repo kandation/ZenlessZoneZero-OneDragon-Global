@@ -6,7 +6,7 @@ from zzz_od.game_data.agent import DmgTypeEnum
 
 @dataclass
 class MultiRoomNodeConfig:
-    """多间模式节点配置"""
+    """Multi-room mode node configuration"""
     room_count: int  # See code.
     screen_template: str  # See code.
     node_area: str  # See code.
@@ -30,12 +30,12 @@ MULTI_ROOM_NODES: dict[int, MultiRoomNodeConfig] = {
 
 
 def is_multi_room_node(node_idx: int) -> bool:
-    """判断节点是否为多间模式"""
+    """Determine whether the node is in multi-room mode"""
     return node_idx in MULTI_ROOM_NODES
 
 
 def get_multi_room_config(node_idx: int) -> MultiRoomNodeConfig | None:
-    """获取多间模式节点配置"""
+    """Get the multi-room mode node configuration"""
     return MULTI_ROOM_NODES.get(node_idx)
 
 
@@ -43,7 +43,6 @@ class ShiyuDefenseTeamConfig:
 
     def __init__(self, team_idx: int, weakness_list: list[DmgTypeEnum], for_critical: bool = False):
         """
-        式舆防卫战的配队配置
         @param team_idx:
         @param weakness_list:
         """
@@ -68,7 +67,6 @@ class ShiyuDefenseConfig(ApplicationConfig):
 
     def init_team_list(self) -> None:
         """
-        初始化配队配置
         @return:
         """
         self.team_list = []
@@ -87,7 +85,6 @@ class ShiyuDefenseConfig(ApplicationConfig):
 
     def save_team_list(self) -> None:
         """
-        保存配队配置
         @return:
         """
         team_list_data = []
@@ -105,7 +102,7 @@ class ShiyuDefenseConfig(ApplicationConfig):
 
     def get_config_by_team_idx(self, team_idx: int) -> ShiyuDefenseTeamConfig:
         """
-        根据编队下标获取对应弱点
+        Get the corresponding weakness according to the team index
         """
         for config in self.team_list:
             if config.team_idx == team_idx:
@@ -117,7 +114,7 @@ class ShiyuDefenseConfig(ApplicationConfig):
 
     def add_weakness(self, team_idx: int, dmg_type: DmgTypeEnum) -> None:
         """
-        增加弱点
+        Add weakness
         """
         team_config = self.get_config_by_team_idx(team_idx)
         if team_config is None:
@@ -131,7 +128,7 @@ class ShiyuDefenseConfig(ApplicationConfig):
 
     def remove_weakness(self, team_idx: int, dmg_type: DmgTypeEnum) -> None:
         """
-        移除弱点
+        Remove weakness
         """
         team_config = self.get_config_by_team_idx(team_idx)
         if team_config is None:
@@ -145,7 +142,7 @@ class ShiyuDefenseConfig(ApplicationConfig):
 
     def change_for_critical(self, team_idx: int, for_critical: bool) -> None:
         """
-        修改是否参与剧变节点
+        Modify whether to participate in critical node
         """
         team_config = self.get_config_by_team_idx(team_idx)
         if team_config is None:

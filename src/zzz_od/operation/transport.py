@@ -20,12 +20,10 @@ class Transport(ZOperation):
 
     def __init__(self, ctx: ZContext, area_name: str, tp_name: str, wait_at_last: bool = True):
         """
-        传送到某个区域
-        由于使用了返回大世界 应可保证在任何情况下使用
         :param ctx:
         :param area_name:
         :param tp_name:
-        :param wait_at_last: 最后等待大世界加载
+        :param wait_at_last:
         """
         ZOperation.__init__(self, ctx,
                             op_name='%s %s %s' % (
@@ -41,7 +39,7 @@ class Transport(ZOperation):
     @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True)
     def check_screen(self) -> OperationRoundResult:
         """
-        画面识别
+        Screen recognition
         :return:
         """
         if self.is_map_screen(self.last_screenshot):
@@ -59,7 +57,7 @@ class Transport(ZOperation):
     @operation_node(Lng.OP_K_B2A1945B69)
     def open_map(self) -> OperationRoundResult:
         """
-        在大世界画面 点击
+        Click on the overworld screen
         :return:
         """
         if self.is_map_screen(self.last_screenshot):
@@ -76,7 +74,7 @@ class Transport(ZOperation):
     @operation_node(Lng.OP_K_96865157B1)
     def do_transport(self) -> OperationRoundResult:
         """
-        已在地图画面，调用 MapTransport 执行传送
+        Already on the map screen, call MapTransport to execute teleportation
         :return:
         """
         op = MapTransport(self.ctx, self.area_name, self.tp_name)
@@ -92,9 +90,7 @@ class Transport(ZOperation):
 
     def is_map_screen(self, screen: MatLike) -> bool:
         """
-        当前画面是否在地图选择画面
-        要同时出现多个地区名称和传送点名称
-        :param screen: 游戏画面
+        :param screen: 
         :return:
         """
         area_name_list: list[str] = []

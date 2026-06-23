@@ -6,7 +6,7 @@ from one_dragon_qt.widgets.base_interface import BaseInterface
 
 
 class SegmentedSettingInterface(BaseInterface):
-    """多标签设置界面，使用 SegmentedWidget 切换子界面。"""
+    """Multi-tab settings interface using SegmentedWidget to switch sub-interfaces."""
 
     def __init__(self, object_name: str, nav_text_cn: str,
                  sub_interfaces: list[BaseInterface], parent: QWidget | None = None) -> None:

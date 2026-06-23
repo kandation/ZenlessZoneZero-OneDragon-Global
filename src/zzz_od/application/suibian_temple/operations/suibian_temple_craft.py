@@ -14,19 +14,19 @@ class SuibianTempleCraft(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        随便观 - 制造
+        Suibian Temple - Craft
 
-        需要在随便观主界面时候调用，完成后返回随便观主界面
+Must be called from Suibian Temple main screen. Returns to Suibian Temple main screen after completion.
 
-        操作步骤
-        0. 前往制造台画面(可看见开工)
-        1. 点击开工，没有 -> 最后一步
-        2. 所需材料不足 -> 选择新的商品
-        3. 没有新的商品 -> 最后一步
-        4. 制造
-        5. 返回随便观
-        Args:
-            ctx: 上下文
+Steps:
+0. Navigate to the crafting table screen (visible 'Start Crafting')
+1. Click 'Start Crafting', if not found -> last step
+2. Insufficient materials -> select a new product
+3. No new product -> last step
+4. Craft
+5. Return to Suibian Temple
+Args:
+    ctx: context
         """
         ZOperation.__init__(
             self, ctx, op_name=f"{gt(Lng.GAME_K_4FF67D888A, 'game')} {gt(Lng.GAME_K_184219E01B, 'game')}"

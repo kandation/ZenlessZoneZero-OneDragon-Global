@@ -8,8 +8,8 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QHBoxLayout, QDialog
 
 class ColorChannelDialog(QDialog):
     """
-    色彩通道显示弹窗
-    显示RGB、HSV、YUV、LAB四种色彩空间的通道分解
+    Color channel display dialog
+    Displays channel decomposition of four color spaces: RGB, HSV, YUV, LAB
     """
 
     def __init__(self, image: np.ndarray, parent: QWidget):
@@ -28,7 +28,7 @@ class ColorChannelDialog(QDialog):
         self._generate_channel_images()
 
     def _init_ui(self):
-        """初始化UI布局"""
+        """UI"""
         main_layout = QVBoxLayout(self)
         
         # See code.
@@ -50,7 +50,7 @@ class ColorChannelDialog(QDialog):
         main_layout.addWidget(self.confirm_button, 0, Qt.AlignmentFlag.AlignRight)
 
     def _generate_channel_images(self):
-        """生成各种色彩空间的通道图像"""
+        """Generate channel images for various color spaces"""
         if self.image is None:
             return
             
@@ -74,14 +74,14 @@ class ColorChannelDialog(QDialog):
             self._create_color_space_row(space_name, channels, channel_names)
 
     def _get_rgb_channels(self, image: np.ndarray) -> tuple:
-        """获取RGB通道"""
+        """RGB"""
         r_channel = image[:, :, 0]
         g_channel = image[:, :, 1]
         b_channel = image[:, :, 2]
         return ([r_channel, g_channel, b_channel], ['R', 'G', 'B'])
 
     def _get_hsv_channels(self, image: np.ndarray) -> tuple:
-        """获取HSV通道"""
+        """HSV"""
         hsv_image = cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
         h_channel = hsv_image[:, :, 0]
         s_channel = hsv_image[:, :, 1]
@@ -89,7 +89,7 @@ class ColorChannelDialog(QDialog):
         return ([h_channel, s_channel, v_channel], ['H', 'S', 'V'])
 
     def _get_yuv_channels(self, image: np.ndarray) -> tuple:
-        """获取YUV通道"""
+        """YUV"""
         yuv_image = cv2.cvtColor(image, cv2.COLOR_RGB2YUV)
         y_channel = yuv_image[:, :, 0]
         u_channel = yuv_image[:, :, 1]
@@ -97,7 +97,7 @@ class ColorChannelDialog(QDialog):
         return ([y_channel, u_channel, v_channel], ['Y', 'U', 'V'])
 
     def _get_lab_channels(self, image: np.ndarray) -> tuple:
-        """获取LAB通道"""
+        """LAB"""
         lab_image = cv2.cvtColor(image, cv2.COLOR_RGB2LAB)
         l_channel = lab_image[:, :, 0]
         a_channel = lab_image[:, :, 1]
@@ -105,7 +105,7 @@ class ColorChannelDialog(QDialog):
         return ([l_channel, a_channel, b_channel], ['L', 'A', 'B'])
 
     def _create_color_space_row(self, space_name: str, channels: list, channel_names: list):
-        """创建一行色彩空间显示"""
+        """Create a row for color space display"""
         # See code.
         row_frame = QFrame()
         row_frame.setFrameShape(QFrame.Shape.StyledPanel)
@@ -129,7 +129,7 @@ class ColorChannelDialog(QDialog):
         self.content_layout.addWidget(row_frame)
 
     def _create_channel_widget(self, channel: np.ndarray, title: str) -> QWidget:
-        """创建单个通道显示控件"""
+        """Create a single channel display widget"""
         widget = QFrame()
         widget.setFrameShape(QFrame.Shape.StyledPanel)
         layout = QVBoxLayout(widget)
@@ -158,7 +158,7 @@ class ColorChannelDialog(QDialog):
         return widget
 
     def _channel_to_pixmap(self, channel: np.ndarray) -> QPixmap:
-        """将单通道图像转换为QPixmap"""
+        """Convert a single-channel image to QPixmap"""
         # uint8
         if channel.dtype != np.uint8:
             channel = np.clip(channel, 0, 255).astype(np.uint8)

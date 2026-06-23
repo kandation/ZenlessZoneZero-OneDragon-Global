@@ -1,6 +1,6 @@
 class ContextLazySignal:
     """
-    用于存储懒加载的信号状态
+    Signal state for lazy loading
     """
     def __init__(self):
         self._signals = {}
@@ -8,7 +8,7 @@ class ContextLazySignal:
     @property
     def reload_banner(self) -> bool:
         """
-        刷新主页背景
+        Refresh the home page background
         """
         return self._signals.get('reload_banner', False)
 
@@ -19,7 +19,7 @@ class ContextLazySignal:
     @property
     def start_onedragon(self) -> bool:
         """
-        启动一条龙
+        Start OneDragon
         """
         return self._signals.get('start_onedragon', False)
 

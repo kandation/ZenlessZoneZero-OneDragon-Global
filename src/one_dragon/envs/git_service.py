@@ -30,7 +30,7 @@ from one_dragon.i18n import Lng
 
 @dataclass
 class GitLog:
-    """Git 提交日志"""
+    """Git"""
     commit_id: str
     author: str
     commit_time: str
@@ -58,9 +58,9 @@ class GitService:
     @staticmethod
     def _ensure_config_search_path() -> None:
         """
-        通过设置配置搜索路径为空字符串，忽略用户的系统级和全局级 git 配置。
-        这可以避免用户的全局配置（如 http.proxy、user.name、SSL 证书路径等）影响程序的 git 操作。
-        同时忽略用户可能残留的无效 SSL 证书配置，让 libgit2 使用系统默认的证书验证机制，避免 SSL 证书问题。
+        Ignore user's system-level and global git configuration by setting the config search path to an empty string.
+        This prevents the user's global configuration (such as http.proxy, user.name, SSL certificate path, etc.) from affecting the program's git operations.
+        Also ignore any residual invalid SSL certificate configuration, allowing libgit2 to use the system's default certificate verification mechanism to avoid SSL certificate issues.
         """
         settings.search_path[ConfigLevel.PROGRAMDATA] = ''  # (C:\ProgramData\Git\config)
         settings.search_path[ConfigLevel.SYSTEM] = ''       # ( C:\Program Files\Git\mingw64\etc\gitconfig)
@@ -69,7 +69,7 @@ class GitService:
         settings.owner_validation = False                   # See code.
 
     def _open_repo(self, refresh: bool = False) -> Repository:
-        """打开仓库（带缓存）"""
+        """Open repository (with cache)"""
         if refresh:
             self._repo = None
 
@@ -83,10 +83,9 @@ class GitService:
         return self._repo
 
     def _ensure_remote(self) -> Remote:
-        """确保远程仓库配置正确
-
+        """
         Returns:
-            Remote 对象
+            Remote
         """
         remote_url = self._get_git_repository()
         if not remote_url:
@@ -114,7 +113,7 @@ class GitService:
         return repo.remotes[remote_name]
 
     def _get_git_repository(self) -> str:
-        """获取仓库地址"""
+        """Get repository URL."""
         repo_type = self.env_config.repository_type
 
         if repo_type == RepositoryTypeEnum.GITHUB.value.value:
@@ -129,7 +128,7 @@ class GitService:
         return ''
 
     def _get_proxy_address(self) -> str | None:
-        """获取代理地址"""
+        """Get proxy address."""
         if not self.env_config.is_personal_proxy:
             return None
 
@@ -143,14 +142,15 @@ class GitService:
         return f'http://{proxy}'
 
     def _fetch_remote(self) -> bool:
-        """获取远程代码
+        """
+        Fetch remote code
 
-        根据本地是否存在有内容的同名分支来决定拉取深度：
-        - 若本地不存在该分支或分支为空，则使用深度1（拉取最新1条）
-        - 若本地已有该分支且有提交历史，则使用深度0（增量拉取）
+        Determine fetch depth based on whether a local branch with the same name exists and has content:
+        - If the branch does not exist locally or is empty, use depth 1 (fetch latest 1 commit)
+        - If the branch exists locally and has commit history, use depth 0 (incremental fetch)
 
         Returns:
-            是否成功
+            Whether successful
         """
         log.info(gt(Lng.UI_K_CD33F8B38F))
 
@@ -188,18 +188,19 @@ class GitService:
             return False
 
     def _reset_hard(self, target_id: str | Oid) -> bool:
-        """硬重置仓库到指定提交
-        会丢弃工作区和暂存区的所有修改
+        """
+        Hard reset repository to specified commit
+        Discards all modifications in working directory and staging area
 
         Args:
-            target_id: 目标提交ID，支持以下格式:
-                - OID 对象: pygit2.Oid 实例
-                - 提交哈希: 完整或短格式的 commit hash (如 'abc123' 或 'abc123def456...')
-                - 引用名称: 分支名、标签名等 (如 'main', 'v1.0.0')
-                - 相对引用: HEAD~1, HEAD^, origin/main 等
+            target_id: Target commit ID, supports the following formats:
+                - OID object: pygit2.Oid instance
+                - Commit hash: full or short format commit hash (e.g. 'abc123' or 'abc123def456...')
+                - Reference name: branch name, tag name, etc. (e.g. 'main', 'v1.0.0')
+                - Relative reference: HEAD~1, HEAD^, origin/main, etc.
 
         Returns:
-            是否成功
+            Whether successful
         """
         try:
             repo = self._open_repo()
@@ -217,10 +218,11 @@ class GitService:
             return False
 
     def _get_local_and_remote_oid(self) -> tuple[str | None, str | None, str]:
-        """获取本地HEAD和远程分支的提交ID
+        """
+        HEADID
 
         Returns:
-            (本地提交ID, 远程提交ID, 错误消息) - 远程提交ID为None时表示失败
+            (ID, ID, ) - IDNone
         """
         try:
             repo = self._open_repo()
@@ -249,10 +251,9 @@ class GitService:
         return local_oid, remote_oid, ''
 
     def _validate_working_directory(self) -> tuple[bool, str]:
-        """验证工作区状态
-
+        """
         Returns:
-            (是否可以继续, 错误消息)
+            (, )
         """
         log.info(gt(Lng.UI_K_A6BD840A81))
         try:
@@ -268,13 +269,14 @@ class GitService:
         return True, ''
 
     def _get_commit_walker(self, sort_mode: SortMode = SortMode.TOPOLOGICAL) -> Walker | None:
-        """获取commit遍历器
+        """
+        Get commit walker
 
         Args:
-            sort_mode: 排序模式
+            sort_mode: Sort mode
 
         Returns:
-            commit遍历器，失败时返回None
+            Commit walker, returns None on failure
         """
         try:
             repo = self._open_repo()
@@ -285,14 +287,15 @@ class GitService:
             return None
 
     def _get_file_at_commit(self, commit_oid: Oid, file_path: str) -> bytes | None:
-        """获取指定 commit 中某文件的内容
+        """
+        Get content of a file at a specified commit
 
         Args:
-            commit_oid: 提交 OID
-            file_path: 相对于仓库根目录的文件路径（如 'deploy/module_manifest.py'）
+            commit_oid: Commit OID
+            file_path: File path relative to repository root (e.g. 'deploy/module_manifest.py')
 
         Returns:
-            文件内容的字节，文件不存在时返回 None
+            Bytes of file content, returns None if file does not exist
         """
         try:
             repo = self._open_repo()
@@ -306,17 +309,18 @@ class GitService:
     # ==================  ==================
 
     def _check_manifest_compatible(self, target_oid: Oid) -> tuple[bool, str]:
-        """检查模块清单是否与当前运行环境兼容
+        """
+        Check if module manifest is compatible with current runtime environment
 
-        本地清单从 .runtime/module_manifest.py 读取（打包时写入），
-        远程清单路径从目标 commit 的 project.yml 的 manifest_path 字段获取。
-        仅在 frozen 环境（PyInstaller 打包后）下执行检查。
+        Local manifest is read from .runtime/module_manifest.py (written at packaging),
+        remote manifest path is obtained from the 'manifest_path' field of the target commit's project.yml.
+        Only performs check in frozen environment (after PyInstaller packaging).
 
         Args:
-            target_oid: 目标提交 OID
+            target_oid: Target commit OID
 
         Returns:
-            (是否兼容, 提示消息)
+            (Whether compatible, hint message)
         """
         if not getattr(sys, 'frozen', False):
             return True, ''
@@ -351,13 +355,14 @@ class GitService:
         return False, msg
 
     def _get_manifest_path_from_commit(self, commit_oid: Oid) -> str | None:
-        """从指定 commit 的 project.yml 中读取 manifest_path
+        """
+        Read manifest_path from project.yml of the specified commit
 
         Args:
-            commit_oid: 目标提交 OID
+            commit_oid: Target commit OID
 
         Returns:
-            清单文件的仓库路径，读取失败时返回 None
+            Repository path of manifest file, returns None on read failure
         """
         raw = self._get_file_at_commit(commit_oid, 'config/project.yml')
         if raw is None:
@@ -370,12 +375,13 @@ class GitService:
             return None
 
     def _check_remote_manifest_compatible(self) -> tuple[bool, str]:
-        """检查远程分支的模块清单是否与当前运行环境兼容
+        """
+        Check if remote branch's module manifest is compatible with current runtime environment
 
-        封装远程 OID 解析 + 清单比对，异常时跳过检查。
+        Wraps remote OID resolution + manifest comparison, skips check on exception.
 
         Returns:
-            (是否兼容, 提示消息)
+            (Whether compatible, hint message)
         """
         remote_ref = f'refs/remotes/{self.env_config.git_remote}/{self.env_config.git_branch}'
         try:
@@ -389,10 +395,11 @@ class GitService:
             return True, ''
 
     def _checkout_branch(self) -> bool:
-        """切换到指定分支
+        """
+        Switch to specified branch
 
         Returns:
-            是否成功
+            Whether successful
         """
         try:
             repo = self._open_repo()
@@ -432,13 +439,14 @@ class GitService:
             return False
 
     def _sync_with_remote(self, force: bool) -> tuple[bool, str]:
-        """同步远程分支到本地
+        """
+        Sync remote branch to local
 
         Args:
-            force: 是否强制更新（重置本地修改）
+            force: Whether to force update (reset local changes)
 
         Returns:
-            (是否成功, 消息)
+            (Whether successful, message)
         """
         # ID
         local_oid, remote_oid, msg = self._get_local_and_remote_oid()
@@ -499,7 +507,7 @@ class GitService:
 
     def _clone_repository(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[bool, str]:
         """
-        初始化本地仓库并同步远程目标分支
+        Initialize the local repository and sync the remote target branch.
         """
         # See code.
         if progress_callback:
@@ -537,7 +545,7 @@ class GitService:
 
     def _fetch_and_checkout_latest_branch(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[bool, str]:
         """
-        切换到最新的目标分支并更新代码
+        Switch to the latest target branch and update code.
         """
         log.info(gt(Lng.UI_K_0CC9FB9151))  # See code.
         if progress_callback:
@@ -582,13 +590,13 @@ class GitService:
 
     def check_repo_exists(self) -> bool:
         """
-        检查本地仓库是否存在
+        Check if the local repository exists.
         """
         return discover_repository(self.repo_dir) is not None
 
     def fetch_latest_code(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[bool, str]:
         """
-        更新最新的代码：不存在 .git 则克隆，存在则拉取并更新分支
+        Update to latest code: clone if .git does not exist, otherwise pull and update branch
         """
         if not self.check_repo_exists():
             return self._clone_repository(progress_callback)
@@ -597,7 +605,7 @@ class GitService:
 
     def get_current_branch(self) -> str | None:
         """
-        获取当前分支名称
+        Get the current branch name.
         """
         log.info(gt(Lng.UI_K_F6F5BD3AA9))
         try:
@@ -609,7 +617,7 @@ class GitService:
             return None
 
     def get_head_commit_id(self, short: bool = False) -> str | None:
-        """获取当前 HEAD 的 commit hash"""
+        """HEAD  commit hash"""
         try:
             repo = self._open_repo()
             oid = str(repo.head.target)
@@ -619,7 +627,7 @@ class GitService:
 
     def is_current_branch_latest(self) -> tuple[bool, str]:
         """
-        当前分支是否已经最新 与远程分支一致
+        Whether the current branch is up to date with the remote branch.
         """
         log.info(gt(Lng.UI_K_659C3B45A8))
 
@@ -638,21 +646,22 @@ class GitService:
 
     def fetch_total_commit(self) -> int:
         """
-        获取commit的总数。获取失败时返回0
+        Get total number of commits. Returns 0 on failure.
         """
         log.info(gt(Lng.UI_K_71F3BBAB98))
         walker = self._get_commit_walker()
         return sum(1 for _ in walker) if walker else 0
 
     def fetch_page_commit(self, page_num: int, page_size: int) -> list[GitLog]:
-        """获取分页commit
+        """
+        Get paginated commits
 
         Args:
-            page_num: 页码（从0开始）
-            page_size: 每页数量
+            page_num: Page number (starting from 0)
+            page_size: Number of items per page
 
         Returns:
-            GitLog列表
+            List of GitLog
         """
         log.info(*log_pt('%(p0)s page %(p1)s', gt(Lng.UI_K_3EF92382B2), page_num + 1))
         walker = self._get_commit_walker()
@@ -677,7 +686,7 @@ class GitService:
 
     def update_remote(self) -> None:
         """
-        更新remote
+        remote
         """
         if not self.check_repo_exists():
             return
@@ -689,10 +698,10 @@ class GitService:
 
     def reset_to_commit(self, commit_id: str) -> tuple[bool, str]:
         """
-        回滚到特定commit，会先检查模块清单兼容性
+        Rollback to a specific commit, first checks module manifest compatibility
 
         Returns:
-            (是否成功, 提示消息)
+            (Whether successful, hint message)
         """
         try:
             repo = self._open_repo()
@@ -712,16 +721,17 @@ class GitService:
 
     def get_current_version(self) -> str | None:
         """
-        获取当前代码版本
+        Get the current code version.
         """
         logs = self.fetch_page_commit(0, 1)
         return logs[0].commit_id if logs else None
 
     def get_latest_tag(self) -> tuple[str, str]:
-        """获取最新tag，未找到时返回空字符串
+        """
+        Get latest tags, returns empty string if not found
 
         Returns:
-            (最新稳定版, 最新测试版)
+            (Latest stable version, latest beta version)
         """
         # ，
         if not self.check_repo_exists():

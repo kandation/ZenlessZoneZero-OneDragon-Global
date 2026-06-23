@@ -13,9 +13,8 @@ class OperationRoundResult:
 
     def __init__(self, result: OperationRoundResultEnum, status: str | None = None, data: Any = None):
         """
-        指令单轮执行的结果
-        :param result: 结果
-        :param status: 附带状态
+        :param result: 
+        :param status:
         """
         self.result: OperationRoundResultEnum = result
         """单轮执行结果 - 框架固定"""

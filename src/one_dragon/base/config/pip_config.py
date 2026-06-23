@@ -2,7 +2,7 @@ from one_dragon.base.config.yaml_config import YamlConfig
 
 
 class PipConfig(YamlConfig):
-    """画中画窗口配置，保存窗口尺寸、位置和开关状态。"""
+    """PiP window configuration, saves window size, position and on/off status."""
 
     def __init__(self) -> None:
         YamlConfig.__init__(self, 'pip')

@@ -1,7 +1,7 @@
 """
-微加机器人推送渠道
+WePlus Bot Push Channel
 
-提供通过微加机器人服务发送消息的功能，支持自动模板选择。
+Provides functionality to send messages via WePlus Bot service, with auto template selection.
 """
 
 import requests
@@ -16,17 +16,17 @@ from one_dragon.utils.i18_utils import gt
 
 
 class WePlusBot(PushChannel):
-    """微加机器人推送渠道实现类"""
+    """WePlusBot push channel implementation class"""
 
     def __init__(self) -> None:
-        """初始化微加机器人推送渠道配置"""
+        """Initialize WePlusBot push channel configuration"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="TOKEN",
                 title=gt(Lng.UI_USER_TOKEN),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入用户令牌",
+                placeholder=gt('Enter user token'),
                 required=True
             ),
             PushChannelConfigField(
@@ -34,7 +34,7 @@ class WePlusBot(PushChannel):
                 title=gt(Lng.UI_MESSAGE_RECEIVER),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入消息接收者",
+                placeholder=gt('Enter message recipient'),
                 required=True
             ),
             PushChannelConfigField(
@@ -42,7 +42,7 @@ class WePlusBot(PushChannel):
                 title=gt(Lng.UI_API_VERSION),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="可选",
+                placeholder=gt('Optional'),
                 required=False
             )
         ]
@@ -63,17 +63,17 @@ class WePlusBot(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到微加机器人
+        Push message to WePlus Bot
 
         Args:
-            config: 配置字典，包含 TOKEN、RECEIVER、VERSION
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（暂不支持）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing TOKEN, RECEIVER, VERSION
+            title: Message title
+            content: Message content
+            image: Image data (not supported yet)
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status, error message
         """
         try:
             token = config.get('TOKEN', '')
@@ -118,13 +118,13 @@ class WePlusBot(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证微加机器人配置
+        Validate WePlus Bot configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation passed, error message
         """
         token = config.get('TOKEN', '')
         receiver = config.get('RECEIVER', '')

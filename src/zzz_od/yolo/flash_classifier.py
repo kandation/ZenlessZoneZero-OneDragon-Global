@@ -19,10 +19,10 @@ class FlashClassifier(Yolov8Classifier):
             keep_result_seconds: float = 2
     ):
         """
-        :param model_name: 模型名称 在根目录下会有一个以模型名称创建的子文件夹
-        :param model_parent_dir_path: 放置所有模型的根目录
-        :param gpu: 是否启用GPU加速
-        :param keep_result_seconds: 保留多长时间的识别结果
+        :param model_name:  
+        :param model_parent_dir_path: 
+        :param gpu: GPU
+        :param keep_result_seconds:
         """
         Yolov8Classifier.__init__(
             self,

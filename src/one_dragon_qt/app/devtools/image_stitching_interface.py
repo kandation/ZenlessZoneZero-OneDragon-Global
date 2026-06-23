@@ -16,7 +16,7 @@ from one_dragon.utils.i18_utils import gt
 
 
 class ImageStitchingInterface(VerticalScrollInterface):
-    """图片拼接界面"""
+    """Image stitching interface"""
 
     def __init__(self, ctx: OneDragonContext, parent=None):
         self.ctx: OneDragonContext = ctx
@@ -46,12 +46,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
         self.should_preserve_scale: bool = False  # See code.
 
     def get_content_widget(self) -> QWidget:
-        """获取主要内容组件。
+        """
+        Get main content widget.
 
-        创建并返回包含控制面板和图像显示面板的主要界面组件。
+        Create and return the main interface component with control panel and image display panel.
 
         Returns:
-            QWidget: 配置好的主要内容组件
+            QWidget: Configured main content widget.
         """
         # ，
         main_widget = QWidget()
@@ -65,12 +66,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
         return main_widget
 
     def _init_control_panel(self) -> QWidget:
-        """初始化控制面板。
+        """
+        Initialize control panel.
 
-        创建包含所有控制组件的面板，包括图像加载、拼接设置、匹配控制等。
+Creates a panel containing all control components, including image loading, stitching settings, matching controls, etc.
 
-        Returns:
-            QWidget: 配置好的控制面板组件
+Returns:
+    QWidget: Configured control panel widget.
         """
         control_widget = QWidget()
         control_layout = QVBoxLayout(control_widget)
@@ -78,10 +80,10 @@ class ImageStitchingInterface(VerticalScrollInterface):
         control_layout.setSpacing(12)
 
         # See code.
-        self.load_base_btn = PushButton(text='加载底图')
+        self.load_base_btn = PushButton(text=gt('Load base map'))
         self.load_base_btn.clicked.connect(self.on_load_base_clicked)
         
-        self.load_second_btn = PushButton(text='加载第二张图')
+        self.load_second_btn = PushButton(text=gt('Load second image'))
         self.load_second_btn.clicked.connect(self.on_load_second_clicked)
         
         load_card = MultiPushSettingCard(
@@ -129,7 +131,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
         control_layout.addWidget(overlap_card)
 
         # See code.
-        self.auto_match_btn = PushButton(text='自动匹配')
+        self.auto_match_btn = PushButton(text=gt('Auto Match'))
         self.auto_match_btn.clicked.connect(self.on_auto_match_clicked)
         
         match_card = MultiPushSettingCard(
@@ -148,10 +150,10 @@ class ImageStitchingInterface(VerticalScrollInterface):
         self.offset_y_input.setRange(-999, 999)
         self.offset_y_input.setValue(0)
 
-        self.apply_x_offset_btn = PushButton(text='X偏移')
+        self.apply_x_offset_btn = PushButton(text=gt('X offset'))
         self.apply_x_offset_btn.clicked.connect(self.on_apply_x_offset_clicked)
 
-        self.apply_y_offset_btn = PushButton(text='Y偏移')
+        self.apply_y_offset_btn = PushButton(text=gt('Y offset'))
         self.apply_y_offset_btn.clicked.connect(self.on_apply_y_offset_clicked)
 
         offset_card = MultiPushSettingCard(
@@ -166,13 +168,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
         control_layout.addWidget(offset_card)
 
         # See code.
-        self.merge_btn = PushButton(text='合并图像')
+        self.merge_btn = PushButton(text=gt('Merge images'))
         self.merge_btn.clicked.connect(self.on_merge_clicked)
 
-        self.save_btn = PushButton(text='保存结果')
+        self.save_btn = PushButton(text=gt('Save Results'))
         self.save_btn.clicked.connect(self.on_save_clicked)
 
-        self.clear_btn = PushButton(text='清空图像')
+        self.clear_btn = PushButton(text=gt('Clear Image'))
         self.clear_btn.clicked.connect(self.on_clear_clicked)
 
         merge_card = MultiPushSettingCard(
@@ -186,12 +188,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
         return control_widget
 
     def _init_image_display_panel(self) -> QWidget:
-        """初始化图像显示面板。
+        """
+        Initialize image display panel.
 
-        创建用于显示图像的面板，包含图像查看器组件。
+Creates a panel for displaying images, containing an image viewer widget.
 
-        Returns:
-            QWidget: 配置好的图像显示面板
+Returns:
+    QWidget: Configured image display panel.
         """
         display_widget = QWidget()
         display_layout = QVBoxLayout(display_widget)
@@ -205,15 +208,16 @@ class ImageStitchingInterface(VerticalScrollInterface):
         return display_widget
 
     def _ensure_rgb_format(self, image: np.ndarray) -> np.ndarray:
-        """确保图像是RGB格式。
+        """
+        Ensure the image is in RGB format.
 
-        将输入图像转换为RGB格式，支持灰度图和其他格式的自动转换。
+        Convert input image to RGB, supports automatic conversion from grayscale and other formats.
 
         Args:
-            image: 输入图像数组
+            image: Input image array.
 
         Returns:
-            np.ndarray: RGB格式的图像数组，如果输入为None则返回None
+            np.ndarray: RGB image array, or None if input is None.
         """
         if image is None:
             return None
@@ -229,10 +233,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
             return image
 
     def on_load_base_clicked(self):
-        """处理加载底图按钮点击事件。
+        """
+        Handle load base image button click event.
 
-        打开文件对话框让用户选择底图文件，加载并显示图像。
-        支持多种图像格式，自动转换为RGB格式。
+Opens a file dialog for the user to select the base image file, loads and displays the image.
+Supports multiple image formats, automatically converts to RGB format.
         """
         file_path, _ = QFileDialog.getOpenFileName(
             self, '选择底图', '',
@@ -256,11 +261,12 @@ class ImageStitchingInterface(VerticalScrollInterface):
                 QMessageBox.warning(self, '错误', f'加载底图失败: {str(e)}')
 
     def on_load_second_clicked(self):
-        """处理加载第二张图按钮点击事件。
+        """
+        Handle load second image button click event.
 
-        打开文件对话框让用户选择第二张图文件，加载并显示图像。
-        支持多种图像格式，自动转换为RGB格式。
-        加载后自动根据拼接方向进行初始拼接。
+Opens a file dialog for the user to select the second image file, loads and displays the image.
+Supports multiple image formats, automatically converts to RGB format.
+After loading, automatically performs initial stitching based on the stitching direction.
         """
         file_path, _ = QFileDialog.getOpenFileName(
             self, '选择第二张图', '',
@@ -292,12 +298,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
                 QMessageBox.warning(self, '错误', f'加载第二张图失败: {str(e)}')
 
     def on_direction_changed(self, text: str):
-        """处理拼接方向改变事件。
+        """
+        Handle stitching direction change event.
 
-        当用户选择不同的拼接方向时，更新内部状态并记录日志。
+When the user selects a different stitching direction, updates internal state and logs.
 
-        Args:
-            text: 用户选择的方向文本（中文）
+Args:
+    text: The direction text selected by the user (in Chinese).
         """
         direction_map = {
             '左边': 'left',
@@ -309,20 +316,22 @@ class ImageStitchingInterface(VerticalScrollInterface):
         log.info(*log_pt('Splice direction set to: %(p0)s', text))
 
     def on_overlap_changed(self):
-        """处理重叠比例改变事件。
+        """
+        Handle overlap ratio change event.
 
-        当用户调整宽度或高度重叠比例时，更新内部状态并记录日志。
-        重叠比例用于确定图像匹配时使用的区域大小。
+When the user adjusts the width or height overlap ratio, updates internal state and logs.
+The overlap ratio is used to determine the region size for image matching.
         """
         self.overlap_width_ratio = self.overlap_width_input.value() / 100.0
         self.overlap_height_ratio = self.overlap_height_input.value() / 100.0
         log.info(*log_pt('Overlap ratio set: width %(p0)s%, height %(p1)s%', self.overlap_width_input.value(), self.overlap_height_input.value()))
 
     def on_auto_match_clicked(self):
-        """处理自动匹配按钮点击事件。
+        """
+        Handle auto match button click event.
 
-        执行图像自动匹配算法，计算第二张图相对于底图的最佳位置。
-        匹配成功后会更新第二张图的绝对坐标并刷新显示。
+Executes the image auto-matching algorithm to compute the optimal position of the second image relative to the base image.
+On successful match, updates the absolute coordinates of the second image and refreshes the display.
         """
         if self.base_image is None or self.second_image is None:
             QMessageBox.warning(self, '错误', '请先加载两张图像')
@@ -350,10 +359,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
             log.error(*log_pt('Auto-match failed: %(p0)s', str(e)))
 
     def on_apply_x_offset_clicked(self):
-        """处理X偏移按钮点击事件。
+        """
+        Handle apply X offset button click event.
 
-        将输入框中的X偏移量累积应用到第二张图的当前位置上。
-        每次点击都会在当前位置基础上进行X方向偏移，实现累积效果。
+Cumulatively applies the X offset from the input box to the current position of the second image.
+Each click offsets in the X direction based on the current position, achieving cumulative effect.
         """
         if self.second_image is None:
             QMessageBox.warning(self, '错误', '请先加载第二张图')
@@ -373,10 +383,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
         log.info(*log_pt('App X offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)', delta_x, self.second_image_x, self.second_image_y))
 
     def on_apply_y_offset_clicked(self):
-        """处理Y偏移按钮点击事件。
+        """
+        Handle apply Y offset button click event.
 
-        将输入框中的Y偏移量累积应用到第二张图的当前位置上。
-        每次点击都会在当前位置基础上进行Y方向偏移，实现累积效果。
+Cumulatively applies the Y offset from the input box to the current position of the second image.
+Each click offsets in the Y direction based on the current position, achieving cumulative effect.
         """
         if self.second_image is None:
             QMessageBox.warning(self, '错误', '请先加载第二张图')
@@ -396,10 +407,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
         log.info(*log_pt('App Y offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)', delta_y, self.second_image_x, self.second_image_y))
 
     def on_merge_clicked(self):
-        """处理合并图像按钮点击事件。
+        """
+        Handle merge images button click event.
 
-        将当前的底图和第二张图按照当前位置合并成一张新图像。
-        合并后的图像会成为新的底图，第二张图会被清空。
+Merges the current base image and the second image into a new image at the current position.
+The merged image becomes the new base image, and the second image is cleared.
         """
         if self.base_image is None or self.second_image is None:
             QMessageBox.warning(self, '错误', '请先加载两张图像')
@@ -431,10 +443,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
             log.error(*log_pt('Image merge failed: %(p0)s', str(e)))
 
     def on_save_clicked(self):
-        """处理保存结果按钮点击事件。
+        """
+        Handle save result button click event.
 
-        打开文件保存对话框，将当前的底图保存到用户指定的文件中。
-        支持多种图像格式的保存。
+Opens a file save dialog to save the current base image to the file specified by the user.
+Supports saving in multiple image formats.
         """
         if self.base_image is None:
             QMessageBox.warning(self, '错误', '没有可保存的图像')
@@ -455,10 +468,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
                 QMessageBox.warning(self, '错误', f'保存失败: {str(e)}')
 
     def on_clear_clicked(self):
-        """处理清空图像按钮点击事件。
+        """
+        Handle the clear image button click event.
 
-        清空所有已加载的图像（底图、第二张图、合并结果）并重置所有参数。
-        操作前会显示确认对话框以防止误操作。
+        Clear all loaded images (base image, second image, merged result) and reset all parameters.
+        A confirmation dialog is shown before the operation to prevent accidental actions.
         """
         reply = QMessageBox.question(self, '确认清空',
                                    '确定要清空所有图像吗？',
@@ -482,11 +496,12 @@ class ImageStitchingInterface(VerticalScrollInterface):
             log.info(*log_nt('All images cleared'))
 
     def _update_display(self):
-        """更新图像显示。
+        """
+        Update the image display.
 
-        根据当前加载的图像状态更新显示内容。
-        如果只有底图则显示底图，如果有两张图则显示重叠预览效果。
-        保持当前的缩放比例和滚动位置。
+        Update the display content based on the current loaded image state.
+        If only the base image is loaded, display it; if two images are loaded, show the overlap preview.
+        Keep the current zoom level and scroll position.
         """
         if self.base_image is None:
             # See code.
@@ -516,9 +531,10 @@ class ImageStitchingInterface(VerticalScrollInterface):
             QTimer.singleShot(10, lambda: self._restore_scale_state())
 
     def _restore_scale_state(self):
-        """恢复缩放状态。
+        """
+        Restore the zoom state.
 
-        强制将图像查看器的缩放比例恢复到保存的状态。
+        Force the image viewer's zoom level to the saved state.
         """
         if self.should_preserve_scale and hasattr(self.image_viewer, 'scale_spinbox'):
             current_scale = self.image_viewer.scale_spinbox.value()
@@ -527,10 +543,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
                 log.info(*log_pt('Restore zoom state: %(p0)s% (current: %(p1)s%)', self.saved_scale_percent, current_scale))
 
     def _update_button_states(self):
-        """更新按钮状态。
+        """
+        Update button states.
 
-        根据当前图像加载状态更新各个按钮的启用/禁用状态。
-        确保用户只能在适当的时候执行相应操作。
+        Update the enabled/disabled state of each button based on the current image load state.
+        Ensure the user can only perform actions at appropriate times.
         """
         has_base = self.base_image is not None
         has_second = self.second_image is not None
@@ -545,12 +562,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
         self.clear_btn.setEnabled(has_any)
 
     def _calculate_initial_position(self) -> tuple[int, int]:
-        """计算第二张图的初始位置。
+        """
+        Calculate the initial position of the second image.
 
-        根据当前选择的拼接方向，计算第二张图相对于底图的初始位置坐标。
+        Calculate the initial position coordinates of the second image relative to the base image based on the currently selected stitching direction.
 
         Returns:
-            tuple[int, int]: 第二张图的初始X和Y坐标
+            tuple[int, int]: The initial X and Y coordinates of the second image
         """
         if self.base_image is None or self.second_image is None:
             return 0, 0
@@ -581,15 +599,16 @@ class ImageStitchingInterface(VerticalScrollInterface):
         return x, y
 
     def _perform_image_matching(self) -> tuple[int, int]:
-        """执行图像匹配算法。
+        """
+        Execute the image matching algorithm.
 
-        使用模板匹配算法在两张图像的重叠区域中寻找最佳匹配位置。
+        Use template matching to find the best match position in the overlapping region of the two images.
 
         Returns:
-            tuple[int, int]: 匹配得到的偏移量（相对于初始位置的调整）
+            tuple[int, int]: The matched offset (adjustment relative to the initial position)
 
         Raises:
-            ValueError: 当无法提取匹配区域或匹配度过低时抛出异常
+            ValueError: If the matching region cannot be extracted or the match quality is too low
         """
         if self.base_image is None or self.second_image is None:
             return 0, 0
@@ -618,12 +637,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
         return offset_x, offset_y
 
     def _extract_matching_regions(self) -> tuple[np.ndarray | None, np.ndarray | None]:
-        """提取用于匹配的图像区域。
+        """
+        Extract image regions for matching.
 
-        根据拼接方向和重叠比例，从底图和第二张图中提取相应的区域用于模板匹配。
+        Based on the stitching direction and overlap ratio, extract the corresponding regions from the base image and the second image for template matching.
 
         Returns:
-            tuple[np.ndarray | None, np.ndarray | None]: 底图匹配区域和第二张图匹配区域
+            tuple[np.ndarray | None, np.ndarray | None]: The base image matching region and the second image matching region
         """
         if self.base_image is None or self.second_image is None:
             return None, None
@@ -682,15 +702,16 @@ class ImageStitchingInterface(VerticalScrollInterface):
         return base_region, second_region
 
     def _calculate_offset_from_match(self, match_loc: tuple[int, int]) -> tuple[int, int]:
-        """根据模板匹配结果计算偏移量。
+        """
+        Calculate offset from template match result.
 
-        将模板匹配得到的最佳匹配位置转换为第二张图相对于初始位置的偏移量。
+        Convert the best match position obtained from template matching into the offset of the second image relative to its initial position.
 
         Args:
-            match_loc: 模板匹配得到的最佳匹配位置坐标
+            match_loc: The best match position coordinates from template matching
 
         Returns:
-            tuple[int, int]: 计算得到的X和Y方向偏移量
+            tuple[int, int]: The calculated X and Y direction offsets
         """
         match_x, match_y = match_loc
 
@@ -706,12 +727,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
         return offset_x, offset_y
 
     def _create_overlay_image(self) -> np.ndarray:
-        """创建重叠显示的图像。
+        """
+        Create overlay image for display.
 
-        将底图和第二张图按照当前位置进行半透明重叠显示，用于预览拼接效果。
+        Overlay the base image and the second image with transparency at the current position to preview the stitching result.
 
         Returns:
-            np.ndarray: 重叠显示的图像数组
+            np.ndarray: The overlay image array
         """
         if self.base_image is None or self.second_image is None:
             return self.base_image
@@ -770,14 +792,15 @@ class ImageStitchingInterface(VerticalScrollInterface):
         return canvas
 
     def _merge_images(self) -> np.ndarray:
-        """智能合并两张图像。
+        """
+        Intelligently merge two images.
 
-        将底图和第二张图按照当前位置进行智能合并，生成新的图像。
-        第二张图只会填充到底图的空白区域（黑色或接近黑色的区域），
-        不会覆盖底图已有的有颜色内容。
+        Merge the base image and the second image at the current position to generate a new image.
+        The second image will only fill into the blank areas (black or near-black areas) of the base image,
+        without overwriting existing colored content.
 
         Returns:
-            np.ndarray: 合并后的图像数组
+            np.ndarray: The merged image array
         """
         if self.base_image is None or self.second_image is None:
             return self.base_image

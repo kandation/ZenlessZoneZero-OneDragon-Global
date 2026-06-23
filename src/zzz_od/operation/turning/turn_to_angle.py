@@ -11,9 +11,10 @@ def turn_to_angle(
     angle_threshold: float = 2.0,
     turn_wait: float = 0.5,
 ) -> OperationRoundResult:
-    """转向到目标角度，未到位时返回 retry 让节点重入。
+    """
+    Turn to target angle, return retry if not yet in position for node re-entry.
 
-    返回 success 仅意味着朝向已就绪，前移、交互等后续动作由调用方自行决定。
+    Returning success only means heading is ready; subsequent actions like moving forward or interacting are decided by the caller.
     """
     mini_map = operation.ctx.world_patrol_service.cut_mini_map(operation.last_screenshot)
     if not mini_map.play_mask_found:

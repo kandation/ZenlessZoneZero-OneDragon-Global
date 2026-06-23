@@ -14,7 +14,6 @@ class ChooseResonium(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        在选择鸣徽的画面了 选择一个
         :param ctx:
         """
         ZOperation.__init__(

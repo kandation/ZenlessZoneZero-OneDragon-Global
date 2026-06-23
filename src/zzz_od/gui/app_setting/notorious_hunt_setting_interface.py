@@ -125,7 +125,7 @@ class NotoriousHuntCard(DraggableListItem):
 
     def init_with_plan(self, plan: ChargePlanItem) -> None:
         """
-        以一个体力计划进行初始化
+        Initialize with a stamina plan
         """
         self.plan = plan
 
@@ -157,7 +157,7 @@ class NotoriousHuntCard(DraggableListItem):
 
     def init_predefined_team_opt(self) -> None:
         """
-        初始化预备编队的下拉框
+        Initialize the predefined team dropdown
         """
         config_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                        [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])

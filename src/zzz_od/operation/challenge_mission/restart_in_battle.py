@@ -11,8 +11,7 @@ class RestartInBattle(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        在战斗画面 尝试退出
-        :param ctx: 上下文
+        :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_K_44FE741C4E))
 
@@ -41,7 +40,7 @@ class RestartInBattle(ZOperation):
 
 def __debug():
     """
-    调试用
+    Debug only
     """
     ctx = ZContext()
     ctx.init_by_config()

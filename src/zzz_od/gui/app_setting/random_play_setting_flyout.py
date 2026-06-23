@@ -21,7 +21,7 @@ from one_dragon.utils.i18_utils import gt
 
 
 class RandomPlaySettingFlyout(AppSettingFlyout):
-    """录像店配置弹出框"""
+    """Video store configuration popup"""
 
     def _setup_ui(self, layout: QVBoxLayout) -> None:
         self.transport_point_opt = ComboBoxSettingCard(

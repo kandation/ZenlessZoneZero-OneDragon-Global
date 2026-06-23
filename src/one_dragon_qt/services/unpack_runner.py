@@ -9,7 +9,7 @@ from PySide6.QtCore import QThread, Signal
 
 
 class UnpackResourceRunner(QThread):
-    """资源解包线程：读取安装清单，将安装器目录中的文件逐一校验后搬运至工作目录。"""
+    """Resource unpack thread: read the install manifest, verify files in the installer directory one by one, and move them to the working directory."""
 
     unpack_done = Signal(bool)        # ，
     log_message = Signal(str)       # See code.
@@ -18,8 +18,8 @@ class UnpackResourceRunner(QThread):
     def __init__(self, installer_dir: str, work_dir: str, parent=None) -> None:
         """
         Args:
-            installer_dir: 安装器所在目录（含 install_manifest.json）
-            work_dir: 目标工作目录
+            installer_dir: Directory where the installer is located (contains install_manifest.json)
+            work_dir: Target working directory
         """
         super().__init__(parent)
         self.installer_dir = installer_dir
@@ -29,7 +29,7 @@ class UnpackResourceRunner(QThread):
 
     @staticmethod
     def _copy_and_hash(src: Path, dst: Path) -> tuple[int, str]:
-        """流式复制并计算哈希，返回 (大小, sha256)"""
+        """Stream copy and compute hash, returns (size, sha256)"""
         hasher = hashlib.sha256()
         size = 0
         with src.open('rb') as fsrc, dst.open('wb') as fdst:
@@ -46,15 +46,15 @@ class UnpackResourceRunner(QThread):
 
     def _copy_by_manifest_then_cleanup(self, src_root: Path, dst_root: Path) -> bool:
         """
-        按照安装清单将 src_root 下的文件复制到 dst_root，校验通过后删除源文件。
+        Copies files from src_root to dst_root according to the install manifest, verifies them, and deletes the source files after verification.
 
-        流程：
-        1. 读取并解析 install_manifest.json
-        2. 预检磁盘空间（留20%余量）
-        3. 逐文件流式复制，校验 size / sha256
-        4. 删除已复制的源文件（跳过正在运行的安装器 exe）
-        5. 清理因搬运变空的目录
-        6. 单独搬运清单文件本身
+        Process:
+        1. Read and parse install_manifest.json
+        2. Pre-check disk space (leave 20% margin)
+        3. Stream copy files one by one, verify size / sha256
+        4. Delete copied source files (skip running installer exe)
+        5. Clean up empty directories left after moving
+        6. Move the manifest file itself separately
         """
         manifest_path = src_root / 'install_manifest.json'
         if not manifest_path.exists():
@@ -209,7 +209,7 @@ class UnpackResourceRunner(QThread):
         return True
 
     def run(self) -> None:
-        """线程入口：若安装器目录与工作目录相同则视为已就位，否则执行清单搬运。"""
+        """Thread entry: if installer directory is the same as working directory, treat as already in place; otherwise execute manifest moving."""
         src_root = Path(self.installer_dir)
         dst_root = Path(self.work_dir)
 
@@ -234,14 +234,14 @@ class UnpackResourceRunner(QThread):
             self._finish(False)
 
     def _finish(self, success: bool) -> None:
-        """记录结果并发射完成信号。"""
+        """Record the result and emit completion signal."""
         self.is_done = True
         self.is_success = success
         self.unpack_done.emit(success)
 
     @staticmethod
     def _is_same_dir(a: Path, b: Path) -> bool:
-        """判断两个路径是否指向同一目录（通过 resolve 消除符号链接和相对路径差异）。"""
+        """Check if two paths point to the same directory (by resolving symlinks and relative path differences)."""
         try:
             return a.resolve() == b.resolve()
         except Exception:

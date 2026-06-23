@@ -82,7 +82,7 @@ class MouseSensitivityChecker(ZApplication):
         return self.round_wait(status='转向继续下一轮识别', wait=2)
 
     def _gamepad_turn_test(self) -> None:
-        """直接推右摇杆固定时长，用于校准 gamepad_turn_speed。"""
+        """Push right stick directly for fixed duration, used to calibrate gamepad_turn_speed."""
         pad = self.ctx.controller.btn_controller.pad
         pad.right_joystick_float(1.0, 0)  # See code.
         pad.update()

@@ -79,7 +79,7 @@ def _install_message_indicates_pending(message: str) -> bool:
 
 
 class ClickableStepCircle(QLabel):
-    """可点击的步骤圆圈"""
+    """Clickable step circle"""
 
     clicked = Signal(int)
 
@@ -97,7 +97,7 @@ class ClickableStepCircle(QLabel):
 
 
 class StepIndicator(QWidget):
-    """步骤指示器组件"""
+    """Step indicator component"""
 
     step_clicked = Signal(int)
 
@@ -222,7 +222,7 @@ class StepIndicator(QWidget):
 
 
 class InstallStepWidget(QWidget):
-    """单个安装步骤的界面"""
+    """Single install step widget"""
 
     step_completed = Signal(bool)
     step_skipped = Signal()
@@ -671,7 +671,7 @@ class InstallerInterface(VerticalScrollInterface):
 
     def on_install_done(self, success: bool) -> None:
         """
-        安装结束后 更新显示
+        Update display after installation is done
         """
         self.is_all_completed = success
         self.progress_label.setText(gt(Lng.UI_K_176E15D2FC) if success else gt(Lng.UI_K_BFE68CA8A4))
@@ -700,18 +700,18 @@ class InstallerInterface(VerticalScrollInterface):
             self.advanced_btn.setVisible(False)
 
     def show_advanced(self):
-        """切换到高级安装界面"""
+        """Switch to advanced installation interface"""
         self.is_advanced_mode = True
         self.main_stack.setCurrentIndex(1)
         self.update_step_display()
 
     def show_quick(self):
-        """返回基础安装界面"""
+        """Return to basic installation interface"""
         self.is_advanced_mode = False
         self.main_stack.setCurrentIndex(0)
 
     def update_step_display(self):
-        """更新步骤显示"""
+        """Update step display"""
         if not self.is_advanced_mode:
             return
 
@@ -761,7 +761,7 @@ class InstallerInterface(VerticalScrollInterface):
                 self.next_btn.setVisible(False)
 
     def update_step_indicator(self):
-        """更新步骤指示器"""
+        """Update step indicator"""
         self.step_indicator.set_current_step(self.current_step)
 
         for i, step in enumerate(self.install_steps):
@@ -769,12 +769,12 @@ class InstallerInterface(VerticalScrollInterface):
                 self.step_indicator.set_step_skipped(i)
 
     def start_current_install(self):
-        """开始当前步骤的安装"""
+        """Start installation of the current step"""
         current_step_widget = self.install_steps[self.current_step]
         current_step_widget.start_install()
 
     def go_previous_step(self):
-        """上一步"""
+        """Previous step"""
         if self.current_step > 0:
             if self.is_all_completed:
                 self.is_all_completed = False
@@ -785,7 +785,7 @@ class InstallerInterface(VerticalScrollInterface):
             self.update_step_display()
 
     def go_next_step(self):
-        """下一步"""
+        """Next step"""
         current_step_widget = self.install_steps[self.current_step]
 
         # ，
@@ -800,37 +800,37 @@ class InstallerInterface(VerticalScrollInterface):
                 self.show_completion_message()
 
     def on_step_completed(self, success: bool):
-        """步骤完成回调"""
+        """Step completed callback"""
         self.update_step_display()
         self.update_all_install_cards()
         if success and self.current_step < len(self.install_steps) - 1:
             QTimer.singleShot(1000, self.auto_next_step)
 
     def on_step_skipped(self):
-        """步骤跳过回调"""
+        """Step skipped callback"""
         self.step_indicator.set_step_skipped(self.current_step)
         self.update_step_display()
         if self.current_step < len(self.install_steps) - 1:
             QTimer.singleShot(500, self.auto_next_step)
 
     def on_step_updated(self):
-        """步骤状态更新回调"""
+        """Step status update callback"""
         self.update_step_display()
 
     def auto_next_step(self):
-        """自动进入下一步"""
+        """Auto enter next step"""
         if self.current_step < len(self.install_steps) - 1:
             self.current_step += 1
             self.update_step_display()
 
     def skip_current_step(self):
-        """跳过当前步骤"""
+        """Skip current step"""
         current_step_widget = self.install_steps[self.current_step]
         if not current_step_widget.is_completed and not current_step_widget.is_skipped:
             current_step_widget.skip_step()
 
     def show_completion_message(self):
-        """显示完成消息"""
+        """Show completion message"""
         # See code.
         self.is_advanced_mode = False
         self.main_stack.setCurrentIndex(0)
@@ -846,11 +846,11 @@ class InstallerInterface(VerticalScrollInterface):
         self.advanced_btn.setVisible(False)
 
     def launch_application(self):
-        """启动应用程序"""
+        """Launch application"""
         app_utils.start_one_dragon(restart=True)
 
     def on_step_indicator_clicked(self, step_index: int):
-        """处理步骤指示器点击事件"""
+        """Handle step indicator click event"""
         can_jump = False
 
         if step_index <= self.current_step:
@@ -873,7 +873,7 @@ class InstallerInterface(VerticalScrollInterface):
             self.update_step_display()
 
     def update_progress(self, progress: float, message: str) -> None:
-        """进度回调更新"""
+        """Progress callback update"""
         if not self.is_advanced_mode:
             return
 
@@ -888,7 +888,7 @@ class InstallerInterface(VerticalScrollInterface):
             self.progress_bar_2.stop()
 
     def update_log_display(self):
-        """更新日志显示内容"""
+        """Update log display content"""
         if not hasattr(self, 'log_receiver') or not hasattr(self, 'log_display_label'):
             return
 
@@ -933,14 +933,14 @@ class InstallerInterface(VerticalScrollInterface):
                 self.log_display_label.setText(formatted_latest_log)
 
     def show_install_options(self):
-        """显示安装选项"""
+        """Show installation options"""
         self.install_btn.setVisible(True)
         self.advanced_btn.setVisible(True)
         self.progress_ring.setVisible(False)
         self.progress_label.setVisible(False)
 
     def update_all_install_cards(self):
-        """更新所有安装卡的状态"""
+        """Update all install card statuses"""
         for card in self.all_install_cards:
             if card:
                 card.check_and_update_display()

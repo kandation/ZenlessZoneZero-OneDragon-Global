@@ -12,8 +12,8 @@ class Deploy(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        在出战页面 点击出战
-        同时处理可能出现的对话框
+        Click 'Deploy' on the deployment page.
+        Also handle any dialog that may appear.
         :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_K_8CBF72FF61, 'game'))

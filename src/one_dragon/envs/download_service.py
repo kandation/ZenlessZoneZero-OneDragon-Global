@@ -11,7 +11,7 @@ from one_dragon.i18n import Lng
 
 
 class DownloadService:
-    """下载服务，统一处理各种文件下载"""
+    """Download service, unified handling of various file downloads"""
 
     def __init__(self, project_config: ProjectConfig, env_config: EnvConfig):
         self.project_config: ProjectConfig = project_config
@@ -20,11 +20,11 @@ class DownloadService:
     def download_env_file(self, file_name: str, save_file_path: str,
                           progress_callback: Optional[Callable[[float, str], None]] = None) -> bool:
         """
-        下载环境文件
-        :param file_name: 要下载的文件名
-        :param save_file_path: 保存路径，包含文件名
-        :param progress_callback: 下载进度的回调，进度发生改变时，通过该方法通知调用方。
-        :return: 是否下载成功
+        Download environment file
+        :param file_name: file name to download
+        :param save_file_path: save path including file name
+        :param progress_callback: callback for download progress, notifies caller when progress changes
+        :return: whether download was successful
         """
         download_url = f'{self.env_config.env_source}/{self.project_config.project_name}/{file_name}'
         return self.download_file_from_url(download_url, save_file_path, progress_callback)
@@ -32,11 +32,11 @@ class DownloadService:
     def download_file_from_url(self, download_url: str, save_file_path: str,
                                progress_callback: Optional[Callable[[float, str], None]] = None) -> bool:
         """
-        从指定URL下载文件
-        :param download_url: 下载URL
-        :param save_file_path: 保存路径，包含文件名
-        :param progress_callback: 下载进度的回调，进度发生改变时，通过该方法通知调用方。
-        :return: 是否下载成功
+        Download file from specified URL
+        :param download_url: download URL
+        :param save_file_path: save path including file name
+        :param progress_callback: callback for download progress, notifies caller when progress changes
+        :return: whether download was successful
         """
         proxy = None
         if 'github.com' in download_url:
@@ -51,14 +51,14 @@ class DownloadService:
                                       progress_callback: Optional[Callable[[float, str], None]] = None,
                                       clean_temp: bool = True, retry_count: int = 2) -> bool:
         """
-        下载并解压环境文件的通用方法
-        :param file_name: 要下载的文件名
-        :param temp_dir: 临时下载目录
-        :param extract_dir: 解压目标目录
-        :param progress_callback: 进度回调
-        :param clean_temp: 是否清理临时文件，默认True
-        :param retry_count: 重试次数，默认2次
-        :return: 是否成功
+        Common method to download and extract environment file
+        :param file_name: file name to download
+        :param temp_dir: temporary download directory
+        :param extract_dir: extraction target directory
+        :param progress_callback: progress callback
+        :param clean_temp: whether to clean temporary files, default True
+        :param retry_count: number of retries, default 2
+        :return: whether successful
         """
         # See code.
         temp_path = Path(temp_dir)

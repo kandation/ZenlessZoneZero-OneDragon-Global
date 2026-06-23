@@ -5,11 +5,12 @@ from qfluentwidgets import FluentIconBase, NavigationBarPushButton
 
 
 class NavigationButton(NavigationBarPushButton):
-    """导航栏自定义按钮的基类。
+    """
+    Base class for custom navigation bar buttons.
 
-    子类需要：
-    - 设置 objectName 作为 route_key
-    - 设置 on_click 作为点击回调
+    Subclasses need to:
+    - Set objectName as route_key
+    - Set on_click as click callback
     """
 
     def __init__(
@@ -26,7 +27,7 @@ class NavigationButton(NavigationBarPushButton):
 
 
 class NavigationToggleButton(NavigationButton):
-    """导航栏上带开关状态的按钮。"""
+    """Button with toggle state on the navigation bar."""
 
     def __init__(
         self,

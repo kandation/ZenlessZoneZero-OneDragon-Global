@@ -16,17 +16,17 @@ from one_dragon.utils.i18_utils import gt
 
 
 class Webhook(PushChannel):
-    """通用Webhook推送渠道"""
+    """General Webhook push channel"""
 
     def __init__(self):
-        """初始化通用Webhook推送渠道"""
+        """Initialize the general Webhook push channel"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="URL",
                 title="URL",
                 icon="LINK",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 Webhook URL",
+                placeholder=gt('Enter webhook URL'),
                 required=True
             ),
             PushChannelConfigField(
@@ -59,7 +59,7 @@ class Webhook(PushChannel):
                 icon="DOCUMENT",
                 field_type=FieldTypeEnum.CODE_EDITOR,
                 language="json",
-                placeholder="请输入请求体内容",
+                placeholder=gt('Enter request body content'),
                 required=True
             ),
         ]
@@ -80,17 +80,17 @@ class Webhook(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到通用Webhook
+        Push message to general Webhook
 
         Args:
-            config: 配置字典，包含 URL、METHOD、CONTENT_TYPE、HEADERS 和 BODY
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（支持base64编码）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing URL, METHOD, CONTENT_TYPE, HEADERS and BODY
+            title: Message title
+            content: Message content
+            image: Image data (base64 encoded supported)
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         try:
             # See code.
@@ -187,13 +187,13 @@ class Webhook(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证Webhook配置
+        Validate Webhook configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed and error message
         """
         url = config.get('URL', '')
         method = config.get('METHOD', '')

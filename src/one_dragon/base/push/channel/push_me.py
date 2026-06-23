@@ -1,3 +1,4 @@
+from one_dragon.utils.i18_utils import gt
 """
 PushMe 推送渠道
 
@@ -14,17 +15,17 @@ from one_dragon.utils.log_utils import log
 
 
 class PushMe(PushChannel):
-    """PushMe 推送渠道实现类"""
+    """PushMe push channel implementation class"""
 
     def __init__(self) -> None:
-        """初始化 PushMe 推送渠道配置"""
+        """Initialize PushMe push channel configuration"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="KEY",
                 title="KEY",
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 PushMe 的 KEY",
+                placeholder=gt('Enter PushMe key'),
                 required=True
             ),
             PushChannelConfigField(
@@ -32,7 +33,7 @@ class PushMe(PushChannel):
                 title="URL",
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 PushMe 的 URL",
+                placeholder=gt('Enter PushMe URL'),
                 required=False
             )
         ]
@@ -53,17 +54,17 @@ class PushMe(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 PushMe
+        Push message to PushMe
 
         Args:
-            config: 配置字典，包含 KEY、URL
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（暂不支持）
-            proxy_url: 代理地址
+            config: Configuration dict, containing KEY, URL
+            title: Message title
+            content: Message content
+            image: Image data (not supported yet)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether success, error message
         """
         try:
             push_key = config.get('KEY', '')
@@ -100,13 +101,13 @@ class PushMe(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 PushMe 配置
+        Validate PushMe configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dict
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         push_key = config.get('KEY', '')
 

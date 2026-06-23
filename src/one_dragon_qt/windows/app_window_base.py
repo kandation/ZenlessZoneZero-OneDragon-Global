@@ -49,23 +49,23 @@ class AppWindowBase(PhosWindow):
 
     def create_sub_interface(self) -> None:
         """
-        创建子页面
+        Create sub interface
         :return:
         """
         pass
 
     def add_sub_interface(self, interface: BaseInterface, position=NavigationItemPosition.TOP):
-        """添加子页面，并在导航栏创建对应按钮"""
+        """Add a sub-interface and create a corresponding button in the navigation bar."""
         self.addSubInterface(interface, interface.nav_icon, interface.nav_text, position=position)
 
     def add_nav_widget(self, widget: NavigationButton,
                        position: NavigationItemPosition = NavigationItemPosition.TOP) -> None:
-        """在导航栏末尾添加自定义按钮"""
+        """Add a custom button at the end of the navigation bar"""
         self.insert_nav_widget(-1, widget, position)
 
     def insert_nav_widget(self, index: int, widget: NavigationButton,
                           position: NavigationItemPosition = NavigationItemPosition.TOP) -> None:
-        """在导航栏指定位置插入自定义按钮"""
+        """Insert a custom button at the specified position of the navigation bar"""
         self.navigationInterface.insertWidget(
             index, widget.objectName(), widget, widget.on_click, position,
         )
@@ -75,15 +75,15 @@ class AppWindowBase(PhosWindow):
         self.move(100, 100)
 
     def _on_before_interface_changed(self, old_idx: int, new_idx: int) -> None:
-        """切换前通知旧页面，确保视觉状态在切换之前恢复。"""
+        """Notify the old page before switching to ensure the visual state is restored before the switch."""
         old_widget = self.stackedWidget.widget(old_idx)
         if isinstance(old_widget, BaseInterface):
             old_widget.on_interface_leave()
 
     def init_interface_on_shown(self, index: int) -> None:
         """
-        切换子界面时 初始化子界面的显示
-        :return:
+        Initialize the display of the sub-interface when switching sub-interfaces
+:return:
         """
         if index != self._last_stack_idx:
             last_interface: BaseInterface = self.stackedWidget.widget(self._last_stack_idx)

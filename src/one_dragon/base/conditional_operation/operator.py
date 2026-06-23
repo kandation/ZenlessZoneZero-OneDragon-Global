@@ -61,7 +61,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def init(self) -> None:
         """
-        完整的初始化流程 可重复调用
+        Complete initialization process, can be called repeatedly
         """
         self._inited = False
 
@@ -74,8 +74,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def build(self) -> None:
         """
-        根据配置数据 构建操作器
-        需要先调用  self.load() 加载配置文件
+        self.load()
         """
         self.dispose()  # See code.
         self.trigger_2_scene = {}
@@ -95,7 +94,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def dispose(self) -> None:
         """
-        销毁操作器
+        Dispose the operator
         """
         self.stop_running()
         self.state_record_service.unregister_operator(self)
@@ -103,13 +102,13 @@ class ConditionalOperator(ConditionalOperatorLoader):
     @abstractmethod
     def get_atomic_op(self, op_def: OperationDef) -> AtomicOp:
         """
-        获取原子操作 由具体子类实现
+        Get atomic operation, implemented by concrete subclasses
         """
         pass
 
     def start_running_async(self) -> bool:
         """
-        异步开始运行
+        Start running asynchronously.
         :return:
         """
         if not self._inited:
@@ -129,7 +128,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def _normal_scene_loop(self) -> None:
         """
-        主循环
+        Main loop.
         :return:
         """
         normal_scene_id = id(self.normal_scene)
@@ -183,8 +182,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def _trigger_scene(self, state_name: str) -> None:
         """
-        触发对应的场景
-        :param state_name: 触发的状态
+        :param state_name: 
         :return:
         """
         if state_name not in self.trigger_2_scene:
@@ -245,7 +243,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def stop_running(self) -> None:
         """
-        停止执行
+        Stop execution.
         :return:
         """
         # See code.
@@ -255,8 +253,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def _stop_running_task(self) -> None:
         """
-        停止正在运行的任务
-        调用这个函数的地方都使用了 self._task_lock 锁
+        self._task_lock 
         :return:
         """
         if self.running_executor is not None:
@@ -269,7 +266,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def _on_task_done(self, future: Future) -> None:
         """
-        一系列指令任务完成后
+        After a series of command tasks are completed
         """
         with self._task_lock:  # _running_trigger_cnt
             try:
@@ -282,9 +279,9 @@ class ConditionalOperator(ConditionalOperatorLoader):
     @cached_property
     def usage_states(self) -> set[str]:
         """
-        获取使用的状态 需要init之后使用
+        init
         Returns:
-            set[str]: 当前操作器所用到的全部状态
+            set[str]:
         """
         states: set[str] = set()
         if self.normal_scene is not None:
@@ -297,12 +294,12 @@ class ConditionalOperator(ConditionalOperatorLoader):
 
     def batch_update_states(self, state_records: list[StateRecord]) -> None:
         """
-        批量更新多个状态后的回调
-        然后看是否需要触发对应的场景 清除状态的不进行触发
-        只触发优先级最高的一个
-        多个相同优先级时 随机触发一个
-        没有场景需要触发时 判断是否符合当前运行指令的打断 如果符合 则打断
-        :param state_records: 状态记录列表
+        Callback after batch updating multiple states.
+        Then check whether a corresponding scene needs to be triggered; states cleared are not triggered.
+        Only the one with the highest priority is triggered.
+        If multiple have the same priority, one is triggered randomly.
+        If no scene needs to be triggered, check whether the currently running instruction should be interrupted; if so, interrupt.
+        :param state_records: list of state records
         :return:
         """
         if not self.is_running:
@@ -447,6 +444,6 @@ class ConditionalOperator(ConditionalOperatorLoader):
     @staticmethod
     def after_app_shutdown() -> None:
         """
-        整个脚本运行结束后的清理
+        Cleanup after the entire script finishes running
         """
         _od_conditional_op_executor.shutdown(wait=False, cancel_futures=True)

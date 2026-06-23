@@ -21,26 +21,26 @@ class UVInstallCard(WithExistedInstallCard):
 
     def get_existed_os_path(self) -> Optional[str]:
         """
-        获取系统环境变量中的路径，由子类自行实现
-        :return:
+        Get the path from system environment variables, implemented by subclasses
+:return:
         """
         return self.ctx.python_service.get_os_uv_path()
 
     def on_existed_chosen(self, file_path: str) -> None:
         """
-        选择了本地文件之后的回调，由子类自行实现
-        :param file_path: 本地文件的路径
-        :return:
+        Callback after selecting a local file, implemented by subclasses
+:param file_path: Path of the local file
+:return:
         """
         self.ctx.env_config.uv_path = file_path
         self.check_and_update_display()
 
     def after_progress_done(self, success: bool, msg: str) -> None:
         """
-        安装结束的回调，由子类自行实现
-        :param success: 是否成功
-        :param msg: 提示信息
-        :return:
+        Callback for installation completion, implemented by subclasses
+:param success: Whether successful
+:param msg: Information message
+:return:
         """
         if success:
             self.ctx.env_config.uv_path = DEFAULT_UV_PATH
@@ -50,8 +50,8 @@ class UVInstallCard(WithExistedInstallCard):
 
     def get_display_content(self) -> Tuple[QIcon, str]:
         """
-        获取需要显示的状态，由子类自行实现
-        :return: 显示的图标、文本
+        Get the status to display, implemented by subclasses
+:return: Icon and text to display
         """
         uv_path = self.ctx.env_config.uv_path
 

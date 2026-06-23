@@ -20,7 +20,7 @@ class RedemptionCodeApp(ZApplication):
 
     def __init__(self, ctx: ZContext):
         """
-        兑换码兑换
+        Redemption code redemption
         """
         ZApplication.__init__(
             self,
@@ -38,8 +38,8 @@ class RedemptionCodeApp(ZApplication):
 
     def handle_init(self) -> None:
         """
-        执行前的初始化 由子类实现
-        注意初始化要全面 方便一个指令重复使用
+        Initialization before execution, implemented by subclasses
+        Note that initialization should be comprehensive for easy reuse of a command
         """
         pass
 

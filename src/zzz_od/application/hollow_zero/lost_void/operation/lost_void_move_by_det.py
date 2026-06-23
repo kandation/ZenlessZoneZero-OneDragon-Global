@@ -36,8 +36,7 @@ class MoveTargetWrapper:
 
     def merge_another_target(self, other) -> bool:
         """
-        尝试合并一个入口
-        @return: 是否合并成功
+        @return:
         """
         if other.is_mixed and other.merge_parent is not None:
             other: MoveTargetWrapper = other.merge_parent
@@ -108,14 +107,14 @@ class LostVoidMoveByDet(ZOperation):
         allow_arrival_by_interact_btn: bool = False,
     ):
         """
-        朝识别目标移动 最终返回目标图标 data=LostVoidRegionType.label
+        data=LostVoidRegionType.label
         @param ctx:
         @param current_region:
         @param target_type:
         @param stop_when_interact:
         @param stop_when_disappear:
         @param ignore_entry_list:
-        @param allow_arrival_by_interact_btn: 是否允许仅凭交互按钮出现就判定到位
+        @param allow_arrival_by_interact_btn:
         """
         ZOperation.__init__(
             self,
@@ -159,7 +158,7 @@ class LostVoidMoveByDet(ZOperation):
 
     def _reset_turn_calibration_status(self):
         """
-        重置转向校准相关的状态
+        Reset turn calibration related status
         """
         self.last_target_x = None
         self.last_actual_turn_distance = 0
@@ -168,9 +167,7 @@ class LostVoidMoveByDet(ZOperation):
 
     def handle_not_in_world(self, screen: MatLike) -> OperationRoundResult:
         """
-        处理不在大世界的情况
-
-        - 可能是进入新一层的时候 识别到里感叹号之类的 然后触发了获得战利品的效果 进入了选择
+        -    
         :param screen:
         :return:
         """
@@ -266,11 +263,11 @@ class LostVoidMoveByDet(ZOperation):
 
     def turn_to_target(self, target: Point, is_moving: bool = False, calibration_axis: str = 'x') -> bool:
         """
-        根据目标的位置,使用自适应算法进行转动
-        :param target: 目标位置
-        :param is_moving: 是否在移动中。移动中会使用更保守的转向策略
-        :param calibration_axis: 校准轴。可以是 'xy', 'x', 'y'。默认为 'xy'。
-        :return: 是否进行了转动
+        According to the target position, use adaptive algorithm to rotate.
+        :param target: target position
+        :param is_moving: whether moving. When moving, use more conservative steering strategy.
+        :param calibration_axis: calibration axis. Can be 'xy', 'x', 'y'. Default is 'xy'.
+        :return: whether rotation was performed.
         """
         if is_moving:
             # ，，
@@ -361,9 +358,7 @@ class LostVoidMoveByDet(ZOperation):
         return True
     def get_move_target(self, frame_result: DetectFrameResult) -> MoveTargetWrapper | None:
         """
-        获取移动目标
-
-        @param frame_result: 当前帧识别结果
+        @param frame_result: 
         @return:
         """
         if self.target_type != LostVoidDetector.CLASS_ENTRY:
@@ -385,9 +380,7 @@ class LostVoidMoveByDet(ZOperation):
 
     def get_entry_target(self, frame_result: DetectFrameResult) -> MoveTargetWrapper | None:
         """
-        获取入口目标 按优先级 尽量避免混合楼层
-
-        @param frame_result: 当前帧识别结果
+        @param frame_result: 
         @return:
         """
         entry_list: list[MoveTargetWrapper] = []
@@ -428,7 +421,6 @@ class LostVoidMoveByDet(ZOperation):
 
     def check_stuck(self, new_target: MoveTargetWrapper) -> OperationRoundResult | None:
         """
-        判断是否被困
         @return:
         """
         if self.last_target_result is None or new_target is None:
@@ -458,7 +450,6 @@ class LostVoidMoveByDet(ZOperation):
     @operation_node(Lng.OP_K_FE65F8B6DC)
     def get_out_of_stuck(self) -> OperationRoundResult:
         """
-        脱困
         @return:
         """
         # See code.
@@ -491,12 +482,12 @@ class LostVoidMoveByDet(ZOperation):
 
     def check_interact_stop(self, screen: MatLike, frame_result: DetectFrameResult) -> bool:
         """
-        判断是否应该为交互停下来
-        1. 先检查交互按钮，如果有则返回True
-        2. 检测图标是否变大，如果变大则返回True
-        3. 检查普攻按钮是否丢失，如果丢失则停下（停下动作每5秒最多触发一次）
-        @param screen: 游戏画面
-        @param frame_result: 识别结果
+        Determine whether to stop for interaction.
+        1. Check interact button first, if present return True.
+        2. Detect whether icon has become larger, if so return True.
+        3. Check if normal attack button is lost, if lost then stop (stop action triggered at most once every 5 seconds).
+        @param screen: game screen
+        @param frame_result: recognition result
         @return:
         """
         if not self.stop_when_interact:
@@ -588,7 +579,6 @@ class LostVoidMoveByDet(ZOperation):
 
     def get_same_as_last_target(self, entry_list: list[MoveTargetWrapper]) -> MoveTargetWrapper | None:
         """
-        从本次结果中 选择与上一次位置最接近
         @param entry_list:
         @return:
         """

@@ -40,8 +40,7 @@ def get_ocr_download_url(website: str, ocr_model_name: str) -> str:
 
 def get_final_file_list(ocr_model_name: str) -> list[str]:
     """
-    下载成功后 整个模型的所有文件
-    :param ocr_model_name: 模型名称
+    :param ocr_model_name: 
     :return:
     """
     base_dir = get_ocr_model_dir(ocr_model_name)
@@ -56,8 +55,8 @@ def get_final_file_list(ocr_model_name: str) -> list[str]:
 
 class OnnxOcrParam:
     """
-    OCR配置实体类，包含OCR引擎的各项参数设置
-    默认值见 onnxocr.utils
+    OCR configuration entity class, containing various parameter settings of the OCR engine
+    Default values see onnxocr.utils
     """
 
     def __init__(
@@ -99,7 +98,7 @@ class OnnxOcrParam:
         self.det_limit_side_len = det_limit_side_len  # See code.
 
     def to_dict(self):
-        """将OCR配置转换为字典格式"""
+        """Convert OCR configuration to dictionary format."""
         return {
             'use_gpu': self.use_gpu,
             'det_model_dir': self.det_model_dir,
@@ -115,7 +114,7 @@ class OnnxOcrParam:
 
 class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
     """
-    使用onnx的ocr模型 速度更快
+    Use ONNX OCR model for faster speed
     """
 
     def __init__(self, ocr_param: OnnxOcrParam | None =  None):
@@ -216,10 +215,10 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
 
     def update_use_gpu(self, use_gpu: bool) -> None:
         """
-        更新是否使用GPU
+        GPU
 
         Args:
-            use_gpu: 是否使用GPU
+            use_gpu: GPU
         """
         if self._ocr_param.use_gpu == use_gpu:
             return
@@ -233,11 +232,9 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
 
     def run_ocr_single_line(self, image: MatLike, threshold: float = 0, strict_one_line: bool = True) -> str:
         """
-        单行文本识别 手动合成一行 按匹配结果从左到右 从上到下
-        理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
-        :param image: 图片
-        :param threshold: 阈值
-        :param strict_one_line: True时认为当前只有单行文本 False时依赖程序合并成一行
+        :param image: 
+        :param threshold: 
+        :param strict_one_line: True False
         :return:
         """
         if strict_one_line:
@@ -250,10 +247,10 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
     def run_ocr(self, image: MatLike, threshold: float | None = 0,
                 merge_line_distance: float = -1) -> dict[str, MatchResultList]:
         """
-        对图片进行OCR 返回所有匹配结果
-        :param image: 图片
-        :param threshold: 匹配阈值
-        :param merge_line_distance: 多少行距内合并结果 -1为不合并 理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
+        OCR 
+        :param image: 
+        :param threshold: 
+        :param merge_line_distance:  -1  
         :return: {key_word: []}
         """
         if image is None:
@@ -311,11 +308,11 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
 
     def _run_ocr_without_det(self, image: MatLike, threshold: float = 0) -> str:
         """
-        不使用检测模型分析图片内文字的分布
-        默认传入的图片仅有文字信息
-        :param image: 图片
-        :param threshold: 匹配阈值
-        :return: [[("text", "score"),]] 由于禁用了空格，可以直接取第一个元素
+        Do not use detection model to analyze text distribution in the image
+        The input image is assumed to contain only text information by default
+        :param image: Image
+        :param threshold: Matching threshold
+        :return: [[("text", "score"),]] Since spaces are disabled, you can directly take the first element
         """
         if self._model is None and not self.init_model():
             return ""
@@ -347,14 +344,13 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             merge_line_distance: float = -1,
     ) -> dict[str, MatchResultList]:
         """
-        在图片中查找关键词 返回所有词对应的位置
-        :param image: 图片
-        :param words: 关键词
-        :param threshold: 匹配阈值
-        :param same_word: 要求整个词一样
-        :param ignore_case: 忽略大小写
-        :param lcs_percent: 最长公共子序列长度百分比 -1代表不使用 same_word=True时不生效
-        :param merge_line_distance: 多少行距内合并结果 -1为不合并
+        :param image: 
+        :param words: 
+        :param threshold: 
+        :param same_word: 
+        :param ignore_case: 
+        :param lcs_percent:  -1 same_word=True
+        :param merge_line_distance:  -1
         :return: {key_word: []}
         """
         all_match_result: dict = self.run_ocr(image, threshold, merge_line_distance=merge_line_distance)
@@ -387,15 +383,15 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             merge_line_distance: float = -1,
     ) -> list[OcrMatchResult]:
         """
-        对图片进行OCR 返回所有识别结果
+        OCR 
 
         Args:
-            image: 图片
-            threshold: 匹配阈值
-            merge_line_distance: 多少行距内合并结果 -1为不合并 理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
+            image: 
+            threshold: 
+            merge_line_distance:  -1  
 
         Returns:
-            ocr_result_list: 识别结果列表
+            ocr_result_list:
         """
         start_time = time.time()
         ocr_result_list: list[OcrMatchResult] = []

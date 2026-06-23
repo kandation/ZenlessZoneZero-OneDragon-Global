@@ -17,8 +17,7 @@ feature_detector = cv2.SIFT_create()
 
 def read_image(file_path: str) -> Optional[MatLike]:
     """
-    读取图片
-    :param file_path: 图片路径
+    :param file_path: 
     :return:
     """
     if not os.path.exists(file_path):
@@ -43,9 +42,8 @@ def read_image(file_path: str) -> Optional[MatLike]:
 
 def save_image(img: MatLike, file_path: str) -> None:
     """
-    保存图片
-    :param img: RBG格式的图片
-    :param file_path: 保存路径
+    :param img: RBG
+    :param file_path:
     """
     if img.ndim == 3:
         img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
@@ -59,13 +57,11 @@ def save_image(img: MatLike, file_path: str) -> None:
 
 def get_image_file_type(file_path: str) -> str:
     """
-    从文件完整路径中提取文件类型
-
     Args:
-        file_path: 文件路径
+        file_path: 
 
     Returns:
-        str: 文件类型
+        str:
     """
     return os.path.splitext(file_path)[1][1:]
 
@@ -80,18 +76,17 @@ def show_image(
         max_height: int | None = None,
 ):
     """
-    显示一张图片
+    Display an image.
     Args:
-        img: 图片
-        rects: 需要画出来的框
-        win_name: 显示图片的窗口名称
-        wait: 显示后等待按键的秒数 0=一直等待
-        destroy_after: 显示后销毁窗口
-        max_width: 显示的最大宽度，图片宽度超过这个宽度则等比例缩小
-        max_height: 显示的最大高度，图片高度超过这个高度则等比例缩小
+        img: Image
+        rects: Boxes to draw
+        win_name: Window name to display the image
+        wait: Seconds to wait for key press; 0 = wait forever
+        destroy_after: Destroy window after display
+        max_width: Maximum display width; scale down if image width exceeds this
+        max_height: Maximum display height; scale down if image height exceeds this
 
     Returns:
-
     """
 
     """
@@ -134,11 +129,10 @@ def show_image(
 
 def image_rotate(img: MatLike, angle: float, show_result: bool = False):
     """
-    对图片按中心进行旋转
-    :param img: 原图
-    :param angle: 逆时针旋转的角度
-    :param show_result: 显示结果
-    :return: 旋转后图片
+    :param img: 
+    :param angle: 
+    :param show_result: 
+    :return:
     """
     height, width = img.shape[:2]
     center = (width // 2, height // 2)
@@ -157,12 +151,12 @@ def image_rotate(img: MatLike, angle: float, show_result: bool = False):
 
 def mark_area_as_color(image: MatLike, pos: List, color, new_image: bool = False):
     """
-    将图片的一个区域变颜色 然后返回新的图片
-    :param image: 原图
-    :param pos: 区域坐标 如果是矩形 传入 [x,y,w,h] 如果是圆形 传入 [x,y,r]。其他数组长度不处理
-    :param new_image: 是否返回一张新的图
-    :param color: 颜色
-    :return: 新图
+    Mark an area of the image with color and return a new image.
+    :param image: Original image
+    :param pos: Area coordinates; for rectangle pass [x,y,w,h], for circle pass [x,y,r]; other array lengths are ignored
+    :param new_image: Whether to return a new image
+    :param color: Color
+    :return: New image
     """
     to_paint = image.copy() if new_image else image
     if not type(pos) is np.ndarray:
@@ -181,14 +175,13 @@ def match_template(source: MatLike, template: MatLike, threshold,
                    mask: np.ndarray | None = None, only_best: bool = True,
                    ignore_inf: bool = False) -> MatchResultList:
     """
-    在原图中匹配模板 注意无法从负偏移量开始匹配 即需要保证目标模板不会在原图边缘位置导致匹配不到
-    :param source: 原图
-    :param template: 模板
-    :param threshold: 阈值
-    :param mask: 掩码
-    :param only_best: 只返回最好的结果
-    :param ignore_inf: 是否忽略无限大的结果
-    :return: 所有匹配结果
+    :param source: 
+    :param template: 
+    :param threshold: 
+    :param mask: 
+    :param only_best: 
+    :param ignore_inf: 
+    :return:
     """
     tx, ty = template.shape[1], template.shape[0]
     # See code.
@@ -213,11 +206,11 @@ def match_template(source: MatLike, template: MatLike, threshold,
 
 def concat_vertically(img: MatLike, next_img: MatLike, decision_height: int = 150):
     """
-    垂直拼接图片。
-    假设两张图片是通过垂直滚动得到的，即宽度一样，部分内容重叠
-    :param img: 图
-    :param next_img: 下一张图
-    :param decision_height: 用第二张图的多少高度来判断重叠部分
+    Concatenate images vertically.
+    Assumes two images are obtained by vertical scrolling, i.e., same width, partial overlap.
+    :param img: Image
+    :param next_img: Next image
+    :param decision_height: Height of the second image used to determine overlap
     :return:
     """
     # See code.
@@ -238,11 +231,11 @@ def concat_vertically(img: MatLike, next_img: MatLike, decision_height: int = 15
 
 def concat_horizontally(img: MatLike, next_img: MatLike, decision_width: int = 200):
     """
-    水平拼接图片。
-    假设两张图片是通过水平滚动得到的，即高度一样，部分内容重叠
-    :param img: 图
-    :param next_img: 下一张图
-    :param decision_width: 用第二张图的多少宽度来判断重叠部分
+    Concatenate images horizontally.
+    Assumes two images are obtained by horizontal scrolling, i.e., same height, partial overlap.
+    :param img: Image
+    :param next_img: Next image
+    :param decision_width: Width of the second image used to determine overlap
     :return:
     """
     # See code.
@@ -260,10 +253,10 @@ def concat_horizontally(img: MatLike, next_img: MatLike, decision_width: int = 2
 
 def concat_horizontally_2(img: MatLike, next_img: MatLike, decision_width: int = 200) -> MatLike:
     """
-    水平拼接图片。 两张图片可能高度有一点差异，宽度应该是一样的
-    :param img: 图
-    :param next_img: 下一张图
-    :param decision_width: 用第二张图的多少宽度来判断重叠部分
+    Concatenate images horizontally. The two images may have slightly different heights, but widths should be the same.
+    :param img: Image
+    :param next_img: Next image
+    :param decision_width: Width of the second image used to determine overlap
     :return:
     """
     if img.shape == next_img.shape:  # See code.
@@ -293,11 +286,10 @@ def concat_horizontally_2(img: MatLike, next_img: MatLike, decision_width: int =
 
 def is_same_image(i1: MatLike, i2: MatLike, threshold: float = 1) -> bool:
     """
-    简单使用均方差判断两图是否一致
-    :param i1: 图1
-    :param i2: 图2
-    :param threshold: 低于阈值认为是相等
-    :return: 是否同一张图
+    :param i1: 1
+    :param i2: 2
+    :param threshold: 
+    :return:
     """
     if i1.shape != i2.shape:
         return False
@@ -306,8 +298,8 @@ def is_same_image(i1: MatLike, i2: MatLike, threshold: float = 1) -> bool:
 
 def color_similarity_2d(image, color):
     """
-    PhotoShop 魔棒功能的容差是一样的，颜色差值 = abs(max(RGB差值)) + abs(min(RGB差值))
-    感谢 https://github.com/LmeSzinc/StarRailCopilot/wiki/MinimapTracking
+    Same tolerance as PhotoShop magic wand function, color difference = abs(max(RGB difference)) + abs(min(RGB difference))
+    Thanks to https://github.com/LmeSzinc/StarRailCopilot/wiki/MinimapTracking
     :param image:
     :param color:
     :return:
@@ -411,16 +403,15 @@ def feature_match_for_one(source_kp, source_desc, template_kp, template_desc,
                           source_mask: Optional[MatLike] = None,
                           knn_distance_percent: float = 0.7) -> Optional[MatchResult]:
     """
-    使用特征匹配找到一个匹配结果
-    :param source_kp: 源图关键点
-    :param source_desc: 源图描述子
-    :param template_kp: 目标关键点
-    :param template_desc: 目标描述子
-    :param template_width: 目标原宽度
-    :param template_height: 目标原高度
-    :param source_mask: 源图掩码
-    :param knn_distance_percent: 越小要求匹配程度越高
-    :return: 缩放后的位置和大小
+    :param source_kp: 
+    :param source_desc: 
+    :param template_kp: 
+    :param template_desc: 
+    :param template_width: 
+    :param template_height: 
+    :param source_mask: 
+    :param knn_distance_percent: 
+    :return:
     """
     if len(source_kp) == 0 or len(template_kp) == 0:
         return None
@@ -568,12 +559,11 @@ def connection_erase(
         connectivity: int = 8
 ) -> MatLike:
     """
-    通过连通性检测 消除一些噪点
-    :param mask: 黑白图 掩码图
-    :param threshold: 小于多少连通时 认为是噪点
-    :param erase_white: 是否清除白色
-    :param connectivity: 连通性检测方向 4 or 8
-    :return: 消除噪点后的图
+    :param mask:  
+    :param threshold:  
+    :param erase_white: 
+    :param connectivity:  4 or 8
+    :return:
     """
     to_check_connection = mask if erase_white else cv2.bitwise_not(mask)
     num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(to_check_connection, connectivity=connectivity)
@@ -591,11 +581,10 @@ def connection_erase(
 
 def crop_image(img, rect: Rect = None, copy: bool = False) -> Tuple[MatLike, Optional[Rect]]:
     """
-    裁剪图片 裁剪区域可能超出图片范围
-    :param img: 原图
-    :param rect: 裁剪区域 (x1, y1, x2, y2)
-    :param copy: 是否复制新图
-    :return: 裁剪后图片 和 实际的裁剪区域
+    :param img: 
+    :param rect:  (x1, y1, x2, y2)
+    :param copy: 
+    :return:
     """
     if rect is None:
         return (img.copy() if copy else img), None
@@ -618,18 +607,16 @@ def crop_image(img, rect: Rect = None, copy: bool = False) -> Tuple[MatLike, Opt
 
 def crop_image_only(img, rect: Rect = None, copy: bool = False) -> MatLike:
     """
-    裁剪图片 裁剪区域可能超出图片范围
-    :param img: 原图
-    :param rect: 裁剪区域 (x1, y1, x2, y2)
-    :param copy: 是否复制新图
-    :return: 只返回裁剪后图片
+    :param img: 
+    :param rect:  (x1, y1, x2, y2)
+    :param copy: 
+    :return:
     """
     return crop_image(img, rect=rect, copy=copy)[0]
 
 
 def dilate(img, k):
     """
-    膨胀一下 适合掩码图
     :param img:
     :param k:
     :return:
@@ -642,12 +629,11 @@ def dilate(img, k):
 
 def convert_to_standard(origin, mask, width: int = 51, height: int = 51, bg_color=None):
     """
-    转化成 目标尺寸并居中
     :param origin:
     :param mask:
-    :param width: 目标尺寸宽度
-    :param height: 目标尺寸高度
-    :param bg_color: 背景色
+    :param width: 
+    :param height: 
+    :param bg_color: 
     :return:
     """
     final_mask = np.zeros((height, width), dtype=np.uint8)
@@ -705,13 +691,12 @@ def convert_to_standard(origin, mask, width: int = 51, height: int = 51, bg_colo
 
 def source_overlap_template(source, template, x, y, copy_img: bool = False, template_mask: MatLike | None = None):
     """
-    在原图上覆盖模板图
-    :param source: 原图
-    :param template: 模板图 缩放后
-    :param x: 偏移量
-    :param y: 偏移量
-    :param copy_img: 是否复制新图片
-    :param template_mask: 模板图掩码
+    :param source: 
+    :param template:  
+    :param x: 
+    :param y: 
+    :param copy_img: 
+    :param template_mask: 
     :return:
     """
     to_overlap_source = source.copy() if copy_img else source
@@ -738,11 +723,10 @@ def source_overlap_template(source, template, x, y, copy_img: bool = False, temp
 
 def get_overlap_rect(source, template, x, y):
     """
-    根据模板图在原图上的偏移量 计算出覆盖区域
-    :param source: 原图
-    :param template: 模板图 缩放后
-    :param x: 偏移量
-    :param y: 偏移量
+    :param source: 
+    :param template:  
+    :param x: 
+    :param y: 
     :return:
     """
     # See code.
@@ -780,8 +764,7 @@ def get_overlap_rect(source, template, x, y):
 
 def get_four_corner(bw):
     """
-    获取四个方向最远的白色像素点的位置
-    :param bw: 黑白图
+    :param bw: 
     :return:
     """
     white = np.where(bw == 255)
@@ -796,11 +779,10 @@ def get_four_corner(bw):
 
 def scale_image(img: Optional[MatLike] = None, scale: Optional[float] = None, copy: bool = True) -> Optional[MatLike]:
     """
-    按比例缩放图片
-    :param img: 原图
-    :param scale: 缩放比例
-    :param copy: 是否复制新图
-    :return: 缩放后图片
+    :param img: 
+    :param scale: 
+    :param copy: 
+    :return:
     """
     if img is None:
         return None
@@ -812,7 +794,7 @@ def scale_image(img: Optional[MatLike] = None, scale: Optional[float] = None, co
 
 def to_base64(img: MatLike) -> str:
     """
-    将图片转化成base64编码展示
+    base64
     :param img:
     :return:
     """
@@ -824,9 +806,9 @@ def to_base64(img: MatLike) -> str:
 def get_white_part(img: MatLike,
                    noise_threshold: Optional[int] = None):
     """
-    获取白色的部分掩码
+    Get mask of white parts.
     :param img:
-    :param noise_threshold: 噪音阈值。传入时会消除小于多少
+    :param noise_threshold: Noise threshold. If provided, removes connected components smaller than this.
     :return:
     """
     return color_in_range(img, lower=[220, 220, 220], upper=[255, 255, 255],
@@ -836,9 +818,9 @@ def get_white_part(img: MatLike,
 def get_black_part(img: MatLike,
                    noise_threshold: Optional[int] = None):
     """
-    获取白色的部分掩码
+    Get mask of white parts.
     :param img:
-    :param noise_threshold: 噪音阈值。传入时会消除小于多少
+    :param noise_threshold: Noise threshold. If provided, removes connected components smaller than this.
     :return:
     """
     return color_in_range(img, lower=[0, 0, 0], upper=[50, 50, 50],
@@ -848,11 +830,11 @@ def get_black_part(img: MatLike,
 def color_in_range(img: MatLike, lower: List[int], upper: List[int],
                    noise_threshold: Optional[int] = None):
     """
-    获取颜色范围内的掩码
+    Get mask within color range.
     :param img:
-    :param lower: 颜色下限
-    :param upper: 颜色上限
-    :param noise_threshold: 噪音阈值。传入时会消除小于多少
+    :param lower: Lower color bound
+    :param upper: Upper color bound
+    :param noise_threshold: Noise threshold. If provided, removes connected components smaller than this.
     :return:
     """
     lower_color = np.array(lower, dtype=np.uint8)
@@ -872,17 +854,17 @@ def color_in_hsv_range(
         black_noise_threshold: Optional[int] = None,
 ) -> MatLike:
     """
-    获取HSV颜色范围内的掩码
+    Get mask within HSV color range.
 
     Args:
-        img: RGB图片
-        lower: HSV下限 (360, 100, 100)
-        upper: HSV上限 (360, 100, 100)
-        white_noise_threshold: 噪音阈值。传入时会消除连通量小于多少的白色块
-        black_noise_threshold: 噪音阈值。传入时会消除连通量小于多少的黑色块
+        img: RGB image
+        lower: HSV lower bound (360, 100, 100)
+        upper: HSV upper bound (360, 100, 100)
+        white_noise_threshold: Noise threshold. If provided, removes white components smaller than this.
+        black_noise_threshold: Noise threshold. If provided, removes black components smaller than this.
 
     Returns:
-        掩码
+        Mask
     """
     lower_range = np.array([
         math.floor(lower[0] / 2.0),
@@ -909,14 +891,14 @@ def find_character_avatars(img: MatLike, min_area: int = 800,
                           hsv_lower_bound: Tuple[int, int, int] = (0, 0, 0),
                           hsv_upper_bound: Tuple[int, int, int] = (10, 10, 255)) -> List[Tuple[int, int, int, int]]:
     """
-    在图像中查找角色头像的轮廓
-    使用HSV色彩空间过滤并通过连通区域检测找到头像位置
+    Find character avatar contours in the image.
+    Uses HSV color space filtering and connected component detection to locate avatars.
 
-    :param img: 输入图像 (RGB格式)
-    :param min_area: 最小有效区域面积，过滤小的噪点
-    :param hsv_lower_bound: HSV下界 (H, S, V)
-    :param hsv_upper_bound: HSV上界 (H, S, V)
-    :return: 角色头像边界框列表，每个元素为 (x, y, w, h)
+    :param img: Input image (RGB format)
+    :param min_area: Minimum valid area to filter small noise
+    :param hsv_lower_bound: HSV lower bound (H, S, V)
+    :param hsv_upper_bound: HSV upper bound (H, S, V)
+    :return: List of character avatar bounding boxes, each as (x, y, w, h)
     """
     # HSV
     hsv = cv2.cvtColor(img, cv2.COLOR_RGB2HSV)
@@ -943,15 +925,15 @@ def find_character_avatar_center_with_offset(img: MatLike, area_offset: Tuple[in
                                            hsv_lower_bound: Tuple[int, int, int] = (0, 0, 0),
                                            hsv_upper_bound: Tuple[int, int, int] = (10, 10, 255)) -> Optional[Tuple[int, int]]:
     """
-    查找第一个角色头像并返回带偏移的点击位置
+    Find the first character avatar and return the click position with offset.
 
-    :param img: 输入图像 (RGB格式)
-    :param area_offset: 区域偏移量 (x, y)，用于将相对坐标转换为绝对坐标
-    :param click_offset: 点击偏移量 (x, y)，相对于头像中心的偏移
-    :param min_area: 最小有效区域面积
-    :param hsv_lower_bound: HSV下界
-    :param hsv_upper_bound: HSV上界
-    :return: 点击位置 (x, y) 或 None
+    :param img: Input image (RGB format)
+    :param area_offset: Area offset (x, y) to convert relative coordinates to absolute
+    :param click_offset: Click offset (x, y) relative to avatar center
+    :param min_area: Minimum valid area
+    :param hsv_lower_bound: HSV lower bound
+    :param hsv_upper_bound: HSV upper bound
+    :return: Click position (x, y) or None
     """
     avatar_boxes = find_character_avatars(img, min_area, hsv_lower_bound, hsv_upper_bound)
 
@@ -977,15 +959,15 @@ def filter_by_color(
     hsv_diff: Optional[Union[List[int], Tuple[int, int, int], np.ndarray]] = None
 ) -> MatLike:
     """
-    根据指定的模式和颜色范围，对图像进行颜色过滤。
-    能正确处理HSV空间H通道的循环问题。
-    :param image:       待过滤的图像 (RGB格式)
-    :param mode:        颜色模式 'rgb' 或 'hsv'
-    :param lower_rgb:   RGB下限
-    :param upper_rgb:   RGB上限
-    :param hsv_color:   HSV基准颜色
-    :param hsv_diff:    HSV颜色容差
-    :return:            二值化的 mask 图像。白色为符合条件，黑色为不符合。
+    Filter image by color based on specified mode and color range.
+    Correctly handles the circular nature of the H channel in HSV space.
+    :param image: Image to filter (RGB format)
+    :param mode: Color mode 'rgb' or 'hsv'
+    :param lower_rgb: RGB lower bound
+    :param upper_rgb: RGB upper bound
+    :param hsv_color: HSV base color
+    :param hsv_diff: HSV color tolerance
+    :return: Binary mask image. White for matching, black for not matching.
     """
     if mode == 'hsv':
         if hsv_color is None or hsv_diff is None:
@@ -1049,13 +1031,13 @@ def filter_by_color(
 
 def get_hsv_range_in_rect(image: MatLike, left: int, top: int, right: int, bottom: int) -> dict:
     """
-    获取矩形区域内所有像素的HSV范围
-    :param image: RGB格式的图像
-    :param left: 矩形左边界
-    :param top: 矩形上边界
-    :param right: 矩形右边界
-    :param bottom: 矩形下边界
-    :return: 包含HSV中心值、差值和范围的字典
+    Get HSV range of all pixels in a rectangular region.
+    :param image: Image in RGB format
+    :param left: Left bound of rectangle
+    :param top: Top bound of rectangle
+    :param right: Right bound of rectangle
+    :param bottom: Bottom bound of rectangle
+    :return: Dictionary containing HSV center values, differences, and ranges
     """
     if image is None or image.size == 0:
         return None
@@ -1115,10 +1097,10 @@ def get_hsv_range_in_rect(image: MatLike, left: int, top: int, right: int, botto
 
 def get_hsv_range_in_contour(image: MatLike, contour: np.ndarray) -> dict:
     """
-    获取轮廓区域内所有像素的HSV范围
-    :param image: RGB格式的图像
-    :param contour: 轮廓点集
-    :return: 包含HSV中心值、差值和范围的字典
+    Get HSV range of all pixels in a contour region.
+    :param image: Image in RGB format
+    :param contour: Contour point set
+    :return: Dictionary containing HSV center values, differences, and ranges
     """
     if image is None or image.size == 0 or contour is None or len(contour) == 0:
         return None
@@ -1180,12 +1162,12 @@ def get_hsv_range_in_contour(image: MatLike, contour: np.ndarray) -> dict:
 
 def to_binary(img: MatLike, threshold: int = 127) -> MatLike:
     """
-    将图像转换为二值化图像
+    Convert image to binary image.
     Args:
-        img: 输入图像（可以是彩色或灰度图像）
-        threshold: 二值化阈值，默认为127
+        img: Input image (can be color or grayscale)
+        threshold: Binarization threshold, default 127
     Returns:
-        二值化图像（单通道，只有0和255两个值）
+        Binary image (single channel, values 0 and 255 only)
     """
     if len(img.shape) == 3:  # See code.
         gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
@@ -1197,19 +1179,19 @@ def to_binary(img: MatLike, threshold: int = 127) -> MatLike:
 
 def is_colorful(img: MatLike, saturation_threshold: int = 30, color_ratio_threshold: float = 0.1) -> bool:
     """
-    判断图像是否为彩色（不是灰度）
+    Determine if an image is colorful (not grayscale).
 
-    彩色图像的判断依据：
-    1. 饱和度：HSV空间中的S通道平均值高于阈值
-    2. 颜色占比：具有明显饱和度的像素占比高于阈值
+    Criteria for colorful image:
+    1. Saturation: Average S channel value in HSV space above threshold
+    2. Color ratio: Proportion of pixels with significant saturation above threshold
 
     Args:
-        img: 输入图像（RGB格式）
-        saturation_threshold: 饱和度阈值，低于此值认为是不饱和的（灰度）。默认30
-        color_ratio_threshold: 彩色像素占比阈值。默认0.1（10%）
+        img: Input image (RGB format)
+        saturation_threshold: Saturation threshold, below which is considered unsaturated (grayscale). Default 30
+        color_ratio_threshold: Color pixel ratio threshold. Default 0.1 (10%)
 
     Returns:
-        bool: True 表示是彩色的，False 表示接近灰度
+        bool: True if colorful, False if near grayscale
     """
     if img is None or img.size == 0:
         return False
@@ -1241,23 +1223,23 @@ def is_colorful(img: MatLike, saturation_threshold: int = 30, color_ratio_thresh
 def is_in_gray_mask(img: MatLike, rect: Rect | None = None, threshold: int = 55, rgb_diff_threshold: int = 20,
                     percent_rate: float = 0.9) -> bool:
     """
-    判断图像是否接近灰色遮罩下的区域, 可用于判断游戏下方的对话框遮罩
-    性能比 is_colorful 稍慢, 但是几乎能准确识别所有对话框
+    Determine if an image is near a gray mask overlay, useful for detecting dialog overlays at the bottom of a game.
+    Slightly slower than is_colorful, but can recognize almost all dialogs accurately.
 
-    判断依据：
-    1.  统计 (RGB都<threshold) OR (RGB都>255-threshold) 的像素占比
-        在游戏下方的对话框中, 应该是只有文字边缘像素颜色值会不在50以下
-    2.  统计RGB之差小于 rgb_diff_threshold 的像素占比, 以判断是否为灰度像素 (文字周围一圈在图片压缩之后是灰色的)
+    Criteria:
+    1. Count pixels where (all RGB < threshold) OR (all RGB > 255 - threshold)
+       In game dialogs below, only text edge pixels have color values not below 50
+    2. Count pixels where RGB differences are less than rgb_diff_threshold, to determine grayscale pixels (text surroundings become gray after image compression)
 
     Args:
-        img: 输入图像（RGB格式）
-        rect: 先裁切
-        threshold: 颜色阈值，RGB都低于此或者都高于(255-此)认为接近黑白
-        rgb_diff_threshold: 颜色阈值，RGB只差小于此则认为像素块为灰色
-        percent_rate: 满足条件的点的占比阈值
+        img: Input image (RGB format)
+        rect: Crop area first
+        threshold: Color threshold, if all RGB below or all above (255-this), considered near black/white
+        rgb_diff_threshold: Color threshold, if max difference between RGB channels is less, considered grayscale
+        percent_rate: Percentage threshold for satisfying pixels
 
     Returns:
-        bool: True 表示接近灰色遮罩下的区域，False 表示是彩色的
+        bool: True if near gray mask overlay, False if colorful
     """
     if img is None or img.size == 0:
         return False

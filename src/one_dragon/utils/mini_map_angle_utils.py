@@ -12,27 +12,27 @@ def generate_polar_remap_maps(
         angle_resolution: int = 360,
 ):
     """
-    生成坐标映射表，用于将圆形区域“展开”成一个矩形（极坐标视图）。
+    Generate coordinate mapping tables to "unfold" a circular area into a rectangle (polar view).
 
-    工作原理:
-    想象一下将一个圆形的纸片从中心沿着一条半径剪开，然后将其完全展开成一个矩形。
-    这个函数就是为这个过程生成所需的“操作指南”。
-    它会创建两个映射表（mx, my），`cv2.remap` 函数会依据这两个表，将原始圆形图像上的像素点一一对应到新的矩形图像上。
+    How it works:
+    Imagine cutting a circular piece of paper from the center along a radius and then completely unfolding it into a rectangle.
+    This function generates the necessary "operation guide" for this process.
+    It creates two mapping tables (mx, my), which `cv2.remap` uses to map pixels from the original circular image to the new rectangular image one-to-one.
 
-    在新生成的矩形图像中：
-    - 横轴 (x) 代表角度 (0° 到 360°)。
-    - 纵轴 (y) 代表半径 (从圆心到边缘)。
+    In the new rectangular image:
+    - The horizontal axis (x) represents the angle (0° to 360°).
+    - The vertical axis (y) represents the radius (from center to edge).
 
-    坐标系约定:
-    - 0度角位于正右方。
-    - 角度沿逆时针方向增加。
+    Coordinate system convention:
+    - The 0° angle is at the rightmost direction.
+    - Angles increase counterclockwise.
 
     Args:
-        d: 原始正方形图像的边长。
-        angle_resolution: 角度映射到横坐标的长度
+        d: Side length of the original square image.
+        angle_resolution: Length along the horizontal axis to which the angle is mapped.
 
     Returns:
-        mx, my: 用于 cv2.remap 的x, y坐标映射表。
+        mx, my: x, y coordinate mapping tables for cv2.remap.
     """
     # 。
     # i () , j () 。
@@ -61,26 +61,23 @@ def create_angular_histogram_from_peaks(
     angular_resolution: int,
 ) -> np.ndarray:
     """
-    从一个梯度信号中查找峰值，并将其投影到一维角度直方图上。
+    Find peaks from a gradient signal and project them onto a one-dimensional angular histogram.
 
-    这个函数的核心作用是，将一个（可能来自二维图像的）分散的峰值信号，
-    通过类似“投票”的方式，统计并转换成一个一维的角度“置信度”数组。
+    The core function of this method is to take a scattered peak signal (possibly from a 2D image) and,
+    through a "voting" mechanism, count and convert it into a one-dimensional angle "confidence" array.
 
-    工作流程:
-    1.  **查找峰值 (find_peaks)**: 在输入的一维梯度信号 `gradient_signal` 上找到
-        所有符合 `peak_params` 条件的峰值点，并获取它们的索引。
-    2.  **角度投影 (modulo %)**: 将每个峰值点的索引，通过对总角度分辨率
-        `angular_resolution` 取模，计算出它对应的“角度”位置。
-        如果原始信号来自一个被压平的2D图像，这一步等同于获取其原始的列号。
-    3.  **统计票数 (bincount)**: `np.bincount` 负责统计每个“角度”位置上总共出现了
-        多少个峰值点，最终生成一个代表“角度置信度”的一维直方图。
+    Workflow:
+    1.  **find_peaks**: Find all peak points in the input 1D gradient signal `gradient_signal` that meet the `peak_params` conditions, and obtain their indices.
+    2.  **Angle projection (modulo %)**: For each peak index, compute its corresponding "angle" position by taking the modulo with the total angular resolution `angular_resolution`.
+        If the original signal comes from a flattened 2D image, this step effectively obtains its original column number.
+    3.  **Vote counting (bincount)**: `np.bincount` counts the total number of peak points at each "angle" position, ultimately generating a one-dimensional histogram representing "angle confidence".
 
     Args:
-        gradient_signal (np.ndarray): 输入的一维梯度信号 (通常是`gradient.ravel()`)。
-        angular_resolution (int): 角度的总分辨率，即代表360度的像素总数。
+        gradient_signal (np.ndarray): Input 1D gradient signal (usually `gradient.ravel()`).
+        angular_resolution (int): Total angular resolution, i.e., the total number of pixels representing 360 degrees.
 
     Returns:
-        np.ndarray: 一个一维数组，其索引代表角度，值代表该角度上检测到的峰值数量。
+        np.ndarray: A one-dimensional array whose index represents the angle and whose value represents the number of peaks detected at that angle.
     """
     # 1.
     # `signal.find_peaks` ，
@@ -102,14 +99,14 @@ def create_angular_histogram_from_peaks(
 
 def peak_confidence(arr: np.ndarray) -> float:
     """
-    评估最高峰的置信度，用于判断角度检测的可靠性
-    通过比较最高峰和第二高峰的差异来评估检测结果的可信度
+    Evaluate the confidence of the highest peak to judge the reliability of angle detection.
+    The reliability is assessed by comparing the difference between the highest peak and the second highest peak.
 
     Args:
-        arr (np.ndarray): 一维数组，通常是角度响应强度数组
+        arr (np.ndarray): One-dimensional array, typically the angle response intensity array.
 
     Returns:
-        float: 置信度值，范围0-1，越接近1表示检测越可靠
+        float: Confidence value, range 0-1. Closer to 1 indicates more reliable detection.
     """
     length = len(arr)  # See code.
 
@@ -150,14 +147,14 @@ def peak_confidence(arr: np.ndarray) -> float:
 
 def convolve(arr: np.ndarray, kernel: int = 3) -> np.ndarray:
     """
-    使用 SciPy 高效实现带三角核的周期性卷积，用于平滑数组。
+    Efficiently implement periodic convolution with a triangular kernel using SciPy to smooth an array.
 
     Args:
-        arr (np.ndarray): 输入的一维数组。
-        kernel (int): 决定三角核宽度和锐度的参数。核的总宽度为 2*kernel - 1。
+        arr (np.ndarray): Input one-dimensional array.
+        kernel (int): Parameter determining the width and sharpness of the triangular kernel. Total kernel width is 2*kernel - 1.
 
     Returns:
-        np.ndarray: 卷积后的平滑数组。
+        np.ndarray: Smoothed array after convolution.
     """
     # 1.  (Triangular Kernel)
     # -kernel+1  kernel-1， 2*kernel - 1
@@ -173,7 +170,7 @@ def convolve(arr: np.ndarray, kernel: int = 3) -> np.ndarray:
 
 
 def normalize_angle(angle: float) -> float:
-    """将角度标准化到[0, 360)范围"""
+    """[0, 360)"""
     while angle >= 360:
         angle -= 360
     while angle < 0:
@@ -189,40 +186,40 @@ def calculate(
         debug_steps: bool = False,
 ) -> tuple[float, dict]:
     """
-    计算小地图上角色的朝向角度，使用标准极坐标系：正右方为0度，逆时针方向增加
-    需要小地图上有一个扇形的视野区域，返回的是右边界的角度
+    Calculate the character's facing angle on the minimap using the standard polar coordinate system: 0° is to the right, increasing counterclockwise.
+    Requires a fan-shaped field-of-view region on the minimap. Returns the angle of the right boundary.
 
-    算法原理：
-    1. 小地图中心有一个扇形视野区域，表示角色的朝向
-    2. 通过图像处理提取这个扇形的边界
-    3. 将圆形坐标转换为矩形坐标，便于处理
-    4. 使用梯度检测找到扇形的左右边界
-    5. 通过卷积和峰值检测确定最终角度
+    Algorithm principle:
+    1. There is a fan-shaped field-of-view region at the center of the minimap, indicating the character's facing direction.
+    2. Extract the boundary of this fan shape through image processing.
+    3. Convert circular coordinates to rectangular coordinates for easier processing.
+    4. Use gradient detection to find the left and right boundaries of the fan.
+    5. Determine the final angle through convolution and peak detection.
 
     Args:
-        view_mask: 小地图图像，处理为视野遮罩的mask，应为正方形
-        scale: 图像的缩放因子，放大可用于提高检测精度
-        angle_resolution: 角度分辨率，中心圆形展开时的宽度，值越小计算越快，误差大
-        radius_range: 计算采用的半径范围，避免中心点和边缘的干扰
-        view_angle: 视野角度 即扇形的角度 通常是90度
-        debug_steps: 是否保存调试步骤结果
+        view_mask: Minimap image processed as a view mask, should be square.
+        scale: Image scaling factor. Enlarging can improve detection accuracy.
+        angle_resolution: Angular resolution, width when unfolding the central circle. Smaller values yield faster computation but larger errors.
+        radius_range: Radius range used for calculation to avoid interference from the center point and edges.
+        view_angle: Field-of-view angle, i.e., the fan angle, typically 90 degrees.
+        debug_steps: Whether to save debug step results.
 
     Returns:
-        tuple: (角度, 步骤结果字典)
-            - 角度: float, 角色朝向角度（度），标准极坐标系：0度为正右方向，逆时针增加
-            - 步骤结果字典: dict, 包含每个处理步骤的中间结果
-                - 'original': 原始小地图图像
-                - 'yuv_v_channel': YUV色彩空间的V通道
-                - 'inverted': 反转亮度后的图像
-                - 'polar_transform': 极坐标变换后的图像
-                - 'gradient': 梯度检测结果
-                - 'left_boundary': 左边界检测结果
-                - 'right_boundary': 右边界检测结果
-                - 'convolution_results': 卷积匹配结果
-                - 'final_result': 最终响应结果
-                - 'confidence': 检测置信度
-                - 'view_angle': 检测到的角度
-                - 'max_index': 最大响应位置索引
+        tuple: (angle, step_results dictionary)
+            - angle: float, character's facing angle (degrees) in standard polar coordinate system: 0° is to the right, increasing counterclockwise.
+            - step_results dictionary: dict containing intermediate results of each processing step.
+                - 'original': Original minimap image.
+                - 'yuv_v_channel': V channel of YUV color space.
+                - 'inverted': Image after inverting brightness.
+                - 'polar_transform': Image after polar transformation.
+                - 'gradient': Gradient detection result.
+                - 'left_boundary': Left boundary detection result.
+                - 'right_boundary': Right boundary detection result.
+                - 'convolution_results': Convolution matching results.
+                - 'final_result': Final response result.
+                - 'confidence': Detection confidence.
+                - 'view_angle': Detected angle.
+                - 'max_index': Index of maximum response position.
     """
     d = view_mask.shape[0]  # See code.
 
@@ -336,44 +333,44 @@ def calculate_sector_angle(
         debug_steps: bool = False,
 ) -> tuple[float, dict]:
     """
-    自动计算小地图上扇形视野的角度，使用与calculate相同的算法
+    Automatically calculate the fan-shaped field-of-view angle on the minimap using the same algorithm as `calculate`.
 
-    这个方法不需要预设视野角度，而是通过分析梯度边界来自动检测扇形的实际角度。
-    适用于未知视野角度的游戏或需要动态检测扇形大小的场景。
+    This method does not require a preset view angle; instead, it automatically detects the actual fan angle by analyzing gradient boundaries.
+    Suitable for games with unknown view angles or scenarios requiring dynamic detection of the fan size.
 
-    算法原理：
-    1. 使用与calculate相同的图像预处理和极坐标变换
-    2. 通过梯度检测找到扇形的左右边界
-    3. 分别找到左右边界的最强响应位置
-    4. 计算两个边界之间的角度差作为扇形角度
-    5. 处理跨越0°/360°的特殊情况
+    Algorithm principle:
+    1. Uses the same image preprocessing and polar transformation as `calculate`.
+    2. Finds the left and right boundaries of the fan through gradient detection.
+    3. Finds the strongest response position for the left and right boundaries separately.
+    4. Calculates the angular difference between the two boundaries as the fan angle.
+    5. Handles the special case of crossing 0°/360°.
 
     Args:
-        view_mask: 小地图图像，应为正方形
-        scale: 图像的缩放因子，放大可用于提高检测精度
-        angle_resolution: 角度分辨率，中心圆形展开时的宽度，值越小计算越快，误差大
-        radius_range: 计算采用的半径范围，避免中心点和边缘的干扰
-        debug_steps: 是否保存调试步骤结果
+        view_mask: Minimap image, should be square.
+        scale: Image scaling factor. Enlarging can improve detection accuracy.
+        angle_resolution: Angular resolution, width when unfolding the central circle. Smaller values yield faster computation but larger errors.
+        radius_range: Radius range used for calculation to avoid interference from the center point and edges.
+        debug_steps: Whether to save debug step results.
 
     Returns:
-        tuple: (扇形角度, 步骤结果字典)
-            - 扇形角度: float, 检测到的扇形角度（度）
-            - 步骤结果字典: dict, 包含每个处理步骤的中间结果
-                - 'original': 原始小地图图像
-                - 'yuv_v_channel': YUV色彩空间的V通道
-                - 'inverted': 反转亮度后的图像
-                - 'polar_transform': 极坐标变换后的图像
-                - 'gradient': 梯度检测结果
-                - 'left_boundary': 左边界检测结果
-                - 'right_boundary': 右边界检测结果
-                - 'left_boundary_smoothed': 平滑后的左边界
-                - 'right_boundary_smoothed': 平滑后的右边界
-                - 'left_angle': 左边界角度
-                - 'right_angle': 右边界角度
-                - 'sector_angle': 扇形角度
-                - 'confidence': 检测置信度
-                - 'left_max_index': 左边界最大响应索引
-                - 'right_max_index': 右边界最大响应索引
+        tuple: (fan_angle, step_results dictionary)
+            - fan_angle: float, detected fan angle (degrees).
+            - step_results dictionary: dict containing intermediate results of each processing step.
+                - 'original': Original minimap image.
+                - 'yuv_v_channel': V channel of YUV color space.
+                - 'inverted': Image after inverting brightness.
+                - 'polar_transform': Image after polar transformation.
+                - 'gradient': Gradient detection result.
+                - 'left_boundary': Left boundary detection result.
+                - 'right_boundary': Right boundary detection result.
+                - 'left_boundary_smoothed': Smoothed left boundary.
+                - 'right_boundary_smoothed': Smoothed right boundary.
+                - 'left_angle': Left boundary angle.
+                - 'right_angle': Right boundary angle.
+                - 'sector_angle': Fan angle.
+                - 'confidence': Detection confidence.
+                - 'left_max_index': Index of maximum response on left boundary.
+                - 'right_max_index': Index of maximum response on right boundary.
     """
     d = view_mask.shape[0]  # See code.
 

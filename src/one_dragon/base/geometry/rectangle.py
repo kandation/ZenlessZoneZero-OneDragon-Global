@@ -7,11 +7,10 @@ class Rect:
 
     def __init__(self, x1: Union[int, float], y1: Union[int, float], x2: Union[int, float], y2: Union[int, float]):
         """
-        一个矩形 坐标会转化成整数
-        :param x1: 左上角 横坐标
-        :param y1: 左上角 纵坐标
-        :param x2: 右下角 横坐标
-        :param y2: 右下角 纵坐标
+        :param x1:  
+        :param y1:  
+        :param x2:  
+        :param y2:
         """
 
         self.x1: int = int(x1)
@@ -52,7 +51,7 @@ class Rect:
     def area(self) -> float:
         """
         Returns:
-            area: 面积
+            area:
         """
         return self.height * self.width
 

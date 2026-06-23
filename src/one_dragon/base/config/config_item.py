@@ -8,9 +8,8 @@ class ConfigItem:
 
     def __init__(self, label: str, value: Any = None, desc: Optional[str] = None):
         """
-        选项值
-        :param label: 显示文本
-        :param value: 真实值
+        :param label: 
+        :param value:
         """
         self.label: str = label  # See code.
         self.value: Any = label if value is None else value  # See code.
@@ -18,7 +17,7 @@ class ConfigItem:
 
     @property
     def ui_text(self) -> str:
-        """显示的文本"""
+        """Displayed text"""
         return gt(self.label)
 
     @property
@@ -29,9 +28,8 @@ class ConfigItem:
 
 def get_config_item_from_enum(enum: Iterable[Enum], value: Any) -> Optional[ConfigItem]:
     """
-    从一个配置枚举中 获取目标配置
-    :param enum: 枚举
-    :param value: 配置值
+    :param enum: 
+    :param value: 
     :return:
     """
     for item in enum:

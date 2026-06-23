@@ -18,7 +18,7 @@ from one_dragon.i18n import Lng
 
 
 class ImageMattingInterface(VerticalScrollInterface):
-    """图像扣图界面"""
+    """Image matting interface"""
     
     # See code.
     last_save_directory = ""
@@ -42,12 +42,13 @@ class ImageMattingInterface(VerticalScrollInterface):
         self.selected_region_image: Optional[np.ndarray] = None  # See code.
 
     def get_content_widget(self) -> QWidget:
-        """获取主要内容组件。
+        """
+        Get main content widget.
 
-        创建并返回包含控制面板和图像显示面板的主要界面组件。
+        Create and return the main interface component with control panel and image display panel.
 
         Returns:
-            QWidget: 配置好的主要内容组件
+            QWidget: Configured main content widget.
         """
         # ，
         main_widget = QWidget()
@@ -62,12 +63,13 @@ class ImageMattingInterface(VerticalScrollInterface):
         return main_widget
 
     def _init_control_panel(self) -> QWidget:
-        """初始化控制面板。
+        """
+        Initialize control panel.
 
-        创建包含所有控制组件的面板，包括图像加载、颜色过滤、保存等。
+        Create a panel with all control components, including image loading, color filtering, saving, etc.
 
         Returns:
-            QWidget: 配置好的控制面板组件
+            QWidget: Configured control panel widget.
         """
         control_widget = QWidget()
         control_layout = QVBoxLayout(control_widget)
@@ -158,7 +160,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         self.save_mask_btn.clicked.connect(self._save_mask)
         self.save_mask_btn.setEnabled(False)
 
-        self.clear_btn = PushButton(text='清空图像')
+        self.clear_btn = PushButton(text=gt('Clear Image'))
         self.clear_btn.clicked.connect(self._clear_images)
 
         save_card = MultiPushSettingCard(
@@ -172,12 +174,13 @@ class ImageMattingInterface(VerticalScrollInterface):
         return control_widget
 
     def _init_original_image_display_panel(self) -> QWidget:
-        """初始化原始图像显示面板。
+        """
+        Initialize original image display panel.
 
-        创建用于显示原始图像和选中区域的面板。
+        Create a panel for displaying the original image and selected region.
 
         Returns:
-            QWidget: 配置好的原始图像显示面板
+            QWidget: Configured original image display panel.
         """
         display_widget = QWidget()
         display_layout = QVBoxLayout(display_widget)
@@ -193,12 +196,13 @@ class ImageMattingInterface(VerticalScrollInterface):
         return display_widget
 
     def _init_processed_image_display_panel(self) -> QWidget:
-        """初始化处理后图像显示面板。
+        """
+        Initialize processed image display panel.
 
-        创建用于显示处理后图像的面板。
+        Create a panel for displaying the processed image.
 
         Returns:
-            QWidget: 配置好的处理后图像显示面板
+            QWidget: Configured processed image display panel.
         """
         display_widget = QWidget()
         display_layout = QVBoxLayout(display_widget)
@@ -212,7 +216,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         return display_widget
 
     def _load_image(self):
-        """加载图片"""
+        """Load image"""
         file_path, _ = QFileDialog.getOpenFileName(
             self, 
             gt(Lng.UI_K_86EBF9A041),
@@ -241,15 +245,16 @@ class ImageMattingInterface(VerticalScrollInterface):
                 QMessageBox.warning(self, '错误', f'加载图片失败: {str(e)}')
 
     def _ensure_rgb_format(self, image: np.ndarray) -> np.ndarray:
-        """确保图像是RGB格式。
+        """
+        Ensure the image is in RGB format.
 
-        将输入图像转换为RGB格式，支持灰度图和其他格式的自动转换。
+        Convert input image to RGB, supports automatic conversion from grayscale and other formats.
 
         Args:
-            image: 输入图像数组
+            image: Input image array.
 
         Returns:
-            np.ndarray: RGB格式的图像数组，如果输入为None则返回None
+            np.ndarray: RGB image array, or None if input is None.
         """
         if image is None:
             return None
@@ -265,7 +270,7 @@ class ImageMattingInterface(VerticalScrollInterface):
             return image
 
     def _on_area_selected(self, x: int, y: int, width: int, height: int):
-        """区域选择回调"""
+        """Area selection callback"""
         self.selected_region = (x, y, width, height)
         self._update_button_states()
         self._reset_processing_state()
@@ -277,7 +282,7 @@ class ImageMattingInterface(VerticalScrollInterface):
             self.processed_image_viewer.set_image(selected_area)
 
     def _apply_color_filter(self):
-        """应用颜色过滤"""
+        """Apply color filter"""
         if self.original_image is None or self.selected_region is None:
             QMessageBox.warning(self, '错误', '请先加载图片并选择区域')
             return
@@ -327,7 +332,7 @@ class ImageMattingInterface(VerticalScrollInterface):
             QMessageBox.critical(self, '错误', f'颜色过滤失败: {str(e)}')
 
     def _parse_rgb_input(self, text: str) -> Optional[Tuple[int, int, int]]:
-        """解析RGB输入"""
+        """RGB"""
         try:
             parts = text.strip().split(',')
             if len(parts) != 3:
@@ -345,7 +350,7 @@ class ImageMattingInterface(VerticalScrollInterface):
             return None
 
     def _auto_crop_to_valid_area(self):
-        """自动裁剪到有效区域"""
+        """Automatically crop to valid area"""
         if self.mask_image is None:
             return
         
@@ -363,13 +368,13 @@ class ImageMattingInterface(VerticalScrollInterface):
         self.mask_image = self.mask_image[y_min:y_max+1, x_min:x_max+1]
 
     def _display_result(self):
-        """显示处理结果"""
+        """Display processing result"""
         if self.result_image is not None:
             # See code.
             self.processed_image_viewer.set_image(self.result_image)
 
     def _save_result(self):
-        """保存扣图结果"""
+        """Save matting result"""
         if self.result_image is None:
             return
         
@@ -397,7 +402,7 @@ class ImageMattingInterface(VerticalScrollInterface):
                 QMessageBox.critical(self, '错误', f'保存失败: {str(e)}')
 
     def _save_mask(self):
-        """保存掩码图"""
+        """Save mask image"""
         if self.mask_image is None:
             return
         
@@ -423,7 +428,7 @@ class ImageMattingInterface(VerticalScrollInterface):
                 QMessageBox.critical(self, '错误', f'保存失败: {str(e)}')
 
     def _clear_images(self):
-        """清空所有图像"""
+        """Clear all images"""
         self.original_image = None
         self.selected_region = None
         self.mask_image = None
@@ -439,13 +444,13 @@ class ImageMattingInterface(VerticalScrollInterface):
         self._update_button_states()
 
     def _reset_processing_state(self):
-        """重置处理状态"""
+        """Reset processing state"""
         self.mask_image = None
         self.result_image = None
         self.selected_region_image = None
 
     def _update_button_states(self):
-        """更新按钮状态"""
+        """Update button states"""
         has_image = self.original_image is not None
         has_region = self.selected_region is not None
         has_result = self.result_image is not None

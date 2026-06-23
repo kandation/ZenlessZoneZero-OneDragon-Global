@@ -1,3 +1,4 @@
+from one_dragon.utils.i18_utils import gt
 """
 Synology Chat 推送渠道
 
@@ -16,17 +17,17 @@ from one_dragon.utils.log_utils import log
 
 
 class SynologyChat(PushChannel):
-    """Synology Chat 推送渠道实现类"""
+    """Synology Chat"""
 
     def __init__(self) -> None:
-        """初始化 Synology Chat 推送渠道配置"""
+        """Synology Chat"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="URL",
                 title="URL",
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 Synology Chat 的 URL",
+                placeholder=gt('Enter Synology Chat URL'),
                 required=True
             ),
             PushChannelConfigField(
@@ -34,7 +35,7 @@ class SynologyChat(PushChannel):
                 title="Token",
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 Synology Chat 的 Token",
+                placeholder=gt('Enter Synology Chat token'),
                 required=True
             )
         ]
@@ -55,17 +56,17 @@ class SynologyChat(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 Synology Chat
+        Push message to Synology Chat
 
         Args:
-            config: 配置字典，包含 URL、TOKEN
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（暂不支持）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing URL, TOKEN
+            title: Message title
+            content: Message content
+            image: Image data (not supported yet)
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status, error message
         """
         try:
             url = config.get('URL', '')
@@ -98,13 +99,13 @@ class SynologyChat(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 Synology Chat 配置
+        Validate Synology Chat configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation passed, error message
         """
         url = config.get('URL', '')
         token = config.get('TOKEN', '')

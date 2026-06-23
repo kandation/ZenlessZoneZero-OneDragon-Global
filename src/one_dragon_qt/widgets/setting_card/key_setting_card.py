@@ -22,7 +22,6 @@ class KeyEventWorker(QObject):
 
     def on_key_press(self, key: str) -> None:
         """
-        按键后触发 发送信号
         :param key:
         :return:
         """
@@ -70,7 +69,7 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
 
     def _on_btn_clicked(self) -> None:
         """
-        点击按钮后 开始监听按键事件
+        After clicking the button, start listening for key events
         :return:
         """
         if self.button_listener is None:
@@ -85,7 +84,6 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
 
     def _on_key_press(self, key):
         """
-        按键时触发
         :param key:
         :return:
         """
@@ -104,17 +102,15 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
 
     def setContent(self, content: str) -> None:
         """
-        更新左侧详细文本
-        :param content: 文本 中文
+        :param content:  
         :return:
         """
         SettingCard.setContent(self, gt(content))
 
     def setValue(self, value: str, emit_signal: bool = True) -> None:
         """
-        设置值
         :param value:
-        :param emit_signal: 是否发送信号
+        :param emit_signal: 
         :return:
         """
         self.value = value
@@ -124,7 +120,7 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
 
     def _stop_listener(self) -> None:
         """
-        停止键盘鼠标的监听
+        Stop keyboard and mouse listening
         :return:
         """
         if self.button_listener is not None:

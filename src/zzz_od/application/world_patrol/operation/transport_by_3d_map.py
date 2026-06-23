@@ -30,7 +30,7 @@ class TransportBy3dMap(ZOperation):
             tp_name: str,
     ):
         """
-        使用3D地图 传送指定的传送点
+        Use 3D map to teleport to specified teleport point.
         """
         ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_TELEPORT))
 
@@ -167,7 +167,7 @@ class TransportBy3dMap(ZOperation):
     @operation_node(Lng.OP_K_2E5E8BB0CB)
     def init_tp_search(self) -> OperationRoundResult:
         """
-        初始化传送点搜索：获取目标传送点信息和搜索参数
+        Initialize teleport point search: get target teleport point info and search parameters.
         """
         # See code.
         large_map = self.ctx.world_patrol_service.get_large_map_by_area_full_id(self.target_area.full_id)
@@ -195,13 +195,13 @@ class TransportBy3dMap(ZOperation):
     @operation_node(Lng.OP_K_DB2CEE37EA, node_max_retry_times=8)
     def search_tp_icon_loop(self) -> OperationRoundResult:
         """
-        传送点搜索主循环：
-        原子化交互与导航策略：
-        1. 侦察 - 寻找当前画面内所有可见的传送点图标
-        2. 决策点 - 根据画面内是否有图标选择行动
-        3. 交互与识别 - 点击一个图标并识别其名称
-        4. 导航计算 - 匹配检查或计算精确拖动方向
-        5. 执行与循环 - 执行精确拖动操作并重新开始流程
+        Teleport point search main loop:
+Atomic interaction and navigation strategy:
+1. Recon - Find all visible teleport point icons in current screen.
+2. Decision point - Choose action based on whether icons are present in screen.
+3. Interaction and recognition - Click an icon and recognize its name.
+4. Navigation calculation - Match check or calculate precise drag direction.
+5. Execution and loop - Execute precise drag operation and restart process.
         """
         # 1:  -
         part = cv2_utils.crop_image_only(self.last_screenshot, self.map_area.rect)
@@ -322,7 +322,7 @@ class TransportBy3dMap(ZOperation):
         return self.round_retry(wait=0.5)
 
     def _perform_random_drag(self, map_area: ScreenArea):
-        """执行随机方向拖动"""
+        """Perform random direction drag"""
         # See code.
         directions = [
             Point(300, 0),    # See code.
@@ -345,7 +345,7 @@ class TransportBy3dMap(ZOperation):
     @node_from(from_name=Lng.OP_K_DB2CEE37EA, success=False)  # See code.
     @operation_node(Lng.OP_K_47AD57D784)
     def close_area_info_popup(self) -> OperationRoundResult:
-        """搜索失败后关闭残留的传送点信息弹窗"""
+        """Close the residual teleport point info popup after search failure"""
         self.round_by_find_and_click_area(self.last_screenshot, '3D地图', '按钮-区域信息-关闭')
         return self.round_success()
 

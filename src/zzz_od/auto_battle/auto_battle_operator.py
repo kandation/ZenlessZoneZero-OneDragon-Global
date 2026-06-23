@@ -84,10 +84,8 @@ class AutoBattleOperator(ConditionalOperator):
 
     def load_other_info(self, data: dict[str, Any]) -> None:
         """
-        加载其他所需的信息
-
         Args:
-            data: 配置文件内容
+            data:
         """
         self.author = data.get('author', '')
         self.homepage = data.get('homepage', 'https://qm.qq.com/q/wuVRYuZzkA')
@@ -108,7 +106,7 @@ class AutoBattleOperator(ConditionalOperator):
 
     def init_before_running(self) -> tuple[bool, str]:
         """
-        运行前进行初始化
+        Initialize before running
         :return:
         """
         try:
@@ -121,19 +119,17 @@ class AutoBattleOperator(ConditionalOperator):
 
     def get_atomic_op(self, op_def: OperationDef) -> AtomicOp:
         """
-        获取一个原子操作
-
         Args:
-            op_def: 操作定义
+            op_def: 
 
         Returns:
-            AtomicOp: 原子操作
+            AtomicOp:
         """
         return self.ctx.atomic_op_factory.get_atomic_op(op_def)
 
     def dispose(self) -> None:
         """
-        销毁 注意要解绑各种事件监听
+        Dispose. Note: unbind all event listeners.
         :return:
         """
         ConditionalOperator.dispose(self)
@@ -151,10 +147,10 @@ class AutoBattleOperator(ConditionalOperator):
 
     def operate_periodically(self, generation: int) -> None:
         """
-        周期性完成动作
+        Periodically perform actions
 
-        1. 锁定敌人
-        2. 转向 - 有机会找到后方太远的敌人；迷失之地可以转动下层入口
+        1. Lock onto enemy
+        2. Turn - chance to find enemies too far behind; in Lost Land, can rotate lower entrance
         :return:
         """
         if self.auto_lock_interval <= 0 and self.auto_turn_interval <= 0:  # See code.
@@ -189,7 +185,7 @@ class AutoBattleOperator(ConditionalOperator):
 
     def stop_running(self) -> None:
         """
-        停止执行
+        Stop execution
         """
         self._stop_event.set()
         ConditionalOperator.stop_running(self)
@@ -197,7 +193,7 @@ class AutoBattleOperator(ConditionalOperator):
     @staticmethod
     def after_app_shutdown() -> None:
         """
-        整个脚本运行结束后的清理
+        Cleanup after the entire script finishes running
         """
         _auto_battle_operator_executor.shutdown(wait=False, cancel_futures=True)
 

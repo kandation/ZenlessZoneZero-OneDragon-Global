@@ -64,7 +64,7 @@ class ZoomableClickImageLabel(QLabel):
 
     def mousePressEvent(self, event: QMouseEvent):
         """
-        鼠标按下事件，处理Ctrl+左键拖动、左键矩形选择、右键粘贴/单击
+        Mouse press event, handles Ctrl+left drag, left rectangle selection, right paste/click
         """
         if event.button() == Qt.MouseButton.LeftButton:
             # Ctrl
@@ -89,7 +89,7 @@ class ZoomableClickImageLabel(QLabel):
 
     def mouseMoveEvent(self, event: QMouseEvent):
         """
-        鼠标移动事件，处理Ctrl+左键拖动图片和普通左键矩形选择
+        Mouse move event, handles Ctrl+left drag image and normal left rectangle selection
         """
         if self.is_dragging and (event.buttons() & Qt.MouseButton.LeftButton) and (event.modifiers() & Qt.KeyboardModifier.ControlModifier):
             # Ctrl+
@@ -122,7 +122,7 @@ class ZoomableClickImageLabel(QLabel):
 
     def mouseReleaseEvent(self, event: QMouseEvent):
         """
-        鼠标释放事件，结束拖动、结束矩形选择或触发点击
+        Mouse release event, ends drag, ends rectangle selection, or triggers click
         """
         if event.button() == Qt.MouseButton.LeftButton:
             if self.is_dragging and self.drag_started:
@@ -169,7 +169,7 @@ class ZoomableClickImageLabel(QLabel):
                 self.setCursor(Qt.CursorShape.ArrowCursor)
 
     def dragEnterEvent(self, event: QDragEnterEvent):
-        """拖拽进入事件，检查是否包含可接受的图片数据"""
+        """Drag enter event, checks if acceptable image data is contained"""
         mime = event.mimeData()
         if mime is None:
             event.ignore()
@@ -193,17 +193,17 @@ class ZoomableClickImageLabel(QLabel):
             event.ignore()
 
     def dragMoveEvent(self, event: QDragMoveEvent):
-        """拖拽移动事件，持续接受"""
+        """Drag move event, continuously accept"""
         event.acceptProposedAction()
 
     def dragLeaveEvent(self, event: QDragLeaveEvent):
-        """拖拽离开事件，移除视觉反馈"""
+        """Drag leave event, remove visual feedback"""
         self.is_drag_over = False
         self.update()
         event.accept()
 
     def dropEvent(self, event: QDropEvent):
-        """放置事件，加载图片"""
+        """Drop event, load image"""
         self.is_drag_over = False
         mime = event.mimeData()
 
@@ -213,7 +213,7 @@ class ZoomableClickImageLabel(QLabel):
             event.ignore()
 
     def keyPressEvent(self, event: QKeyEvent):
-        """键盘事件处理，支持 Ctrl+V 粘贴"""
+        """Keyboard event handling, supports Ctrl+V paste"""
         # Ctrl+V
         if event.key() == Qt.Key.Key_V and (event.modifiers() & Qt.KeyboardModifier.ControlModifier):
             clipboard = QApplication.clipboard()
@@ -224,9 +224,9 @@ class ZoomableClickImageLabel(QLabel):
 
     def _try_emit_image_from_mime(self, mime) -> bool:
         """
-        尝试从 MIME 数据中提取图片并发出信号
-        :param mime: QMimeData 对象
-        :return: 是否成功提取并发出信号
+        MIME 
+        :param mime: QMimeData 
+        :return:
         """
         if mime is None:
             return False
@@ -251,9 +251,9 @@ class ZoomableClickImageLabel(QLabel):
 
     def _qimage_to_numpy(self, image_data) -> np.ndarray | None:
         """
-        将 QImage 转换为 numpy 数组 (RGB 格式)
-        :param image_data: QImage 或 QPixmap
-        :return: numpy 数组 (RGB) 或 None
+        QImage  numpy  (RGB )
+        :param image_data: QImage  QPixmap
+        :return: numpy  (RGB)  None
         """
         if image_data is None:
             return None
@@ -285,9 +285,8 @@ class ZoomableClickImageLabel(QLabel):
 
     def setPixmap(self, pixmap: QPixmap, preserve_state: bool = False):
         """
-        保存原始图像并进行初次缩放
-        :param pixmap: 要设置的图像
-        :param preserve_state: 是否保留当前的缩放和位置状态
+        :param pixmap: 
+        :param preserve_state:
         """
         old_pixmap = self.original_pixmap
         self.original_pixmap = pixmap
@@ -315,9 +314,9 @@ class ZoomableClickImageLabel(QLabel):
 
     def setImage(self, image, preserve_state: bool = False):
         """
-        设置图像的接口，兼容Cv2Image和QPixmap
-        :param image: 图像对象
-        :param preserve_state: 是否保留当前的缩放和位置状态
+        Set image interface, compatible with Cv2Image and QPixmap
+        :param image: image object
+        :param preserve_state: whether to preserve current zoom and position state
         """
         if image is None:
             self.original_pixmap = None
@@ -341,7 +340,7 @@ class ZoomableClickImageLabel(QLabel):
 
     def wheelEvent(self, event: QWheelEvent):
         """
-        实现以鼠标位置为基点的滚轮缩放
+        Implement wheel zoom based on mouse position
         """
         if self.original_pixmap is None or self.original_pixmap.isNull():
             return
@@ -380,7 +379,7 @@ class ZoomableClickImageLabel(QLabel):
 
     def resizeEvent(self, event: QResizeEvent):
         """
-        控件尺寸变化时，重新应用边界限制并更新显示
+        When the control size changes, reapply boundary restrictions and update display
         """
         super().resizeEvent(event)
         if self.original_pixmap is not None and not self.original_pixmap.isNull():
@@ -391,8 +390,8 @@ class ZoomableClickImageLabel(QLabel):
 
     def update_scaled_pixmap(self):
         """
-        根据缩放比例更新用于绘制的pixmap，并请求重绘。
-        这个函数只在缩放比例变化时调用。
+        Update the pixmap used for drawing according to the zoom ratio, and request a repaint.
+This function is only called when the zoom ratio changes.
         """
         if self.original_pixmap is None or self.original_pixmap.isNull():
             return
@@ -413,7 +412,7 @@ class ZoomableClickImageLabel(QLabel):
 
     def paintEvent(self, event: QPaintEvent):
         """
-        在控件上高效地绘制图像和选择矩形。
+        Efficiently draw the image and selection rectangle on the control.
         """
         # ，， pixmap
         if (self.current_scaled_pixmap.isNull()
@@ -468,9 +467,8 @@ class ZoomableClickImageLabel(QLabel):
 
     def map_display_to_image_coords(self, display_pos: QPoint) -> QPoint:
         """
-        将显示坐标转换为原始图像坐标
-        :param display_pos: 在控件上点击的坐标
-        :return: 在原始图片上的坐标
+        :param display_pos: 
+        :return:
         """
         if self.original_pixmap is None:
             return None
@@ -485,7 +483,7 @@ class ZoomableClickImageLabel(QLabel):
         return QPoint(image_x, image_y)
 
     def _is_supported_image_file(self, file_path: str) -> bool:
-        """检查文件是否为支持的图片格式"""
+        """Check if the file is a supported image format"""
         if not file_path:
             return False
         supported_exts = {'.png', '.jpg', '.jpeg', '.bmp', '.gif', '.webp'}
@@ -500,9 +498,9 @@ class ZoomableClickImageLabel(QLabel):
 
     def _limit_image_bounds(self, offset: QPoint) -> QPoint:
         """
-        限制图像偏移量，确保图像不会完全离开屏幕
-        :param offset: 原始偏移量
-        :return: 限制后的偏移量
+        Limit the image offset to ensure the image does not completely leave the screen
+:param offset: Original offset
+:return: Limited offset
         """
         if self.original_pixmap is None:
             return offset

@@ -8,11 +8,9 @@ class ApplicationGroupConfigItem:
 
     def __init__(self, app_id: str, enabled: bool):
         """
-        应用组配置项
-
         Args:
-            app_id: 应用ID
-            enabled: 是否启用
+            app_id: ID
+            enabled:
         """
         self.app_id: str = app_id
         self.enabled: bool = enabled
@@ -23,11 +21,11 @@ class ApplicationGroupConfig(YamlOperator):
 
     def __init__(self, instance_idx: int, group_id: str):
         """
-        应用组配置，保存在 config/{instance_idx}/{group_id}/_group.yml 文件中
+        Application group configuration, saved in the config/{instance_idx}/{group_id}/_group.yml file
 
         Args:
-            instance_idx: 账号实例下标
-            group_id: 应用组ID
+            instance_idx: Account instance index
+            group_id: Application group ID
         """
         file_path = os.path.join(
             os_utils.get_path_under_work_dir(
@@ -54,7 +52,7 @@ class ApplicationGroupConfig(YamlOperator):
             )
 
     def save_app_list(self) -> None:
-        """保存应用列表，同步 app_list 排序到 _all_apps 后写入文件"""
+        """Save the application list, synchronize the app_list sort order to _all_apps and write to file"""
         # app_list  _all_apps，
         active_set = {item.app_id for item in self.app_list}
         active_indices = [i for i, item in enumerate(self._all_apps) if item.app_id in active_set]
@@ -71,14 +69,14 @@ class ApplicationGroupConfig(YamlOperator):
 
     def update_full_app_list(self, app_id_list: list[str]) -> None:
         """
-        更新完整的应用ID列表
-        只应该被默认组使用 用于填充一条龙默认应用
+        Update the complete application ID list
+        Should only be used by the default group to populate the default applications for the OneDragon
 
-        在 _all_apps 中保留所有配置项（含未注册的），保持原有顺序。
-        新注册的应用追加到末尾。app_list 只包含已注册的应用。
+        Keep all configuration items (including unregistered ones) in _all_apps, preserving the original order.
+        Newly registered applications are appended to the end. app_list only contains registered applications.
 
         Args:
-            app_id_list: 当前已注册的应用ID列表
+            app_id_list: List of currently registered application IDs
         """
         registered_set = set(app_id_list)
         seen: set[str] = {item.app_id for item in self._all_apps}
@@ -99,11 +97,9 @@ class ApplicationGroupConfig(YamlOperator):
 
     def set_app_enable(self, app_id: str, enabled: bool) -> None:
         """
-        设置应用是否启用
-
         Args:
-            app_id: 应用ID
-            enabled: 是否启用
+            app_id: ID
+            enabled:
         """
         changed = False
         app_list = self.app_list
@@ -119,10 +115,8 @@ class ApplicationGroupConfig(YamlOperator):
 
     def set_app_order(self, app_id_list: list[str]) -> None:
         """
-        设置应用运行顺序
-
         Args:
-            app_id_list: 应用ID列表
+            app_id_list: ID
         """
         old_list = self.app_list
         app_map: dict[str, ApplicationGroupConfigItem] = {}
@@ -143,9 +137,9 @@ class ApplicationGroupConfig(YamlOperator):
 
     def move_up_app(self, app_id: str) -> None:
         """
-        将一个app的执行顺序往前调一位
+        app
         Args:
-            app_id: 应用ID
+            app_id: ID
         """
         idx = -1
 
@@ -165,9 +159,9 @@ class ApplicationGroupConfig(YamlOperator):
 
     def move_top_app(self, app_id: str) -> None:
         """
-        将一个app的执行顺序置顶（移到最前面）
+        Move an app's execution order to the top (move to the front)
         Args:
-            app_id: 应用ID
+            app_id: Application ID
         """
         idx = -1
 

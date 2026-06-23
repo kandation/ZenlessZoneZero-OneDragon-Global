@@ -22,9 +22,8 @@ class DefensePhaseTeamInfo:
     def __init__(self,
                  phase_weakness: list[DmgTypeEnum], phase_resistance: list[DmgTypeEnum]):
         """
-        每阶段的队伍信息
-        @param phase_weakness: 弱点
-        @param phase_resistance: 抗性
+        @param phase_weakness: 
+        @param phase_resistance:
         """
         self.phase_weakness: list[DmgTypeEnum] = phase_weakness
         self.phase_resistance: list[DmgTypeEnum] = phase_resistance
@@ -35,8 +34,7 @@ class DefensePhaseTeamInfo:
 
     def cal_score(self, defense_team_config: ShiyuDefenseTeamConfig | None) -> None:
         """
-        计算得分
-        @param defense_team_config: 预备编队 设置的对应弱点
+        @param defense_team_config:  
         @return:
         """
         if defense_team_config is None:
@@ -61,9 +59,8 @@ class DefenseTeamSearcher:
 
     def __init__(self, ctx: ZContext, team_list: list[DefensePhaseTeamInfo]):
         """
-        队伍搜索器
-        @param ctx: 上下文
-        @param team_list: 初始化的队伍 用于提供属性
+        @param ctx: 
+        @param team_list:
         """
         self.ctx: ZContext = ctx
 
@@ -87,7 +84,6 @@ class DefenseTeamSearcher:
 
     def search(self) -> list[DefensePhaseTeamInfo]:
         """
-        搜索 返回最佳配队
         @return:
         """
         self.chosen_idx = set()
@@ -96,8 +92,7 @@ class DefenseTeamSearcher:
 
     def dfs(self, phase_idx: int):
         """
-        递归搜索
-        @param phase_idx: 阶段下标
+        @param phase_idx: 
         @return:
         """
         if phase_idx >= self.phase_cnt:
@@ -164,8 +159,8 @@ class DefenseTeamSearcher:
 
     def compare_and_save_best(self) -> bool:
         """
-        对比当前结果和最佳结果 并保存
-        @return: 是否保存到最佳结果
+        Compare current result with best result and save
+        @return: whether saved to best result
         """
         new_score: int = 0
         for team in self.team_list:
@@ -189,8 +184,7 @@ class DefenseTeamSearcher:
 
     def no_way_better(self, next_phase_idx: int) -> bool:
         """
-        当前搜索是否无可能更优
-        @param next_phase_idx: 下一个搜索的阶段下标
+        @param next_phase_idx: 
         @return:
         """
         # See code.
@@ -209,7 +203,6 @@ class DefenseTeamSearcher:
 
     def is_team_conflict(self, team_1: PredefinedTeamInfo, team_2: PredefinedTeamInfo) -> bool:
         """
-        两队的代理人是否冲突
         @param team_1:
         @param team_2:
         @return:
@@ -227,12 +220,11 @@ def calc_teams(
     screen_name: str = '式舆防卫战'
 ) -> list[DefensePhaseTeamInfo]:
     """
-    计算配队
-    @param ctx: 上下文
-    @param screen: 游戏画面
-    @param phase_cnt: 阶段数量
-    @param type_cnt: 属性数量
-    @param screen_name: 屏幕模板名称
+    @param ctx: 
+    @param screen: 
+    @param phase_cnt: 
+    @param type_cnt: 
+    @param screen_name: 
     @return:
     """
     # See code.
@@ -261,11 +253,10 @@ def calc_teams_for_multi_room(
     config: MultiRoomNodeConfig
 ) -> list[DefensePhaseTeamInfo]:
     """
-    计算多间模式节点的最佳编队
-    @param ctx: 上下文
-    @param screen: 弹窗截图
-    @param config: 节点配置
-    @return: 各房间的编队方案列表
+    @param ctx: 
+    @param screen: 
+    @param config: 
+    @return:
     """
     return calc_teams(
         ctx, screen,
@@ -277,10 +268,9 @@ def calc_teams_for_multi_room(
 
 def check_type_by_area(ctx: ZContext, screen: MatLike, area: ScreenArea) -> DmgTypeEnum:
     """
-    识别一个属性
-    @param ctx: 上下文
-    @param screen: 游戏画面
-    @param area: 识别区域
+    @param ctx: 
+    @param screen: 
+    @param area: 
     @return:
     """
     ocr_map = ctx.ocr.crop_and_run_ocr(screen, area.rect)

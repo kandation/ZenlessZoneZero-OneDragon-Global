@@ -18,13 +18,13 @@ class BackToNormalWorld(ZOperation):
 
     def __init__(self, ctx: ZContext, ensure_normal_world: bool = False, allow_battle: bool = False):
         """
-        需要保证在任何情况下调用，都能返回大世界，让后续的应用可执行
+        Must ensure that no matter how it is called, it returns to the normal world so that subsequent operations can be executed.
 
         Args:
-            ctx (ZContext): 上下文
-            ensure_normal_world (bool): 是否回到普通大世界
-            allow_battle (bool): 是否允许在战斗状态直接返回成功（锄大地传送后用，让调用方处理战斗）。
-                启用时调用方必须处理返回的 status='大世界-战斗'，否则角色将卡在战斗画面。
+            ctx (ZContext): Context
+            ensure_normal_world (bool): Whether to return to the normal world
+            allow_battle (bool): Whether to allow direct return to success in battle state (used after teleportation in farming mode, let caller handle battle).
+                If enabled, the caller must handle the returned status='Normal World - Battle', otherwise the character will be stuck in the battle screen.
         """
         ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_RETURN_TO_WORLD))
 
@@ -44,7 +44,7 @@ class BackToNormalWorld(ZOperation):
     @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True, node_max_retry_times=60)
     def check_screen_and_run(self) -> OperationRoundResult:
         """
-        识别游戏画面
+        Identify the game screen
         :return:
         """
         screen_name_list = ['大世界-普通', '大世界-勘域']
@@ -162,26 +162,26 @@ class BackToNormalWorld(ZOperation):
     @node_from(from_name=Lng.OP_K_0508FF47CA, status=Lng.STATUS_K_E67BC21C62)
     @operation_node(Lng.OP_K_064205E377)
     def confirm_escape_stuck(self) -> OperationRoundResult:
-        """确认脱离卡死"""
+        """Confirm escape from stuck"""
         return self.round_by_find_and_click_area(self.last_screenshot, '战斗-菜单', '按钮-脱离卡死-确认', retry_wait=0.5)
 
     @node_from(from_name=Lng.OP_K_0508FF47CA, status=Lng.STATUS_K_F78B71D648)
     @node_from(from_name=Lng.OP_K_064205E377)
     @operation_node(Lng.OP_K_B2A1945B69, node_max_retry_times=60)
     def open_map(self) -> OperationRoundResult:
-        """脱离卡死后，识别到大世界立即点击地图按钮"""
+        """After escaping the stuck state, once the normal world is detected, immediately click the map button"""
         return self.round_by_find_and_click_area(self.last_screenshot, '大世界', '地图', retry_wait=0.5)
 
     @node_from(from_name=Lng.OP_K_B2A1945B69)
     @operation_node(Lng.OP_K_96865157B1)
     def do_transport(self) -> OperationRoundResult:
-        """打开地图后，传送到录像店房间"""
+        """After opening the map, teleport to the video store room"""
         op = MapTransport(self.ctx, '录像店', '房间')
         return self.round_by_op_result(op.execute())
 
     def _check_agent_dialog(self, screen: MatLike) -> bool:
         """
-        识别是否有代理人好感度对话
+        Check if there is an agent affinity dialog
         """
         area = self.ctx.screen_loader.get_area('大世界', '好感度标题')
         ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(
@@ -196,7 +196,7 @@ class BackToNormalWorld(ZOperation):
 
     def _handle_agent_dialog(self, screen: MatLike) -> OperationRoundResult | None:
         """
-        处理代理人好感度对话
+        Handle agent affinity dialog
         """
         area = self.ctx.screen_loader.get_area('大世界', '好感度选项')
         ocr_result_map = self.ctx.ocr.crop_and_run_ocr(screen, area.rect)
@@ -219,7 +219,7 @@ class BackToNormalWorld(ZOperation):
 
     def check_compendium(self, screen: MatLike) -> OperationRoundResult | None:
         """
-        判断是否在快捷手册
+        Check if in quick compendium
         """
         area = self.ctx.screen_loader.get_area('快捷手册', 'TAB列表')
 

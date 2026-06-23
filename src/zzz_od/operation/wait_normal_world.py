@@ -10,9 +10,9 @@ class WaitNormalWorld(ZOperation):
 
     def __init__(self, ctx: ZContext, check_once: bool = False):
         """
-        等待大世界画面的加载 有超时时间的设置
+        Wait for the overworld screen to load, with timeout setting.
         :param ctx:
-        :param check_once: 只检测一次，直接返回上级
+        :param check_once: Only check once, return directly to the caller.
         """
         self.check_once = check_once
         ZOperation.__init__(self, ctx,
@@ -22,7 +22,7 @@ class WaitNormalWorld(ZOperation):
     @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True, node_max_retry_times=60)
     def check_screen(self) -> OperationRoundResult:
         """
-        识别游戏画面
+        Identify the game screen
         :return:
         """
         # ：- / -

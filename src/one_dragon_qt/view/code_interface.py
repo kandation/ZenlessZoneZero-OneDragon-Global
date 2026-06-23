@@ -138,7 +138,7 @@ class CodeInterface(VerticalScrollInterface):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         VerticalScrollInterface.on_interface_shown(self)
@@ -151,7 +151,7 @@ class CodeInterface(VerticalScrollInterface):
 
     def start_fetch_total(self) -> None:
         """
-        开始获取总数
+        Start fetching total count
         :return:
         """
         if self.fetch_total_runner.isRunning():
@@ -160,7 +160,6 @@ class CodeInterface(VerticalScrollInterface):
 
     def update_total(self, total: int) -> None:
         """
-        更新总数
         :param total:
         :return:
         """
@@ -171,7 +170,7 @@ class CodeInterface(VerticalScrollInterface):
 
     def start_fetch_page(self) -> None:
         """
-        开始获取分页内容
+        Start fetching page content
         :return:
         """
         if self.fetch_page_runner.isRunning():
@@ -180,14 +179,13 @@ class CodeInterface(VerticalScrollInterface):
 
     def fetch_page(self) -> list[GitLog]:
         """
-        获取分页数据
+        Fetch page data
         :return:
         """
         return self.ctx.git_service.fetch_page_commit(self.page_num, self.page_size)
 
     def update_page(self, log_list: list[GitLog]) -> None:
         """
-        更新分页内容
         :param log_list:
         :return:
         """
@@ -217,7 +215,6 @@ class CodeInterface(VerticalScrollInterface):
 
     def on_page_changed(self, page: int) -> None:
         """
-        翻页
         :param page:
         :return:
         """
@@ -228,8 +225,7 @@ class CodeInterface(VerticalScrollInterface):
 
     def on_code_updated(self, success: bool) -> None:
         """
-        代码同步后更新显示
-        :param success: 是否成功
+        :param success: 
         :return:
         """
         if not success:
@@ -241,7 +237,7 @@ class CodeInterface(VerticalScrollInterface):
 
     def on_reset_commit_clicked(self) -> None:
         """
-        回滚到特定的commit
+        Rollback to a specific commit
         """
         btn = self.sender()
         commit_id = btn.property('commit')
@@ -263,7 +259,7 @@ class CodeInterface(VerticalScrollInterface):
         self.code_card.check_and_update_display()
 
     def _show_dialog_after_code_updated(self, success: bool) -> None:
-        """显示代码更新后的对话框"""
+        """Show dialog after code update"""
         if not success:
             return
         dialog = Dialog(gt(Lng.UI_K_56A851859A), gt(Lng.UI_K_22CE05B0AF), self)

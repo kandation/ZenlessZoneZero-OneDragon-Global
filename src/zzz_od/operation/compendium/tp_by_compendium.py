@@ -18,7 +18,6 @@ class TransportByCompendium(ZOperation):
 
     def __init__(self, ctx: ZContext, tab_name: str, category_name: str, mission_type_name: str | None = None):
         """
-        使用快捷手册传送 最后不会等待加载完毕
         :param ctx:
         """
         ZOperation.__init__(

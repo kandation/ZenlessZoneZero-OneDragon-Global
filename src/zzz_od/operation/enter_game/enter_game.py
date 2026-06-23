@@ -102,9 +102,8 @@ class EnterGame(ZOperation):
 
     def check_login_related(self, screen: MatLike) -> OperationRoundResult | None:
         """
-        判断登陆相关的出现内容
-        :param screen: 游戏画面
-        :return: 是否有相关操作 有的话返回对应操作结果
+        :param screen: 
+        :return:
         """
         # '--',  'B-'
         result = self.round_by_find_area(screen, '打开游戏', '标题-退出登录')
@@ -200,8 +199,8 @@ class EnterGame(ZOperation):
     @operation_node(Lng.OP_K_7A939204B6)
     def input_account_password_new(self) -> OperationRoundResult:
         """
-        1.6版本后 部分账号灰度了保留账号记录的功能
-        所有按钮跟原来的有偏差
+        1.6 
+        
         @return:
         """
         if self.ctx.game_account_config.account == '' or self.ctx.game_account_config.password == '':
@@ -367,14 +366,14 @@ class EnterGame(ZOperation):
         back_to_check_screen: bool,
     ) -> OperationRoundResult | None:
         """
-        处理资源更新完成后要求重新登录的提示。
+        Handle the prompt to re-login after resource update is complete.
 
         Args:
-            screen: 游戏画面。
-            back_to_check_screen: 点击确认后是否回到画面识别节点。
+            screen: The game screen.
+            back_to_check_screen: Whether to return to the screen recognition node after clicking confirm.
 
         Returns:
-            有处理结果时返回对应结果，否则返回 None。
+            Return the corresponding result if processed, otherwise return None.
         """
         message_result = self.round_by_find_area(
             screen,
@@ -401,9 +400,8 @@ class EnterGame(ZOperation):
 
     def check_screen_to_interact(self, screen: MatLike) -> OperationRoundResult | None:
         """
-        判断画面 处理可能出现的需要交互的情况
-        :param screen: 游戏画面
-        :return: 是否有相关操作 有的话返回对应操作结果
+        :param screen: 
+        :return:
         """
         ocr_result_map = self.ctx.ocr.run_ocr(screen)
         back_btn_result = self.round_by_find_area(screen, '菜单', '返回')
@@ -475,9 +473,8 @@ class EnterGame(ZOperation):
 
     def match_login_error(self, screen: MatLike) -> OperationRoundResult | None:
         """
-        识别登录可能出现的问题
-        :param screen: 游戏画面
-        :return: 是否有相关操作 有的话返回对应操作结果
+        :param screen: 
+        :return:
         """
         ocr_result_map = self.ctx.ocr.run_ocr(screen)
 
@@ -510,10 +507,10 @@ class EnterGame(ZOperation):
 
     def is_gray_loading_screen(self, screen: MatLike) -> bool:
         """
-        通过整屏低饱和度判断黑白灰加载界面。
+        Determine if it's a black-and-white loading screen by checking low saturation of the entire screen.
 
         Returns:
-            画面几乎没有彩色时返回 True。
+            Return True if the screen has almost no color.
         """
         if screen.ndim < 3 or screen.shape[2] < 3:
             return False
@@ -538,10 +535,10 @@ class EnterGame(ZOperation):
 
     def wait_resource_download(self) -> OperationRoundResult:
         """
-        资源下载中时等待，超过上限后失败。
+        Wait while resources are downloading, fail if timeout exceeded.
 
         Returns:
-            等待或失败结果。
+            Wait or failure result.
         """
         now = time.time()
         if self.resource_download_start_time is None:
@@ -560,16 +557,16 @@ class EnterGame(ZOperation):
             include_enter_click: bool = False,
     ) -> tuple[str | None, MatchResultList | None]:
         """
-        识别进入游戏点击后的状态文本。
+        Recognize the status text after clicking 'Enter Game'.
 
-        只负责 OCR 匹配，不点击、不修改标志位、不决定节点流转。
+        Only performs OCR matching, does not click, modify flags, or decide node transitions.
 
         Args:
-            screen: 游戏画面。
-            include_enter_click: 是否把进入游戏按钮也作为目标状态。
+            screen: The game screen.
+            include_enter_click: Whether to include the 'Enter Game' button as a target state.
 
         Returns:
-            状态文本和对应匹配结果；未识别时返回 None。
+            Status text and corresponding match result; return None if not recognized.
         """
         area = self.ctx.screen_loader.get_area('打开游戏', '进入游戏点击后状态')
         ocr_result_map = self.ctx.ocr_service.get_ocr_result_map(
@@ -596,10 +593,10 @@ class EnterGame(ZOperation):
     @operation_node(Lng.OP_K_805D8D51CF, node_max_retry_times=15)
     def check_enter_click_status(self) -> OperationRoundResult:
         """
-        识别进入游戏点击后的加载状态。
+        Recognize the loading state after clicking 'Enter Game'.
 
-        国服账号密码登录按钮会自动完成第一次进入点击，可能直接进入加载配置阶段；
-        也可能因为截图时机直接进入第二次点击后的登录阶段。
+        The Chinese server account password login button automatically completes the first enter click, possibly entering the configuration loading stage;
+        or due to screenshot timing, it may directly enter the login stage after the second click.
         """
         # ，。
         data_updated_result = self.check_game_data_updated(self.last_screenshot, back_to_check_screen=True)
@@ -667,10 +664,10 @@ class EnterGame(ZOperation):
     @operation_node(Lng.OP_K_71FA3BD0E5, timeout_seconds=MAX_LOADING_SECONDS)
     def wait_loading(self) -> OperationRoundResult:
         """
-        等待加载场景结束，并处理加载后的弹窗和大世界识别。
+        Wait for the loading scene to finish, then handle post-load pop-ups and overworld recognition.
 
         Returns:
-            仍在加载时等待；识别到弹窗时处理；识别到大世界时结束。
+            Wait if still loading; process if pop-up detected; end if overworld detected.
         """
         result = self.round_by_find_area(self.last_screenshot, '加载中', '加载中')
         if result.is_success:

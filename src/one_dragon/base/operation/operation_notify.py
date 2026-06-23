@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class NotifyTiming(Enum):
-    """通知触发时机枚举"""
+    """Notification trigger timing enum"""
     PREVIOUS_DONE = 'previous_done'
     CURRENT_DONE = 'current_done'
     CURRENT_SUCCESS = 'current_success'
@@ -26,13 +26,13 @@ class NotifyTiming(Enum):
 
 def _get_app_info(operation: Operation) -> tuple[str | None, str | None]:
     """
-    从 Operation 实例获取关联的应用 ID 和名称
+    Get the associated app ID and name from the Operation instance.
 
     Args:
-        operation: Operation 实例
+        operation: Operation instance.
 
     Returns:
-        (app_id, app_name) 元组，如果无法获取则返回 (None, None)
+        (app_id, app_name) tuple, returns (None, None) if not available.
     """
     # run_context
     app_id = operation.ctx.run_context.current_app_id
@@ -49,20 +49,20 @@ def _get_app_info(operation: Operation) -> tuple[str | None, str | None]:
 
 def _is_notify_enabled(operation: Operation) -> bool:
     """
-    判断通知总开关是否开启。
+    Determine whether the notification master switch is enabled.
 
     Args:
-        operation: Operation 实例
+        operation: Operation instance.
 
     Returns:
-        bool: 通知总开关是否开启
+        bool: Whether the notification master switch is enabled.
     """
     return operation.ctx.notify_config.enable_notify
 
 
 def _get_lifecycle_mode(operation: Operation, app_id: str) -> str:
     """
-    获取应用生命周期通知模式。
+    Get the application lifecycle notification mode.
     """
     if not _is_notify_enabled(operation):
         return NotifyLifecycleMode.OFF.value.value
@@ -72,7 +72,7 @@ def _get_lifecycle_mode(operation: Operation, app_id: str) -> str:
 
 def _get_detail_mode(operation: Operation, app_id: str) -> str:
     """
-    获取节点细节通知模式。
+    Get the node detail notification mode.
     """
     if not _is_notify_enabled(operation):
         return NotifyDetailMode.OFF.value.value
@@ -81,15 +81,16 @@ def _get_detail_mode(operation: Operation, app_id: str) -> str:
 
 
 def send_application_notify(app: Application, status: bool | None) -> None:
-    """向外部推送应用运行状态通知。
+    """
+    Push application running status notifications externally.
 
-    生命周期通知与节点细节通知是平行配置：
-        - 生命周期配置决定是否发送开始、结束消息
-        - 节点合并配置决定是否在应用结束时合并发送节点消息
+    Lifecycle notifications and node detail notifications are parallel configurations:
+        - Lifecycle configuration determines whether to send start/end messages
+        - Node merge configuration determines whether to merge and send node messages when the application ends
 
     Args:
-        app: Application 实例
-        status: True=成功, False=失败, None=开始
+        app: Application instance
+        status: True=success, False=failure, None=start
     """
     app_id = app.app_id
     lifecycle_mode = _get_lifecycle_mode(app, app_id)
@@ -143,12 +144,13 @@ def send_application_notify(app: Application, status: bool | None) -> None:
 
 
 class NodeNotifyDesc:
-    """操作节点通知描述。
+    """
+    Operation node notification descriptor.
 
-    通过 @node_notify 装饰器使用，用于标注节点需要发送的通知。
+    Used via the @node_notify decorator to mark the notifications that a node needs to send.
 
-    注意：装饰器只负责元数据标注，执行框架会在合适的生命周期钩子中读取
-    func.operation_notify_annotation 并调用相应的通知函数。
+    Note: The decorator only handles metadata annotation; the execution framework will read
+    func.operation_notify_annotation at appropriate lifecycle hooks and invoke the corresponding notification function.
     """
 
     def __init__(
@@ -170,29 +172,30 @@ def node_notify(
     send_image: bool = True,
     detail: bool = False,
 ) -> Callable[[Callable], Callable]:
-    """为操作节点函数附加通知元数据的装饰器。
+    """
+    Decorator for attaching notification metadata to an operation node function.
 
-    用法示例：
-        @node_notify(when=NotifyTiming.CURRENT_DONE)        # 节点完成后发送通知
-        @node_notify(detail=True)                           # 显示节点名和返回状态
-        @node_notify(custom_message='处理完成')             # 添加自定义消息
-        @node_notify(send_image=False)                      # 不发送截图
+    Usage example:
+        @node_notify(when=NotifyTiming.CURRENT_DONE)        # Send notification after node completion
+        @node_notify(detail=True)                           # Show node name and return status
+        @node_notify(custom_message='Process complete')      # Add custom message
+        @node_notify(send_image=False)                      # Do not send screenshot
 
     Args:
-        when: 通知触发时机
-            - PREVIOUS_DONE: 上一节点完成后发送（显示上一节点信息）
-            - CURRENT_DONE: 当前节点完成后发送（无论成功失败）
-            - CURRENT_SUCCESS: 仅当前节点成功后发送
-            - CURRENT_FAIL: 仅当前节点失败后发送
-        custom_message: 自定义附加消息
-        send_image: 是否发送截图
-        detail: 是否显示详细信息（节点名和状态）
+        when: Notification trigger timing
+            - PREVIOUS_DONE: Send after previous node completion (shows previous node info)
+            - CURRENT_DONE: Send after current node completion (regardless of success/failure)
+            - CURRENT_SUCCESS: Send only after current node succeeds
+            - CURRENT_FAIL: Send only after current node fails
+        custom_message: Custom additional message
+        send_image: Whether to send a screenshot
+        detail: Whether to show detailed info (node name and status)
 
-    自动行为：
-        - 截图使用节点执行时的 last_screenshot
-        - PREVIOUS_DONE 通知在上一节点的结束阶段发送
-        - 其他通知在当前节点的结束阶段发送
-        - 可多次装饰同一函数以实现多种时机通知
+    Automatic behavior:
+        - Screenshot uses last_screenshot at node execution time
+        - PREVIOUS_DONE notification is sent at the end stage of the previous node
+        - Other notifications are sent at the end stage of the current node
+        - Can decorate the same function multiple times for multiple timing notifications
     """
 
     def decorator(func: Callable) -> Callable:
@@ -217,19 +220,19 @@ def send_node_notify(
     next_node: OperationNode | None = None
 ) -> None:
     """
-    发送节点级通知，并收集到通知池中。
+    Send node-level notifications and collect them into the notification pool.
 
-    节点细节通知模式：
-        - OFF: 不处理节点通知
-        - ERROR_ONLY: 仅失败节点立即发送
-        - ALL: 节点逐条立即发送
-        - MERGE: 收集节点消息，应用结束时合并发送
+    Node detail notification modes:
+        - OFF: Do not process node notifications
+        - ERROR_ONLY: Send immediately only on failure nodes
+        - ALL: Send each node immediately
+        - MERGE: Collect node messages, send merged when application ends
 
     Args:
-        operation: Operation 实例
-        round_result: OperationRoundResult 实例
-        current_node: 当前正在执行的节点
-        next_node: 下一个要执行的节点
+        operation: Operation instance
+        round_result: OperationRoundResult instance
+        current_node: The currently executing node
+        next_node: The next node to execute
     """
     pool = operation.ctx.run_context.notify_pool
     if not _is_notify_enabled(operation):

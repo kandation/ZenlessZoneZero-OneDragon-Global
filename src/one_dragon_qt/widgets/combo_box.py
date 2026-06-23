@@ -19,8 +19,7 @@ class ComboBox(qtComboBox, AdapterInitMixin):
 
     def set_items(self, items: List[ConfigItem], target_value: Any = None) -> None:
         """
-        更新选项
-        且尽量复用原来的选项
+        Update items and try to reuse original items
         """
         self.blockSignals(True)
 
@@ -51,7 +50,6 @@ class ComboBox(qtComboBox, AdapterInitMixin):
 
     def init_with_value(self, target_value: Any = None) -> None:
         """
-        根据目标值初始化 不抛出事件
         :param target_value:
         :return:
         """
@@ -60,14 +58,14 @@ class ComboBox(qtComboBox, AdapterInitMixin):
         self.blockSignals(False)
 
     def _on_index_changed(self, index: int) -> None:
-        """索引变化时发射信号"""
+        """Emit signal when index changes"""
         val = self.itemData(index)
 
         if self.adapter is not None:
             self.adapter.set_value(val)
 
     def setValue(self, value: object, emit_signal: bool = True) -> None:
-        """设置下拉框的值。"""
+        """Set the value of the combo box."""
         if not emit_signal:
             self.blockSignals(True)
 
@@ -84,5 +82,5 @@ class ComboBox(qtComboBox, AdapterInitMixin):
             self.blockSignals(False)
 
     def getValue(self) -> object:
-        """获取下拉框的值。"""
+        """Get the value of the combo box."""
         return self.itemData(self.currentIndex())

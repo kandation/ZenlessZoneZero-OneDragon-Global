@@ -1,7 +1,7 @@
 """
-iGot 推送渠道
+iGot Push Channel
 
-提供通过 iGot 服务发送消息的功能。
+Provides functions to send messages via iGot service.
 """
 
 import requests
@@ -16,17 +16,17 @@ from one_dragon.utils.i18_utils import gt
 
 
 class IGot(PushChannel):
-    """iGot 推送渠道实现类"""
+    """iGot push channel implementation class"""
 
     def __init__(self) -> None:
-        """初始化 iGot 推送渠道配置"""
+        """Initialize iGot push channel configuration"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="PUSH_KEY",
                 title=gt(Lng.UI_K_FCA9203C3A),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 iGot 的 推送 Key",
+                placeholder=gt('Enter iGot push key'),
                 required=True
             )
         ]
@@ -47,17 +47,17 @@ class IGot(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 iGot
+        Push message to iGot
 
         Args:
-            config: 配置字典，包含 PUSH_KEY
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（暂不支持）
-            proxy_url: 代理地址
+            config: Configuration dictionary, contains PUSH_KEY
+            title: Message title
+            content: Message content
+            image: Image data (not supported yet)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         try:
             push_key = config.get('PUSH_KEY', '')
@@ -89,13 +89,13 @@ class IGot(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 iGot 配置
+        Validate iGot configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation status and error message
         """
         push_key = config.get('PUSH_KEY', '')
 

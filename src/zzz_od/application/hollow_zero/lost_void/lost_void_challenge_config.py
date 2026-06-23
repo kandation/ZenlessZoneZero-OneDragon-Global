@@ -11,7 +11,7 @@ from one_dragon.i18n import Lng
 
 class LostVoidRegionType(Enum):
     """
-    注意需要和识别模型的结果名称一致
+    Note: must match the result names of the recognition model
     """
 
     ENTRY = ConfigItem(Lng.UI_K_5639F70CA4)
@@ -71,7 +71,7 @@ class LostVoidChallengeConfig(YamlConfig):
 
     def copy_new(self) -> None:
         """
-        复制变成一个新的
+        Copy to create a new one
         :return:
         """
         self.module_name = self.module_name + '_copy'
@@ -80,7 +80,7 @@ class LostVoidChallengeConfig(YamlConfig):
 
     def remove_sample(self) -> None:
         """
-        设置为不是sample
+        sample
         :return:
         """
         self._sample = False
@@ -88,8 +88,7 @@ class LostVoidChallengeConfig(YamlConfig):
 
     def update_module_name(self, value: str) -> None:
         """
-        更新模块名称
-        :param value: 新名字
+        :param value:
         """
         self.module_name = value
         self._sample = False
@@ -118,7 +117,7 @@ class LostVoidChallengeConfig(YamlConfig):
     @property
     def choose_team_by_priority(self) -> bool:
         """
-        当副本有当期UP时 优先选择相关配队
+        UP 
         :return:
         """
         return self.get('choose_team_by_priority', False)
@@ -130,8 +129,8 @@ class LostVoidChallengeConfig(YamlConfig):
     @property
     def manually_choose_agent(self) -> bool:
         """
-        自选代理人开关
-        :return:
+        Self-select agent switch
+:return:
         """
         return self.get('manually_choose_agent', False)
 
@@ -142,8 +141,8 @@ class LostVoidChallengeConfig(YamlConfig):
     @property
     def team_info(self) -> list[str]:
         """
-        自选代理人
-        :return:
+        Self-select agent
+:return:
         """
         return self.get('team_info', ['unknown', 'unknown', 'unknown'])
 
@@ -162,7 +161,7 @@ class LostVoidChallengeConfig(YamlConfig):
     @property
     def artifact_priority_new(self) -> bool:
         """
-        优先选择NEW!藏品
+        NEW!
         :return:
         """
         return self.get('artifact_priority_new', False)
@@ -244,7 +243,7 @@ class LostVoidChallengeConfig(YamlConfig):
     @property
     def store_gold(self) -> bool:
         """
-        @return: 是否使用金币购买商店
+        @return:
         """
         return self.get('store_gold', True)
 
@@ -255,7 +254,7 @@ class LostVoidChallengeConfig(YamlConfig):
     @property
     def store_blood(self) -> bool:
         """
-        @return: 是否使用血量购买商店
+        @return:
         """
         return self.get('store_blood', False)
 
@@ -266,7 +265,7 @@ class LostVoidChallengeConfig(YamlConfig):
     @property
     def store_blood_min(self) -> int:
         """
-        @return: 大于等于多少血量时 才会选择刷新和购买
+        @return:
         """
         return self.get('store_blood_min', 50)
 
@@ -285,7 +284,7 @@ class LostVoidChallengeConfig(YamlConfig):
     @property
     def chase_new_mode(self) -> bool:
         """
-        :return: 是否优先未满级
+        :return: Whether to prioritize unfinished levels
         """
         return self.get('chase_new_mode', False)
 
@@ -323,8 +322,8 @@ def get_all_lost_void_challenge_config(with_sample: bool = True) -> list[LostVoi
 
 def get_lost_void_challenge_new_name() -> str:
     """
-    获取新的配置文件的命名
-    :return:
+    Get the name for the new configuration file
+:return:
     """
     prefix: str = '自定义-'
     max_idx: int = 0

@@ -8,7 +8,7 @@ from one_dragon.i18n import Lng
 
 
 class ImageProcessingInterface(PivotNavigatorInterface):
-    """图像处理界面"""
+    """Image processing interface"""
 
     def __init__(self, ctx: OneDragonContext, parent=None):
         self.ctx: OneDragonContext = ctx
@@ -22,7 +22,7 @@ class ImageProcessingInterface(PivotNavigatorInterface):
         )
 
     def create_sub_interface(self):
-        """创建子界面"""
+        """Create sub-interface"""
         
         # See code.
         self.add_sub_interface(ImageStitchingInterface(self.ctx, parent=self))

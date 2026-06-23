@@ -66,7 +66,7 @@ class ScreenInfoWorker(QObject):
 
 @dataclass
 class ColumnMeta:
-    """表格列元数据"""
+    """Table column metadata"""
     display_name: str
     attr_name: str | None = None
     parser: Callable[[str], Any] | None = None
@@ -75,7 +75,7 @@ class ColumnMeta:
 
 
 def _parse_rect(text: str) -> Rect:
-    """解析矩形，校验为 (x1, y1, x2, y2) 结构。"""
+    """Parse a rectangle, validated as (x1, y1, x2, y2) structure."""
     stripped = text.strip().strip('()[]')
     parts = [p.strip() for p in stripped.split(',')]
     if len(parts) != 4:
@@ -84,7 +84,7 @@ def _parse_rect(text: str) -> Rect:
 
 
 def _parse_color_range(text: str) -> list[list[int]] | None:
-    """解析颜色范围，校验为 [[r,g,b],[r,g,b]] 结构。"""
+    """Parse a color range, validated as [[r,g,b],[r,g,b]] structure."""
     if not text.strip():
         return None
     val = ast.literal_eval(text)
@@ -169,7 +169,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             icon=FluentIcon.SETTING,
             title=gt(Lng.UI_K_F7FF842B51),
             content=gt(Lng.UI_K_2D6D095FB6),
-            text=gt('更新'),
+            text=gt('Update'),
         )
         self.merge_opt.clicked.connect(self._on_merge_clicked)
         control_layout.addWidget(self.merge_opt)
@@ -259,7 +259,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
     def _init_area_table_widget(self) -> QWidget:
         """
-        创建区域表格控件
+        Create area table widget
         """
         widget = SimpleCardWidget()
         layout = QVBoxLayout(widget)
@@ -300,7 +300,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         return widget
 
     def _sync_table_width(self) -> None:
-        """同步表格宽度为所有列宽之和。"""
+        """Synchronize table width to the sum of all column widths."""
         total = sum(
             self.area_table.columnWidth(c)
             for c in range(self.area_table.columnCount())
@@ -308,11 +308,11 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.area_table.setFixedWidth(total + 2)
 
     def _on_table_column_resized(self, _index: int, _old: int, _new: int) -> None:
-        """列宽变化时同步表格整体宽度。"""
+        """When column width changes, synchronize the overall table width."""
         self._sync_table_width()
 
     def _on_popup_table(self) -> None:
-        """弹出区域表格到独立窗口。"""
+        """Pop up the area table into a separate window."""
         if self._popup_win is not None:
             self._popup_win.activateWindow()
             return
@@ -341,7 +341,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._popup_win.show()
 
     def _on_popup_closed(self) -> None:
-        """弹出窗口关闭后，将表格放回原位。"""
+        """Reset the table to its original position after the popup is closed."""
         # （layout  item）
         last = self._control_layout.count() - 1
         spacer = self._control_layout.itemAt(last)
@@ -356,7 +356,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._popup_win = None
 
     def _update_existed_yml_options(self) -> None:
-        """更新已有的yml选项。"""
+        """Update the existing yml options."""
         self.existed_yml_btn.set_items([
             ConfigItem(i.screen_name)
             for i in self.ctx.screen_loader.screen_info_list
@@ -394,12 +394,12 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         return widget
 
     def on_interface_shown(self) -> None:
-        """子界面显示时 进行初始化。"""
+        """Initialize when the child interface is shown."""
         VerticalScrollInterface.on_interface_shown(self)
         self._update_display_by_screen()
 
     def _update_display_by_screen(self) -> None:
-        """根据画面图片，统一更新界面的显示。"""
+        """Update the interface display uniformly based on the screen image."""
         chosen = self.chosen_screen is not None
 
         self.merge_opt.setDisabled(chosen)
@@ -428,7 +428,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._update_area_table_display()
 
     def _update_area_table_display(self):
-        """更新区域表格的显示。"""
+        """Update the area table display."""
         self.area_table.blockSignals(True)
         area_list = [] if self.chosen_screen is None else self.chosen_screen.area_list
         area_cnt = len(area_list)
@@ -469,7 +469,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.area_table.blockSignals(False)
 
     def _update_image_display(self):
-        """更新图片显示。"""
+        """Update the image display."""
         image_to_show = None if self.chosen_screen is None else self.chosen_screen.get_image_to_show(self.area_table_row_selected)
         if image_to_show is not None:
             image = Cv2Image(image_to_show)
@@ -482,7 +482,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             self.image_label.setImage(None)
 
     def _on_choose_existed_yml(self, screen_name: str):
-        """选择了已有的yml。"""
+        """An existing yml has been selected."""
         self.chosen_screen = None
         # See code.
         with suppress(Exception):
@@ -495,7 +495,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._whole_update.signal.emit()
 
     def _on_create_clicked(self):
-        """创建一个新的。"""
+        """Create a new one."""
         if self.chosen_screen is not None:
             return
 
@@ -505,7 +505,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._whole_update.signal.emit()
 
     def _on_save_clicked(self) -> None:
-        """保存。"""
+        """Save."""
         if self.chosen_screen is None:
             return
 
@@ -513,7 +513,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._existed_yml_update.signal.emit()
 
     def _on_delete_clicked(self) -> None:
-        """删除。"""
+        """Delete."""
         if self.chosen_screen is None:
             return
         self.ctx.screen_loader.delete_screen(self.chosen_screen.screen_id)
@@ -522,7 +522,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._existed_yml_update.signal.emit()
 
     def _on_cancel_clicked(self) -> None:
-        """取消编辑。"""
+        """Cancel editing."""
         self.chosen_screen = None
         self.existed_yml_btn.blockSignals(True)
         self.existed_yml_btn.setCurrentIndex(-1)
@@ -535,7 +535,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._whole_update.signal.emit()
 
     def choose_existed_image(self) -> None:
-        """选择已有的环图片。"""
+        """Select an existing image."""
         default_dir = os_utils.get_path_under_work_dir('.debug', 'images')
         if self.last_screen_dir is not None:
             default_dir = self.last_screen_dir
@@ -557,7 +557,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             self._on_image_chosen(fix_file_path)
 
     def _on_image_chosen(self, image_file_path: str) -> None:
-        """选择图片之后的回调。"""
+        """Callback after an image is selected."""
         if self.chosen_screen is None:
             return
 
@@ -566,7 +566,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_screenshot_clicked(self) -> None:
         """
-        截图按钮点击
+        Screenshot button clicked.
         :return:
         """
         _, screen = self.ctx.controller.screenshot()
@@ -584,10 +584,11 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._image_update.signal.emit()
 
     def _on_image_pasted(self, image_data) -> None:
-        """通过拖放或粘贴加载图片后的回调，等同于“选择图片”。
+        """
+        Callback after loading an image via drag-and-drop or paste, equivalent to "Select Image".
 
         Args:
-            image_data: 文件路径 (str) 或 numpy 数组 (RGB 格式)
+            image_data: File path (str) or numpy array (RGB format)
         """
         if self.chosen_screen is None:
             return
@@ -624,10 +625,11 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             self._on_template_chosen(fix_file_path)
 
     def _on_template_chosen(self, template_file_path: str) -> None:
-        """选择模板后 导入模板对应的区域。
+        """
+        After selecting a template, import the area corresponding to the template.
 
         Args:
-            template_file_path: 模板文件路径
+            template_file_path: path of the template file
         """
         if self.chosen_screen is None:
             return
@@ -673,7 +675,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.chosen_screen.pc_alt = self.pc_alt_opt.isChecked()
 
     def _on_area_add_clicked(self) -> None:
-        """新增一个区域。"""
+        """Add a new area."""
         if self.chosen_screen is None:
             return
 
@@ -681,7 +683,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._area_table_update.signal.emit()
 
     def _on_row_delete_clicked(self):
-        """删除一行。"""
+        """Delete a row."""
         if self.chosen_screen is None:
             return
 
@@ -693,7 +695,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             self._image_update.signal.emit()
 
     def _on_area_table_cell_changed(self, row: int, column: int) -> None:
-        """表格内容改变。"""
+        """Table cell content changed."""
         if self.chosen_screen is None:
             return
         if row < 0 or row >= len(self.chosen_screen.area_list):
@@ -741,11 +743,12 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self._add_history_record(table_change)
 
     def _on_image_left_clicked(self, x: int, y: int) -> None:
-        """图片上左键单击后显示坐标。
+        """
+        Show coordinates after left click on image.
 
         Args:
-            x: 点击的x坐标
-            y: 点击的y坐标
+            x: x coordinate of the click
+            y: y coordinate of the click
         """
         if self.chosen_screen is None or self.chosen_screen.screen_image is None:
             return
@@ -754,7 +757,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.y_pos_label.setText(str(y))
 
     def _on_image_rect_selected(self, x1: int, y1: int, x2: int, y2: int) -> None:
-        """在图片上选择一个区域后的回调。"""
+        """Callback after selecting a region on the image."""
         if self.chosen_screen is None or self.area_table_row_selected is None:
             return
         if self.area_table_row_selected < 0 or self.area_table_row_selected >= len(self.chosen_screen.area_list):
@@ -801,7 +804,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         """
-        处理键盘快捷键
+        Handle keyboard shortcuts
         """
         # Mixin
         if self.history_key_press_event(event):
@@ -811,20 +814,20 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
     def _handle_specific_keys(self, event: QKeyEvent) -> bool:
         """
-        处理画面管理特定的键盘快捷键
+        Handle screen management specific keyboard shortcuts
         """
         # See code.
         return False
 
     def _has_valid_context(self) -> bool:
         """
-        检查是否有有效的上下文（选中的屏幕）
+        Check whether there is a valid context (selected screen).
         """
         return self.chosen_screen is not None
 
     def _apply_undo(self, change_record: dict[str, Any]) -> None:
         """
-        应用撤销操作
+        Apply undo operation
         """
         if self.chosen_screen is None:
             return
@@ -874,7 +877,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
     def _apply_redo(self, change_record: dict[str, Any]) -> None:
         """
-        应用重做操作
+        Apply redo operation
         """
         if self.chosen_screen is None:
             return

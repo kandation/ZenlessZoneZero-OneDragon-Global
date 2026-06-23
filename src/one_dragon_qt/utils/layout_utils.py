@@ -17,7 +17,7 @@ class IconSize(NamedTuple):
 
 
 def apply_shadow(widget: QWidget, blur: int = 5, offset_x: int = 0, offset_y: int = 0, alpha: int = 255) -> None:
-    """为控件添加阴影效果"""
+    """Add shadow effect to widget"""
     shadow = QGraphicsDropShadowEffect(widget)
     shadow.setBlurRadius(blur)
     shadow.setOffset(offset_x, offset_y)

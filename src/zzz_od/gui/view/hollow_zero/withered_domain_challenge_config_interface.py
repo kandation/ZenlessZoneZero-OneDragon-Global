@@ -177,7 +177,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         VerticalScrollInterface.on_interface_shown(self)
@@ -186,7 +186,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _update_whole_display(self) -> None:
         """
-        根据画面图片，统一更新界面的显示
+        Update the overall display based on the screen image.
         :return:
         """
         chosen = self.chosen_config is not None
@@ -240,7 +240,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _update_existed_yml_options(self) -> None:
         """
-        更新已有的yml选项
+        yml
         :return:
         """
         self.existed_yml_btn.blockSignals(True)
@@ -254,15 +254,13 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _update_auto_battle_opts(self) -> None:
         """
-        自动战斗的配置下拉框
-        :return:
+        Auto battle configuration dropdown :return:
         """
         self.auto_battle_opt.set_options_by_list(get_auto_battle_op_config_list('auto_battle'))
 
     def _update_pathfinding_input_display(self) -> None:
         """
-        寻路相关的显示
-        :return:
+        Pathfinding related display :return:
         """
         chosen = self.chosen_config is not None
         is_sample = self.chosen_config is None or self.chosen_config.is_sample
@@ -283,7 +281,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_choose_existed_yml(self, idx: int):
         """
-        选择了已有的yml
+        yml
         :param idx:
         :return:
         """
@@ -292,7 +290,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_create_clicked(self):
         """
-        创建一个新的
+        Create a new one
         :return:
         """
         if self.chosen_config is not None:
@@ -305,7 +303,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_copy_clicked(self):
         """
-        复制一个
+        Copy one
         :return:
         """
         if self.chosen_config is None:
@@ -316,7 +314,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_save_clicked(self) -> None:
         """
-        保存配置
+        Save configuration
         :return:
         """
         if self.chosen_config is None:
@@ -327,7 +325,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_delete_clicked(self) -> None:
         """
-        删除
+        Delete
         :return:
         """
         _title = '删除确认'
@@ -346,7 +344,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_cancel_clicked(self) -> None:
         """
-        取消编辑
+        Cancel editing
         :return:
         """
         if self.chosen_config is None:

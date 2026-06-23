@@ -23,7 +23,7 @@ class OperationDebugApp(ZApplication):
 
     def __init__(self, ctx: ZContext):
         """
-        识别后进行闪避
+        Dodge after recognition
         """
         ZApplication.__init__(
             self,
@@ -49,7 +49,7 @@ class OperationDebugApp(ZApplication):
     @operation_node(Lng.OP_K_32D63583BB, is_start_node=True)
     def check_gamepad(self) -> OperationRoundResult:
         """
-        检测手柄
+        Detect gamepad
         :return:
         """
         if self.ctx.battle_assistant_config.control_method == ControlMethodEnum.KEYBOARD.value.value:
@@ -70,7 +70,7 @@ class OperationDebugApp(ZApplication):
     @operation_node(Lng.OP_K_BD887C0B09)
     def load_op(self) -> OperationRoundResult:
         """
-        加载战斗指令
+        Load battle commands
         :return:
         """
         template_name = self._get_config().operation_template
@@ -120,7 +120,7 @@ class OperationDebugApp(ZApplication):
     @operation_node(Lng.OP_K_00DFA22140)
     def run_operations(self) -> OperationRoundResult:
         """
-        执行指令
+        Execute instructions
         :return:
         """
         self.ops[self.op_idx].execute()

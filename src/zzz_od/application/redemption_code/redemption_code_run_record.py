@@ -26,19 +26,20 @@ class RedemptionCodeRunRecord(AppRunRecord):
         self.valid_code_list: list[RedemptionCode] = self._load_redemption_codes()
 
     def _get_codes_from_config(self, config: YamlConfig) -> dict[str, int]:
-        """从配置中获取兑换码字典 {code: end_dt}"""
+        """{code: end_dt}"""
         codes = config.get('codes', {})
         if isinstance(codes, dict):
             return codes
         return {}
 
     def _load_redemption_codes(self) -> list[RedemptionCode]:
-        """从配置文件加载兑换码
+        """
+        Load redemption codes from the configuration file.
 
-        合并用户配置和示例配置，用户配置优先
+        Merge user configuration and sample configuration, user configuration takes precedence.
 
         Returns:
-            兑换码列表
+            list of redemption codes
         """
         config = RedemptionCodeConfig()
         merged: dict[str, int] = {}
@@ -74,7 +75,7 @@ class RedemptionCodeRunRecord(AppRunRecord):
     @property
     def used_code_list(self) -> list[str]:
         """
-        已使用的兑换码
+        Used redemption codes
         :return:
         """
         return self.get('used_code_list', [])
@@ -82,14 +83,14 @@ class RedemptionCodeRunRecord(AppRunRecord):
     @used_code_list.setter
     def used_code_list(self, new_value: list[str]) -> None:
         """
-        已使用的兑换码
+        Used redemption codes
         :return:
         """
         self.update('used_code_list', new_value)
 
     def get_unused_code_list(self, dt: str) -> list[str]:
         """
-        按日期获取未使用的兑换码
+        Get unused redemption codes by date
         :return:
         """
         valid_code_strings = [

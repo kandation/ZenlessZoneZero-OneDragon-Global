@@ -25,7 +25,6 @@ class LostVoidChooseGear(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        入口处 人物武备和通用武备的选择
         :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name='迷失之地-武备选择')
@@ -87,8 +86,8 @@ class LostVoidChooseGear(ZOperation):
 
     def _find_gears_with_status(self) -> tuple[list[tuple[Any, bool]], Any]:
         """
-        使用CV流水线查找武备及其状态
-        :return: (武备轮廓, 是否有等级)
+        CV
+        :return: (, )
         """
 
         # ，1
@@ -151,8 +150,8 @@ class LostVoidChooseGear(ZOperation):
             gear_context: Any,
     ) -> tuple[list[LostVoidArtifactPos], list[bool]]:
         """
-        逐个点击武备，等待1秒截图，裁剪“武备名称”区域，按实际数量纵向拼图后统一OCR。
-        按从上到下的OCR结果回填到从左到右的武备槽位。
+        Click each gear one by one, wait 1 second, screenshot, crop "gear name" area, vertically stitch by actual count, then OCR as a whole.
+Map the top-to-bottom OCR results back to left-to-right gear slots.
         """
         if len(gear_with_status) == 0:
             return [], []

@@ -12,7 +12,7 @@ from one_dragon_qt.widgets.teaching_tip import TeachingTip
 
 
 class IconButton(TransparentToolButton):
-    """包含下拉框的自定义设置卡片类。"""
+    """Custom setting card class containing a dropdown box."""
 
     @singledispatchmethod
     def __init__(self, parent=None):
@@ -42,7 +42,7 @@ class IconButton(TransparentToolButton):
         self.tip_content: str = tip_content
 
     def eventFilter(self, watched, event: QEvent) -> bool:
-        """处理鼠标事件。"""
+        """Handle mouse events."""
         if event.type() == QEvent.Type.Enter:
             self._show_tooltip()
         elif event.type() == QEvent.Type.Leave:
@@ -50,7 +50,7 @@ class IconButton(TransparentToolButton):
         return super().eventFilter(watched, event)
 
     def _show_tooltip(self) -> None:
-        """显示工具提示。"""
+        """Show tooltip."""
         self._hide_tooltip()  # tip
         self._tooltip = TeachingTip.create(
             target=self,
@@ -71,7 +71,7 @@ class IconButton(TransparentToolButton):
             self._tooltip.move(tooltip_pos)
 
     def _hide_tooltip(self) -> None:
-        """隐藏工具提示。"""
+        """Hide tooltip."""
         # None  close()
         tip = self._tooltip
         self._tooltip = None

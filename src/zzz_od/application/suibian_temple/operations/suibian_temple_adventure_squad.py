@@ -26,26 +26,26 @@ class SuibianTempleAdventureSquad(ZOperation):
         dispatch: bool = True,
     ):
         """
-        随便观 - 游历
+        Suibian Temple - Adventure
 
-        需要在随便观主界面时候调用，完成后返回随便观主界面
+        Must be called from Suibian Temple main interface, returns to Suibian Temple main interface after completion
 
-        操作步骤
-        0. 前往游历画面
-        1. 如果进行收获，则点击游历小队；否则跳到4
-        2. 点击游历完成，如果有的话
-            2.1. 点击 可收获 -> 确认
-            2.2. 点击 自动选择邦布
-            2.3. 邦布电量不足 -> 返回第1步
-            2.4. 开启了饮茶仙 且本次不是目标不是派遣 -> 返回第1步
-            2.5. 派遣 -> 返回第1步
-        3. 没有游历完成了，返回到游历的主界面
-        4. 如果进行派遣 则进入5；否则进入6
-        5. 点击 可派遣小队，如果有的话
-            5.1. 执行派遣op
-        6. 返回随便观
+        Steps
+        0. Go to adventure screen
+        1. If harvesting, click adventure squad; otherwise skip to 4
+        2. Click adventure complete if any
+            2.1. Click harvestable -> confirm
+            2.2. Click auto select bangboo
+            2.3. Low bangboo energy -> return to step 1
+            2.4. Yinchaxian enabled and current objective is not dispatch -> return to step 1
+            2.5. Dispatch -> return to step 1
+        3. No more adventures complete, return to adventure main screen
+        4. If dispatching, go to 5; otherwise go to 6
+        5. Click dispatchable squad if any
+            5.1. Execute dispatch op
+        6. Return to Suibian Temple
         Args:
-            ctx: 上下文
+            ctx: context
         """
         ZOperation.__init__(
             self, ctx, op_name=f"{gt(Lng.GAME_K_4FF67D888A, 'game')} {gt(Lng.GAME_K_292BCA4D66, 'game')}"

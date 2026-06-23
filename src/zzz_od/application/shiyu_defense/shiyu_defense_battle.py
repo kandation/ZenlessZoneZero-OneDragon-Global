@@ -25,13 +25,11 @@ class ShiyuDefenseBattle(ZOperation):
 
     def __init__(self, ctx: ZContext, predefined_team_idx: int):
         """
-        确定进入战斗后调用
-        无论胜利失败 最后画面会在
-        - 战斗胜利 - 下一层的战斗开始画面
-        - 战斗胜利 - 结算画面
-        - 失败 - 选择节点画面 左上角有街区2字
-        @param ctx: 上下文
-        @param predefined_team_idx: 预备编队的下标
+        -  - 
+        -  - 
+        -  -  2
+        @param ctx: 
+        @param predefined_team_idx:
         """
         ZOperation.__init__(
             self, ctx,
@@ -238,9 +236,9 @@ class ShiyuDefenseBattle(ZOperation):
 
     def check_shiyu_countdown(self, screen: MatLike) -> bool:
         """
-        检查防卫战倒计时状态
-        :param screen: 屏幕截图
-        :return: True表示有倒计时（战斗继续），False表示没有倒计时（战斗结束）
+        Check shiyu defense countdown status
+        :param screen: screen screenshot
+        :return: True if countdown exists (battle continues), False if no countdown (battle ended)
         """
         try:
             # See code.
@@ -259,9 +257,9 @@ class ShiyuDefenseBattle(ZOperation):
 
     def check_teleport_point(self, screen: MatLike) -> Rect | None:
         """
-        检测防卫战空洞传送点
-        :param screen: 屏幕截图
-        :return: 传送点的矩形区域，找不到返回None
+        Check shiyu defense hollow teleport point
+        :param screen: screen screenshot
+        :return: rectangular region of teleport point, None if not found
         """
         try:
             result = self.ctx.cv_service.run_pipeline('防卫战空洞传送点', screen, timeout=1.0)

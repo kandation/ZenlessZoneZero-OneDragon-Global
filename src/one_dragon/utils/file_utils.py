@@ -3,15 +3,16 @@ from pathlib import Path
 
 
 def find_src_dir(file_path: Path | str) -> Path | None:
-    """从文件路径中查找最后一个 'src' 目录
+    """
+    Find the last 'src' directory in a file path
 
-    反向查找路径中最后一个名为 'src' 的目录，返回该目录的完整路径。
+    Reverse search the path for the last directory named 'src', return the full path of that directory.
 
     Args:
-        file_path: 文件或目录的路径
+        file_path: File or directory path
 
     Returns:
-        Path | None: src 目录路径（含 src 本身），找不到返回 None
+        Path | None: src directory path (including src itself), returns None if not found
     """
     parts = Path(file_path).parts
     try:
@@ -23,10 +24,10 @@ def find_src_dir(file_path: Path | str) -> Path | None:
 
 def unzip_file(zip_file_path: str, unzip_dir_path: str) -> bool:
     """
-    解压一个压缩包
-    :param zip_file_path: 压缩包文件的路径。
-    :param unzip_dir_path: 解压位置的文件夹
-    :return: 是否解压成功
+    Unzip an archive
+    :param zip_file_path: Path of the archive file.
+    :param unzip_dir_path: Folder for extraction
+    :return: Whether extraction was successful
     """
     try:
         with zipfile.ZipFile(zip_file_path, 'r') as zip_ref:

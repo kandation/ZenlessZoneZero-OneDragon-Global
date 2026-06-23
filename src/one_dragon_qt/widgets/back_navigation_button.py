@@ -6,7 +6,7 @@ from one_dragon_qt.widgets.navigation_button import NavigationToggleButton
 
 
 class BackNavigationButton(NavigationToggleButton):
-    """导航栏上的返回按钮。紧凑尺寸，平时禁用外观，激活时强调色背景 + 白色图标。"""
+    """Navigation bar back button. Compact size, normally disabled appearance, accent color background + white icon when active."""
 
     def __init__(self, on_click, parent=None) -> None:
         super().__init__(

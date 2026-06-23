@@ -5,10 +5,11 @@ from typing import cast
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
+from one_dragon.utils.i18_utils import gt
 
 
 class NotifyLevel:
-    """旧版通知等级，仅用于迁移已有配置。"""
+    """Old version notification level, only used for migrating existing configurations."""
 
     OFF = 0
     APP = 1
@@ -17,20 +18,20 @@ class NotifyLevel:
 
 
 class NotifyLifecycleMode(Enum):
-    """应用生命周期通知模式。"""
+    """Application lifecycle notification mode."""
 
-    OFF = ConfigItem(label='关闭', value='off', desc='不发送开始和结束通知')
-    FINISH_ONLY = ConfigItem(label='仅结束', value='finish_only', desc='应用完成后发送通知')
-    START_AND_FINISH = ConfigItem(label='开始和结束', value='start_and_finish', desc='应用开始和完成时发送通知')
+    OFF = ConfigItem(label=gt('Close'), value='off', desc='不发送开始和结束通知')
+    FINISH_ONLY = ConfigItem(label=gt('On Completion Only'), value='finish_only', desc='应用完成后发送通知')
+    START_AND_FINISH = ConfigItem(label=gt('Start and End'), value='start_and_finish', desc='应用开始和完成时发送通知')
 
 
 class NotifyDetailMode(Enum):
-    """节点细节通知模式。"""
+    """Node detail notification mode."""
 
-    OFF = ConfigItem(label='关闭', value='off', desc='不发送节点细节通知')
-    ERROR_ONLY = ConfigItem(label='仅失败', value='error_only', desc='只在节点失败时立即通知')
-    ALL = ConfigItem(label='逐条', value='all', desc='每个标记节点完成后立即通知')
-    MERGE = ConfigItem(label='合并', value='merge', desc='应用结束时合并发送节点细节')
+    OFF = ConfigItem(label=gt('Close'), value='off', desc='不发送节点细节通知')
+    ERROR_ONLY = ConfigItem(label=gt('On Failure Only'), value='error_only', desc='只在节点失败时立即通知')
+    ALL = ConfigItem(label=gt('One by one'), value='all', desc='每个标记节点完成后立即通知')
+    MERGE = ConfigItem(label=gt('Merge'), value='merge', desc='应用结束时合并发送节点细节')
 
 
 class NotifyConfig(YamlConfig):
@@ -42,7 +43,7 @@ class NotifyConfig(YamlConfig):
 
     @property
     def title(self) -> str:
-        return self.get('title', '一条龙运行通知')
+        return self.get('title', gt('One-click task notification'))
 
     @title.setter
     def title(self, new_value: str) -> None:
@@ -73,7 +74,7 @@ class NotifyConfig(YamlConfig):
 
     def get_app_notify_modes(self, app_id: str) -> tuple[str, str]:
         """
-        获取应用通知二维模式。
+        Get the two-dimensional notification modes for the application.
         """
         app_setting = self.application_notify_settings.get(app_id)
         if isinstance(app_setting, dict):
@@ -90,7 +91,7 @@ class NotifyConfig(YamlConfig):
         detail: str | None = None,
     ) -> None:
         """
-        设置应用通知二维模式。
+        Set the two-dimensional notification modes for the application.
         """
         current_lifecycle, current_detail = self.get_app_notify_modes(app_id)
         next_lifecycle = current_lifecycle if lifecycle is None else lifecycle
@@ -108,27 +109,27 @@ class NotifyConfig(YamlConfig):
 
     def get_app_lifecycle_mode(self, app_id: str) -> str:
         """
-        获取应用生命周期通知模式。
+        Get the application lifecycle notification mode.
         """
         lifecycle, _ = self.get_app_notify_modes(app_id)
         return lifecycle
 
     def set_app_lifecycle_mode(self, app_id: str, mode: str) -> None:
         """
-        设置应用生命周期通知模式。
+        Set the application lifecycle notification mode.
         """
         self.set_app_notify_modes(app_id, lifecycle=mode)
 
     def get_app_detail_mode(self, app_id: str) -> str:
         """
-        获取节点细节通知模式。
+        Get the node detail notification mode.
         """
         _, detail = self.get_app_notify_modes(app_id)
         return detail
 
     def set_app_detail_mode(self, app_id: str, mode: str) -> None:
         """
-        设置节点细节通知模式。
+        Set the node detail notification mode.
         """
         self.set_app_notify_modes(app_id, detail=mode)
 
@@ -136,7 +137,7 @@ class NotifyConfig(YamlConfig):
 
     def _migrate_legacy_config(self) -> None:
         """
-        将 main 分支旧版通知配置迁移为二维配置并落盘。
+        Migrate the legacy notification configuration from the main branch to the two-dimensional configuration and persist it.
         """
         if isinstance(self.get('applications', None), dict):
             return
@@ -155,14 +156,14 @@ class NotifyConfig(YamlConfig):
 
     def _get_legacy_modes(self, app_id: str) -> tuple[str, str]:
         """
-        获取旧版配置映射出的新版二维模式。
+        Get the new two-dimensional mode mapped from the legacy configuration.
         """
         level = int(self.get(app_id, NotifyLevel.ALL))
         return self._legacy_level_to_modes(level)
 
     def _legacy_level_to_modes(self, level: int) -> tuple[str, str]:
         """
-        将旧版通知等级转换为新版二维模式。
+        Convert the legacy notification level to the new two-dimensional mode.
         """
         if level <= NotifyLevel.OFF:
             return NotifyLifecycleMode.OFF.value.value, NotifyDetailMode.OFF.value.value

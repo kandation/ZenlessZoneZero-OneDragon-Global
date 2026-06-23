@@ -1,7 +1,8 @@
-"""插件模块加载工具
+"""
+Plugin module loading utilities
 
-提供插件式文件发现和动态导入的共享工具函数。
-被 ApplicationFactoryManager 和 AppSettingManager 共同使用。
+Provides shared utility functions for plugin-style file discovery and dynamic imports.
+Used by both ApplicationFactoryManager and AppSettingManager.
 """
 
 from __future__ import annotations
@@ -20,15 +21,16 @@ def resolve_module_name(
     source: PluginSource,
     base_dir: Path,
 ) -> tuple[str, Path] | None:
-    """根据文件路径和插件来源，解析出 dotted module name 和 module_root。
+    """
+    Resolve dotted module name and module_root from file path and plugin source.
 
     Args:
-        file_path: .py 文件的绝对路径
-        source: 插件来源
-        base_dir: 扫描根目录（BUILTIN 时忽略，用 find_src_dir；THIRD_PARTY 时用此值）
+        file_path: Absolute path to the .py file
+        source: Plugin source
+        base_dir: Scan root directory (ignored for BUILTIN, uses find_src_dir; used as-is for THIRD_PARTY)
 
     Returns:
-        (module_name, module_root) 或 None（无法解析时）
+        (module_name, module_root) or None (if resolution fails)
     """
     module_root = find_src_dir(file_path) if source == PluginSource.BUILTIN else base_dir
     if module_root is None:
@@ -45,11 +47,12 @@ def resolve_module_name(
 
 
 def ensure_sys_path(directory: Path, added_paths: set[str] | None = None) -> None:
-    """确保目录在 sys.path 中（用于第三方插件）。
+    """
+    Ensure a directory is in sys.path (for third-party plugins).
 
     Args:
-        directory: 要添加的目录
-        added_paths: 可选的已添加路径集合，用于去重追踪
+        directory: Directory to add
+        added_paths: Optional set of already added paths for deduplication tracking
     """
     dir_str = str(directory.resolve())
     if dir_str not in sys.path:
@@ -66,19 +69,20 @@ def import_module_from_file(
     *,
     reload: bool = False,
 ) -> ModuleType:
-    """通过 spec_from_file_location 导入模块，自动处理中间包。
+    """
+    Import a module via spec_from_file_location, automatically handling intermediate packages.
 
     Args:
-        file_path: .py 文件的绝对路径
-        module_name: dotted module name
-        module_root: 模块根目录（顶层包的父目录）
-        reload: 为 True 时强制重新加载已存在的模块
+        file_path: Absolute path to the .py file
+        module_name: Dotted module name
+        module_root: Module root directory (parent of the top-level package)
+        reload: If True, force reload an already existing module
 
     Returns:
-        已加载的模块
+        Imported module
 
     Raises:
-        ImportError: 模块导入失败
+        ImportError: Module import failed
     """
     if not reload and module_name in sys.modules:
         return sys.modules[module_name]
@@ -103,7 +107,7 @@ def import_module_from_file(
 
 
 def _ensure_parent_packages(module_name: str, module_root: Path) -> None:
-    """确保 module_name 的所有中间包已注册到 sys.modules。"""
+    """Ensure all intermediate packages of module_name are registered in sys.modules."""
     parts = module_name.split(".")
     for i in range(len(parts) - 1):
         pkg_name = ".".join(parts[: i + 1])

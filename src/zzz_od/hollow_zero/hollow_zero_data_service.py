@@ -49,7 +49,7 @@ class HallowZeroDataService:
 
     def get_normal_event_by_name(self, event_name: str) -> Optional[HallowZeroEvent]:
         """
-        通过事件名称获取事件
+        Get event by event name
         """
         for event in self.normal_events:
             if event.event_name == event_name:
@@ -141,9 +141,9 @@ class HallowZeroDataService:
 
     def match_resonium_by_ocr_full(self, name_full_str: str) -> Optional[Resonium]:
         """
-        使用 [类型]名称 的文本匹配鸣徽
-        :param name_full_str: 识别的文本 [类型]名称
-        :return 鸣徽
+        [] 
+        :param name_full_str:  []
+        :return
         """
         name_full_str = name_full_str.strip()
         name_full_str = name_full_str.replace('[', '')
@@ -200,10 +200,8 @@ class HallowZeroDataService:
 
     def check_resonium_priority(self, input_str: str) -> Tuple[List[str], str]:
         """
-        校验优先级的文本输入
-        错误的输入会被过滤掉
         :param input_str:
-        :return: 匹配的鸣徽和错误信息
+        :return:
         """
         if input_str is None or len(input_str) == 0:
             return [], ''
@@ -265,21 +263,21 @@ class HallowZeroDataService:
 
     def get_default_go_in_1_step_entry_list(self) -> List[str]:
         """
-        默认的一步可达前往的格子类型
+        Default one-step reachable grid types
         :return:
         """
         return [entry.entry_name for entry in self.entry_list if entry.is_benefit]
 
     def get_only_boss_go_in_1_step_entry_list(self) -> List[str]:
         """
-        速通模式的一步可达前往的格子类型
+        Speedrun mode one-step reachable grid types
         :return:
         """
         return []
 
     def get_default_waypoint_entry_list(self) -> List[str]:
         """
-        默认的途径点类型
+        Default waypoint entry type
         :return:
         """
         return [
@@ -292,7 +290,7 @@ class HallowZeroDataService:
 
     def get_only_boss_waypoint_entry_list(self) -> List[str]:
         """
-        速通模式的途径点类型
+        Speedrun mode waypoint entry type
         :return:
         """
         return [
@@ -303,14 +301,13 @@ class HallowZeroDataService:
 
     def get_default_avoid_entry_list(self) -> List[str]:
         """
-        默认的避免途经点类型
+        Default avoid waypoint entry type
         :return:
         """
         return ['危机', '双重危机', '限时战斗']
 
     def get_no_battle_list(self) -> List[str]:
         """
-        不包含战斗的类型
         @return:
         """
         return [

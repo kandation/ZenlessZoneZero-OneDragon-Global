@@ -17,7 +17,7 @@ class PushPlus(PushChannel):
                 title=gt(Lng.UI_USER_TOKEN),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入用户令牌",
+                placeholder=gt('Enter user token'),
                 required=True
             ),
             PushChannelConfigField(
@@ -25,7 +25,7 @@ class PushPlus(PushChannel):
                 title=gt(Lng.UI_K_424D74F919),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入群组编码"
+                placeholder=gt('Enter group code')
             ),
             PushChannelConfigField(
                 var_suffix="TEMPLATE",
@@ -48,21 +48,21 @@ class PushPlus(PushChannel):
                 title=gt(Lng.UI_FRIEND_TOKEN_OR_USER_ID),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="微信公众号：好友令牌；企业微信：用户ID"
+                placeholder=gt('WeChat Official Account: Friend Token; WeCom: User ID')
             ),
             PushChannelConfigField(
                 var_suffix="WEBHOOK",
                 title=gt(Lng.UI_K_ECE709E7C8),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="可在公众号上扩展配置出更多渠道"
+                placeholder=gt('Can extend configuration on official account for more channels')
             ),
             PushChannelConfigField(
                 var_suffix="CALLBACKURL",
                 title=gt(Lng.UI_K_0FBBA52E4C),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="会把推送最终结果通知到这个地址上"
+                placeholder=gt('Final results will be pushed to this address')
             )
         ]
 
@@ -82,17 +82,17 @@ class PushPlus(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 PushPlus
+        Push message to PushPlus
 
         Args:
-            config: 配置字典，包含各种PushPlus配置项
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（PushPlus暂不支持图片推送）
-            proxy_url: 代理地址
+            config: Configuration dict, containing various PushPlus configuration items
+            title: Message title
+            content: Message content
+            image: Image data (PushPlus does not support image push yet)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether success, error message
         """
         try:
             token = config.get('TOKEN', '')
@@ -140,13 +140,13 @@ class PushPlus(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 PushPlus 配置
+        Validate PushPlus configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dict
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         token = config.get('TOKEN', '')
 

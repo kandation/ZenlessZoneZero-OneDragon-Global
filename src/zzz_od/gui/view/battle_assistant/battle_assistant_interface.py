@@ -52,7 +52,7 @@ from one_dragon.i18n import Lng
 
 
 class BattleAssistantInterface(AppRunInterface):
-    """战斗助手界面，合并自动战斗和闪避助手，整个配置区域使用 QStackedWidget"""
+    """Battle assistant interface, combines auto-battle and dodge assistant, the entire configuration area uses QStackedWidget"""
 
     auto_op_loaded_signal = Signal()
 
@@ -226,7 +226,7 @@ class BattleAssistantInterface(AppRunInterface):
     # ------------------------------------------------------------------
 
     def _on_stacked_page_changed(self, index: int) -> None:
-        """切换页面时，让 QStackedWidget 高度跟随当前页面"""
+        """When switching pages, make QStackedWidget height follow the current page"""
         for i in range(self.mode_stacked.count()):
             w = self.mode_stacked.widget(i)
             if i == index:

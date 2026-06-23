@@ -53,8 +53,8 @@ class RandomPlayApp(ZApplication):
 
     def handle_init(self) -> None:
         """
-        执行前的初始化 由子类实现
-        注意初始化要全面 方便一个指令重复使用
+        Initialization before execution, implemented by subclasses
+        Note that initialization should be comprehensive for easy reuse of a command
         """
         self._all_video_themes: list[str] = [
             '纪实', '怀旧', '冒险', '幻想', '喜剧', '动作', '惊悚', '悬疑',
@@ -82,8 +82,8 @@ class RandomPlayApp(ZApplication):
     @operation_node(Lng.OP_K_FD8EA6ACC4, node_max_retry_times=10)
     def move_and_interact(self) -> OperationRoundResult:
         """
-        录像店-柜台：转向正东后前移再交互
-        澄辉坪-录像店营业点：传送落点已正对入口，直接交互
+        Video store - counter: turn east, move forward, then interact
+        Chenghui Square - video store business point: teleport landing point already facing entrance, interact directly
         :return:
         """
         if self.config.transport_point == RandomPlayTransportPoint.POINT_1.value.value:
@@ -135,7 +135,7 @@ class RandomPlayApp(ZApplication):
     @operation_node(Lng.OP_K_CEED01CD94)
     def click_promoter_entry(self) -> OperationRoundResult:
         """
-        在经营状况页面 点击代理人的位置
+        On the operating status page, click the position of the agent
         :return:
         """
         return self.round_by_click_area('影像店营业', '宣传员入口',
@@ -145,7 +145,7 @@ class RandomPlayApp(ZApplication):
     @operation_node(Lng.OP_K_6BD920BA91)
     def choose_promoter(self) -> OperationRoundResult:
         """
-        在经营状况页面 点击代理人的位置
+        On the operating status page, click the position of the agent
         :return:
         """
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '选择宣传员')
@@ -193,7 +193,7 @@ class RandomPlayApp(ZApplication):
         return self.round_retry(wait=0.5)
 
     def _try_select_agent(self, agent_name: str, area) -> bool:
-        """尝试通过名称 OCR 或头像匹配选择代理人"""
+        """Try to select agent by name OCR or avatar matching."""
         result = self.round_by_ocr_and_click(self.last_screenshot, agent_name, area=area,
                                              color_range=[(230, 230, 230), (255, 255, 255)])
         if result.is_success:
@@ -208,9 +208,8 @@ class RandomPlayApp(ZApplication):
 
     def get_pos_by_avatar(self, screen: MatLike, target_agent_name: str) -> MatchResult | None:
         """
-        根据头像匹配
-        @param screen: 游戏画面
-        @param target_agent_name: 需要选择的代理人名称
+        @param screen: 
+        @param target_agent_name: 
         @return:
         """
         agent: Agent | None = None
@@ -272,7 +271,7 @@ class RandomPlayApp(ZApplication):
     @operation_node(Lng.OP_K_7ECD39AC72)
     def click_video_entry(self) -> OperationRoundResult:
         """
-        在经营状况页面 点击录像带的位置
+        On the operating status page, click the position of the video tape
         :return:
         """
         return self.round_by_click_area('影像店营业', '录像带入口',
@@ -294,7 +293,7 @@ class RandomPlayApp(ZApplication):
     @operation_node(Lng.OP_K_BEDF850D24)
     def click_filter(self) -> OperationRoundResult:
         """
-        在录像带画面 点击上架筛选
+        On the video tape screen, click the listing filter
         :return:
         """
         if self._current_idx >= len(self._need_video_themes):
@@ -311,7 +310,7 @@ class RandomPlayApp(ZApplication):
     @operation_node(Lng.OP_K_E2FB0B7161)
     def choose_theme(self) -> OperationRoundResult:
         """
-        选择主题
+        Select theme
         :return:
         """
         area = self.ctx.screen_loader.get_area('影像店营业', '主题筛选')
@@ -349,7 +348,7 @@ class RandomPlayApp(ZApplication):
     @operation_node(Lng.OP_K_4A50988F83)
     def choose_onshelf(self) -> OperationRoundResult:
         """
-        上架
+        Put on shelf
         :return:
         """
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '下架',)

@@ -91,10 +91,11 @@ class PhosWindow(MSFluentWindow, PhosFluentWindowBase):
 
 
 class PhosTitleBar(SplitTitleBar):
-    """One Dragon 自定义标题栏
+    """
+    One Dragon custom title bar
 
-    跳过 SplitTitleBar.__init__ 以完全自定义布局（图标、标题、版本号、问题反馈按钮）。
-    注意: 若 SplitTitleBar/TitleBar 新增属性，需在此处手动同步。
+    Skips SplitTitleBar.__init__ to fully customize layout (icon, title, version number, feedback button).
+    Note: If SplitTitleBar/TitleBar adds new attributes, they must be manually synchronized here.
     """
 
     def __init__(self, parent=None):
@@ -125,7 +126,7 @@ class PhosTitleBar(SplitTitleBar):
         btn_layout = QHBoxLayout()
         btn_layout.setContentsMargins(0, 0, 0, 0)
 
-        self.launcherVersionButton = QPushButton(f"ⓘ {gt('启动器版本')} {gt('未知')}")
+        self.launcherVersionButton = QPushButton(f"ⓘ {gt('Launcher version')} {gt('Unknown')}")
         self.launcherVersionButton.setObjectName("launcherVersionButton")
         self.launcherVersionButton.clicked.connect(lambda: self.copy_version(self.launcher_version))
         self.launcherVersionButton.setVisible(False)
@@ -135,7 +136,7 @@ class PhosTitleBar(SplitTitleBar):
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom,
         )
 
-        self.codeVersionButton = QPushButton(f"ⓘ {gt('代码版本')} {gt('未知')}")
+        self.codeVersionButton = QPushButton(f"ⓘ {gt('Code Version')} {gt('Unknown')}")
         self.codeVersionButton.setObjectName("codeVersionButton")
         self.codeVersionButton.clicked.connect(lambda: self.copy_version(self.code_version))
         self.codeVersionButton.setVisible(False)
@@ -145,7 +146,7 @@ class PhosTitleBar(SplitTitleBar):
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom,
         )
 
-        self.questionButton = QPushButton(f"ⓘ {gt('问题反馈')}")
+        self.questionButton = QPushButton(f"ⓘ {gt('Feedback')}")
         self.questionButton.setObjectName("questionButton")
         self.questionButton.clicked.connect(self.open_github)
         btn_layout.addWidget(
@@ -182,50 +183,50 @@ class PhosTitleBar(SplitTitleBar):
 
     def setLauncherVersion(self, version: str) -> None:
         """
-        设置启动器版本号 会更新UI
-        @param version: 版本号
+        UI
+        @param version: 
         @return:
         """
         self.launcher_version = version
-        self.launcherVersionButton.setText(f"ⓘ {gt('启动器版本')} {version}")
+        self.launcherVersionButton.setText(f"ⓘ {gt('Launcher version')} {version}")
         if version:
             self.launcherVersionButton.setVisible(True)
 
     def setCodeVersion(self, version: str) -> None:
         """
-        设置代码版本号 会更新UI
-        @param version: 版本号
+        UI
+        @param version: 
         @return:
         """
         self.code_version = version
-        self.codeVersionButton.setText(f"ⓘ {gt('代码版本')} {version}")
+        self.codeVersionButton.setText(f"ⓘ {gt('Code Version')} {version}")
         if version:
             self.codeVersionButton.setVisible(True)
 
     def setInstallerVersion(self, version: str) -> None:
         """
-        设置安装器版本号 会更新UI
-        @param version: 版本号
+        UI
+        @param version: 
         @return:
         """
         self.launcher_version = version
-        self.launcherVersionButton.setText(f"ⓘ {gt('安装器版本')} {version}")
+        self.launcherVersionButton.setText(f"ⓘ {gt('Installer Version')} {version}")
         if version:
             self.launcherVersionButton.setVisible(True)
 
     def setVersion(self, version: str) -> None:
         """
-        设置程序版本号 会更新UI
-        @param version: 版本号
+        UI
+        @param version: 
         @return:
         """
         self.launcher_version = version
-        self.launcherVersionButton.setText(f"ⓘ 程序版本 {version}")
+        self.launcherVersionButton.setText(f"ⓘ {gt('Program version')} {version}")
         if version:
             self.launcherVersionButton.setVisible(True)
 
     def set_home_mode(self, enable: bool) -> None:
-        """首页模式切换：通过动态属性 homeMode 选择 QSS 规则，配合阴影效果。"""
+        """Home mode switch: select QSS rules via dynamic property homeMode, combined with shadow effects."""
         if enable:
             if not self._is_home_mode:
                 self._is_home_mode = True
@@ -241,12 +242,12 @@ class PhosTitleBar(SplitTitleBar):
             self.setStyleSheet(self.styleSheet())
 
     def _apply_home_shadows(self) -> None:
-        """给首页标题栏的文字和按钮补硬阴影，提升海报背景上的可读性。"""
+        """Add hard shadows to text and buttons in the home page title bar to improve readability on poster backgrounds."""
         for widget in self._home_shadow_targets:
             apply_shadow(widget, offset_x=1, offset_y=1)
 
     def _clear_home_shadows(self) -> None:
-        """清除首页标题栏的阴影效果。"""
+        """Clear shadow effects from the home page title bar."""
         for widget in self._home_shadow_targets:
             widget.setGraphicsEffect(None)
 
@@ -257,7 +258,6 @@ class PhosTitleBar(SplitTitleBar):
 
     def copy_version(self, text: str):
         """
-        将版本号复制到粘贴板
         @return:
         """
         clipboard = QApplication.clipboard()

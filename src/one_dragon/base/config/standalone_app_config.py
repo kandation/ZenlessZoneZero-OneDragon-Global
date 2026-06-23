@@ -2,7 +2,7 @@ from one_dragon.base.config.yaml_config import YamlConfig
 
 
 class StandaloneAppConfig(YamlConfig):
-    """独立应用运行界面的配置"""
+    """Configuration for standalone app operation interface"""
 
     def __init__(self, instance_idx: int):
         YamlConfig.__init__(self, 'standalone_app', instance_idx=instance_idx)

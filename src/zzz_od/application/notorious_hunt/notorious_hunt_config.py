@@ -55,7 +55,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         self._migrate_legacy_config()
 
     def _migrate_legacy_config(self) -> None:
-        """迁移旧配置，2026-09-21 可删除。"""
+        """Migrate legacy config, can be deleted after 2026-09-21."""
         migrated: bool = False
         for plan_item in self.plan_list:
             if plan_item.tab_name == '挑战' or (
@@ -121,7 +121,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         self.save()
 
     def move_top(self, idx: int) -> None:
-        """移动到顶部"""
+        """Move to top"""
         if idx <= 0 or idx >= len(self.plan_list):
             return
 
@@ -130,7 +130,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         self.save()
 
     def reset_plans(self) -> None:
-        """根据运行次数重置运行计划，仅未被 skipped 的计划项参与判定与扣减"""
+        """Reset operation plans based on run count; only plans not skipped participate in judgment and deduction."""
         if len(self.plan_list) == 0:
             return
 
@@ -158,11 +158,11 @@ class NotoriousHuntConfig(ApplicationConfig):
 
     def get_next_plan(self, last_tried_plan: ChargePlanItem | None = None) -> ChargePlanItem | None:
         """
-        获取下一个未完成且未被跳过的计划。
+        Get the next unfinished and not skipped plan.
 
         Args:
-            last_tried_plan: 上次尝试的计划。为 None 时从列表开头查找；
-                否则从该计划之后的位置起查找，到列表末尾返回 None（不回卷）。
+            last_tried_plan: The last tried plan. If None, search from the beginning of the list;
+                otherwise search from after that plan, return None at the end (no wrap-around).
         """
         if len(self.plan_list) == 0:
             return None
@@ -192,7 +192,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         return None
 
     def all_plan_finished(self) -> bool:
-        """全部计划是否均已完成（跳过 skipped 的计划）"""
+        """Whether all plans are completed (skip skipped plans)."""
         for plan in self.plan_list:
             if plan.skipped:
                 continue
@@ -202,7 +202,7 @@ class NotoriousHuntConfig(ApplicationConfig):
 
     def add_plan_run_times(self, to_add: ChargePlanItem) -> None:
         """
-        找到一个合适的计划 增加有一次运行次数
+        Find a suitable plan and increase the run count by one
         """
         # See code.
         for plan in self.plan_list:

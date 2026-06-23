@@ -12,7 +12,7 @@ from qfluentwidgets.components.widgets.teaching_tip import (
 
 
 class ThemedBubble(TeachTipBubble):
-    """paintEvent 匹配项目主题色的 TeachTipBubble。"""
+    """paintEvent to match project theme color for TeachTipBubble."""
 
     def paintEvent(self, e) -> None:
         painter = QPainter(self)
@@ -27,12 +27,13 @@ class ThemedBubble(TeachTipBubble):
 
 
 class TeachingTip(qtTeachingTip):
-    """增强版 TeachingTip：
+    """
+    Enhanced TeachingTip:
 
-    1. 点击三角形 / 透明 margin 区域关闭
-    2. 点击外部区域关闭（通过 QApplication 事件过滤器检测）
-    3. Alt+Tab 切换窗口时跟随父窗口隐藏（Qt.Tool 特性）
-    4. 气泡背景色匹配项目主题（替代 qfluentwidgets 硬编码的 #282828）
+    1. Click triangle / transparent margin area to close
+    2. Click external area to close (detected via QApplication event filter)
+    3. Follow parent window when Alt+Tab switching (Qt.Tool feature)
+    4. Bubble background color matches project theme (replaces qfluentwidgets hardcoded #282828)
     """
 
     def __init__(self, view, target, duration=1000,
@@ -60,13 +61,13 @@ class TeachingTip(qtTeachingTip):
             parent.window().installEventFilter(self)
 
     def _view_rect_in_tip(self) -> QRect:
-        """将 view（内容区域）的矩形映射到 tip 坐标系。"""
+        """Map the rectangle of view (content area) to the tip coordinate system."""
         view = self.view
         top_left = view.mapTo(self, view.rect().topLeft())
         return QRect(top_left, view.rect().size())
 
     def _bubble_global_rect(self) -> QRect:
-        """将 bubble（气泡内容区域）的矩形映射到全局坐标系。"""
+        """Map the rectangle of bubble (bubble content area) to the global coordinate system."""
         bubble = self.bubble
         top_left = bubble.mapToGlobal(bubble.rect().topLeft())
         return QRect(top_left, bubble.rect().size())
@@ -79,7 +80,7 @@ class TeachingTip(qtTeachingTip):
         self._target_global_pos = self.target.mapToGlobal(QPoint(0, 0))
 
     def _follow_target(self) -> None:
-        """target 位置改变时跟随移动；滚出可视区域时关闭。"""
+        """Follow target when its position changes; close when scrolled out of visible area."""
         try:
             if not self._target_visible():
                 self.close()
@@ -93,7 +94,7 @@ class TeachingTip(qtTeachingTip):
             self.close()
 
     def _target_visible(self) -> bool:
-        """检查 target 是否在其父 QScrollArea 的可视区域内。"""
+        """Check if target is within the visible area of its parent QScrollArea."""
         parent = self.target.parentWidget()
         while parent is not None:
             if isinstance(parent, QScrollArea):
@@ -108,7 +109,7 @@ class TeachingTip(qtTeachingTip):
         return True
 
     def resizeEvent(self, event) -> None:
-        """宽度变化时用实际宽度重新定位，修正 sizeHint != width 导致的偏移。"""
+        """When width changes, reposition using actual width to correct offset caused by sizeHint != width."""
         super().resizeEvent(event)
         if not self.isVisible() or not hasattr(self, 'target'):
             return

@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# game zh
+msgid 'lng_game_k_01f3de6f8f'
+msgstr '邦布商人'
+
+msgid 'lng_game_k_11e7735d0a'
+msgstr '正确时机点击按键上鱼'
+
+msgid 'lng_game_k_184219e01b'
+msgstr '制造'
+
+msgid 'lng_game_k_1b3969e363'
+msgstr '有同流派武备'
+
+msgid 'lng_game_k_1d410d8793'
+msgstr '及时补给'
+
+msgid 'lng_game_k_254c9df741'
+msgstr '交换鸣徽'
+
+msgid 'lng_game_k_292bca4d66'
+msgstr '游历'
+
+msgid 'lng_game_k_2b40493127'
+msgstr '邦巢'
+
+msgid 'lng_game_k_2d8662f77a'
+msgstr '自动托管'
+
+msgid 'lng_game_k_3466d5f4db'
+msgstr '长按'
+
+msgid 'lng_game_k_3eab44ee9a'
+msgstr '点击按键抛竿'
+
+msgid 'lng_game_k_4ff67d888a'
+msgstr '随便观'
+
+msgid 'lng_game_k_516b6b4606'
+msgstr '随便观-游历派遣'
+
+msgid 'lng_game_k_5c6d3364c9'
+msgstr '确认鸣徽'
+
+msgid 'lng_game_k_5f67c41f8f'
+msgstr '离开空洞'
+
+msgid 'lng_game_k_633a4fb7a4'
+msgstr '等待上鱼'
+
+msgid 'lng_game_k_6fde4a2d24'
+msgstr '德丰大押'
+
+msgid 'lng_game_k_733f796445'
+msgstr '不宜久留'
+
+msgid 'lng_game_k_96d0694edb'
+msgstr '齿轮硬币不足'
+
+msgid 'lng_game_k_9ce557018e'
+msgstr '好物铺'
+
+msgid 'lng_game_k_a491b4e793'
+msgstr '饮茶仙'
+
+msgid 'lng_game_k_aed1cc6d25'
+msgstr '连点'
+
+msgid 'lng_game_k_b6b784a958'
+msgstr '恶名狩猎战斗'
+
+msgid 'lng_game_k_bdc336339c'
+msgstr '购买'
+
+msgid 'lng_game_k_c4590777f8'
+msgstr '关键进展'
+
+msgid 'lng_game_k_cee6c599fd'
+msgstr '售卖铺'
+
+msgid 'lng_game_k_d08d1d4c89'
+msgstr '丢弃鸣徽'
+
+msgid 'lng_game_k_d9c84462d3'
+msgstr '清除侵蚀症状'
+
+msgid 'lng_game_k_f08afd1f82'
+msgstr '已选择'
+
+msgid 'lng_game_k_f98dca8909'
+msgstr '空洞操作器'
+
+msgid 'lng_game_shiyu_defense'
+msgstr '式舆防卫战'
+

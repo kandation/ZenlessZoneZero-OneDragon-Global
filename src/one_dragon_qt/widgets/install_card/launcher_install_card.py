@@ -45,18 +45,18 @@ class LauncherInstallCard(BaseInstallCard):
 
     def check_launcher_exist(self) -> bool:
         """
-        检查启动器是否存在
-        :return: 是否存在
+        Check if the launcher exists
+:return: Whether it exists
         """
         launcher_path = os.path.join(os_utils.get_work_dir(), 'OneDragon-Launcher.exe')
         return os.path.exists(launcher_path)
 
     def after_progress_done(self, success: bool, msg: str) -> None:
         """
-        安装结束的回调，由子类自行实现
-        :param success: 是否成功
-        :param msg: 提示信息
-        :return:
+        Callback for installation completion, implemented by subclasses
+:param success: Whether successful
+:param msg: Information message
+:return:
         """
         if success:
             self.check_and_update_display()
@@ -65,8 +65,8 @@ class LauncherInstallCard(BaseInstallCard):
 
     def get_display_content(self) -> Tuple[QIcon, str]:
         """
-        获取需要显示的状态，由子类自行实现
-        :return: 显示的图标、文本
+        Get the status to display, implemented by subclasses
+:return: Icon and text to display
         """
         if self.check_launcher_exist():
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value)

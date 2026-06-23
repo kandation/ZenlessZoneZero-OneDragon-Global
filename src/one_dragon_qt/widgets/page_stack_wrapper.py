@@ -5,7 +5,7 @@ from one_dragon_qt.widgets.base_interface import BaseInterface
 
 
 class PageStackWrapper(QWidget):
-    """包装一个子界面，支持推入/弹出二级设置界面。返回按钮由外部提供。"""
+    """Wraps a sub-interface, supporting push/pop for secondary settings pages. Back button provided externally."""
 
     def __init__(self, sub_interface: BaseInterface, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -37,7 +37,7 @@ class PageStackWrapper(QWidget):
             content.on_interface_shown()
 
     def reset_to_root(self) -> None:
-        """重置到根页面，清除二级设置界面。"""
+        """Reset to root page, clear secondary settings interface."""
         if not self.is_secondary_shown:
             return
         if isinstance(self._secondary_content, BaseInterface):

@@ -4,7 +4,7 @@ from typing import Optional, Any
 
 
 class CurlGenerator:
-    """cURL 命令生成器"""
+    """cURL"""
 
     # See code.
     DEFAULT_METHOD = "POST"
@@ -15,14 +15,14 @@ class CurlGenerator:
 
     def generate_curl_command(self, config: dict[str, str], style: str = 'pwsh') -> Optional[str]:
         """
-        生成 cURL 命令
+        Generate cURL command
 
         Args:
-            config: 配置字典
-            style: 命令风格，'pwsh' 或 'unix'
+            config: config dictionary
+            style: command style, 'pwsh' or 'unix'
 
         Returns:
-            生成的 cURL 命令字符串，如果配置无效则返回 None
+            Generated cURL command string, returns None if config is invalid
         """
         # See code.
         if not config or not config.get('url'):
@@ -42,34 +42,34 @@ class CurlGenerator:
 
     def generate_pwsh_curl(self, config: dict[str, str]) -> Optional[str]:
         """
-        生成 PowerShell 风格的 cURL 命令
+        Generate PowerShell style cURL command
 
         Args:
-            config: 配置字典
+            config: config dictionary
 
         Returns:
-            生成的 PowerShell cURL 命令字符串，如果配置无效则返回 None
+            Generated PowerShell cURL command string, returns None if config is invalid
         """
         return self.generate_curl_command(config, 'pwsh')
 
     def generate_unix_curl(self, config: dict[str, str]) -> Optional[str]:
         """
-        生成 Unix/Linux 风格的 cURL 命令
+        Generate Unix/Linux style cURL command
 
         Args:
-            config: 配置字典
+            config: config dictionary
 
         Returns:
-            生成的 Unix cURL 命令字符串，如果配置无效则返回 None
+            Generated Unix cURL command string, returns None if config is invalid
         """
         return self.generate_curl_command(config, 'unix')
 
     def _create_template_replacements(self) -> dict[str, str]:
         """
-        创建模板变量替换映射
+        Create template variable replacement mapping
 
         Returns:
-            模板变量映射字典
+            Template variable mapping dictionary
         """
 
         return {
@@ -79,14 +79,14 @@ class CurlGenerator:
 
     def _build_curl_parts(self, config: dict[str, str], replacements: dict[str, str], style: str = 'pwsh') -> list[str]:
         """
-        构建 cURL 命令各部分
+        cURL 
 
         Args:
-            config: 配置字典
-            replacements: 模板变量替换映射
+            config: 
+            replacements: 
 
         Returns:
-            cURL 命令部分列表
+            cURL
         """
         method = config.get("method", self.DEFAULT_METHOD)
         curl_parts = [f'curl -X {method}']
@@ -110,12 +110,12 @@ class CurlGenerator:
 
     def _add_custom_headers(self, curl_parts: list[str], headers_str: str, replacements: dict[str, str], style: str) -> None:
         """
-        添加自定义 headers 到 cURL 命令
+        headers  cURL 
 
         Args:
-            curl_parts: cURL 命令部分列表
-            headers_str: headers JSON 字符串
-            replacements: 模板变量替换映射
+            curl_parts: cURL 
+            headers_str: headers JSON 
+            replacements:
         """
         if not headers_str.strip():
             return
@@ -135,12 +135,12 @@ class CurlGenerator:
 
     def _add_headers_from_dict(self, curl_parts: list[str], headers: dict[str, Any], replacements: dict[str, str], style: str) -> None:
         """
-        从字典格式添加 headers
+        headers
 
         Args:
-            curl_parts: cURL 命令部分列表
-            headers: headers 字典
-            replacements: 模板变量替换映射
+            curl_parts: cURL 
+            headers: headers 
+            replacements:
         """
         for key, value in headers.items():
             if key and value is not None:
@@ -152,12 +152,12 @@ class CurlGenerator:
 
     def _add_headers_from_list(self, curl_parts: list[str], headers: list[dict[str, Any]], replacements: dict[str, str], style: str) -> None:
         """
-        从列表格式添加 headers（兼容旧格式）
+        Add headers from list format (compatible with old format)
 
         Args:
-            curl_parts: cURL 命令部分列表
-            headers: headers 列表
-            replacements: 模板变量替换映射
+            curl_parts: cURL command part list
+            headers: headers list
+            replacements: template variable replacement mapping
         """
         for item in headers:
             if isinstance(item, dict):
@@ -171,12 +171,12 @@ class CurlGenerator:
 
     def _add_request_body(self, curl_parts: list[str], body: str, replacements: dict[str, str], style: str) -> None:
         """
-        添加请求体到 cURL 命令
+        cURL 
 
         Args:
-            curl_parts: cURL 命令部分列表
-            body: 请求体内容
-            replacements: 模板变量替换映射
+            curl_parts: cURL 
+            body: 
+            replacements:
         """
         if not body.strip():
             return
@@ -205,16 +205,16 @@ class CurlGenerator:
 
     def _replace_template_variables(self, text: str, replacements: dict[str, str]) -> str:
         """
-        替换文本中的模板变量
+        Replace template variables in text
 
-        使用正则表达式提升性能，支持 $variable 格式
+        Use regex to improve performance, supports $variable format
 
         Args:
-            text: 待处理的文本
-            replacements: 变量替换映射
+            text: text to process
+            replacements: variable replacement mapping
 
         Returns:
-            替换后的文本
+            processed text
         """
         def replace_func(match):
             var_name = match.group(1)
@@ -224,13 +224,13 @@ class CurlGenerator:
 
     def _get_line_continuation_by_style(self, style: str) -> str:
         """
-        根据指定风格获取合适的命令行续行符
+        Get appropriate command line continuation character based on style
 
         Args:
-            style: 命令风格，'pwsh' 或 'unix'
+            style: command style, 'pwsh' or 'unix'
 
         Returns:
-            续行符字符串
+            continuation character string
         """
         if style == 'pwsh':
             return ' `\r\n  '  # PowerShell
@@ -239,14 +239,14 @@ class CurlGenerator:
 
     def _escape_header_value(self, value: str, style: str) -> str:
         """
-        转义 HTTP header 值中的特殊字符
+        Escape special characters in HTTP header value
 
         Args:
-            value: 原始值
-            style: 命令风格，'pwsh' 或 'unix'
+            value: original value
+            style: command style, 'pwsh' or 'unix'
 
         Returns:
-            转义后的值
+            escaped value
         """
         # ：
         escaped = value.replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r')
@@ -259,14 +259,14 @@ class CurlGenerator:
 
     def _escape_json_string(self, json_str: str, style: str) -> str:
         """
-        转义 JSON 字符串中的特殊字符（仅用于 Unix/Linux）
+        Escape special characters in JSON string (only for Unix/Linux)
 
         Args:
-            json_str: 原始 JSON 字符串
-            style: 命令风格（此方法仅处理 unix 风格）
+            json_str: original JSON string
+            style: command style (this method only handles unix style)
 
         Returns:
-            转义后的字符串
+            escaped string
         """
         # Unix/Linux: 、
         return json_str.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r')

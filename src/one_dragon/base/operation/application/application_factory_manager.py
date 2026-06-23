@@ -1,10 +1,11 @@
-"""应用工厂管理器
+"""
+Application factory manager
 
-提供插件式的应用注册机制，支持动态发现和刷新应用工厂。
+Provides a plugin-based application registration mechanism, supporting dynamic discovery and refresh of application factories.
 
-支持两种插件来源：
-- BUILTIN: 内置插件，位于 src/zzz_od/application 目录
-- THIRD_PARTY: 第三方插件，位于项目根目录 plugins 目录
+Supports two plugin sources:
+- BUILTIN: Built-in plugins, located in src/zzz_od/application directory
+- THIRD_PARTY: Third-party plugins, located in plugins directory at project root
 """
 
 from __future__ import annotations
@@ -35,17 +36,19 @@ if TYPE_CHECKING:
 
 
 class ApplicationFactoryManager:
-    """应用工厂管理器
+    """
+    Application factory manager
 
-    负责扫描、加载和刷新应用工厂，提供插件式的应用注册机制。
+    Responsible for scanning, loading and refreshing application factories, providing a plugin-based application registration mechanism.
     """
 
     def __init__(self, ctx: OneDragonContext, plugin_dirs: list[tuple[Path, PluginSource]]):
-        """初始化应用工厂管理器
+        """
+        Initialize application factory manager
 
         Args:
-            ctx: OneDragon 上下文
-            plugin_dirs: 插件目录列表，每项为 (path, source) 元组
+            ctx: OneDragon context
+            plugin_dirs: List of plugin directories, each item is a (path, source) tuple
         """
         self.ctx: OneDragonContext = ctx
         self._plugin_dirs: list[tuple[Path, PluginSource]] = plugin_dirs
@@ -57,42 +60,43 @@ class ApplicationFactoryManager:
 
     @property
     def plugin_dirs(self) -> list[tuple[Path, PluginSource]]:
-        """获取插件目录列表"""
+        """Get plugin directory list"""
         return self._plugin_dirs
 
     @property
     def plugin_infos(self) -> list[PluginInfo]:
-        """获取所有已加载的插件信息"""
+        """Get all loaded plugin info"""
         return list(self._plugin_infos.values())
 
     @property
     def third_party_plugins(self) -> list[PluginInfo]:
-        """获取第三方插件"""
+        """Get third-party plugins"""
         return [p for p in self._plugin_infos.values() if p.is_third_party]
 
     def get_plugin_info(self, app_id: str) -> PluginInfo | None:
-        """根据 app_id 获取插件信息"""
+        """Get plugin information by app_id"""
         return self._plugin_infos.get(app_id)
 
     @property
     def scan_failures(self) -> list[tuple[Path, str]]:
-        """获取最近一次扫描的失败记录"""
+        """Get failure records of the last scan"""
         return self._scan_failures
 
     def discover_factories(
         self,
         reload_modules: bool = False
     ) -> tuple[list[ApplicationFactory], list[ApplicationFactory]]:
-        """发现所有应用工厂
+        """
+        Discover all application factories
 
-        扫描所有插件目录，自动发现并加载应用工厂类。
+        Scan all plugin directories to automatically discover and load application factory classes.
 
         Args:
-            reload_modules: 是否重新加载已加载的模块
+            reload_modules: Whether to reload already loaded modules
 
         Returns:
             tuple[list[ApplicationFactory], list[ApplicationFactory]]:
-                (非默认组工厂列表, 默认组工厂列表)
+                (non-default group factory list, default group factory list)
         """
         non_default_factories: list[ApplicationFactory] = []
         default_factories: list[ApplicationFactory] = []
@@ -120,15 +124,14 @@ class ApplicationFactoryManager:
         reload_modules: bool = False,
         source: PluginSource = PluginSource.BUILTIN
     ) -> tuple[list[ApplicationFactory], list[ApplicationFactory]]:
-        """扫描目录中的工厂模块
-
+        """
         Args:
-            directory: 要扫描的目录
-            reload_modules: 是否重新加载模块
-            source: 插件来源
+            directory: 
+            reload_modules: 
+            source: 
 
         Returns:
-            tuple: (非默认组工厂列表, 默认组工厂列表)
+            tuple: (, )
         """
         non_default_factories: list[ApplicationFactory] = []
         default_factories: list[ApplicationFactory] = []
@@ -188,25 +191,26 @@ class ApplicationFactoryManager:
         source: PluginSource = PluginSource.BUILTIN,
         base_dir: Path | None = None
     ) -> tuple[ApplicationFactory, bool] | None:
-        """从文件加载工厂类
+        """
+        Load factory class from file
 
-        每个工厂模块应只包含一个 ApplicationFactory 子类。
-        统一使用 spec_from_file_location 加载所有类型的插件。
-        对于 THIRD_PARTY 插件，会将 plugins 目录加入 sys.path 以支持相对导入。
+        Each factory module should contain only one subclass of ApplicationFactory.
+        Uniformly use spec_from_file_location to load all types of plugins.
+        For THIRD_PARTY plugins, add the plugins directory to sys.path to support relative imports.
 
         Args:
-            factory_file: 工厂文件路径
-            reload_modules: 是否重新加载模块
-            source: 插件来源
-            base_dir: 扫描根目录（由 _scan_directory 传入）
+            factory_file: Path to the factory file
+            reload_modules: Whether to reload modules
+            source: Plugin origin
+            base_dir: Scan root directory (passed by _scan_directory)
 
         Returns:
             tuple[ApplicationFactory, bool] | None:
-                (工厂实例, 是否默认组)，未找到工厂类则返回 None
+                (factory instance, whether it belongs to the default group), returns None if no factory class found
 
         Raises:
-            ImportError: 模块导入失败
-            Other exceptions: 工厂加载或实例化时的其他错误
+            ImportError: Module import failure
+            Other exceptions: Other errors during factory loading or instantiation
         """
         # 1.  module_name  module_root
         if base_dir is None:
@@ -257,18 +261,19 @@ class ApplicationFactoryManager:
         source: PluginSource,
         rel_parts: tuple[str, ...]
     ) -> str | None:
-        """获取热更新时需要卸载的模块前缀
+        """
+        Get the module prefix to unload during hot update
 
-        - THIRD_PARTY: 卸载整个插件包（如 my_plugin 及其所有子模块）
-        - BUILTIN: 仅卸载当前应用目录（如 zzz_od.application.xxx 下的模块）
+        - THIRD_PARTY: Unload the entire plugin package (e.g., my_plugin and all its submodules)
+        - BUILTIN: Only unload modules under the current application directory (e.g., modules under zzz_od.application.xxx)
 
         Args:
-            module_name: 完整模块名
-            source: 插件来源
-            rel_parts: 相对路径各部分（module_root 之后的路径段）
+            module_name: Full module name
+            source: Plugin origin
+            rel_parts: Relative path parts (path segments after module_root)
 
         Returns:
-            str | None: 需要卸载的模块前缀
+            str | None: Module prefix to be unloaded
         """
         if source == PluginSource.THIRD_PARTY:
             # ：（）
@@ -280,10 +285,9 @@ class ApplicationFactoryManager:
             return parent or None
 
     def _unload_plugin_modules(self, pkg_name: str) -> None:
-        """卸载插件的所有模块
-
+        """
         Args:
-            pkg_name: 插件包名或模块前缀
+            pkg_name:
         """
         modules_to_remove = [
             name for name in sys.modules
@@ -300,22 +304,23 @@ class ApplicationFactoryManager:
         factory_file: Path,
         source: PluginSource
     ) -> tuple[ApplicationFactory, bool] | None:
-        """在模块中查找工厂类
+        """
+        Find factory class in module
 
-        每个工厂模块应只包含一个 ApplicationFactory 子类。
-        实例化失败时异常会向上传播，由调用方记录到 failures。
+        Each factory module should contain only one subclass of ApplicationFactory.
+        Exceptions during instantiation propagate upward, and the caller records them in failures.
 
         Args:
-            module: 已加载的模块
-            module_name: 模块名
-            factory_file: 工厂文件路径
-            source: 插件来源
+            module: Loaded module
+            module_name: Module name
+            factory_file: Path to the factory file
+            source: Plugin origin
 
         Returns:
-            tuple | None: (工厂实例, 是否默认组)，未找到工厂类则返回 None
+            tuple | None: (factory instance, whether it belongs to the default group), returns None if no factory class found
 
         Raises:
-            Exception: 工厂实例化或元数据读取失败
+            Exception: Factory instantiation or metadata reading failure
         """
         for attr_name in dir(module):
             attr = getattr(module, attr_name)
@@ -343,19 +348,20 @@ class ApplicationFactoryManager:
         factory_module_name: str,
         source: PluginSource
     ) -> PluginInfo:
-        """验证并注册插件元数据
+        """
+        Validate and register plugin metadata
 
-        从 factory 对象和对应的 const 模块中读取插件元数据，
-        验证必需字段和 APP_ID 唯一性，然后注册到 _plugin_infos。
+        Read plugin metadata from the factory object and the corresponding const module,
+        validate required fields and APP_ID uniqueness, then register to _plugin_infos.
 
         Args:
-            factory: 工厂实例
-            factory_file: 工厂文件路径
-            factory_module_name: 工厂模块名
-            source: 插件来源（由调用方根据扫描目录确定）
+            factory: Factory instance
+            factory_file: Path to the factory file
+            factory_module_name: Factory module name
+            source: Plugin origin (determined by the caller based on the scan directory)
 
         Returns:
-            PluginInfo: 插件信息
+            PluginInfo: Plugin information
         """
         # factory
         plugin_info = PluginInfo(

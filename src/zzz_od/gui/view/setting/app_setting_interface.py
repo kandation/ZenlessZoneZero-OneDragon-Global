@@ -21,7 +21,7 @@ class AppSettingInterface(PivotNavigatorInterface):
 
     def create_sub_interface(self):
         """
-        创建下面的子页面
+        Create sub-pages below.
         :return:
         """
         self.add_sub_interface(SettingGameInterface(ctx=self.ctx))

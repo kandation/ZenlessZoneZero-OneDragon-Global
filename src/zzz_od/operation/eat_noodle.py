@@ -17,7 +17,6 @@ class EatNoodle(ZOperation):
 
     def __init__(self, ctx: ZContext, noodle_name: str):
         """
-        吃一碗拉面
         :param ctx:
         """
         ZOperation.__init__(self, ctx,

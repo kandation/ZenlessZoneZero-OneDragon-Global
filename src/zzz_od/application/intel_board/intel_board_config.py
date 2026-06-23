@@ -14,7 +14,7 @@ class IntelBoardConfig(ApplicationConfig):
 
     @property
     def predefined_team_idx(self) -> int:
-        """预备编队下标，-1 代表不选择"""
+        """Predefined team index, -1 means no selection."""
         return self.get('predefined_team_idx', -1)
 
     @predefined_team_idx.setter
@@ -23,7 +23,7 @@ class IntelBoardConfig(ApplicationConfig):
 
     @property
     def auto_battle_config(self) -> str:
-        """自动战斗配置名称"""
+        """Auto battle config name"""
         return self.get('auto_battle_config', '全配队通用')
 
     @auto_battle_config.setter
@@ -32,7 +32,7 @@ class IntelBoardConfig(ApplicationConfig):
 
     @property
     def exp_grind_mode(self) -> bool:
-        """是否开启刷满经验模式，开启后按经验值判断完成而非情报板进度"""
+        """Whether to enable full experience grinding mode. When enabled, completion is determined by experience points instead of intelligence board progress."""
         return self.get('exp_grind_mode', False)
 
     @exp_grind_mode.setter

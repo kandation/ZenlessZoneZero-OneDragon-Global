@@ -1,11 +1,12 @@
-"""应用设置管理器
+"""
+Application settings manager
 
-基于 factory_manager 已发现的插件目录扫描 *_app_setting.py，
-自动构建 app_id → 设置回调的映射，并负责设置界面的分发显示。
+Scans *_app_setting.py based on plugin directories discovered by factory_manager,
+automatically builds app_id → setting callback mapping, and handles distribution and display of setting interfaces.
 
-支持两种设置界面显示方式：
-- INTERFACE: 推入二级设置界面（替换主内容，返回按钮导航）
-- FLYOUT: 每次通过类方法创建 Flyout 并显示
+Supports two setting interface display modes:
+- INTERFACE: Push into secondary setting interface (replaces main content, navigate with back button)
+- FLYOUT: Create and display a Flyout each time via class method
 """
 
 from __future__ import annotations
@@ -41,9 +42,10 @@ if TYPE_CHECKING:
 
 
 class AppSettingManager(QObject):
-    """应用设置管理器
+    """
+    Application settings manager
 
-    负责扫描、注册和分发应用设置界面。
+    Responsible for scanning, registering, and distributing application setting interfaces.
     """
 
     ready = Signal()
@@ -59,25 +61,25 @@ class AppSettingManager(QObject):
     # ───  API ─────────────────────────────────────────
 
     def discover(self) -> None:
-        """执行设置提供者扫描并发出 ready 信号。"""
+        """Execute settings provider scan and emit ready signal."""
         self._discover_providers()
         self.ready.emit()
 
     @property
     def settable_app_ids(self) -> set[str]:
-        """返回所有已注册设置的 app_id 集合。"""
+        """Return the set of all registered app_ids for which settings exist."""
         return set(self._app_setting_map)
 
     def show_app_setting(
         self, app_id: str, parent: QWidget, group_id: str, target: QWidget,
     ) -> None:
-        """根据 app_id 查找并调用对应的设置回调。"""
+        """Look up and invoke the corresponding settings callback by app_id."""
         handler = self._app_setting_map.get(app_id)
         if handler is not None:
             handler(parent=parent, group_id=group_id, target=target)
 
     def show_notify_setting(self, parent: QWidget) -> None:
-        """推入通知设置界面。"""
+        """Push into notification settings interface."""
         from one_dragon_qt.view.setting.app_notify_setting_interface import (
             NotifySettingInterface,
         )
@@ -99,7 +101,7 @@ class AppSettingManager(QObject):
         parent: QWidget,
         target: QWidget,
     ) -> None:
-        """显示应用通知设置 Flyout。"""
+        """Display the application notification settings Flyout."""
         from one_dragon_qt.widgets.app_setting.app_notify_setting_flyout import (
             AppNotifySettingFlyout,
         )
@@ -116,7 +118,7 @@ class AppSettingManager(QObject):
     # ───  ──────────────────────────────────────
 
     def _discover_providers(self) -> None:
-        """扫描 factory_manager.plugin_infos 中的 *_app_setting.py 并注册。"""
+        """Scan *_app_setting.py in factory_manager.plugin_infos and register."""
         fm = self.ctx.factory_manager
         seen_app_ids: set[str] = set()
 
@@ -149,7 +151,7 @@ class AppSettingManager(QObject):
         base_dir: Path,
         seen_app_ids: set[str],
     ) -> None:
-        """尝试加载并注册单个 provider 文件。"""
+        """Attempt to load and register a single provider file."""
         try:
             provider = self._load_provider(setting_file, source, base_dir)
         except Exception:
@@ -171,7 +173,7 @@ class AppSettingManager(QObject):
     def _load_provider(
         setting_file: Path, source: PluginSource, base_dir: Path,
     ) -> AppSettingProvider | None:
-        """动态导入 setting 文件并查找唯一的 AppSettingProvider 子类。"""
+        """Dynamically import the setting file and find the single AppSettingProvider subclass."""
         result = resolve_module_name(setting_file, source, base_dir)
         if result is None:
             log.warning(*log_pt('Cannot parse module path: %(p0)s', setting_file))
@@ -204,7 +206,7 @@ class AppSettingManager(QObject):
     # ─── UI  ──────────────────────────────────────────
 
     def _make_interface_handler(self, get_cls: Callable[[], type]) -> Callable[..., None]:
-        """创建 INTERFACE 模式的设置回调（推入二级界面）。"""
+        """Create a setting callback for INTERFACE mode (push into secondary interface)."""
 
         def handler(parent: QWidget, group_id: str, target: QWidget) -> None:
             self._push_interface(get_cls(), parent, group_id)
@@ -212,7 +214,7 @@ class AppSettingManager(QObject):
         return handler
 
     def _make_flyout_handler(self, get_cls: Callable[[], type]) -> Callable[..., None]:
-        """创建 FLYOUT 模式的设置回调（弹窗显示）。"""
+        """Create a setting callback for FLYOUT mode (display as popup)."""
 
         def handler(parent: QWidget, group_id: str, target: QWidget) -> None:
             self._show_flyout(get_cls(), parent, group_id, target)
@@ -225,7 +227,7 @@ class AppSettingManager(QObject):
         parent: QWidget,
         group_id: str,
     ) -> None:
-        """在父级 PivotNavigatorInterface 中推入二级设置界面。"""
+        """Push into the secondary setting interface within the parent PivotNavigatorInterface."""
         pivot_navi = self._find_pivot_navigator(parent)
         if pivot_navi is None:
             return
@@ -249,12 +251,12 @@ class AppSettingManager(QObject):
         group_id: str,
         target: QWidget,
     ) -> None:
-        """显示 Flyout 风格的设置弹窗（每次新建实例）。"""
+        """Display a Flyout-style settings popup (instantiates a new instance each time)."""
         flyout_cls.show_flyout(ctx=self.ctx, group_id=group_id, target=target, parent=parent)
 
     @staticmethod
     def _find_pivot_navigator(widget: QWidget) -> PivotNavigatorInterface | None:
-        """沿父链向上查找最近的 PivotNavigatorInterface。"""
+        """Traverse up the parent chain to find the nearest PivotNavigatorInterface."""
         from one_dragon_qt.widgets.pivot_navi_interface import PivotNavigatorInterface
 
         current = widget

@@ -21,14 +21,14 @@ DEFAULT_THEME_COLOR: tuple[int, int, int] = (64, 158, 255)
 
 
 class GradientOverlay(QWidget):
-    """Banner 顶部 + 右侧固定黑色阴影遮罩"""
+    """Banner  +"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
 
     def paintEvent(self, event):
-        """绘制顶部和右侧固定黑色渐变遮罩"""
+        """Draw fixed black gradient masks at the top and right"""
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         clip_path = QPainterPath()
@@ -51,7 +51,7 @@ class GradientOverlay(QWidget):
 
 
 class Banner(QWidget):
-    """展示带有圆角的固定大小横幅小部件，支持图片和视频"""
+    """Displays a fixed-size banner widget with rounded corners, supporting images and videos."""
 
     def __init__(self, media_path: str, parent=None):
         QWidget.__init__(self, parent)
@@ -77,7 +77,7 @@ class Banner(QWidget):
         self.set_media(media_path)
 
     def set_media(self, media_path: str) -> None:
-        """初始化媒体（图片或视频）"""
+        """Initialize media (image or video)."""
         self.media_path = media_path
         if not os.path.isfile(media_path):
             self.is_video = False
@@ -98,7 +98,7 @@ class Banner(QWidget):
             self._update_scaled_image()
 
     def _extract_first_video_frame(self, video_path: str) -> QImage | None:
-        """直接从视频源文件提取第1帧，避免主题色受播放器当前帧影响。"""
+        """Extract the first frame directly from the source video file to avoid theme color being affected by the current frame of the player."""
         capture = cv2.VideoCapture(video_path)
         if not capture.isOpened():
             return None
@@ -116,7 +116,7 @@ class Banner(QWidget):
             capture.release()
 
     def _is_video_file(self, file_path: str) -> bool:
-        """判断文件是否为视频格式"""
+        """Check if the file is a video format"""
         # See code.
         ext = os.path.splitext(file_path)[1].lower()
         if ext in ['.webm', '.mp4', '.avi', '.mov', '.mkv']:
@@ -147,7 +147,7 @@ class Banner(QWidget):
         return False
 
     def _init_video(self, video_path: str) -> None:
-        """初始化视频播放，使用硬件加速"""
+        """Initialize video playback using hardware acceleration."""
         try:
             self._cleanup_video()
             self.banner_image = self._extract_first_video_frame(video_path)
@@ -218,12 +218,12 @@ class Banner(QWidget):
             self._update_scaled_image()
 
     def _on_video_size_changed(self, size) -> None:
-        """视频尺寸改变（加载完成），调整视图并提取第一帧"""
+        """When the video size changes (load complete), adjust the view and extract the first frame."""
         # See code.
         self._resize_video_view()
 
     def _cleanup_video(self) -> None:
-        """清理视频播放器资源"""
+        """Clean up video player resources"""
         if self.media_player:
             self.media_player.stop()
             self.media_player.deleteLater()
@@ -241,7 +241,7 @@ class Banner(QWidget):
         self.video_item = None
 
     def pause_media(self) -> None:
-        """暂停视频播放"""
+        """Pause video playback"""
         if self.is_video and self.media_player:
             self._was_playing = self.media_player.playbackState() == QMediaPlayer.PlaybackState.PlayingState
             if self._was_playing:
@@ -250,13 +250,13 @@ class Banner(QWidget):
             self._was_playing = False
 
     def resume_media(self) -> None:
-        """恢复媒体播放"""
+        """Resume media playback"""
         if self.is_video and self.media_player and self._was_playing:
             self.media_player.play()
             self._was_playing = False
 
     def release_media(self) -> None:
-        """释放当前媒体资源，便于外部更新文件"""
+        """Release current media resources, facilitating external file updates."""
         if not self.is_video:
             return
 
@@ -268,7 +268,7 @@ class Banner(QWidget):
         self.update()
 
     def _resize_video_view(self) -> None:
-        """调整视频视图大小"""
+        """Resize the video view"""
         if not self.graphics_view or not self.video_item:
             return
 
@@ -308,13 +308,13 @@ class Banner(QWidget):
         self.graphics_view.centerOn(self.video_item)
 
     def _load_image(self, image_path: str) -> QImage:
-        """加载图片，或创建渐变备用图片"""
+        """Load image, or create a gradient fallback image"""
         if os.path.isfile(image_path):
             return QImage(image_path)
         return self._create_fallback_image()
 
     def _create_fallback_image(self) -> QImage:
-        """创建渐变备用图片"""
+        """Create a gradient fallback image"""
         fallback_image = QImage(2560, 1280, QImage.Format.Format_RGB32)
         fallback_image.fill(Qt.GlobalColor.gray)
         return fallback_image
@@ -327,7 +327,7 @@ class Banner(QWidget):
         return hue_to_theme_color(hue)
 
     def _update_scaled_image(self) -> None:
-        """更新缩放后的图片"""
+        """Update the scaled image"""
         if self.is_video or not self.banner_image:
             return
 
@@ -344,7 +344,7 @@ class Banner(QWidget):
         self.update()
 
     def _update_video_fallback_image(self) -> None:
-        """更新视频后备首帧图（视频加载/恢复期间显示在 Widget 底层）。"""
+        """Update the video fallback first frame (displayed at the bottom of the Widget during video loading/resume)."""
         if not self.banner_image or self.banner_image.isNull():
             self._video_fallback_image = None
             return
@@ -357,7 +357,7 @@ class Banner(QWidget):
         )
 
     def paintEvent(self, event):
-        """重载 paintEvent 以绘制缩放后的图片（视频模式下绘制首帧作为后备底图）"""
+        """Override paintEvent to draw the scaled image (in video mode, draw the first frame as fallback bottom image)"""
         img = self._video_fallback_image if self.is_video else self.scaled_image
         if not img:
             return
@@ -382,7 +382,7 @@ class Banner(QWidget):
         painter.drawPixmap(x, y, img)
 
     def resizeEvent(self, event):
-        """重载 resizeEvent 以更新缩放后的图片或视频"""
+        """resizeEvent"""
         if self.is_video:
             self._resize_video_view()
             self._update_video_fallback_image()
@@ -398,7 +398,7 @@ class Banner(QWidget):
         QWidget.resizeEvent(self, event)
 
     def set_percentage_size(self, width_percentage, height_percentage):
-        """设置 Banner 的大小为窗口大小的百分比"""
+        """Set the size of the Banner as a percentage of the window size"""
         parent = self.parentWidget()
         if parent:
             new_width = int(parent.width() * width_percentage)

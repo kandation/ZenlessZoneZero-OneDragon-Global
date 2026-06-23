@@ -13,7 +13,7 @@ class EmailApp(ZApplication):
 
     def __init__(self, ctx: ZContext):
         """
-        每天自动接收邮件奖励
+        Automatically receive mail rewards every day
         """
         ZApplication.__init__(
             self,
@@ -24,8 +24,8 @@ class EmailApp(ZApplication):
 
     def handle_init(self) -> None:
         """
-        执行前的初始化 由子类实现
-        注意初始化要全面 方便一个指令重复使用
+        Initialization before execution, implemented by subclasses
+        Note that initialization should be comprehensive for easy reuse of a command
         """
         pass
 
@@ -38,9 +38,9 @@ class EmailApp(ZApplication):
     @operation_node(Lng.OP_K_3C44AAEC7B)
     def click_get_all(self) -> OperationRoundResult:
         """
-        邮件画面 点击全部领取
-        就算时灰色的也能识别到
-        :return:
+        Mail screen: click 'Collect All'
+Even if it's gray, it can be recognized
+:return:
         """
         return self.round_by_find_and_click_area(self.last_screenshot, '邮件', '全部领取', success_wait=1, retry_wait=1)
 
@@ -48,8 +48,8 @@ class EmailApp(ZApplication):
     @operation_node(Lng.OP_CONFIRM)
     def click_confirm(self) -> OperationRoundResult:
         """
-        邮件画面 领取后点击确认
-        :return:
+        Mail screen: after collecting, click confirm
+:return:
         """
         target_word_list = [
             '确认',  # See code.
@@ -67,9 +67,9 @@ class EmailApp(ZApplication):
     @operation_node(Lng.OP_K_FF190AD89E)
     def back_to_menu(self) -> OperationRoundResult:
         """
-        返回菜单
-        领取后的确认按钮可以不按 直接点击外层也可以返回
-        :return:
+        Return to menu
+The confirm button after collecting may not be pressed; clicking outside the dialog also works
+:return:
         """
         return self.round_by_find_and_click_area(self.last_screenshot, '菜单', '返回', success_wait=1, retry_wait=1)
 

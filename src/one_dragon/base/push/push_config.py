@@ -3,12 +3,13 @@ from enum import Enum
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.base.push.push_channel_config import PushChannelConfigField
+from one_dragon.utils.i18_utils import gt
 
 
 class PushProxy(Enum):
 
-    NONE = ConfigItem(label="不启用", value="NONE", desc="不使用代理发送")
-    PERSONAL = ConfigItem(label="个人代理", value="PERSONAL", desc="沿用脚本环境的个人代理发送")
+    NONE = ConfigItem(label=gt('Disabled'), value="NONE", desc="不使用代理发送")
+    PERSONAL = ConfigItem(label=gt('Personal Proxy'), value="PERSONAL", desc="沿用脚本环境的个人代理发送")
 
 
 class PushConfig(YamlConfig):
@@ -18,7 +19,7 @@ class PushConfig(YamlConfig):
 
     @property
     def send_image(self) -> bool:
-        """ 是否发送图片 """
+        """Whether to send images"""
         return self.get('send_image', True)
 
     @send_image.setter
@@ -35,11 +36,8 @@ class PushConfig(YamlConfig):
 
     def generate_channel_fields(self, channel_config_schemas: dict[str, list[PushChannelConfigField]]) -> None:
         """
-        动态生成各个推送渠道的配置字段
-
         Args:
-            channel_config_schemas: 各个渠道所需的配置字段
-
+            channel_config_schemas:
         """
         # See code.
         for channel_id, field_list in channel_config_schemas.items():
@@ -75,15 +73,12 @@ class PushConfig(YamlConfig):
         default_value: str = ''
     ) -> str:
         """
-        获取推送渠道某个特定配置值
-
         Args:
-            channel_id: 推送渠道ID
-            field_name: 配置字段名称
-            default_value: 默认值
+            channel_id: ID
+            field_name: 
+            default_value: 
 
         Returns:
-            配置值
         """
         key = self.get_channel_config_key(channel_id, field_name)
         return self.get(key, default_value)
@@ -95,25 +90,23 @@ class PushConfig(YamlConfig):
         new_value: str
     ) -> None:
         """
-        更新推送渠道某个特定配置值
-
         Args:
-            channel_id: 推送渠道ID
-            field_name: 配置字段名称
-            new_value: 新值
+            channel_id: ID
+            field_name: 
+            new_value:
         """
         key = self.get_channel_config_key(channel_id, field_name)
         self.update(key, new_value)
 
     def get_channel_config_key(self, channel_id: str, field_name: str) -> str:
         """
-        获取推送渠道某个特定配置的key
+        key
 
         Args:
-            channel_id: 推送渠道ID
-            field_name: 配置字段名称
+            channel_id: ID
+            field_name: 
 
         Returns:
-            配置key
+            key
         """
         return f'{channel_id.lower()}_{field_name.lower()}'

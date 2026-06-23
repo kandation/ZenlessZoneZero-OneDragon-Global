@@ -12,7 +12,7 @@ class ExecutionInfo:
         interrupt_cal_tree: StateCalNode | None = None,
     ):
         """
-        保存触发操作的相关信息
+        Save information related to the triggered operation
         """
         self.trigger: str | None = None  # See code.
         self.interrupt_cal_tree: StateCalNode | None = interrupt_cal_tree  # See code.
@@ -23,11 +23,9 @@ class ExecutionInfo:
 
     def add_state(self, state: str, display_name: str | None = None) -> None:
         """
-        增加一个状态表达式
-
         Args:
-            state: 状态表达式
-            display_name: 显示名称
+            state: 
+            display_name:
         """
         if display_name is not None:
             self.state_list.append(display_name)

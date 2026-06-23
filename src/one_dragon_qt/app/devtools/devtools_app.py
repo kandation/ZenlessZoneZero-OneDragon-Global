@@ -16,10 +16,10 @@ from one_dragon.i18n import Lng
 
 
 class DevtoolsAppWindow(AppWindowBase):
-    """开发工具主窗口"""
+    """Development tools main window"""
 
     def __init__(self, ctx: OneDragonContext, parent=None):
-        """初始化开发工具主窗口"""
+        """Initialize development tools main window"""
         self.ctx: OneDragonContext = ctx
         AppWindowBase.__init__(
             self,
@@ -30,7 +30,7 @@ class DevtoolsAppWindow(AppWindowBase):
         )
 
     def init_window(self):
-        """初始化窗口"""
+        """Initialize window"""
         self.resize(1200, 800)
 
         # See code.
@@ -56,14 +56,14 @@ class DevtoolsAppWindow(AppWindowBase):
         OdQtStyleSheet.TITLE_BAR.apply(self.titleBar)
 
     def create_sub_interface(self):
-        """创建和添加各个子界面"""
+        """Create and add each sub-interface"""
 
         # See code.
         self.add_sub_interface(ImageProcessingInterface(self.ctx, parent=self))
 
 
 def create_devtools_app(ctx: Optional[OneDragonContext] = None):
-    """创建开发工具应用程序"""
+    """Create development tools application"""
     if ctx is None:
         # ，
         from one_dragon.base.operation.one_dragon_context import OneDragonContext

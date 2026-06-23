@@ -10,9 +10,8 @@ ANSI_ESCAPE_PATTERN = re.compile(r'\x1b\[[0-?]*[ -/]*[@-~]')
 
 def start_one_dragon(restart: bool) -> None:
     """
-    启动一条龙脚本
-    :param restart: 是否重启
-    :return: 是否成功
+    :param restart: 
+    :return:
     """
     if getattr(sys, 'frozen', False):
         launcher_path = Path(sys.executable)
@@ -25,11 +24,11 @@ def start_one_dragon(restart: bool) -> None:
 
 def get_exe_version(exe_path: str) -> str:
     """
-    获取指定 exe 的版本号（通过 --version 参数）
+    Get version number of specified exe (via --version argument)
     Args:
-        exe_path: exe 文件路径
+        exe_path: exe file path
     Returns:
-        str: 版本号，失败返回空字符串
+        str: version number, empty string on failure
     """
     try:
         result = subprocess.run(
@@ -45,9 +44,8 @@ def get_exe_version(exe_path: str) -> str:
 
 def get_launcher_version() -> str:
     """
-    检查当前启动器版本
     Returns:
-        str: 版本号
+        str:
     """
     if getattr(sys, 'frozen', False):
         launcher_path = Path(sys.executable)

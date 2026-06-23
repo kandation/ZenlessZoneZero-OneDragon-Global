@@ -23,12 +23,12 @@ class ZInstallerWindow(InstallerWindowBase):
         self._adjust_title_bar_position()
 
     def _adjust_title_bar_position(self):
-        """调整标题栏位置到左边"""
+        """Adjust title bar position to left"""
         self.titleBar.move(0, 0)
         self.titleBar.resize(self.width(), self.titleBar.height())
 
     def resizeEvent(self, event):
-        """重写窗口大小改变事件"""
+        """Override window resize event"""
         InstallerWindowBase.resizeEvent(self, event)
         self._adjust_title_bar_position()
 
@@ -48,6 +48,6 @@ class ZInstallerWindow(InstallerWindowBase):
         self.stackedWidget.setCurrentWidget(self.source_config_interface)
 
     def _on_source_config_finished(self, success: bool):
-        """镜像源配置完成后切换到主安装界面"""
+        """Switch to main installation interface after mirror source configuration complete"""
         if success:
             self.stackedWidget.setCurrentWidget(self.main_installer_interface)

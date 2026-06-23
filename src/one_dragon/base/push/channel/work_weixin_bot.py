@@ -22,7 +22,7 @@ class WorkWeixinBot(PushChannel):
                 title=gt(Lng.UI_ENTERPRISE_WECHAT_PROXY_ADDRESS),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="可选",
+                placeholder=gt('Optional'),
                 default='https://qyapi.weixin.qq.com',
             ),
             PushChannelConfigField(
@@ -30,7 +30,7 @@ class WorkWeixinBot(PushChannel):
                 title=gt(Lng.UI_K_F807887AC8),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="只填 Key"
+                placeholder=gt('Fill only Key')
             )
         ]
 
@@ -50,17 +50,17 @@ class WorkWeixinBot(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到企业微信机器人
+        Push a message to the WeChat Work Bot
 
         Args:
-            config: 配置字典，包含 ORIGIN、KEY
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（可选）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing ORIGIN, KEY
+            title: Message title
+            content: Message content
+            image: Image data (optional)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether successful and error message
         """
         try:
             origin = config.get('ORIGIN', '')
@@ -129,16 +129,14 @@ class WorkWeixinBot(PushChannel):
 
     def _send_image(self, url: str, headers: dict[str, str], image: MatLike, error_messages: list[str]) -> bool:
         """
-        发送图片到企业微信机器人
-
         Args:
-            url: 机器人URL
-            headers: 请求头
-            image: 图片数据
-            error_messages: 错误消息列表
+            url: URL
+            headers: 
+            image: 
+            error_messages: 
 
         Returns:
-            bool: 是否发送成功
+            bool:
         """
         # 2MB
         TARGET_SIZE = 2 * 1024 * 1024
@@ -182,13 +180,13 @@ class WorkWeixinBot(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证企业微信配置
+        Validate WeChat Work Bot configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed and error message
         """
         key = config.get('KEY', '')
 

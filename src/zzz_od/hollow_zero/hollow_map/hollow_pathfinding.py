@@ -9,10 +9,9 @@ from zzz_od.hollow_zero.hollow_map.hollow_zero_map import HollowZeroMapNode, Hol
 
 def search_map(current_map: HollowZeroMap, avoid_entry_list: set[str], visited_nodes: List[HollowZeroMapNode]) -> None:
     """
-    对当前地图进行搜索 获取前往每个节点的路径
-    :param current_map: 识别到的地图信息
-    :param: avoid_entry_list: 避免途经点
-    :param: visited_nodes: 已经去过的节点 这些在后续再经过时不需要步数
+    :param current_map: 
+    :param: avoid_entry_list: 
+    :param: visited_nodes:  
     :return:
     """
     if current_map is None:
@@ -45,11 +44,11 @@ def _bfs_search_map(
         visited_nodes: List[HollowZeroMapNode] = None
 ) -> None:
     """
-    使用宽度搜索 找到达地图上每一个节点的最短路径
-    :param current_map: 识别到的地图信息
-    :param start_idx_list: 起始的节点下标列表：在第1次搜索时，只有当前节点；第2次搜索时，会包含第1次搜索的路径结果
-    :param avoid_entry_list: 避免途经点
-    :param: visited_nodes: 已经去过的节点 这些在后续再经过时不需要步数
+    Use BFS to find the shortest path to each node on the map
+    :param current_map: Recognized map information
+    :param start_idx_list: Starting node index list: in the first search, only the current node; in the second search, it will include the path results from the first search
+    :param avoid_entry_list: Avoided waypoints
+    :param visited_nodes: Nodes that have been visited; these do not require steps when passing again later
     :return:
     """
     bfs_queue: List[int] = []  # See code.
@@ -130,10 +129,10 @@ def get_route_in_1_step(current_map: HollowZeroMap,
                         visited_nodes: List[HollowZeroMapNode],
                         target_entry_list: Optional[List[str]] = None) -> Optional[HollowZeroMapNode]:
     """
-    获取1步能到的节点的路径
-    :param current_map: 当前的地图
-    :param visited_nodes: 已经去过的节点 就不会再去了
-    :param target_entry_list: 传入时 只考虑前往这些限定格子类型
+    1
+    :param current_map: 
+    :param visited_nodes:  
+    :param target_entry_list:  
     :return:
     """
     target: Optional[HollowZeroMapNode] = None
@@ -158,10 +157,9 @@ def get_route_by_entry(current_map: HollowZeroMap,
                        entry_name: str,
                        visited_nodes: List[HollowZeroMapNode]) -> Optional[HollowZeroMapNode]:
     """
-    找一条最短的 能到达目标类型格子的 路径
-    :param current_map: 当前的地图
-    :param entry_name: 需要前往的格子类型
-    :param visited_nodes: 已经尝试去过的格子
+    :param current_map: 
+    :param entry_name: 
+    :param visited_nodes: 
     :return:
     """
     target: Optional[HollowZeroMapNode] = None
@@ -187,10 +185,8 @@ def get_route_by_entry(current_map: HollowZeroMap,
 
 def get_route_by_direction(current_map: HollowZeroMap, direction: str) -> Optional[HollowZeroMapNode]:
     """
-    找一条最远的 符合目标方向的 路径
-    主要用于兜底情况 按副本类型找一个方向前进
-    :param current_map: 当前地图
-    :param direction: 方向
+    :param current_map: 
+    :param direction: 
     :return:
     """
     target: Optional[HollowZeroMapNode] = None
@@ -217,8 +213,8 @@ def get_route_by_direction(current_map: HollowZeroMap, direction: str) -> Option
 
 def had_been_visited(current: HollowZeroMapNode, visited_nodes: List[HollowZeroMapNode]) -> bool:
     """
-    判断节点是否已经尝试前往过了
-    部分节点允许多次尝试前往 (例如 业绩考察点) 避免各种奇怪的情况错过
+    Determine whether a node has already been attempted to go to
+    Some nodes allow multiple attempts to go (e.g., performance inspection points) to avoid missing due to various strange situations
     """
     for visited in visited_nodes:
         if visited.gt_max_visited_times and is_same_node(current, visited):
@@ -229,7 +225,6 @@ def had_been_visited(current: HollowZeroMapNode, visited_nodes: List[HollowZeroM
 def draw_map(screen: MatLike, current_map: HollowZeroMap,
              next_node: Optional[HollowZeroMapNode] = None, to_click: Optional[Point] = None) -> MatLike:
     """
-    在图上画出地图
     :param screen:
     :param current_map:
     :return:

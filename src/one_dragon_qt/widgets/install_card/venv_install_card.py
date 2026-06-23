@@ -20,10 +20,10 @@ class VenvInstallCard(BaseInstallCard):
 
     def after_progress_done(self, success: bool, msg: str) -> None:
         """
-        安装结束的回调，由子类自行实现
-        :param success: 是否成功
-        :param msg: 提示信息
-        :return:
+        Callback for installation completion, implemented by subclasses
+:param success: Whether successful
+:param msg: Information message
+:return:
         """
         if success:
             self.check_and_update_display()
@@ -32,8 +32,8 @@ class VenvInstallCard(BaseInstallCard):
 
     def get_display_content(self) -> Tuple[QIcon, str]:
         """
-        获取需要显示的状态，由子类自行实现
-        :return: 显示的图标、文本
+        Get the status to display, implemented by subclasses
+:return: Icon and text to display
         """
         is_synced = self.ctx.python_service.uv_check_sync_status()
         if is_synced:

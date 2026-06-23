@@ -42,7 +42,7 @@ class WorldPatrolRoute:
         self.op_list: list[WorldPatrolOperation] = op_list or []
 
     def add_move_operation(self, pos: Point):
-        """添加移动操作"""
+        """Add move operation"""
         move_op = WorldPatrolOperation(
             op_type=WorldPatrolOpType.MOVE,
             data=[str(pos.x), str(pos.y)]

@@ -26,7 +26,7 @@ from zzz_od.operation.zzz_operation import ZOperation
 
 def check_event_at_right(ctx: ZContext, screen: MatLike, ignore_events: set[str]) -> str | None:
     """
-    识别右边区域 当前是什么事件
+    Identify what event is currently in the right area
     """
     area = get_event_text_area(ctx)
     part = cv2_utils.crop_image_only(screen, area.rect)
@@ -73,7 +73,7 @@ def check_event_at_right(ctx: ZContext, screen: MatLike, ignore_events: set[str]
 
 def check_entry_opt_at_right(ctx: ZContext, screen: MatLike, ignore_events: set[str]) -> str | None:
     """
-    识别右边区域 当前是否有事件的入口
+    Identify whether there is an event entry in the right area
     """
     mr = check_entry_opt_pos_at_right(ctx, screen, ignore_events)
     if mr is not None:
@@ -83,8 +83,7 @@ def check_entry_opt_at_right(ctx: ZContext, screen: MatLike, ignore_events: set[
 
 def check_entry_opt_pos_at_right(ctx: ZContext, screen: MatLike, ignore_events: set[str]) -> Optional[MatchResult]:
     """
-    识别右边区域 当前是否有事件的入口
-    返回的是带坐标的识别结果 MathcResult.data=HollowZeroSpecialEvent
+    MathcResult.data=HollowZeroSpecialEvent
     """
     area = ctx.screen_loader.get_area('零号空洞-事件', '格子入口选项')
     part = cv2_utils.crop_image_only(screen, area.rect)
@@ -132,7 +131,7 @@ def check_entry_opt_pos_at_right(ctx: ZContext, screen: MatLike, ignore_events: 
 
 def check_event_text_and_run(op: ZOperation, screen: MatLike, handlers: List[EventOcrResultHandler]) -> OperationRoundResult:
     """
-    识别当前事件的文本 并做出选择
+    Recognize the current event text and make a choice
     """
     area = get_event_text_area(op.ctx)
     part = cv2_utils.crop_image_only(screen, area.rect)
@@ -214,7 +213,7 @@ def click_empty(op: ZOperation, bottom_opt_pos: Optional[MatchResult] = None) ->
 
 def click_rect(op: ZOperation, status: str, rect: Rect, wait: float = 1) -> OperationRoundResult:
     """
-    点击一个位置
+    Click a position
     """
     click = op.ctx.controller.click(rect.center)
     if click:
@@ -227,7 +226,7 @@ def click_rect(op: ZOperation, status: str, rect: Rect, wait: float = 1) -> Oper
 
 def get_event_text_area(ctx: ZContext) -> ScreenArea:
     """
-    获取事件文本区域
+    Get the event text area
     """
     return ctx.screen_loader.get_area('零号空洞-事件', '事件文本')
 
@@ -244,7 +243,7 @@ def run_event_handler(op: ZOperation, handler: EventOcrResultHandler, mr: MatchR
 
 def check_dialog_confirm(op: ZOperation, screen: MatLike) -> str | None:
     """
-    是有有对话框的确认
+    Check if dialog confirmation exists
     """
     result = op.round_by_find_area(screen, '零号空洞-事件', '消息-确认')
     if result.is_success:
@@ -255,10 +254,10 @@ def check_dialog_confirm(op: ZOperation, screen: MatLike) -> str | None:
 
 def check_bottom_choose(ctx: ZContext, screen: MatLike) -> str | None:
     """
-    底部是否有 选择、确认、催化、丢弃、交换、抵押欠款
-    - 鸣徽选择、催化
-    - 奖励确认
-    - 邦布选择
+    Check if the bottom has: Select, Confirm, Catalyze, Discard, Exchange, Mortgage Debt
+- Token selection, catalyze
+- Reward confirmation
+- Bangboo selection
     """
     area = ctx.screen_loader.get_area('零号空洞-事件', '底部-选择列表')
     ocr_result_map = ctx.ocr.crop_and_run_ocr(screen, area.rect)
@@ -284,8 +283,8 @@ def check_bottom_choose(ctx: ZContext, screen: MatLike) -> str | None:
 
 def check_bottom_remove(ctx: ZContext, screen: MatLike) -> str | None:
     """
-    底部是否有 清除
-    - 侵蚀症状
+    Whether there is a clear at the bottom
+    - Corrosion symptom
     """
     area = ctx.screen_loader.get_area('零号空洞-事件', '底部-清除列表')
     ocr_result_map = ctx.ocr.crop_and_run_ocr(screen, area.rect)
@@ -298,7 +297,7 @@ def check_bottom_remove(ctx: ZContext, screen: MatLike) -> str | None:
 
 def check_full_in_bag(ctx: ZContext, screen: MatLike) -> str | None:
     """
-    中间是否有背包已满
+    Check if inventory is full in the middle
     """
     result = screen_utils.find_area(ctx, screen, '零号空洞-事件', '背包已满')
     if result == FindAreaResultEnum.TRUE:
@@ -307,8 +306,7 @@ def check_full_in_bag(ctx: ZContext, screen: MatLike) -> str | None:
 
 def check_screen(ctx: ZContext, screen: MatLike, ignore_events: set[str]) -> str | None:
     """
-    识别当前画面的状态
-    :param ignore_events: 忽略的事件 当前只有格子的入口选项需要忽略
+    :param ignore_events:
     """
     choose = check_bottom_choose(ctx, screen)
     if choose is not None:
@@ -386,7 +384,7 @@ def check_in_hollow(ctx: ZContext, screen: MatLike) -> str | None:
 
 def check_old_capital(ctx: ZContext, screen: MatLike) -> str | None:
     """
-    旧都失物 左上角的返回
+    Old capital lost items, return button at top-left
     """
     result = screen_utils.find_area(ctx=ctx, screen=screen,
                                     screen_name='零号空洞-事件', area_name='旧都失物-返回')
@@ -397,7 +395,7 @@ def check_old_capital(ctx: ZContext, screen: MatLike) -> str | None:
 
 def get_special_event_by_name(event_name: str) -> Optional[HallowZeroEvent]:
     """
-    根据事件名称 获取对应的特殊事件
+    Get the corresponding special event by event name
     """
     for event_enum in HollowZeroSpecialEvent:
         event = event_enum.value
@@ -406,9 +404,8 @@ def get_special_event_by_name(event_name: str) -> Optional[HallowZeroEvent]:
 
 def check_interact(ctx: ZContext, screen: MatLike) -> str | None:
     """
-    识别下方是否有提示交互的文本
-    @param ctx: 上下文
-    @param screen: 游戏画面
+    @param ctx: 
+    @param screen: 
     @return:
     """
     result = screen_utils.find_area(ctx=ctx, screen=screen,

@@ -14,7 +14,7 @@ class CompendiumChooseTab(ZOperation):
 
     def __init__(self, ctx: ZContext, tab_name: str):
         """
-        已经打开了快捷手册了 选择一个 Tab
+        Tab
         :param ctx:
         """
         ZOperation.__init__(

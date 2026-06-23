@@ -5,9 +5,8 @@ class Point:
 
     def __init__(self, x: Union[int, float], y: Union[int, float]):
         """
-        一个点 坐标会转化成整数
-        :param x: 横坐标
-        :param y: 纵坐标
+        :param x: 
+        :param y:
         """
 
         self.x: int = int(x)

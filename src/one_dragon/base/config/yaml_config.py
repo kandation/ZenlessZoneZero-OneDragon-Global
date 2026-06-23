@@ -45,8 +45,8 @@ class YamlConfig(YamlOperator):
 
     def _get_yaml_file_path(self) -> str | None:
         """
-        获取配置文件的路径
-        如果只有sample文件，就复制一个到实例文件夹下
+        Get the path of the configuration file
+        If only the sample file exists, copy one to the instance folder
         :return:
         """
         if self.is_mock:
@@ -93,7 +93,7 @@ class YamlConfig(YamlOperator):
     @property
     def is_sample(self) -> bool:
         """
-        是否样例文件
+        Whether it is a sample file
         :return:
         """
         if self.file_path is None:
@@ -104,10 +104,9 @@ class YamlConfig(YamlOperator):
                          getter_convert: str | None = None,
                          setter_convert: str | None = None):
         """
-        获取一个配置适配器
-        :param prop: 配置字段
-        :param getter_convert: 获取时的转换器
-        :param setter_convert: 设置时的转换器
+        :param prop: 
+        :param getter_convert: 
+        :param setter_convert: 
         :return:
         """
         from one_dragon_qt.widgets.setting_card.yaml_config_adapter import (

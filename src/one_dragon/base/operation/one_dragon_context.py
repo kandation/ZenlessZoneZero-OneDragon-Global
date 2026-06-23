@@ -101,18 +101,18 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
     @cached_property
     def application_plugin_dirs(self) -> list[tuple[Path, PluginSource]]:
         """
-        应用插件目录列表
+        Application plugin directory list
 
-        默认返回：
-        1. 子类所在目录的同级 'application' 目录（内置应用）
-        2. 项目根目录下的 'plugins' 目录（外部插件，支持相对导入）
+        Default returns:
+        1. The 'application' directory at the same level as the subclass's directory (built-in applications)
+        2. The 'plugins' directory under the project root (external plugins, supports relative imports)
 
-        例如：如果子类在 zzz_od/context/zzz_context.py，则返回：
+        For example: if the subclass is in zzz_od/context/zzz_context.py, returns:
         - (zzz_od/application, BUILTIN)
         - ({project_root}/plugins, THIRD_PARTY)
 
         Returns:
-            list[tuple[Path, PluginSource]]: 应用插件目录列表
+            list[tuple[Path, PluginSource]]: Application plugin directory list
         """
         dirs: list[tuple[Path, PluginSource]] = []
 
@@ -139,7 +139,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     @cached_property
     def factory_manager(self) -> ApplicationFactoryManager:
-        """应用工厂管理器"""
+        """Application factory manager"""
         return ApplicationFactoryManager(self, self.application_plugin_dirs)
 
     # -------------------  / -------------------#
@@ -182,16 +182,17 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     @cached_property
     def standalone_app_config(self):
-        """应用运行界面的配置（保存用户添加的应用列表）"""
+        """Configuration for the application running interface (stores the user's added application list)"""
         from one_dragon.base.config.standalone_app_config import StandaloneAppConfig
         return StandaloneAppConfig(self.current_instance_idx)
 
     # -------------------   -------------------#
 
     def register_application_factory(self) -> None:
-        """注册应用
+        """
+        Register application
 
-        使用工厂管理器自动扫描和注册应用工厂。
+        Use the factory manager to automatically scan and register application factories.
         """
         # See code.
         non_default_factories, default_factories = self.factory_manager.discover_factories()
@@ -203,11 +204,12 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             self.run_context.registry_application(default_factories, default_group=True)
 
     def _load_plugin_screens(self) -> None:
-        """加载插件的 screen_info
+        """
+        Load plugin screen_info
 
-        遍历所有已注册插件，从其 screen_info/ 子目录加载 screen YAML。
-        未设 app_id 的 screen 自动使用插件的 app_id。
-        应在 screen_loader.reload() 之后调用。
+        Traverse all registered plugins and load screen YAML from their screen_info/ subdirectory.
+        Screens without an app_id automatically use the plugin's app_id.
+        Should be called after screen_loader.reload().
         """
         for plugin_info in self.factory_manager.plugin_infos:
             if plugin_info.plugin_dir is None:
@@ -218,10 +220,11 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             )
 
     def refresh_application_registration(self) -> None:
-        """刷新应用注册
+        """
+        Refresh application registration
 
-        重新扫描插件目录，刷新所有应用的注册。
-        可在运行时调用以加载新的应用或更新已有应用。
+        Rescan the plugin directory to refresh the registration of all applications.
+        Can be called at runtime to load new applications or update existing ones.
         """
         log.info(*log_nt('Refreshing application registration...'))
 
@@ -305,37 +308,37 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def init_controller(self) -> None:
         """
-        初始化控制器
-        由子类自行实现
+        Initialize controller
+        Implemented by subclasses
         """
         pass
 
     def init_for_application(self) -> None:
         """
-        执行应用前 还需要做的初始化
-        应该加载游戏级别
-        由子类自行实现
+        Additional initialization needed before executing the application
+        Should load game level
+        Implemented by subclasses
         """
         pass
 
     def init_others(self) -> None:
         """
-        其他非必要的初始化
-        由子类自行实现
+        Other non-essential initialization
+        Implemented by subclasses
         """
         pass
 
     def init_async(self) -> None:
         """
-        异步初始化
+        Asynchronous initialization
         """
         f = ONE_DRAGON_CONTEXT_EXECUTOR.submit(self.init)
         f.add_done_callback(thread_utils.handle_future_result)
 
     def _on_key_press(self, key: str):
         """
-        按键时触发 抛出事件，事件体为按键
-        :param key: 按键
+        Triggered on key press, emits an event with the key as event body
+        :param key: key pressed
         :return:
         """
         # log.info(' %s' % key)
@@ -351,7 +354,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
     @property
     def is_game_window_ready(self) -> bool:
         """
-        游戏窗口是否已经出现
+        Whether the game window has appeared
         :return:
         """
         return self.controller is not None and self.controller.is_game_window_ready
@@ -374,7 +377,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def screenshot_and_save_debug(self, copy_screenshot: bool) -> None:
         """
-        截图 保存到debug
+        debug
         """
         if self.controller is None or not self.controller.is_game_window_ready:
             return
@@ -446,7 +449,6 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def switch_instance(self, instance_idx: int) -> None:
         """
-        切换实例
         :param instance_idx:
         :return:
         """
@@ -458,16 +460,16 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def on_switch_instance(self) -> None:
         """
-        切换实例后的回调，用于更新 controller 配置
-        由子类实现具体逻辑
+        Callback after switching instances, used to update controller configuration
+        Implemented by subclasses for specific logic
         """
         pass
 
     def reload_instance_config(self):
         """
-        重新加载账号实例相关的配置，不是单个应用特有的配置
-        注意如果有缓存需要清理缓存
-        子类需要继承加载更多的配置
+        Reload configuration related to account instances, not application-specific configuration
+        Note: if there is a cache, it needs to be cleared
+        Subclasses need to inherit and load more configurations
         """
         log.info(*log_nt('Loading instance config %(instance)d', instance=self.current_instance_idx))
 
@@ -480,9 +482,25 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             if prop in self.__dict__:
                 del self.__dict__[prop]
 
+        self.sync_ocr_text_language()
+
+    def sync_ocr_text_language(self) -> str:
+        """Align OCR catalog locale with game client language (not UI language)."""
+        from one_dragon.i18n.ocr_text import sync_ocr_locale_from_account
+
+        try:
+            game_language = self.game_account_config.game_language
+        except Exception:
+            game_language = None
+        return sync_ocr_locale_from_account(game_language)
+
+    def sync_game_text_language(self) -> str:
+        """Deprecated alias for :meth:`sync_ocr_text_language`."""
+        return self.sync_ocr_text_language()
+
     def init_ocr(self) -> None:
         """
-        初始化OCR
+        OCR
         :return:
         """
         self.ocr.update_use_gpu(self.model_config.ocr_use_gpu)
@@ -493,7 +511,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        App 
         @return:
         """
         self.btn_listener.stop()

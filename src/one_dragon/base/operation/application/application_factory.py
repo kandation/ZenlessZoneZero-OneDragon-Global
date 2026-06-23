@@ -8,15 +8,15 @@ from one_dragon.base.operation.application_run_record import AppRunRecord
 
 class ApplicationFactory(ABC):
     """
-    应用工厂抽象基类。
+    Abstract base class for application factory.
 
-    负责创建应用实例、应用配置和运行记录的工厂类，提供缓存机制以避免重复创建。
-    每个具体应用都需要继承此类并实现其抽象方法来定义应用的创建逻辑。
+    Factory class responsible for creating application instances, application configurations, and run records, providing a caching mechanism to avoid duplicate creation.
+    Each concrete application needs to inherit this class and implement its abstract methods to define the creation logic of the application.
 
-    应用分组:
-        - 通过构造函数的 `default_group` 参数声明是否属于默认应用组
-        - 默认为 True，表示应用会出现在一条龙运行列表中
-        - const 文件中可定义 `DEFAULT_GROUP = False` 表示不属于默认组
+    Application grouping:
+        - Declare whether it belongs to the default application group via the `default_group` parameter of the constructor
+        - Default is True, meaning the application will appear in the one-dragon run list
+        - In the const file, you can define `DEFAULT_GROUP = False` to indicate it does not belong to the default group
     """
 
     # app_const
@@ -37,16 +37,16 @@ class ApplicationFactory(ABC):
 
     def __init__(self, app_const: ModuleType):
         """
-        初始化应用工厂。
+        Initialize application factory.
 
-        从 app_const 模块中自动解析以下字段:
-            - APP_ID: 应用唯一标识符
-            - APP_NAME: 显示用的应用名称
-            - DEFAULT_GROUP: 是否属于默认应用组
-            - NEED_NOTIFY: 应用是否需要通知
+        Automatically parse the following fields from the app_const module:
+            - APP_ID: Application unique identifier
+            - APP_NAME: Display application name
+            - DEFAULT_GROUP: Whether it belongs to the default application group
+            - NEED_NOTIFY: Whether the application needs notification
 
         Args:
-            app_const: 应用常量模块
+            app_const: Application constant module
         """
         self.app_id: str = app_const.APP_ID
         self.app_name: str = app_const.APP_NAME
@@ -57,16 +57,16 @@ class ApplicationFactory(ABC):
 
     def create_application(self, instance_idx: int, group_id: str) -> Application:
         """
-        创建应用实例。
+        Create application instance.
 
-        由子类实现，用于创建具体的应用实例对象。
+        Implemented by subclass to create specific application instance object.
 
         Args:
-            instance_idx: 账号实例下标
-            group_id: 应用组ID，可将应用分组运行
+            instance_idx: Account instance index
+            group_id: Application group ID, used to run applications in groups
 
         Returns:
-            Application: 创建的应用实例对象
+            Application: Created application instance object
         """
         raise Exception(f"未提供应用创建方法 {self.app_id}")
 
@@ -74,30 +74,30 @@ class ApplicationFactory(ABC):
         self, instance_idx: int, group_id: str
     ) -> ApplicationConfig:
         """
-        创建配置实例。
+        Create configuration instance.
 
-        由子类实现，用于创建应用的具体配置对象。
+        Implemented by subclass to create specific configuration object for the application.
 
         Args:
-            instance_idx: 账号实例下标
-            group_id: 应用组ID，不同应用组可以有不同的应用配置
+            instance_idx: Account instance index
+            group_id: Application group ID, different groups can have different configurations
 
         Returns:
-            ApplicationConfig: 创建的配置对象
+            ApplicationConfig: Created configuration object
         """
         raise Exception(f"未提供应用配置创建方法 {self.app_id}")
 
     def create_run_record(self, instance_idx: int) -> AppRunRecord:
         """
-        创建运行记录实例。
+        Create run record instance.
 
-        由子类实现，用于创建应用的运行记录对象，用于记录应用的运行状态和历史。
+        Implemented by subclass to create a run record object for the application, used to record running status and history.
 
         Args:
-            instance_idx: 账号实例下标
+            instance_idx: Account instance index
 
         Returns:
-            AppRunRecord: 创建的运行记录对象
+            AppRunRecord: Created run record object
         """
         raise Exception(f"未提供应用运行记录创建方法 {self.app_id}")
 
@@ -105,19 +105,19 @@ class ApplicationFactory(ABC):
         self, instance_idx: int, group_id: str
     ) -> ApplicationConfig:
         """
-        获取配置实例。
+        Get configuration instance.
 
-        使用缓存机制，如果配置已存在则返回缓存的配置，否则创建新的配置并缓存。
+        Uses caching mechanism: returns cached configuration if exists, otherwise creates new one and caches it.
 
         Args:
-            instance_idx: 账号实例下标
-            group_id: 应用组ID，不同应用组可以有不同的应用配置
+            instance_idx: Account instance index
+            group_id: Application group ID, different groups can have different configurations
 
         Returns:
-            ApplicationConfig: 配置对象
+            ApplicationConfig: Configuration object
 
         Raises:
-            Exception: 如果子类应用无需配置(即不提供create_config)时，调用本方法会抛出异常
+            Exception: If the subclass does not require configuration (i.e., does not provide create_config), calling this method will raise an exception
         """
         key = f"{instance_idx}_{group_id}"
         if key in self._config_cache:
@@ -131,18 +131,18 @@ class ApplicationFactory(ABC):
 
     def get_run_record(self, instance_idx: int) -> AppRunRecord:
         """
-        获取运行记录实例。
+        Get run record instance.
 
-        使用缓存机制，如果运行记录已存在则返回缓存的记录，否则创建新的记录并缓存。
+        Uses caching mechanism: returns cached record if exists, otherwise creates new one and caches it.
 
         Args:
-            instance_idx: 账号实例下标
+            instance_idx: Account instance index
 
         Returns:
-            AppRunRecord: 运行记录对象，如果创建失败则返回None
+            AppRunRecord: Run record object, returns None if creation fails
 
         Raises:
-            Exception: 如果子类应用无需配置(即不提供create_run_record)时，调用本方法会抛出异常
+            Exception: If the subclass does not require configuration (i.e., does not provide create_run_record), calling this method will raise an exception
         """
         key = f"{instance_idx}"
         if key in self._run_record_cache:

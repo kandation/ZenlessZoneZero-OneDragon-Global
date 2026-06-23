@@ -34,7 +34,7 @@ class ChargePlanDialog(MessageBoxBase):
         self._setup_card()
 
     def _setup_card(self):
-        """设置体力计划卡片"""
+        """Set up stamina plan card"""
         self.plan = ChargePlanItem(
             tab_name='训练',
             category_name='实战模拟室',

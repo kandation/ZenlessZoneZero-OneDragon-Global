@@ -1149,7 +1149,9 @@ msgid "lng_op_k_d592b49db6"
 msgstr "区域巡防"
 
 msgid "lng_op_k_d5a27d4963"
-msgstr "พบแอปกลุ่มไม่ใช่ค่าเริ่มต้น %s รายการ กลุ่มค่าเริ่มต้น %s รายการ ล้มเหลว %s รายการ"
+msgstr ""
+"พบแอปกลุ่มไม่ใช่ค่าเริ่มต้น %s รายการ กลุ่มค่าเริ่มต้น %s รายการ ล้มเหลว %s "
+"รายการ"
 
 msgid "lng_op_k_d679aea3aa"
 msgstr "กำลังรัน"
@@ -3525,7 +3527,9 @@ msgid "lng_ui_k_6c5aacbb1b"
 msgstr "ร้านค้า-ซื้อด้วยเลือด"
 
 msgid "lng_ui_k_6d9083c9e9"
-msgstr "ยังไม่ได้ดาวน์โหลดโมเดลตรวจจับแฟลช — กรุณาดาวน์โหลดใน「ตั้งค่า → ดาวน์โหลดทรัพยากร」"
+msgstr ""
+"ยังไม่ได้ดาวน์โหลดโมเดลตรวจจับแฟลช — กรุณาดาวน์โหลดใน「ตั้งค่า → "
+"ดาวน์โหลดทรัพยากร」"
 
 msgid "lng_ui_k_6db60f70cc"
 msgstr "สนับสนุน"
@@ -3726,7 +3730,9 @@ msgid "lng_ui_k_82527044d4"
 msgstr "ตรวจสอบสถานะโค้ดปัจจุบันล้มเหลว"
 
 msgid "lng_ui_k_82b16c952f"
-msgstr "ยังไม่ได้ตั้งค่าเส้นทางเกม — กรุณาตั้งค่าใน「จัดการบัญชี → จัดการหลายบัญชี → ตั้งค่าบัญชีปัจจุบัน」"
+msgstr ""
+"ยังไม่ได้ตั้งค่าเส้นทางเกม — กรุณาตั้งค่าใน「จัดการบัญชี → จัดการหลายบัญชี → "
+"ตั้งค่าบัญชีปัจจุบัน」"
 
 msgid "lng_ui_k_82cc843bff"
 msgstr "เปิดเกมใหม่และข้ามเส้นทาง"
@@ -5685,3 +5691,461 @@ msgstr "ยังไม่ได้ตั้งค่า"
 
 msgid "Update required"
 msgstr "ต้องอัปเดต"
+
+msgid "Enter Python script"
+msgstr "ป้อนสคริปต์ Python"
+
+msgid "Avatar 1: 3-player team, switch target to slot 1"
+msgstr "อวาตาร์ที่ 1: ทีม 3 คน สลับเป้าหมายไปที่ช่อง 1"
+
+msgid "Avatar 2: 3-player team, switch target to slot 2"
+msgstr "อวาตาร์ที่ 2: ทีม 3 คน สลับเป้าหมายไปที่ช่อง 2"
+
+msgid "Discord API URL (default uses official URL)"
+msgstr "URL API Discord (ค่าเริ่มต้นใช้ URL ทางการ)"
+
+msgid "DraggableList dialog test"
+msgstr "ทดสอบกล่องโต้ตอบ DraggableList"
+
+msgid "Gotify App Token"
+msgstr "โทเค็นแอป Gotify"
+
+msgid "PowerShell style"
+msgstr "สไตล์ PowerShell"
+
+msgid "SMTP login password, may be special token"
+msgstr "รหัสผ่านเข้าสู่ระบบ SMTP อาจเป็นโทเค็นพิเศษ"
+
+msgid "Unix style"
+msgstr "สไตล์ Unix"
+
+msgid "X offset"
+msgstr "ระยะแกน X"
+
+msgid "Y offset"
+msgstr "ระยะแกน Y"
+
+msgid "ntfy app topic"
+msgstr "หัวข้อแอป ntfy"
+
+msgid "ntfy app token"
+msgstr "โทเค็นแอป ntfy"
+
+msgid "ntfy app password"
+msgstr "รหัสผ่านแอป ntfy"
+
+msgid "ntfy app username"
+msgstr "ชื่อผู้ใช้แอป ntfy"
+
+msgid "ntfy user actions, max three"
+msgstr "การกระทำผู้ใช้ ntfy สูงสุดสามรายการ"
+
+msgid "ntfy server"
+msgstr "เซิร์ฟเวอร์ ntfy"
+
+msgid "One-click task is starting, about 3+ seconds..."
+msgstr "กำลังเริ่มงานอัตโนมัติ ประมาณ 3+ วินาที..."
+
+msgid "One-click task running"
+msgstr "กำลังทำงานอัตโนมัติ"
+
+msgid "One-click task notification"
+msgstr "การแจ้งเตือนการทำงานอัตโนมัติ"
+
+msgid "Disabled"
+msgstr "ปิดใช้งาน"
+
+msgid "Personal Proxy"
+msgstr "พร็อกซีส่วนตัว"
+
+msgid "Medium Length Text"
+msgstr "ข้อความความยาวปานกลาง"
+
+msgid "Configure at Least One"
+msgstr "กำหนดค่าอย่างน้อยหนึ่งรายการ"
+
+msgid "On Failure Only"
+msgstr "เฉพาะเมื่อล้มเหลว"
+
+msgid "On Completion Only"
+msgstr "เฉพาะเมื่อเสร็จสิ้น"
+
+msgid "Proxy"
+msgstr "ตัวแทน"
+
+msgid "Code is Up to Date"
+msgstr "โค้ดเป็นเวอร์ชันล่าสุด"
+
+msgid "Code Version"
+msgstr "เวอร์ชันโค้ด"
+
+msgid "WeCom Admin -> App Management -> Custom Apps -> Your App -> AgentId"
+msgstr ""
+"WeCom แอดมิน -> การจัดการแอป -> แอปที่สร้างเอง -> แอปของคุณ -> AgentId"
+
+msgid "WeCom Admin -> App Management -> Custom Apps -> Your App -> Secret"
+msgstr "WeCom แอดมิน -> การจัดการแอป -> แอปที่สร้างเอง -> แอปของคุณ -> Secret"
+
+msgid "WeCom Admin -> My Company -> Company Info -> Corp ID"
+msgstr "WeCom แอดมิน -> บริษัทของฉัน -> ข้อมูลบริษัท -> Corp ID"
+
+msgid "Rest"
+msgstr "พักผ่อน"
+
+msgid "Final results will be pushed to this address"
+msgstr "ผลลัพธ์สุดท้ายจะถูกส่งไปยังที่อยู่นี้"
+
+msgid "Save Results"
+msgstr "บันทึกผลลัพธ์"
+
+msgid "Announcements"
+msgstr "ประกาศ"
+
+msgid "Close"
+msgstr "ปิด"
+
+msgid "Meditation Relaxation"
+msgstr "การทำสมาธิผ่อนคลาย"
+
+msgid "Creative Design"
+msgstr "การออกแบบสร้างสรรค์"
+
+msgid ""
+"Secret displayed when creating a bot with signature verification enabled"
+msgstr "คีย์ลับที่แสดงเมื่อสร้างบอทโดยเปิดใช้งานการตรวจสอบลายเซ็น"
+
+msgid "Delete completed"
+msgstr "ลบที่เสร็จแล้ว"
+
+msgid "Delete all"
+msgstr "ลบทั้งหมด"
+
+msgid "Load base map"
+msgstr "โหลดแผนที่ฐาน"
+
+msgid "Load second image"
+msgstr "โหลดภาพที่สอง"
+
+msgid "Original image"
+msgstr "ภาพต้นฉบับ"
+
+msgid "Send group name or friend nickname, must match type"
+msgstr "ส่งชื่อกลุ่มหรือชื่อเล่นเพื่อน ต้องตรงกับ type"
+
+msgid "Fill only Key"
+msgstr "กรอกเฉพาะ Key"
+
+msgid "Can extend configuration on official account for more channels"
+msgstr "สามารถขยายการกำหนดค่าบนบัญชีทางการเพื่อเพิ่มช่องทาง"
+
+msgid "Optional"
+msgstr "ไม่บังคับ"
+
+msgid "Can fill arbitrarily"
+msgstr "สามารถกรอกตามต้องการ"
+
+msgid "Merge"
+msgstr "รวม"
+
+msgid "Merge images"
+msgstr "รวมภาพ"
+
+msgid "Launcher version"
+msgstr "เวอร์ชันตัวเปิด"
+
+msgid "Quadrilateral"
+msgstr "สี่เหลี่ยม"
+
+msgid "Circle"
+msgstr "วงกลม"
+
+msgid "Fill in the access key generated in CHRONOCAT file"
+msgstr "กรอกคีย์การเข้าถึงที่สร้างในไฟล์ CHRONOCAT"
+
+msgid "Separate multiple with semicolon ;"
+msgstr "คั่นหลายรายการด้วยเครื่องหมาย ;"
+
+msgid "Multiple rectangles"
+msgstr "สี่เหลี่ยมหลายอัน"
+
+msgid "Polygon"
+msgstr "รูปหลายเหลี่ยม"
+
+msgid "Entertainment, leisure, relaxation"
+msgstr "ความบันเทิง พักผ่อน ผ่อนคลาย"
+
+msgid "Learn"
+msgstr "เรียนรู้"
+
+msgid "Installer Version"
+msgstr "เวอร์ชันตัวติดตั้ง"
+
+msgid "Will send from self to self"
+msgstr "จะส่งจากตัวเองไปยังตัวเอง"
+
+msgid "Work"
+msgstr "ทำงาน"
+
+msgid "Start and End"
+msgstr "เริ่มต้นและสิ้นสุด"
+
+msgid "Start fetching latest code..."
+msgstr "กำลังดึงโค้ดล่าสุด..."
+
+msgid "Start configuring environment variables..."
+msgstr "กำลังกำหนดค่าตัวแปรสภาพแวดล้อม..."
+
+msgid "No calculation coordinates available"
+msgstr "ไม่มีพิกัดการคำนวณที่พร้อมใช้งาน"
+
+msgid "WeChat Official Account: Friend Token; WeCom: User ID"
+msgstr "บัญชีทางการ WeChat: Friend Token; WeCom: ID ผู้ใช้"
+
+msgid "Quick Support: Trigger target character quick support"
+msgstr "สนับสนุนด่วน: เรียกใช้การสนับสนุนด่วนของตัวละครเป้าหมาย"
+
+msgid "Thank you for your support and companionship"
+msgstr "ขอบคุณสำหรับการสนับสนุนและความเป็นเพื่อนของคุณ"
+
+msgid "Member IDs, separate multiple with '|'. Default @all"
+msgstr "ID สมาชิก, คั่นหลายรายการด้วย '|' ค่าเริ่มต้น @all"
+
+msgid "Cannot get main window coordinates"
+msgstr "ไม่สามารถรับพิกัดหน้าต่างหลัก"
+
+msgid "Show version number"
+msgstr "แสดงหมายเลขเวอร์ชัน"
+
+msgid "Update"
+msgstr "อัปเดต"
+
+msgid "Latest code fetched successfully"
+msgstr "ดึงโค้ดล่าสุดสำเร็จ"
+
+msgid "Auto code update not enabled, skipping"
+msgstr "ไม่ได้เปิดอัปเดตโค้ดอัตโนมัติ ข้าม"
+
+msgid "No suitable Chinese font found, using English title"
+msgstr "ไม่พบฟอนต์จีนที่เหมาะสม จะใช้ชื่อเป็นภาษาอังกฤษ"
+
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
+msgid "Failed to get contributor information"
+msgstr "ไม่สามารถรับข้อมูลผู้มีส่วนร่วม"
+
+msgid "Test All"
+msgstr "ทดสอบทั้งหมด"
+
+msgid "Test Current Method"
+msgstr "ทดสอบวิธีปัจจุบัน"
+
+msgid "Clear Image"
+msgstr "ล้างภาพ"
+
+msgid "Game"
+msgstr "เกม"
+
+msgid "Game Guide"
+msgstr "คู่มือเกม"
+
+msgid "Click to View Guide"
+msgstr "คลิกเพื่อดูคู่มือ"
+
+msgid "Special Thanks"
+msgstr "ขอบคุณพิเศษ"
+
+msgid "Picture-in-Picture"
+msgstr "ภาพซ้อนภาพ"
+
+msgid "Directory Verification Passed"
+msgstr "การตรวจสอบไดเรกทอรีผ่าน"
+
+msgid "Rectangle"
+msgstr "สี่เหลี่ยมผืนผ้า"
+
+msgid "Short"
+msgstr "สั้น"
+
+msgid "Social Interaction"
+msgstr "ปฏิสัมพันธ์ทางสังคม"
+
+msgid "Hollow Avatar: Move on grid, target character in team slot 1"
+msgstr "อวาตาร์กลวง: เดินบนกริด ตัวละครเป้าหมายอยู่ในช่องที่ 1 ของทีม"
+
+msgid "Auto Match"
+msgstr "จับคู่อัตโนมัติ"
+
+msgid "Failed to get UV path, please run the installer."
+msgstr "ไม่สามารถรับเส้นทาง UV ได้ โปรดรันโปรแกรมติดตั้ง"
+
+msgid "Please enter the icon URL"
+msgstr "โปรดป้อน URL ของไอคอน"
+
+msgid "Please enter the push group"
+msgstr "โปรดป้อนกลุ่มการแจ้งเตือน"
+
+msgid "Please enter the push redirect URL"
+msgstr "โปรดป้อน URL เปลี่ยนเส้นทางการแจ้งเตือน"
+
+msgid "Please enter the device code"
+msgstr "โปรดป้อนรหัสอุปกรณ์"
+
+msgid "Please enter the ringtone name"
+msgstr "โปรดป้อนชื่อเสียงเรียกเข้า"
+
+msgid "Enter Bark push address or Key"
+msgstr "กรุณาใส่ที่อยู่หรือคีย์ของ Bark"
+
+msgid "Enter Discord bot token"
+msgstr "กรุณาใส่ Token ของบอท Discord"
+
+msgid "Enter OneBot token"
+msgstr "กรุณาใส่ Token ของ OneBot"
+
+msgid "Enter PushDeer key"
+msgstr "กรุณาใส่คีย์ของ PushDeer"
+
+msgid "Enter PushDeer push URL"
+msgstr "กรุณาใส่ URL สำหรับ PushDeer"
+
+msgid "Enter PushMe key"
+msgstr "กรุณาใส่คีย์ของ PushMe"
+
+msgid "Enter PushMe URL"
+msgstr "กรุณาใส่ URL ของ PushMe"
+
+msgid "Enter Qmsg key"
+msgstr "กรุณาใส่คีย์ของ Qmsg"
+
+msgid "Enter ServerChan push key"
+msgstr "กรุณาใส่ PUSH_KEY ของ ServerChan"
+
+msgid "Enter Synology Chat token"
+msgstr "กรุณาใส่ Token ของ Synology Chat"
+
+msgid "Enter Synology Chat URL"
+msgstr "กรุณาใส่ URL ของ Synology Chat"
+
+msgid "Enter webhook URL"
+msgstr "กรุณาใส่ URL Webhook"
+
+msgid "Enter appToken"
+msgstr "กรุณาใส่ appToken"
+
+msgid "Enter iGot push key"
+msgstr "กรุณาใส่คีย์การแจ้งเตือนของ iGot"
+
+msgid "Enter personal center API key"
+msgstr "กรุณาใส่ APIKEY ของศูนย์ส่วนตัว"
+
+msgid "Enter message recipient"
+msgstr "กรุณาใส่ผู้รับข้อความ"
+
+msgid "Enter user token"
+msgstr "กรุณาใส่โทเคนผู้ใช้"
+
+msgid "Enter target QQ number"
+msgstr "กรุณาใส่หมายเลข QQ เป้าหมาย"
+
+msgid "Enter target group number"
+msgstr "กรุณาใส่หมายเลขกลุ่มเป้าหมาย"
+
+msgid "Enter group code"
+msgstr "กรุณาใส่รหัสกลุ่ม"
+
+msgid "Enter user ID for private message recipient"
+msgstr "กรุณากรอกรหัสผู้ใช้ที่จะรับข้อความส่วนตัว"
+
+msgid "Enter request body content"
+msgstr "กรุณากรอกเนื้อหาคำขอ"
+
+msgid "Enter request URL"
+msgstr "กรุณากรอกที่อยู่คำขอ"
+
+msgid "Enter DingTalk robot secret"
+msgstr "กรุณากรอก Secret 密钥ของบอท DingTalk"
+
+msgid "Enter DingTalk robot token"
+msgstr "กรุณากรอก Token 密钥ของบอท DingTalk"
+
+msgid "Enter Feishu robot webhook URL suffix"
+msgstr "กรุณากรอกส่วนต่อท้าย Webhook ของบอท Feishu"
+
+msgid "Spaces present in path"
+msgstr "มีช่องว่างในเส้นทาง"
+
+msgid "Path contains Chinese characters"
+msgstr "เส้นทางมีอักขระภาษาจีน"
+
+msgid "Software Research"
+msgstr "วิจัยซอฟต์แวร์"
+
+msgid "Sports and Fitness"
+msgstr "กีฬาและการออกกำลังกาย"
+
+msgid "This is a very very long text label"
+msgstr "ป้ายข้อความที่ยาวมากๆ"
+
+msgid "Chain Avatar: Trigger target character chain (avatar on left)"
+msgstr "ไอคอนเชื่อมโยง: กระตุ้นการเชื่อมโยงตัวละครเป้าหมาย (ไอคอนอยู่ทางซ้าย)"
+
+msgid "One by one"
+msgstr "ทีละรายการ"
+
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+msgid "Reset record"
+msgstr "บันทึกการรีเซ็ต"
+
+msgid ""
+"Error: Parameters --close-game, --shutdown, --instance can only be used when"
+" specifying --onedragon"
+msgstr ""
+"ข้อผิดพลาด: พารามิเตอร์ --close-game, --shutdown, --instance "
+"สามารถใช้ได้เฉพาะเมื่อระบุ --onedragon"
+
+msgid "Feedback"
+msgstr "ข้อเสนอแนะ"
+
+msgid "Read books"
+msgstr "อ่านหนังสือ"
+
+msgid "Optional, fill to send image"
+msgstr "ไม่บังคับ กรอกเพื่อส่งรูปภาพ"
+
+msgid "Preset formation: Menu-More, target character in Team 1 Slot 1"
+msgstr ""
+"การจัดรูปเตรียม: เมนู-เพิ่มเติม, ตัวละครเป้าหมายอยู่ในทีมที่ 1 ตำแหน่งที่ 1"
+
+msgid "Program version"
+msgstr "เวอร์ชันโปรแกรม"
+
+msgid "Hehe~"
+msgstr "ฮี่ฮี่~"
+
+msgid ""
+"Fill in the username displayed when switching BiliBili accounts in-game"
+msgstr "กรอกชื่อผู้ใช้ที่แสดงเมื่อเปลี่ยนบัญชี BiliBili ในเกม"
+
+msgid "If you don't know what this is for, leave it blank"
+msgstr "ถ้าคุณไม่รู้ว่าสิ่งนี้ใช้ทำอะไร กรุณาอย่ากรอก"
+
+msgid "Official Channel"
+msgstr "ช่องทางทางการ"
+
+msgid "Official Website"
+msgstr "เว็บไซต์ทางการ"
+
+msgid "Help Document"
+msgstr "เอกสารช่วยเหลือ"
+
+msgid "All information is stored locally in plain text"
+msgstr "ข้อมูลทั้งหมดถูกเก็บไว้ในเครื่องในรูปแบบข้อความธรรมดา"
+
+msgid "Please manage it properly yourself"
+msgstr "โปรดจัดการด้วยตนเองอย่างเหมาะสม"
+
+msgid "Auto-fill related configuration after selection"
+msgstr "เติมค่าการกำหนดค่าที่เกี่ยวข้องโดยอัตโนมัติหลังจากเลือก"

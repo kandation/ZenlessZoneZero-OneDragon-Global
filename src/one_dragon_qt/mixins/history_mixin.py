@@ -9,17 +9,17 @@ from one_dragon.i18n import Lng
 
 class HistoryMixin:
     """
-    历史记录功能的混入类，提供撤回/恢复功能
+    History mixin class providing undo/redo functionality.
 
-    使用此Mixin的类需要：
-    1. 在__init__中调用_init_history()
-    2. 实现抽象方法：_has_valid_context(), _apply_undo(), _apply_redo()
-    3. 可选实现：_handle_specific_keys()
-    4. 在需要记录历史时调用_add_history_record()
+Classes using this mixin need to:
+1. Call _init_history() in __init__
+2. Implement abstract methods: _has_valid_context(), _apply_undo(), _apply_redo()
+3. Optionally implement: _handle_specific_keys()
+4. Call _add_history_record() when recording history.
     """
 
     def _init_history(self) -> None:
-        """初始化历史记录相关属性，需要在子类的__init__中调用"""
+        """Initialize history related properties. Should be called in subclass __init__."""
         self.history: list = []
         self.history_index: int = -1
         self.undo_btn: Optional[PushButton] = None
@@ -28,8 +28,8 @@ class HistoryMixin:
 
     def _create_history_ui(self) -> MultiPushSettingCard:
         """
-        创建历史记录相关的UI组件
-        :return: 包含撤回/恢复按钮的设置卡片
+        UI
+        :return: /
         """
         self.undo_btn = PushButton(gt(Lng.UI_K_2305051ED0))
         self.undo_btn.setIcon(FluentIcon.CANCEL)
@@ -54,7 +54,7 @@ class HistoryMixin:
         return self.history_opt
 
     def _update_undo_button_text(self) -> None:
-        """更新撤回按钮的文本，显示可撤回的次数"""
+        """Update undo button text showing number of undo steps available."""
         if self.undo_btn is None:
             return
 
@@ -67,7 +67,7 @@ class HistoryMixin:
             self.undo_btn.setEnabled(True)
 
     def _update_redo_button_text(self) -> None:
-        """更新恢复按钮的文本，显示可恢复的次数"""
+        """Update redo button text showing number of redo steps available."""
         if self.redo_btn is None:
             return
 
@@ -80,12 +80,12 @@ class HistoryMixin:
             self.redo_btn.setEnabled(True)
 
     def _update_history_buttons(self) -> None:
-        """更新历史记录按钮的状态"""
+        """Update history button state"""
         self._update_undo_button_text()
         self._update_redo_button_text()
 
     def _clear_history(self) -> None:
-        """清除撤回和恢复历史"""
+        """Clear undo and redo history"""
         self.history.clear()
         self.history_index = -1
         self._update_undo_button_text()
@@ -93,8 +93,7 @@ class HistoryMixin:
 
     def _add_history_record(self, change_record: Dict[str, Any]) -> None:
         """
-        添加历史记录
-        :param change_record: 变化记录字典
+        :param change_record:
         """
         # ，
         if self.history_index + 1 < len(self.history):
@@ -108,7 +107,7 @@ class HistoryMixin:
         self._update_redo_button_text()
 
     def _on_undo_clicked(self) -> None:
-        """撤回上一次操作"""
+        """Undo the last operation"""
         if self.history_index < 0 or not self._has_valid_context():
             return
 
@@ -126,7 +125,7 @@ class HistoryMixin:
         self._update_redo_button_text()
 
     def _on_redo_clicked(self) -> None:
-        """恢复上一次撤回的操作"""
+        """Redo the last undone operation"""
         if self.history_index + 1 >= len(self.history) or not self._has_valid_context():
             return
 
@@ -145,9 +144,9 @@ class HistoryMixin:
 
     def history_key_press_event(self, event: QKeyEvent) -> bool:
         """
-        处理历史记录相关的键盘快捷键
-        :param event: 键盘事件
-        :return: 如果事件被处理返回True，否则返回False
+        Handle keyboard shortcuts for history.
+:param event: Keyboard event
+:return: True if event is handled, False otherwise
         """
         if not self._has_valid_context():
             return False
@@ -172,29 +171,27 @@ class HistoryMixin:
 
     def _handle_specific_keys(self, event: QKeyEvent) -> bool:
         """
-        处理子类特定的键盘快捷键
-        :param event: 键盘事件
-        :return: 如果事件被处理返回True，否则返回False
+        Handle subclass specific keyboard shortcuts.
+:param event: Keyboard event
+:return: True if event is handled, False otherwise
         """
         return False
 
     def _has_valid_context(self) -> bool:
         """
-        检查是否有有效的操作上下文
-        :return: 是否可以进行撤回/恢复操作
+        Check if there is a valid operation context.
+:return: Whether undo/redo can be performed
         """
         raise NotImplementedError("子类必须实现 _has_valid_context 方法")
 
     def _apply_undo(self, change_record: Dict[str, Any]) -> None:
         """
-        应用撤回操作
-        :param change_record: 历史记录
+        :param change_record:
         """
         raise NotImplementedError("子类必须实现 _apply_undo 方法")
 
     def _apply_redo(self, change_record: Dict[str, Any]) -> None:
         """
-        应用恢复操作
-        :param change_record: 历史记录
+        :param change_record:
         """
         raise NotImplementedError("子类必须实现 _apply_redo 方法")

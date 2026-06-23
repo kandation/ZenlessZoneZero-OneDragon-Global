@@ -22,7 +22,7 @@ from one_dragon.i18n import Lng
 
 
 class AppNotifySettingCard(SettingCardBase):
-    """单个应用的通知设置卡片。"""
+    """Notification setting card for a single app."""
 
     def __init__(self, ctx: OneDragonContext, app_id: str, app_name: str, parent: QWidget | None = None) -> None:
         self.ctx: OneDragonContext = ctx
@@ -55,7 +55,7 @@ class AppNotifySettingCard(SettingCardBase):
         self.reload_from_config()
 
     def _init_options(self) -> None:
-        """初始化下拉框选项。"""
+        """Initialize dropdown options."""
         self.lifecycle_combo.set_items([item.value for item in NotifyLifecycleMode])
         self.detail_combo.set_items([item.value for item in NotifyDetailMode])
 
@@ -63,7 +63,7 @@ class AppNotifySettingCard(SettingCardBase):
         self.detail_combo.setFixedWidth(90)
 
     def reload_from_config(self) -> None:
-        """从配置刷新显示值。"""
+        """Reload display values from config."""
         self.lifecycle_combo.setValue(
             self.ctx.notify_config.get_app_lifecycle_mode(self.app_id),
             emit_signal=False,
@@ -74,16 +74,16 @@ class AppNotifySettingCard(SettingCardBase):
         )
 
     def _on_lifecycle_changed(self, index: int) -> None:
-        """应用通知模式变更。"""
+        """App notification mode changed."""
         self.ctx.notify_config.set_app_lifecycle_mode(self.app_id, self.lifecycle_combo.getValue())
 
     def _on_detail_changed(self, index: int) -> None:
-        """节点通知模式变更。"""
+        """Node notification mode changed."""
         self.ctx.notify_config.set_app_detail_mode(self.app_id, self.detail_combo.getValue())
 
 
 class NotifySettingInterface(VerticalScrollInterface):
-    """推入式通知设置界面。"""
+    """Push notification setting interface."""
 
     def __init__(self, ctx: OneDragonContext, parent: QWidget | None = None) -> None:
         self.ctx: OneDragonContext = ctx
@@ -100,7 +100,7 @@ class NotifySettingInterface(VerticalScrollInterface):
         )
 
     def get_content_widget(self) -> QWidget:
-        """创建通知设置内容。"""
+        """Create notification setting content widget."""
         content_widget = Column()
 
         basic_group = SettingCardGroup(gt(Lng.UI_K_AA05FD09A6))
@@ -138,7 +138,7 @@ class NotifySettingInterface(VerticalScrollInterface):
         return content_widget
 
     def on_interface_shown(self) -> None:
-        """界面显示时刷新配置值。"""
+        """Refresh config values when interface is shown."""
         VerticalScrollInterface.on_interface_shown(self)
         if self.merge_error_notify_switch is not None:
             self.merge_error_notify_switch.setValue(
@@ -149,5 +149,5 @@ class NotifySettingInterface(VerticalScrollInterface):
             card.reload_from_config()
 
     def _on_merge_error_notify_changed(self, value: bool) -> None:
-        """合并模式失败节点立即通知开关变更。"""
+        """Toggle for immediate notification on failure node in merge mode."""
         self.ctx.notify_config.merge_error_immediate_notify = value

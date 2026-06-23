@@ -104,7 +104,7 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
         self.run_record_opt = PushSettingCard(
             icon=FluentIcon.SYNC,
             title=gt(Lng.UI_RUN_RECORDS),
-            text='重置记录'
+            text=gt('Reset record')
         )
         self.run_record_opt.clicked.connect(self._on_reset_record_clicked)
         right_layout.addWidget(self.run_record_opt)
@@ -127,7 +127,7 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         super().on_interface_shown()
@@ -176,7 +176,7 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def _update_challenge_config_options(self) -> None:
         """
-        更新已有的yml选项
+        yml
         :return:
         """
         config_list: list[LostVoidChallengeConfig] = get_all_lost_void_challenge_config()

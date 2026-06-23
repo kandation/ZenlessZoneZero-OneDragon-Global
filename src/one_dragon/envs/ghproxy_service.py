@@ -14,7 +14,7 @@ class GhProxyService:
 
     def update_proxy_url(self) -> None:
         """
-        更新免费代理的url
+        url
         :return:
         """
         url = 'https://ghproxy.link/js/src_views_home_HomeView_vue.js'  # https://ghproxy.link/ js

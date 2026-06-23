@@ -4,10 +4,11 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTableWidget,
 from qfluentwidgets import FluentIcon, PushButton
 
 from zzz_od.application.world_patrol.world_patrol_area import WorldPatrolLargeMapIcon
+from one_dragon.utils.i18_utils import gt
 
 
 class IconEditorDialog(QDialog):
-    """图标编辑器对话框"""
+    """Icon editor dialog"""
     
     icon_selected = Signal(int)  # See code.
     icons_saved = Signal(list)   # See code.
@@ -29,7 +30,7 @@ class IconEditorDialog(QDialog):
         self._load_data()
         
     def _init_ui(self):
-        """初始化UI"""
+        """UI"""
         layout = QVBoxLayout(self)
         
         # See code.
@@ -95,7 +96,7 @@ class IconEditorDialog(QDialog):
         layout.addLayout(button_layout)
         
     def _load_data(self):
-        """加载数据到表格"""
+        """Load data into table"""
         # See code.
         self.current_icon_list = [
             WorldPatrolLargeMapIcon(
@@ -144,7 +145,7 @@ class IconEditorDialog(QDialog):
         self.table.itemChanged.connect(self._on_item_changed)
 
     def _reload_table_data(self):
-        """重新加载表格数据"""
+        """Reload table data"""
         # ，
         self.table.itemChanged.disconnect()
 
@@ -190,7 +191,7 @@ class IconEditorDialog(QDialog):
         self.table.itemChanged.connect(self._on_item_changed)
         
     def _on_selection_changed(self):
-        """处理选择变化"""
+        """Handle selection change"""
         selected_items = self.table.selectedItems()
         if selected_items:
             self.selected_row = selected_items[0].row()
@@ -203,23 +204,23 @@ class IconEditorDialog(QDialog):
             self.delete_btn.setEnabled(False)  # See code.
             
     def _on_item_changed(self, item):
-        """处理项目变化"""
+        """Handle item change"""
         if item.column() == 0:  # See code.
             row = item.row()
             if 0 <= row < len(self.current_icon_list):
                 self.current_icon_list[row].icon_name = item.text()
                 
     def _on_save_clicked(self):
-        """保存按钮点击"""
+        """Save button clicked"""
         self.icons_saved.emit(self.current_icon_list)
         self.accept()
         
     def _on_cancel_clicked(self):
-        """取消按钮点击"""
+        """Cancel button clicked"""
         self.reject()
 
     def _on_delete_clicked(self):
-        """删除按钮点击"""
+        """Delete button clicked"""
         if self.selected_row >= 0 and self.selected_row < len(self.current_icon_list):
             # See code.
             icon = self.current_icon_list[self.selected_row]
@@ -247,7 +248,7 @@ class IconEditorDialog(QDialog):
                 self.icons_saved.emit(self.current_icon_list)
 
     def _on_set_tp_pos_clicked(self):
-        """设置传送坐标按钮点击"""
+        """Set teleport coordinates button clicked"""
         if self.selected_row >= 0:
             # See code.
             if hasattr(self.parent(), 'get_current_calculated_pos'):
@@ -256,12 +257,12 @@ class IconEditorDialog(QDialog):
                     self.set_tp_pos_for_selected_icon(pos)
                 else:
                     # See code.
-                    print("当前没有可用的计算坐标")
+                    print(gt('No calculation coordinates available'))
             else:
-                print("无法获取主窗口坐标")
+                print(gt('Cannot get main window coordinates'))
 
     def set_tp_pos_for_selected_icon(self, pos):
-        """为选中的图标设置传送坐标"""
+        """Set teleport coordinates for selected icon"""
         if 0 <= self.selected_row < len(self.current_icon_list):
             icon = self.current_icon_list[self.selected_row]
             icon.tp_pos = pos
@@ -277,7 +278,7 @@ class IconEditorDialog(QDialog):
             tp_y_item.setFlags(tp_y_item.flags() & ~Qt.ItemIsEditable)
 
     def highlight_icon(self, row: int):
-        """高亮指定行的图标"""
+        """Highlight icon at specified row"""
         if 0 <= row < self.table.rowCount():
             self.table.selectRow(row)
             self.table.scrollToItem(self.table.item(row, 0))

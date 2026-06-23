@@ -21,7 +21,7 @@ class LoggerConfig:
 
 @dataclass(slots=True)
 class ProjectRuntimeLoggingContext:
-    """项目显式启用的运行时日志分流结果。"""
+    """Runtime log splitting result explicitly enabled by the project."""
 
     project_logger: logging.Logger
     framework_logger: logging.Logger
@@ -37,10 +37,11 @@ def get_log_formatter() -> logging.Formatter:
 
 
 def configure_logger(logger: logging.Logger, config: LoggerConfig) -> logging.Logger:
-    """显式配置 logger。
+    """
+    Explicitly configure logger.
 
-    职责只有一个：将一个现成的 logger 调整到目标配置。
-    仅会替换框架自己创建的 handler，不会移除外部追加的 handler。
+    Single responsibility: adjust an existing logger to the target configuration.
+    Only replaces handlers created by the framework, does not remove externally added handlers.
     """
     _close_managed_handlers(logger)
     logger.setLevel(config.level)
@@ -53,11 +54,12 @@ def configure_logger(logger: logging.Logger, config: LoggerConfig) -> logging.Lo
 
 
 def get_or_create_logger(name: str, config: LoggerConfig | None = None) -> logging.Logger:
-    """获取指定名称的 logger。
+    """
+    Get logger by name.
 
-    - 若框架尚未为该 logger 挂载默认 handler，则按给定配置初始化
-    - 若已初始化过，则直接复用
-    - 不会因为外部额外挂载了 handler 而跳过框架默认配置
+    - If the framework has not yet attached a default handler for this logger, initialize with given config
+    - If already initialized, reuse it directly
+    - Does not skip default framework configuration even if external handlers are attached
     """
     logger = logging.getLogger(name)
     if any(_handler_belongs_to_logger(handler, logger) for handler in logger.handlers):
@@ -75,10 +77,11 @@ def configure_project_runtime_logging(
     framework_add_console_handler: bool = False,
     framework_logger_name: str = LOGGER_NAME,
 ) -> ProjectRuntimeLoggingContext:
-    """为项目运行态显式启用项目日志与框架日志分流。
+    """
+    Explicitly enable separation of project logs and framework logs at runtime.
 
-    默认的框架日志仍然写入 `log.txt`；只有项目主动调用本函数时，
-    才会把项目 logger 和框架 logger 分别切到指定文件。
+    Default framework logs still go to `log.txt`; only when the project actively calls this function,
+    the project logger and framework logger are redirected to specified files respectively.
     """
     if project_logger_name == framework_logger_name:
         raise ValueError(
@@ -131,11 +134,12 @@ def _configure_runtime_logger(
 
 
 def get_log_file_path(log_file_path: str | None = None, default_name: str = 'log.txt') -> str:
-    """获取日志文件路径。
+    """
+    Get log file path.
 
-    - 未传 `log_file_path` 时，使用工作目录 `.log/` 下的默认文件名
-    - 传相对路径/文件名时，仍然放在工作目录 `.log/` 下
-    - 传绝对路径时，直接使用
+    - When `log_file_path` is not provided, use default filename under working directory `.log/`
+    - When relative path/filename is given, still place under working directory `.log/`
+    - When absolute path is given, use it directly
     """
     configured = (log_file_path or '').strip()
     if not configured:
@@ -147,16 +151,16 @@ def get_log_file_path(log_file_path: str | None = None, default_name: str = 'log
 
 
 def get_logger() -> logging.Logger:
-    """获取框架默认 logger。
+    """
+    Get framework default logger.
 
-    若尚未初始化，则按默认配置初始化一次；若已经存在框架默认 handler，则直接复用。
+    If not initialized, initialize once with default config; if framework default handler already exists, reuse directly.
     """
     return get_or_create_logger(LOGGER_NAME, LoggerConfig())
 
 
 def set_log_level(level: int, logger: logging.Logger | None = None) -> None:
     """
-    显示日志等级
     :param level:
     :return:
     """
@@ -170,11 +174,11 @@ def set_log_level(level: int, logger: logging.Logger | None = None) -> None:
 
 def mask_text(text: str) -> str:
     """
-    对给定的文本进行脱敏处理，保留首尾部分字符，其余用 * 替换。
-    如果字符数少于5个，则只保留首字符不脱敏。
+    Mask the given text, keeping some first and last characters, replacing the rest with *.
+    If the number of characters is less than 5, only the first character is kept unmasked.
 
-    :param text: 需要脱敏的文本
-    :return: 脱敏后的文本
+    :param text: Text to mask
+    :return: Masked text
     """
     if len(text) < 5:
         return text[0] + '*' * (len(text) - 1)

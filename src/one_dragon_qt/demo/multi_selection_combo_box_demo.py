@@ -1,9 +1,9 @@
 """
-多选下拉框组件演示
+Multi-selection combo box component demo
 
-演示 MultiSelectionComboBox 和 MultiSelectionComboBoxSettingCard 组件的使用方法。
-采用 Fluent Design 风格设计。
-支持主题切换功能。
+Demonstrates usage of MultiSelectionComboBox and MultiSelectionComboBoxSettingCard components.
+Designed with Fluent Design style.
+Supports theme switching.
 """
 
 import sys
@@ -24,27 +24,27 @@ from one_dragon.utils.i18_utils import gt
 
 
 class ModeEnum(Enum):
-    """模式枚举示例 - 文本长度不同，方便观察标签宽度计算和换行效果"""
-    SHORT = ConfigItem(label="短", value="short", desc="短文本")
-    MEDIUM = ConfigItem(label="中等长度文本", value="medium", desc="中等长度")
-    LONG = ConfigItem(label="这是一个非常非常长的文本标签", value="long", desc="长文本")
-    WORK = ConfigItem(label="工作", value="work", desc="高效办公")
-    GAME = ConfigItem(label="游戏", value="game", desc="娱乐和游戏")
-    STUDY = ConfigItem(label="学习", value="study", desc="专注学习")
-    REST = ConfigItem(label="休息", value="rest", desc="放松休息")
-    SPORT = ConfigItem(label="运动健身", value="sport", desc="运动和健身")
-    READING = ConfigItem(label="阅读书籍", value="reading", desc="阅读好书")
-    SOCIAL = ConfigItem(label="社交互动", value="social", desc="朋友聚会")
-    ENTERTAINMENT = ConfigItem(label="娱乐休闲放松", value="entertainment", desc="休闲娱乐")
-    CREATION = ConfigItem(label="创作设计", value="creation", desc="设计创作")
-    MEDITATION = ConfigItem(label="冥想放松", value="meditation", desc="冥想放松")
+    """Mode enumeration example - different text lengths for observing label width calculation and wrapping effect"""
+    SHORT = ConfigItem(label=gt('Short'), value="short", desc="短文本")
+    MEDIUM = ConfigItem(label=gt('Medium Length Text'), value="medium", desc="中等长度")
+    LONG = ConfigItem(label=gt('This is a very very long text label'), value="long", desc="长文本")
+    WORK = ConfigItem(label=gt('Work'), value="work", desc="高效办公")
+    GAME = ConfigItem(label=gt('Game'), value="game", desc="娱乐和游戏")
+    STUDY = ConfigItem(label=gt('Learn'), value="study", desc="专注学习")
+    REST = ConfigItem(label=gt('Rest'), value="rest", desc="放松休息")
+    SPORT = ConfigItem(label=gt('Sports and Fitness'), value="sport", desc="运动和健身")
+    READING = ConfigItem(label=gt('Read books'), value="reading", desc="阅读好书")
+    SOCIAL = ConfigItem(label=gt('Social Interaction'), value="social", desc="朋友聚会")
+    ENTERTAINMENT = ConfigItem(label=gt('Entertainment, leisure, relaxation'), value="entertainment", desc="休闲娱乐")
+    CREATION = ConfigItem(label=gt('Creative Design'), value="creation", desc="设计创作")
+    MEDITATION = ConfigItem(label=gt('Meditation Relaxation'), value="meditation", desc="冥想放松")
 
 
 class MultiSelectionComboBoxDemo(FluentWindow):
-    """多选下拉框演示窗口"""
+    """Multi-selection combo box demo window"""
 
     def __init__(self) -> None:
-        """初始化演示窗口"""
+        """Initialize demo window"""
         super().__init__()
         self.setWindowTitle("MultiSelectionComboBox - Fluent Design 风格演示")
         self.resize(600, 500)
@@ -77,7 +77,7 @@ class MultiSelectionComboBoxDemo(FluentWindow):
         self._update_theme_btn()
 
     def _create_demo_section(self, layout: QVBoxLayout) -> None:
-        """创建组件演示区域"""
+        """Create component demo area"""
         # See code.
         title_label = SubtitleLabel("MultiSelectionComboBox 组件演示")
         layout.addWidget(title_label)
@@ -128,21 +128,21 @@ class MultiSelectionComboBoxDemo(FluentWindow):
         layout.addWidget(self.setting_card)
 
     def _toggle_theme(self) -> None:
-        """切换主题"""
+        """Toggle theme"""
         current_theme = qconfig.theme
         new_theme = Theme.DARK if current_theme == Theme.LIGHT else Theme.LIGHT
         setTheme(new_theme)
         self._update_theme_btn()
 
     def _update_theme_btn(self) -> None:
-        """更新主题按钮文本"""
+        """Update theme button text"""
         if qconfig.theme == Theme.LIGHT:
             self.theme_btn.setText("🌙 切换到暗色主题")
         else:
             self.theme_btn.setText("☀️ 切换到亮色主题")
 
     def _on_selection_changed(self, values: list) -> None:
-        """当选择改变时更新显示"""
+        """Update display when selection changes"""
         if values:
             self.result_label.setText(f"✅ 当前选中 ({len(values)}项): {', '.join(str(v) for v in values)}")
         else:
@@ -150,7 +150,7 @@ class MultiSelectionComboBoxDemo(FluentWindow):
 
 
 def main() -> None:
-    """主函数"""
+    """Main function"""
     app = QApplication(sys.argv)
     window = MultiSelectionComboBoxDemo()
     window.show()

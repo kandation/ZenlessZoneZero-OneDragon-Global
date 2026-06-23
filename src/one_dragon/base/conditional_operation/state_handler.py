@@ -42,9 +42,8 @@ class StateHandler:
 
     def set_sub_handlers(self, sub_handlers: list[StateHandler]) -> None:
         """
-        更新子处理器列表
         Args:
-            sub_handlers: 子处理器列表
+            sub_handlers:
         """
         self.sub_handlers = sub_handlers
         self.original_data["sub_handlers"] = [i.original_data for i in sub_handlers]
@@ -53,9 +52,8 @@ class StateHandler:
 
     def set_operations(self, operations: list[OperationDef]) -> None:
         """
-        更新操作列表
         Args:
-            operations: 操作列表
+            operations:
         """
         self.operations = operations
         self.original_data["operations"] = [i.original_data for i in operations]
@@ -69,12 +67,10 @@ class StateHandler:
         parent_interrupt_states_cal_tree: StateCalNode | None = None,
     ) -> None:
         """
-        构建状态处理器
-
         Args:
-            state_recorder_getter: 状态记录获取器
-            op_getter: 原子操作获取器
-            parent_interrupt_states_cal_tree: 父级的打断状态判断树
+            state_recorder_getter: 
+            op_getter: 
+            parent_interrupt_states_cal_tree:
         """
         self.state_cal_tree = construct_state_cal_tree(self.states, state_recorder_getter)
         self.interrupt_states_cal_tree = self._build_interrupt_tree(state_recorder_getter, parent_interrupt_states_cal_tree)
@@ -98,15 +94,13 @@ class StateHandler:
         parent_tree: StateCalNode | None,
     ) -> StateCalNode | None:
         """
-        构建当前的打断状态判断树
-        是自身的打断状态 OR 父节点的打断状态
+        OR 
 
         Args:
-            state_recorder_getter: 状态记录获取器
-            parent_tree: 父级打断状态判断树
+            state_recorder_getter: 
+            parent_tree: 
 
         Returns:
-            当前打断状态判断树
         """
         if self.interrupt_states is not None:
             self_interrupt_tree = construct_state_cal_tree(self.interrupt_states, state_recorder_getter)
@@ -130,7 +124,7 @@ class StateHandler:
     @cached_property
     def usage_states(self) -> set[str]:
         """
-        当前场景需要用到的所有状态
+        All states required by the current scene
         """
         states: set[str] = set()
         if self.state_cal_tree is not None:
@@ -144,13 +138,10 @@ class StateHandler:
 
     def match_execution(self, trigger_time: float) -> ExecutionInfo | None:
         """
-        根据触发时间和优先级 获取符合条件的场景下的执行信息
-
         Args:
-            trigger_time: 触发时间
+            trigger_time: 
 
         Returns:
-            符合条件的场景下的执行信息
         """
         if self.state_cal_tree.in_time_range(trigger_time):
             if self.sub_handlers is not None and len(self.sub_handlers) > 0:

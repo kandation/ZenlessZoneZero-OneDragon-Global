@@ -11,11 +11,10 @@ from one_dragon.utils.log_utils import log
 def get_template(ctx: ZContext, state_def: AgentStateDef,
                  total: Optional[int] = None, pos: Optional[int] = None):
     """
-    获取对应的角色状态模版
-    :param ctx: 上下文
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
+    :param ctx: 
+    :param state_def: 
+    :param total: 
+    :param pos:  1
     :return:
     """
     if total is None or pos is None:
@@ -37,12 +36,12 @@ def check_cnt_by_color_range(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，按颜色判断连通块有多少个
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
+    Within the specified region, determine the number of connected components by color.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
     :return:
     """
     template = get_template(ctx, state_def, total, pos)
@@ -75,13 +74,13 @@ def check_exist_by_color_range(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，按颜色判断是否有出现
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
-    :return 存在返回1 不存在返回0
+    Within the specified region, determine if any component exists by color.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
+    :return: 1 if exists, 0 if not
     """
     cnt = check_cnt_by_color_range(ctx, screen, state_def, total, pos)
     return 1 if cnt > 0 else 0
@@ -95,12 +94,12 @@ def check_length_by_background_gray(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，按背景的灰度色来反推横条的长度
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
+    Within the specified region, infer the length of the horizontal bar using the background gray intensity.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
     :return: 0~100
     """
     template = get_template(ctx, state_def, total, pos)
@@ -152,12 +151,12 @@ def check_length_by_foreground_gray(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，按背景的灰度色来反推横条的长度
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
+    Within the specified region, infer the length of the horizontal bar using the background gray intensity.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
     :return: 0~100
     """
     template = get_template(ctx, state_def, total, pos)
@@ -194,12 +193,12 @@ def check_length_by_foreground_color(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，按前景色(彩色)来计算横条的长度
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
+    Within the specified region, calculate the length of the horizontal bar using the foreground (color) intensity.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
     :return: 0~100
     """
     template = get_template(ctx, state_def, total, pos)
@@ -240,13 +239,13 @@ def check_template_not_found(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，找不到对应模板
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
-    :return: 找不到对应模板返回1 否则返回0
+    Within the specified region, check if the template is not found.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
+    :return: 1 if template not found, 0 otherwise
     """
     template = get_template(ctx, state_def, total, pos)
     if template is None:
@@ -266,13 +265,13 @@ def check_template_found(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，找到对应模板
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
-    :return: 找不到对应模板返回1 否则返回0
+    Within the specified region, check if the template is found.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
+    :return: 1 if template not found, 0 otherwise
     """
     template = get_template(ctx, state_def, total, pos)
     if template is None:
@@ -292,12 +291,12 @@ def check_cnt_by_color_channel_max_range(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，按颜色通道的最大值判断连通块有多少个
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
+    Within the specified region, determine the number of connected components using the max of color channels.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
     :return:
     """
     template = get_template(ctx, state_def, total, pos)
@@ -331,12 +330,12 @@ def check_exist_by_color_channel_max_range(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，按颜色通道的最大值判断是否有出现
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
+    Within the specified region, determine if any component exists using the max of color channels.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
     """
     cnt = check_cnt_by_color_channel_max_range(ctx, screen, state_def, total, pos)
     return 1 if cnt > 0 else 0
@@ -376,13 +375,13 @@ def check_exist_by_color_channel_equal_range(
         pos: Optional[int] = None
 ) -> int:
     """
-    在指定区域内，按颜色通道相等性判断是否有出现
-    :param ctx: 上下文
-    :param screen: 游戏画面
-    :param state_def: 角色状态定义
-    :param total: 总角色数量
-    :param pos: 角色位置 从1开始
-    :return: 存在返回1 不存在返回0
+    Within the specified region, determine if any component exists using color channel equality.
+    :param ctx: context
+    :param screen: game screen
+    :param state_def: agent state definition
+    :param total: total number of agents
+    :param pos: agent position (1-indexed)
+    :return: 1 if exists, 0 if not
     """
     # check_cnt_by_color_channel_equal_range
     # 10（1，0）
@@ -395,12 +394,12 @@ def filter_by_color(
     color_mode: str = 'auto'
 ) -> MatLike:
     """
-    根据 state_def 中的颜色定义，对图像进行统一的颜色过滤。
-    能正确处理HSV空间H通道的循环问题。
-    :param image:       待过滤的图像 (RGB格式)
-    :param state_def:   状态定义
-    :param color_mode:  颜色模式 auto/rgb/hsv
-    :return:            二值化的 mask 图像。白色为符合条件，黑色为不符合。
+    Filter the image uniformly by color based on the color definition in state_def.
+    Correctly handles the cyclic issue of the H channel in HSV space.
+    :param image:       image to be filtered (RGB format)
+    :param state_def:   state definition
+    :param color_mode:  color mode auto/rgb/hsv
+    :return:            binary mask image. White for match, black for no match.
     """
     use_hsv = False
     use_rgb = False

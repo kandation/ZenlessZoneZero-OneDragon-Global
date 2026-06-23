@@ -22,7 +22,7 @@ class Ntfy(PushChannel):
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
                 default="https://ntfy.sh",
-                placeholder="ntfy服务器",
+                placeholder=gt('ntfy server'),
                 required=True,
             ),
             PushChannelConfigField(
@@ -30,7 +30,7 @@ class Ntfy(PushChannel):
                 title="TOPIC",
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="ntfy 应用 Topic",
+                placeholder=gt('ntfy app topic'),
                 required=True
             ),
             PushChannelConfigField(
@@ -46,28 +46,28 @@ class Ntfy(PushChannel):
                 title="TOKEN",
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="ntfy 应用 token"
+                placeholder=gt('ntfy app token')
             ),
             PushChannelConfigField(
                 var_suffix="USERNAME",
                 title=gt(Lng.UI_K_DFB8D511C7),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="ntfy 应用用户名"
+                placeholder=gt('ntfy app username')
             ),
             PushChannelConfigField(
                 var_suffix="PASSWORD",
                 title=gt(Lng.UI_K_697B07B971),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="ntfy 应用密码"
+                placeholder=gt('ntfy app password')
             ),
             PushChannelConfigField(
                 var_suffix="ACTIONS",
                 title=gt(Lng.UI_K_0565AA248F),
                 icon="APPLICATION",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="ntfy 用户动作，最多三个"
+                placeholder=gt('ntfy user actions, max three')
             )
         ]
 
@@ -87,17 +87,17 @@ class Ntfy(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 ntfy
+        Push message to ntfy
 
         Args:
-            config: 配置字典，包含 URL、TOPIC、PRIORITY、TOKEN、USERNAME、PASSWORD、ACTIONS
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（可选）
-            proxy_url: 代理地址
+            config: Configuration dictionary, contains URL, TOPIC, PRIORITY, TOKEN, USERNAME, PASSWORD, ACTIONS
+            title: Message title
+            content: Message content
+            image: Image data (optional)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         url = config.get('URL', 'https://ntfy.sh')
         topic = config.get('TOPIC', '')
@@ -112,7 +112,7 @@ class Ntfy(PushChannel):
             return False, msg
 
         def encode_rfc2047(text: str) -> str:
-            """将文本编码为符合 RFC 2047 标准的格式"""
+            """RFC 2047"""
             encoded_bytes = base64.b64encode(text.encode("utf-8"))
             encoded_str = encoded_bytes.decode("utf-8")
             return f"=?utf-8?B?{encoded_str}?="
@@ -175,13 +175,13 @@ class Ntfy(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 ntfy 配置
+        Validate ntfy configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation status and error message
         """
         topic = config.get('TOPIC', '')
 

@@ -23,7 +23,6 @@ class LostVoidChooseCommon(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        有详情 有显示选择数量的选择
         :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name='迷失之地-通用选择')
@@ -193,10 +192,10 @@ class LostVoidChooseCommon(ZOperation):
 
     def try_choose_by_click_name_text(self, target_num: int | None = None) -> bool:
         """
-        兜底选择：
-        1. 获取“区域-藏品名称”的OCR文本块
-        2. 第一轮逐个点击，每次点击后检查“有同流派武备”
-        3. 若第一轮未命中，第二轮逐个点击，每次点击后检查“已选择”
+        Fallback selection:
+1. Get the OCR text block of "area-collection name"
+2. First round: click each one, after each click check "has same faction gear"
+3. If first round misses, second round: click each one, after each click check "selected"
         """
         if target_num is not None:
             return self.try_fill_by_can_choose(target_num)
@@ -241,9 +240,9 @@ class LostVoidChooseCommon(ZOperation):
 
     def try_fill_by_can_choose(self, target_num: int) -> bool:
         """
-        选择数量场景下的兜底：
-        仅点击当前可选(can_choose)候选，避免点到已选导致覆盖。
-        每次点击后都重新截图和重算，直到达到需选数量或候选耗尽。
+        Fallback in selection quantity scenario:
+Only click currently selectable (can_choose) candidates to avoid overwriting already selected ones.
+After each click, re-screenshot and recalculate until reaching required selection count or candidates exhausted.
         """
         tried_center_list: list[Point] = []
 
@@ -292,9 +291,9 @@ class LostVoidChooseCommon(ZOperation):
         target_num: int | None = None,
     ) -> int:
         """
-        获取已选数量：
-        1. 优先使用按钮“确定(x/y)”中的x计数
-        2. 按钮计数无法识别时，使用本轮点击次数兜底
+        Get selected count:
+1. Prefer using x count from button "Confirm (x/y)"
+2. When button count unrecognizable, fallback to click count of this round.
         """
         confirm_cnt = self._get_chosen_count_from_confirm_button(screen, target_num)
         if confirm_cnt is not None:
@@ -380,9 +379,8 @@ class LostVoidChooseCommon(ZOperation):
 
     def get_artifact_pos(self, screen: MatLike) -> tuple[list[LostVoidArtifactPos], list[LostVoidArtifactPos]]:
         """
-        获取藏品的位置
-        @param screen: 游戏画面
-        @return: tuple[识别到的武备的位置, 已经选择的位置]
+        @param screen: 
+        @return: tuple[, ]
         """
         self.check_choose_title(screen)
         if self.to_choose_num == 0:  # See code.
@@ -406,8 +404,7 @@ class LostVoidChooseCommon(ZOperation):
 
     def check_choose_title(self, screen: MatLike) -> None:
         """
-        识别标题 判断要选择的类型和数量
-        :param screen: 游戏画面
+        :param screen:
         """
         self.to_choose_artifact = False
         self.to_choose_gear = False

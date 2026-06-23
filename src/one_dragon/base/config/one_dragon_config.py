@@ -45,16 +45,16 @@ class OneDragonConfig(YamlConfig):
         self._init_instance_list()
 
     def set_temp_instance_indices(self, instance_indices: list[int] | None):
-        """设置临时实例索引列表"""
+        """Set temporary instance indices list"""
         self._temp_instance_indices = instance_indices
 
     def clear_temp_instance_indices(self):
-        """清除临时实例索引列表"""
+        """Clear temporary instance indices list"""
         self._temp_instance_indices = None
 
     def _init_instance_list(self):
         """
-        初始化账号列表
+        Initialize account list
         :return:
         """
         instance_list = self.dict_instance_list
@@ -66,7 +66,6 @@ class OneDragonConfig(YamlConfig):
 
     def create_new_instance(self, first: bool) -> OneDragonInstance:
         """
-        创建一个新的脚本账号
         :param first:
         :return:
         """
@@ -92,7 +91,6 @@ class OneDragonConfig(YamlConfig):
 
     def update_instance(self, to_update: OneDragonInstance):
         """
-        更新一个账号
         :param to_update:
         :return:
         """
@@ -108,7 +106,6 @@ class OneDragonConfig(YamlConfig):
 
     def active_instance(self, instance_idx: int):
         """
-        启用一个账号
         :param instance_idx:
         :return:
         """
@@ -122,7 +119,6 @@ class OneDragonConfig(YamlConfig):
 
     def delete_instance(self, instance_idx: int):
         """
-        删除一个账号
         :param instance_idx:
         :return:
         """
@@ -155,7 +151,7 @@ class OneDragonConfig(YamlConfig):
     @property
     def current_active_instance(self) -> OneDragonInstance | None:
         """
-        获取当前激活使用的账号
+        Get the currently active account
         :return:
         """
         for instance in self.instance_list:
@@ -166,8 +162,8 @@ class OneDragonConfig(YamlConfig):
     @property
     def instance_list_in_od(self) -> list[OneDragonInstance]:
         """
-        需要在一条龙中运行的实例列表
-        如果设置了临时实例索引，则使用临时配置
+        List of instances to run in OneDragon
+        If a temporary instance index is set, use the temporary configuration
         :return:
         """
         if self._temp_instance_indices is not None:

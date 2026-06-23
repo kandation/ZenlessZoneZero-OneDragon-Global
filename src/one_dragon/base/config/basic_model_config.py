@@ -28,7 +28,7 @@ class BasicModelConfig(YamlConfig):
 
     def using_old_model(self) -> bool:
         """
-        是否在使用旧模型
+        Whether using the old model
         :return:
         """
         pass

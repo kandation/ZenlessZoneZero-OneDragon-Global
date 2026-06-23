@@ -62,7 +62,7 @@ class SettingCardBase(SettingCard):
         FluentStyleSheet.SETTING_CARD.apply(self)
 
     def setContent(self, content: str):
-        """设置卡片内容"""
+        """Set the card content"""
         if content is not None:
             translated = gt(content)
             # fontMetrics，
@@ -81,6 +81,6 @@ class SettingCardBase(SettingCard):
         self.contentLabel.setVisible(content is not None and len(content) > 0)  # See code.
 
     def setIconSize(self, width: int, height: int):
-        """设置图标的固定大小"""
+        """Set the fixed size of the icon"""
         if hasattr(self, "iconLabel"):  # iconLabel
             self.iconLabel.setFixedSize(width, height)

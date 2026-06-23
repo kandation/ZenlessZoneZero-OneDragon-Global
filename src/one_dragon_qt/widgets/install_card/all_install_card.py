@@ -39,8 +39,8 @@ class AllInstallCard(BaseInstallCard):
 
     def install_all(self, progress_callback: Optional[Callable[[float, str], None]]) -> Tuple[bool, str]:
         """
-        按顺序进行安装
-        :return:
+        Install sequentially
+:return:
         """
         log.info(*log_nt('One-click install start'))
         self.update_display(None, gt(Lng.UI_K_231FD676EA))
@@ -53,15 +53,14 @@ class AllInstallCard(BaseInstallCard):
 
     def on_progress_done(self, success: bool, msg: str) -> None:
         """
-        install_all后就会触发 由于要等待子任务运行 这里不做任何处理
-        运行结果在 on_install_done 中抛出事件
+        install_all  
+         on_install_done 
         :return:
         """
         pass
 
     def on_install_done(self, success: bool) -> None:
         """
-        一个成功安装后的回调
         :param success:
         :return:
         """
@@ -89,8 +88,8 @@ class AllInstallCard(BaseInstallCard):
 
     def _on_run_clicked(self) -> None:
         """
-        启动一条龙脚本
-        :return:
+        Start the OneDragon script
+:return:
         """
         log.info(*log_nt('Starting... about 10+ seconds'))
         app_utils.start_one_dragon(restart=True)

@@ -22,7 +22,7 @@ from one_dragon.i18n import Lng
 
 
 class WorldPatrolRouteListInterface(VerticalScrollInterface):
-    """世界巡逻路线列表编辑界面"""
+    """World patrol route list editing interface"""
 
     def __init__(self, ctx: ZContext, parent=None):
         self.ctx: ZContext = ctx
@@ -55,7 +55,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         return main_widget
 
     def _init_control_panel(self) -> QWidget:
-        """初始化控制面板"""
+        """Initialize control panel"""
         control_widget = QWidget()
         control_layout = QVBoxLayout(control_widget)
         control_layout.setContentsMargins(0, 0, 0, 0)
@@ -139,7 +139,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         return control_widget
 
     def _init_list_panel(self) -> QWidget:
-        """初始化列表面板"""
+        """Initialize list panel"""
         list_widget = QWidget()
         list_layout = QVBoxLayout(list_widget)
         list_layout.setContentsMargins(0, 0, 0, 0)
@@ -185,7 +185,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         self.area_combo_box.set_items(area_list, self.chosen_area)
 
     def _update_route_list_combo(self):
-        """更新路线列表下拉框"""
+        """Update route list combo box"""
         route_lists = self.world_patrol_service.get_world_patrol_route_lists()
         list_items = []
         for route_list in route_lists:
@@ -196,7 +196,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         self.route_list_combo.set_items(list_items, self.current_route_list)
 
     def _update_btn_display(self):
-        """更新按钮状态"""
+        """Update button states"""
         has_list = self.current_route_list is not None
         has_area = self.chosen_area is not None
         has_source_selection = len(self.source_route_list_widget.selectedItems())
@@ -213,7 +213,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         self.remove_btn.setDisabled(not (has_list and has_selection))
 
     def _update_route_list_display(self):
-        """更新路线列表显示"""
+        """Update route list display"""
         self.route_list_widget.clear()
         if self.current_route_list is None:
             return
@@ -229,7 +229,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             self.route_list_widget.addItem(item)
 
     def _update_available_routes(self):
-        """更新可用路线列表"""
+        """Update available route list"""
         self.source_route_list_widget.clear()
         self.available_routes = []
 
@@ -248,7 +248,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
 
     # See code.
     def on_route_list_changed(self, idx: int):
-        """路线列表选择变化"""
+        """Route list selection changed"""
         self.current_route_list = self.route_list_combo.itemData(idx)
         if self.current_route_list is not None:
             # See code.
@@ -261,7 +261,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         self._update_btn_display()
 
     def on_list_type_changed(self, idx: int):
-        """列表类型变化"""
+        """List type changed"""
         if self.current_route_list is None:
             return
         self.current_route_list.list_type = self.list_type_combo.currentData()
@@ -271,13 +271,13 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         self.update_area_opt()
 
     def on_area_changed(self, idx: int):
-        """区域选择变化"""
+        """Area selection changed"""
         self.chosen_area = self.area_combo_box.itemData(idx)
         self._update_available_routes()
         self._update_btn_display()
 
     def on_new_list_clicked(self):
-        """新建列表按钮点击"""
+        """New list button clicked"""
         name, ok = QInputDialog.getText(self, '新建路线列表', '请输入列表名称:')
         if ok and name.strip():
             self.current_route_list = WorldPatrolRouteList(
@@ -295,7 +295,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             log.info(*log_pt('New route list: %(p0)s', name))
 
     def on_save_list_clicked(self):
-        """保存列表按钮点击"""
+        """Save list button clicked"""
         if self.current_route_list is None:
             return
 
@@ -307,7 +307,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             QMessageBox.warning(self, '错误', '保存路线列表失败')
 
     def on_delete_list_clicked(self):
-        """删除列表按钮点击"""
+        """Delete list button clicked"""
         if self.current_route_list is None:
             return
 
@@ -329,7 +329,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         self._update_btn_display()
 
     def on_add_route_clicked(self):
-        """添加单条路线按钮点击"""
+        """Add single route button clicked"""
         if self.current_route_list is None or self.chosen_area is None:
             return
 
@@ -344,7 +344,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         log.info(*log_pt('Add route: %(p0)s', selected_route.full_id))
 
     def on_add_area_clicked(self):
-        """添加整个区域按钮点击"""
+        """Add entire area button clicked"""
         if self.current_route_list is None or self.chosen_area is None:
             return
 
@@ -359,7 +359,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         log.info(*log_pt('Add entire area: %(p0)s (%(p1)s routes)', self.chosen_area.full_name, len(route_indices)))
 
     def on_move_up_clicked(self):
-        """上移按钮点击"""
+        """Move up button clicked"""
         if self.current_route_list is None:
             return
 
@@ -370,7 +370,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             self.route_list_widget.setCurrentRow(current_row - 1)
 
     def on_move_down_clicked(self):
-        """下移按钮点击"""
+        """Move down button clicked"""
         if self.current_route_list is None:
             return
 
@@ -381,7 +381,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             self.route_list_widget.setCurrentRow(current_row + 1)
 
     def on_remove_clicked(self):
-        """移除按钮点击"""
+        """Remove button clicked"""
         if self.current_route_list is None:
             return
 
@@ -392,7 +392,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             log.info(*log_pt('Remove route: %(p0)s', removed_item))
 
     def on_selection_changed(self):
-        """选择变化"""
+        """Selection changed"""
         self._update_btn_display()
 
     def on_source_selection_changed(self):

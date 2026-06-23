@@ -21,19 +21,15 @@ class StateRecordService(ABC):
 
     def register_operator(self, op: ConditionalOperator):
         """
-        注册一个操作器
-
         Args:
-            op: 操作器
+            op:
         """
         self.op_list.add(op)
 
     def unregister_operator(self, op: ConditionalOperator):
         """
-        注销一个操作器
-
         Args:
-            op: 操作器
+            op:
         """
         if op in self.op_list:
             self.op_list.remove(op)
@@ -41,27 +37,24 @@ class StateRecordService(ABC):
     @abstractmethod
     def get_state_recorder(self, state_name: str) -> StateRecorder | None:
         """
-        获取状态记录器
-
         Args:
-            state_name: 状态名称
+            state_name: 
 
         Returns:
-            状态记录器
         """
         pass
 
     def update_state(self, state_record: StateRecord) -> None:
         """
-        更新一个状态
-        更新后触发 操作器相应的动作
+        Update a state
+After update, trigger corresponding action of the operator
         """
         self.batch_update_states([state_record])
 
     def batch_update_states(self, state_records: list[StateRecord]) -> None:
         """
-        批量更新多个状态
-        更新后触发 操作器相应的动作
+        Batch update multiple states
+After update, trigger corresponding action of the operator
         """
         for state_record in state_records:
             self._update_state_recorder(state_record)
@@ -72,13 +65,10 @@ class StateRecordService(ABC):
 
     def _update_state_recorder(self, new_record: StateRecord) -> StateRecorder | None:
         """
-        更新一个状态记录
-
         Args:
-            new_record: 新的状态记录
+            new_record: 
 
         Returns:
-            更新后的状态记录器
         """
         recorder = self.get_state_recorder(new_record.state_name)
         if recorder is None:
@@ -100,6 +90,6 @@ class StateRecordService(ABC):
     @staticmethod
     def after_app_shutdown() -> None:
         """
-        整个脚本运行结束后的清理
+        Cleanup after the entire script finishes running
         """
         _state_record_service_executor.shutdown(wait=False, cancel_futures=True)

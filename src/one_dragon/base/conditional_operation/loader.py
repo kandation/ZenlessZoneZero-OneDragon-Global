@@ -42,7 +42,7 @@ class ConditionalOperatorLoader:
 
     def load(self) -> None:
         """
-        加载配置
+        Load configuration
         """
         data = ConditionalOperatorLoader.load_yaml_config(self._sub_dir, self._template_name, self._read_from_merged)
         self._raw_data = data.copy()
@@ -59,7 +59,7 @@ class ConditionalOperatorLoader:
 
     def validate(self) -> None:
         """
-        校验配置 有问题时抛出异常
+        Validate configuration, raise exception if issues
         """
         usage_states = []  # See code.
         normal_scene: bool = False  # See code.
@@ -76,26 +76,22 @@ class ConditionalOperatorLoader:
 
     def load_other_info(self, data: dict[str, Any]) -> None:
         """
-        加载其他所需的信息 由子类自行实现
-
         Args:
-            data: yml文件内容
+            data: yml
         """
         pass
 
     def load_templates(self) -> None:
         """
-        加载配置中 模板相关部分
+        Load template-related parts of the configuration
         """
         for scene in self.scenes:
             self.load_template_for_scene(scene)
 
     def load_template_for_scene(self, scene: Scene) -> None:
         """
-        给场景加载模板
-
         Args:
-            scene: 场景
+            scene:
         """
         all_new_handlers: list[StateHandler] = []
         for handler in scene.handlers:
@@ -110,14 +106,12 @@ class ConditionalOperatorLoader:
         usage_states_handler_templates: set[str]
     ) -> list[StateHandler]:
         """
-        给状态处理器加载内部的模板 会递归处理
-
         Args:
-            handler: 状态处理器
-            usage_states_handler_templates: 已使用的模板名称列表 用于判断循环引用
+            handler: 
+            usage_states_handler_templates:  
 
         Returns:
-            list[StateHandler]: 加载模板后的状态处理器列表
+            list[StateHandler]:
         """
         if handler.state_template is not None:  # See code.
             if handler.state_template in usage_states_handler_templates:
@@ -167,14 +161,12 @@ class ConditionalOperatorLoader:
         usage_operation_templates: set[str]
     ) -> list[OperationDef]:
         """
-        给指令加载内部模板 会递归处理
-
         Args:
-            operation: 指令
-            usage_operation_templates: 已使用的模板名称列表 用于判断循环引用
+            operation: 
+            usage_operation_templates:  
 
         Returns:
-            list[OperationDef]: 加载模板后的指令列表
+            list[OperationDef]:
         """
         if operation.operation_template is not None:
             if operation.operation_template in usage_operation_templates:
@@ -198,7 +190,7 @@ class ConditionalOperatorLoader:
 
     def save_as_one_file(self) -> None:
         """
-        将配置保存为单个文件
+        Save the configuration as a single file
         """
         full_sub_dir = ['config'] + self._sub_dir
         template_dir = os_utils.get_path_under_work_dir(*full_sub_dir)
@@ -218,15 +210,13 @@ class ConditionalOperatorLoader:
         read_from_merged: bool = True,
     ) -> str:
         """
-        获取配置文件所在路径
-
         Args:
-            sub_dir: 配置文件所在目录
-            template_name: 配置文件名
-            read_from_merged: 是否从合并后的文件中读取
+            sub_dir: 
+            template_name: 
+            read_from_merged: 
 
         Returns:
-            str: 配置文件所在路径
+            str:
         """
         full_sub_dir = ["config"] + sub_dir
         template_dir = os_utils.get_path_under_work_dir(*full_sub_dir)
@@ -245,14 +235,14 @@ class ConditionalOperatorLoader:
     @staticmethod
     def load_yaml_config(sub_dir: list[str], template_name: str, read_from_merged: bool = False) -> dict[str, Any]:
         """
-        从 config 目录下加载yml配置文件
+        config yml
         Args:
-            sub_dir: 配置文件所在目录
-            template_name: 配置文件名
-            read_from_merged: 是否从合并后的文件中读取
+            sub_dir: 
+            template_name: 
+            read_from_merged: 
 
         Returns:
-            dict[str, Any]: 配置文件内容
+            dict[str, Any]:
         """
         file_path = ConditionalOperatorLoader.get_yaml_file_path(
             sub_dir=sub_dir,

@@ -47,8 +47,8 @@ class ExtendInstallInterface(VerticalScrollInterface):
 
     def on_interface_shown(self) -> None:
         """
-        页面加载完成后 检测各个组件状态并更新显示
-        :return:
+        After page loads, detect component states and update display
+:return:
         """
         VerticalScrollInterface.on_interface_shown(self)
         self.gamepad_opt.check_and_update_display()
@@ -56,7 +56,7 @@ class ExtendInstallInterface(VerticalScrollInterface):
 
     def on_interface_hidden(self) -> None:
         """
-        子界面隐藏时的回调
+        Callback when a child interface is hidden
         :return:
         """
         VerticalScrollInterface.on_interface_hidden(self)
@@ -64,9 +64,8 @@ class ExtendInstallInterface(VerticalScrollInterface):
 
     def update_progress(self, progress: float, message: str) -> None:
         """
-        进度回调更新
-        :param progress: 进度 0~1
-        :param message: 当前信息
+        :param progress:  0~1
+        :param message: 
         :return:
         """
         if progress == -1:

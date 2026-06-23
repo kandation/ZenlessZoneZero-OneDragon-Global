@@ -60,7 +60,7 @@ class WitheredDomainContext:
 
     def init_before_run(self) -> None:
         """
-        应用开始前的初始化
+        Initialization before application starts
         """
         self.data_service.reload()
         config: WitheredDomainConfig = self.ctx.run_context.get_config(
@@ -76,7 +76,7 @@ class WitheredDomainContext:
 
     def _match_agent_in(self, img: MatLike, possible_agents: Optional[List[Agent]] = None) -> Optional[Agent]:
         """
-        在候选列表中匹配角色
+        Match agent in candidate list.
         :return:
         """
         prefix = 'avatar_'
@@ -94,7 +94,6 @@ class WitheredDomainContext:
 
     def get_next_to_move(self, current_map: HollowZeroMap) -> Optional[HollowZeroMapNode]:
         """
-        获取下一步的需要点击的节点
         :param current_map:
         :return:
         """
@@ -221,11 +220,9 @@ class WitheredDomainContext:
 
     def try_target_node(self, current_map: HollowZeroMap, target: HollowZeroMapNode) -> Optional[HollowZeroMapNode]:
         """
-        找到目标点后 针对一些可能识别错误的场景进行修正
-        判断是否需要前往
-        @param current_map: 当前地图
-        @param target: 目标点
-        @return: 需要前往的目标点
+        @param current_map: 
+        @param target: 
+        @return:
         """
         if target is None:
             return None
@@ -252,10 +249,9 @@ class WitheredDomainContext:
     def update_context_after_move(self, current_map: HollowZeroMap, node: HollowZeroMapNode,
                                   update_current: bool = True) -> None:
         """
-        点击后 更新
-        :param current_map: 当前地图
-        :param node: 前往的节点
-        :param update_current: 是否更新当前地图
+        :param current_map: 
+        :param node: 
+        :param update_current: 
         :return:
         """
         visited = None
@@ -288,9 +284,8 @@ class WitheredDomainContext:
 
     def update_map_current_node(self, current_map: HollowZeroMap, node: HollowZeroMapNode) -> None:
         """
-        更新地图的当前节点
-        :param current_map: 地图
-        :param node: 当前点击前往的节点
+        :param current_map: 
+        :param node: 
         :return:
         """
         next_current_node: HollowZeroMapNode = node
@@ -326,7 +321,7 @@ class WitheredDomainContext:
 
     def update_to_next_level(self) -> None:
         """
-        前往下一层了 更新信息
+        Moving to the next level, update info
         """
         self._visited_nodes.clear()
         if self.level_info is not None:
@@ -337,15 +332,14 @@ class WitheredDomainContext:
     def init_level_info(self, mission_type_name: str, mission_name: str,
                         level: int = 1, phase: int = 1) -> None:
         """
-        重新开始空洞时 初始化空洞的信息
+        When restarting hollow, initialize hollow info
         """
         self.level_info = HollowLevelInfo(mission_type_name, mission_name, level, phase)
 
     def update_agent_list_after_support(self, new_agent: Agent, pos: int) -> None:
         """
-        呼叫支援后 更新角色列表
-        :param new_agent: 加入的代理人
-        :param pos: 位置 1~3
+        :param new_agent: 
+        :param pos:  1~3
         :return:
         """
         if self.agent_list is None:
@@ -370,7 +364,6 @@ class WitheredDomainContext:
 
     def had_been_entry(self, entry_name: str) -> bool:
         """
-        是否曾经到达过某种类型的格子
         :param entry_name:
         :return:
         """
@@ -381,7 +374,7 @@ class WitheredDomainContext:
 
     def _get_go_in_1_step(self) -> List[str]:
         """
-        一步可达时前往
+        Go when reachable in one step.
         :return:
         """
         if self.challenge_config.path_finding == HollowZeroChallengePathFinding.DEFAULT.value.value:
@@ -395,7 +388,7 @@ class WitheredDomainContext:
 
     def _get_waypoint(self) -> List[str]:
         """
-        途经点
+        Waypoint.
         :return:
         """
         if self.challenge_config.path_finding == HollowZeroChallengePathFinding.DEFAULT.value.value:
@@ -409,7 +402,7 @@ class WitheredDomainContext:
 
     def _get_avoid(self) -> List[str]:
         """
-        避免途经点
+        Avoid waypoint.
         :return:
         """
         if self.challenge_config.path_finding == HollowZeroChallengePathFinding.DEFAULT.value.value:
@@ -427,9 +420,8 @@ class WitheredDomainContext:
 
     def _check_mission_level(self, screen: MatLike, current_map: HollowZeroMap) -> None:
         """
-        如果之前没有初始化好副本信息 靠当前画面识别 断点继续时有用
         :param screen:
-        :param current_map: 当前地图信息
+        :param current_map: 
         :return:
         """
         level_info = self.level_info
@@ -462,7 +454,7 @@ class WitheredDomainContext:
 
     def check_agent_list(self, screen: MatLike, skip_if_checked: bool = False) -> Optional[List[Agent]]:
         """
-        识别空洞画面里的角色列表
+        Recognize the character list in the hollow screen
         """
         if skip_if_checked and self.agent_list is not None:
             return self.agent_list
@@ -513,7 +505,7 @@ class WitheredDomainContext:
     def init_before_hollow_start(self, mission_type_name: str, mission_name: str,
                                  level: int = 1, phase: int = 1) -> None:
         """
-        进入空洞时 进行对应的初始化
+        Initialize when entering hollow
         :return:
         """
         self.map_service.init_event_yolo()
@@ -522,7 +514,7 @@ class WitheredDomainContext:
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        App 
         @return:
         """
         _withered_domain_context_executor.shutdown(wait=False, cancel_futures=True)

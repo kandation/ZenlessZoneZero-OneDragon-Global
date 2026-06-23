@@ -45,7 +45,7 @@ class AppRunRecord(YamlConfig):
 
     def check_and_update_status(self):
         """
-        检查并更新状态 各个app按需实现
+        app
         :return:
         """
         if self._should_reset_by_dt():
@@ -53,9 +53,8 @@ class AppRunRecord(YamlConfig):
 
     def update_status(self, new_status: int, only_status: bool = False):
         """
-        更新状态
         :param new_status:
-        :param only_status: 是否只更新状态
+        :param only_status: 
         :return:
         """
         self.run_status = new_status
@@ -72,7 +71,7 @@ class AppRunRecord(YamlConfig):
 
     def reset_record(self):
         """
-        运行记录重置 非公共部分由各app自行实现
+        app
         :return:
         """
         self.update_status(AppRunRecord.STATUS_WAIT, only_status=True)
@@ -80,7 +79,7 @@ class AppRunRecord(YamlConfig):
     @property
     def run_status_under_now(self):
         """
-        基于当前时间显示的运行状态
+        Run status based on current time display
         :return:
         """
         if self._should_reset_by_dt():
@@ -91,13 +90,13 @@ class AppRunRecord(YamlConfig):
     @property
     def is_done(self) -> bool:
         """
-        是否已经完成
+        Whether it is done
         """
         return self.run_status == AppRunRecord.STATUS_SUCCESS
 
     def _should_reset_by_dt(self) -> bool:
         """
-        根据时间判断是否应该重置状态
+        Determine whether to reset state based on time
         :return:
         """
         current_dt = self.get_current_dt()
@@ -110,7 +109,7 @@ class AppRunRecord(YamlConfig):
 
     def get_current_dt(self) -> str:
         """
-        获取当前时间的dt
+        dt
         :return:
         """
         return os_utils.get_dt(self.game_refresh_hour_offset)
@@ -118,8 +117,7 @@ class AppRunRecord(YamlConfig):
     @staticmethod
     def app_record_now_time_str() -> str:
         """
-        返回当前时间字符串
-        :return: 例如 11-13 10:11
+        :return:  11-13 10:11
         """
         current_time = datetime.now()
         return current_time.strftime("%m-%d %H:%M")

@@ -52,7 +52,7 @@ try:
         titleBar: PhosTitleBar
 
         def __init__(self, ctx: ZContext, parent=None):
-            """初始化主窗口类，设置窗口标题和图标"""
+            """Initialize the main window class, set window title and icon"""
             self.ctx: ZContext = ctx
 
             # See code.
@@ -116,7 +116,7 @@ try:
             OdQtStyleSheet.TITLE_BAR.apply(self.titleBar)
 
         def create_sub_interface(self):
-            """创建和添加各个子界面"""
+            """Create and add each sub-interface"""
             super().create_sub_interface()
 
             # See code.
@@ -179,19 +179,19 @@ try:
             self.stackedWidget.currentChanged.connect(self._on_navigation_changed)
 
         def _on_navigation_changed(self, index):
-            """导航变化时的处理"""
+            """Handle navigation changes"""
             self._last_stack_idx = index
 
         def _on_instance_active_event(self, event) -> None:
             """
-            切换实例后 更新title 这是context的事件 不能更新UI
+            title context UI
             :return:
             """
             self._context_event_signal.instance_changed.emit()
 
         def _on_instance_active_signal(self) -> None:
             """
-            切换实例后 更新title 这是Signal 可以更新UI
+            title Signal UI
             :return:
             """
             self.setWindowTitle(
@@ -204,7 +204,6 @@ try:
 
         def _update_version(self, versions: tuple[str, str]) -> None:
             """
-            更新版本显示
             @param ver:
             @return:
             """
@@ -212,7 +211,7 @@ try:
             self.titleBar.setCodeVersion(versions[1])
 
         def _check_first_run(self):
-            """首次运行时显示防倒卖弹窗"""
+            """Show anti-resale popup on first run"""
             if self.ctx.env_config.is_first_run:
                 from one_dragon_qt.widgets.welcome_dialog import WelcomeDialog
                 dialog = WelcomeDialog(self, gt(Lng.UI_WELCOME_TO_ZENLESS_ZONE_ZERO_ONEDRAGON))
@@ -220,12 +219,12 @@ try:
                     self.ctx.env_config.is_first_run = False
 
         def _after_app_launch(self):
-            """异步处理应用启动后需要处理的事情"""
+            """Asynchronously handle tasks after application launch"""
             self._check_version_runner.start()
             self._check_first_run()
 
         def closeEvent(self, event):
-            """窗口关闭事件"""
+            """Window close event"""
             if hasattr(self, 'pip_btn') and self.pip_btn:
                 self.pip_btn.dispose()
 

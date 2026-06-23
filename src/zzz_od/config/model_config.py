@@ -24,7 +24,7 @@ class ModelConfig(BasicModelConfig):
     @property
     def flash_classifier(self) -> str:
         """
-        识别闪光模式 只允许使用最新的两个模型
+        Identify flash patterns. Only the latest two models are allowed.
         :return:
         """
         current = self.get('flash_classifier', _DEFAULT_FLASH_CLASSIFIER)
@@ -52,7 +52,7 @@ class ModelConfig(BasicModelConfig):
     @property
     def hollow_zero_event(self) -> str:
         """
-        枯萎之都格子模型 只允许使用最新的两个模型
+        Hollow zero grid model. Only the latest two models are allowed.
         :return:
         """
         current = self.get('hollow_zero_event', _DEFAULT_HOLLOW_ZERO_EVENT)
@@ -80,7 +80,7 @@ class ModelConfig(BasicModelConfig):
     @property
     def lost_void_det(self) -> str:
         """
-        迷失之地识别模型 只允许使用最新的两个模型
+        Lost void detection model. Only the latest two models are allowed.
         :return:
         """
         current = self.get('lost_void_det', _DEFAULT_LOST_VOID_DET)
@@ -107,7 +107,7 @@ class ModelConfig(BasicModelConfig):
 
     def using_old_model(self) -> bool:
         """
-        是否在使用旧模型
+        Whether using the old model
         :return:
         """
         return (self.flash_classifier != _DEFAULT_FLASH_CLASSIFIER
@@ -117,7 +117,7 @@ class ModelConfig(BasicModelConfig):
 
 def get_flash_classifier_opts() -> List[ConfigItem]:
     """
-    获取闪光模型的选项
+    Get the flash classifier model options.
     :return:
     """
     models_list = yolo_config_utils.get_available_models('flash_classifier')
@@ -149,7 +149,7 @@ def get_flash_classifier_opts() -> List[ConfigItem]:
 
 def get_hollow_zero_event_opts() -> List[ConfigItem]:
     """
-    获取空洞模型的选项
+    Get the hollow zero event model options.
     :return:
     """
     models_list = yolo_config_utils.get_available_models('hollow_zero_event')
@@ -181,7 +181,7 @@ def get_hollow_zero_event_opts() -> List[ConfigItem]:
 
 def get_lost_void_det_opts() -> List[ConfigItem]:
     """
-    获取迷失之地识别模型的选项
+    Get the lost void detection model options.
     :return:
     """
     models_list = yolo_config_utils.get_available_models('lost_void_det')

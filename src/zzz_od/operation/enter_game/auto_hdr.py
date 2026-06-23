@@ -19,7 +19,7 @@ class DisableAutoHDR(Operation):
     @operation_node(Lng.OP_K_0CCFF9BBE8, is_start_node=True, screenshot_before_round=False)
     def disable_auto_hdr(self) -> OperationRoundResult:
         """
-        禁用自动HDR，并保存原始设置
+        Disable Auto HDR and save the original settings.
         :return: OperationRoundResult
         """
         if self.ctx.game_account_config.game_path == '':
@@ -58,7 +58,7 @@ class EnableAutoHDR(Operation):
     @operation_node(Lng.OP_K_70DD28B769, is_start_node=True, screenshot_before_round=False)
     def enable_auto_hdr(self) -> OperationRoundResult:
         """
-        启用自动HDR，恢复原始设置
+        Enable Auto HDR and restore the original settings.
         :return: OperationRoundResult
         """
         if self.ctx.game_account_config.game_path == '':

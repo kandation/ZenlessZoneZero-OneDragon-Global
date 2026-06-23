@@ -7,7 +7,7 @@ from one_dragon.i18n import Lng
 
 
 class LanguageMenu(RoundMenu):
-    """语言切换菜单"""
+    """Language switch menu"""
 
     language_changed = Signal(str)
 
@@ -16,7 +16,7 @@ class LanguageMenu(RoundMenu):
         self._init_menu()
 
     def _init_menu(self):
-        """初始化菜单"""
+        """Initialize menu"""
         # See code.
         for lang_enum in UILanguageEnum:
             action = Action(
@@ -28,7 +28,7 @@ class LanguageMenu(RoundMenu):
             self.addAction(action)
 
     def _on_language_selected(self, language: str):
-        """当选择语言时触发"""
+        """Triggered when a language is selected"""
         self.language_changed.emit(language)
         self.hide()
 

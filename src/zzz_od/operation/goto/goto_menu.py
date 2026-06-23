@@ -11,7 +11,7 @@ class GotoMenu(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        需要保证在任何情况下调用，都能前往菜单
+        Must ensure that calling it in any situation navigates to the menu.
         :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_GO_TO_MENU))

@@ -143,12 +143,12 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
         hint_layout.add_widget(hint_title)
 
         hint_items = [
-            gt('1号大头像：3人组队，目标角色切到1号位'),
-            gt('2号小头像：3人组队，目标角色切到2号位'),
-            gt('连携头像：触发目标角色连携（头像在左边）'),
-            gt('快速支援：触发目标角色快速支援'),
-            gt('空洞头像：走格子，目标角色在编队1号位'),
-            gt('预备编队：菜单-更多，目标角色在1号队伍1号位'),
+            gt('Avatar 1: 3-player team, switch target to slot 1'),
+            gt('Avatar 2: 3-player team, switch target to slot 2'),
+            gt('Chain Avatar: Trigger target character chain (avatar on left)'),
+            gt('Quick Support: Trigger target character quick support'),
+            gt('Hollow Avatar: Move on grid, target character in team slot 1'),
+            gt('Preset formation: Menu-More, target character in Team 1 Slot 1'),
         ]
 
         for item in hint_items:

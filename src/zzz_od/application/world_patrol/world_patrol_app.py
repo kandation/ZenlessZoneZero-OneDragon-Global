@@ -210,11 +210,12 @@ class WorldPatrolApp(ZApplication):
     @node_from(from_name=Lng.OP_K_BB89510D08, status=Lng.STATUS_K_169912E7B5)
     @operation_node(Lng.OP_K_EA6A6C6422)
     def decide_next_round(self) -> OperationRoundResult:
-        """一轮路线跑完后的分流：
+        """
+        Routing after completing one round:
 
-        - 当日已完成轮数已满 → 直接结束，本次不计入完成数
-        - 本轮是最后一轮 → 计入当日已完成轮数后结束
-        - 还有下一轮 → 计入当日已完成轮数后按配置间隔算出还要等多久
+        - Daily completed rounds already full → end directly, this round not counted
+        - This round is last round → count into daily completed rounds then end
+        - There is next round → count into daily completed rounds, then calculate waiting time based on configured interval
         """
         if self.run_record.current_round > self.run_record.total_rounds:
             log.info(*log_pt("Today's clearing completed %(p0)s/%(p1)s rounds, no need to run more", self.run_record.completed_rounds, self.run_record.total_rounds))
@@ -238,14 +239,14 @@ class WorldPatrolApp(ZApplication):
     @node_from(from_name=Lng.OP_K_EA6A6C6422, status=Lng.STATUS_K_253A52CB5A)
     @operation_node(Lng.OP_K_C83696E119)
     def goto_video_shop(self) -> OperationRoundResult:
-        """轮间等待前先离开野怪刷新点，离开勘域以避免怪物刷新后攻击我们。"""
+        """Before waiting between rounds, leave the enemy refresh point and leave the exploration area to avoid monsters attacking us after they refresh."""
         op = BackToNormalWorld(self.ctx, ensure_normal_world=True)
         return self.round_by_op_result(op.execute())
 
     @node_from(from_name=Lng.OP_K_C83696E119)
     @operation_node(Lng.OP_K_6AD79824C7)
     def wait_between_rounds(self) -> OperationRoundResult:
-        """以 1 秒为粒度轮询等待，借助 round_wait 让暂停/停止信号能及时响应。"""
+        """Poll wait at 1-second granularity, using round_wait to respond promptly to pause/stop signals."""
         if self.run_record.round_wait_start_time is None:
             self.run_record.round_wait_start_time = time.monotonic()
 
@@ -261,7 +262,7 @@ class WorldPatrolApp(ZApplication):
     @node_from(from_name=Lng.OP_K_6AD79824C7, status=Lng.STATUS_K_5422EDB803)
     @operation_node(Lng.OP_K_D72832D901)
     def prepare_next_round(self) -> OperationRoundResult:
-        """跨轮重置：清空 finished 让下一轮所有路线重新执行，并重置本轮的时间字段。"""
+        """Cross-round reset: clear finished so all routes re-execute in next round, and reset this round's timing fields."""
         self.run_record.current_round += 1
         self.route_idx = 0
         self.run_record.reset_finished()

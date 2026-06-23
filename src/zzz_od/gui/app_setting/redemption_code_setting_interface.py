@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 
 
 class CodeCard(MultiLineSettingCard):
-    """单个兑换码的卡片"""
+    """Single redemption code card"""
 
     changed = Signal(str, str, int)  # old_code, new_code, end_dt
     deleted = Signal(str)  # code
@@ -71,7 +71,7 @@ class CodeCard(MultiLineSettingCard):
         self.end_dt_input.editingFinished.connect(self._on_changed)
 
     def update_display(self, code: str, end_dt: int, readonly: bool = False, is_new: bool = False) -> None:
-        """更新卡片显示内容"""
+        """Update card display content"""
         self.original_code = code
         self.is_new = is_new
         self.readonly = readonly
@@ -205,7 +205,7 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
         self._update_card_list()
 
     def _build_display_list(self) -> list[tuple[str, int, bool]]:
-        """构建显示列表 [(code, end_dt, readonly), ...]"""
+        """[(code, end_dt, readonly), ...]"""
         result: list[tuple[str, int, bool]] = []
         sample_codes = self.config.sample_codes_dict
         user_codes = self.config.user_codes_dict
@@ -221,7 +221,7 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
         return result
 
     def _update_card_list(self) -> None:
-        """增量更新卡片列表，复用已有卡片实例"""
+        """Incrementally update the card list, reuse existing card instances"""
         display_list = self._build_display_list()
 
         # See code.

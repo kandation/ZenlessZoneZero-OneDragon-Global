@@ -3,20 +3,21 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.i18_utils import gt
 
 
 class WxPusher(PushChannel):
-    """WxPusher推送渠道"""
+    """WxPusher"""
 
     def __init__(self):
-        """初始化WxPusher推送渠道"""
+        """WxPusher"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="APP_TOKEN",
                 title="appToken",
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 appToken",
+                placeholder=gt('Enter appToken'),
                 required=True
             ),
             PushChannelConfigField(
@@ -24,7 +25,7 @@ class WxPusher(PushChannel):
                 title="TOPIC_IDs",
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="多个用英文分号;分隔",
+                placeholder=gt('Separate multiple with semicolon ;'),
                 required=False
             ),
             PushChannelConfigField(
@@ -32,7 +33,7 @@ class WxPusher(PushChannel):
                 title="UIDs",
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="二者至少配置其中之一",
+                placeholder=gt('Configure at Least One'),
                 required=False
             )
         ]
@@ -53,17 +54,17 @@ class WxPusher(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到WxPusher
+        Push a message to WxPusher
 
         Args:
-            config: 配置字典，包含 APP_TOKEN、TOPIC_IDS 和 UIDS
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（WxPusher暂不支持图片推送）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing APP_TOKEN, TOPIC_IDS, and UIDS
+            title: Message title
+            content: Message content
+            image: Image data (WxPusher currently does not support image push)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether successful and error message
         """
         try:
             # See code.
@@ -128,13 +129,13 @@ class WxPusher(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证WxPusher配置
+        Validate WxPusher configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed and error message
         """
         app_token = config.get('APP_TOKEN', '')
         topic_ids_str = config.get('TOPIC_IDS', '')

@@ -13,10 +13,9 @@ class ScreenRouteNode:
 
     def __init__(self, from_screen: str, from_area: str, to_screen: str):
         """
-        记录一个画面跳转的节点
-        :param from_screen: 从某个画面出发
-        :param from_area: 点击某个区域
-        :param to_screen: 可以前往某个目标画面
+        :param from_screen: 
+        :param from_area: 
+        :param to_screen:
         """
         self.from_screen: str = from_screen
         self.from_area: str = from_area
@@ -27,7 +26,6 @@ class ScreenRoute:
 
     def __init__(self, from_screen: str, to_screen: str):
         """
-        记录两个画面质检跳转的路径
         :param from_screen:
         :param to_screen:
         """
@@ -38,7 +36,7 @@ class ScreenRoute:
     @property
     def can_go(self) -> bool:
         """
-        :return: 可到达
+        :return: reachable
         """
         return self.node_list is not None and len(self.node_list) > 0
 
@@ -75,11 +73,9 @@ class ScreenContext:
 
     def reload(self, from_memory: bool = False, from_separated_files: bool = False) -> None:
         """
-        重新加载配置文件
-
         Args:
-            from_memory: 是否从内存中加载 管理画面修改的是 self._id_2_screen 修改后从这里更新其它内存值
-            from_separated_files: 是否从单独文件加载
+            from_memory:   self._id_2_screen 
+            from_separated_files:
         """
         self.screen_info_list.clear()
         self.screen_info_map.clear()
@@ -164,13 +160,14 @@ class ScreenContext:
         }
 
     def load_extra_screen_dir(self, dir_path: str, default_app_id: str = '') -> None:
-        """从额外目录加载 screen YAML 并注册（用于插件 screen 注入）
+        """
+        Load screen YAML from extra directory and register (for plugin screen injection)
 
-        加载后会重新计算路由和全局 screen 集合。
+After loading, recalculate routes and global screen set.
 
-        Args:
-            dir_path: 包含 screen YAML 文件的目录路径
-            default_app_id: 如果 YAML 中未设置 app_id，使用此默认值
+Args:
+    dir_path: Directory path containing screen YAML files
+    default_app_id: If app_id not set in YAML, use this default value
         """
         screen_dir = Path(dir_path)
         if not screen_dir.is_dir():
@@ -216,14 +213,12 @@ class ScreenContext:
 
     def get_screen(self, screen_name: str, copy: bool = False) -> ScreenInfo:
         """
-        获取某个画面
-
         Args:
-            screen_name: 画面名称
-            copy: 是否复制 用于管理界面临时修改使用
+            screen_name: 
+            copy:  
 
         Returns:
-            ScreenInfo 画面信息
+            ScreenInfo
         """
         key = screen_name
         screen = self.screen_info_map.get(key, None)
@@ -236,7 +231,7 @@ class ScreenContext:
 
     def get_area(self, screen_name: str, area_name: str) -> ScreenArea:
         """
-        获取某个区域的信息
+        Get information of a certain area
         :return:
         """
         key = f'{screen_name}.{area_name}'
@@ -244,10 +239,8 @@ class ScreenContext:
 
     def save_screen(self, screen_info: ScreenInfo) -> None:
         """
-        保存画面
-
         Args:
-            screen_info: 画面信息
+            screen_info:
         """
         if screen_info.old_screen_id in self._extra_screen_file_path_map:
             self._save_extra_screen(screen_info)
@@ -261,10 +254,9 @@ class ScreenContext:
 
     def delete_screen(self, screen_id: str, save: bool = True) -> None:
         """
-        删除一个画面
         Args:
-            screen_id: 画面ID
-            save: 是否触发保存
+            screen_id: ID
+            save:
         """
         extra_file_path = self._extra_screen_file_path_map.get(screen_id)
         if screen_id in self._id_2_screen:
@@ -286,7 +278,7 @@ class ScreenContext:
             self.reload(from_memory=True)
 
     def _save_extra_screen(self, screen_info: ScreenInfo) -> None:
-        """保存插件 screen 到原插件目录的独立 YAML。"""
+        """Save plugin screen to independent YAML in original plugin directory."""
         old_screen_id = screen_info.old_screen_id
         old_file_path = self._extra_screen_file_path_map[old_screen_id]
         file_path = old_file_path
@@ -311,11 +303,9 @@ class ScreenContext:
 
     def save(self, screen_id: str | None = None, reload_after_save: bool = True) -> None:
         """
-        保存到文件
-
         Args:
-            screen_id: 画面ID
-            reload_after_save: 保存后是否重新加载
+            screen_id: ID
+            reload_after_save:
         """
         all_data = []
 
@@ -341,7 +331,7 @@ class ScreenContext:
 
     def init_screen_route(self) -> None:
         """
-        初始化画面间的跳转路径
+        Initialize navigation paths between screens
         :return:
         """
         self.screen_route_map.clear()
@@ -411,7 +401,6 @@ class ScreenContext:
 
     def get_screen_route(self, from_screen: str, to_screen: str) -> ScreenRoute | None:
         """
-        获取两个画面之间的路径
         :param from_screen:
         :param to_screen:
         :return:
@@ -423,7 +412,7 @@ class ScreenContext:
 
     def update_current_screen_name(self, screen_name: str) -> None:
         """
-        更新当前的画面名字
+        Update the current screen name.
         """
         self.last_screen_name = self.current_screen_name
         self.current_screen_name = screen_name
@@ -435,12 +424,13 @@ class ScreenContext:
     # reload() ，Application / enter/exit scope
 
     def enter_scope(self, app_id: str) -> None:
-        """进入应用 scope，活跃范围 = 全局 screen + 该 app_id 的局部 screen
+        """
+        Enter application scope, active range = global screens + local screens of this app_id
 
-        仅当 YAML 中存在 app_id 匹配的 screen 时才真正启用 scope，否则保持全量匹配。
+Scope is only actually enabled when there is a screen with matching app_id in YAML, otherwise full matching is maintained.
 
-        Args:
-            app_id: 当前应用的唯一标识符（与 ScreenInfo.app_id 对应）
+Args:
+    app_id: Unique identifier of the current application (corresponds to ScreenInfo.app_id)
         """
         self.exit_scope()
 
@@ -455,27 +445,27 @@ class ScreenContext:
         self._scoped = True
 
     def exit_scope(self) -> None:
-        """退出应用 scope，恢复全量 screen 匹配"""
+        """Exit application scope, restore full screen matching"""
         self._local_screen_names.clear()
         self._scoped = False
 
     @property
     def active_screen_names(self) -> set[str] | None:
-        """当前活跃的 screen 名称集合。None 表示全部活跃（未启用 scope）。"""
+        """Set of currently active screen names. None means all active (scope not enabled)."""
         if not self._scoped:
             return None
         return self._global_screen_names | self._local_screen_names
 
     @property
     def active_screen_info_list(self) -> list[ScreenInfo]:
-        """当前活跃的 ScreenInfo 列表"""
+        """ScreenInfo"""
         names = self.active_screen_names
         if names is None:
             return self.screen_info_list
         return [s for s in self.screen_info_list if s.screen_name in names]
 
     def is_screen_active(self, screen_name: str) -> bool:
-        """判断某个 screen 是否在当前活跃范围内"""
+        """Determine whether a screen is in the current active range"""
         names = self.active_screen_names
         if names is None:
             return True

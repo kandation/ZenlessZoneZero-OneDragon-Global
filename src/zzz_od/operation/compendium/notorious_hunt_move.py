@@ -20,18 +20,19 @@ from one_dragon.i18n import Lng
 
 class NotoriousHuntMove(ZOperation):
     """
-    从 NotoriousHunt 提取的移动靠近机制。
-    仅处理战斗前的移动：靠近目标 → 交互/选buff → 完成。
+    Movement approach mechanism extracted from NotoriousHunt.
+    Only handles pre-combat movement: approach target → interact/select buff → complete.
 
-    调用方需要自行处理：加载自动战斗指令、等待画面加载、开始自动战斗。
+    The caller needs to handle: loading auto-battle commands, waiting for screen load, starting auto-battle.
     """
 
     def __init__(self, ctx: ZContext, buff_num: int = 3):
-        """恶名狩猎战斗前移动操作
+        """
+        Pre-combat movement operation for Notorious Hunt
 
         Args:
-            ctx: 上下文
-            buff_num: 鸣徽选择编号 1~3，从左到右
+            ctx: context
+            buff_num: buff selection number 1~3, from left to right
         """
         ZOperation.__init__(
             self, ctx,
@@ -43,7 +44,7 @@ class NotoriousHuntMove(ZOperation):
 
     @operation_node(Lng.OP_K_915018F275, is_start_node=True)
     def init_model(self) -> OperationRoundResult:
-        """加载迷失之地检测模型 用于识别距离白点"""
+        """Load lost zone detection model to recognize white dots"""
         self.ctx.lost_void.init_lost_void_det_model()
         return self.round_success()
 
@@ -58,7 +59,7 @@ class NotoriousHuntMove(ZOperation):
         return result
 
     def _move_by_hint(self) -> OperationRoundResult:
-        """根据画面显示的距离进行移动，出现交互按钮时停止。"""
+        """Move based on the distance displayed on the screen, stop when the interaction button appears."""
         if self.move_times >= 10:
             return self.round_fail()
 
@@ -106,7 +107,7 @@ class NotoriousHuntMove(ZOperation):
                 return self.round_retry(status=Lng.STATUS_K_3FF8B90997, wait=1)
 
     def _turn_to_target(self, target: Point) -> bool:
-        """根据目标的位置进行转动。"""
+        """Rotate based on the target's position."""
         if target.x < 760:
             self.ctx.controller.turn_by_distance(-100)
         elif target.x < 860:
@@ -169,7 +170,7 @@ class NotoriousHuntMove(ZOperation):
     @node_from(from_name=Lng.UI_SELECT)
     @operation_node(Lng.OP_K_263EDAB14B, node_max_retry_times=18)
     def move_after_buff(self) -> OperationRoundResult:
-        """选择buff后向白色提示点移动。"""
+        """After selecting a buff, move toward the white prompt point."""
         direction_arr = [
             2, 3, 3, 2, 0, 1, 1, 0,
             2, 0, 3, 3, 1, 1, 2, 2, 0, 3,

@@ -15,12 +15,13 @@ if TYPE_CHECKING:
 
 
 class MainAppWindowBase(AppWindowBase):
-    """主应用窗口基类。
+    """
+    Main application window base class.
 
-    在 AppWindowBase 基础上增加：
-    - 接收 OneDragonContext
-    - 持有 AppSettingManager，ctx.init() 完成后执行设置发现
-    - 导航栏返回按钮
+    Based on AppWindowBase, adds:
+    - Receives OneDragonContext
+    - Holds AppSettingManager, performs setting discovery after ctx.init() completes
+    - Navigation bar back button
     """
 
     def __init__(
@@ -54,17 +55,17 @@ class MainAppWindowBase(AppWindowBase):
         self._update_back_btn_for_interface(base_interface)
 
     def _on_back_nav_clicked(self) -> None:
-        """导航栏返回按钮的点击回调。"""
+        """Click callback for the navigation bar back button."""
         current = self.stackedWidget.currentWidget()
         if isinstance(current, PivotNavigatorInterface):
             current.pop_setting_interface()
 
     def _on_secondary_state_changed(self, has_secondary: bool) -> None:
-        """二级页面状态变化时更新返回按钮。"""
+        """Update the back button when the secondary page state changes."""
         self._back_nav_btn.set_active(has_secondary)
 
     def _update_back_btn_for_interface(self, interface: BaseInterface) -> None:
-        """切换界面时，重新连接信号并更新返回按钮状态。"""
+        """When switching interfaces, reconnect signals and update back button state."""
         if self._connected_pivot_navi is not None:
             with contextlib.suppress(RuntimeError):
                 self._connected_pivot_navi.secondary_state_changed.disconnect(self._on_secondary_state_changed)
@@ -81,5 +82,5 @@ class MainAppWindowBase(AppWindowBase):
             self._back_nav_btn.set_active(False)
 
     def on_ctx_ready(self) -> None:
-        """在 ctx.init() 完成后调用，执行设置提供者扫描"""
+        """Called after ctx.init() completes, performs setting provider scan."""
         self.app_setting_manager.discover()

@@ -21,9 +21,9 @@ from one_dragon.i18n import Lng
 
 class RestoreCharge(ZOperation):
     """
-    电量恢复操作类
-    负责处理菜单态和副本内的恢复电量弹窗，支持储蓄电量和以太电池两种恢复方式
-    菜单态只预读来源数量并判断是否值得进本，真正的恢复数量确认留到副本内执行
+    Restore Charge operation class
+    Handles the restore charge popup in both menu state and inside instance, supports two restore methods: battery storage and ether battery
+    In menu state, only pre-reads source quantity and judges whether it's worth entering the instance; actual restore quantity confirmation is done inside the instance
     """
 
     SOURCE_BACKUP_CHARGE: ClassVar[str] = '储蓄电量'
@@ -33,12 +33,10 @@ class RestoreCharge(ZOperation):
 
     def __init__(self, ctx: ZContext, required_charge: int | None = None, is_menu: bool = False) -> None:
         """
-        初始化电量恢复操作
-
         Args:
-            ctx: ZContext实例
-            required_charge: 菜单态预读时所需的电量
-            is_menu: 是否在菜单界面
+            ctx: ZContext
+            required_charge: 
+            is_menu:
         """
         ZOperation.__init__(
             self,
@@ -202,9 +200,9 @@ class RestoreCharge(ZOperation):
     @operation_node(Lng.OP_K_94CE43DD67)
     def confirm_after_restore(self) -> OperationRoundResult:
         """
-        选副本阶段触发恢复：“恢复电量”的确认->“快捷使用”的确认->“获得”的确认
-        战斗后点“再来一次”触发恢复：“恢复电量”的确认->“快捷使用”的确认
-        上个节点已处理“快捷使用”的确认，这个节点处理后续可能出现的确认层
+        Trigger restore during instance selection: confirm "Restore Battery" -> confirm "Quick Use" -> confirm "Obtain"
+        Trigger restore after battle when clicking "Try Again": confirm "Restore Battery" -> confirm "Quick Use"
+        The previous node already handled the "Quick Use" confirmation, this node handles subsequent possible confirmation layers
         """
         for area_name in ('标题-获得', '标题-快捷使用'):
             result = self.round_by_find_area(self.last_screenshot, '恢复电量', area_name)

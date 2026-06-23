@@ -12,7 +12,7 @@ from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAda
 
 
 class SwitchSettingCard(SettingCardBase, AdapterInitMixin):
-    """带切换开关的设置卡片类"""
+    """Setting card class with toggle switch"""
 
     value_changed = Signal(bool)
 
@@ -53,7 +53,7 @@ class SwitchSettingCard(SettingCardBase, AdapterInitMixin):
         self.value_changed.emit(value)
 
     def setValue(self, value: bool, emit_signal: bool = True):
-        """设置开关状态并更新文本"""
+        """Set the switch state and update the text"""
         if not emit_signal:
             self.btn.blockSignals(True)
         self.btn.setChecked(value)

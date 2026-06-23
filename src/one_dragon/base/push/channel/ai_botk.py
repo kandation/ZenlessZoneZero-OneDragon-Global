@@ -10,17 +10,17 @@ from one_dragon.utils.i18_utils import gt
 
 
 class AiBotK(PushChannel):
-    """智能微秘书推送渠道"""
+    """AiBotK push channel"""
 
     def __init__(self):
-        """初始化智能微秘书推送渠道"""
+        """Initialize AiBotK push channel"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="KEY",
                 title="APIKEY",
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入个人中心的 APIKEY",
+                placeholder=gt('Enter personal center API key'),
                 required=True
             ),
             PushChannelConfigField(
@@ -37,7 +37,7 @@ class AiBotK(PushChannel):
                 title=gt(Lng.UI_K_0AE830FCEF),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="发送群名或者好友昵称，和 type 要对应",
+                placeholder=gt('Send group name or friend nickname, must match type'),
                 required=True
             )
         ]
@@ -58,17 +58,17 @@ class AiBotK(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到智能微秘书
+        Push message to Smart WeChat Secretary
 
         Args:
-            config: 配置字典，包含 KEY、TYPE 和 NAME
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（智能微秘书暂不支持图片推送）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing KEY, TYPE, and NAME
+            title: Message title
+            content: Message content
+            image: Image data (Smart WeChat Secretary does not support image push yet)
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         try:
             # See code.
@@ -116,13 +116,13 @@ class AiBotK(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证智能微秘书配置
+        Validate Smart WeChat Secretary configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation result and error message
         """
         api_key = config.get('KEY', '')
         target_type = config.get('TYPE', '')

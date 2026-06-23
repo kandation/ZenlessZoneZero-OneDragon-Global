@@ -20,7 +20,7 @@ from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 
 
 class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
-    """带密码的切换开关的设置卡片类"""
+    """Setting card class with password toggle switch"""
 
     value_changed = Signal(bool)
 
@@ -100,7 +100,7 @@ class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
             self.extra_btn.setEnabled(value)
 
     def _toggle_password_visibility(self) -> None:
-        """切换密码显示模式"""
+        """Toggle password display mode"""
         if self.toggle_button.isChecked():
             self.password.setEchoMode(QLineEdit.EchoMode.Normal)  # See code.
             self.toggle_button.setIcon(FluentIcon.VIEW)
@@ -109,16 +109,16 @@ class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
             self.toggle_button.setIcon(FluentIcon.HIDE)
 
     def _is_password_required(self, value: bool) -> bool:
-        """判断当前切换方向是否需要校验密码"""
+        """Determine whether the current toggle direction requires password verification"""
         return value != self.reverse_mode
 
     def _is_password_valid(self) -> bool:
-        """判断当前输入的密码是否正确"""
+        """Check if the currently entered password is correct"""
         password_hash = hashlib.sha256(self.password.text().encode()).hexdigest()
         return password_hash == self.password_hash
 
     def _show_password_error_dialog(self) -> None:
-        """显示密码错误提示"""
+        """Display password error prompt"""
         dialog = Dialog(self.dialog_title, self.dialog_content, self)
         dialog.setTitleBarVisible(False)
         dialog.yesButton.setText(self.dialog_button_text)
@@ -139,7 +139,7 @@ class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
         self.value_changed.emit(value)
 
     def setValue(self, value: bool, emit_signal: bool = True) -> None:
-        """设置开关状态并更新文本"""
+        """Set the switch state and update the text"""
         if not emit_signal:
             self.btn.blockSignals(True)
         self.btn.setChecked(value)

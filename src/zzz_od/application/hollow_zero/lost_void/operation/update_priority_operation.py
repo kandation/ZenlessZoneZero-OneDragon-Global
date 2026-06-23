@@ -35,7 +35,7 @@ class UpdatePriorityOperation(ZOperation):
     @operation_node(Lng.OP_K_0EB50A4081)
     def recognize_and_store(self) -> OperationRoundResult:
         """
-        使用CV流水线识别藏品，并通过空间关联，识别等级1或2的武备，并提取其分类作为优先级
+        Use CV pipeline to identify collections, and through spatial association, identify weapons of level 1 or 2, and extract their category as priority.
         """
         # 1. CV
         log.info(*log_nt('Starting CV pipeline [Lost Land - Collection Type Recognition]...'))
@@ -109,7 +109,7 @@ class UpdatePriorityOperation(ZOperation):
     @operation_node(Lng.OP_K_6877247590)
     def close_menu(self) -> OperationRoundResult:
         """
-        点击返回按钮关闭菜单
+        Click the back button to close the menu
         """
         return self.round_by_find_and_click_area(screen_name='迷失之地-藏品面板', area_name='返回按钮',
                                                  success_wait=1, retry_wait=1,

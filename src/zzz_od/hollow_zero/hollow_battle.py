@@ -27,8 +27,8 @@ class HollowBattle(ZOperation):
 
     def __init__(self, ctx: ZContext, is_critical_stage: bool = False):
         """
-        确定进入战斗后调用
-        战斗后的按钮点击退出交由外层实现
+        Called after confirming entry into battle
+        Clicking the button after battle to exit is handled by the outer layer
         :param ctx:
         """
         event_name = HollowZeroSpecialEvent.IN_BATTLE.value.event_name

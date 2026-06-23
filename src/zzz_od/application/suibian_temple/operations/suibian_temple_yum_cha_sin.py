@@ -34,22 +34,22 @@ class SuibianTempleYumChaSin(ZOperation):
 
     def __init__(self, ctx: ZContext, submit_only: bool = False):
         """
-        随便观 - 饮茶仙
+        Suibian Temple - Yum Cha Sin
 
-        需要在随便观主界面时候调用，完成后返回随便观主界面
+Must be called from Suibian Temple main screen. Returns to Suibian Temple main screen after completion.
 
-        操作步骤
-        0. 进入饮茶仙画面
-        1. 切换到 定期采买
-        2. 不断点击 提交、刷新
-        3. 遍历采办清单 点红色(缺少)材料
-        4. 尝试制造
-        5. 不可制造则尝试游历
-        6. 不可游历则退出
-        7. 遍历采办清单结束后退出
+Steps:
+0. Enter Yum Cha Sin screen
+1. Switch to 'Regular Procurement'
+2. Repeatedly click 'Submit', 'Refresh'
+3. Browse procurement list, click red (missing) materials
+4. Try crafting
+5. If not craftable, try expedition
+6. If not expeditionable, exit
+7. Exit after browsing procurement list ends
 
-        Args:
-            ctx: 上下文
+Args:
+    ctx: context
         """
         ZOperation.__init__(self, ctx,
                             op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_A491B4E793, "game")}')
@@ -92,7 +92,7 @@ class SuibianTempleYumChaSin(ZOperation):
     @operation_node(Lng.OP_K_064BE75BD1)
     def goto_regular_procurement(self) -> OperationRoundResult:
         """
-        点击 定期采买
+        Click Regular Procurement
         """
         return self.round_by_find_and_click_area(self.last_screenshot, '随便观-饮茶仙', '按钮-定期采办',
                                                  success_wait=1, retry_wait=1)
@@ -101,7 +101,7 @@ class SuibianTempleYumChaSin(ZOperation):
     @operation_node(Lng.OP_K_8E755FABB5, node_max_retry_times=2)
     def regular_procurement_submit(self) -> OperationRoundResult:
         """
-        3. 不断点击 提交、刷新
+        3. Repeatedly click 'Submit', 'Refresh'
         """
         target_cn_list: list[str] = [
             '确认',
@@ -132,12 +132,11 @@ class SuibianTempleYumChaSin(ZOperation):
 
     def is_btn_available(self, btn_part: MatLike) -> bool:
         """
-        判断按钮是否可用
         Args:
-            btn_part: 按钮图片
+            btn_part: 
 
         Returns:
-            bool: 是否可用
+            bool:
         """
         h, s, v = cv2.split(cv2.cvtColor(btn_part, cv2.COLOR_RGB2HSV))
         threshold = int(255 * 0.9)
@@ -151,7 +150,7 @@ class SuibianTempleYumChaSin(ZOperation):
     @operation_node(Lng.OP_K_C562EA0080, node_max_retry_times=2)
     def check_regular_procurement(self) -> OperationRoundResult:
         """
-        4. 遍历采办清单 选择其中一个
+        4. Browse procurement list, select one
         """
         if self.submit_only:
             return self.round_success(status=Lng.STATUS_K_C684FB3070)
@@ -178,12 +177,11 @@ class SuibianTempleYumChaSin(ZOperation):
 
     def get_regular_procurement_pos(self, screen: MatLike) -> list[RegularProcurementPos]:
         """
-        识别获取画面上的任务
         Args:
-            screen: 游戏画面
+            screen: 
 
         Returns:
-            list[RegularProcurementPos]: 任务列表
+            list[RegularProcurementPos]:
         """
         task_list: list[RegularProcurementPos] = []
         area = self.ctx.screen_loader.get_area('随便观-饮茶仙', '区域-任务列表')
@@ -210,7 +208,7 @@ class SuibianTempleYumChaSin(ZOperation):
     @operation_node(Lng.OP_K_E0604E9ADA, node_max_retry_times=2)
     def check_lack_of_material(self) -> OperationRoundResult:
         """
-        点击缺少的素材 (找红色的数字)
+        Click missing material (find red number)
         """
         cnt_area = self.ctx.screen_loader.get_area('随便观-饮茶仙', '区域-材料数量')
         ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(

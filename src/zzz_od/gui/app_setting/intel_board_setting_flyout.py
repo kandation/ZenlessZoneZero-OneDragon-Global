@@ -20,7 +20,7 @@ from one_dragon.i18n import Lng
 
 
 class IntelBoardSettingFlyout(AppSettingFlyout):
-    """情报板配置弹出框"""
+    """Intel board configuration popup"""
 
     def _setup_ui(self, layout: QVBoxLayout) -> None:
         self.predefined_team_opt = ComboBoxSettingCard(
@@ -74,7 +74,7 @@ class IntelBoardSettingFlyout(AppSettingFlyout):
         self.auto_battle_opt.setVisible(visible)
 
     def _on_reset_progress(self) -> None:
-        """重置情报板进度完成标记"""
+        """Reset intel board progress completion markers"""
         run_record: IntelBoardRunRecord = self.ctx.run_context.get_run_record(
             app_id=intel_board_const.APP_ID,
             instance_idx=self.ctx.current_instance_idx,

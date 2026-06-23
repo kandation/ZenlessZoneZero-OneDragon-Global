@@ -31,7 +31,7 @@ class DownloadRunner(QThread):
 
     def run(self):
         """
-        运行 最后发送结束信号
+        Run and finally send end signal
         :return:
         """
         try:
@@ -56,7 +56,7 @@ class DownloadRunner(QThread):
 
     def cancel(self):
         """
-        取消下载
+        Cancel download
         :return:
         """
         self.progress_signal['signal'] = 'cancel'
@@ -77,12 +77,12 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
     ):
 
         """
-        :param ctx: 上下文
-        :param icon: 左边显示的图标
-        :param title: 左边的标题 中文
-        :param content: 左侧的详细文本 中文
-        :param extra_btn_list: 在最右边额外显示的组件
-        :param parent: 组件的parent
+        :param ctx: 
+        :param icon: 
+        :param title:  
+        :param content:  
+        :param extra_btn_list: 
+        :param parent: parent
         """
         self.combo_box = ComboBox()
         self.last_index: int = -1  # See code.
@@ -115,7 +115,6 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def set_options_by_list(self, options: List[ConfigItem]) -> None:
         """
-        设置选项
         :param options:
         :return:
         """
@@ -126,9 +125,9 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def _get_downloader_param(self, index: int | None = None) -> CommonDownloaderParam:
         """
-        获取下载器参数
-        :param index: 选择的下标，如果为 None 则使用当前选中的下标
-        :return: 下载器参数
+        Get downloader parameters
+        :param index: Selected index, if None use current selected index
+        :return: Downloader parameters
         """
         if index is None:
             index = self.combo_box.currentIndex()
@@ -136,16 +135,16 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def _create_downloader(self) -> CommonDownloader:
         """
-        创建下载器对象，子类可以重写此方法来创建不同类型的下载器
-        :return: 下载器对象
+        Create downloader object, subclasses can override this method to create different types of downloaders
+        :return: Downloader object
         """
         param = self._get_downloader_param()
         return CommonDownloader(param=param)
 
     def _update_downloader_and_runner(self) -> None:
         """
-        更新下载器和运行线程对象
-        总是重新创建下载器以确保使用最新的参数和状态
+        Update downloader and runner thread object
+        Always recreate the downloader to ensure latest parameters and status
         :return:
         """
         # See code.
@@ -161,7 +160,6 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def on_index_changed(self, index: int) -> None:
         """
-        值发生改变时 往外发送信号
         :param index:
         :return:
         """
@@ -177,16 +175,14 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def setContent(self, content: str) -> None:
         """
-        更新左侧详细文本
-        :param content: 文本 中文
+        :param content:  
         :return:
         """
         SettingCard.setContent(self, gt(content))
 
     def set_value_by_save_file_name(self, save_file_name: str) -> None:
         """
-        设置值
-        :param save_file_name: 保存文件名称
+        :param save_file_name: 
         :return:
         """
         for idx, item in enumerate(self.combo_box.items):
@@ -199,8 +195,8 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def check_and_update_display(self) -> None:
         """
-        检查并更新显示状态
-        根据下载器状态和下载任务运行状态来设置各个按钮的启用/禁用状态
+        Check and update display status
+        Set enable/disable state of each button based on downloader status and download task running status
         """
         is_running = self.download_runner is not None and self.download_runner.isRunning()
         is_downloaded = self.downloader is not None and self.downloader.is_file_existed()
@@ -221,7 +217,7 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def _on_download_click(self) -> None:
         """
-        处理下载按钮点击事件
+        Handle download button click event
         """
         if self.download_runner is None:
             log.warning(*log_nt('No resource selected'))
@@ -239,7 +235,7 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def _on_cancel_click(self) -> None:
         """
-        处理取消按钮点击事件
+        Handle cancel button click event
         """
         if self.download_runner is None:
             log.warning(*log_nt('No resource selected'))
@@ -258,9 +254,8 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
 
     def _on_download_finish(self, result, message):
         """
-        处理下载完成事件
-        :param result: 下载是否成功
-        :param message: 结果消息
+        :param result: 
+        :param message:
         """
         log.info(message)
         self.check_and_update_display()
@@ -289,8 +284,8 @@ class ZipDownloaderSettingCard(CommonDownloaderSettingCard):
 
     def _create_downloader(self) -> ZipDownloader:
         """
-        创建 Zip 下载器对象
-        :return: Zip 下载器对象
+        Zip 
+        :return: Zip
         """
         param = self._get_downloader_param()
         return ZipDownloader(param=param)

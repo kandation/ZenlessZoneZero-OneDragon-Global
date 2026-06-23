@@ -31,14 +31,14 @@ class LifeOnLineRunRecord(AppRunRecord):
 
     def add_times(self) -> None:
         """
-        增加通关次数
+        Increment completion count
         :return:
         """
         self.daily_run_times = self.daily_run_times + 1
 
     def is_finished_by_times(self) -> bool:
         """
-        从运行次数看 是否已经完成了
+        Check if completed based on run count
         :return:
         """
         return self.daily_run_times >= self.config.daily_plan_times

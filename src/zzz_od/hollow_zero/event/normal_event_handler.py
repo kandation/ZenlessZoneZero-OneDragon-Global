@@ -15,7 +15,6 @@ class NormalEventHandler(ZOperation):
 
     def __init__(self, ctx: ZContext, event: HallowZeroEvent):
         """
-        确定出现事件后调用
         :param ctx:
         """
         event_name = event.event_name
@@ -44,7 +43,7 @@ class NormalEventHandler(ZOperation):
 
 def __debug_opts():
     """
-    识别图片输出选项
+    Image recognition output options
     :return:
     """
     from zzz_od.context.zzz_context import ZContext

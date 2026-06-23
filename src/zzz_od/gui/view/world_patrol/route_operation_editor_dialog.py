@@ -10,7 +10,7 @@ from one_dragon.i18n import Lng
 
 
 class RouteOperationEditorDialog(QDialog):
-    """路线操作编辑器对话框"""
+    """Route operation editor dialog"""
     
     operations_updated = Signal(list)  # See code.
     
@@ -30,7 +30,7 @@ class RouteOperationEditorDialog(QDialog):
         self._load_data()
         
     def _init_ui(self):
-        """初始化UI"""
+        """UI"""
         layout = QVBoxLayout(self)
         
         # See code.
@@ -88,7 +88,7 @@ class RouteOperationEditorDialog(QDialog):
         layout.addLayout(confirm_layout)
         
     def _load_data(self):
-        """加载数据到表格"""
+        """Load data into table"""
         # See code.
         self.current_op_list = []
         for op in self.original_op_list:
@@ -98,7 +98,7 @@ class RouteOperationEditorDialog(QDialog):
         self._refresh_table()
         
     def _refresh_table(self):
-        """刷新表格显示"""
+        """Refresh table display"""
         self.table.setRowCount(len(self.current_op_list))
         
         for i, op in enumerate(self.current_op_list):
@@ -126,12 +126,12 @@ class RouteOperationEditorDialog(QDialog):
         self.table.itemChanged.connect(self._on_item_changed)
         
     def _on_op_type_changed(self, row: int, op_type: str):
-        """操作类型变化"""
+        """Operation type changed"""
         if 0 <= row < len(self.current_op_list):
             self.current_op_list[row].op_type = op_type
             
     def _on_item_changed(self, item: QTableWidgetItem):
-        """表格项变化"""
+        """Table item changed"""
         row = item.row()
         col = item.column()
         
@@ -149,13 +149,13 @@ class RouteOperationEditorDialog(QDialog):
                 self.current_op_list[row].data[1] = item.text()
                 
     def _on_add_clicked(self):
-        """添加操作"""
+        """Add operation"""
         new_op = WorldPatrolOperation(WorldPatrolOpType.MOVE, ['0', '0'])
         self.current_op_list.append(new_op)
         self._refresh_table()
         
     def _on_delete_clicked(self):
-        """删除选中的操作"""
+        """Delete selected operation"""
         current_row = self.table.currentRow()
         if 0 <= current_row < len(self.current_op_list):
             reply = QMessageBox.question(self, '确认删除', 
@@ -166,7 +166,7 @@ class RouteOperationEditorDialog(QDialog):
                 self._refresh_table()
                 
     def _on_move_up_clicked(self):
-        """上移操作"""
+        """Move operation up"""
         current_row = self.table.currentRow()
         if current_row > 0:
             # See code.
@@ -176,7 +176,7 @@ class RouteOperationEditorDialog(QDialog):
             self.table.setCurrentCell(current_row - 1, 0)
             
     def _on_move_down_clicked(self):
-        """下移操作"""
+        """Move operation down"""
         current_row = self.table.currentRow()
         if 0 <= current_row < len(self.current_op_list) - 1:
             # See code.
@@ -186,7 +186,7 @@ class RouteOperationEditorDialog(QDialog):
             self.table.setCurrentCell(current_row + 1, 0)
             
     def _on_save_clicked(self):
-        """保存按钮点击"""
+        """Save button clicked"""
         # See code.
         for i, op in enumerate(self.current_op_list):
             if len(op.data) < 2:
@@ -204,5 +204,5 @@ class RouteOperationEditorDialog(QDialog):
         self.accept()
         
     def _on_cancel_clicked(self):
-        """取消按钮点击"""
+        """Cancel button clicked"""
         self.reject()

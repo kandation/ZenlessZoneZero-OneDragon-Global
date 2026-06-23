@@ -8,7 +8,7 @@ class MatchResult:
 
     def __init__(self, c, x, y, w, h, template_scale: float = 1, data: Any = None):
         """
-        识别结果 用于cv2和ocr
+        Recognition result for cv2 and ocr
         """
         self.confidence: float = float(c)
         self.x: int = int(x)
@@ -45,7 +45,7 @@ class MatchResult:
 class MatchResultList:
     def __init__(self, only_best: bool = True):
         """
-        多个识别结果的组合 适用于一张图中有多个目标结果
+        Combination of multiple recognition results, suitable when there are multiple target results in an image
         """
         self.only_best: bool = only_best
         self.arr: List[MatchResult] = []
@@ -71,10 +71,10 @@ class MatchResultList:
 
     def append(self, a: MatchResult, auto_merge: bool = True, merge_distance: float = 10):
         """
-        添加匹配结果，如果开启合并，则保留置信度更高的结果
-        :param a: 需要添加的结构
-        :param auto_merge: 是否与之前结果进行合并
-        :param merge_distance: 多少距离内的
+        Add matching result. If merge is enabled, keep the result with higher confidence.
+        :param a: The structure to add
+        :param auto_merge: Whether to merge with previous results
+        :param merge_distance: Distance within which to merge
         :return:
         """
         if self.only_best:
@@ -100,10 +100,9 @@ class MatchResultList:
 
     def extend(self, mrl: "MatchResultList", auto_merge: bool = True, merge_distance: float = 10) -> None:
         """
-        加入将另一个列表的所有元素
-        :param mrl: 另一个列表
-        :param auto_merge: 是否合并
-        :param merge_distance: 合并距离
+        :param mrl: 
+        :param auto_merge: 
+        :param merge_distance: 
         :return:
         """
         for mr in mrl.arr:
@@ -114,8 +113,8 @@ class MatchResultList:
 
     def add_offset(self, lt: Point) -> None:
         """
-        给所有结果增加一个左上角的偏移
-        用于截取区域后
+        Add an offset to the top-left corner of all results
+        Used after cropping a region
         """
         for mr in self.arr:
             mr.add_offset(lt)

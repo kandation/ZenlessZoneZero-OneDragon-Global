@@ -471,7 +471,7 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         self._update_pos_display()
 
     def on_edit_icons_btn_clicked(self) -> None:
-        """打开图标编辑器"""
+        """Open icon editor"""
         if self.large_map is None or not self.large_map.icon_list:
             log.info(*log_nt('No icon to edit'))
             return
@@ -491,25 +491,25 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         self.icon_editor_dialog.show()
 
     def _on_icon_selected(self, icon_index: int):
-        """处理图标选择事件"""
+        """Handle icon selection event"""
         self.highlighted_icon_index = icon_index
         self._update_large_map_display()
 
     def _on_icons_saved(self, icon_list: list[WorldPatrolLargeMapIcon]):
-        """处理图标保存事件"""
+        """Handle icon save event"""
         if self.large_map is not None:
             self.large_map.icon_list = icon_list
             self._update_large_map_display()
             log.info(*log_nt('Icon list updated'))
 
     def _on_icon_editor_closed(self):
-        """处理图标编辑器关闭事件"""
+        """Handle icon editor close event"""
         self.icon_editor_dialog = None
         self.highlighted_icon_index = -1
         self._update_large_map_display()
 
     def get_current_calculated_pos(self):
-        """获取当前计算的坐标，供图标编辑器使用"""
+        """Get the currently calculated coordinates for use by the icon editor."""
         if self.mini_map_pos_mr is not None:
             # ，
             return self.mini_map_pos_mr.center
@@ -606,7 +606,6 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
 
     def _load_chosen_large_map(self) -> None:
         """
-        加载大地图 要复制出来 防止在这里修改会影响到内存的值
         Returns:
             None
         """
@@ -637,6 +636,6 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         self._update_large_map_display()
 
     def _on_icon_threshold_save_clicked(self):
-        """保存图标匹配阈值"""
+        """Save icon matching threshold"""
         self.current_icon_threshold = self.icon_threshold_input.value()
         log.info(*log_pt('Icon match threshold updated to: %(p0)s', self.current_icon_threshold))

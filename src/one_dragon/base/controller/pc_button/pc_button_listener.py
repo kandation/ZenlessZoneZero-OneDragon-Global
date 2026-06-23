@@ -51,9 +51,8 @@ class PcButtonListener:
 
     def _get_numpad_key_name(self, vk: int) -> str:
         """
-        根据虚拟键码获取小键盘按键名称
-        :param vk: 虚拟键码
-        :return: 按键名称
+        :param vk: 
+        :return:
         """
         # : vk 96-105  numpad_0  numpad_9
         if 96 <= vk <= 105:

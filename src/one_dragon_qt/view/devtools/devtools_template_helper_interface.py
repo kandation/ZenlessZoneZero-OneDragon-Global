@@ -294,7 +294,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         VerticalScrollInterface.on_interface_shown(self)
@@ -304,7 +304,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_whole_display(self) -> None:
         """
-        根据画面图片，统一更新界面的显示
+        Update the overall display based on the screen image.
         :return:
         """
         chosen = self.chosen_template is not None
@@ -354,7 +354,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_existed_yml_options(self) -> None:
         """
-        更新已有的yml选项
+        yml
         :return:
         """
         template_info_list: list[TemplateInfo] = self.ctx.template_loader.get_all_template_info_from_disk(need_raw=False, need_config=True)
@@ -366,7 +366,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_point_table_display(self):
         """
-        更新区域表格的显示
+        Update the display of the area table.
         :return:
         """
         self.point_table.blockSignals(True)
@@ -399,7 +399,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _show_template_shape_help(self) -> None:
         """
-        显示模板形状帮助的TeachingTip
+        TeachingTip
         :return:
         """
         if self.chosen_template is None:
@@ -446,7 +446,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_all_image_display(self) -> None:
         """
-        更新所有图片的显示
+        Update the display of all images.
         :return:
         """
         self._update_screen_image_display()
@@ -457,7 +457,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_screen_image_display(self):
         """
-        更新游戏画面图片的显示
+        Update the display of the game screen image.
         :return:
         """
         image_to_show = self.chosen_template.get_screen_image_to_display() if self.chosen_template is not None else None
@@ -470,7 +470,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_template_raw_display(self) -> None:
         """
-        更新模板原图的显示
+        Update the display of the template original image.
         :return:
         """
         image_to_show = self.chosen_template.get_template_raw_to_display() if self.chosen_template is not None else None
@@ -482,7 +482,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_template_mask_display(self) -> None:
         """
-        更新模板掩码的显示
+        Update the display of the template mask.
         :return:
         """
         image_to_show = self.chosen_template.get_template_mask_to_display() if self.chosen_template is not None else None
@@ -495,7 +495,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_template_merge_display(self) -> None:
         """
-        更新模板抠图的显示
+        Update the display of the template cutout.
         :return:
         """
         image_to_show = self.chosen_template.get_template_merge_to_display() if self.chosen_template is not None else None
@@ -508,7 +508,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_template_reversed_merge_display(self) -> None:
         """
-        更新反向抠图的显示
+        Update the display of reversed compositing
         :return:
         """
         image_to_show = self.chosen_template.get_template_reversed_merge_to_display() if self.chosen_template is not None else None
@@ -521,7 +521,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_choose_existed_yml(self, idx: int):
         """
-        选择了已有的yml
+        yml
         :param idx:
         :return:
         """
@@ -530,7 +530,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_create_clicked(self):
         """
-        创建一个新的
+        Create a new one
         :return:
         """
         if self.chosen_template is not None:
@@ -541,7 +541,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_copy_clicked(self):
         """
-        复制一个
+        Copy one
         :return:
         """
         if self.chosen_template is None:
@@ -552,7 +552,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_save_config_clicked(self) -> None:
         """
-        保存配置
+        Save configuration
         :return:
         """
         if self.chosen_template is None:
@@ -563,7 +563,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_save_raw_clicked(self) -> None:
         """
-        保存配置
+        Save configuration
         :return:
         """
         if self.chosen_template is None:
@@ -574,7 +574,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_save_mask_clicked(self) -> None:
         """
-        保存掩码
+        Save mask
         :return:
         """
         if self.chosen_template is None:
@@ -585,7 +585,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_clear_points_clicked(self) -> None:
         """
-        清除所有点位
+        Clear all points
         :return:
         """
         if self.chosen_template is None:
@@ -600,7 +600,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_delete_clicked(self) -> None:
         """
-        删除
+        Delete
         :return:
         """
         if self.chosen_template is None:
@@ -611,7 +611,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_cancel_clicked(self) -> None:
         """
-        取消编辑
+        Cancel editing
         :return:
         """
         if self.chosen_template is None:
@@ -622,7 +622,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def choose_existed_image(self) -> None:
         """
-        选择已有的环图片
+        Select an existing ring image
         :return:
         """
         if self.last_screen_dir is not None:
@@ -644,7 +644,6 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_chosen(self, image_file_path: str) -> None:
         """
-        选择图片之后的回调
         :param image_file_path:
         :return:
         """
@@ -657,7 +656,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_screenshot_clicked(self) -> None:
         """
-        截图按钮点击
+        Screenshot button clicked.
         :return:
         """
         _, screen = self.ctx.controller.screenshot()
@@ -675,8 +674,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_pasted(self, image_data) -> None:
         """
-        通过拖放或粘贴加载图片后的回调
-        :param image_data: 文件路径 (str) 或 numpy 数组 (RGB 格式)
+        :param image_data:  (str)  numpy  (RGB )
         :return:
         """
         if self.chosen_template is None:
@@ -726,7 +724,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_row_delete_clicked(self):
         """
-        删除一行
+        Delete row
         :return:
         """
         if self.chosen_template is None:
@@ -749,7 +747,6 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_point_table_cell_changed(self, row: int, column: int) -> None:
         """
-        表格内容改变
         :param row:
         :param column:
         :return:
@@ -777,7 +774,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_left_clicked(self, x1: int, y1: int) -> None:
         """
-        图片上点击后显示坐标
+        Display coordinates when clicking on the image
         :return:
         """
         if self.chosen_template is None or self.chosen_template.screen_image is None:
@@ -800,11 +797,10 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_rect_selected(self, left: int, top: int, right: int, bottom: int) -> None:
         """
-        图片上矩形选择后的处理
-        :param left: 左上角x坐标
-        :param top: 左上角y坐标
-        :param right: 右下角x坐标
-        :param bottom: 右下角y坐标
+        :param left: x
+        :param top: y
+        :param right: x
+        :param bottom: y
         :return:
         """
         if self.chosen_template is None or self.chosen_template.screen_image is None:
@@ -857,7 +853,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_move_clicked(self) -> None:
         """
-        同时移动所有点位的横纵坐标
+        Move all points' x and y coordinates simultaneously
         """
         if self.chosen_template is None:
             return
@@ -885,7 +881,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_right_clicked(self, x: int, y: int) -> None:
         """
-        右键点击图片时，弹窗显示点击位置的 HSV 颜色
+        Right-click on the image, popup shows HSV color at click position
         """
         if self.chosen_template is None or self.chosen_template.screen_image is None:
             QMessageBox.warning(self, "错误", "未选择图片")
@@ -905,7 +901,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         """
-        处理键盘快捷键
+        Handle keyboard shortcuts
         """
         # Mixin
         if self.history_key_press_event(event):
@@ -915,7 +911,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _handle_specific_keys(self, event: QKeyEvent) -> bool:
         """
-        处理模板助手特定的键盘快捷键
+        Handle template helper specific keyboard shortcuts
         """
         if self.chosen_template is None:
             return False
@@ -935,11 +931,11 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     # HistoryMixin
     def _has_valid_context(self) -> bool:
-        """检查是否有有效的操作上下文"""
+        """Check if there is a valid operation context"""
         return self.chosen_template is not None
 
     def _apply_undo(self, change_record: dict[str, Any]) -> None:
-        """应用撤回操作"""
+        """Apply undo operation"""
         if self.chosen_template is None:
             return
 
@@ -950,7 +946,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         self._update_all_image_display()
 
     def _apply_redo(self, change_record: dict[str, Any]) -> None:
-        """应用恢复操作"""
+        """Apply redo operation"""
         if self.chosen_template is None:
             return
 

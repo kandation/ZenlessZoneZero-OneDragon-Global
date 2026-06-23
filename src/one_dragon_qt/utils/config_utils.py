@@ -11,16 +11,13 @@ def get_prop_adapter(
     setter_convert: Optional[str] = None,
 ) -> YamlConfigAdapter:
     """
-    获取一个属性适配器
-
     Args:
-        config: 来源配置
-        prop: 属性名称
-        getter_convert: 获取属性时使用的转化器
-        setter_convert: 设置属性时使用的转化器
+        config: 
+        prop: 
+        getter_convert: 
+        setter_convert: 
 
     Returns:
-        属性适配器
     """
 
     return YamlConfigAdapter(

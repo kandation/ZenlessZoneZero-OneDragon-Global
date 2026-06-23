@@ -46,7 +46,7 @@ class ScratchCardApp(ZApplication):
     @operation_node(Lng.OP_K_FD8EA6ACC4)
     def move_and_interact(self) -> OperationRoundResult:
         """
-        传送之后 往前移动一下 方便交互
+        After teleporting, move forward a bit to facilitate interaction
         :return:
         """
         self.ctx.controller.move_w(press=True, press_time=1, release=True)

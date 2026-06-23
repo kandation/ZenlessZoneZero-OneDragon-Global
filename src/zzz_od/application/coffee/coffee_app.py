@@ -48,7 +48,7 @@ class CoffeeApp(ZApplication):
 
     def __init__(self, ctx: ZContext):
         """
-        喝咖啡
+        Drink coffee
         """
         ZApplication.__init__(
             self,
@@ -75,8 +75,8 @@ class CoffeeApp(ZApplication):
 
     def handle_init(self) -> None:
         """
-        执行前的初始化 由子类实现
-        注意初始化要全面 方便一个指令重复使用
+        Initialization before execution, implemented by subclasses
+        Note that initialization should be comprehensive for easy reuse of a command
         """
         self.turn_compensator.reset()
         self.retried_transport: bool = False
@@ -112,8 +112,8 @@ class CoffeeApp(ZApplication):
     @operation_node(Lng.OP_K_FD8EA6ACC4, node_max_retry_times=10)
     def move_and_interact(self) -> OperationRoundResult:
         """
-        六分街-咖啡店：转向正西后前移再交互
-        澄辉坪-汀曼咖啡：传送落点已正对入口，直接交互 派发 status 走对话点单分支
+        Sixth Street - Coffee Shop: Turn to due west, move forward, then interact.
+        Chenghui Ping - Tin Man Coffee: Teleport landing point is already facing the entrance, directly interact, dispatch status and go through dialogue order branch.
         :return:
         """
         if self.config.transport_point == CoffeeTransportPoint.POINT_1.value.value:
@@ -195,7 +195,7 @@ class CoffeeApp(ZApplication):
 
     def _get_coffee_to_choose(self, day: int) -> list[str]:
         """
-        获取需要选择的咖啡名称列表
+        Get the list of coffee names to choose.
         :return:
         """
         to_choose_list = []
@@ -247,7 +247,6 @@ class CoffeeApp(ZApplication):
 
     def _is_coffee_for_plan(self, coffee: Coffee, plan: ChargePlanItem) -> bool:
         """
-        咖啡是否符合体力计划
         :param coffee:
         :param plan:
         :return:
@@ -319,7 +318,7 @@ class CoffeeApp(ZApplication):
     @node_from(from_name=Lng.OP_K_FD8EA6ACC4, status=Lng.STATUS_K_56334FA21E)
     @operation_node(Lng.OP_K_1108CFA128, node_max_retry_times=20)
     def dialog_choose_coffee(self) -> OperationRoundResult:
-        """处理澄辉坪-汀曼咖啡交互后的专属点单对话框，对话框包含"明天再来"（无选项）即视作已喝过"""
+        """Handle the exclusive order dialog after interaction at Chenghui Ping - Tin Man Coffee. If the dialog contains "Come again tomorrow" (no options), it is considered already had coffee."""
         result = self.round_by_find_area(self.last_screenshot, '咖啡店', '对话框标题-汀曼大师')
         if not result.is_success:
             return self.round_retry(status=Lng.STATUS_K_32673FDEF7, wait=0.5)  # issue #2301

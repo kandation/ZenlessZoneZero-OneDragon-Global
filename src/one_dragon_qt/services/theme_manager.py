@@ -3,20 +3,20 @@ from qfluentwidgets import setThemeColor
 
 
 class ThemeManager:
-    """全局主题色管理器"""
+    """Global theme color manager"""
 
     _current_color = (0, 120, 215)  # See code.
 
     @classmethod
     def get_current_color(cls) -> tuple[int, int, int]:
-        """获取当前主题色"""
+        """Get current theme color"""
         return cls._current_color
 
     @classmethod
     def set_theme_color(cls, color: tuple[int, int, int]) -> None:
         """
-        设置全局主题色（通常由背景图片自动提取调用）
-        :param color: RGB颜色元组 (R, G, B)
+        Set the global theme color (usually called by automatic extraction from background image)
+        :param color: RGB color tuple (R, G, B)
         """
         if not isinstance(color, tuple) or len(color) != 3:
             raise ValueError("颜色必须是包含3个整数的元组 (R, G, B)")
@@ -41,24 +41,24 @@ class ThemeManager:
 
     @classmethod
     def get_qcolor(cls) -> QColor:
-        """获取当前主题色的QColor对象"""
+        """Get the QColor object of the current theme color"""
         return QColor(cls._current_color[0], cls._current_color[1], cls._current_color[2])
 
     @classmethod
     def get_hex_color(cls) -> str:
-        """获取当前主题色的十六进制字符串"""
+        """Get hex string of current theme color"""
         return f"#{cls._current_color[0]:02x}{cls._current_color[1]:02x}{cls._current_color[2]:02x}"
 
     @classmethod
     def get_rgb_string(cls) -> str:
-        """获取当前主题色的RGB字符串"""
+        """Get the RGB string of the current theme color"""
         return f"rgb({cls._current_color[0]}, {cls._current_color[1]}, {cls._current_color[2]})"
 
     @classmethod
     def load_from_config(cls, ctx) -> None:
         """
-        从配置文件加载主题色（应用启动时调用）
-        :param ctx: 上下文对象
+        Load the theme color from the configuration file (called on application startup)
+        :param ctx: context object
         """
         saved_color = ctx.custom_config.theme_color
         cls._current_color = saved_color

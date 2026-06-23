@@ -37,7 +37,7 @@ class AtomicOpFactory:
 
     def get_atomic_op(self, op_def: OperationDef) -> AtomicOp:
         """
-        获取一个原子操作
+        Get an atomic operation.
         :return:
         """
         op_name = op_def.op_name

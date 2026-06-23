@@ -40,7 +40,7 @@ class DebugRouteRunner(QThread):
 
     def run(self):
         """
-        运行 最后发送结束信号
+        Run and finally send end signal
         :return:
         """
         try:
@@ -284,7 +284,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self._update_btn_display()
 
     def _auto_load_large_map(self) -> None:
-        """自动加载选中区域的大地图"""
+        """Automatically load large map for selected area"""
         self._load_chosen_large_map()
 
         if self.chosen_large_map.road_mask is None:
@@ -304,7 +304,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self._update_large_map_display()
 
     def _update_tp_list(self) -> None:
-        """更新传送点列表"""
+        """Update teleport point list"""
         tp_list = []
         if self.chosen_large_map is not None:
             # (template_id = map_icon_01)
@@ -316,14 +316,14 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self.tp_combo_box.set_items(tp_list, self.chosen_tp_icon)
 
     def on_tp_changed(self, idx: int) -> None:
-        """传送点选择变化"""
+        """Teleport point selection changed"""
         self.chosen_tp_icon = self.tp_combo_box.itemData(idx)
         if self.chosen_route is not None:
             self.chosen_route.tp_name = self.chosen_tp_icon.icon_name
         self._update_btn_display()
 
     def _update_route_list(self) -> None:
-        """更新路线列表"""
+        """Update route list"""
         route_list = []
         if self.chosen_area is not None:
             self.existing_routes = self.world_patrol_service.get_world_patrol_routes_by_area(self.chosen_area)
@@ -334,7 +334,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self.route_combo_box.set_items(route_list, None)
 
     def on_route_changed(self, idx: int) -> None:
-        """路线选择变化"""
+        """Route selection changed"""
         selected_route = self.route_combo_box.itemData(idx)
         if selected_route is not None:
             self.chosen_route = selected_route
@@ -351,7 +351,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self._update_btn_display()
 
     def on_new_route_btn_clicked(self) -> None:
-        """新增路线按钮点击"""
+        """New route button clicked"""
         if self.chosen_area is None:
             log.error(*log_nt('Please select an area first'))
             return
@@ -378,7 +378,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self._update_btn_display()
 
     def on_save_route_btn_clicked(self) -> None:
-        """保存路线按钮点击"""
+        """Save route button clicked"""
         if self.chosen_route is None:
             log.error(*log_nt('No route to save'))
             return
@@ -392,7 +392,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
             log.error(*log_nt('Route save failed'))
 
     def on_delete_route_btn_clicked(self) -> None:
-        """删除路线按钮点击"""
+        """Delete route button clicked"""
         if self.chosen_route is None:
             log.error(*log_nt('No route to delete'))
             return
@@ -415,7 +415,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
             self._update_btn_display()
 
     def on_cancel_route_btn_clicked(self) -> None:
-        """取消路线编辑按钮点击"""
+        """Cancel route editing button clicked"""
         if self.chosen_route is None:
             log.info(*log_nt('No route being edited'))
             return
@@ -436,7 +436,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self._update_btn_display()
 
     def on_undo_move_btn_clicked(self) -> None:
-        """回退移动操作按钮点击"""
+        """Undo move operation button clicked"""
         if self.chosen_route is None:
             log.error(*log_nt('No route being edited'))
             return
@@ -458,7 +458,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self._update_btn_display()
 
     def _get_route_large_map_display(self) -> MatLike | None:
-        """获取带路线可视化的大地图显示"""
+        """Get large map display with route visualization"""
         if self.large_map is None:
             return None
 
@@ -574,7 +574,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
             self.mm_road_viewer.set_image(large_map_recorder_utils.get_mini_map_display(self.ctx, self.mini_map))
 
     def on_overlap_btn_clicked(self) -> None:
-        """重叠按钮点击"""
+        """Overlap button clicked"""
         if self.chosen_large_map is None:
             return
 
@@ -583,7 +583,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self._update_large_map_display()
 
     def on_add_move_btn_clicked(self) -> None:
-        """添加移动操作到路线"""
+        """Add move operation to route"""
         if self.chosen_route is None:
             log.error(*log_nt('Please create a new route first'))
             return
@@ -623,7 +623,6 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
 
     def _load_chosen_large_map(self) -> None:
         """
-        加载大地图 要复制出来 防止在这里修改会影响到内存的值
         Returns:
             None
         """
@@ -655,7 +654,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self.debug_runner.start()
 
     def on_edit_operations_btn_clicked(self) -> None:
-        """编辑操作按钮点击"""
+        """Edit operations button clicked"""
         if self.chosen_route is None:
             log.error(*log_nt('Please select a route first'))
             return
@@ -666,7 +665,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         dialog.exec()
 
     def _on_operations_updated(self, updated_op_list: list) -> None:
-        """操作列表更新后的处理"""
+        """Processing after operation list update"""
         if self.chosen_route is None:
             return
 

@@ -20,7 +20,7 @@ from one_dragon.i18n import Lng
 
 class Coupon(ZOperation):
     """
-    处理家政券使用的操作
+    Handle coupon usage operations
     """
 
     STATUS_COUPON_AVAILABLE: ClassVar[str] = '可以使用家政券'
@@ -104,7 +104,6 @@ class Coupon(ZOperation):
 
 def __debug_charge():
     """
-    测试电量识别
     @return:
     """
     ctx = ZContext()

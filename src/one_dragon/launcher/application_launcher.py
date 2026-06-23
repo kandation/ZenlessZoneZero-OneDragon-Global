@@ -19,7 +19,7 @@ class ApplicationLauncher(LauncherBase):
 
     @staticmethod
     def parse_comma_separated_values(value: str, convert_func=None) -> List:
-        """解析逗号分隔的值"""
+        """Parse comma-separated values."""
         if not value:
             return []
         items = [item.strip() for item in value.split(',') if item.strip()]
@@ -34,11 +34,11 @@ class ApplicationLauncher(LauncherBase):
             return []
 
     def create_context(self) -> OneDragonContext:
-        """创建上下文，子类实现"""
+        """Create context, subclass implementation"""
         pass
 
     def set_temp_instance_config(self, instance_indices: List[int]) -> bool:
-        """设置临时实例配置"""
+        """Set temporary instance configuration."""
         if not instance_indices:
             return False
 
@@ -56,12 +56,12 @@ class ApplicationLauncher(LauncherBase):
             return False
 
     def init_context(self) -> None:
-        """初始化上下文"""
+        """Initialize context."""
         self.ctx = self.create_context()
         self.ctx.init_async()
 
     def process_arguments(self, args) -> None:
-        """处理命令行参数"""
+        """Process command line arguments."""
         if args.instance:
             instance_indices = self.parse_comma_separated_values(args.instance, int)
             if not self.set_temp_instance_config(instance_indices):
@@ -70,7 +70,7 @@ class ApplicationLauncher(LauncherBase):
                 sys.exit(1)
 
     def run_application(self, args) -> None:
-        """运行应用"""
+        """Run the application"""
         try:
             # See code.
             self.ctx.run_context.run_application(
@@ -88,7 +88,7 @@ class ApplicationLauncher(LauncherBase):
             self.ctx.after_app_shutdown()
 
     def main(self, args) -> None:
-        """执行主要逻辑"""
+        """Execute the main logic"""
         self.init_context()
         self.process_arguments(args)
         self.run_application(args)

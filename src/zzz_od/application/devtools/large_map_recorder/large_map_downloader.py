@@ -16,11 +16,9 @@ IMAGE_URL_MAP = {
 
 def get_map_image(image_url: str, resize: int = 120) -> MatLike:
     """
-    获取地图图片
-    已验证米游社的图片和真实游戏的有差异
-    :param image_url: 图片链接
-    :param resize: 缩放比例
-    :return: 地图图片
+    :param image_url: 
+    :param resize: 
+    :return:
     """
     url = f'{image_url}?x-oss-process=image/resize,p_{resize}'
     response = requests.get(url, stream=True)
@@ -56,14 +54,11 @@ def get_map_image(image_url: str, resize: int = 120) -> MatLike:
 
 def get_area_map_image(area_id: str, resize: int = 120) -> MatLike:
     """
-    获取某个区域的图片
-
     Args:
         area_id:
         resize:
 
     Returns:
-
     """
     save_dir = os_utils.get_path_under_work_dir('.debug', 'mys_large_map', area_id)
     file_name = f'{resize}.png'
@@ -78,14 +73,11 @@ def get_area_map_image(area_id: str, resize: int = 120) -> MatLike:
 
 def match_large_map_size(area_id: str, mini_map: MatLike) -> int:
     """
-    匹配合适的大地图缩放比例
-
     Args:
         area_id:
         mini_map:
 
     Returns:
-
     """
     mask = cv2.inRange(mini_map, np.array([0, 0, 0]), np.array([30, 30, 30]))
     cv2_utils.show_image(mask, win_name='mm')

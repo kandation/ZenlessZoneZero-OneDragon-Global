@@ -25,7 +25,7 @@ from one_dragon.i18n import Lng
 
 
 class AppNotifySettingFlyout(FlyoutViewBase):
-    """单个应用的通知设置弹出框。"""
+    """Notification settings popup for a single application."""
 
     _current_tip: ClassVar[TeachingTip | None] = None
 
@@ -79,7 +79,7 @@ class AppNotifySettingFlyout(FlyoutViewBase):
         return QColor(0, 0, 0, 0)
 
     def init_config(self) -> None:
-        """初始化配置显示。"""
+        """Initialize configuration display."""
         self.lifecycle_opt.setValue(
             self.ctx.notify_config.get_app_lifecycle_mode(self.app_id),
             emit_signal=False,
@@ -92,11 +92,11 @@ class AppNotifySettingFlyout(FlyoutViewBase):
         self.detail_opt.value_changed.connect(self._on_detail_changed)
 
     def _on_lifecycle_changed(self, _idx: int, value: str) -> None:
-        """应用通知模式变更。"""
+        """App notification mode changed."""
         self.ctx.notify_config.set_app_lifecycle_mode(self.app_id, value)
 
     def _on_detail_changed(self, _idx: int, value: str) -> None:
-        """节点通知模式变更。"""
+        """Node notification mode changed."""
         self.ctx.notify_config.set_app_detail_mode(self.app_id, value)
 
     @classmethod
@@ -108,7 +108,7 @@ class AppNotifySettingFlyout(FlyoutViewBase):
         target: QWidget,
         parent: QWidget | None = None,
     ) -> TeachingTip:
-        """显示应用通知设置弹出框。"""
+        """Show the app notification settings flyout."""
         prev = AppNotifySettingFlyout._current_tip or AppSettingFlyout._current_tip
         if prev is not None:
             try:

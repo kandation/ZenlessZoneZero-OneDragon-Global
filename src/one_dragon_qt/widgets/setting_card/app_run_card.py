@@ -89,8 +89,8 @@ class AppRunCard(DraggableListItem):
 
     def update_display(self) -> None:
         """
-        更新显示的状态
-        :return:
+        Update display state.
+:return:
         """
         self.content_widget.setTitle(gt(self.app.app_name))
         if self.run_record is None:
@@ -111,29 +111,29 @@ class AppRunCard(DraggableListItem):
 
     def _on_move_top_clicked(self) -> None:
         """
-        置顶运行顺序（用于拖拽不能处理滚动的场景）
-        :return:
+        Move running order to top (for scenarios where drag-and-drop cannot handle scrolling).
+:return:
         """
         self.move_top.emit(self.app.app_id)
 
     def _show_more_menu(self) -> None:
         """
-        显示低频操作菜单。
+        Show low-frequency operations menu.
         """
         pos = self.more_btn.mapToGlobal(self.more_btn.rect().bottomLeft())
         self.more_menu.popup(pos)
 
     def _on_run_clicked(self) -> None:
         """
-        运行应用
-        :return:
+        Run application
+:return:
         """
         self.run.emit(self.app.app_id)
 
     def _on_switch_changed(self, value: bool) -> None:
         """
-        切换开关状态
-        :return:
+        Toggle switch state
+:return:
         """
         self.switched.emit(self.app.app_id, value)
 
@@ -143,7 +143,7 @@ class AppRunCard(DraggableListItem):
         run_record: AppRunRecord | None = None,
     ):
         """
-        更新对应的app
+        app
         :param app:
         :return:
         """
@@ -165,18 +165,18 @@ class AppRunCard(DraggableListItem):
 
     def set_notify_visible(self, visible: bool) -> None:
         """
-        设置通知菜单项是否可见。
+        Set visibility of notification menu item.
         """
         self.notify_action.setVisible(visible)
 
     def _on_setting_clicked(self) -> None:
         """
-        点击设置按钮
+        Click settings button
         """
         self.setting_clicked.emit(self.app.app_id)
 
     def _on_notify_clicked(self) -> None:
         """
-        点击通知设置按钮
+        Click notification settings button
         """
         self.notify_clicked.emit(self.app.app_id)

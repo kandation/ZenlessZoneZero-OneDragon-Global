@@ -35,8 +35,8 @@ class DriveDiscDismantleConfig(ApplicationConfig):
     @property
     def dismantle_abandon(self) -> bool:
         """
-        全选已弃置
-        :return:
+        Select all abandoned
+:return:
         """
         return self.get('dismantle_abandon', False)
 

@@ -10,7 +10,6 @@ class SwiftSupply(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        在选择奖励的画面了 选择一个
         :param ctx:
         """
         ZOperation.__init__(

@@ -15,36 +15,36 @@ if TYPE_CHECKING:
 
 class DodgeAssistantFactory(ApplicationFactory):
     """
-    闪避助手工厂类。
+    Dodge assistant factory class.
 
-    继承自ApplicationFactory，负责创建闪避助手应用实例。
-    闪避助手用于在战斗中自动检测并执行闪避操作，提高游戏体验。
+    Inherits from ApplicationFactory, responsible for creating dodge assistant application instances.
+    The dodge assistant is used to automatically detect and perform dodge operations in battle, improving gameplay experience.
 
     Attributes:
-        ctx: 绝区零游戏上下文，提供游戏状态和操作接口
+        ctx: Zenless Zone Zero game context, providing game state and operation interface
     """
 
     def __init__(self, ctx: ZContext):
         """
-        初始化闪避助手工厂。
+        Initialize the dodge assistant factory.
 
         Args:
-            ctx: 绝区零游戏上下文，提供游戏状态和操作接口
+            ctx: Zenless Zone Zero game context, providing game state and operation interface
         """
         ApplicationFactory.__init__(self, dodge_assistant_const)
         self.ctx: ZContext = ctx
 
     def create_application(self, instance_idx: int, group_id: str) -> Application:
         """
-        创建闪避助手应用实例。
+        Create a dodge assistant application instance.
 
-        创建并返回一个闪避助手应用实例，用于自动闪避功能。
+        Create and return a dodge assistant application instance for automatic dodge functionality.
 
         Args:
-            instance_idx: 账号实例下标
-            group_id: 应用组ID，可将应用分组运行
+            instance_idx: Account instance index
+            group_id: Application group ID, allows grouping applications for running
 
         Returns:
-            Application: 闪避助手应用实例
+            Application: Dodge assistant application instance
         """
         return DodgeAssistantApp(self.ctx)

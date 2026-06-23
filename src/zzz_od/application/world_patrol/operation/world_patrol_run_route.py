@@ -33,25 +33,23 @@ from one_dragon.i18n import Lng
 
 class WorldPatrolRunRoute(ZOperation):
     """
-    执行锄大地的一条路线。
+    Execute a route for world patrol.
 
-    整体流程：
-    1. 从大世界开始，按路线配置传送到起点，并记录当前路线起点。
-    2. 按路线指令循环移动：裁剪小地图、计算当前坐标、过滤异常跳变和方向偏离的候选、
-       折算并下发转向，到达途径点后点刹校准并继续前进，到达终点推进指令下标。
-    3. 小地图被战斗遮挡时进入自动战斗；战斗结束后切回行走位，校准视角并继续路线。
-    4. 全部指令完成后交回上层应用，由上层记录完成路线或处理失败重试。
+    Overall flow:
+    1. Start from the overworld, teleport to the starting point according to route config, and record the current route start.
+    2. Loop through route commands: crop the minimap, compute current coordinates, filter out abnormal jumps and direction deviations, convert and issue steering, perform micro-braking at waypoints and continue, advance command index upon reaching the endpoint.
+    3. When the minimap is obstructed by combat, enter auto-battle; after combat, switch back to walking stance, recalibrate the camera, and continue the route.
+    4. After all commands are complete, hand back to the upper application to record completion or handle retry on failure.
 
-    异常处理：
-    - 坐标计算失败：分时间档处理，先停盲走，再尝试脱困，仍未恢复则返回路线重试状态。
-    - 有坐标但原地卡住：优先回溯到上一个路线点；回溯不可用或超时后再执行脱困动作。
-    - 重试同一路线时若再次卡住：可跳过该路线、不再脱困（由用户配置决定），避免在同一处反复重启。
-    - 战斗阶段若既没有战斗信号、交互按键提示，也没有小地图，则累积为界面消失卡死并交给上层处理。
+    Exception handling:
+    - Failed coordinate computation: handle by time brackets, first stop blind movement, then attempt unstuck, if still not recovered return route retry state.
+    - Stuck in place with coordinates: prioritize backtracking to previous route point; if backtracking is unavailable or timeout, execute unstuck actions.
+    - If stuck again when retrying same route: can skip the route without unstuck (user configurable) to avoid repeated restarts at the same spot.
+    - During combat, if there is no combat signal, interaction prompt, or minimap, accumulate as UI disappearance deadlock and hand to upper layer.
 
-    定位与转向：
-    - 候选过滤先按本轮合理位移上限拒绝异常跳变；长时间 no-pos 后该上限会随搜索窗口放宽，
-      再检查移动方向是否落在上一帧朝向加上一次转向指令的允许范围内。
-    - 转向补偿器只用上一轮的转向样本校准本轮下发幅度；战斗打断后清理样本，不重置学到的比例。
+    Positioning and steering:
+    - Candidate filtering first rejects abnormal jumps based on the reasonable displacement limit for the current round; after prolonged no-pos, the limit is relaxed with the search window, then check if the movement direction falls within the allowed range from the previous heading plus the last steering command.
+    - The steering compensator uses only the previous round's steering samples to calibrate the current round's amplitude; after combat interruption, samples are cleared without resetting the learned ratio.
     """
 
     STATUS_UI_DISAPPEARED: str = '疑似界面消失卡死'
@@ -107,7 +105,7 @@ class WorldPatrolRunRoute(ZOperation):
 
     @operation_node(Lng.OP_K_606FBC0F06, is_start_node=True)
     def back_at_first(self) -> OperationRoundResult:
-        """运行路线前：确保当前在大世界画面，再进行后续传送"""
+        """Before running the route: ensure currently in the overworld screen, then proceed with teleportation"""
         if self.current_idx != 0:
             return self.round_success(status='DEBUG')
 
@@ -117,7 +115,7 @@ class WorldPatrolRunRoute(ZOperation):
     @node_from(from_name=Lng.OP_K_606FBC0F06)
     @operation_node(Lng.OP_TELEPORT)
     def transport(self) -> OperationRoundResult:
-        """传送到目标点：内部最后一步(等待画面加载)也会调用 BackToNormalWorld 等待传送加载完成"""
+        """Teleport to the target point: internally, the final step (waiting for screen loading) also calls BackToNormalWorld to wait for teleport load completion"""
         op = TransportBy3dMap(self.ctx, self.route.tp_area, self.route.tp_name)
         return self.round_by_op_result(op.execute())
 
@@ -144,7 +142,6 @@ class WorldPatrolRunRoute(ZOperation):
     @operation_node(Lng.OP_K_0B2400CE14)
     def run_op(self) -> OperationRoundResult:
         """
-        执行一个个的指令
         Returns:
         """
         if self.current_idx >= len(self.route.op_list):
@@ -170,7 +167,7 @@ class WorldPatrolRunRoute(ZOperation):
         is_next_move: bool,
     ) -> OperationRoundResult:
         """
-        处理移动指令的核心逻辑
+        Core logic for handling move commands
         """
         # 1. ，/
         result = self._update_current_pos(mini_map)
@@ -210,9 +207,9 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _update_current_pos(self, mini_map: MiniMapWrapper) -> Point | OperationRoundResult | None:
         """
-        更新当前位置，并处理无法计算坐标的情况
-        :param mini_map: 小地图信息
-        :return: 成功则返回新的坐标点，失败则返回 OperationRoundResult
+        Update the current position, and handle the case where coordinates cannot be computed.
+        :param mini_map: minimap information
+        :return: new coordinate point on success, OperationRoundResult on failure
         """
         if self.current_large_map is None:
             log.error(*log_nt('Missing map data, cannot compute coordinates'))
@@ -274,14 +271,14 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _is_next_pos_valid(self, next_pos: Point, move_distance: float) -> bool:
         """
-        判断匹配的下一个坐标是否合法
-        1. 距离检查：防止基准点错误导致的大幅跳跃
-        2. 角度检查：根据上一坐标、朝向、转向等判断方向是否合理
+        Check whether the matched next coordinate is valid.
+        1. Distance check: prevent large jumps due to incorrect reference point.
+        2. Angle check: determine if direction is reasonable based on previous coordinate, heading, steering, etc.
         Args:
-            next_pos: 匹配的坐标
-            move_distance: 本帧允许的合理位移上限
+            next_pos: matched coordinate
+            move_distance: reasonable displacement limit for the current frame
         Returns:
-            bool: True 表示坐标合法，False 表示坐标非法
+            bool: True if coordinate is valid, False otherwise
         """
         pos_distance = cal_utils.distance_between(self.current_pos, next_pos)
         if pos_distance > move_distance:
@@ -294,11 +291,11 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _is_next_pos_in_angle_range(self, next_pos: Point) -> bool:
         """
-        根据上一坐标、朝向、转向等 判断当前坐标计算结果是否偏离方向
+        Based on previous coordinate, heading, steering, etc., determine whether the current coordinate calculation deviates from the direction.
         Args:
-            next_pos: 匹配的坐标
+            next_pos: matched coordinate
         Returns:
-            bool: True 表示坐标合法，False 表示坐标非法
+            bool: True if coordinate is valid, False otherwise
         """
         if self.last_angle is None or self.last_angle_diff_command is None:
             return True
@@ -340,9 +337,9 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _process_stuck_with_pos(self, next_pos: Point) -> bool:
         """
-        处理有坐标但卡住的情况
+        Handle the case of being stuck while having a position.
         Returns:
-            bool: True 表示达到脱困上限，重启当前路线；False 表示已处理或无需处理
+            bool: True if unstuck limit reached, restart current route; False if handled or not needed
         """
         # （，，）
         if cal_utils.distance_between(next_pos, self.stuck_pos) < self.REACH_DISTANCE:
@@ -376,7 +373,7 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _turn_and_move(self, target_pos: Point, mini_map: MiniMapWrapper):
         """
-        根据目标点执行转向和移动
+        Execute turning and movement according to the target point
         """
         current_angle = mini_map.view_angle
         if current_angle is None:
@@ -414,11 +411,11 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _backtrack_step(self, next_pos: Point, emit_log: bool = False) -> str:
         """
-        智能回溯：推进一次“折返到上一个目标点”的状态机
-        :param next_pos: 当前计算出的角色坐标
-        :param emit_log: 是否输出通用日志
-        :return:状态字符串：'started'（开始回溯）、'ongoing'（正在回溯）、'reached'（回溯成功）、
-                           'expired'（回溯超时）、'unavailable'（回溯跳过）
+        Intelligent backtrack: advance the state machine for "return to the previous target point" by one step.
+        :param next_pos: current computed character position
+        :param emit_log: whether to output general log
+        :return: status string: 'started' (backtrack started), 'ongoing' (backtrack in progress), 'reached' (backtrack success),
+                           'expired' (backtrack timeout), 'unavailable' (backtrack skipped)
         """
         now = self.last_screenshot_time
 
@@ -471,8 +468,8 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _do_unstuck_move(self, tag: str):
         """
-        执行一次脱困动作，自动切换角色并按 stuck_move_direction 选择方向
-        tag: 日志标记（如 'with-pos' 或 'no-pos')
+        Execute one unstuck action, automatically switch character and choose direction according to stuck_move_direction.
+        tag: log tag (e.g., 'with-pos' or 'no-pos')
         """
         # ，（/）
         self.ctx.auto_battle_context.switch_next()

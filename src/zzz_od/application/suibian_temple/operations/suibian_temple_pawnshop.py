@@ -36,20 +36,20 @@ class SuibianTemplePawnshop(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        随便观 - 德丰大押
+        Suibian Temple - Defeng Pawnshop
 
-        需要在随便观主界面时候调用，完成后返回随便观主界面
+Must be called from Suibian Temple main screen. Returns to Suibian Temple main screen after completion.
 
-        操作步骤
-        0. 进入德丰大押画面
-        1. 切换到 百通宝-周期
-        2. 找到未售罄商品 按优先级兑换
-        3. 切换到 云纹徽-周期
-        4. 找到未售罄且限购的商品 按优先级兑换
-        5. 找到不限购商品
+Steps:
+0. Enter Defeng Pawnshop screen
+1. Switch to 'Baitongbao - Cycle'
+2. Find unsold products, redeem by priority
+3. Switch to 'Yunwen Emblem - Cycle'
+4. Find unsold limited-quantity products, redeem by priority
+5. Find unlimited products
 
-        Args:
-            ctx: 上下文
+Args:
+    ctx: context
         """
         ZOperation.__init__(
             self, ctx,

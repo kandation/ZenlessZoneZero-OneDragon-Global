@@ -51,8 +51,8 @@ class OnnxModelLoader:
 
     def check_and_download_model(self) -> bool:
         """
-        检查模型是否已经下载好了 如果目录不存在 或者缺少文件 则进行下载
-        :return: 返回模型的目录
+        Check if the model is already downloaded. If the directory does not exist or files are missing, download.
+        :return: Return the model directory.
         """
         if not self.check_model_exists():
             download = self.download_model()
@@ -62,7 +62,7 @@ class OnnxModelLoader:
 
     def check_model_exists(self) -> bool:
         """
-        检查模型是否已经下载好了，这里只能统一判断onnx是否存在，其它附属文件需要子类自行判断。
+        Check if the model is already downloaded. Only checks for onnx file existence; other auxiliary files are handled by subclasses.
         :return:
         """
         onnx_path = os.path.join(self.model_dir_path, 'model.onnx')
@@ -71,8 +71,8 @@ class OnnxModelLoader:
 
     def download_model(self) -> bool:
         """
-        下载模型
-        :return: 是否成功下载模型
+        Download the model.
+        :return: Whether the model was successfully downloaded.
         """
         if not os.path.exists(self.model_dir_path):
             os.mkdir(self.model_dir_path)
@@ -108,8 +108,7 @@ class OnnxModelLoader:
 
     def unzip_model(self, zip_file_path: str):
         """
-        解压文件
-        :param zip_file_path: 压缩文件路径
+        :param zip_file_path: 
         :return:
         """
         log.info(*log_nt('Start unzipping file %(p0)s', p0=zip_file_path))
@@ -124,7 +123,7 @@ class OnnxModelLoader:
 
     def load_model(self) -> None:
         """
-        加载模型
+        Load the model.
         :return:
         """
         availables = ort.get_available_providers()

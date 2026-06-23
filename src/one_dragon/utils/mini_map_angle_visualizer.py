@@ -1,3 +1,4 @@
+from one_dragon.utils.i18_utils import gt
 """
 小地图角度检测可视化工具
 
@@ -46,7 +47,7 @@ from one_dragon.utils.mini_map_angle_utils import calculate, calculate_sector_an
 
 def setup_chinese_font():
     """
-    设置matplotlib支持中文字体
+    matplotlib
     """
     global CHINESE_FONT_AVAILABLE
     CHINESE_FONT_AVAILABLE = False
@@ -89,7 +90,7 @@ def setup_chinese_font():
             # ，
             plt.rcParams['font.family'] = ['sans-serif']
             plt.rcParams['axes.unicode_minus'] = False
-            print("未找到合适的中文字体，将使用英文标题")
+            print(gt('No suitable Chinese font found, using English title'))
 
     except Exception as e:
         print(f"字体设置出现错误: {e}，将使用英文标题")
@@ -98,14 +99,11 @@ def setup_chinese_font():
 
 def get_title(chinese_title: str, english_title: str) -> str:
     """
-    根据字体支持情况返回合适的标题
-
     Args:
-        chinese_title: 中文标题
-        english_title: 英文标题
+        chinese_title: 
+        english_title: 
 
     Returns:
-        合适的标题文本
     """
     return chinese_title if CHINESE_FONT_AVAILABLE else english_title
 
@@ -119,10 +117,8 @@ setup_chinese_font()
 
 def visualize_calculate(mini_map, results: dict):
     """
-    创建可视化图表
-
     Args:
-        results: 算法中间结果
+        results:
     """
     # ，
     fig = plt.figure(figsize=(20, 16))
@@ -222,14 +218,14 @@ def visualize_calculate(mini_map, results: dict):
 
 def _draw_angle_on_minimap( minimap: MatLike, angle: float) -> MatLike:
     """
-    在小地图上绘制检测到的角度方向
+    Draw the detected angle direction on the minimap.
 
     Args:
-        minimap: 原始小地图
-        angle: 检测到的角度（标准极坐标系：0度为正右方向，逆时针增加）
+        minimap: Original minimap.
+        angle: Detected angle (standard polar coordinate system: 0° is to the right, increasing counterclockwise).
 
     Returns:
-        绘制了角度线的图像
+        Image with the angle line drawn.
     """
     result_img = minimap.copy()
     if angle is None:
@@ -259,10 +255,8 @@ def _draw_angle_on_minimap( minimap: MatLike, angle: float) -> MatLike:
 
 def visualize_calculate_sector_angle(mini_map: MatLike, results: dict):
     """
-    创建扇形角度检测的可视化图表
-
     Args:
-        results: calculate_sector_angle的中间结果
+        results: calculate_sector_angle
     """
     # ，
     fig = plt.figure(figsize=(20, 16))
@@ -425,15 +419,15 @@ def visualize_calculate_sector_angle(mini_map: MatLike, results: dict):
 
 def _draw_sector_on_minimap(minimap: MatLike, left_angle: float, right_angle: float) -> MatLike:
     """
-    在小地图上绘制检测到的扇形区域
+    Draw the detected fan-shaped region on the minimap.
 
     Args:
-        minimap: 原始小地图
-        left_angle: 左边界角度（标准极坐标系：0度为正右方向，逆时针增加）
-        right_angle: 右边界角度（标准极坐标系：0度为正右方向，逆时针增加）
+        minimap: Original minimap.
+        left_angle: Left boundary angle (standard polar coordinate system: 0° is to the right, increasing counterclockwise).
+        right_angle: Right boundary angle (standard polar coordinate system: 0° is to the right, increasing counterclockwise).
 
     Returns:
-        绘制了扇形区域的图像
+        Image with the fan region drawn.
     """
     result_img = minimap.copy()
     h, w = result_img.shape[:2]

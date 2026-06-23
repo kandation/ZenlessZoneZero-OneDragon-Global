@@ -7,8 +7,8 @@ from one_dragon_qt.utils.image_utils import scale_pixmap_for_high_dpi
 
 class FixedSizeImageLabel(QLabel):
     """
-    固定大小的图片标签，支持高DPI缩放和保持长宽比
-    可以固定宽度让高度自适应，或固定高度让宽度自适应
+    Fixed-size image label, supports high DPI scaling and maintains aspect ratio.
+    Can fix width to adapt height, or fix height to adapt width.
     """
 
     def __init__(self, fixed_width: int = 150, fixed_height: int = None, parent=None):
@@ -38,7 +38,7 @@ class FixedSizeImageLabel(QLabel):
 
     def setPixmap(self, pixmap: QPixmap):
         """
-        设置图片，自动进行高DPI缩放和长宽比保持
+        Set the image, automatically apply high DPI scaling and maintain aspect ratio.
         """
         if pixmap is None or pixmap.isNull():
             # See code.
@@ -76,7 +76,7 @@ class FixedSizeImageLabel(QLabel):
 
     def setImage(self, image):
         """
-        设置图像的接口，兼容Cv2Image和QPixmap
+        Interface for setting images, compatible with Cv2Image and QPixmap.
         """
         if image is None:
             self.setPixmap(None)
@@ -95,7 +95,7 @@ class FixedSizeImageLabel(QLabel):
 
     def _scale_pixmap_keep_ratio(self, pixmap: QPixmap) -> QPixmap:
         """
-        按比例缩放图片，保持长宽比
+        Scale the image proportionally, maintaining aspect ratio.
         """
         if pixmap is None or pixmap.isNull():
             return pixmap
@@ -127,7 +127,7 @@ class FixedSizeImageLabel(QLabel):
 
     def setFixedSize(self, width: int, height: int):
         """
-        重写setFixedSize方法，同时更新内部的固定尺寸参数
+        Override the setFixedSize method, also update internal fixed size parameters.
         """
         self.fixed_width = width
         self.fixed_height = height
@@ -141,7 +141,7 @@ class FixedSizeImageLabel(QLabel):
 
     def resizeEvent(self, event):
         """
-        处理控件大小变化事件，重新应用缩放
+        Handle widget resize event, reapply scaling.
         """
         super().resizeEvent(event)
         if self.original_pixmap is not None:

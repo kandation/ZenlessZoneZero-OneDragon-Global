@@ -41,8 +41,7 @@ class ScreenInfo:
 
     def get_image_to_show(self, highlight_area_idx: int | None = None) -> MatLike:
         """
-        用于显示的图片
-        :param highlight_area_idx: 高亮区域索引
+        :param highlight_area_idx: 
         :return:
         """
         if self.screen_image is None:
@@ -82,7 +81,6 @@ class ScreenInfo:
 
     def remove_area_by_idx(self, idx: int) -> None:
         """
-        删除某行数据
         :param idx:
         :return:
         """

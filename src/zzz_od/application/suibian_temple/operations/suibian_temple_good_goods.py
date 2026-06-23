@@ -19,18 +19,18 @@ class SuibianTempleGoodGoods(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        随便观 - 好物铺
+        Suibian Temple - Good Goods
 
-        需要在随便观主界面时调用，完成后返回随便观主界面
+Must be called from Suibian Temple main screen. Returns to Suibian Temple main screen after completion.
 
-        操作步骤
-        1. 前往邻里街坊
-        2. 进入好物铺
-        3. 购买邦布能源插件
-        4. 返回随便观主界面
+Steps:
+1. Go to Neighborhood Streets
+2. Enter Good Goods store
+3. Purchase Boo Energy Plug-in
+4. Return to Suibian Temple main screen
 
-        Args:
-            ctx: 上下文
+Args:
+    ctx: context
         """
         ZOperation.__init__(self, ctx,
                             op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_9CE557018E, "game")}')
@@ -59,7 +59,7 @@ class SuibianTempleGoodGoods(ZOperation):
     @node_from(from_name=Lng.OP_K_75D7903BC5)
     @operation_node(Lng.OP_K_12D658166E, node_max_retry_times=5)
     def goto_good_goods(self) -> OperationRoundResult:
-        """从邻里街坊进入好物铺"""
+        """Enter Good Goods from Neighbors"""
         # See code.
         if self.round_by_ocr(self.last_screenshot, '经营购置').is_success:
             return self.round_success(status=Lng.OP_K_9D9262EB5C)
@@ -74,7 +74,7 @@ class SuibianTempleGoodGoods(ZOperation):
     @node_from(from_name=Lng.OP_K_9D9262EB5C, status=Lng.STATUS_K_C70316D813)
     @operation_node(Lng.OP_K_9D9262EB5C)
     def process_good_goods(self) -> OperationRoundResult:
-        """执行商品购买逻辑"""
+        """Execute the product purchase logic"""
         # See code.
         if self.round_by_ocr(self.last_screenshot, '获得').is_success:
             confirm_result = self.round_by_ocr_and_click(self.last_screenshot, '确认')

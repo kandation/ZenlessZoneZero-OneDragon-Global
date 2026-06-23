@@ -10,7 +10,7 @@ from one_dragon.base.matcher.match_result import MatchResult
 from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.base.screen.screen_info import ScreenInfo
 from one_dragon.utils import cv2_utils, str_utils
-from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n.ocr_text import ocr_text
 
 if TYPE_CHECKING:
     from one_dragon.base.operation.one_dragon_context import OneDragonContext
@@ -39,16 +39,15 @@ def find_area(
     crop_first: bool = True,
 ) -> FindAreaResultEnum:
     """
-    游戏截图中 是否能找到对应的区域
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        screen_name: 画面名称
-        area_name: 区域名称
-        crop_first: 在传入区域时 是否先裁剪再进行文本识别
+        ctx: 
+        screen: 
+        screen_name: 
+        area_name: 
+        crop_first:  
 
     Returns:
-        bool: 是否可以匹配到指定区域
+        bool:
     """
     area: ScreenArea = ctx.screen_loader.get_area(screen_name, area_name)
     return find_area_in_screen(ctx, screen, area, crop_first)
@@ -63,17 +62,18 @@ def find_area_binary(
     crop_first: bool = True,
 ) -> FindAreaResultEnum:
     """
-    使用二值化图像在游戏截图中查找区域
+    Find area in game screenshot using binary image
+
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        screen_name: 画面名称
-        area_name: 区域名称
-        binary_threshold: 二值化阈值，默认为127
-        crop_first: 在传入区域时 是否先裁剪再进行识别
+        ctx: context
+        screen: game screenshot
+        screen_name: screen name
+        area_name: area name
+        binary_threshold: binary threshold, default 127
+        crop_first: whether to crop first before recognition when passing area
 
     Returns:
-        FindAreaResultEnum: 是否可以匹配到指定区域
+        FindAreaResultEnum: whether the specified area can be matched
     """
     area: ScreenArea = ctx.screen_loader.get_area(screen_name, area_name)
     return find_area_in_screen_binary(ctx, screen, area, binary_threshold, crop_first)
@@ -87,16 +87,17 @@ def find_area_in_screen_binary(
     crop_first: bool = True,
 ) -> FindAreaResultEnum:
     """
-    使用二值化图像在截图中查找区域
+    Find area in screenshot using binary image
+
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        area: 区域
-        binary_threshold: 二值化阈值，默认为127
-        crop_first: 在传入区域时 是否先裁剪再进行识别
+        ctx: context
+        screen: game screenshot
+        area: area
+        binary_threshold: binary threshold, default 127
+        crop_first: whether to crop first before recognition when passing area
 
     Returns:
-        FindAreaResultEnum: 是否可以匹配到指定区域
+        FindAreaResultEnum: whether the specified area can be matched
     """
     if area is None:
         return FindAreaResultEnum.AREA_NO_CONFIG
@@ -114,7 +115,7 @@ def find_area_in_screen_binary(
         )
 
         for ocr_result in ocr_result_list:
-            if str_utils.find_by_lcs(gt(area.text, 'game'), ocr_result.data, percent=area.lcs_percent):
+            if str_utils.find_by_lcs(ocr_text(area.text), ocr_result.data, percent=area.lcs_percent):
                 find = True
                 break
     elif area.is_template_area:
@@ -142,16 +143,14 @@ def find_area_in_screen(
     crop_first: bool = True,
 ) -> FindAreaResultEnum:
     """
-    游戏截图中 是否能找到对应的区域
-
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        area: 区域
-        crop_first: 在传入区域时 是否先裁剪再进行文本识别
+        ctx: 
+        screen: 
+        area: 
+        crop_first:  
 
     Returns:
-        bool: 是否可以匹配到指定区域
+        bool:
     """
     if area is None:
         return FindAreaResultEnum.AREA_NO_CONFIG
@@ -166,7 +165,7 @@ def find_area_in_screen(
         )
 
         for ocr_result in ocr_result_list:
-            if str_utils.find_by_lcs(gt(area.text, 'game'), ocr_result.data, percent=area.lcs_percent):
+            if str_utils.find_by_lcs(ocr_text(area.text), ocr_result.data, percent=area.lcs_percent):
                 find = True
                 break
     elif area.is_template_area:
@@ -186,16 +185,16 @@ def find_template_coord_in_area(
     area_name: str,
 ) -> MatchResult | None:
     """
-    在指定区域内进行模板匹配，返回匹配到的绝对坐标
+    Perform template matching in the specified area, return absolute coordinates of match
 
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        screen_name: 画面名称
-        area_name: 区域名称
+        ctx: context
+        screen: game screenshot
+        screen_name: screen name
+        area_name: area name
 
     Returns:
-        MatchResult | None: 匹配结果（包含绝对坐标），如果未匹配到则返回 None
+        MatchResult | None: match result (including absolute coordinates), or None if not matched
     """
     area: ScreenArea = ctx.screen_loader.get_area(screen_name, area_name)
     if area is None or not area.is_template_area:
@@ -235,18 +234,16 @@ def find_and_click_area(
     center_x: bool = False,
 ) -> OcrClickResultEnum:
     """
-    在一个区域匹配成功后进行点击
-
     Args:
-        ctx: 运行上下文
-        screen: 游戏截图
-        screen_name: 画面名称
-        area_name: 区域名称
-        crop_first: 在传入区域时 是否先裁剪再进行文本识别
-        center_x: 模板区域点击时是否固定使用游戏中心点的 x 坐标
+        ctx: 
+        screen: 
+        screen_name: 
+        area_name: 
+        crop_first:  
+        center_x:  x 
 
     Returns:
-        OcrClickResultEnum: 点击结果
+        OcrClickResultEnum:
     """
     area: ScreenArea = ctx.screen_loader.get_area(screen_name, area_name)
     if area is None:
@@ -260,7 +257,7 @@ def find_and_click_area(
         )
 
         for ocr_result in ocr_result_list:
-            if str_utils.find_by_lcs(gt(area.text, 'game'), ocr_result.data, percent=area.lcs_percent):
+            if str_utils.find_by_lcs(ocr_text(area.text), ocr_result.data, percent=area.lcs_percent):
                 if ctx.controller.click(ocr_result.center, pc_alt=area.pc_alt, gamepad_key=area.gamepad_key):
                     return OcrClickResultEnum.OCR_CLICK_SUCCESS
                 else:
@@ -295,14 +292,14 @@ def scroll_area(
     end_ratio: float = 0.1,
 ) -> None:
     """
-    在指定区域内滚动屏幕
+    Scroll screen within specified area
 
     Args:
-        ctx: 运行上下文
-        area: 区域
-        direction: 滚动方向，'down' 表示往下滚（从下往上滑），'up' 表示往上滚（从上往下滑）
-        start_ratio: 起始位置比例（距顶部的比例）。默认0.9，即区域底部10%处
-        end_ratio: 结束位置比例（距顶部的比例）。默认0.1，即区域顶部10%处
+        ctx: context
+        area: area
+        direction: scroll direction, 'down' means scroll down (swipe from bottom to top), 'up' means scroll up (swipe from top to bottom)
+        start_ratio: start position ratio (from top). Default 0.9, i.e., 10% from the bottom of the area
+        end_ratio: end position ratio (from top). Default 0.1, i.e., 10% from the top of the area
     """
     rect = area.rect
     height = rect.height
@@ -339,16 +336,14 @@ def get_match_screen_name(
     crop_first: bool = True,
 ) -> str | None:
     """
-    根据游戏截图 匹配一个最合适的画面
-
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        screen_name_list: 画面列表 传入时 只判断这里的画面
-        crop_first: 在传入区域时 是否先裁剪再进行文本识别
+        ctx: 
+        screen: 
+        screen_name_list:   
+        crop_first:  
 
     Returns:
-        str | None: 画面名称
+        str | None:
     """
     if screen_name_list is not None:
         for screen_info in ctx.screen_loader.screen_info_list:
@@ -372,14 +367,13 @@ def get_match_screen_name_from_last(
     crop_first: bool = True,
 ) -> str | None:
     """
-    根据游戏截图 从上次记录的画面开始 匹配一个最合适的画面
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        crop_first: 在传入区域时 是否先裁剪再进行文本识别
+        ctx: 
+        screen: 
+        crop_first:  
 
     Returns:
-        str | None: 画面名称
+        str | None:
     """
     active_names = ctx.screen_loader.active_screen_names  # set or None
 
@@ -440,17 +434,15 @@ def is_target_screen(
     crop_first: bool = True,
 ) -> bool:
     """
-    根据游戏截图 判断是否目标画面
-
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        screen_name: 目标画面名称
-        screen_info: 目标画面信息 传入时优先使用
-        crop_first: 在传入区域时 是否先裁剪再进行文本识别
+        ctx: 
+        screen: 
+        screen_name: 
+        screen_info:  
+        crop_first:  
 
     Returns:
-        bool: 是否目标画面
+        bool:
     """
     if screen_info is None:
         if screen_name is None:
@@ -483,19 +475,17 @@ def find_by_ocr(
     crop_first: bool = True,
 ) -> bool:
     """
-    判断画面中是否有目标文本
-
     Args:
-        ctx: 上下文
-        screen: 游戏截图
-        target_cn: 目标中文文本
-        area: 指定区域
-        lcs_percent: 文本匹配阈值
-        color_range: 区域筛选的颜色范围
-        crop_first: 在传入区域时 是否先裁剪再进行文本识别
+        ctx: 
+        screen: 
+        target_cn: 
+        area: 
+        lcs_percent: 
+        color_range: 
+        crop_first:  
 
     Returns:
-        bool: 是否有目标文本
+        bool:
     """
     if lcs_percent is None:
         lcs_percent = area.lcs_percent
@@ -511,7 +501,7 @@ def find_by_ocr(
 
     to_click: Point | None = None
     for ocr_result in ocr_result_list:
-        if str_utils.find_by_lcs(gt(target_cn, 'game'), ocr_result.data, percent=lcs_percent):
+        if str_utils.find_by_lcs(ocr_text(target_cn), ocr_result.data, percent=lcs_percent):
             to_click = ocr_result.center
             break
 

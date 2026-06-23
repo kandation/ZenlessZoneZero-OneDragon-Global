@@ -41,8 +41,6 @@ class CombatSimulation(ZOperation):
 
     def __init__(self, ctx: ZContext, plan: ChargePlanItem):
         """
-        使用快捷手册传送后
-        用这个进行挑战
         :param ctx:
         """
         ZOperation.__init__(
@@ -86,8 +84,7 @@ class CombatSimulation(ZOperation):
 
     def is_in_category_screen(self, screen) -> bool:
         """
-        是否在选择类别的画面
-        :param screen: 游戏画面
+        :param screen: 
         :return:
         """
         ocr_result_map = self.ctx.ocr.run_ocr(screen)
@@ -363,7 +360,6 @@ def __debug_coffee():
 
 def __debug_charge():
     """
-    测试电量识别
     @return:
     """
     ctx = ZContext()

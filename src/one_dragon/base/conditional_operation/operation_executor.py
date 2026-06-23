@@ -20,7 +20,7 @@ class OperationExecutor:
         trigger_time: float,
     ):
         """
-        指令执行器 用于管理如何执行/终止一串指令
+        Instruction executor: manages how to execute/terminate a series of instructions.
         """
         self.op_list: list[AtomicOp] = op_list
         self.trigger_time: float = trigger_time  # See code.
@@ -32,7 +32,7 @@ class OperationExecutor:
 
     def run_async(self) -> Future:
         """
-        异步执行
+        Execute asynchronously.
         :return:
         """
         self.running = True
@@ -42,8 +42,8 @@ class OperationExecutor:
 
     def _run(self) -> bool:
         """
-        执行
-        :return: 是否完成所有指令了
+        Execute.
+        :return: whether all instructions are completed
         """
         for idx in range(len(self.op_list)):
             with self._op_lock:
@@ -81,8 +81,8 @@ class OperationExecutor:
 
     def stop(self) -> bool:
         """
-        停止运行
-        :return: 停止前是否已经完成所有指令了
+        Stop execution.
+        :return: whether all instructions are completed before stopping
         """
         with self._op_lock:
             if not self.running:
@@ -103,6 +103,6 @@ class OperationExecutor:
     @staticmethod
     def after_app_shutdown() -> None:
         """
-        整个脚本运行结束后的清理
+        Cleanup after the entire script finishes running
         """
         _od_op_task_executor.shutdown(wait=False, cancel_futures=True)

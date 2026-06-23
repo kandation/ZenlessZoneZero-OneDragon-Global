@@ -21,16 +21,15 @@ from one_dragon.utils import os_utils, yaml_utils
 
 class CvService:
     """
-    一个纯净的、无UI依赖的CV流水线服务
-    负责流水线的加载、保存、执行等核心功能
+    A pure, UI-independent CV pipeline service.
+    Responsible for core functionality such as loading, saving, and executing pipelines.
     """
     PIPELINE_DIR: str = os_utils.get_path_under_work_dir('assets', 'image_analysis_pipelines')
     TEMPLATE_DIR: str = os_utils.get_path_under_work_dir('assets', 'image_analysis_templates')
 
     def __init__(self, od_ctx: OneDragonContext):
         """
-        服务初始化
-        :param od_ctx: 总上下文
+        :param od_ctx:
         """
         self.od_ctx: OneDragonContext = od_ctx
         self.ocr = od_ctx.ocr
@@ -68,13 +67,13 @@ class CvService:
 
     def run_pipeline(self, pipeline_name: str, image: np.ndarray, debug_mode: bool = False, start_time: float | None = None, timeout: float | None = None) -> CvPipelineContext:
         """
-        加载并运行指定的流水线
-        :param pipeline_name: 流水线名称
-        :param image: RGB图像
-        :param debug_mode: 是否为调试模式
-        :param start_time: 流水线开始执行的时间
-        :param timeout: 允许的执行时间（秒），None表示无限制
-        :return: 包含所有结果的上下文
+        Load and run the specified pipeline.
+        :param pipeline_name: Name of the pipeline
+        :param image: RGB image
+        :param debug_mode: Whether debug mode is enabled
+        :param start_time: Time when pipeline execution started
+        :param timeout: Allowed execution time in seconds, None for no limit
+        :return: Context containing all results
         """
         pipeline = self.load_pipeline(pipeline_name)
         if pipeline is None:
@@ -183,7 +182,7 @@ class CvService:
 
     def get_pipeline_names(self) -> List[str]:
         """
-        获取所有已保存流水线的名称
+        Get names of all saved pipelines
         """
         names = []
         for file_name in os.listdir(self.PIPELINE_DIR):
@@ -193,9 +192,8 @@ class CvService:
 
     def save_pipeline(self, name: str, pipeline: CvPipeline) -> bool:
         """
-        将流水线保存到文件
-        :param name: 流水线名称
-        :param pipeline: 流水线实例
+        :param name: 
+        :param pipeline:
         """
         if not name:
             return False
@@ -210,8 +208,7 @@ class CvService:
 
     def load_pipeline(self, name: str) -> CvPipeline | None:
         """
-        从文件加载流水线
-        :param name: 流水线名称
+        :param name:
         """
         file_path = os.path.join(self.PIPELINE_DIR, f"{name}.yml")
         if not os.path.exists(file_path):
@@ -239,8 +236,7 @@ class CvService:
 
     def delete_pipeline(self, name: str):
         """
-        删除一个流水线文件
-        :param name: 流水线名称
+        :param name:
         """
         file_path = os.path.join(self.PIPELINE_DIR, f"{name}.yml")
         if os.path.exists(file_path):
@@ -248,9 +244,8 @@ class CvService:
 
     def rename_pipeline(self, old_name: str, new_name: str):
         """
-        重命名流水线
-        :param old_name: 旧名称
-        :param new_name: 新名称
+        :param old_name: 
+        :param new_name:
         """
         if not old_name or not new_name or old_name == new_name:
             return
@@ -263,7 +258,7 @@ class CvService:
 
     def get_template_names(self) -> List[str]:
         """
-        获取所有模板轮廓的名称
+        Get names of all template contours
         """
         names = []
         for file_name in os.listdir(self.TEMPLATE_DIR):
@@ -273,7 +268,7 @@ class CvService:
 
     def save_template_contour(self, template_name: str, contour: np.ndarray) -> bool:
         """
-        保存轮廓为模板
+        Save contour as template
         """
         if not template_name:
             return False
@@ -286,8 +281,7 @@ class CvService:
 
     def load_template_contour(self, template_name: str) -> np.ndarray:
         """
-        加载模板轮廓
-        :param template_name: 模板名称
+        :param template_name: 
         :return:
         """
         file_path = os.path.join(self.TEMPLATE_DIR, f"{template_name}.npy")
@@ -300,7 +294,7 @@ class CvService:
 
     def delete_template_contour(self, template_name: str):
         """
-        删除一个模板轮廓
+        Delete a template contour
         """
         file_path = os.path.join(self.TEMPLATE_DIR, f"{template_name}.npy")
         if os.path.exists(file_path):
@@ -308,7 +302,7 @@ class CvService:
 
     def rename_template_contour(self, old_name: str, new_name: str):
         """
-        重命名模板轮廓
+        Rename a template contour
         """
         if not old_name or not new_name or old_name == new_name:
             return

@@ -29,17 +29,16 @@ if TYPE_CHECKING:
 
 
 class FluentTagLabel(QFrame):
-    """Fluent 风格标签控件，显示选中的项，带关闭按钮"""
+    """Fluent-style tag widget, displaying selected items with close buttons"""
 
     close_clicked = Signal(object)  # ， value
 
     def __init__(self, text: str, value: object, parent: QWidget | None = None) -> None:
-        """初始化标签
-
+        """
         Args:
-            text: 标签显示的文本
-            value: 标签对应的值
-            parent: 父组件
+            text: 
+            value: 
+            parent:
         """
         super().__init__(parent)
         self._text = text
@@ -49,7 +48,7 @@ class FluentTagLabel(QFrame):
         self._apply_theme()
 
     def _setup_ui(self) -> None:
-        """设置UI"""
+        """UI"""
         self.setFrameStyle(QFrame.Shape.NoFrame)
         self.setObjectName("fluentTag")
 
@@ -82,21 +81,22 @@ class FluentTagLabel(QFrame):
         )  # See code.
 
     def _apply_theme(self) -> None:
-        """应用主题样式"""
+        """Apply theme style"""
         # qss ，
         OdQtStyleSheet.MULTI_SELECTION_COMBO_BOX.apply(self)
 
     def get_text_width(self) -> int:
-        """获取标签文本的实际宽度（使用 QFontMetrics 精确计算）
+        """
+        Get the actual width of the label text (precisely calculated using QFontMetrics)
 
-        注意：
-        1. 不使用 sizeHint() 的原因是，标签刚创建时样式表可能未完全应用，
-           sizeHint() 会基于默认字体计算，导致宽度不准确。
-        2. 使用实际的 BodyLabel 控件的字体进行计算，确保与渲染使用相同的字体，
-           避免硬编码字体导致的宽度偏差。
+        Note:
+        1. sizeHint() is not used because the stylesheet may not be fully applied when the label is first created,
+           and sizeHint() calculates based on the default font, leading to inaccurate width.
+        2. Uses the actual font of the BodyLabel widget for calculation, ensuring consistency with the rendering font,
+           avoiding width deviations caused by hardcoded fonts.
 
         Returns:
-            标签的总宽度（像素），包括边距、文本、间距和关闭按钮
+            Total width of the label (pixels), including margins, text, spacing, and close button
         """
         # （）
         # ，
@@ -113,19 +113,20 @@ class FluentTagLabel(QFrame):
 
 
 class FluentDropdownButton(QFrame):
-    """Fluent 风格下拉按钮，内部显示标签（自动换行）"""
+    """Fluent-style dropdown button, displaying tags inside (automatic wrapping)"""
 
     clicked = Signal()  # See code.
 
     def __init__(
         self, placeholder_text: str = "请选择...", max_width: int = None, parent=None
     ) -> None:
-        """初始化下拉按钮
+        """
+        Initialize the dropdown button
 
         Args:
-            placeholder_text: 占位符文本
-            max_width: 最大宽度限制，None 表示不限制
-            parent: 父组件
+            placeholder_text: placeholder text
+            max_width: maximum width limit, None means no limit
+            parent: parent widget
         """
         super().__init__(parent)
         self._placeholder_text = placeholder_text
@@ -135,7 +136,7 @@ class FluentDropdownButton(QFrame):
         self._apply_theme()
 
     def _setup_ui(self) -> None:
-        """设置UI"""
+        """UI"""
         self.setFrameStyle(QFrame.Shape.NoFrame)
         self.setObjectName("fluentDropdown")
         self.setMinimumHeight(32)  # Fluent
@@ -180,19 +181,20 @@ class FluentDropdownButton(QFrame):
         main_layout.addWidget(self._arrow_label)  # See code.
 
     def _apply_theme(self) -> None:
-        """应用主题样式"""
+        """Apply theme style"""
         # qss ，
         OdQtStyleSheet.MULTI_SELECTION_COMBO_BOX.apply(self)
 
     def _update_grid_layout(self):
-        """使用 FlowLayout 更新标签布局，并动态调整父组件宽度
+        """
+        Update the tag layout using FlowLayout and dynamically adjust the parent widget width
 
-        核心逻辑：
-        1. 通过父组件的公共接口计算并设置合适的宽度
-        2. 清除 FlowLayout 中的所有现有元素
-        3. 将所有标签添加到 FlowLayout
+        Core logic:
+        1. Calculate and set the appropriate width through the parent widget's public interface
+        2. Clear all existing elements in the FlowLayout
+        3. Add all tags to the FlowLayout
 
-        这样可以避免标签提前换行的问题，同时遵循封装原则。
+        This avoids the issue of tags wrapping prematurely while adhering to the encapsulation principle.
         """
         if not self._tags:
             return
@@ -216,15 +218,14 @@ class FluentDropdownButton(QFrame):
             self._flow_layout.addWidget(tag)
 
     def mousePressEvent(self, event):
-        """鼠标点击事件"""
+        """Mouse press event"""
         self.clicked.emit()
         super().mousePressEvent(event)
 
     def update_tags(self, tags: list[QWidget]) -> None:
-        """更新显示的标签
-
+        """
         Args:
-            tags: FluentTagLabel 对象列表
+            tags: FluentTagLabel
         """
         # FluentTagLabel
         self._tags = [tag for tag in tags if isinstance(tag, FluentTagLabel)]
@@ -246,30 +247,30 @@ class FluentDropdownButton(QFrame):
 
 
 class MultiSelectionComboBox(QWidget, AdapterInitMixin):
-    """支持多选的下拉框组件，集成 qfluentwidgets 主题系统
+    """
+    Multi-selection dropdown component, integrated with qfluentwidgets theme system
 
-    样式文件：
-        - 暗色主题：src/one_dragon_qt/_rc/qss/dark/multi_selection_combo_box.qss
-        - 亮色主题：src/one_dragon_qt/_rc/qss/light/multi_selection_combo_box.qss
+    Style files:
+        - Dark theme: src/one_dragon_qt/_rc/qss/dark/multi_selection_combo_box.qss
+        - Light theme: src/one_dragon_qt/_rc/qss/light/multi_selection_combo_box.qss
 
-    宽度设置与标签显示策略：
+    Width settings and tag display strategy:
 
-    宽度设置与标签显示策略：
-    1. fixed_width 模式：固定宽度，标签在固定宽度内自动换行
-       - 适用场景：需要精确控制组件宽度的场合
-       - 示例：fixed_width=400，组件始终保持 400px 宽度，标签多时自动换行
+    1. fixed_width mode: fixed width, tags wrap automatically within the fixed width
+       - Applicable scenarios: when precise control of component width is needed
+       - Example: fixed_width=400, component always maintains 400px width, tags wrap automatically when many
 
-    2. max_width + min_width 模式：动态宽度，从最小宽度扩展到最大宽度
-       - 适用场景：SettingCard 等需要自适应的场景
-       - 初始显示 min_width（如 200px）
-       - 添加标签后，宽度自动增加以容纳更多标签
-       - 达到 max_width 后，开始换行
-       - 示例：min_width=200, max_width=400，宽度从 200px 逐步增加到 400px，超过后换行
+    2. max_width + min_width mode: dynamic width, expands from minimum to maximum width
+       - Applicable scenarios: when adaptive behavior is needed (e.g., SettingCard)
+       - Initially displays min_width (e.g., 200px)
+       - After adding tags, width automatically increases to accommodate more tags
+       - When max_width is reached, tags start wrapping
+       - Example: min_width=200, max_width=400, width gradually increases from 200px to 400px, then wraps
 
-    3. 只有 min_width（无 max_width）：宽度无限制扩展
-       - 适用场景：基础组件，需要自由扩展
-       - 从 min_width 开始，宽度随标签数量无限增长
-       - 示例：min_width=200, max_width=None，宽度从 200px 开始无限增加
+    3. Only min_width (no max_width): unlimited width expansion
+       - Applicable scenarios: basic components, free expansion required
+       - Starts from min_width, width grows indefinitely with number of tags
+       - Example: min_width=200, max_width=None, width increases infinitely from 200px
     """
 
     selection_changed = Signal(list)  # ，
@@ -281,13 +282,14 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
         fixed_width: int | None = None,
         min_width: int | None = None,
     ) -> None:
-        """初始化多选下拉框
+        """
+        Initialize the multi-selection dropdown
 
         Args:
-            parent: 父组件
-            max_width: FlowLayout 的最大宽度限制，None 表示不限制宽度，可自由扩展
-            fixed_width: 固定宽度，如果设置则忽略 max_width，默认为 None
-            min_width: 最小宽度，默认为 None（使用 fixed_width 的默认值 200）
+            parent: parent widget
+            max_width: maximum width limit for FlowLayout, None means unlimited width (free expansion)
+            fixed_width: fixed width, if set, max_width is ignored; default is None
+            min_width: minimum width, default is None (uses the default value of fixed_width, 200)
         """
         QWidget.__init__(self, parent)
         AdapterInitMixin.__init__(self)
@@ -310,7 +312,7 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
         self._apply_theme()
 
     def _setup_ui(self) -> None:
-        """设置UI"""
+        """UI"""
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
 
@@ -337,58 +339,58 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
             )
 
     def _apply_theme(self) -> None:
-        """应用主题样式"""
+        """Apply theme style"""
         # qss
         OdQtStyleSheet.MULTI_SELECTION_COMBO_BOX.apply(self)
 
     def add_item(self, item: ConfigItem) -> None:
-        """添加一个选项
-
+        """
         Args:
-            item: ConfigItem 对象
+            item: ConfigItem
         """
         if item not in self._items:
             self._items.append(item)
 
     def add_items(self, items: list[ConfigItem]) -> None:
-        """批量添加选项
-
+        """
         Args:
-            items: ConfigItem 对象列表
+            items: ConfigItem
         """
         for item in items:
             if item not in self._items:
                 self._items.append(item)
 
     def set_items(self, items: list[ConfigItem]) -> None:
-        """设置选项列表（会清空现有选项）
+        """
+        Set the item list (will clear existing items)
 
         Args:
-            items: ConfigItem 对象列表
+            items: list of ConfigItem objects
         """
         self.clear_items()
         self.add_items(items)
 
     def clear_items(self) -> None:
-        """清空所有选项"""
+        """Clear all items"""
         self._items.clear()
         self.clear_selection()
 
     def clear_selection(self) -> None:
-        """清空选中"""
+        """Clear selection"""
         self._selected_items.clear()
         self._update_tags()
 
     def get_selected_items(self) -> list[ConfigItem]:
-        """获取当前选中的 ConfigItem 对象列表"""
+        """ConfigItem"""
         return self._selected_items.copy()
 
     def set_value(self, value: list, emit_signal: bool = True) -> None:
-        """设置选中的值
+        """
+        Set selected values
 
         Args:
-            value: 选中的值列表（可以是显示文本列表或实际值列表，通过 ConfigItem.value 匹配）
-            emit_signal: 是否发射信号
+            value: List of selected values (can be display text list or actual value list, matched via ConfigItem.value)
+            emit_signal: Whether to emit signal
         """
         if not emit_signal:
             self.blockSignals(True)
@@ -408,57 +410,60 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
             self.blockSignals(False)
 
     def get_value(self) -> list:
-        """获取选中的值列表（实际值，不是显示文本）
+        """
+        Get selected value list (actual values, not display text)
 
         Returns:
-            选中的实际值列表
+            List of selected actual values
         """
         return [item.value for item in self._selected_items]
 
     def init_with_value(self, target_value: list[Any] | None = None) -> None:
-        """根据目标值初始化，不抛出事件
+        """
+        Initialize with target value, without emitting events
 
         Args:
-            target_value: 目标值列表
+            target_value: List of target values
         """
         self.set_value(target_value, emit_signal=False)
 
     def set_placeholder_text(self, text: str) -> None:
-        """设置占位符文本"""
+        """Set placeholder text"""
         self._placeholder_text = text
         self._dropdown_btn._placeholder_label.setText(text)
         if not self._selected_items:
             self._dropdown_btn._placeholder_label.show()
 
     def setMinimumWidth(self, min_width: int) -> None:
-        """设置最小宽度"""
+        """Set minimum width"""
         super().setMinimumWidth(min_width)
         self._dropdown_btn.setMinimumWidth(min_width)
 
     def setMaximumWidth(self, max_width: int) -> None:
-        """设置最大宽度"""
+        """Set maximum width"""
         super().setMaximumWidth(max_width)
         self._dropdown_btn.setMaximumWidth(max_width)
 
     def setDynamicWidth(self, width: int) -> None:
-        """动态设置宽度（同时设置最小和最大宽度）"""
+        """Dynamically set width (set both minimum and maximum width)"""
         self.setMinimumWidth(width)
         self.setMaximumWidth(width)
 
     def setFixedWidth(self, width: int) -> None:
-        """设置固定宽度"""
+        """Set fixed width"""
         super().setFixedWidth(width)
         self._dropdown_btn.setFixedWidth(width)
         self._dropdown_btn._update_grid_layout()
 
     def calculate_and_set_width_for_tags(self, tags: list) -> None:
-        """根据标签列表计算并设置合适的宽度
+        """
+        Calculate and set appropriate width based on tag list
 
-        该方法封装了宽度计算逻辑，避免子组件直接访问父组件的私有属性。
-        仅在动态宽度模式下（非 fixed_width 模式）调整宽度。
+        This method encapsulates the width calculation logic to prevent child components from directly accessing the parent component's private properties.
+        Width is adjusted only in dynamic width mode (non-fixed_width mode).
 
         Args:
-            tags: FluentTagLabel 对象列表
+            tags: List of FluentTagLabel objects
         """
         # ，
         if self._fixed_width is not None:
@@ -495,7 +500,7 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
         self.setMinimumWidth(int(needed_width))
 
     def _toggle_dropdown_menu(self) -> None:
-        """切换下拉菜单显示/隐藏"""
+        """/"""
         # ，
         if self._menu is not None and self._menu.isVisible():
             self._menu.close()
@@ -504,7 +509,7 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
             self._show_dropdown_menu()
 
     def _show_dropdown_menu(self) -> None:
-        """显示下拉菜单"""
+        """Show dropdown menu"""
         # CheckableMenu，，
         self._menu = CheckableMenu(parent=self)
 
@@ -526,11 +531,10 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
         )
 
     def _on_item_triggered(self, item: ConfigItem, checked: bool) -> None:
-        """当菜单项被点击时处理选中状态
-
+        """
         Args:
-            item: 被点击的 ConfigItem 对象
-            checked: 是否选中
+            item:  ConfigItem 
+            checked:
         """
         if checked:
             if item not in self._selected_items:
@@ -549,10 +553,9 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
             self.adapter.set_value(self.get_value())
 
     def _on_tag_close_clicked(self, value: object) -> None:
-        """当标签关闭按钮被点击时移除对应项
-
+        """
         Args:
-            value: 被关闭标签的 value 值
+            value:  value
         """
         # value  ConfigItem
         for item in self._selected_items:
@@ -569,10 +572,11 @@ class MultiSelectionComboBox(QWidget, AdapterInitMixin):
                 break
 
     def _update_tags(self) -> None:
-        """更新标签显示
+        """
+        Update tag display
 
-        根据 _selected_items 创建 FluentTagLabel，并更新到 dropdown_btn 中。
-        这个方法会在选中状态改变时被调用。
+        Create FluentTagLabel based on _selected_items and update it into dropdown_btn.
+        This method is called when the selection state changes.
         """
         tags = []
         for item in self._selected_items:

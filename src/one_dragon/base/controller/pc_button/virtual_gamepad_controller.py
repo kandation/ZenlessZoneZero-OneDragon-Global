@@ -1,7 +1,8 @@
-"""虚拟手柄控制器基类 —— Xbox / DS4 的公共逻辑。
+"""
+Base class for virtual gamepad controllers — shared logic for Xbox / DS4.
 
-子类只需提供 ``pad`` 实例并调用 ``_register_*`` 系列方法注册按键，
-基类自动构建 ``tap / press / release`` 的字符串分发。
+Subclasses only need to provide a ``pad`` instance and call ``_register_*`` methods to register buttons;
+the base class automatically builds the string dispatch for ``tap / press / release``.
 """
 
 import time
@@ -11,11 +12,12 @@ from one_dragon.base.controller.pc_button.pc_button_controller import PcButtonCo
 
 
 class VirtualGamepadController(PcButtonController):
-    """数据驱动的虚拟手柄控制器。
+    """
+    Data-driven virtual gamepad controller.
 
-    内部维护 ``_key_bindings: dict[str, tuple[activate, deactivate]]``，
-    ``activate()`` 将手柄状态设为"按下"，``deactivate()`` 将其重置。
-    ``pad.update()`` 由基类统一调用。
+    Internally maintains ``_key_bindings: dict[str, tuple[activate, deactivate]]``,
+    where ``activate()`` sets the gamepad state to "pressed" and ``deactivate()`` resets it.
+    ``pad.update()`` is called uniformly by the base class.
     """
 
     def __init__(self) -> None:
@@ -24,14 +26,14 @@ class VirtualGamepadController(PcButtonController):
         self._key_bindings: dict[str, tuple[Callable[[], None], Callable[[], None]]] = {}
 
     def _register_button(self, key: str, btn_const: int) -> None:
-        """注册普通按钮（press_button / release_button）。"""
+        """Register a regular button (press_button / release_button)."""
         self._key_bindings[key] = (
             lambda b=btn_const: self.pad.press_button(b),
             lambda b=btn_const: self.pad.release_button(b),
         )
 
     def _register_trigger(self, key: str, *, left: bool) -> None:
-        """注册扳机（left_trigger / right_trigger）。"""
+        """Register a trigger (left_trigger / right_trigger)."""
         trigger = 'left_trigger' if left else 'right_trigger'
         self._key_bindings[key] = (
             lambda t=trigger: getattr(self.pad, t)(value=255),
@@ -41,13 +43,14 @@ class VirtualGamepadController(PcButtonController):
     def _register_stick(
         self, key: str, *, stick: str, x: float, y: float
     ) -> None:
-        """注册摇杆方向。
+        """
+        Register a stick direction.
 
         Args:
-            key: 按键标识
-            stick: ``'left'`` 或 ``'right'``
-            x: 偏转 x
-            y: 偏转 y
+            key: Button identifier
+            stick: ``'left'`` or ``'right'``
+            x: Deflection x
+            y: Deflection y
         """
         fn_name = f'{stick}_joystick_float'
         self._key_bindings[key] = (
@@ -63,7 +66,7 @@ class VirtualGamepadController(PcButtonController):
         press: bool,
         press_time: float | None,
     ) -> None:
-        """执行按键动作，统一处理按下时长和释放逻辑。"""
+        """Execute a button action, uniformly handling press duration and release logic."""
         activate()
         self.pad.update()
 

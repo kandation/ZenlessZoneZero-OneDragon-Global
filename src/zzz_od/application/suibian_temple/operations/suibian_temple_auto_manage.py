@@ -11,12 +11,12 @@ class SuibianTempleAutoManage(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        随便观 - 自动托管
+        Suibian Temple - Auto Manage
 
-        需要在随便观主界面 或者 打开了自动托管界面时候调用，完成后返回随便观主界面
+        Must be called from Suibian Temple main interface or with auto manage interface open, returns to Suibian Temple main interface after completion
 
         Args:
-            ctx: 上下文
+            ctx: context
         """
         ZOperation.__init__(self, ctx,
                             op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_2D8662F77A, "game")}')

@@ -23,13 +23,13 @@ _target_context_executor = ThreadPoolExecutor(thread_name_prefix='od_target_cont
 
 class AutoBattleTargetContext:
     """
-    一个由数据驱动的、通用的目标状态上下文。
-    它加载一个检测任务列表，并根据每个任务的定义来自动调度、执行和更新状态。
+    A data-driven, generic target state context.
+    It loads a list of detection tasks and automatically schedules, executes, and updates states based on each task's definition.
     """
 
     def __init__(self, ctx: ZContext):
         """
-        构造函数
+        Constructor
         """
         self.ctx: ZContext = ctx
         self.checker: TargetStateChecker = TargetStateChecker(ctx)
@@ -48,7 +48,7 @@ class AutoBattleTargetContext:
             auto_op: AutoBattleOperator,
     ) -> None:
         """
-        加载自动战斗操作器时的动作
+        Action when loading the auto-battle operator
         """
         self._apply_config_intervals(
             auto_op.target_lock_interval,
@@ -57,7 +57,7 @@ class AutoBattleTargetContext:
 
     def _apply_config_intervals(self, target_lock_interval: float, abnormal_status_interval: float):
         """
-        使用战斗配置文件中的值，覆盖任务的默认间隔
+        Use values from the battle config file to override the task's default interval
         """
         for task in self.tasks:
             if task.task_id == 'lock_on' and target_lock_interval > 0:
@@ -76,8 +76,8 @@ class AutoBattleTargetContext:
 
     def run_all_checks(self, screen: MatLike, screenshot_time: float):
         """
-        遍历所有检测任务，并执行到期的任务。
-        这是模块的主入口，由外部的统一战斗循环在每一帧调用。
+        Iterate through all detection tasks and execute tasks that are due.
+        This is the main entry point of the module, called by the external unified battle loop every frame.
         """
         if not self._check_lock.acquire(blocking=False):
             return
@@ -122,7 +122,7 @@ class AutoBattleTargetContext:
                         screenshot_time: float,
                         task: DetectionTask):
         """
-        处理同步或异步任务的结果，包括状态转换和动态间隔调整
+        Handle results of synchronous or asynchronous tasks, including state transitions and dynamic interval adjustment
         """
         if not results:
             return
@@ -161,6 +161,6 @@ class AutoBattleTargetContext:
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        Operations after app shutdown: close all possible resource operations
         """
         _target_context_executor.shutdown(wait=False, cancel_futures=True)

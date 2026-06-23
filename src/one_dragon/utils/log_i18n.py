@@ -31,23 +31,34 @@ def resolve_log_template(msgid: str, lang: str | None = None) -> str:
     return msgid
 
 
-def log_nt(msgid: str, /, **params: Any) -> tuple[str, dict[str, Any]]:
-    """Return ``(template, mapping)`` for ``logger.info(msg, mapping)``.
+def log_nt(msgid: str, /, **params: Any) -> tuple[Any, ...]:
+    """Return args for ``logger.info(*log_nt(...))``.
 
     Named placeholders let each locale reorder words freely::
 
         # en: "Agent %(agent)s failed at %(node)s"
         # th: "ตัวละคร %(agent)s ล้มเหลวที่ %(node)s"
+
+    When there are no placeholders, returns ``(template,)`` only — do not pass an empty
+  ``{}`` to :mod:`logging` (that raises ``TypeError``).
     """
-    return resolve_log_template(msgid), dict(params)
+    template = resolve_log_template(msgid)
+    if not params:
+        return (template,)
+    return template, params
 
 
-def log_pt(msgid: str, /, *args: Any) -> tuple[str, tuple[Any, ...]]:
-    """Return ``(template, args)`` for positional ``%s`` / ``%d`` (fixed order).
+def log_pt(msgid: str, /, *args: Any) -> tuple[Any, ...]:
+    """Return args for ``%(p0)s``, ``%(p1)s``, … placeholders (positional call style).
 
-    Prefer :func:`log_nt` when word order may differ across languages.
+    Positional values are mapped to ``p0``, ``p1``, … for gettext reordering in ``.po``.
+    Prefer :func:`log_nt` when parameter names carry meaning.
     """
-    return resolve_log_template(msgid), args
+    template = resolve_log_template(msgid)
+    if not args:
+        return (template,)
+    mapping = {f'p{i}': value for i, value in enumerate(args)}
+    return template, mapping
 
 
 def format_log_message(msgid: str, /, **params: Any) -> str:

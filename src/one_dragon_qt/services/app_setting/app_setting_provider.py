@@ -5,28 +5,29 @@ from one_dragon.base.operation.application.application_const import DEFAULT_GROU
 
 
 class SettingType(Enum):
-    """设置界面显示方式。"""
+    """Display mode of the settings interface."""
 
     INTERFACE = "interface"  # See code.
     FLYOUT = "flyout"  # See code.
 
 
 class GroupIdMixin:
-    """为需要 group_id 的设置界面提供统一属性。"""
+    """Provides a unified property for settings interfaces that require group_id."""
 
     group_id: str = DEFAULT_GROUP_ID
 
 
 class AppSettingProvider(ABC):
-    """应用设置提供者基类。
+    """
+    Base class for application setting providers.
 
-    通过文件名约定 (*_app_setting.py) 被自动发现。
-    每个文件中应有且仅有一个 AppSettingProvider 子类。
+    Automatically discovered by file name convention (*_app_setting.py).
+    Each file should contain exactly one AppSettingProvider subclass.
 
-    子类需声明:
-        - ``app_id``: 必须匹配对应 app 的 APP_ID
-        - ``setting_type``: ``SettingType.INTERFACE`` 或 ``SettingType.FLYOUT``
-        - ``get_setting_cls()``: 惰性返回设置界面类
+    Subclasses must declare:
+        - ``app_id``: must match the APP_ID of the corresponding app
+        - ``setting_type``: ``SettingType.INTERFACE`` or ``SettingType.FLYOUT``
+        - ``get_setting_cls()``: lazily returns the settings interface class
     """
 
     app_id: str
@@ -35,9 +36,10 @@ class AppSettingProvider(ABC):
     @staticmethod
     @abstractmethod
     def get_setting_cls() -> type:
-        """返回设置界面类（懒加载导入）。
+        """
+        Returns the settings interface class (lazy import).
 
-        - setting_type == SettingType.INTERFACE: 返回 BaseInterface 子类
-        - setting_type == SettingType.FLYOUT: 返回 AppSettingFlyout 子类
+        - setting_type == SettingType.INTERFACE: returns a BaseInterface subclass
+        - setting_type == SettingType.FLYOUT: returns an AppSettingFlyout subclass
         """
         ...

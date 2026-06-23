@@ -16,16 +16,16 @@ if TYPE_CHECKING:
 
 class AppRunList(DraggableList):
     """
-    一条龙应用列表
+    Dragon application list
 
-    支持通过拖拽来调整应用执行顺序，并提供应用状态管理。
+Supports dragging to adjust application execution order and provides application status management.
 
-    Signals:
-        app_list_changed(list[ApplicationGroupConfigItem]): 应用列表顺序改变时触发
-        app_run_clicked(str): 运行某个应用时触发，参数为 app_id
-        app_switch_changed(str, bool): 应用开关状态改变时触发，参数为 app_id 和 状态
-        app_setting_clicked(str): 点击应用设置按钮时触发，参数为 app_id
-        app_notify_clicked(str): 点击应用通知设置按钮时触发，参数为 app_id
+Signals:
+    app_list_changed(list[ApplicationGroupConfigItem]): Triggered when the application list order changes
+    app_run_clicked(str): Triggered when running an application, parameter is app_id
+    app_switch_changed(str, bool): Triggered when the application switch status changes, parameters are app_id and status
+    app_setting_clicked(str): Triggered when clicking the application settings button, parameter is app_id
+    app_notify_clicked(str): Triggered when clicking the application notification settings button, parameter is app_id
     """
 
     # （）
@@ -45,13 +45,13 @@ class AppRunList(DraggableList):
 
     def __init__(self, ctx: OneDragonContext, parent=None, enable_opacity_effect: bool = True):
         """
-        初始化一条龙应用列表
+        Initialize dragon application list
 
-        Args:
-            ctx: 上下文对象
-            parent: 父组件
-            enable_opacity_effect: 是否启用拖拽透明度效果（默认 True）
-                在 MessageBoxBase 等对话框中建议设为 False，避免位置偏移
+Args:
+    ctx: context object
+    parent: parent widget
+    enable_opacity_effect: whether to enable drag opacity effect (default True)
+        Set to False in MessageBoxBase and other dialogs to avoid position offset
         """
         self.ctx: OneDragonContext = ctx
         self._enable_opacity_effect: bool = enable_opacity_effect
@@ -74,11 +74,9 @@ class AppRunList(DraggableList):
         instance_idx: int
     ) -> None:
         """
-        设置应用列表
-
         Args:
-            app_list: 应用配置列表
-            instance_idx: 实例索引
+            app_list: 
+            instance_idx:
         """
         # ，（）
         if len(self._app_cards) > 0 and len(self._app_cards) == len(app_list):
@@ -93,11 +91,11 @@ class AppRunList(DraggableList):
         instance_idx: int
     ) -> None:
         """
-        更新现有的卡片（当卡片数量一致时，只更新数据）
+        Update existing cards (when the number of cards is the same, only update data)
 
-        Args:
-            app_list: 应用配置列表
-            instance_idx: 实例索引
+Args:
+    app_list: application configuration list
+    instance_idx: instance index
         """
         for idx, app in enumerate(app_list):
             if idx < len(self._app_cards):
@@ -117,11 +115,9 @@ class AppRunList(DraggableList):
         instance_idx: int
     ) -> None:
         """
-        创建新的卡片列表
-
         Args:
-            app_list: 应用配置列表
-            instance_idx: 实例索引
+            app_list: 
+            instance_idx:
         """
         self._app_cards.clear()
         self.clear()
@@ -156,17 +152,15 @@ class AppRunList(DraggableList):
 
     def update_cards_display(self) -> None:
         """
-        更新所有卡片的显示状态（用于刷新运行状态）
+        Update the display status of all cards (for refreshing running status)
         """
         for card in self._app_cards:
             card.update_display()
 
     def _on_app_move_top(self, app_id: str) -> None:
         """
-        应用置顶处理
-
         Args:
-            app_id: 应用ID
+            app_id: ID
         """
         # See code.
         for idx, card in enumerate(self._app_cards):
@@ -194,10 +188,8 @@ class AppRunList(DraggableList):
 
     def _handle_order_changed(self, new_data_list: list) -> None:
         """
-        拖拽排序改变后的回调
-
         Args:
-            new_data_list: 新顺序的数据列表
+            new_data_list:
         """
         # _app_cards
         new_card_list: list[AppRunCard] = []

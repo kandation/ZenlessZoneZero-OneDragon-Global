@@ -24,7 +24,7 @@ class NotifyApp(ZApplication):
     @operation_node(Lng.OP_K_FD6D4C582B, is_start_node=True)
     def notify(self) -> OperationRoundResult:
         """
-        发送通知
+        Send notification
         :return:
         """
         self.exist_failure = False

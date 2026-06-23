@@ -25,7 +25,7 @@ class OneBot(PushChannel):
                 title=gt(Lng.UI_K_251B56D4DF),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入请求地址",
+                placeholder=gt('Enter request URL'),
                 required=True
             ),
             PushChannelConfigField(
@@ -33,21 +33,21 @@ class OneBot(PushChannel):
                 title=gt(Lng.UI_K_8E50F41DCB),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入目标 QQ 号"
+                placeholder=gt('Enter target QQ number')
             ),
             PushChannelConfigField(
                 var_suffix="GROUP",
                 title=gt(Lng.UI_K_68404FD864),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入目标群号"
+                placeholder=gt('Enter target group number')
             ),
             PushChannelConfigField(
                 var_suffix="TOKEN",
                 title="Token",
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 OneBot 的 Token"
+                placeholder=gt('Enter OneBot token')
             )
         ]
 
@@ -67,17 +67,17 @@ class OneBot(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 OneBot
+        Push message to OneBot
 
         Args:
-            config: 配置字典，包含 URL、USER、GROUP、TOKEN
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（可选）
-            proxy_url: 代理地址
+            config: Configuration dictionary, contains URL, USER, GROUP, TOKEN
+            title: Message title
+            content: Message content
+            image: Image data (optional)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         try:
             url = config.get('URL', '')
@@ -165,13 +165,13 @@ class OneBot(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 OneBot 配置
+        Validate OneBot configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation status and error message
         """
         url = config.get('URL', '')
         user_id = config.get('USER', '')
@@ -193,7 +193,7 @@ class OneBot(PushChannel):
     def _split_into_batches(
         self, nodes: list[dict], texts: list[str], has_images: list[bool]
     ) -> list[list[dict]]:
-        """按 payload 上限将节点列表拆分为多个批次"""
+        """Split the node list into multiple batches based on the payload limit"""
         batches: list[list[dict]] = []
         batch: list[dict] = []
         payload = 0
@@ -217,7 +217,7 @@ class OneBot(PushChannel):
         headers: dict[str, str],
         label: str,
     ) -> tuple[bool, str]:
-        """发送单批合并转发请求"""
+        """Send a forward request for a single batch"""
         try:
             resp = requests.post(url, data=json.dumps(data), headers=headers, timeout=30)
             resp.raise_for_status()
@@ -241,8 +241,8 @@ class OneBot(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        使用 OneBot 合并转发 API 推送合并消息。
-        当消息量超过 QQ 单次合并上限时自动分批发送。
+        Push merged message using OneBot merge forward API.
+        When the message volume exceeds QQ's single merge limit, automatically send in batches.
         """
         try:
             ok, msg = self.validate_config(config)

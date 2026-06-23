@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 # See code.
 class StateIndicatorColors:
-    """状态指示器颜色定义 - 支持亮暗主题"""
+    """State indicator color definitions - supports light and dark themes"""
     @staticmethod
     def get_theme_colors(is_dark_theme: bool = False):
         if is_dark_theme:
@@ -83,7 +83,7 @@ class BattleStateDisplay(QWidget):
         self.update_timer.timeout.connect(self._update_display)
 
     def get_state_trigger_color(self, state_name: str, trigger_time: float) -> QColor:
-        """按“最近5次触发”的相对次序取色：最新=最深；避免同一帧重复累计。"""
+        """Color selection based on the relative order of the last 5 triggers: newest = deepest; avoid duplicate accumulation in the same frame."""
         history = self.state_trigger_history.setdefault(state_name, [])
         # “”（）
         if not history or history[-1] != trigger_time:

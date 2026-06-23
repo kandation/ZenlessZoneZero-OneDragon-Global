@@ -12,8 +12,8 @@ class RunContext:
 
     def __init__(self, raw_image: MatLike, run_time: Optional[float] = None):
         """
-        推理过程的上下文
-        用于保存临时变量
+        Context for inference process
+Used to save temporary variables
         """
         self.run_time: float = time.time() if run_time is None else run_time
         """识别时间"""
@@ -62,10 +62,10 @@ class Yolov8Classifier(OnnxModelLoader):
                  keep_result_seconds: float = 2,
                  ):
         """
-        :param model_name: 模型名称 在根目录下会有一个以模型名称创建的子文件夹
-        :param model_parent_dir_path: 放置所有模型的根目录
-        :param gpu: 是否启用GPU加速
-        :param keep_result_seconds: 保留多长时间的识别结果
+        :param model_name:  
+        :param model_parent_dir_path: 
+        :param gpu: GPU
+        :param keep_result_seconds:
         """
         OnnxModelLoader.__init__(
             self,
@@ -84,10 +84,9 @@ class Yolov8Classifier(OnnxModelLoader):
 
     def run(self, image: MatLike, conf: float = 0.9, run_time: Optional[float] = None) -> ClassificationResult:
         """
-        对图片进行识别
-        :param image: 使用 opencv 读取的图片 RGB通道
-        :param conf: 置信度阈值
-        :return: 识别结果
+        :param image:  opencv  RGB
+        :param conf: 
+        :return:
         """
         t1 = time.time()
         context = RunContext(image, run_time)
@@ -109,7 +108,7 @@ class Yolov8Classifier(OnnxModelLoader):
 
     def prepare_input(self, context: RunContext) -> np.ndarray:
         """
-        推理前的预处理
+        Preprocessing before inference
         """
         input_tensor, scale_height, scale_width = onnx_utils.scale_input_image_u(context.img, self.onnx_input_width, self.onnx_input_height)
         context.scale_height = scale_height
@@ -118,18 +117,17 @@ class Yolov8Classifier(OnnxModelLoader):
 
     def inference(self, input_tensor: np.ndarray):
         """
-        图片输入到模型中进行推理
-        :param input_tensor: 输入模型的图片 RGB通道
-        :return: onnx模型推理得到的结果
+        :param input_tensor:  RGB
+        :return: onnx
         """
         outputs = self.run_session(self.output_names, {self.input_names[0]: input_tensor})
         return outputs
 
     def process_output(self, output, context: RunContext) -> ClassificationResult:
         """
-        :param output: 推理结果
-        :param context: 上下文
-        :return: 最终得到的识别结果
+        :param output: 
+        :param context: 
+        :return:
         """
         scores = np.squeeze(output[0]).T
         idx = np.argmax(scores)
@@ -143,10 +141,9 @@ class Yolov8Classifier(OnnxModelLoader):
 
     def record_result(self, context: RunContext, result: ClassificationResult) -> None:
         """
-        记录本帧识别结果
-        :param context: 识别上下文
-        :param result: 识别结果
-        :return: 组合结果
+        :param context: 
+        :param result: 
+        :return:
         """
         self.run_result_history.append(result)
         self.run_result_history = [i for i in self.run_result_history

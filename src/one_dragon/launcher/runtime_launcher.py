@@ -9,17 +9,18 @@ from one_dragon.utils.log_utils import log
 
 
 class RuntimeLauncher(ExeLauncher):
-    """集成启动器基类
+    """
+    Integrated launcher base class
 
-    将 Python 运行时嵌入到应用目录中的启动器。
-    提供代码同步、控制台隐藏等通用功能。
+    Launcher that embeds Python runtime into the application directory.
+    Provides common features such as code synchronization and console hiding.
     """
 
     def __init__(self, description: str, version: str) -> None:
         ExeLauncher.__init__(self, description, version)
 
     def _sync_code(self) -> None:
-        """同步代码：首次运行时克隆，后续运行时自动更新"""
+        """Sync code: clone on first run, auto-update on subsequent runs"""
         pre_modules = set(sys.modules)
 
         from one_dragon.envs.env_config import EnvConfig
@@ -51,14 +52,14 @@ class RuntimeLauncher(ExeLauncher):
 
     @staticmethod
     def _hide_console() -> None:
-        """隐藏控制台窗口，用于 GUI 模式"""
+        """Hide console window, used for GUI mode"""
         hwnd = ctypes.windll.kernel32.GetConsoleWindow()
         if hwnd:
             ctypes.windll.user32.ShowWindow(hwnd, 0)  # SW_HIDE
 
     @staticmethod
     def _show_fatal_error(error_info: str) -> None:
-        """显示致命错误对话框并退出"""
+        """Show fatal error dialog and exit"""
         ctypes.windll.user32.MessageBoxW(
             None,
             f"启动失败，报错信息如下:\n{error_info}",
@@ -85,9 +86,9 @@ class RuntimeLauncher(ExeLauncher):
             self._show_fatal_error(traceback.format_exc())
 
     def _do_run_onedragon(self, launch_args: list[str]) -> None:
-        """运行一条龙模式，子类实现"""
+        """Run OneDragon mode, subclass implementation"""
         pass
 
     def _do_run_gui(self) -> None:
-        """运行GUI模式，子类实现"""
+        """Run GUI mode, subclass implementation"""
         pass

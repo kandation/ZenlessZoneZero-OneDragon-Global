@@ -30,9 +30,9 @@ class JsonConfig(JsonOperator):
 
     def _get_json_file_path(self, sample: bool = False) -> Optional[str]:
         """
-        获取配置文件的路径
-        如果只有sample文件，就复制一个到实例文件夹下
-        :param sample: 是否有sample文件
+        Get the path of the configuration file
+        If only a sample file exists, copy one to the instance folder
+        :param sample: Whether a sample file exists
         :return:
         """
         if self.mock:

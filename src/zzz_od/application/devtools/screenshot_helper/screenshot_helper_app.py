@@ -25,7 +25,7 @@ class ScreenshotHelperApp(ZApplication):
 
     def __init__(self, ctx: ZContext):
         """
-        按闪避的时候自动截图 用于保存素材训练模型
+        Auto screenshot when dodging, for saving material to train models
         """
         ZApplication.__init__(
             self,
@@ -48,8 +48,8 @@ class ScreenshotHelperApp(ZApplication):
 
     def handle_init(self) -> None:
         """
-        执行前的初始化 由子类实现
-        注意初始化要全面 方便一个指令重复使用
+        Initialization before execution, implemented by subclasses
+        Note that initialization should be comprehensive for easy reuse of a command
         """
         ZApplication.handle_init(self)
         length_second = self.config.length_second
@@ -74,7 +74,7 @@ class ScreenshotHelperApp(ZApplication):
     @operation_node(Lng.OP_K_5D4408583C, mute=True)
     def repeat_screenshot(self) -> OperationRoundResult:
         """
-        持续截图
+        Continuous screenshot
         """
         # See code.
         if self.cache_start_time is None:
@@ -109,7 +109,7 @@ class ScreenshotHelperApp(ZApplication):
 
     def _on_key_press(self, event: ContextEventItem) -> None:
         """
-        按键监听
+        Key press listener
         """
         if self.to_save_screenshot:  # See code.
             return
@@ -125,7 +125,7 @@ class ScreenshotHelperApp(ZApplication):
     @operation_node(Lng.OP_K_596CC7E93F)
     def do_save_screenshot(self) -> OperationRoundResult:
         """
-        保存截图
+        Save screenshot
         """
         if self.config.screenshot_before_key:
             # See code.

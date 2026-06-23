@@ -11,7 +11,7 @@ from one_dragon.utils.log_utils import log
 
 
 class PipCaptureWorker(QThread):
-    """独立线程截图，通过信号将帧数据传递给主线程。"""
+    """Screen capture in a separate thread, passing frame data to the main thread via signals."""
 
     frame_ready = Signal(np.ndarray)
 

@@ -13,8 +13,8 @@ class EditableComboBox(qtEditableComboBox):
 
     def _onReturnPressed(self):
         """
-        子类重写
-        不向列表添加新选项
+        Subclass override
+        Do not add new option to list
         """
         if not self.text():
             return
@@ -26,8 +26,7 @@ class EditableComboBox(qtEditableComboBox):
 
     def set_items(self, items: List[ConfigItem], target_value: Any = None) -> None:
         """
-        更新选项
-        且尽量复用原来的选项
+        Update items and try to reuse original items
         """
         self.blockSignals(True)
 
@@ -59,7 +58,6 @@ class EditableComboBox(qtEditableComboBox):
 
     def init_with_value(self, target_value: Any = None) -> None:
         """
-        根据目标值初始化 不抛出事件
         :param target_value:
         :return:
         """
@@ -68,7 +66,7 @@ class EditableComboBox(qtEditableComboBox):
         self.blockSignals(False)
 
     def set_completer_options(self, options_list: List[ConfigItem]) -> None:
-        """初始化自动补全器"""
+        """Initialize auto-completer"""
         completion_strings = [item.ui_text for item in options_list]
         completer = QCompleter(completion_strings)
         completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)  # See code.

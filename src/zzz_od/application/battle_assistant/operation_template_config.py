@@ -6,8 +6,8 @@ from one_dragon.utils import os_utils
 
 def get_operation_template_config_list() -> list[ConfigItem]:
     """
-    获取用于配置页面显示的指令列表，支持子目录。
-    :return: 配置页面的选项列表
+    Get the list of commands for configuration page display, supporting subdirectories.
+    :return: Option list for configuration page
     """
     auto_battle_dir_path = os_utils.get_path_under_work_dir('config', 'auto_battle_operation')
 

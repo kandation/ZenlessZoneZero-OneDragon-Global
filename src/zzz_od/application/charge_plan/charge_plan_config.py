@@ -170,7 +170,7 @@ class ChargePlanConfig(ApplicationConfig):
 
     def reset_plans(self) -> None:
         """
-        根据运行次数 重置运行计划（跳过 skipped 的计划）
+        Reset the execution plan based on the number of runs (skip skipped plans).
         """
         if len(self.plan_list) == 0:
             return
@@ -190,13 +190,10 @@ class ChargePlanConfig(ApplicationConfig):
 
     def try_reset_plan_times_by_dt(self, current_dt: str) -> bool:
         """
-        按游戏刷新日清零已运行次数
-
         Args:
-            current_dt: 当前游戏刷新日
+            current_dt: 
 
         Returns:
-            是否执行了清零
         """
         if not self.daily_reset_plan_times:
             return False
@@ -213,11 +210,11 @@ class ChargePlanConfig(ApplicationConfig):
         self, last_tried_plan: ChargePlanItem | None = None
     ) -> ChargePlanItem | None:
         """
-        获取下一个未完成的计划任务（跳过 skipped 的计划）。
-        如果提供了 last_tried_plan，则从该任务之后开始查找。
-        如果未提供，则从列表的开头查找第一个未完成任务。
+        Get the next unfinished plan task (skip skipped plans).
+        If last_tried_plan is provided, start searching after that task.
+        If not provided, start searching from the beginning of the list for the first unfinished task.
         Args:
-            last_tried_plan: 上次尝试的计划
+            last_tried_plan: The last plan that was tried.
         """
         if len(self.plan_list) == 0:
             return None
@@ -253,7 +250,7 @@ class ChargePlanConfig(ApplicationConfig):
 
     def all_plan_finished(self) -> bool:
         """
-        是否全部计划已完成（跳过 skipped 的计划）
+        Whether all plans are finished (skip skipped plans).
         """
         if self.plan_list is None:
             return True
@@ -267,7 +264,7 @@ class ChargePlanConfig(ApplicationConfig):
 
     def add_plan_run_times(self, to_add: ChargePlanItem) -> None:
         """
-        找到一个合适的计划 增加有一次运行次数
+        Find a suitable plan and increase the run count by one
         """
         # See code.
         for plan in self.plan_list:

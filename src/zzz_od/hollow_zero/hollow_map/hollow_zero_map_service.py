@@ -36,9 +36,8 @@ class HollowZeroMapService:
 
     def cal_current_map_by_screen(self, screen: MatLike, screenshot_time: float) -> Optional[HollowZeroMap]:
         """
-        根据当前的游戏画面 计算对应的空洞地图
-        :param screen: 游戏画面
-        :param screenshot_time: 截图时间
+        :param screen: 
+        :param screenshot_time: 
         :return:
         """
         if self.event_model is None:
@@ -53,10 +52,8 @@ class HollowZeroMapService:
 
     def cal_map_by_screen(self, screen: MatLike, screenshot_time: float) -> Optional[HollowZeroMap]:
         """
-        根据游戏画面 计算空洞地图
-        会与过去一段时间识别到的地图进行合并
-        :param screen: 游戏画面
-        :param screenshot_time: 截图时间
+        :param screen: 
+        :param screenshot_time: 
         :return:
         """
         start_time = time.time()
@@ -95,7 +92,7 @@ class HollowZeroMapService:
 
     def clear_map_result(self) -> None:
         """
-        清除所有识别结果
+        Clear all recognition results
         :return:
         """
         self.map_list.clear()

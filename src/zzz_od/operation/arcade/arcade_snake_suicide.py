@@ -13,8 +13,8 @@ class ArcadeSnakeSuicide(ZOperation):
 
     def __init__(self, ctx: ZContext, total_cnt: int):
         """
-        蛇对蛇中自杀 用于完成每周行程
-        完成指定次数后 返回大世界
+        Snake vs Snake suicide, used to complete weekly itinerary.
+        After completing the specified number of times, return to the normal world.
         :param ctx:
         """
         ZOperation.__init__(self, ctx,

@@ -13,10 +13,10 @@ class PcClipboard:
     @staticmethod
     def copy_and_paste(text: str) -> None:
         """
-        将给定的文本复制到剪贴板，然后再从剪贴板粘贴出来。
+        Copy the given text to the clipboard, then paste from the clipboard.
 
-        :param text: 要复制到剪贴板的文本
-        :return: 无
+        :param text: Text to copy to clipboard
+        :return: None
         """
         PcClipboard.copy_string(text)
         PcClipboard.paste_text()
@@ -25,9 +25,9 @@ class PcClipboard:
     @staticmethod
     def empty_clipboard() -> None:
         """
-        清空剪贴板的内容。
+        Clear the clipboard content.
 
-        :return: 无
+        :return: None
         """
         try:
             win32clipboard.OpenClipboard()
@@ -41,10 +41,10 @@ class PcClipboard:
     @staticmethod
     def copy_string(text: str) -> None:
         """
-        将给定的文本复制到剪贴板。
+        Copy the given text to the clipboard.
 
-        :param text: 要复制到剪贴板的文本
-        :return: 无
+        :param text: Text to copy to clipboard
+        :return: None
         """
         try:
             # （10%）
@@ -62,9 +62,9 @@ class PcClipboard:
     @staticmethod
     def paste_text() -> str:
         """
-        从剪贴板粘贴文本，并模拟按下 Ctrl+V 组合键。
+        Paste text from the clipboard, simulating pressing Ctrl+V.
 
-        :return: 从剪贴板获取的文本，如果获取失败则返回空字符串
+        :return: Text from clipboard, or empty string on failure
         """
         keyboard = Controller()
 

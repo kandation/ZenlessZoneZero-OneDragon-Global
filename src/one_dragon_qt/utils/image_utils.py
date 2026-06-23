@@ -13,13 +13,13 @@ def _scale_image_object_for_high_dpi(
     aspect_ratio_mode: Qt.AspectRatioMode = Qt.AspectRatioMode.KeepAspectRatio
 ) -> ImageType:
     """
-    对QPixmap或QImage进行高DPI缩放处理的通用实现。
+    Generic implementation for high-DPI scaling of QPixmap or QImage.
 
-    :param image_obj: 原始图像对象（QPixmap或QImage）
-    :param target_size: 目标逻辑尺寸
-    :param pixel_ratio: 设备像素比
-    :param aspect_ratio_mode: 纵横比模式，默认保持比例
-    :return: 处理好的图像对象
+    :param image_obj: Original image object (QPixmap or QImage)
+    :param target_size: Target logical size
+    :param pixel_ratio: Device pixel ratio
+    :param aspect_ratio_mode: Aspect ratio mode, default keep aspect ratio
+    :return: Processed image object
     """
     if image_obj.isNull():
         return type(image_obj)()
@@ -47,13 +47,13 @@ def scale_pixmap_for_high_dpi(
     aspect_ratio_mode: Qt.AspectRatioMode = Qt.AspectRatioMode.KeepAspectRatio
 ) -> QPixmap:
     """
-    对已有的QPixmap进行高DPI缩放处理。
+    High-DPI scaling for an existing QPixmap.
 
-    :param pixmap: 原始QPixmap对象
-    :param target_size: 目标逻辑尺寸
-    :param pixel_ratio: 设备像素比
-    :param aspect_ratio_mode: 纵横比模式，默认保持比例
-    :return: 处理好的QPixmap
+    :param pixmap: Original QPixmap object
+    :param target_size: Target logical size
+    :param pixel_ratio: Device pixel ratio
+    :param aspect_ratio_mode: Aspect ratio mode, default keep aspect ratio
+    :return: Processed QPixmap
     """
     return _scale_image_object_for_high_dpi(pixmap, target_size, pixel_ratio, aspect_ratio_mode)
 
@@ -65,12 +65,12 @@ def scale_image_for_high_dpi(
     aspect_ratio_mode: Qt.AspectRatioMode = Qt.AspectRatioMode.KeepAspectRatio
 ) -> QImage:
     """
-    对已有的QImage进行高DPI缩放处理。
+    High-DPI scaling for an existing QImage.
 
-    :param image: 原始QImage对象
-    :param target_size: 目标逻辑尺寸
-    :param pixel_ratio: 设备像素比
-    :param aspect_ratio_mode: 纵横比模式，默认保持比例
-    :return: 处理好的QImage
+    :param image: Original QImage object
+    :param target_size: Target logical size
+    :param pixel_ratio: Device pixel ratio
+    :param aspect_ratio_mode: Aspect ratio mode, default keep aspect ratio
+    :return: Processed QImage
     """
     return _scale_image_object_for_high_dpi(image, target_size, pixel_ratio, aspect_ratio_mode)

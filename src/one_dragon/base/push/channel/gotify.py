@@ -29,7 +29,7 @@ class Gotify(PushChannel):
                 title="App Token",
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="Gotify 的 App Token",
+                placeholder=gt('Gotify App Token'),
                 required=True
             ),
             PushChannelConfigField(
@@ -58,17 +58,17 @@ class Gotify(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 Gotify
+        Push message to Gotify
 
         Args:
-            config: 配置字典，包含 URL、TOKEN、PRIORITY
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（Gotify 暂不支持图片推送）
-            proxy_url: 代理地址
+            config: Configuration dictionary, containing URL, TOKEN, PRIORITY
+            title: Message title
+            content: Message content
+            image: Image data (Gotify does not support image push)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether successful, error message
         """
         try:
             url = config.get('URL', '')
@@ -120,13 +120,13 @@ class Gotify(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 Gotify 配置
+        Validate Gotify configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         url = config.get('URL', '')
         token = config.get('TOKEN', '')

@@ -11,8 +11,7 @@ class ExitInBattle(ZOperation):
 
     def __init__(self, ctx: ZContext, wait_screen_name: str = None, wait_area_name: str = None):
         """
-        在战斗画面 尝试退出
-        :param ctx: 上下文
+        :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_K_0555E9B198))
 

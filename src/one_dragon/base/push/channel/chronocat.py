@@ -1,7 +1,7 @@
 """
-Chronocat 推送渠道
+Chronocat push channel
 
-提供通过 Chronocat 发送 QQ 个人和群消息的功能，支持多用户和多群组推送。
+Provides the ability to send QQ personal and group messages via Chronocat, supporting multi-user and multi-group push.
 """
 
 import json
@@ -20,10 +20,10 @@ from one_dragon.utils.i18_utils import gt
 
 
 class Chronocat(PushChannel):
-    """Chronocat 推送渠道实现类"""
+    """Chronocat"""
 
     def __init__(self) -> None:
-        """初始化 Chronocat 推送渠道配置"""
+        """Chronocat"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="URL",
@@ -38,7 +38,7 @@ class Chronocat(PushChannel):
                 title=gt(Lng.UI_K_21017CBA9E),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="填写在CHRONOCAT文件生成的访问密钥",
+                placeholder=gt('Fill in the access key generated in CHRONOCAT file'),
                 required=True
             ),
             PushChannelConfigField(
@@ -67,17 +67,17 @@ class Chronocat(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 Chronocat
+        Push message to Chronocat
 
         Args:
-            config: 配置字典，包含 URL、TOKEN、QQ
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（暂不支持）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing URL, TOKEN, QQ
+            title: Message title
+            content: Message content
+            image: Image data (not supported yet)
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         try:
             url = config.get('URL', '')
@@ -157,13 +157,13 @@ class Chronocat(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 Chronocat 配置
+        Validate Chronocat configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Validation result and error message
         """
         url = config.get('URL', '')
         token = config.get('TOKEN', '')
@@ -189,39 +189,37 @@ class Chronocat(PushChannel):
 
     def _extract_user_ids(self, qq_config: str) -> List[str]:
         """
-        从 QQ 配置中提取用户 ID
+        QQ  ID
 
         Args:
-            qq_config: QQ 配置字符串
+            qq_config: QQ 
 
         Returns:
-            List[str]: 用户 ID 列表
+            List[str]:  ID
         """
         return re.findall(r"user_id=(\d+)", qq_config)
 
     def _extract_group_ids(self, qq_config: str) -> List[str]:
         """
-        从 QQ 配置中提取群 ID
+        QQ  ID
 
         Args:
-            qq_config: QQ 配置字符串
+            qq_config: QQ 
 
         Returns:
-            List[str]: 群 ID 列表
+            List[str]:  ID
         """
         return re.findall(r"group_id=(\d+)", qq_config)
 
     def _send_message(self, url: str, headers: dict[str, str], data: dict) -> bool:
         """
-        发送单条消息
-
         Args:
-            url: API 地址
-            headers: 请求头
-            data: 请求数据
+            url: API 
+            headers: 
+            data: 
 
         Returns:
-            bool: 是否发送成功
+            bool:
         """
         try:
             response = requests.post(url, headers=headers, data=json.dumps(data), timeout=15)

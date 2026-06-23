@@ -12,13 +12,13 @@ from one_dragon.base.cv_process.steps import (
 
 class CvCodeGenerator:
     """
-    根据流水线步骤生成代码
+    Generate code based on pipeline steps
     """
 
     @staticmethod
     def generate_code(steps: List[CvStep]) -> str:
         """
-        生成整个流水线的代码
+        Generate code for the entire pipeline
         """
         if not steps:
             return "# 流水线为空"

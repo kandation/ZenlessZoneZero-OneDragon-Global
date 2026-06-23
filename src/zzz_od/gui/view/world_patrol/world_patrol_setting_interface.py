@@ -102,7 +102,7 @@ class WorldPatrolSettingInterface(VerticalScrollInterface, GroupIdMixin):
         self.run_record_opt = PushSettingCard(
             icon=FluentIcon.HISTORY,
             title=gt(Lng.UI_RUN_RECORDS),
-            text='重置记录'
+            text=gt('Reset record')
         )
         self.run_record_opt.setFixedHeight(50)
         self.run_record_opt.clicked.connect(self._on_reset_record_clicked)
@@ -190,7 +190,7 @@ class WorldPatrolSettingInterface(VerticalScrollInterface, GroupIdMixin):
         self._update_run_record_display()
 
     def _update_run_record_display(self) -> None:
-        """刷新「运行记录」卡片的副标题，显示当日进度。"""
+        """Refresh the subtitle of the 'Run Record' card to display the day's progress."""
         if self.run_record is None:
             return
         total = self.config.daily_loop_count if self.config is not None else 1

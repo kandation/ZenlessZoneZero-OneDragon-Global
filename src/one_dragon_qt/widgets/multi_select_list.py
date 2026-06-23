@@ -3,10 +3,10 @@ from qfluentwidgets import ListWidget
 
 
 class MultiSelectListWidget(ListWidget):
-    """修复 qfluentwidgets ListWidget 在 MultiSelection 模式下取消选中后残留高亮
+    """
+    Fix residual highlighting in qfluentwidgets ListWidget after deselecting in MultiSelection mode.
 
-    根因：TableItemDelegate.setSelectedRows 中，取消选中的行的 pressedRow
-    未被清除，导致 paint 方法仍为该行绘制 pressed 背景。
+Root cause: In TableItemDelegate.setSelectedRows, the pressedRow of deselected rows is not cleared, causing the paint method to still draw the pressed background for that row.
     """
 
     def mouseReleaseEvent(self, e: QMouseEvent) -> None:

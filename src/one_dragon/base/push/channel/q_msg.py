@@ -1,7 +1,7 @@
 """
-Qmsg 酱推送渠道
+Qmsg push channel
 
-提供通过 Qmsg 酱服务发送消息的功能，支持个人消息和群消息。
+Provides the ability to send messages through the Qmsg service, supporting personal messages and group messages.
 """
 
 import requests
@@ -16,17 +16,17 @@ from one_dragon.utils.i18_utils import gt
 
 
 class QMsg(PushChannel):
-    """Qmsg 酱推送渠道实现类"""
+    """Qmsg push channel implementation class"""
 
     def __init__(self) -> None:
-        """初始化 Qmsg 酱推送渠道配置"""
+        """Initialize Qmsg push channel configuration"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="KEY",
                 title="KEY",
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入 Qmsg 酱的 KEY",
+                placeholder=gt('Enter Qmsg key'),
                 required=True
             ),
             PushChannelConfigField(
@@ -56,17 +56,17 @@ class QMsg(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到 Qmsg 酱
+        Push message to Qmsg
 
         Args:
-            config: 配置字典，包含 KEY、TYPE
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（暂不支持）
-            proxy_url: 代理地址
+            config: Configuration dict, containing KEY, TYPE
+            title: Message title
+            content: Message content
+            image: Image data (not supported yet)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether success, error message
         """
         try:
             key = config.get('KEY', '')
@@ -102,13 +102,13 @@ class QMsg(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证 Qmsg 酱配置
+        Validate Qmsg configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dict
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         key = config.get('KEY', '')
         msg_type = config.get('TYPE', '')

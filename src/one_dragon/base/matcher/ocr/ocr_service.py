@@ -10,14 +10,14 @@ from one_dragon.base.matcher.match_result import MatchResultList
 from one_dragon.base.matcher.ocr.ocr_match_result import OcrMatchResult
 from one_dragon.base.matcher.ocr.ocr_matcher import OcrMatcher
 from one_dragon.utils import cal_utils, cv2_utils, str_utils
-from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n.ocr_text import ocr_text
 from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
 @dataclass(frozen=True)
 class OcrCacheEntry:
-    """OCR缓存条目"""
+    """OCR"""
     image_id: int  # ID
     image: MatLike  # ID
     ocr_result_list: list[OcrMatchResult]  # OCR
@@ -29,13 +29,13 @@ class OcrCacheEntry:
 
 class OcrService:
     """
-    OCR服务
-    - 提供缓存
-    - 提供并发识别 (未实现)
+    OCR Service
+    - Provides caching
+    - Provides concurrent recognition (not implemented)
 
-    缺点：
-    - 全图识别后，识别得到的文本无法按选定区域进行精准切割。
-      - 例如 [图标]真实文本，会将图标错误识别成某些文本拼在一起，无法通过选择区域精准识别真实文本部分.
+    Disadvantages:
+    - After full-image recognition, the recognized text cannot be accurately segmented by the selected region.
+      - For example, [icon]real text: the icon might be misrecognized as some text concatenated together, making it impossible to accurately recognize the real text part by selecting the region.
     """
 
     def __init__(
@@ -44,11 +44,11 @@ class OcrService:
         max_cache_size: int = 5,
     ):
         """
-        初始化OCR服务
+        OCR
 
         Args:
-            ocr_matcher: OCR匹配器实例
-            max_cache_size: 最大缓存条目数
+            ocr_matcher: OCR
+            max_cache_size:
         """
         self.ocr_matcher = ocr_matcher
         self.max_cache_size = max_cache_size
@@ -59,9 +59,7 @@ class OcrService:
 
     def _clean_expired_cache(self) -> None:
         """
-        清除过期缓存
         Returns:
-
         """
         while len(self._cache_list) > self.max_cache_size:
             oldest_entry = self._cache_list.pop(0)
@@ -80,15 +78,15 @@ class OcrService:
 
     def _apply_color_filter(self, image: MatLike, color_range: list[list[int]]) -> MatLike:
         """
-        应用颜色过滤，最后返回RGB格式的黑白图，用于OCR。
-        不返回原图颜色是因为，如果使用黑色过滤，最后得到会是一个全黑的图片，无法进行识别。
+        Apply color filter, finally return an RGB-format grayscale image for OCR.
+        The original color is not returned because if black filter is used, the result would be a completely black image, which cannot be recognized.
 
         Args:
-            image: 输入图片
-            color_range: 颜色范围 [[lower], [upper]]
+            image: Input image
+            color_range: Color range [[lower], [upper]]
 
         Returns:
-            过滤后的图片
+            Filtered image
         """
         if color_range is None:
             return image
@@ -105,15 +103,15 @@ class OcrService:
         crop_first: bool = True,
     ) -> OcrCacheEntry | None:
         """
-        从缓存中获取OCR结果
+        Retrieve OCR result from cache
         Args:
-            image: 输入图片
-            color_range: 颜色范围过滤 [[lower], [upper]]
-            rect: 指定区域。识别结果后，筛选在指定区域中出现的结果，即文本所在的矩形有70%以上在指定区域内
-            crop_first: 先裁剪再识别 用于从连续文本中只提取特定区域的文本
+            image: Input image
+            color_range: Color range filter [[lower], [upper]]
+            rect: Specified region. After recognition, filter results appearing in the specified region, i.e., the rectangle containing the text must be over 70% within the specified region
+            crop_first: Crop first then recognize, used to extract text from a specific area in continuous text
 
         Returns:
-            缓存条目
+            Cache entry
         """
         image_id = id(image)
         cache_list = self._cache.get(image_id)
@@ -142,18 +140,18 @@ class OcrService:
         merge_line_distance: float = -1,
     ) -> list[OcrMatchResult]:
         """
-        获取全图OCR结果，优先从缓存获取
+        Get full-image OCR result, preferentially from cache
 
         Args:
-            image: 输入图片
-            color_range: 颜色范围过滤 [[lower], [upper]]
-            rect: 指定区域。识别结果后，筛选在指定区域中出现的结果，即文本所在的矩形有70%以上在指定区域内
-            crop_first: 先裁剪再识别 用于从连续文本中只提取指定区域的文本
-            threshold: OCR阈值
-            merge_line_distance: 行合并距离
+            image: Input image
+            color_range: Color range filter [[lower], [upper]]
+            rect: Specified region. After recognition, filter results appearing in the specified region, i.e., the rectangle containing the text must be over 70% within the specified region
+            crop_first: Crop first then recognize, used to extract text from a specific area in continuous text
+            threshold: OCR threshold
+            merge_line_distance: Line merging distance
 
         Returns:
-            ocr_result_list: OCR识别结果列表
+            ocr_result_list: List of OCR recognition results
         """
         # See code.
         image_id = id(image)
@@ -228,19 +226,19 @@ class OcrService:
         threshold: float = 0,
         merge_line_distance: float = -1,
     ) -> dict[str, MatchResultList]:
-        """"
-        获取全图OCR结果，优先从缓存获取
+        """
+        Get full-image OCR result, preferentially from cache
 
         Args:
-            image: 输入图片
-            color_range: 颜色范围过滤 [[lower], [upper]]
-            rect: 指定区域。识别结果后，筛选在指定区域中出现的结果，即文本所在的矩形有70%以上在指定区域内
-            crop_first: 先裁剪再识别 用于从连续文本中只提取特定区域的文本
-            threshold: OCR阈值
-            merge_line_distance: 行合并距离
+            image: Input image
+            color_range: Color range filter [[lower], [upper]]
+            rect: Specified region. After recognition, filter results appearing in the specified region, i.e., the rectangle containing the text must be over 70% within the specified region
+            crop_first: Crop first then recognize, used to extract text from a specific area in continuous text
+            threshold: OCR threshold
+            merge_line_distance: Line merging distance
 
         Returns:
-            ocr_result_map: key=识别文本 value=识别结果列表
+            ocr_result_map: key=recognized text, value=list of recognition results
         """
         ocr_result_list = self.get_ocr_result_list(
             image=image,
@@ -254,12 +252,12 @@ class OcrService:
 
     def convert_list_to_map(self, ocr_result_list: list[OcrMatchResult]) -> dict[str, MatchResultList]:
         """
-        转换OCR识别结果 list -> map
+        OCR list -> map
         Args:
-            ocr_result_list: OCR识别结果列表
+            ocr_result_list: OCR
 
         Returns:
-            ocr_result_map: key=识别文本 value=识别结果列表
+            ocr_result_map: key= value=
         """
         result_map: dict[str, MatchResultList] = {}
         for mr in ocr_result_list:
@@ -279,18 +277,15 @@ class OcrService:
         threshold: float = 0.6
     ) -> bool:
         """
-        在指定区域内查找目标文本
-
         Args:
-            image: 输入图片
-            rect: 目标区域
-            crop_first: 先裁剪再识别 用于从连续文本中只提取特定区域的文本
-            target_text: 要查找的文本
-            color_range: 颜色范围过滤
-            threshold: 文本匹配阈值
+            image: 
+            rect: 
+            crop_first:  
+            target_text: 
+            color_range: 
+            threshold: 
 
         Returns:
-            是否找到目标文本
         """
         ocr_result_list: list[OcrMatchResult] = self.get_ocr_result_list(
             image=image,
@@ -300,11 +295,11 @@ class OcrService:
         )
         ocr_word_list: list[str] = [i.data for i in ocr_result_list]
 
-        target_word = gt(target_text, 'game')
+        target_word = ocr_text(target_text)
         target_idx = str_utils.find_best_match_by_difflib(target_word, ocr_word_list, cutoff=threshold)
         return target_idx is not None and target_idx >= 0
 
     def clear_cache(self) -> None:
-        """清空所有缓存"""
+        """Clear all caches"""
         self._cache.clear()
         log.debug(*log_nt('OCR cache cleared'))

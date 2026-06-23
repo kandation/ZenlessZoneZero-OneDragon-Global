@@ -11,8 +11,8 @@ import os
 
 class ScrollCreditsWidget(QWidget):
     """
-    电影致谢名单滚动字幕组件
-    保持电影字幕风格的滚动效果，但优化了性能和用户体验
+    Movie credits scrolling widget.
+    Maintains the scrolling effect of movie subtitles style, but optimized for performance and user experience.
     """
 
     def __init__(self, ctx: OneDragonEnvContext, parent=None):
@@ -33,7 +33,7 @@ class ScrollCreditsWidget(QWidget):
 
     def _init_ui(self):
         """
-        初始化UI布局，保持电影字幕风格
+        Initialize UI layout, maintaining movie subtitle style.
         """
         self.setMinimumHeight(400)
         
@@ -91,7 +91,7 @@ class ScrollCreditsWidget(QWidget):
         self.content_layout.addWidget(self.title_label)
 
         # See code.
-        self.subtitle_label = QLabel(gt("特别鸣谢"))
+        self.subtitle_label = QLabel(gt('Special Thanks'))
         self.subtitle_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.subtitle_label.setStyleSheet(f"""
             QLabel {{
@@ -113,7 +113,7 @@ class ScrollCreditsWidget(QWidget):
         self.content_layout.addWidget(self.credits_container)
 
         # See code.
-        self.end_label = QLabel(gt("感谢您的支持与陪伴"))
+        self.end_label = QLabel(gt('Thank you for your support and companionship'))
         self.end_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.end_label.setStyleSheet(f"""
             QLabel {{
@@ -129,14 +129,14 @@ class ScrollCreditsWidget(QWidget):
 
     def _init_animation(self):
         """
-        初始化滚动动画
+        Initialize scroll animation
         """
         # ，QPropertyAnimation
         pass
 
     def _load_commit_data(self):
         """
-        从本地contributors.yaml文件加载贡献者信息
+        contributors.yaml
         """
         try:
             # See code.
@@ -252,7 +252,7 @@ class ScrollCreditsWidget(QWidget):
 
             # ，
             if not all_contributors:
-                no_data_label = QLabel(gt("未获取到贡献者信息"))
+                no_data_label = QLabel(gt('Failed to get contributor information'))
                 no_data_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 no_data_label.setStyleSheet("""
                     QLabel {
@@ -279,13 +279,13 @@ class ScrollCreditsWidget(QWidget):
 
     def _create_contributor_widget(self, contributor):
         """
-        创建单个贡献者信息的widget，采用电影字幕风格
+        Create a widget for a single contributor's info, with movie credits styling.
 
-        Args:
-            contributor: 贡献者信息字典，包含name和contributions
+Args:
+    contributor: Contributor info dict containing name and contributions.
 
-        Returns:
-            显示贡献者信息的widget
+Returns:
+    Widget displaying contributor info.
         """
         widget = QWidget()
         widget.setStyleSheet("background-color: transparent;")
@@ -396,7 +396,7 @@ class ScrollCreditsWidget(QWidget):
 
     def _start_scroll(self):
         """
-        启动滚动动画，调整初始位置使内容更快进入视图
+        Start scroll animation, adjust initial position to bring content into view faster.
         """
         # ，
         container_height = self.scroll_container.height()
@@ -421,7 +421,7 @@ class ScrollCreditsWidget(QWidget):
 
     def _scroll_step(self):
         """
-        执行滚动步骤
+        Execute scroll step
         """
         self.current_y -= self.scroll_speed
         self.scroll_container.move(0, self.current_y)
@@ -435,7 +435,7 @@ class ScrollCreditsWidget(QWidget):
 
     def resizeEvent(self, event):
         """
-        窗口大小变化时重新调整
+        Resize when window size changes
         """
         super().resizeEvent(event)
 

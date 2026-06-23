@@ -86,11 +86,9 @@ class AutoBattleContext:
         sub_dir: str = 'auto_battle'
     ) -> None:
         """
-        加载自动战斗指令
-
         Args:
-            sub_dir: 子文件夹
-            op_name: 模板名称
+            sub_dir: 
+            op_name:
         """
         # See code.
         self.auto_op = None
@@ -127,7 +125,7 @@ class AutoBattleContext:
 
     def start_auto_battle(self) -> None:
         """
-        开始自动战斗
+        Start auto battle
         """
         if self.auto_op is not None:
             # See code.
@@ -140,7 +138,7 @@ class AutoBattleContext:
 
     def resume_auto_battle(self) -> None:
         """
-        恢复自动战斗
+        Resume auto battle
         """
         if self.auto_op is not None:
             # See code.
@@ -151,7 +149,7 @@ class AutoBattleContext:
 
     def clear_all_states(self) -> None:
         """
-        清空所有之前检测到的状态
+        Clear all previously detected states
         """
         # ID，
         if self.auto_op is None:
@@ -168,7 +166,6 @@ class AutoBattleContext:
 
     def stop_auto_battle(self) -> None:
         """
-        停止自动战斗
         Returns:
             None
         """
@@ -180,7 +177,7 @@ class AutoBattleContext:
             self,
     ) -> None:
         """
-        初始化自动战斗上下文 在进入一个新的战斗时调用
+        Initialize auto battle context. Called when entering a new battle.
         """
         self.agent_context.init_battle_agent_context()
         self.dodge_context.init_battle_dodge_context()
@@ -200,7 +197,7 @@ class AutoBattleContext:
 
     def init_screen_area(self) -> None:
         """
-        初始化识别区域 不要每次用的时候再读取
+        Initialize recognition area. Do not read each time when used.
         """
         self._check_distance_area = self.ctx.screen_loader.get_area('战斗画面', '距离显示区域')
 
@@ -216,7 +213,7 @@ class AutoBattleContext:
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        Operations after app shutdown: close all possible resource operations
         """
         self.stop_auto_battle()
         _battle_state_check_executor.shutdown(wait=False, cancel_futures=True)
@@ -493,8 +490,7 @@ class AutoBattleContext:
 
     def switch_by_name(self, agent_name: str) -> None:
         """
-        根据代理人名称 切换到指定的代理人
-        :param agent_name: 代理人名称
+        :param agent_name: 
         :return:
         """
         # See code.
@@ -525,8 +521,8 @@ class AutoBattleContext:
         sync: bool = False
     ) -> bool:
         """
-        识别战斗状态的总入口
-        :return: 当前是否在战斗画面
+        Main entry for recognizing battle state
+        :return: whether currently in battle screen
         """
         in_battle = self.is_normal_attack_btn_available(screen)
         self.last_check_in_battle = in_battle
@@ -587,7 +583,7 @@ class AutoBattleContext:
 
     def check_chain_attack(self, screen: MatLike, screenshot_time: float) -> None:
         """
-        识别连携技
+        Recognize chain attack
         """
         if not self._check_chain_lock.acquire(blocking=False):
             return
@@ -606,7 +602,7 @@ class AutoBattleContext:
 
     def _check_chain_attack_in_parallel(self, screen: MatLike, screenshot_time: float):
         """
-        并行识别连携技角色
+        Parallel recognition of chain attack agents
         """
         c1 = cv2_utils.crop_image_only(screen, self.area_chain_1.rect)
         c2 = cv2_utils.crop_image_only(screen, self.area_chain_2.rect)
@@ -682,7 +678,7 @@ class AutoBattleContext:
 
     def _match_chain_agent_in(self, img: MatLike, possible_agents: list[tuple[Agent, str | None]] | None) -> Agent | None:
         """
-        在候选列表重匹配角色
+        Re-match agents in the candidate list
         :return:
         """
         prefix = 'avatar_chain_'
@@ -705,8 +701,8 @@ class AutoBattleContext:
 
     def _check_chain_bar(self, screen: MatLike, screenshot_time: float) -> bool:
         """
-        检测连携条的轮廓
-        :return: 是否检测到轮廓
+        Detect the contour of the chain bar.
+:return: Whether a contour is detected.
         """
         try:
             # CV
@@ -734,7 +730,7 @@ class AutoBattleContext:
 
     def check_quick_assist(self, screen: MatLike, screenshot_time: float) -> None:
         """
-        识别快速支援
+        Recognize quick assist
         """
         if not self._check_quick_lock.acquire(blocking=False):
             return
@@ -765,7 +761,7 @@ class AutoBattleContext:
 
     def _match_quick_assist_agent_in(self, img: MatLike, possible_agents: list[tuple[Agent, str | None]] | None) -> Agent | None:
         """
-        在候选列表重匹配角色
+        Re-match agents in the candidate list
         :return:
         """
         prefix = 'avatar_quick_'
@@ -874,9 +870,8 @@ class AutoBattleContext:
 
     def check_battle_distance(self, screen: MatLike, last_distance: float | None = None) -> MatchResult:
         """
-        识别画面上显示的距离
         :param screen:
-        :param last_distance: 上一次使用的距离 极少数情况会出现多个距离 这个时候转动画面保持向特定的距离转动
+        :param last_distance:   
         :return:
         """
         area = self._check_distance_area
@@ -933,7 +928,7 @@ class AutoBattleContext:
 
     def is_normal_attack_btn_available(self, screen: MatLike) -> bool:
         """
-        识别普通攻击按钮是否存在 用了粗略判断是否在战斗画面 2~3ms
+        2~3ms
         :param screen:
         :return:
         """
@@ -944,15 +939,15 @@ class AutoBattleContext:
 
     def start_context_async(self) -> None:
         """
-        启动上下文
-        :return:
+        Start the context.
+:return:
         """
         self.dodge_context.start_context_async()
 
     def stop_context(self) -> None:
         """
-        暂停上下文
-        :return:
+        Pause the context.
+:return:
         """
         self.dodge_context.stop_context()
 
@@ -968,8 +963,8 @@ class AutoBattleContext:
 
     def _release_keys(self) -> None:
         """
-        松开可能影响下一个角色的按键，避免按键冲突（系统只能同时按下3个按键）
-        :return:
+        Release keys that may affect the next character, avoiding key conflicts (system only supports 3 simultaneous presses).
+:return:
         """
         self.dodge(release=True)
         self.normal_attack(release=True)

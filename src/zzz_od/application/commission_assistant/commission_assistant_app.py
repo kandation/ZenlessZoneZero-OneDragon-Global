@@ -146,7 +146,7 @@ class CommissionAssistantApp(ZApplication):
 
     def _do_dialog_click(self, check_center_words: bool = True) -> OperationRoundResult:
         """
-        普通的对话点击：选项、对话框标题/中间区域
+        Normal dialog click: options, dialog title/middle area
         """
         if self._click_dialog_options(self.last_screenshot, '右侧选项区域',
                                       color_range=[[240, 240, 240], [255, 255, 255]]):
@@ -184,7 +184,7 @@ class CommissionAssistantApp(ZApplication):
 
     def _check_dialog(self, screen: MatLike) -> bool:
         """
-        识别当前是否有对话
+        Detect if there is a dialog currently
         """
         # ()
         # ,
@@ -205,7 +205,7 @@ class CommissionAssistantApp(ZApplication):
     def _click_dialog_options(self, screen: MatLike, area_name: str,
                               color_range: list[list[int]] | None = None) -> bool:
         """
-        点击对话选项
+        Click dialog options
         """
         area = self.ctx.screen_loader.get_area('委托助手', area_name)
         ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(
@@ -248,8 +248,8 @@ class CommissionAssistantApp(ZApplication):
 
     def check_same_opts(self, ocr_results: set[str]) -> bool:
         """
-        @param ocr_results: 本次对话选项
-        @return: 判断跟上一次对话选项是否完全一致
+        @param ocr_results: 
+        @return:
         """
         is_same: bool = True
         if len(self.last_dialog_opts) != len(ocr_results):
@@ -269,9 +269,8 @@ class CommissionAssistantApp(ZApplication):
 
     def _handle_hollow(self, screenshot_time: float) -> OperationRoundResult:
         """
-        处理在空洞里的情况
-        :param screen: 游戏画面
-        :param screenshot_time: 截图时间
+        :param screen: 
+        :param screenshot_time:
         """
         # See code.
         # return self.round_wait(status='', wait=1) # Original line, commented out as per previous logic.
@@ -291,7 +290,7 @@ class CommissionAssistantApp(ZApplication):
 
     def check_game_tutorial(self) -> OperationRoundResult:
         """
-        判断是否在玩法引导中
+        Check if in game tutorial
         """
         area = self.ctx.screen_loader.get_area('委托助手', '玩法引导')
         ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(image=self.last_screenshot, rect=area.rect)
@@ -303,7 +302,7 @@ class CommissionAssistantApp(ZApplication):
 
     def check_knock_knock(self) -> OperationRoundResult:
         """
-        判断是否在短信中
+        Check if in SMS
         """
         result = self.round_by_find_area(self.last_screenshot, '委托助手', '标题-短信')
         if not result.is_success:
@@ -340,7 +339,7 @@ class CommissionAssistantApp(ZApplication):
 
     def _load_auto_op(self) -> None:
         """
-        加载战斗指令
+        Load battle instructions
         """
         self.ctx.auto_battle_context.init_auto_op(
             sub_dir='auto_battle' if self.run_mode == 2 else 'dodge',
@@ -350,9 +349,8 @@ class CommissionAssistantApp(ZApplication):
 
     def check_fishing(self) -> OperationRoundResult | None:
         """
-        判断是否进入钓鱼画面
-        - 左上角有返回
-        - 出现了抛竿文本
+        - 
+        -
         """
         if self._need_pause_in_background():
             return self.round_wait('等待游戏切换至前台', wait=1)
@@ -375,7 +373,7 @@ class CommissionAssistantApp(ZApplication):
 
     def check_main_story(self) -> bool:
         """
-        判断是否进入了剧情模式 右上角有 菜单/跳过/自动
+        Determine whether story mode is entered; top right has Menu/Skip/Auto
         """
         area = self.ctx.screen_loader.get_area('委托助手', '文本-剧情右上角')
         ocr_result_map = self.ctx.ocr_service.get_ocr_result_map(
@@ -392,7 +390,7 @@ class CommissionAssistantApp(ZApplication):
     @operation_node(Lng.OP_K_39EE129A50, node_max_retry_times=5)
     def story_mode(self) -> OperationRoundResult:
         """
-        剧情模式：右上角有 菜单/自动/跳过（点击前后显隐性或位置性会改变）
+        Story mode: top right has Menu/Auto/Skip (visibility or position changes before and after click)
         """
 
         if self._need_pause_in_background():

@@ -1,8 +1,8 @@
 """
-企业微信应用推送渠道
+WeChat Work Application Push Channel
 
-提供通过企业微信应用发送文本和图文消息的功能。
-需要配置 CorpID, CorpSecret, AgentId，并支持图片上传。
+Provides functionality to send text and rich media messages via WeChat Work application.
+Requires configuration of CorpID, CorpSecret, AgentId, and supports image upload.
 """
 
 import json
@@ -22,7 +22,7 @@ from one_dragon.utils.i18_utils import gt
 
 
 class WorkWeixinApp(PushChannel):
-    """企业微信应用推送渠道实现类"""
+    """WorkWeixinApp push channel implementation class"""
 
     # API
     _BASE_API_URL = "https://qyapi.weixin.qq.com"
@@ -32,14 +32,14 @@ class WorkWeixinApp(PushChannel):
     _access_token_lock = threading.Lock()
 
     def __init__(self) -> None:
-        """初始化企业微信应用推送渠道"""
+        """Initialize WorkWeixinApp push channel"""
         config_schema = [
             PushChannelConfigField(
                 var_suffix="CORP_ID",
                 title=gt(Lng.UI_K_2EEEB3035C),
                 icon="APPLICATION",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="企业微信后台 -> 我的企业 -> 企业信息 -> 企业 ID",
+                placeholder=gt('WeCom Admin -> My Company -> Company Info -> Corp ID'),
                 required=True,
             ),
             PushChannelConfigField(
@@ -47,7 +47,7 @@ class WorkWeixinApp(PushChannel):
                 title=gt(Lng.UI_K_2C9C0D1726),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="企业微信后台 -> 应用管理 -> 自建应用 -> 你的应用 -> Secret",
+                placeholder=gt('WeCom Admin -> App Management -> Custom Apps -> Your App -> Secret'),
                 required=True,
             ),
             PushChannelConfigField(
@@ -55,7 +55,7 @@ class WorkWeixinApp(PushChannel):
                 title=gt(Lng.UI_K_348ABDA7DD),
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="企业微信后台 -> 应用管理 -> 自建应用 -> 你的应用 -> AgentId",
+                placeholder=gt('WeCom Admin -> App Management -> Custom Apps -> Your App -> AgentId'),
                 required=True,
             ),
             PushChannelConfigField(
@@ -63,7 +63,7 @@ class WorkWeixinApp(PushChannel):
                 title=gt(Lng.UI_K_3534EE72E2),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="成员ID，多个用 '|' 分隔。默认 @all",
+                placeholder=gt("Member IDs, separate multiple with '|'. Default @all"),
                 default="@all",
                 required=False,
             ),
@@ -83,8 +83,8 @@ class WorkWeixinApp(PushChannel):
         proxies: Optional[dict[str, str]]
     ) -> Tuple[str, str]:
         """
-        获取企业微信应用的 access_token，并进行缓存管理。
-        access_token 有效期 7200 秒，会提前 300 秒刷新。
+        Get the access_token for the WeChat Work application and manage caching.
+        The access_token is valid for 7200 seconds and will be refreshed 300 seconds in advance.
         """
         with self._access_token_lock:
             cached_token, expires_at = self._last_access_token_info
@@ -123,8 +123,8 @@ class WorkWeixinApp(PushChannel):
         proxies: Optional[dict[str, str]]
     ) -> Tuple[str, str]:
         """
-        上传图片到企业微信临时素材，获取 media_id。
-        临时素材 media_id 在 3 天内有效。
+        Upload an image to WeChat Work temporary material and obtain a media_id.
+        The temporary material media_id is valid for 3 days.
         """
         upload_url = f"{self._BASE_API_URL}/cgi-bin/media/upload?access_token={access_token}&type=image"
 
@@ -161,8 +161,8 @@ class WorkWeixinApp(PushChannel):
         proxies: Optional[dict[str, str]]
     ) -> Tuple[str, str]:
         """
-        上传图片到企业微信，获取永久URL。
-        文档地址：https://qyapi.weixin.qq.com/cgi-bin/media/uploadimg?access_token=ACCESS_TOKEN
+        Upload an image to WeChat Work and get a permanent URL.
+        Documentation URL: https://qyapi.weixin.qq.com/cgi-bin/media/uploadimg?access_token=ACCESS_TOKEN
         """
         upload_url = f"{self._BASE_API_URL}/cgi-bin/media/uploadimg?access_token={access_token}"
 
@@ -199,7 +199,7 @@ class WorkWeixinApp(PushChannel):
         message_payload: dict,
         proxies: Optional[dict[str, str]]
     ) -> Tuple[bool, str]:
-        """封装企业微信发送消息 API 调用"""
+        """Encapsulates the WeChat Work send message API call."""
         send_url = f"{self._BASE_API_URL}/cgi-bin/message/send?access_token={access_token}"
         headers = {"Content-Type": "application/json; charset=utf-8"}
 
@@ -231,17 +231,17 @@ class WorkWeixinApp(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到企业微信应用
+        Push a message to the WeChat Work application
 
         Args:
-            config: 配置字典，包含 CORP_ID、CORP_SECRET、AGENT_ID、TO_USER
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（可选，将作为图文消息的封面图，并将其URL插入到content尾部）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing CORP_ID, CORP_SECRET, AGENT_ID, TO_USER
+            title: Message title
+            content: Message content
+            image: Image data (optional, will be used as the cover image of the rich media message and its URL appended to the end of content)
+            proxy_url: Proxy URL
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Whether successful and error message
         """
         ok, msg = self.validate_config(config)
         if not ok:
@@ -345,13 +345,13 @@ class WorkWeixinApp(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证企业微信应用配置
+        Validate WeChat Work application configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed and error message
         """
         corpid = config.get('CORP_ID', '')
         corpsecret = config.get('CORP_SECRET', '')

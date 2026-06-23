@@ -6,7 +6,7 @@ from one_dragon_qt.utils.layout_utils import Margins
 
 class Column(QWidget):
     """
-    垂直布局容器组件，用于将多个组件在垂直方向上排列。
+    Vertical layout container widget, used to arrange multiple widgets vertically in a column.
 
     Usage:
         column = Column(spacing=8, margins=Margins(10, 5, 10, 5))

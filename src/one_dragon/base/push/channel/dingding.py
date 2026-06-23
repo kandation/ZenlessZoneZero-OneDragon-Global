@@ -8,6 +8,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.i18_utils import gt
 
 
 class DingDingBot(PushChannel):
@@ -19,7 +20,7 @@ class DingDingBot(PushChannel):
                 title="Secret",
                 icon="CERTIFICATE",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入钉钉机器人的Secret密钥",
+                placeholder=gt('Enter DingTalk robot secret'),
                 required=True
             ),
             PushChannelConfigField(
@@ -27,7 +28,7 @@ class DingDingBot(PushChannel):
                 title="Token",
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
-                placeholder="请输入钉钉机器人的Token密钥",
+                placeholder=gt('Enter DingTalk robot token'),
                 required=True
             )
         ]
@@ -40,14 +41,11 @@ class DingDingBot(PushChannel):
 
     def _generate_sign(self, secret: str, timestamp: str) -> str:
         """
-        生成钉钉机器人签名
-
         Args:
-            secret: 密钥
-            timestamp: 时间戳
+            secret: 
+            timestamp: 
 
         Returns:
-            签名结果
         """
         secret_enc = secret.encode('utf-8')
         string_to_sign = '{}\n{}'.format(timestamp, secret)
@@ -65,17 +63,17 @@ class DingDingBot(PushChannel):
         proxy_url: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息到钉钉机器人
+        Push message to DingTalk robot
 
         Args:
-            config: 配置字典，包含 SECRET 和 TOKEN
-            title: 消息标题
-            content: 消息内容
-            image: 图片数据（钉钉机器人暂不支持图片推送）
-            proxy_url: 代理地址
+            config: Configuration dictionary containing SECRET and TOKEN
+            title: Message title
+            content: Message content
+            image: Image data (DingTalk robot does not support image push yet)
+            proxy_url: Proxy address
 
         Returns:
-            tuple[bool, str]: 是否成功、错误信息
+            tuple[bool, str]: Success status and error message
         """
         try:
             secret = config.get('SECRET', '')
@@ -130,13 +128,13 @@ class DingDingBot(PushChannel):
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
         """
-        验证钉钉机器人配置
+        Validate DingTalk bot configuration
 
         Args:
-            config: 配置字典
+            config: Configuration dictionary
 
         Returns:
-            tuple[bool, str]: 验证是否通过、错误信息
+            tuple[bool, str]: Whether validation passed, error message
         """
         secret = config.get('SECRET', '')
         token = config.get('TOKEN', '')

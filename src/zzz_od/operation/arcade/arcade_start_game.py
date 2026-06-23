@@ -15,7 +15,6 @@ class ArcadeStartGame(ZOperation):
 
     def __init__(self, ctx: ZContext, game_name: str):
         """
-        电玩店里开始一局游戏
         :param ctx:
         """
         ZOperation.__init__(self, ctx,

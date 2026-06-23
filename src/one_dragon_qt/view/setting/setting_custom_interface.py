@@ -83,7 +83,7 @@ class SettingCustomInterface(VerticalScrollInterface):
             extra_btn=self.custom_theme_color_btn,
             password_hint='使用此功能需要密码哦~',
             password_hash='b0cd76b7d7829362d581b739c0b295abf53182792609078bb17a9dd917ffba7c',
-            dialog_title='嘻嘻~',
+            dialog_title=gt('Hehe~'),
             dialog_content=Lng.UI_WRONG_PASSWORD,
             dialog_button_text='再试试吧',
         )
@@ -108,7 +108,7 @@ class SettingCustomInterface(VerticalScrollInterface):
             extra_btn=self.banner_select_btn,
             password_hint='使用此功能需要密码哦~',
             password_hash='d678f04ece93caaa4d030696429101725cbf31657dd9ded4fdc3b71b3ee05c54',
-            dialog_title='嘻嘻~',
+            dialog_title=gt('Hehe~'),
             dialog_content=Lng.UI_WRONG_PASSWORD,
             dialog_button_text='再试试吧',
         )
@@ -170,7 +170,7 @@ class SettingCustomInterface(VerticalScrollInterface):
             self.reload_banner()
 
     def _on_background_type_changed(self, index: int, value: str) -> None:
-        """背景类型改变时的回调"""
+        """Callback when background type changes"""
         self.reload_banner()
 
     def reload_banner(self) -> None:

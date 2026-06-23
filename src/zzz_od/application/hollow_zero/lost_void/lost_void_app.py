@@ -132,11 +132,11 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_4C0CC8DE69)
     @operation_node(Lng.OP_K_8D062277EF)
     def wait_lost_void_entry(self) -> OperationRoundResult:
-        """等待迷失之地入口加载。"""
+        """Wait for the Lost Void entry to load."""
         return self._wait_for_lost_void_entry()
 
     def _wait_for_lost_void_entry(self) -> OperationRoundResult:
-        """等待迷失之地入口加载完成。"""
+        """Wait for the Lost Void entry to finish loading."""
         result = self.round_by_find_and_click_area(self.last_screenshot, '迷失之地-入口', '按钮-更新弹窗-关闭')
         if result.is_success:
             return self.round_retry(result.status, wait=0.5)
@@ -159,12 +159,11 @@ class LostVoidApp(ZApplication):
     @operation_node(Lng.OP_K_D0FCF332A0)
     def check_bounty_commission_before(self) -> OperationRoundResult:
         """
-        识别悬赏委托完成进度
-        通过OCR识别屏幕中 '8000' 出现的次数来判断:
-        - 1次: xxxx/8000 (未完成)
-        - 2次: 8000/8000 (已完成)
+        OCR '8000' :
+        - 1: xxxx/8000 ()
+        - 2: 8000/8000 ()
 
-        :return: 操作结果
+        :return:
         """
         if not self.config.is_bounty_commission_mode:
             if self.run_record.is_finished_by_day:
@@ -210,7 +209,7 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_1905CE45F3)
     @operation_node(Lng.OP_K_91CA897365, node_max_retry_times=300)
     def click_period_in_entry(self) -> OperationRoundResult:
-        """在入口页点击周期标签。"""
+        """Click the cycle tab on the entry page."""
         result = self.round_by_find_area(
             self.last_screenshot,
             '迷失之地-入口',
@@ -237,7 +236,7 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_91CA897365, status=Lng.STATUS_K_36FFEB68A0)
     @operation_node(Lng.OP_K_B2D09EE451)
     def matrix_goto_challenge(self) -> OperationRoundResult:
-        """在矩阵行动入口点击前往挑战。"""
+        """Click 'Go to Challenge' at the Matrix operation entrance."""
         return self.round_by_find_and_click_area(
             self.last_screenshot,
             '迷失之地-入口',
@@ -249,7 +248,7 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_B2D09EE451)
     @operation_node(Lng.OP_K_DCDC1B0407)
     def matrix_click_next_step(self) -> OperationRoundResult:
-        """在矩阵行动入口点击下一步。"""
+        """Click 'Next step' at the Matrix operation entrance."""
         return self.round_by_find_and_click_area(
             self.last_screenshot,
             '迷失之地-入口',
@@ -399,7 +398,7 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_619EDAD384)
     @operation_node(Lng.OP_K_2ADE593E74)
     def matrix_click_support_agent(self) -> OperationRoundResult:
-        """在矩阵行动页面点击协战代理人。"""
+        """Click the support agent on the Matrix operation page."""
         return self.round_by_find_and_click_area(
             self.last_screenshot,
             '迷失之地-矩阵行动',
@@ -472,7 +471,7 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_FB59546918)
     @operation_node(Lng.OP_K_4925B7882B)
     def matrix_start_challenge(self) -> OperationRoundResult:
-        """在矩阵行动页面点击开始挑战。"""
+        """Click 'Start Challenge' on the Matrix operation page."""
         return self.round_by_find_and_click_area(
             self.last_screenshot,
             '迷失之地-矩阵行动',
@@ -494,7 +493,7 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_EBB18E6A28, status=Lng.STATUS_K_7BF5BC06A0)
     @operation_node(Lng.OP_K_D861606810, node_max_retry_times=300)
     def click_regular_in_matrix_explore(self) -> OperationRoundResult:
-        """在入口页点击常规标签。"""
+        """Click the regular tab on the entry page."""
         mission_name = self.config.mission_name
         mission_area_name = f'按钮-{mission_name}'
 
@@ -525,7 +524,7 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_D861606810, status=Lng.STATUS_K_3E078C8752)
     @operation_node(Lng.OP_K_C58F1AA902, node_max_retry_times=300)
     def click_target_mission_in_matrix_explore(self) -> OperationRoundResult:
-        """在入口页点击目标副本入口。"""
+        """Click the target mission entrance on the entry page."""
         mission_name = self.config.mission_name
         target_screen_name = f'迷失之地-{mission_name}'
         mission_area_name = f'按钮-{mission_name}'
@@ -557,7 +556,7 @@ class LostVoidApp(ZApplication):
     @operation_node(Lng.OP_K_3067F8036B)
     def check_for_mission(self) -> OperationRoundResult:
         """
-        针对不同的副本类型 进行对应的所需识别
+        Perform corresponding recognition for different mission types.
         :return:
         """
         mission_name = self.config.mission_name
@@ -609,7 +608,7 @@ class LostVoidApp(ZApplication):
 
     def _choose_strategy_by_chase_new_mode(self) -> OperationRoundResult:
         """
-        追新模式下的选择逻辑
+        Selection logic in chase new mode
         """
         # See code.
         log.debug(*log_nt('[Chase Mode] Starting level-less circle pipeline analysis...'))
@@ -702,7 +701,7 @@ class LostVoidApp(ZApplication):
 
     def _swipe_strategy_list(self) -> None:
         """
-        滑动调查战略列表
+        Swipe investigation strategy list
         """
         # ,
         start = Point(self.ctx.controller.standard_width // 2, self.ctx.controller.standard_height // 2.5)
@@ -712,7 +711,7 @@ class LostVoidApp(ZApplication):
 
     def _click_confirm_after_strategy_chosen(self) -> OperationRoundResult:
         """
-        选择战略后，点击确定按钮
+        After selecting a strategy, click the confirm button.
         """
         ocr_result_map = self.ctx.ocr.run_ocr(self.last_screenshot)
         ocr_word_list = list(ocr_result_map.keys())
@@ -728,7 +727,7 @@ class LostVoidApp(ZApplication):
 
     def _choose_strategy_by_ocr(self) -> OperationRoundResult:
         """
-        通过OCR识别选择调查战略
+        Select investigation strategy via OCR recognition
         """
         ocr_result_map = self.ctx.ocr.run_ocr(self.last_screenshot)
         ocr_word_list = list(ocr_result_map.keys())
@@ -776,8 +775,8 @@ class LostVoidApp(ZApplication):
     @operation_node(Lng.OP_K_2B2D841D60)
     def check_predefined_team(self) -> OperationRoundResult:
         """
-        根据配置判断是否需要切换编队
-        :return:
+        Determine if team switch is needed based on configuration
+:return:
         """
         self.use_priority_agent = False
         mission_name = self.config.mission_name
@@ -799,8 +798,8 @@ class LostVoidApp(ZApplication):
 
     def get_target_team_idx_by_priority(self) -> int:
         """
-        根据当前识别的优先代理人 选择最合适的预备编队
-        :return:
+        Select the most suitable backup team based on currently recognized priority agents
+:return:
         """
         best_match_team_idx: int = self.ctx.lost_void.challenge_config.predefined_team_idx  # See code.
         best_match_agent_cnt: int = 0

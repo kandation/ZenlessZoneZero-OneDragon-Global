@@ -8,7 +8,7 @@ from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAda
 
 
 class AdapterInitMixin:
-    """为依赖 ``YamlConfigAdapter`` 的控件提供统一的初始化逻辑。"""
+    """Provides unified initialization logic for widgets that depend on ``YamlConfigAdapter``."""
 
     adapter: YamlConfigAdapter | None
     _adapter_load_generation: int
@@ -21,7 +21,7 @@ class AdapterInitMixin:
         self._adapter_load_generation = 0
 
     def init_with_adapter(self, adapter: YamlConfigAdapter | None) -> None:
-        """绑定适配器并异步同步初始值。"""
+        """Bind the adapter and asynchronously sync initial values."""
         self.adapter = adapter
         self._adapter_load_generation += 1
         current_generation = self._adapter_load_generation
@@ -40,7 +40,7 @@ class AdapterInitMixin:
         QTimer.singleShot(0, load_value)
 
     def default_adapter_value(self) -> Any:
-        """当没有适配器时使用的默认值。"""
+        """Default value used when there is no adapter."""
         return None
 
     def _get_adapter_value(self, adapter: YamlConfigAdapter) -> Any:
@@ -66,7 +66,7 @@ class AdapterInitMixin:
         )
 
     def _on_adapter_value_applied(self, value: Any) -> None:
-        """值被应用后调用，可用于执行额外逻辑。"""
+        """Called after the value is applied, can be used to execute additional logic."""
         pass
 
     def _schedule_value_apply(self, value: Any, generation: int) -> None:

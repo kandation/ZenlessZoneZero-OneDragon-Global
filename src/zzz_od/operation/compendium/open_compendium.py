@@ -11,8 +11,8 @@ class OpenCompendium(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        打开快捷手册
-        使用了打开菜单 会包含返回大世界的操作
+        Open the quick compendium
+        Uses open menu, which includes returning to the main world
         """
         ZOperation.__init__(
             self,
@@ -28,7 +28,7 @@ class OpenCompendium(ZOperation):
     @operation_node(Lng.OP_K_D308EC249F)
     def click_more(self) -> OperationRoundResult:
         """
-        点击更多
+        Click more
         """
         area = self.ctx.screen_loader.get_area('菜单', '底部列表')
         return self.round_by_ocr_and_click(self.last_screenshot, '快捷手册', area=area,

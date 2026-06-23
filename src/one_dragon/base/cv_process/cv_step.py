@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class CvPipelineContext:
     """
-    一个图像处理流水线的上下文
+    Context for an image processing pipeline
     """
     def __init__(self, source_image: np.ndarray, service: 'CvService | None' = None, debug_mode: bool = True, start_time: float | None = None, timeout: float | None = None):
         self.source_image: np.ndarray = source_image  # ()
@@ -37,7 +37,7 @@ class CvPipelineContext:
     @property
     def is_success(self) -> bool:
         """
-        判断流水线是否执行成功
+        Determine if the pipeline executed successfully.
         :return:
         """
         return self.error_str is None and self.success
@@ -45,7 +45,7 @@ class CvPipelineContext:
     @property
     def od_ctx(self) -> 'OneDragonContext':
         """
-        通过service获取上下文
+        service
         :return:
         """
         return self.service.od_ctx if self.service else None
@@ -60,8 +60,8 @@ class CvPipelineContext:
 
     def check_timeout(self) -> bool:
         """
-        检查是否已经超时
-        :return: True表示已超时，False表示未超时
+        Check if timeout has occurred.
+        :return: True if timed out, False if not.
         """
         if self.timeout is None:
             return False
@@ -69,9 +69,9 @@ class CvPipelineContext:
 
     def get_absolute_rects(self) -> List[tuple[int, int, int, int]]:
         """
-        获取所有轮廓的绝对坐标矩形框(x1, y1, x2, y2格式)
+        Get the absolute coordinate rectangles for all contours (x1, y1, x2, y2 format).
         Returns:
-            轮廓的绝对坐标列表，每个元素为 (x1, y1, x2, y2) 格式
+            List of absolute coordinates for contours, each element in (x1, y1, x2, y2) format.
         """
         rects = []
         for contour in self.contours:
@@ -86,9 +86,9 @@ class CvPipelineContext:
 
     def get_absolute_rect_pairs(self) -> List[tuple[np.ndarray, tuple[int, int, int, int]]]:
         """
-        获取轮廓和对应的绝对坐标矩形框对(x1, y1, x2, y2格式)
+        Get pairs of contours and their absolute coordinate rectangles (x1, y1, x2, y2 format).
         Returns:
-            轮廓和对应绝对坐标的列表，每个元素为 (轮廓, (x1, y1, x2, y2))
+            List of (contour, (x1, y1, x2, y2)) pairs.
         """
         pairs = []
         for contour in self.contours:
@@ -103,15 +103,15 @@ class CvPipelineContext:
 
     def format_absolute_rect_xywh(self, x: int, y: int, w: int, h: int) -> str:
         """
-        格式化相对矩形坐标为xywh格式的绝对坐标字符串
+        Format relative rectangle coordinates into xywh absolute coordinate string.
         Args:
-            x: 相对X坐标
-            y: 相对Y坐标
-            w: 宽度
-            h: 高度
+            x: Relative X coordinate.
+            y: Relative Y coordinate.
+            w: Width.
+            h: Height.
 
         Returns:
-            绝对矩形坐标的字符串表示，格式如: "(100, 200, 50, 30)"，表示(x, y, w, h)
+            String representation of absolute rectangle coordinates, e.g., "(100, 200, 50, 30)" representing (x, y, w, h).
         """
         abs_x = x + self.crop_offset[0]
         abs_y = y + self.crop_offset[1]
@@ -119,15 +119,15 @@ class CvPipelineContext:
 
     def format_absolute_rect_xyxy(self, x: int, y: int, w: int, h: int) -> str:
         """
-        格式化相对矩形坐标为xyxy格式的绝对坐标字符串
+        Format relative rectangle coordinates into xyxy absolute coordinate string.
         Args:
-            x: 相对X坐标
-            y: 相对Y坐标
-            w: 宽度
-            h: 高度
+            x: Relative X coordinate.
+            y: Relative Y coordinate.
+            w: Width.
+            h: Height.
 
         Returns:
-            绝对矩形坐标的字符串表示，格式如: "(100, 200, 150, 230)"，表示(x1, y1, x2, y2)
+            String representation of absolute rectangle coordinates, e.g., "(100, 200, 150, 230)" representing (x1, y1, x2, y2).
         """
         x1 = x + self.crop_offset[0]
         y1 = y + self.crop_offset[1]
@@ -138,7 +138,7 @@ class CvPipelineContext:
 
 class CvStep:
     """
-    所有图像处理步骤的基类
+    Base class for all image processing steps
     """
 
     def __init__(self, name: str):
@@ -148,7 +148,7 @@ class CvStep:
 
     def _init_params(self):
         """
-        使用默认值初始化参数
+        Initialize parameters with default values
         """
         param_defs = self.get_params()
         for param_name, definition in param_defs.items():
@@ -156,14 +156,14 @@ class CvStep:
 
     def get_params(self) -> Dict[str, Any]:
         """
-        获取该步骤的所有可调参数及其定义
+        Get all adjustable parameters and their definitions for this step.
         :return:
         """
         return {}
 
     def to_dict(self) -> Dict[str, Any]:
         """
-        将步骤转换为可序列化的字典
+        Convert step to serializable dictionary
         """
         # params ，
         params_copy = {}
@@ -180,7 +180,7 @@ class CvStep:
 
     def update_from_dict(self, data: Dict[str, Any]):
         """
-        从字典更新步骤的参数
+        Update step parameters from dictionary
         """
         param_defs = self.get_params()
         params_data = data.get('params', {})
@@ -194,15 +194,14 @@ class CvStep:
 
     def get_description(self) -> str:
         """
-        获取该步骤的详细说明
+        Get the detailed description of this step.
         :return:
         """
         return ""
 
     def execute(self, context: CvPipelineContext, **kwargs):
         """
-        执行处理步骤
-        :param context: 流水线上下文
+        :param context:
         """
         # ，
         run_params = {**self.params, **kwargs}
@@ -210,16 +209,16 @@ class CvStep:
 
     def _execute(self, context: CvPipelineContext, **kwargs):
         """
-        子类需要重写的执行方法
+        Execution method to be overridden by subclasses
         """
         pass
 
     def _crop_image_and_update_context(self, context: CvPipelineContext, rect, operation_name: str):
         """
-        一个统一的裁剪方法，执行裁剪并更新上下文中的坐标偏移
-        :param context: 流水线上下文
-        :param rect: 裁剪区域
-        :param operation_name: 用于日志记录的操作名称
+        A unified cropping method that crops and updates coordinate offsets in the context.
+        :param context: Pipeline context.
+        :param rect: Cropping region.
+        :param operation_name: Operation name for logging.
         """
         if rect is None:
             context.error_str = f"错误: {operation_name} 的裁剪区域为空"

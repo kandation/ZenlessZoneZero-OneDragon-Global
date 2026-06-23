@@ -10,7 +10,7 @@ class StateRecord:
                  trigger_time_add: Optional[float] = None,
                  is_clear: bool = False,):
         """
-        单次的状态记录
+        Single state record
         """
         self.state_name: str = state_name
         self.is_clear: bool = is_clear  # See code.
@@ -34,7 +34,6 @@ class StateRecorder:
 
     def update_state_record(self, record: StateRecord) -> None:
         """
-        状态事件被触发时 记录触发的时间
         :param record:
         :return:
         """
@@ -56,7 +55,7 @@ class StateRecorder:
 
     def clear_state_record(self) -> None:
         """
-        互斥事件发生时 清空
+        Clear when a mutually exclusive event occurs
         """
         if self.last_record_time == -1:
             # See code.
@@ -66,14 +65,14 @@ class StateRecorder:
 
     def reset_to_initial(self) -> None:
         """
-        重置状态到初始值，即从未触发过的状态
+        Reset state to initial value, i.e., state that has never been triggered
         """
         self.last_record_time = -1
         self.last_value = None
 
     def dispose(self) -> None:
         """
-        销毁时 解绑事件
+        On dispose, unbind events
         :return:
         """
         self.state_name = None

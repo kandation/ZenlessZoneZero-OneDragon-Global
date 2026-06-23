@@ -203,7 +203,7 @@ class Agent:
                  state_list: list[AgentStateDef] | None = None,
                  ):
         """
-        代理人
+        Agent
         """
         self.agent_id: str = agent_id  # See code.
         # ID  context
