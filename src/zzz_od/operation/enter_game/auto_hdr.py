@@ -23,7 +23,7 @@ class DisableAutoHDR(Operation):
         :return: OperationRoundResult
         """
         if self.ctx.game_account_config.game_path == '':
-            return self.round_fail('未配置游戏路径')
+            return self.round_fail('Game path not configured')
 
         try:
             key_path = "Software\\Microsoft\\DirectX\\UserGpuPreferences"
@@ -44,10 +44,10 @@ class DisableAutoHDR(Operation):
                 winreg.SetValueEx(key, game_path, 0, winreg.REG_SZ, "AutoHDREnable=2096;")
                 log.info(*log_nt('Registry key set: %(p0)s -> AutoHDREnable=2096', p0=game_path))
 
-            return self.round_success('已禁用HDR', wait=0.5)
+            return self.round_success('HDR disabled', wait=0.5)
         except WindowsError as e:
             log.error(*log_nt('Failed to set registry: %(p0)s', p0=str(e)))
-            return self.round_fail('设置注册表失败')
+            return self.round_fail('Failed to set registry')
 
 class EnableAutoHDR(Operation):
     def __init__(self, ctx: ZContext):
@@ -62,7 +62,7 @@ class EnableAutoHDR(Operation):
         :return: OperationRoundResult
         """
         if self.ctx.game_account_config.game_path == '':
-            return self.round_fail('未配置游戏路径')
+            return self.round_fail('Game path not configured')
 
         try:
             key_path = "Software\\Microsoft\\DirectX\\UserGpuPreferences"
@@ -78,7 +78,7 @@ class EnableAutoHDR(Operation):
                     winreg.DeleteValue(key, game_path)
                     log.info(*log_nt('Deleted HDR setting key value'))
 
-            return self.round_success('已启用HDR', wait=0.5)
+            return self.round_success('HDR enabled', wait=0.5)
         except WindowsError as e:
             log.error(*log_nt('Modify registry failed: %(p0)s', p0=str(e)))
-            return self.round_fail('修改注册表失败')
+            return self.round_fail('Failed to modify registry')

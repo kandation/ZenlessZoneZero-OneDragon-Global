@@ -19,7 +19,7 @@ from one_dragon.i18n import Lng
 
 class OneDragonApp(Application):
 
-    STATUS_ALL_DONE: ClassVar[str] = '全部结束'
+    STATUS_ALL_DONE: ClassVar[str] = Lng.STATUS_K_FE0CC2A89A
     STATUS_NEXT: ClassVar[str] = '下一个'
     STATUS_NO_LOGIN: ClassVar[str] = "下一个"
 
@@ -124,7 +124,7 @@ class OneDragonApp(Application):
     @operation_node(Lng.OP_SWITCH_ACCOUNT, screenshot_before_round=False)
     def switch_account(self) -> OperationRoundResult:
         if len(self._instance_list) == 1:
-            return self.round_success('无需切换账号')
+            return self.round_success('No account switch needed')
         if self._op_to_switch_account is None:
             return self.round_fail('未实现切换账号')
         else:

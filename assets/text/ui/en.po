@@ -5812,3 +5812,57 @@ msgstr "Please manage it properly yourself"
 
 msgid "Auto-fill related configuration after selection"
 msgstr "Auto-fill related configuration after selection"
+
+msgid "HDR disabled"
+msgstr "HDR disabled"
+
+msgid "HDR enabled"
+msgstr "HDR enabled"
+
+msgid "Retry"
+msgstr "Retry"
+
+msgid "Wait"
+msgstr "Wait"
+
+msgid "Game window not open: %(title)s"
+msgstr "Game window not open: %(title)s"
+
+msgid "Game path not configured"
+msgstr "Game path not configured"
+
+msgid "Game path not configured. Go to [ Account Management ] -> [ Game Path ] to set manually."
+msgstr "Game path not configured. Go to [ Account Management ] -> [ Game Path ] to set manually."
+
+msgid "Failed to set registry"
+msgstr "Failed to set registry"
+
+msgid "Failed to modify registry"
+msgstr "Failed to modify registry"
+
+msgid "No game screenshot captured"
+msgstr "No game screenshot captured"
+
+msgid "Account/password not configured"
+msgstr "Account/password not configured"
+
+msgid "Bilibili username not configured; cannot switch logged-in Bilibili account"
+msgstr "Bilibili username not configured; cannot switch logged-in Bilibili account"
+
+msgid "Logged-in user not found: %(name)s"
+msgstr "Logged-in user not found: %(name)s"
+
+msgid "Resource download timed out"
+msgstr "Resource download timed out"
+
+msgid "Waiting to switch account"
+msgstr "Waiting to switch account"
+
+msgid "Waiting after enter-game click"
+msgstr "Waiting after enter-game click"
+
+msgid "Waiting for loading or open world after login"
+msgstr "Waiting for loading or open world after login"
+
+msgid "Exception"
+msgstr "Exception"

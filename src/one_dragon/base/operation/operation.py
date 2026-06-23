@@ -28,11 +28,10 @@ from one_dragon.base.screen import screen_utils
 from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.base.screen.screen_utils import FindAreaResultEnum, OcrClickResultEnum
 from one_dragon.utils import debug_utils, str_utils
+from one_dragon.i18n import Lng, resolve_display_text, translate_status
 from one_dragon.i18n.ocr_text import ocr_text
-from one_dragon.utils.i18_utils import coalesce_gt, gt
-from one_dragon.utils.log_i18n import log_nt, log_pt
+from one_dragon.utils.log_i18n import format_log_message, log_nt, log_pt
 from one_dragon.utils.log_utils import log
-from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from one_dragon.base.operation.one_dragon_context import OneDragonContext
@@ -367,7 +366,10 @@ class Operation(OperationBase):
         if self.ctx.is_game_window_ready:
             return self.round_success()
         else:
-            return self.round_fail('未打开游戏窗口 %s' % self.ctx.controller.game_win.win_title)
+            return self.round_fail(format_log_message(
+                'Game window not open: %(title)s',
+                title=self.ctx.controller.game_win.win_title,
+            ))
 
     def open_and_enter_game(self) -> OperationRoundResult:
         """
@@ -421,9 +423,11 @@ class Operation(OperationBase):
                 if (self._current_node is None
                         or (self._current_node is not None and not self._current_node.mute)
                 ):
-                    node_name = 'none' if self._current_node is None else self._current_node.cn
-                    from_node_name = 'none' if self._previous_node is None else self._previous_node.cn
-                    round_result_status = 'none' if round_result is None else coalesce_gt(round_result.status, round_result.status_display, model='ui')
+                    node_name = 'none' if self._current_node is None else self._current_node.display_name
+                    from_node_name = 'none' if self._previous_node is None else self._previous_node.display_name
+                    round_result_status = 'none' if round_result is None else translate_status(
+                        round_result.status, round_result.status_display,
+                    )
                     if (self._current_node is not None
                             and self._current_node.mute
                         and (round_result.result == OperationRoundResultEnum.WAIT or round_result.result == OperationRoundResultEnum.RETRY)):
@@ -439,7 +443,7 @@ class Operation(OperationBase):
                 if self.ctx.run_context.is_context_pause:  # See code.
                     self._on_pause()
             except Exception as e:
-                round_result: OperationRoundResult = self.round_retry('异常')
+                round_result: OperationRoundResult = self.round_retry('Exception')
                 if self.last_screenshot is not None:
                     file_name = self.save_screenshot()
                     log.error(*log_nt('%(p0)s execution error, related screenshot saved to %(p1)s', p0=self.display_name, p1=file_name), exc_info=True)
@@ -676,7 +680,10 @@ class Operation(OperationBase):
         Returns:
             str: The formatted display name.
         """
-        return '指令[ %s ]' % self.op_name
+        return format_log_message(
+            'Operation [ %(name)s ]',
+            name=resolve_display_text(self.op_name),
+        )
 
     def after_operation_done(self, result: OperationResult):
         """
@@ -687,13 +694,13 @@ class Operation(OperationBase):
         """
         self.ctx.unlisten_all_event(self)
         if result.success:
-            log.info(*log_nt('%(p0)s execution succeeded, returned status %(p1)s', p0=self.display_name, p1=coalesce_gt(result.status, '成功', model='ui')))
+            log.info(*log_nt('%(p0)s execution succeeded, returned status %(p1)s', p0=self.display_name, p1=translate_status(result.status, Lng.OP_SUCCESS)))
         else:
-            log.error(*log_nt('%(p0)s execution failed, returned status %(p1)s', p0=self.display_name, p1=coalesce_gt(result.status, '失败', model='ui')))
+            log.error(*log_nt('%(p0)s execution failed, returned status %(p1)s', p0=self.display_name, p1=translate_status(result.status, Lng.OP_K_ACD5CB847A)))
         self._emit_overlay_timeline(
             category="operation",
             title=self.display_name,
-            detail=f"完成: {coalesce_gt(result.status, '成功' if result.success else '失败', model='ui')}",
+            detail=f"完成: {translate_status(result.status, Lng.OP_SUCCESS if result.success else Lng.OP_K_ACD5CB847A)}",
             level="INFO" if result.success else "ERROR",
             ttl_seconds=90.0,
         )

@@ -15,6 +15,7 @@ class GameLanguageEnum(Enum):
 
     CN = ConfigItem(Lng.UI_K_D688A3A4D0, 'cn')
     EN = ConfigItem('English', 'en')
+    TH = ConfigItem('Thai', 'th')
 
 
 class GameRegionEnum(Enum):

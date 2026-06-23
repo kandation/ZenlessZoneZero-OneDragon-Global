@@ -1,0 +1,8337 @@
+{
+  "0001-起点": {
+    "zh": "0001-起点",
+    "en": "0001-Start",
+    "kind": "hollow_event"
+  },
+  "0002-齿轮硬币箱": {
+    "zh": "0002-齿轮硬币箱",
+    "en": "0002-Gear Coin Box",
+    "kind": "hollow_event"
+  },
+  "0003-危机": {
+    "zh": "0003-危机",
+    "en": "0003-Crisis",
+    "kind": "hollow_event"
+  },
+  "0004-业绩考察点": {
+    "zh": "0004-业绩考察点",
+    "en": "0004-Performance Checkpoint",
+    "kind": "hollow_event"
+  },
+  "0006-及时补给": {
+    "zh": "0006-及时补给",
+    "en": "0006-Timely Supply",
+    "kind": "hollow_event"
+  },
+  "0007-插件获取": {
+    "zh": "0007-插件获取",
+    "en": "0007-Plugin Acquisition",
+    "kind": "hollow_event"
+  },
+  "0008-扭蛋机": {
+    "zh": "0008-扭蛋机",
+    "en": "0008-Gachapon Machine",
+    "kind": "hollow_event"
+  },
+  "0009-呼叫增援": {
+    "zh": "0009-呼叫增援",
+    "en": "0009-Call for Backup",
+    "kind": "hollow_event"
+  },
+  "0010-秘径": {
+    "zh": "0010-秘径",
+    "en": "0010-Secret Path",
+    "kind": "hollow_event"
+  },
+  "0011-操纵杆": {
+    "zh": "0011-操纵杆",
+    "en": "0011-Joystick",
+    "kind": "hollow_event"
+  },
+  "0012-邂逅": {
+    "zh": "0012-邂逅",
+    "en": "0012-Encounter",
+    "kind": "hollow_event"
+  },
+  "0013-侵蚀扭蛋机": {
+    "zh": "0013-侵蚀扭蛋机",
+    "en": "0013-Corrupted Gachapon Machine",
+    "kind": "hollow_event"
+  },
+  "0014-临时拍档": {
+    "zh": "0014-临时拍档",
+    "en": "0014-Temporary Partner",
+    "kind": "hollow_event"
+  },
+  "0015-假面研究者": {
+    "zh": "0015-假面研究者",
+    "en": "0015-Masked Researcher",
+    "kind": "hollow_event"
+  },
+  "0016-鸣徽催化剂": {
+    "zh": "0016-鸣徽催化剂",
+    "en": "0016-Resonia Catalyst",
+    "kind": "hollow_event"
+  },
+  "0017-调查员": {
+    "zh": "0017-调查员",
+    "en": "0017-Investigator",
+    "kind": "hollow_event"
+  },
+  "0018-盗洞客": {
+    "zh": "0018-盗洞客",
+    "en": "0018-Tunnel Digger",
+    "kind": "hollow_event"
+  },
+  "0019-邦布商人": {
+    "zh": "0019-邦布商人",
+    "en": "0019-Bangboo Merchant",
+    "kind": "hollow_event"
+  },
+  "0020-门扉禁闭-财富": {
+    "zh": "0020-门扉禁闭-财富",
+    "en": "0020-Door Closed - Wealth",
+    "kind": "hollow_event"
+  },
+  "0021-顽固的障碍物": {
+    "zh": "0021-顽固的障碍物",
+    "en": "0021-Stubborn Obstacle",
+    "kind": "hollow_event"
+  },
+  "0022-门扉禁闭-侵蚀": {
+    "zh": "0022-门扉禁闭-侵蚀",
+    "en": "0022-Door Closed - Erosion",
+    "kind": "hollow_event"
+  },
+  "0023-残破的障碍物": {
+    "zh": "0023-残破的障碍物",
+    "en": "0023-Broken Obstacle",
+    "kind": "hollow_event"
+  },
+  "0024-双重危机": {
+    "zh": "0024-双重危机",
+    "en": "0024-Double Crisis",
+    "kind": "hollow_event"
+  },
+  "0025-门扉禁闭-善战": {
+    "zh": "0025-门扉禁闭-善战",
+    "en": "0025-Door Closed - Combat",
+    "kind": "hollow_event"
+  },
+  "0026-开启的门": {
+    "zh": "0026-开启的门",
+    "en": "0026-Open Door",
+    "kind": "hollow_event"
+  },
+  "0027-安全区": {
+    "zh": "0027-安全区",
+    "en": "0027-Safe Zone",
+    "kind": "hollow_event"
+  },
+  "0028-休息区": {
+    "zh": "0028-休息区",
+    "en": "0028-Rest Area",
+    "kind": "hollow_event"
+  },
+  "0029-失联": {
+    "zh": "0029-失联",
+    "en": "0029-Lost Contact",
+    "kind": "hollow_event"
+  },
+  "0030-侵蚀": {
+    "zh": "0030-侵蚀",
+    "en": "0030-Erosion",
+    "kind": "hollow_event"
+  },
+  "0031-净化室": {
+    "zh": "0031-净化室",
+    "en": "0031-Purification Room",
+    "kind": "hollow_event"
+  },
+  "0032-传送点": {
+    "zh": "0032-传送点",
+    "en": "Transfer Point",
+    "kind": "hollow_event"
+  },
+  "0033-真相": {
+    "zh": "0033-真相",
+    "en": "Truth",
+    "kind": "hollow_event"
+  },
+  "0034-通道": {
+    "zh": "0034-通道",
+    "en": "Passage",
+    "kind": "hollow_event"
+  },
+  "0035-巨兽": {
+    "zh": "0035-巨兽",
+    "en": "Behemoth",
+    "kind": "hollow_event"
+  },
+  "0036-奇货": {
+    "zh": "0036-奇货",
+    "en": "Rare Goods",
+    "kind": "hollow_event"
+  },
+  "0037-盲盒区域": {
+    "zh": "0037-盲盒区域",
+    "en": "Blind Box Area",
+    "kind": "hollow_event"
+  },
+  "0038-不宜久留": {
+    "zh": "0038-不宜久留",
+    "en": "Don't Linger",
+    "kind": "hollow_event"
+  },
+  "0039-奇怪的侦探": {
+    "zh": "0039-奇怪的侦探",
+    "en": "Strange Detective",
+    "kind": "hollow_event"
+  },
+  "0040-求救的信号": {
+    "zh": "0040-求救的信号",
+    "en": "Distress Signal",
+    "kind": "hollow_event"
+  },
+  "0041-调查协会补给站": {
+    "zh": "0041-调查协会补给站",
+    "en": "Investigation Association Supply Station",
+    "kind": "hollow_event"
+  },
+  "0042-精锐邦布助手": {
+    "zh": "0042-精锐邦布助手",
+    "en": "Elite Bangboo Assistant",
+    "kind": "hollow_event"
+  },
+  "0043-治安官小队": {
+    "zh": "0043-治安官小队",
+    "en": "Officer Squad",
+    "kind": "hollow_event"
+  },
+  "0044-有偿休息站": {
+    "zh": "0044-有偿休息站",
+    "en": "Paid Rest Stop",
+    "kind": "hollow_event"
+  },
+  "0045-馅饼天降": {
+    "zh": "0045-馅饼天降",
+    "en": "Pie from the Sky",
+    "kind": "hollow_event"
+  },
+  "0046-怀斯塔学会研究站": {
+    "zh": "0046-怀斯塔学会研究站",
+    "en": "Wista Society Research Station",
+    "kind": "hollow_event"
+  },
+  "0047-活化结晶": {
+    "zh": "0047-活化结晶",
+    "en": "Activated Crystal",
+    "kind": "hollow_event"
+  },
+  "0048-守门人": {
+    "zh": "0048-守门人",
+    "en": "Gatekeeper",
+    "kind": "hollow_event"
+  },
+  "0049-裂隙": {
+    "zh": "0049-裂隙",
+    "en": "Fissure",
+    "kind": "hollow_event"
+  },
+  "0051-紧急撤离点": {
+    "zh": "0051-紧急撤离点",
+    "en": "Emergency Evacuation Point",
+    "kind": "hollow_event"
+  },
+  "0052-防卫军后勤站": {
+    "zh": "0052-防卫军后勤站",
+    "en": "Defense Force Logistics Station",
+    "kind": "hollow_event"
+  },
+  "0053-王牌邦布助手": {
+    "zh": "0053-王牌邦布助手",
+    "en": "Ace Bangboo Assistant",
+    "kind": "hollow_event"
+  },
+  "0054-未知区域": {
+    "zh": "0054-未知区域",
+    "en": "Unknown Area",
+    "kind": "hollow_event"
+  },
+  "0055-奇怪的学生": {
+    "zh": "0055-奇怪的学生",
+    "en": "Strange Student",
+    "kind": "hollow_event"
+  },
+  "0056-零号银行": {
+    "zh": "0056-零号银行",
+    "en": "Zero Bank",
+    "kind": "hollow_event"
+  },
+  "0057-失效节点": {
+    "zh": "0057-失效节点",
+    "en": "Failed Node",
+    "kind": "hollow_event"
+  },
+  "0058-资源回收小组": {
+    "zh": "0058-资源回收小组",
+    "en": "Resource Recovery Team",
+    "kind": "hollow_event"
+  },
+  "0059-按压式开关": {
+    "zh": "0059-按压式开关",
+    "en": "Press Switch",
+    "kind": "hollow_event"
+  },
+  "0060-弹射-上": {
+    "zh": "0060-弹射-上",
+    "en": "Launch - Up",
+    "kind": "hollow_event"
+  },
+  "0061-轨道-上": {
+    "zh": "0061-轨道-上",
+    "en": "Orbit - Up",
+    "kind": "hollow_event"
+  },
+  "0062-同伴": {
+    "zh": "0062-同伴",
+    "en": "Companion",
+    "kind": "hollow_event"
+  },
+  "0063-弹射-下": {
+    "zh": "0063-弹射-下",
+    "en": "Warp - Down",
+    "kind": "hollow_event"
+  },
+  "0064-弹射-左": {
+    "zh": "0064-弹射-左",
+    "en": "Warp - Left",
+    "kind": "hollow_event"
+  },
+  "0065-弹射-右": {
+    "zh": "0065-弹射-右",
+    "en": "Warp - Right",
+    "kind": "hollow_event"
+  },
+  "0066-轨道-下": {
+    "zh": "0066-轨道-下",
+    "en": "Rail - Down",
+    "kind": "hollow_event"
+  },
+  "0067-轨道-左": {
+    "zh": "0067-轨道-左",
+    "en": "Rail - Left",
+    "kind": "hollow_event"
+  },
+  "0068-轨道-右": {
+    "zh": "0068-轨道-右",
+    "en": "Rail - Right",
+    "kind": "hollow_event"
+  },
+  "0069-房屋残骸": {
+    "zh": "0069-房屋残骸",
+    "en": "House Ruins",
+    "kind": "hollow_event"
+  },
+  "0070-投机客": {
+    "zh": "0070-投机客",
+    "en": "Speculator",
+    "kind": "hollow_event"
+  },
+  "0071-诡雾": {
+    "zh": "0071-诡雾",
+    "en": "Mist",
+    "kind": "hollow_event"
+  },
+  "0072-限时战斗": {
+    "zh": "0072-限时战斗",
+    "en": "Timed Battle",
+    "kind": "hollow_event"
+  },
+  "0073-业绩考察点空": {
+    "zh": "0073-业绩考察点空",
+    "en": "Performance Review (Empty)",
+    "kind": "hollow_event"
+  },
+  "0074-秘医": {
+    "zh": "0074-秘医",
+    "en": "Mysterious Doctor",
+    "kind": "hollow_event"
+  },
+  "0075-全自动医疗仓": {
+    "zh": "0075-全自动医疗仓",
+    "en": "Medical Pod",
+    "kind": "hollow_event"
+  },
+  "0076-危险目标": {
+    "zh": "0076-危险目标",
+    "en": "Dangerous Target",
+    "kind": "hollow_event"
+  },
+  "11号": {
+    "zh": "11号",
+    "en": "Soldier 11",
+    "kind": "character"
+  },
+  "404入口": {
+    "zh": "404入口",
+    "en": "404 Entrance",
+    "kind": "location"
+  },
+  "404演播厅": {
+    "zh": "404演播厅",
+    "en": "404 Studio",
+    "kind": "location"
+  },
+  "8000-电视底座绿": {
+    "zh": "8000-电视底座绿",
+    "en": "Green TV Base",
+    "kind": "hollow_event"
+  },
+  "8001-电视底座红": {
+    "zh": "8001-电视底座红",
+    "en": "Red TV Base",
+    "kind": "hollow_event"
+  },
+  "8002-电视底座大": {
+    "zh": "8002-电视底座大",
+    "en": "Large TV Base",
+    "kind": "hollow_event"
+  },
+  "9000-当前": {
+    "zh": "9000-当前",
+    "en": "Current",
+    "kind": "hollow_event"
+  },
+  "9001-空白未通行": {
+    "zh": "9001-空白未通行",
+    "en": "Blank (Not Passed)",
+    "kind": "hollow_event"
+  },
+  "9002-空白已通行": {
+    "zh": "9002-空白已通行",
+    "en": "Blank (Passed)",
+    "kind": "hollow_event"
+  },
+  "9003-空白无法通行": {
+    "zh": "9003-空白无法通行",
+    "en": "Blank (Impassable)",
+    "kind": "hollow_event"
+  },
+  "9005-空白未通行红": {
+    "zh": "9005-空白未通行红",
+    "en": "Blank (Not Passed) Red",
+    "kind": "hollow_event"
+  },
+  "9999-未知": {
+    "zh": "9999-未知",
+    "en": "Unknown",
+    "kind": "hollow_event"
+  },
+  "A及以下": {
+    "zh": "A及以下",
+    "en": "A and below",
+    "kind": "screen_ui"
+  },
+  "BUG盾": {
+    "zh": "BUG盾",
+    "en": "BUG Shield",
+    "kind": "hollow_event"
+  },
+  "EMP手雷": {
+    "zh": "EMP手雷",
+    "en": "EMP Grenade",
+    "kind": "hollow_event"
+  },
+  "Fairy智能介入": {
+    "zh": "Fairy智能介入",
+    "en": "Fairy Intervention",
+    "kind": "hollow_event"
+  },
+  "Fairy转播中": {
+    "zh": "Fairy转播中",
+    "en": "Fairy Broadcasting",
+    "kind": "hollow_event"
+  },
+  "HAND广场入口": {
+    "zh": "HAND广场入口",
+    "en": "HAND Plaza Entrance",
+    "kind": "location"
+  },
+  "HAND总部": {
+    "zh": "HAND总部",
+    "en": "HAND Headquarters",
+    "kind": "location"
+  },
+  "HIA俱乐部": {
+    "zh": "HIA俱乐部",
+    "en": "HIA Club",
+    "kind": "location"
+  },
+  "RPG弹头": {
+    "zh": "RPG弹头",
+    "en": "RPG Warhead",
+    "kind": "hollow_event"
+  },
+  "S及以下": {
+    "zh": "S及以下",
+    "en": "S and Below",
+    "kind": "screen_ui"
+  },
+  "T型拐": {
+    "zh": "T型拐",
+    "en": "T-Shaped Crowbar",
+    "kind": "hollow_event"
+  },
+  "[材料]游历-": {
+    "zh": "[材料]游历-",
+    "en": "[Mat.] Adventure-",
+    "kind": "screen_ui"
+  },
+  "[空洞]中央制造区": {
+    "zh": "[空洞]中央制造区",
+    "en": "[Hollow] Central Manufacturing Zone",
+    "kind": "location"
+  },
+  "[空洞]旧建筑群": {
+    "zh": "[空洞]旧建筑群",
+    "en": "[Hollow] Old Building Complex",
+    "kind": "location"
+  },
+  "[空洞]昔丘": {
+    "zh": "[空洞]昔丘",
+    "en": "[Hollow] Former Hill",
+    "kind": "location"
+  },
+  "[空洞]港口工厂旧址": {
+    "zh": "[空洞]港口工厂旧址",
+    "en": "[Hollow] Old Port Factory",
+    "kind": "location"
+  },
+  "[空洞]社区储运站": {
+    "zh": "[空洞]社区储运站",
+    "en": "[Hollow] Community Storage Station",
+    "kind": "location"
+  },
+  "[空洞]科研院旧址": {
+    "zh": "[空洞]科研院旧址",
+    "en": "[Hollow] Old Research Institute",
+    "kind": "location"
+  },
+  "[空洞]粗加工中心": {
+    "zh": "[空洞]粗加工中心",
+    "en": "[Hollow] Rough Processing Center",
+    "kind": "location"
+  },
+  "[空洞]职工社区旧址": {
+    "zh": "[空洞]职工社区旧址",
+    "en": "[Hollow] Old Worker Community",
+    "kind": "location"
+  },
+  "[空洞]航天城": {
+    "zh": "[空洞]航天城",
+    "en": "[Hollow] Aerospace City",
+    "kind": "location"
+  },
+  "[空洞]航天科学站": {
+    "zh": "[空洞]航天科学站",
+    "en": "[Hollow] Aerospace Science Station",
+    "kind": "location"
+  },
+  "[空洞]轻松公寓": {
+    "zh": "[空洞]轻松公寓",
+    "en": "[Hollow] Relaxed Apartments",
+    "kind": "location"
+  },
+  "[空洞]辉岭石矿场": {
+    "zh": "[空洞]辉岭石矿场",
+    "en": "[Hollow] Huiling Stone Quarry",
+    "kind": "location"
+  },
+  "[空洞]辉瓷加工基地": {
+    "zh": "[空洞]辉瓷加工基地",
+    "en": "[Hollow] Huici Processing Base",
+    "kind": "location"
+  },
+  "[空洞]青溟秘境": {
+    "zh": "[空洞]青溟秘境",
+    "en": "[Hollow] Qingming Secret Realm",
+    "kind": "location"
+  },
+  "[获取]经营-制造": {
+    "zh": "[获取]经营-制造",
+    "en": "[Acquire] Business - Manufacturing",
+    "kind": "screen_ui"
+  },
+  "bilibili游戏隐私政策提示": {
+    "zh": "bilibili游戏隐私政策提示",
+    "en": "bilibili Game Privacy Policy Notice",
+    "kind": "screen_ui"
+  },
+  "「不动如山」马拉松": {
+    "zh": "「不动如山」马拉松",
+    "en": "「Immovable Mountain」Marathon",
+    "kind": "hollow_event"
+  },
+  "「共犯」的默契": {
+    "zh": "「共犯」的默契",
+    "en": "「Accomplice」Tacit Understanding",
+    "kind": "hollow_event"
+  },
+  "「凡人之躯」马拉松": {
+    "zh": "「凡人之躯」马拉松",
+    "en": "「Mortal Body」Marathon",
+    "kind": "hollow_event"
+  },
+  "「强风吹拂」马拉松": {
+    "zh": "「强风吹拂」马拉松",
+    "en": "「Strong Wind」Marathon",
+    "kind": "hollow_event"
+  },
+  "「悭吝人」马拉松": {
+    "zh": "「悭吝人」马拉松",
+    "en": "「Miser」Marathon",
+    "kind": "hollow_event"
+  },
+  "「挥金如土」马拉松": {
+    "zh": "「挥金如土」马拉松",
+    "en": "「Spendthrift」Marathon",
+    "kind": "hollow_event"
+  },
+  "「提丰·重击者型」": {
+    "zh": "「提丰·重击者型」",
+    "en": "「Typhon - Heavy Striker Type」",
+    "kind": "mission"
+  },
+  "「符号学原理」马拉松": {
+    "zh": "「符号学原理」马拉松",
+    "en": "「Semiotics Marathon」",
+    "kind": "hollow_event"
+  },
+  "「霸主侵蚀体·庞培」": {
+    "zh": "「霸主侵蚀体·庞培」",
+    "en": "「Corrupted Overlord - Pompeii」",
+    "kind": "mission"
+  },
+  "「风雷」之音": {
+    "zh": "「风雷」之音",
+    "en": "「Sound of Wind and Thunder」",
+    "kind": "hollow_event"
+  },
+  "「风雷」之音-a": {
+    "zh": "「风雷」之音-a",
+    "en": "「Sound of Wind and Thunder-a」",
+    "kind": "hollow_event"
+  },
+  "「风雷」之音-b": {
+    "zh": "「风雷」之音-b",
+    "en": "「Sound of Wind and Thunder-b」",
+    "kind": "hollow_event"
+  },
+  "一个医药箱": {
+    "zh": "一个医药箱",
+    "en": "A Medical Kit",
+    "kind": "hollow_event"
+  },
+  "一个破损的邦布插件": {
+    "zh": "一个破损的邦布插件",
+    "en": "A Damaged Bangboo Plug-in",
+    "kind": "hollow_event"
+  },
+  "一串狗牌": {
+    "zh": "一串狗牌",
+    "en": "A String of Dog Tags",
+    "kind": "hollow_event"
+  },
+  "一手交钱一手拿货": {
+    "zh": "一手交钱一手拿货",
+    "en": "Cash on Delivery",
+    "kind": "hollow_event"
+  },
+  "一支精神放松剂": {
+    "zh": "一支精神放松剂",
+    "en": "A Mental Relaxant",
+    "kind": "hollow_event"
+  },
+  "一次性手套": {
+    "zh": "一次性手套",
+    "en": "Disposable Gloves",
+    "kind": "hollow_event"
+  },
+  "一毛不拔": {
+    "zh": "一毛不拔",
+    "en": "Stingy",
+    "kind": "hollow_event"
+  },
+  "丁尼": {
+    "zh": "丁尼",
+    "en": "Dennies",
+    "kind": "mission"
+  },
+  "万能催化剂": {
+    "zh": "万能催化剂",
+    "en": "Universal Catalyst",
+    "kind": "hollow_event"
+  },
+  "三Z设计工作室": {
+    "zh": "三Z设计工作室",
+    "en": "3Z Design Studio",
+    "kind": "location"
+  },
+  "三个火枪手": {
+    "zh": "三个火枪手",
+    "en": "The Three Musketeers",
+    "kind": "hollow_event"
+  },
+  "三只小猪": {
+    "zh": "三只小猪",
+    "en": "The Three Little Pigs",
+    "kind": "hollow_event"
+  },
+  "三头玩具听诊器": {
+    "zh": "三头玩具听诊器",
+    "en": "Three-headed Toy Stethoscope",
+    "kind": "hollow_event"
+  },
+  "三枚玻璃弹珠": {
+    "zh": "三枚玻璃弹珠",
+    "en": "Three Glass Marbles",
+    "kind": "hollow_event"
+  },
+  "三相战斗陀螺": {
+    "zh": "三相战斗陀螺",
+    "en": "Tri-Phase Battle Top",
+    "kind": "hollow_event"
+  },
+  "上层区域": {
+    "zh": "上层区域",
+    "en": "Upper Zone",
+    "kind": "location"
+  },
+  "上架": {
+    "zh": "上架",
+    "en": "List",
+    "kind": "screen_ui"
+  },
+  "上架筛选": {
+    "zh": "上架筛选",
+    "en": "List Filter",
+    "kind": "screen_ui"
+  },
+  "下一次一起玩": {
+    "zh": "下一次一起玩",
+    "en": "Play Together Next Time",
+    "kind": "hollow_event"
+  },
+  "下一步": {
+    "zh": "下一步",
+    "en": "Next",
+    "kind": "screen_ui"
+  },
+  "下一防线": {
+    "zh": "下一防线",
+    "en": "Next Defense",
+    "kind": "screen_ui"
+  },
+  "下不为例哦": {
+    "zh": "下不为例哦",
+    "en": "No More Next Time",
+    "kind": "hollow_event"
+  },
+  "下层区域": {
+    "zh": "下层区域",
+    "en": "Lower Zone",
+    "kind": "location"
+  },
+  "下架": {
+    "zh": "下架",
+    "en": "Delist",
+    "kind": "screen_ui"
+  },
+  "下次再一起找灵感吧": {
+    "zh": "下次再一起找灵感吧",
+    "en": "Let's find inspiration together next time",
+    "kind": "hollow_event"
+  },
+  "下次再依靠你": {
+    "zh": "下次再依靠你",
+    "en": "I'll rely on you next time",
+    "kind": "hollow_event"
+  },
+  "下次再雇你": {
+    "zh": "下次再雇你",
+    "en": "I'll hire you next time",
+    "kind": "hollow_event"
+  },
+  "下次指名你": {
+    "zh": "下次指名你",
+    "en": "I'll request you next time",
+    "kind": "hollow_event"
+  },
+  "不付费直接使用": {
+    "zh": "不付费直接使用",
+    "en": "Use for free",
+    "kind": "hollow_event"
+  },
+  "不使用": {
+    "zh": "不使用",
+    "en": "Do Not Use",
+    "kind": "hollow_event"
+  },
+  "不存了": {
+    "zh": "不存了",
+    "en": "Don't Save",
+    "kind": "hollow_event"
+  },
+  "不宜久留": {
+    "zh": "不宜久留",
+    "en": "Don't Linger",
+    "kind": "hollow_event"
+  },
+  "不幸的撕裂伤": {
+    "zh": "不幸的撕裂伤",
+    "en": "Unfortunate Laceration",
+    "kind": "hollow_event"
+  },
+  "不得不听了…": {
+    "zh": "不得不听了…",
+    "en": "I have to listen...",
+    "kind": "hollow_event"
+  },
+  "不打扰你工作了": {
+    "zh": "不打扰你工作了",
+    "en": "I won't disturb your work",
+    "kind": "hollow_event"
+  },
+  "不掩小铺": {
+    "zh": "不掩小铺",
+    "en": "Bunny's Shop",
+    "kind": "location"
+  },
+  "不玩了": {
+    "zh": "不玩了",
+    "en": "I'm not playing anymore",
+    "kind": "hollow_event"
+  },
+  "不用了": {
+    "zh": "不用了",
+    "en": "No, thanks",
+    "kind": "hollow_event"
+  },
+  "不用领取了": {
+    "zh": "不用领取了",
+    "en": "No Need to Claim",
+    "kind": "hollow_event"
+  },
+  "不能被小瞧": {
+    "zh": "不能被小瞧",
+    "en": "Not to be underestimated",
+    "kind": "hollow_event"
+  },
+  "不良布": {
+    "zh": "不良布",
+    "en": "Bad Bangboo",
+    "kind": "hollow_event"
+  },
+  "不要白不要": {
+    "zh": "不要白不要",
+    "en": "Don't Pass Up a Freebie",
+    "kind": "hollow_event"
+  },
+  "不需要": {
+    "zh": "不需要",
+    "en": "Not Needed",
+    "kind": "hollow_event"
+  },
+  "不需要借款": {
+    "zh": "不需要借款",
+    "en": "No Need to Borrow",
+    "kind": "hollow_event"
+  },
+  "不需要按下按钮": {
+    "zh": "不需要按下按钮",
+    "en": "No Need to Press the Button",
+    "kind": "hollow_event"
+  },
+  "与你的旋律": {
+    "zh": "与你的旋律",
+    "en": "Your Melody",
+    "kind": "hollow_event"
+  },
+  "专业挑战室": {
+    "zh": "专业挑战室",
+    "en": "Professional Challenge Room",
+    "kind": "mission"
+  },
+  "严正拒绝！": {
+    "zh": "严正拒绝！",
+    "en": "I Refuse!",
+    "kind": "hollow_event"
+  },
+  "临界推演": {
+    "zh": "临界推演",
+    "en": "Critical Deduction",
+    "kind": "location"
+  },
+  "为妮可打灯照明": {
+    "zh": "为妮可打灯照明",
+    "en": "Light the Way for Nicole",
+    "kind": "hollow_event"
+  },
+  "丽娜": {
+    "zh": "丽娜",
+    "en": "Rina",
+    "kind": "character"
+  },
+  "丽都周纪": {
+    "zh": "丽都周纪",
+    "en": "Eridu Weekly",
+    "kind": "screen_ui"
+  },
+  "举手之劳": {
+    "zh": "举手之劳",
+    "en": "A Small Favor",
+    "kind": "hollow_event"
+  },
+  "之后有机会再一起玩吧": {
+    "zh": "之后有机会再一起玩吧",
+    "en": "Let's play together again sometime",
+    "kind": "hollow_event"
+  },
+  "买1个物资箱": {
+    "zh": "买1个物资箱",
+    "en": "Buy 1 Supply Box",
+    "kind": "hollow_event"
+  },
+  "事件人工自动贩卖机": {
+    "zh": "事件人工自动贩卖机",
+    "en": "Event: Automatic Vending Machine",
+    "kind": "hollow_event"
+  },
+  "事件协会支援站": {
+    "zh": "事件协会支援站",
+    "en": "Event: Association Support Station",
+    "kind": "hollow_event"
+  },
+  "事件坍塌的房屋": {
+    "zh": "事件坍塌的房屋",
+    "en": "Event: Collapsed House",
+    "kind": "hollow_event"
+  },
+  "事件埋伏": {
+    "zh": "事件埋伏",
+    "en": "Event: Ambush",
+    "kind": "hollow_event"
+  },
+  "事件安全车厢": {
+    "zh": "事件安全车厢",
+    "en": "Event: Safe Carriage",
+    "kind": "hollow_event"
+  },
+  "事件对空部特遣队": {
+    "zh": "事件对空部特遣队",
+    "en": "Event: Hollow Raiders Task Force",
+    "kind": "hollow_event"
+  },
+  "事件应急撒离点": {
+    "zh": "事件应急撒离点",
+    "en": "Event: Emergency Evacuation Point",
+    "kind": "hollow_event"
+  },
+  "事件怀斯塔学会研究站": {
+    "zh": "事件怀斯塔学会研究站",
+    "en": "Event: H.I.A. Research Station",
+    "kind": "hollow_event"
+  },
+  "事件搏命盗洞客": {
+    "zh": "事件搏命盗洞客",
+    "en": "Event: Desperate Digger",
+    "kind": "hollow_event"
+  },
+  "事件有偿休息站": {
+    "zh": "事件有偿休息站",
+    "en": "Event: Paid Rest Stop",
+    "kind": "hollow_event"
+  },
+  "事件求救信号": {
+    "zh": "事件求救信号",
+    "en": "Event: Distress Signal",
+    "kind": "hollow_event"
+  },
+  "事件精锐邦布助手": {
+    "zh": "事件精锐邦布助手",
+    "en": "Event: Elite Bangboo Assistant",
+    "kind": "hollow_event"
+  },
+  "事件药剂说明书": {
+    "zh": "事件药剂说明书",
+    "en": "Event: Potion Instructions",
+    "kind": "hollow_event"
+  },
+  "事件裂隙": {
+    "zh": "事件裂隙",
+    "en": "Event: Fissure",
+    "kind": "hollow_event"
+  },
+  "云岿如我 山大王": {
+    "zh": "云岿如我 山大王",
+    "en": "Clouds Like Me, Mountain King",
+    "kind": "mission"
+  },
+  "云纹徽-周期": {
+    "zh": "云纹徽-周期",
+    "en": "Cloud Emblem - Cycle",
+    "kind": "screen_ui"
+  },
+  "互通有无": {
+    "zh": "互通有无",
+    "en": "Reciprocity",
+    "kind": "hollow_event"
+  },
+  "五界天符": {
+    "zh": "五界天符",
+    "en": "Five Realms Talisman",
+    "kind": "hollow_event"
+  },
+  "亡者拨盘": {
+    "zh": "亡者拨盘",
+    "en": "Dead Man's Dial",
+    "kind": "hollow_event"
+  },
+  "亡语惊铃": {
+    "zh": "亡语惊铃",
+    "en": "Death Knell",
+    "kind": "hollow_event"
+  },
+  "亡语惊铃-a": {
+    "zh": "亡语惊铃-a",
+    "en": "Death Knell - A",
+    "kind": "hollow_event"
+  },
+  "亡语惊铃-b": {
+    "zh": "亡语惊铃-b",
+    "en": "Death Knell - B",
+    "kind": "hollow_event"
+  },
+  "交换": {
+    "zh": "交换",
+    "en": "Exchange",
+    "kind": "hollow_event"
+  },
+  "享受更多帮助": {
+    "zh": "享受更多帮助",
+    "en": "Enjoy More Help",
+    "kind": "hollow_event"
+  },
+  "人为财死邦布也是": {
+    "zh": "人为财死邦布也是",
+    "en": "Humans Die for Wealth, Bangboo Too",
+    "kind": "hollow_event"
+  },
+  "今日最大活跃度": {
+    "zh": "今日最大活跃度",
+    "en": "Daily Max Activity",
+    "kind": "screen_ui"
+  },
+  "从坍塌处离开": {
+    "zh": "从坍塌处离开",
+    "en": "Leave from the Collapse",
+    "kind": "hollow_event"
+  },
+  "仓储区": {
+    "zh": "仓储区",
+    "en": "Storage Area",
+    "kind": "location"
+  },
+  "仓库": {
+    "zh": "仓库",
+    "en": "Warehouse",
+    "kind": "screen_ui"
+  },
+  "仓库-音擎仓库": {
+    "zh": "仓库-音擎仓库",
+    "en": "W-Engine Warehouse",
+    "kind": "location"
+  },
+  "仓库-驱动仓库": {
+    "zh": "仓库-驱动仓库",
+    "en": "Drive Disc Warehouse",
+    "kind": "location"
+  },
+  "仓库-驱动仓库-驱动盘拆解": {
+    "zh": "仓库-驱动仓库-驱动盘拆解",
+    "en": "Drive Disc Disassembly",
+    "kind": "location"
+  },
+  "付费道路": {
+    "zh": "付费道路",
+    "en": "Toll Road",
+    "kind": "hollow_event"
+  },
+  "代理人技能": {
+    "zh": "代理人技能",
+    "en": "Agent Skills",
+    "kind": "mission"
+  },
+  "代理人方案培养": {
+    "zh": "代理人方案培养",
+    "en": "Agent Training",
+    "kind": "mission"
+  },
+  "代理人晋升": {
+    "zh": "代理人晋升",
+    "en": "Agent Promotion",
+    "kind": "mission"
+  },
+  "代理人经验": {
+    "zh": "代理人经验",
+    "en": "Agent Experience",
+    "kind": "mission"
+  },
+  "以太": {
+    "zh": "以太",
+    "en": "Ether",
+    "kind": "mission"
+  },
+  "以太反应装置": {
+    "zh": "以太反应装置",
+    "en": "Ether Reactor",
+    "kind": "hollow_event"
+  },
+  "以太露滴": {
+    "zh": "以太露滴",
+    "en": "Ether Dewdrops",
+    "kind": "hollow_event"
+  },
+  "以血还血": {
+    "zh": "以血还血",
+    "en": "Blood for Blood",
+    "kind": "hollow_event"
+  },
+  "仪玄": {
+    "zh": "仪玄",
+    "en": "Yixuan",
+    "kind": "hollow_event"
+  },
+  "企鹅布": {
+    "zh": "企鹅布",
+    "en": "Penguinboo",
+    "kind": "hollow_event"
+  },
+  "伊德海莉": {
+    "zh": "伊德海莉",
+    "en": "Idythe",
+    "kind": "hollow_event"
+  },
+  "伊芙琳": {
+    "zh": "伊芙琳",
+    "en": "Evelyn",
+    "kind": "hollow_event"
+  },
+  "伏龙与战车": {
+    "zh": "伏龙与战车",
+    "en": "The Dragon and the Chariot",
+    "kind": "mission"
+  },
+  "伐木斧": {
+    "zh": "伐木斧",
+    "en": "Lumber Axe",
+    "kind": "hollow_event"
+  },
+  "伐木机": {
+    "zh": "伐木机",
+    "en": "The Lumberjack",
+    "kind": "mission"
+  },
+  "休息是为了更好地工作": {
+    "zh": "休息是为了更好地工作",
+    "en": "Rest to Work Better",
+    "kind": "hollow_event"
+  },
+  "休闲区域": {
+    "zh": "休闲区域",
+    "en": "Leisure Area",
+    "kind": "location"
+  },
+  "优厚分红": {
+    "zh": "优厚分红",
+    "en": "Generous Dividends",
+    "kind": "hollow_event"
+  },
+  "优厚分红·强化版": {
+    "zh": "优厚分红·强化版",
+    "en": "Generous Dividends (Enhanced)",
+    "kind": "hollow_event"
+  },
+  "伤害风险": {
+    "zh": "伤害风险",
+    "en": "Damage Risk",
+    "kind": "hollow_event"
+  },
+  "伴郎领结": {
+    "zh": "伴郎领结",
+    "en": "Best Man Bow Tie",
+    "kind": "hollow_event"
+  },
+  "低燃点涂装": {
+    "zh": "低燃点涂装",
+    "en": "Low Flash Point Coating",
+    "kind": "hollow_event"
+  },
+  "体系的力量": {
+    "zh": "体系的力量",
+    "en": "Strength of the System",
+    "kind": "hollow_event"
+  },
+  "余响跹环": {
+    "zh": "余响跹环",
+    "en": "Echoing Dance Ring",
+    "kind": "hollow_event"
+  },
+  "余响跹环-a": {
+    "zh": "余响跹环-a",
+    "en": "Echoing Dance Ring A",
+    "kind": "hollow_event"
+  },
+  "余响跹环-b": {
+    "zh": "余响跹环-b",
+    "en": "Echoing Dance Ring B",
+    "kind": "hollow_event"
+  },
+  "余音古筝": {
+    "zh": "余音古筝",
+    "en": "Echoing Guzheng",
+    "kind": "hollow_event"
+  },
+  "作战": {
+    "zh": "作战",
+    "en": "Combat",
+    "kind": "mission"
+  },
+  "作战靴": {
+    "zh": "作战靴",
+    "en": "Combat Boots",
+    "kind": "hollow_event"
+  },
+  "你们想玩什么呢？": {
+    "zh": "你们想玩什么呢？",
+    "en": "What do you want to play?",
+    "kind": "hollow_event"
+  },
+  "你先放下锯子": {
+    "zh": "你先放下锯子",
+    "en": "Put down the saw first.",
+    "kind": "hollow_event"
+  },
+  "使用": {
+    "zh": "使用",
+    "en": "Use",
+    "kind": "screen_ui"
+  },
+  "使用共犯的钥匙扣": {
+    "zh": "使用共犯的钥匙扣",
+    "en": "Use Accomplice's Keychain",
+    "kind": "hollow_event"
+  },
+  "使用抗侵蚀剂": {
+    "zh": "使用抗侵蚀剂",
+    "en": "Use Anti-Corruption Agent",
+    "kind": "hollow_event"
+  },
+  "侵蚀扭蛋机": {
+    "zh": "侵蚀扭蛋机",
+    "en": "Corruption Capsule Machine",
+    "kind": "hollow_event"
+  },
+  "侵蚀钱袋": {
+    "zh": "侵蚀钱袋",
+    "en": "Corruption Money Bag",
+    "kind": "hollow_event"
+  },
+  "便携制冰机": {
+    "zh": "便携制冰机",
+    "en": "Portable Ice Maker",
+    "kind": "hollow_event"
+  },
+  "便携医药箱": {
+    "zh": "便携医药箱",
+    "en": "Portable Medical Kit",
+    "kind": "hollow_event"
+  },
+  "便携式雷管": {
+    "zh": "便携式雷管",
+    "en": "Portable Detonator",
+    "kind": "hollow_event"
+  },
+  "保养佩刀": {
+    "zh": "保养佩刀",
+    "en": "Maintain Saber",
+    "kind": "hollow_event"
+  },
+  "保存方案": {
+    "zh": "保存方案",
+    "en": "Save Plan",
+    "kind": "screen_ui"
+  },
+  "保暖护腕": {
+    "zh": "保暖护腕",
+    "en": "Thermal Wristband",
+    "kind": "hollow_event"
+  },
+  "保湿面膜": {
+    "zh": "保湿面膜",
+    "en": "Moisturizing Mask",
+    "kind": "hollow_event"
+  },
+  "修罗道": {
+    "zh": "修罗道",
+    "en": "Shura Path",
+    "kind": "hollow_event"
+  },
+  "修罗道-a": {
+    "zh": "修罗道-a",
+    "en": "Shura Path-a",
+    "kind": "hollow_event"
+  },
+  "修罗道-b": {
+    "zh": "修罗道-b",
+    "en": "Shura Path-b",
+    "kind": "hollow_event"
+  },
+  "修者纪行": {
+    "zh": "修者纪行",
+    "en": "Cultivator's Chronicle",
+    "kind": "mission"
+  },
+  "俳句剑法": {
+    "zh": "俳句剑法",
+    "en": "Haiku Swordplay",
+    "kind": "hollow_event"
+  },
+  "倒带": {
+    "zh": "倒带",
+    "en": "Rewind",
+    "kind": "screen_ui"
+  },
+  "借1688齿轮硬币": {
+    "zh": "借1688齿轮硬币",
+    "en": "Borrow 1688 Gear Coins",
+    "kind": "hollow_event"
+  },
+  "借1899齿轮硬币": {
+    "zh": "借1899齿轮硬币",
+    "en": "Borrow 1899 Gear Coins",
+    "kind": "hollow_event"
+  },
+  "借2488齿轮硬币": {
+    "zh": "借2488齿轮硬币",
+    "en": "Borrow 2488 Gear Coins",
+    "kind": "hollow_event"
+  },
+  "借2699齿轮硬币": {
+    "zh": "借2699齿轮硬币",
+    "en": "Borrow 2699 Gear Coins",
+    "kind": "hollow_event"
+  },
+  "借888齿轮硬币": {
+    "zh": "借888齿轮硬币",
+    "en": "Borrow 888 Gear Coins",
+    "kind": "hollow_event"
+  },
+  "借999齿轮硬币": {
+    "zh": "借999齿轮硬币",
+    "en": "Borrow 999 Gear Coins",
+    "kind": "hollow_event"
+  },
+  "倾听潮汐": {
+    "zh": "倾听潮汐",
+    "en": "Listen to the Tide",
+    "kind": "hollow_event"
+  },
+  "倾心筑梦": {
+    "zh": "倾心筑梦",
+    "en": "Heartfelt Dream",
+    "kind": "hollow_event"
+  },
+  "倾心筑梦-a": {
+    "zh": "倾心筑梦-a",
+    "en": "Heartfelt Dream - A",
+    "kind": "hollow_event"
+  },
+  "倾心筑梦-b": {
+    "zh": "倾心筑梦-b",
+    "en": "Heartfelt Dream - B",
+    "kind": "hollow_event"
+  },
+  "假面研究者": {
+    "zh": "假面研究者",
+    "en": "Masked Researcher",
+    "kind": "hollow_event"
+  },
+  "停止追踪": {
+    "zh": "停止追踪",
+    "en": "Stop Tracking",
+    "kind": "screen_ui"
+  },
+  "停滞限时器": {
+    "zh": "停滞限时器",
+    "en": "Limiter Stagnation",
+    "kind": "hollow_event"
+  },
+  "催化剂": {
+    "zh": "催化剂",
+    "en": "Catalyst",
+    "kind": "hollow_event"
+  },
+  "催眠怀表": {
+    "zh": "催眠怀表",
+    "en": "Hypnotic Pocket Watch",
+    "kind": "hollow_event"
+  },
+  "儿童餐盒": {
+    "zh": "儿童餐盒",
+    "en": "Children's Lunchbox",
+    "kind": "hollow_event"
+  },
+  "充气游泳圈": {
+    "zh": "充气游泳圈",
+    "en": "Inflatable Swim Ring",
+    "kind": "hollow_event"
+  },
+  "充气背甲": {
+    "zh": "充气背甲",
+    "en": "Inflatable Carapace",
+    "kind": "hollow_event"
+  },
+  "充气锤": {
+    "zh": "充气锤",
+    "en": "Inflatable Hammer",
+    "kind": "hollow_event"
+  },
+  "充盈电鸣": {
+    "zh": "充盈电鸣",
+    "en": "Resounding Thunder",
+    "kind": "hollow_event"
+  },
+  "先不劳烦青衣了": {
+    "zh": "先不劳烦青衣了",
+    "en": "I won't trouble Qing Yi for now.",
+    "kind": "hollow_event"
+  },
+  "先礼后兵": {
+    "zh": "先礼后兵",
+    "en": "Diplomacy Before Force",
+    "kind": "hollow_event"
+  },
+  "先进底盘": {
+    "zh": "先进底盘",
+    "en": "Advanced Chassis",
+    "kind": "hollow_event"
+  },
+  "光映广场": {
+    "zh": "光映广场",
+    "en": "Lumina Square",
+    "kind": "location"
+  },
+  "光映站": {
+    "zh": "光映站",
+    "en": "Lumina Station",
+    "kind": "location"
+  },
+  "兑换": {
+    "zh": "兑换",
+    "en": "Exchange",
+    "kind": "screen_ui"
+  },
+  "兑换码": {
+    "zh": "兑换码",
+    "en": "Redeem Code",
+    "kind": "screen_ui"
+  },
+  "兔兔不倒翁": {
+    "zh": "兔兔不倒翁",
+    "en": "Bunny Roly-Poly",
+    "kind": "hollow_event"
+  },
+  "入口通道": {
+    "zh": "入口通道",
+    "en": "Entrance Passage",
+    "kind": "location"
+  },
+  "全息诱饵": {
+    "zh": "全息诱饵",
+    "en": "Holographic Decoy",
+    "kind": "hollow_event"
+  },
+  "全自动医疗仓": {
+    "zh": "全自动医疗仓",
+    "en": "Fully Automatic Medical Pod",
+    "kind": "hollow_event"
+  },
+  "全选已弃置": {
+    "zh": "全选已弃置",
+    "en": "Select All Discarded",
+    "kind": "screen_ui"
+  },
+  "全部催化": {
+    "zh": "全部催化",
+    "en": "Catalyze All",
+    "kind": "hollow_event"
+  },
+  "全部还款": {
+    "zh": "全部还款",
+    "en": "Repay All",
+    "kind": "hollow_event"
+  },
+  "全部领取": {
+    "zh": "全部领取",
+    "en": "Claim All",
+    "kind": "screen_ui"
+  },
+  "公平交易": {
+    "zh": "公平交易",
+    "en": "Fair Trade",
+    "kind": "hollow_event"
+  },
+  "六分街": {
+    "zh": "六分街",
+    "en": "Sixth Street",
+    "kind": "location"
+  },
+  "六分街站": {
+    "zh": "六分街站",
+    "en": "Sixth Street Station",
+    "kind": "location"
+  },
+  "共鸣布": {
+    "zh": "共鸣布",
+    "en": "Resonance Cloth",
+    "kind": "hollow_event"
+  },
+  "共鸣测试": {
+    "zh": "共鸣测试",
+    "en": "Resonance Test",
+    "kind": "mission"
+  },
+  "关窍显绽之印": {
+    "zh": "关窍显绽之印",
+    "en": "Seal of Revealed Apertures",
+    "kind": "hollow_event"
+  },
+  "典藏版卡包": {
+    "zh": "典藏版卡包",
+    "en": "Collector's Edition Card Pack",
+    "kind": "hollow_event"
+  },
+  "养气香囊": {
+    "zh": "养气香囊",
+    "en": "Qi-Nourishing Sachet",
+    "kind": "hollow_event"
+  },
+  "再多要一些": {
+    "zh": "再多要一些",
+    "en": "Give me more",
+    "kind": "hollow_event"
+  },
+  "再来一次": {
+    "zh": "再来一次",
+    "en": "Try Again",
+    "kind": "screen_ui"
+  },
+  "冒风险才有收益": {
+    "zh": "冒风险才有收益",
+    "en": "Risk for Reward",
+    "kind": "hollow_event"
+  },
+  "军用水壶": {
+    "zh": "军用水壶",
+    "en": "Military Canteen",
+    "kind": "hollow_event"
+  },
+  "冥宁芙·双子": {
+    "zh": "冥宁芙·双子",
+    "en": "Ming Nymph · Gemini",
+    "kind": "mission"
+  },
+  "冰冷逐客令": {
+    "zh": "冰冷逐客令",
+    "en": "Cold Expulsion Order",
+    "kind": "hollow_event"
+  },
+  "冰屑枪": {
+    "zh": "冰屑枪",
+    "en": "Ice Shard Gun",
+    "kind": "hollow_event"
+  },
+  "冰属性": {
+    "zh": "冰属性",
+    "en": "Ice",
+    "kind": "mission"
+  },
+  "冰柱发射器": {
+    "zh": "冰柱发射器",
+    "en": "Icicle Launcher",
+    "kind": "hollow_event"
+  },
+  "冰渊巡猎": {
+    "zh": "冰渊巡猎",
+    "en": "Frozen Depths Hunt",
+    "kind": "hollow_event"
+  },
+  "冰渊巡猎-a": {
+    "zh": "冰渊巡猎-a",
+    "en": "Frozen Depths Hunt-A",
+    "kind": "hollow_event"
+  },
+  "冰渊巡猎-b": {
+    "zh": "冰渊巡猎-b",
+    "en": "Frozen Depths Hunt-B",
+    "kind": "hollow_event"
+  },
+  "冰温瓶": {
+    "zh": "冰温瓶",
+    "en": "Ice Flask",
+    "kind": "hollow_event"
+  },
+  "冰球格": {
+    "zh": "冰球格",
+    "en": "Ice Ball Cell",
+    "kind": "hollow_event"
+  },
+  "冰结测试": {
+    "zh": "冰结测试",
+    "en": "Freeze Test",
+    "kind": "mission"
+  },
+  "冰袋": {
+    "zh": "冰袋",
+    "en": "Ice Pack",
+    "kind": "hollow_event"
+  },
+  "冰触手套": {
+    "zh": "冰触手套",
+    "en": "Ice Touch Gloves",
+    "kind": "hollow_event"
+  },
+  "冲击电钻": {
+    "zh": "冲击电钻",
+    "en": "Impact Drill",
+    "kind": "hollow_event"
+  },
+  "冲击钻": {
+    "zh": "冲击钻",
+    "en": "Impact Drill",
+    "kind": "hollow_event"
+  },
+  "冲刺隧道": {
+    "zh": "冲刺隧道",
+    "en": "Sprint Tunnel",
+    "kind": "hollow_event"
+  },
+  "冲力反馈装置": {
+    "zh": "冲力反馈装置",
+    "en": "Impact Feedback Device",
+    "kind": "hollow_event"
+  },
+  "决斗": {
+    "zh": "决斗",
+    "en": "Duel",
+    "kind": "hollow_event"
+  },
+  "决斗礼仪": {
+    "zh": "决斗礼仪",
+    "en": "Duel Etiquette",
+    "kind": "hollow_event"
+  },
+  "决斗礼仪-a": {
+    "zh": "决斗礼仪-a",
+    "en": "Duel Etiquette-A",
+    "kind": "hollow_event"
+  },
+  "决斗礼仪-b": {
+    "zh": "决斗礼仪-b",
+    "en": "Duelling Etiquette-b",
+    "kind": "hollow_event"
+  },
+  "决斗邀请函": {
+    "zh": "决斗邀请函",
+    "en": "Duelling Invitation",
+    "kind": "hollow_event"
+  },
+  "冷藏箱": {
+    "zh": "冷藏箱",
+    "en": "Cooler",
+    "kind": "hollow_event"
+  },
+  "冻炎不灭": {
+    "zh": "冻炎不灭",
+    "en": "Frostfire",
+    "kind": "hollow_event"
+  },
+  "冻结": {
+    "zh": "冻结",
+    "en": "Freeze",
+    "kind": "hollow_event"
+  },
+  "冻霜刀刃": {
+    "zh": "冻霜刀刃",
+    "en": "Frostblade",
+    "kind": "hollow_event"
+  },
+  "冽光傍身": {
+    "zh": "冽光傍身",
+    "en": "Chilling Glow",
+    "kind": "hollow_event"
+  },
+  "冽光傍身-a": {
+    "zh": "冽光傍身-a",
+    "en": "Chilling Glow-a",
+    "kind": "hollow_event"
+  },
+  "冽光傍身-b": {
+    "zh": "冽光傍身-b",
+    "en": "Chilling Glow-b",
+    "kind": "hollow_event"
+  },
+  "净化侵蚀": {
+    "zh": "净化侵蚀",
+    "en": "Purify Corruption",
+    "kind": "hollow_event"
+  },
+  "凌空月华": {
+    "zh": "凌空月华",
+    "en": "Moonlight",
+    "kind": "hollow_event"
+  },
+  "减缓侵蚀": {
+    "zh": "减缓侵蚀",
+    "en": "Slow Corruption",
+    "kind": "hollow_event"
+  },
+  "凛霜彻骨": {
+    "zh": "凛霜彻骨",
+    "en": "Biting Frost",
+    "kind": "hollow_event"
+  },
+  "凛霜彻骨-a": {
+    "zh": "凛霜彻骨-a",
+    "en": "Biting Frost-a",
+    "kind": "hollow_event"
+  },
+  "凛霜彻骨-b": {
+    "zh": "凛霜彻骨-b",
+    "en": "Biting Frost-b",
+    "kind": "hollow_event"
+  },
+  "凯撒！不好了！有人来砸卡吕冬之子的场": {
+    "zh": "凯撒！不好了！有人来砸卡吕冬之子的场",
+    "en": "Caesar! Oh no! Someone is here to mess with the Sons of Calydon",
+    "kind": "hollow_event"
+  },
+  "凶险轴承": {
+    "zh": "凶险轴承",
+    "en": "Dangerous Bearing",
+    "kind": "hollow_event"
+  },
+  "出刃刀": {
+    "zh": "出刃刀",
+    "en": "Blade",
+    "kind": "hollow_event"
+  },
+  "出战": {
+    "zh": "出战",
+    "en": "Set Out",
+    "kind": "screen_ui"
+  },
+  "击破": {
+    "zh": "击破",
+    "en": "Stun",
+    "kind": "mission"
+  },
+  "击破战术交流": {
+    "zh": "击破战术交流",
+    "en": "Stun Tactical Communication",
+    "kind": "hollow_event"
+  },
+  "击破振膜试验": {
+    "zh": "击破振膜试验",
+    "en": "Stun Resonator Test",
+    "kind": "mission"
+  },
+  "击破演练": {
+    "zh": "击破演练",
+    "en": "Stun Drill",
+    "kind": "mission"
+  },
+  "分析": {
+    "zh": "分析",
+    "en": "Analysis",
+    "kind": "screen_ui"
+  },
+  "切，你很懂邦布吗？": {
+    "zh": "切，你很懂邦布吗？",
+    "en": "Hmph, you think you know Bangboo?",
+    "kind": "hollow_event"
+  },
+  "刚性测试": {
+    "zh": "刚性测试",
+    "en": "Rigidity Test",
+    "kind": "mission"
+  },
+  "初生死路屠夫": {
+    "zh": "初生死路屠夫",
+    "en": "Rookie Dead End Butcher",
+    "kind": "mission"
+  },
+  "刮刮卡": {
+    "zh": "刮刮卡",
+    "en": "Scratch Card",
+    "kind": "screen_ui"
+  },
+  "制作为治疗喷雾": {
+    "zh": "制作为治疗喷雾",
+    "en": "Make Into Healing Spray",
+    "kind": "hollow_event"
+  },
+  "制冰机": {
+    "zh": "制冰机",
+    "en": "Ice Maker",
+    "kind": "hollow_event"
+  },
+  "制造坊": {
+    "zh": "制造坊",
+    "en": "Workshop",
+    "kind": "screen_ui"
+  },
+  "刷新": {
+    "zh": "刷新",
+    "en": "Refresh",
+    "kind": "screen_ui"
+  },
+  "前人藏宝，后人生财": {
+    "zh": "前人藏宝，后人生财",
+    "en": "Previous Generations' Treasure, Future Generations' Wealth",
+    "kind": "hollow_event"
+  },
+  "前哨区域": {
+    "zh": "前哨区域",
+    "en": "Outpost Area",
+    "kind": "location"
+  },
+  "前哨档案": {
+    "zh": "前哨档案",
+    "en": "Outpost Archives",
+    "kind": "screen_ui"
+  },
+  "前往": {
+    "zh": "前往",
+    "en": "Go",
+    "kind": "screen_ui"
+  },
+  "前往挑战": {
+    "zh": "前往挑战",
+    "en": "Challenge",
+    "kind": "screen_ui"
+  },
+  "前次行动最佳记录": {
+    "zh": "前次行动最佳记录",
+    "en": "Previous Best Record",
+    "kind": "screen_ui"
+  },
+  "剑引青霜": {
+    "zh": "剑引青霜",
+    "en": "Sword of Azure Frost",
+    "kind": "hollow_event"
+  },
+  "剑引青霜-a": {
+    "zh": "剑引青霜-a",
+    "en": "Sword of Azure Frost - A",
+    "kind": "hollow_event"
+  },
+  "剑引青霜-b": {
+    "zh": "剑引青霜-b",
+    "en": "Sword of Azure Frost - B",
+    "kind": "hollow_event"
+  },
+  "剑映孤心": {
+    "zh": "剑映孤心",
+    "en": "Sword of the Lonely Heart",
+    "kind": "hollow_event"
+  },
+  "剧变节点": {
+    "zh": "剧变节点",
+    "en": "Cataclysm Node",
+    "kind": "mission"
+  },
+  "剧变节点奖励领取": {
+    "zh": "剧变节点奖励领取",
+    "en": "Cataclysm Node Reward Claim",
+    "kind": "screen_ui"
+  },
+  "剩余奖励次数": {
+    "zh": "剩余奖励次数",
+    "en": "Remaining Reward Attempts",
+    "kind": "screen_ui"
+  },
+  "剪子": {
+    "zh": "剪子",
+    "en": "Scissors",
+    "kind": "hollow_event"
+  },
+  "加工为回复药剂": {
+    "zh": "加工为回复药剂",
+    "en": "Craft into Recovery Potion",
+    "kind": "hollow_event"
+  },
+  "加工为战斗物资": {
+    "zh": "加工为战斗物资",
+    "en": "Craft into Combat Supplies",
+    "kind": "hollow_event"
+  },
+  "加工为放松神经的物品": {
+    "zh": "加工为放松神经的物品",
+    "en": "Craft into Relaxation Items",
+    "kind": "hollow_event"
+  },
+  "加特林机枪": {
+    "zh": "加特林机枪",
+    "en": "Gatling Gun",
+    "kind": "hollow_event"
+  },
+  "动态传感器": {
+    "zh": "动态传感器",
+    "en": "Dynamic Sensor",
+    "kind": "hollow_event"
+  },
+  "动态校准装置": {
+    "zh": "动态校准装置",
+    "en": "Dynamic Calibration Device",
+    "kind": "hollow_event"
+  },
+  "动感电击枪": {
+    "zh": "动感电击枪",
+    "en": "Dynamic Stun Gun",
+    "kind": "hollow_event"
+  },
+  "劳逸结合": {
+    "zh": "劳逸结合",
+    "en": "Balance Work and Rest",
+    "kind": "hollow_event"
+  },
+  "勇者披风": {
+    "zh": "勇者披风",
+    "en": "Hero's Cape",
+    "kind": "hollow_event"
+  },
+  "包扎一下伤口吧？疼不疼？": {
+    "zh": "包扎一下伤口吧？疼不疼？",
+    "en": "Let me bandage your wound? Does it hurt?",
+    "kind": "hollow_event"
+  },
+  "化合刺激剂": {
+    "zh": "化合刺激剂",
+    "en": "Chemical Stimulant",
+    "kind": "hollow_event"
+  },
+  "匣珥瞬光": {
+    "zh": "匣珥瞬光",
+    "en": "Box and Ear Flash",
+    "kind": "hollow_event"
+  },
+  "匣珥瞬光-a": {
+    "zh": "匣珥瞬光-a",
+    "en": "Box and Ear Flash - A",
+    "kind": "hollow_event"
+  },
+  "匣珥瞬光-b": {
+    "zh": "匣珥瞬光-b",
+    "en": "Box and Ear Flash - B",
+    "kind": "hollow_event"
+  },
+  "区域巡防": {
+    "zh": "区域巡防",
+    "en": "Zone Patrol",
+    "kind": "coffee"
+  },
+  "医疗条款": {
+    "zh": "医疗条款",
+    "en": "Medical Clause",
+    "kind": "hollow_event"
+  },
+  "医疗资金": {
+    "zh": "医疗资金",
+    "en": "Medical Fund",
+    "kind": "hollow_event"
+  },
+  "十七项检查": {
+    "zh": "十七项检查",
+    "en": "Seventeen Checks",
+    "kind": "hollow_event"
+  },
+  "升温测试": {
+    "zh": "升温测试",
+    "en": "Heating Test",
+    "kind": "mission"
+  },
+  "升级可购买物资礼包": {
+    "zh": "升级可购买物资礼包",
+    "en": "Upgradeable Supply Pack",
+    "kind": "hollow_event"
+  },
+  "升级武备": {
+    "zh": "升级武备",
+    "en": "Upgrade Gear",
+    "kind": "hollow_event"
+  },
+  "半指手套": {
+    "zh": "半指手套",
+    "en": "Half Finger Gloves",
+    "kind": "hollow_event"
+  },
+  "华丽手杖": {
+    "zh": "华丽手杖",
+    "en": "Ornate Staff",
+    "kind": "hollow_event"
+  },
+  "协助": {
+    "zh": "协助",
+    "en": "Assist",
+    "kind": "hollow_event"
+  },
+  "卡式炉": {
+    "zh": "卡式炉",
+    "en": "Portable Stove",
+    "kind": "hollow_event"
+  },
+  "卡牌": {
+    "zh": "卡牌",
+    "en": "Card",
+    "kind": "hollow_event"
+  },
+  "卢西娅": {
+    "zh": "卢西娅",
+    "en": "Lucia",
+    "kind": "hollow_event"
+  },
+  "卫非地": {
+    "zh": "卫非地",
+    "en": "Safe Ground",
+    "kind": "hollow_event"
+  },
+  "危局强袭战": {
+    "zh": "危局强袭战",
+    "en": "Deadly Assault",
+    "kind": "location"
+  },
+  "厄匹斯港": {
+    "zh": "厄匹斯港",
+    "en": "Epis Port",
+    "kind": "location"
+  },
+  "厄运破伤风": {
+    "zh": "厄运破伤风",
+    "en": "Misfortune Tetanus",
+    "kind": "hollow_event"
+  },
+  "压缩饼干盒红豆包": {
+    "zh": "压缩饼干盒红豆包",
+    "en": "Compressed Biscuit and Red Bean Bun",
+    "kind": "hollow_event"
+  },
+  "参汤黑咖": {
+    "zh": "参汤黑咖",
+    "en": "Ginseng Black Coffee",
+    "kind": "coffee"
+  },
+  "双倍幸运兔耳": {
+    "zh": "双倍幸运兔耳",
+    "en": "Double Lucky Rabbit Ears",
+    "kind": "hollow_event"
+  },
+  "双节棍": {
+    "zh": "双节棍",
+    "en": "Nunchucks",
+    "kind": "hollow_event"
+  },
+  "双面注射器": {
+    "zh": "双面注射器",
+    "en": "Double-Sided Syringe",
+    "kind": "hollow_event"
+  },
+  "双面荆甲": {
+    "zh": "双面荆甲",
+    "en": "Double-Sided Thorn Armor",
+    "kind": "hollow_event"
+  },
+  "反将匪帮一军": {
+    "zh": "反将匪帮一军",
+    "en": "Checkmate the Bandits",
+    "kind": "hollow_event"
+  },
+  "发声铃": {
+    "zh": "发声铃",
+    "en": "Ringing Bell",
+    "kind": "hollow_event"
+  },
+  "发起偷袭": {
+    "zh": "发起偷袭",
+    "en": "Launch Ambush",
+    "kind": "hollow_event"
+  },
+  "取消": {
+    "zh": "取消",
+    "en": "Cancel",
+    "kind": "screen_ui"
+  },
+  "变焦镜头": {
+    "zh": "变焦镜头",
+    "en": "Zoom Lens",
+    "kind": "hollow_event"
+  },
+  "口舌与刀兵": {
+    "zh": "口舌与刀兵",
+    "en": "Words and Arms",
+    "kind": "mission"
+  },
+  "古怪装置": {
+    "zh": "古怪装置",
+    "en": "Strange Device",
+    "kind": "hollow_event"
+  },
+  "古旧怀表": {
+    "zh": "古旧怀表",
+    "en": "Antique Pocket Watch",
+    "kind": "hollow_event"
+  },
+  "叫醒他": {
+    "zh": "叫醒他",
+    "en": "Wake Up",
+    "kind": "screen_ui"
+  },
+  "叫醒嗷呜": {
+    "zh": "叫醒嗷呜",
+    "en": "Wake Up Awu",
+    "kind": "screen_ui"
+  },
+  "可再次触发事件": {
+    "zh": "可再次触发事件",
+    "en": "Repeatable Event",
+    "kind": "screen_ui"
+  },
+  "可爱冰垫": {
+    "zh": "可爱冰垫",
+    "en": "Cute Ice Cushion",
+    "kind": "hollow_event"
+  },
+  "可琳": {
+    "zh": "可琳",
+    "en": "Corin",
+    "kind": "character"
+  },
+  "叶瞬光": {
+    "zh": "叶瞬光",
+    "en": "Ye Shun Guang",
+    "kind": "hollow_event"
+  },
+  "合金指虎": {
+    "zh": "合金指虎",
+    "en": "Alloy Knuckles",
+    "kind": "hollow_event"
+  },
+  "同伴": {
+    "zh": "同伴",
+    "en": "Companion",
+    "kind": "hollow_event"
+  },
+  "同意": {
+    "zh": "同意",
+    "en": "Agree",
+    "kind": "screen_ui"
+  },
+  "同意秘医抽取充足血液": {
+    "zh": "同意秘医抽取充足血液",
+    "en": "Agree to the Secret Doctor drawing sufficient blood",
+    "kind": "hollow_event"
+  },
+  "同意秘医抽取微量血液": {
+    "zh": "同意秘医抽取微量血液",
+    "en": "Agree to the Secret Doctor drawing a small amount of blood",
+    "kind": "hollow_event"
+  },
+  "名刀图册": {
+    "zh": "名刀图册",
+    "en": "Famous Sword Album",
+    "kind": "hollow_event"
+  },
+  "后勤商店": {
+    "zh": "后勤商店",
+    "en": "Logistics Store",
+    "kind": "location"
+  },
+  "向敌人撒火吧": {
+    "zh": "向敌人撒火吧",
+    "en": "Rain fire on the enemy",
+    "kind": "hollow_event"
+  },
+  "吓我一大跳！": {
+    "zh": "吓我一大跳！",
+    "en": "You scared me!",
+    "kind": "hollow_event"
+  },
+  "听从安比的建议，休息一会儿": {
+    "zh": "听从安比的建议，休息一会儿",
+    "en": "Follow Anby's advice and rest a while",
+    "kind": "hollow_event"
+  },
+  "启动医疗仓": {
+    "zh": "启动医疗仓",
+    "en": "Activate Medical Pod",
+    "kind": "hollow_event"
+  },
+  "呃··可以不要风险么？": {
+    "zh": "呃··可以不要风险么？",
+    "en": "Uh... can we do this without risk?",
+    "kind": "hollow_event"
+  },
+  "告知凯撒残酷的事实": {
+    "zh": "告知凯撒残酷的事实",
+    "en": "Tell Caesar the cruel truth",
+    "kind": "hollow_event"
+  },
+  "告知实情": {
+    "zh": "告知实情",
+    "en": "Tell the truth",
+    "kind": "hollow_event"
+  },
+  "周期": {
+    "zh": "周期",
+    "en": "Cycle",
+    "kind": "screen_ui"
+  },
+  "呼叫增援": {
+    "zh": "呼叫增援",
+    "en": "Call for Reinforcements",
+    "kind": "hollow_event"
+  },
+  "呼叫帮手": {
+    "zh": "呼叫帮手",
+    "en": "Call for Backup",
+    "kind": "hollow_event"
+  },
+  "呼叫邦布": {
+    "zh": "呼叫邦布",
+    "en": "Call Bangboo",
+    "kind": "hollow_event"
+  },
+  "呼啸沙龙 拂晓行纪": {
+    "zh": "呼啸沙龙 拂晓行纪",
+    "en": "Howling Salon: Dawn Chronicle",
+    "kind": "mission"
+  },
+  "命破": {
+    "zh": "命破",
+    "en": "Fate Break",
+    "kind": "mission"
+  },
+  "命破共鸣试验": {
+    "zh": "命破共鸣试验",
+    "en": "Fate Break Resonance Test",
+    "kind": "mission"
+  },
+  "命破战术交流": {
+    "zh": "命破战术交流",
+    "en": "Fate Break Tactical Exchange",
+    "kind": "hollow_event"
+  },
+  "命破演练": {
+    "zh": "命破演练",
+    "en": "Fate Break Drill",
+    "kind": "mission"
+  },
+  "和声回响": {
+    "zh": "和声回响",
+    "en": "Echo of Harmony",
+    "kind": "hollow_event"
+  },
+  "咖啡店": {
+    "zh": "咖啡店",
+    "en": "Coffee Shop",
+    "kind": "location"
+  },
+  "哨站区域": {
+    "zh": "哨站区域",
+    "en": "Outpost Area",
+    "kind": "location"
+  },
+  "售卖铺": {
+    "zh": "售卖铺",
+    "en": "Vendor",
+    "kind": "screen_ui"
+  },
+  "啄木鸟电音 灵魂摇滚": {
+    "zh": "啄木鸟电音 灵魂摇滚",
+    "en": "Woodpecker Electro: Soul Rock",
+    "kind": "mission"
+  },
+  "商业街": {
+    "zh": "商业街",
+    "en": "Commercial Street",
+    "kind": "location"
+  },
+  "喵吉长官": {
+    "zh": "喵吉长官",
+    "en": "Officer Mewmew",
+    "kind": "location"
+  },
+  "喷水枪": {
+    "zh": "喷水枪",
+    "en": "Water Blaster",
+    "kind": "hollow_event"
+  },
+  "嗷呜": {
+    "zh": "嗷呜",
+    "en": "Rawr",
+    "kind": "screen_ui"
+  },
+  "嗷呜睡得很香甜要不要惊动它呢": {
+    "zh": "嗷呜睡得很香甜要不要惊动它呢",
+    "en": "Rawr is sleeping soundly. Should we wake it?",
+    "kind": "screen_ui"
+  },
+  "嗷呜被你叫醒了": {
+    "zh": "嗷呜被你叫醒了",
+    "en": "Rawr was awakened by you.",
+    "kind": "screen_ui"
+  },
+  "噪点水吧": {
+    "zh": "噪点水吧",
+    "en": "Pixel Bar",
+    "kind": "location"
+  },
+  "回声室": {
+    "zh": "回声室",
+    "en": "Echo Chamber",
+    "kind": "location"
+  },
+  "回复生命值": {
+    "zh": "回复生命值",
+    "en": "Restore HP",
+    "kind": "hollow_event"
+  },
+  "回收": {
+    "zh": "回收",
+    "en": "Recycle",
+    "kind": "screen_ui"
+  },
+  "回答正确": {
+    "zh": "回答正确",
+    "en": "Correct",
+    "kind": "hollow_event"
+  },
+  "回答错误": {
+    "zh": "回答错误",
+    "en": "Incorrect",
+    "kind": "hollow_event"
+  },
+  "因缘再会": {
+    "zh": "因缘再会",
+    "en": "Fated Reunion",
+    "kind": "hollow_event"
+  },
+  "因缘际会": {
+    "zh": "因缘际会",
+    "en": "Fated Encounter",
+    "kind": "hollow_event"
+  },
+  "园艺剪": {
+    "zh": "园艺剪",
+    "en": "Garden Shears",
+    "kind": "hollow_event"
+  },
+  "围猎时间": {
+    "zh": "围猎时间",
+    "en": "Encircling Hunt",
+    "kind": "hollow_event"
+  },
+  "围猎时间-a": {
+    "zh": "围猎时间-a",
+    "en": "Encircling Hunt-a",
+    "kind": "hollow_event"
+  },
+  "围猎时间-b": {
+    "zh": "围猎时间-b",
+    "en": "Encircling Hunt-b",
+    "kind": "hollow_event"
+  },
+  "固体酒精": {
+    "zh": "固体酒精",
+    "en": "Solid Alcohol",
+    "kind": "hollow_event"
+  },
+  "图例详情": {
+    "zh": "图例详情",
+    "en": "Legend Details",
+    "kind": "screen_ui"
+  },
+  "在列车中歇一歇": {
+    "zh": "在列车中歇一歇",
+    "en": "Rest in the Train",
+    "kind": "hollow_event"
+  },
+  "在我的BGM里": {
+    "zh": "在我的BGM里",
+    "en": "In My BGM",
+    "kind": "hollow_event"
+  },
+  "基地内部": {
+    "zh": "基地内部",
+    "en": "Base Interior",
+    "kind": "location"
+  },
+  "基地外围": {
+    "zh": "基地外围",
+    "en": "Base Perimeter",
+    "kind": "location"
+  },
+  "基塔布鲁": {
+    "zh": "基塔布鲁",
+    "en": "Kitaburu",
+    "kind": "mission"
+  },
+  "基础材料": {
+    "zh": "基础材料",
+    "en": "Basic Material",
+    "kind": "mission"
+  },
+  "塞牙罐头": {
+    "zh": "塞牙罐头",
+    "en": "Canned Food",
+    "kind": "hollow_event"
+  },
+  "增幅手环": {
+    "zh": "增幅手环",
+    "en": "Amplifying Bracelet",
+    "kind": "hollow_event"
+  },
+  "处决指令": {
+    "zh": "处决指令",
+    "en": "Execution Command",
+    "kind": "hollow_event"
+  },
+  "备用弹夹": {
+    "zh": "备用弹夹",
+    "en": "Spare Magazine",
+    "kind": "hollow_event"
+  },
+  "备用护盾发生器": {
+    "zh": "备用护盾发生器",
+    "en": "Spare Shield Generator",
+    "kind": "hollow_event"
+  },
+  "外环人的优质睡眠": {
+    "zh": "外环人的优质睡眠",
+    "en": "Quality Sleep of the Outer Ring",
+    "kind": "hollow_event"
+  },
+  "外环地带": {
+    "zh": "外环地带",
+    "en": "Outer Ring Zone",
+    "kind": "hollow_event"
+  },
+  "外骨骼臂甲": {
+    "zh": "外骨骼臂甲",
+    "en": "Exoskeleton Arm Guard",
+    "kind": "hollow_event"
+  },
+  "多佩冈亚·简": {
+    "zh": "多佩冈亚·简",
+    "en": "Doppelganger Jane",
+    "kind": "mission"
+  },
+  "多功能军刀": {
+    "zh": "多功能军刀",
+    "en": "Multi-purpose Knife",
+    "kind": "hollow_event"
+  },
+  "多彩手电": {
+    "zh": "多彩手电",
+    "en": "Multicolor Flashlight",
+    "kind": "hollow_event"
+  },
+  "夜籁盈生": {
+    "zh": "夜籁盈生",
+    "en": "Night's Whisper",
+    "kind": "hollow_event"
+  },
+  "夜籁盈生-a": {
+    "zh": "夜籁盈生-a",
+    "en": "Night's Whisper-a",
+    "kind": "hollow_event"
+  },
+  "夜籁盈生-b": {
+    "zh": "夜籁盈生-b",
+    "en": "Night's Whisper-b",
+    "kind": "hollow_event"
+  },
+  "大世界": {
+    "zh": "大世界",
+    "en": "Overworld",
+    "kind": "location"
+  },
+  "大世界-普通": {
+    "zh": "大世界-普通",
+    "en": "Overworld - Normal",
+    "kind": "location"
+  },
+  "大垄断家": {
+    "zh": "大垄断家",
+    "en": "Grand Monopolist",
+    "kind": "hollow_event"
+  },
+  "大小姐冲锋": {
+    "zh": "大小姐冲锋",
+    "en": "Young Lady's Charge",
+    "kind": "hollow_event"
+  },
+  "大楼东侧": {
+    "zh": "大楼东侧",
+    "en": "East Side of the Building",
+    "kind": "location"
+  },
+  "大楼西侧": {
+    "zh": "大楼西侧",
+    "en": "West Side of the Building",
+    "kind": "location"
+  },
+  "大袋食盐": {
+    "zh": "大袋食盐",
+    "en": "Large Bag of Salt",
+    "kind": "hollow_event"
+  },
+  "大量催化": {
+    "zh": "大量催化",
+    "en": "Mass Catalysis",
+    "kind": "hollow_event"
+  },
+  "大量投币": {
+    "zh": "大量投币",
+    "en": "Large Coin Insertion",
+    "kind": "hollow_event"
+  },
+  "大额交易": {
+    "zh": "大额交易",
+    "en": "Big Transaction",
+    "kind": "hollow_event"
+  },
+  "大魔头法厄同": {
+    "zh": "大魔头法厄同",
+    "en": "Great Demon Phaethon",
+    "kind": "hollow_event"
+  },
+  "天琴座": {
+    "zh": "天琴座",
+    "en": "Lyra",
+    "kind": "hollow_event"
+  },
+  "天衣无缝": {
+    "zh": "天衣无缝",
+    "en": "Seamless",
+    "kind": "hollow_event"
+  },
+  "天降馅饼": {
+    "zh": "天降馅饼",
+    "en": "Windfall",
+    "kind": "hollow_event"
+  },
+  "失去1 枚B级鸣徽，获得1枚A级鸣徽": {
+    "zh": "失去1 枚B级鸣徽，获得1枚A级鸣徽",
+    "en": "Lose 1 B-Rank Resonia, gain 1 A-Rank Resonia",
+    "kind": "hollow_event"
+  },
+  "失去1枚A级鸣徽，获得1枚S级鸣徽": {
+    "zh": "失去1枚A级鸣徽，获得1枚S级鸣徽",
+    "en": "Lose 1 A-Rank Resonia, gain 1 S-Rank Resonia",
+    "kind": "hollow_event"
+  },
+  "失控焰影": {
+    "zh": "失控焰影",
+    "en": "Rampant Flame",
+    "kind": "hollow_event"
+  },
+  "失控焰影-a": {
+    "zh": "失控焰影-a",
+    "en": "Rampant Flame-a",
+    "kind": "hollow_event"
+  },
+  "失控焰影-b": {
+    "zh": "失控焰影-b",
+    "en": "Rampant Flame-b",
+    "kind": "hollow_event"
+  },
+  "失眠女仆": {
+    "zh": "失眠女仆",
+    "en": "Sleepless Maid",
+    "kind": "hollow_event"
+  },
+  "失落的机动要塞": {
+    "zh": "失落的机动要塞",
+    "en": "Lost Mobile Fortress",
+    "kind": "location"
+  },
+  "失衡猎杀之印": {
+    "zh": "失衡猎杀之印",
+    "en": "Mark of the Unbalanced Hunt",
+    "kind": "hollow_event"
+  },
+  "奇怪的侦探": {
+    "zh": "奇怪的侦探",
+    "en": "The Strange Detective",
+    "kind": "hollow_event"
+  },
+  "奇怪的学生": {
+    "zh": "奇怪的学生",
+    "en": "The Strange Student",
+    "kind": "hollow_event"
+  },
+  "奇货": {
+    "zh": "奇货",
+    "en": "Rare Goods",
+    "kind": "hollow_event"
+  },
+  "奇迹星辉": {
+    "zh": "奇迹星辉",
+    "en": "Miracle Starshine",
+    "kind": "hollow_event"
+  },
+  "契合": {
+    "zh": "契合",
+    "en": "Synergy",
+    "kind": "hollow_event"
+  },
+  "奖励": {
+    "zh": "奖励",
+    "en": "Rewards",
+    "kind": "screen_ui"
+  },
+  "奖励预览": {
+    "zh": "奖励预览",
+    "en": "Rewards Preview",
+    "kind": "screen_ui"
+  },
+  "奢华火机": {
+    "zh": "奢华火机",
+    "en": "Luxury Lighter",
+    "kind": "hollow_event"
+  },
+  "女仆小碎步": {
+    "zh": "女仆小碎步",
+    "en": "Maid's Light Steps",
+    "kind": "hollow_event"
+  },
+  "奶牛大尉": {
+    "zh": "奶牛大尉",
+    "en": "Dairy Captain",
+    "kind": "hollow_event"
+  },
+  "好吧我带你去个没人的安全区域": {
+    "zh": "好吧我带你去个没人的安全区域",
+    "en": "Alright, I'll take you to a safe area with no one around.",
+    "kind": "hollow_event"
+  },
+  "好吧那休息一会儿": {
+    "zh": "好吧那休息一会儿",
+    "en": "Alright, let's rest for a bit.",
+    "kind": "hollow_event"
+  },
+  "好吧，「驱鼠绝招」启动！": {
+    "zh": "好吧，「驱鼠绝招」启动！",
+    "en": "Alright, activating 'Mouse Repelling Ultimate'!",
+    "kind": "hollow_event"
+  },
+  "好大威风": {
+    "zh": "好大威风",
+    "en": "Overwhelming Awe",
+    "kind": "hollow_event"
+  },
+  "好物铺": {
+    "zh": "好物铺",
+    "en": "Goods Shop",
+    "kind": "location"
+  },
+  "如影相随 法厄同之歌": {
+    "zh": "如影相随 法厄同之歌",
+    "en": "Like Shadow, Follow: Song of Phaethon",
+    "kind": "mission"
+  },
+  "如鱼得水": {
+    "zh": "如鱼得水",
+    "en": "Like a Fish in Water",
+    "kind": "hollow_event"
+  },
+  "妮可": {
+    "zh": "妮可",
+    "en": "Nicole",
+    "kind": "character"
+  },
+  "威猛拳拳": {
+    "zh": "威猛拳拳",
+    "en": "Mighty Fists",
+    "kind": "hollow_event"
+  },
+  "存入齿轮硬币": {
+    "zh": "存入齿轮硬币",
+    "en": "Deposit Gear Coins",
+    "kind": "hollow_event"
+  },
+  "存款": {
+    "zh": "存款",
+    "en": "Deposit",
+    "kind": "hollow_event"
+  },
+  "守花照寂": {
+    "zh": "守花照寂",
+    "en": "Guarding the Solitary Flower",
+    "kind": "hollow_event"
+  },
+  "安东": {
+    "zh": "安东",
+    "en": "Anton",
+    "kind": "character"
+  },
+  "安全气囊": {
+    "zh": "安全气囊",
+    "en": "Airbag",
+    "kind": "hollow_event"
+  },
+  "安比": {
+    "zh": "安比",
+    "en": "Anby Demara",
+    "kind": "character"
+  },
+  "完全看不出来呢": {
+    "zh": "完全看不出来呢",
+    "en": "I can't tell at all.",
+    "kind": "hollow_event"
+  },
+  "完成": {
+    "zh": "完成",
+    "en": "Complete",
+    "kind": "screen_ui"
+  },
+  "完美救场": {
+    "zh": "完美救场",
+    "en": "Perfect Save",
+    "kind": "hollow_event"
+  },
+  "定位卡-力战": {
+    "zh": "定位卡-力战",
+    "en": "Fate Card: Combat",
+    "kind": "hollow_event"
+  },
+  "定位卡-奇遇": {
+    "zh": "定位卡-奇遇",
+    "en": "Fate Card: Adventure",
+    "kind": "hollow_event"
+  },
+  "定位卡-恶咒": {
+    "zh": "定位卡-恶咒",
+    "en": "Fate Card: Curse",
+    "kind": "hollow_event"
+  },
+  "定位卡-捷径": {
+    "zh": "定位卡-捷径",
+    "en": "Fate Card: Shortcut",
+    "kind": "hollow_event"
+  },
+  "定位卡-理财": {
+    "zh": "定位卡-理财",
+    "en": "Fate Card: Wealth",
+    "kind": "hollow_event"
+  },
+  "定位卡-破雾": {
+    "zh": "定位卡-破雾",
+    "en": "Fate Card: Fog",
+    "kind": "hollow_event"
+  },
+  "定位卡-索引": {
+    "zh": "定位卡-索引",
+    "en": "Fate Card: Index",
+    "kind": "hollow_event"
+  },
+  "定期采办": {
+    "zh": "定期采办",
+    "en": "Regular Procurement",
+    "kind": "screen_ui"
+  },
+  "宝贝丢了": {
+    "zh": "宝贝丢了",
+    "en": "Lost Baby",
+    "kind": "hollow_event"
+  },
+  "实战模拟室": {
+    "zh": "实战模拟室",
+    "en": "Combat Simulation Room",
+    "kind": "coffee"
+  },
+  "实验「副」产物": {
+    "zh": "实验「副」产物",
+    "en": "Experimental \"Byproduct\"",
+    "kind": "hollow_event"
+  },
+  "审判时刻": {
+    "zh": "审判时刻",
+    "en": "Judgment Hour",
+    "kind": "hollow_event"
+  },
+  "密开": {
+    "zh": "密开",
+    "en": "Secret Open",
+    "kind": "hollow_event"
+  },
+  "密齿锉刀": {
+    "zh": "密齿锉刀",
+    "en": "Fine-toothed File",
+    "kind": "hollow_event"
+  },
+  "对对不起": {
+    "zh": "对对不起",
+    "en": "Sorry, sorry",
+    "kind": "hollow_event"
+  },
+  "对敌型起床气": {
+    "zh": "对敌型起床气",
+    "en": "Hostile Wake-up",
+    "kind": "hollow_event"
+  },
+  "对空六课办公室": {
+    "zh": "对空六课办公室",
+    "en": "Section 6 Office",
+    "kind": "location"
+  },
+  "对空部特遣队": {
+    "zh": "对空部特遣队",
+    "en": "Hollow Special Operations Task Force",
+    "kind": "hollow_event"
+  },
+  "寻宝布": {
+    "zh": "寻宝布",
+    "en": "Treasure Cloth",
+    "kind": "hollow_event"
+  },
+  "寻找幸存者": {
+    "zh": "寻找幸存者",
+    "en": "Search for Survivors",
+    "kind": "hollow_event"
+  },
+  "寻血厉齿": {
+    "zh": "寻血厉齿",
+    "en": "Bloodthirsty Fangs",
+    "kind": "hollow_event"
+  },
+  "导游旗": {
+    "zh": "导游旗",
+    "en": "Guide Flag",
+    "kind": "hollow_event"
+  },
+  "导电线圈": {
+    "zh": "导电线圈",
+    "en": "Conductive Coil",
+    "kind": "hollow_event"
+  },
+  "导航数据组": {
+    "zh": "导航数据组",
+    "en": "Navigation Data Set",
+    "kind": "hollow_event"
+  },
+  "射吸式焊炬": {
+    "zh": "射吸式焊炬",
+    "en": "Injection Welding Torch",
+    "kind": "hollow_event"
+  },
+  "将以太露滴收集储存": {
+    "zh": "将以太露滴收集储存",
+    "en": "Ether Dewdrop Storage",
+    "kind": "hollow_event"
+  },
+  "少女的阳伞": {
+    "zh": "少女的阳伞",
+    "en": "Maiden's Parasol",
+    "kind": "hollow_event"
+  },
+  "少量催化": {
+    "zh": "少量催化",
+    "en": "Minor Catalysis",
+    "kind": "hollow_event"
+  },
+  "少量齿轮硬币": {
+    "zh": "少量齿轮硬币",
+    "en": "Small Gear Coins",
+    "kind": "hollow_event"
+  },
+  "尖头铁锹": {
+    "zh": "尖头铁锹",
+    "en": "Pointed Spade",
+    "kind": "hollow_event"
+  },
+  "尖峰毒獠": {
+    "zh": "尖峰毒獠",
+    "en": "Spike Poison Fang",
+    "kind": "hollow_event"
+  },
+  "尖笑": {
+    "zh": "尖笑",
+    "en": "Piercing Laugh",
+    "kind": "hollow_event"
+  },
+  "就修一下大门吧": {
+    "zh": "就修一下大门吧",
+    "en": "Just Repair the Gate",
+    "kind": "hollow_event"
+  },
+  "山君破煞": {
+    "zh": "山君破煞",
+    "en": "Mountain Lord's Exorcism",
+    "kind": "hollow_event"
+  },
+  "山君破煞-a": {
+    "zh": "山君破煞-a",
+    "en": "Mountain Lord's Exorcism - A",
+    "kind": "hollow_event"
+  },
+  "山君破煞-b": {
+    "zh": "山君破煞-b",
+    "en": "Mountain Lord's Exorcism - B",
+    "kind": "hollow_event"
+  },
+  "岚霜扑朔": {
+    "zh": "岚霜扑朔",
+    "en": "Mist Frost Pounce",
+    "kind": "hollow_event"
+  },
+  "岚霜扑朔-a": {
+    "zh": "岚霜扑朔-a",
+    "en": "Mist Frost Pounce - A",
+    "kind": "hollow_event"
+  },
+  "岚霜扑朔-b": {
+    "zh": "岚霜扑朔-b",
+    "en": "Mist Frost Pounce - B",
+    "kind": "hollow_event"
+  },
+  "巅峰猎手": {
+    "zh": "巅峰猎手",
+    "en": "Peak Hunter",
+    "kind": "hollow_event"
+  },
+  "工业级干劲": {
+    "zh": "工业级干劲",
+    "en": "Industrial Drive",
+    "kind": "hollow_event"
+  },
+  "工业级自律": {
+    "zh": "工业级自律",
+    "en": "Industrial Discipline",
+    "kind": "hollow_event"
+  },
+  "左轮布": {
+    "zh": "左轮布",
+    "en": "Revolver Boo",
+    "kind": "hollow_event"
+  },
+  "巨厦遗骸": {
+    "zh": "巨厦遗骸",
+    "en": "Grand Mansion Remains",
+    "kind": "mission"
+  },
+  "巨厦遗骸-内部": {
+    "zh": "巨厦遗骸-内部",
+    "en": "Grand Mansion Remains - Interior",
+    "kind": "mission"
+  },
+  "巨厦遗骸-核心": {
+    "zh": "巨厦遗骸-核心",
+    "en": "Grand Mansion Remains - Core",
+    "kind": "mission"
+  },
+  "巨厦遗骸-腹地": {
+    "zh": "巨厦遗骸-腹地",
+    "en": "Grand Mansion Remains - Hinterland",
+    "kind": "mission"
+  },
+  "已达成": {
+    "zh": "已达成",
+    "en": "Completed",
+    "kind": "screen_ui"
+  },
+  "巴特勒": {
+    "zh": "巴特勒",
+    "en": "Butler",
+    "kind": "hollow_event"
+  },
+  "市民更需要你": {
+    "zh": "市民更需要你",
+    "en": "The Citizens Need You More",
+    "kind": "hollow_event"
+  },
+  "布": {
+    "zh": "布",
+    "en": "Boo",
+    "kind": "hollow_event"
+  },
+  "希望的力量": {
+    "zh": "希望的力量",
+    "en": "Power of Hope",
+    "kind": "hollow_event"
+  },
+  "常规": {
+    "zh": "常规",
+    "en": "Normal",
+    "kind": "screen_ui"
+  },
+  "干票大的": {
+    "zh": "干票大的",
+    "en": "Go Big",
+    "kind": "hollow_event"
+  },
+  "干纸鹤": {
+    "zh": "干纸鹤",
+    "en": "Paper Crane",
+    "kind": "hollow_event"
+  },
+  "幽魄凝心": {
+    "zh": "幽魄凝心",
+    "en": "Ethereal Coagulation",
+    "kind": "hollow_event"
+  },
+  "幽魄凝心-a": {
+    "zh": "幽魄凝心-a",
+    "en": "Ethereal Coagulation-a",
+    "kind": "hollow_event"
+  },
+  "幽魄凝心-b": {
+    "zh": "幽魄凝心-b",
+    "en": "Ethereal Coagulation-b",
+    "kind": "hollow_event"
+  },
+  "广场步道": {
+    "zh": "广场步道",
+    "en": "Plaza Walkway",
+    "kind": "location"
+  },
+  "庆典锣": {
+    "zh": "庆典锣",
+    "en": "Celebration Gong",
+    "kind": "hollow_event"
+  },
+  "应急强化装置": {
+    "zh": "应急强化装置",
+    "en": "Emergency Reinforcement Device",
+    "kind": "hollow_event"
+  },
+  "应急手电": {
+    "zh": "应急手电",
+    "en": "Emergency Flashlight",
+    "kind": "hollow_event"
+  },
+  "应急挡板": {
+    "zh": "应急挡板",
+    "en": "Emergency Barrier",
+    "kind": "hollow_event"
+  },
+  "废墟上的花": {
+    "zh": "废墟上的花",
+    "en": "Flower on the Ruins",
+    "kind": "hollow_event"
+  },
+  "废旧増幅器": {
+    "zh": "废旧増幅器",
+    "en": "Scrap Amplifier",
+    "kind": "hollow_event"
+  },
+  "废旧鱼叉枪": {
+    "zh": "废旧鱼叉枪",
+    "en": "Scrap Harpoon Gun",
+    "kind": "hollow_event"
+  },
+  "度假村接待处": {
+    "zh": "度假村接待处",
+    "en": "Resort Reception",
+    "kind": "location"
+  },
+  "开启丽都城募": {
+    "zh": "开启丽都城募",
+    "en": "Start Lidu City Recruitment",
+    "kind": "screen_ui"
+  },
+  "开始": {
+    "zh": "开始",
+    "en": "Start",
+    "kind": "screen_ui"
+  },
+  "开始吧安东": {
+    "zh": "开始吧安东",
+    "en": "Let's Go, Anton",
+    "kind": "hollow_event"
+  },
+  "开始挑战": {
+    "zh": "开始挑战",
+    "en": "Start Challenge",
+    "kind": "screen_ui"
+  },
+  "开始游戏": {
+    "zh": "开始游戏",
+    "en": "Start Game",
+    "kind": "screen_ui"
+  },
+  "开始营业": {
+    "zh": "开始营业",
+    "en": "Start Business",
+    "kind": "screen_ui"
+  },
+  "异化检疫门": {
+    "zh": "异化检疫门",
+    "en": "Alienation Quarantine Gate",
+    "kind": "hollow_event"
+  },
+  "异常": {
+    "zh": "异常",
+    "en": "Anomaly",
+    "kind": "mission"
+  },
+  "异常·击破": {
+    "zh": "异常·击破",
+    "en": "Anomaly·Break",
+    "kind": "hollow_event"
+  },
+  "异常封掩之印": {
+    "zh": "异常封掩之印",
+    "en": "Anomaly Sealing Stamp",
+    "kind": "hollow_event"
+  },
+  "异常战术交流": {
+    "zh": "异常战术交流",
+    "en": "Anomaly Tactical Exchange",
+    "kind": "hollow_event"
+  },
+  "异常演练": {
+    "zh": "异常演练",
+    "en": "Anomaly Drill",
+    "kind": "mission"
+  },
+  "异常磁体试验": {
+    "zh": "异常磁体试验",
+    "en": "Anomaly Magnet Test",
+    "kind": "mission"
+  },
+  "异常突破之印": {
+    "zh": "异常突破之印",
+    "en": "Anomaly Breakthrough Seal",
+    "kind": "hollow_event"
+  },
+  "式舆防卫战": {
+    "zh": "式舆防卫战",
+    "en": "Shiyu Defense",
+    "kind": "mission"
+  },
+  "引燃": {
+    "zh": "引燃",
+    "en": "Ignite",
+    "kind": "hollow_event"
+  },
+  "引路明灯": {
+    "zh": "引路明灯",
+    "en": "Guiding Light",
+    "kind": "hollow_event"
+  },
+  "引雷针": {
+    "zh": "引雷针",
+    "en": "Lightning Rod",
+    "kind": "hollow_event"
+  },
+  "张驰有度，收放自如": {
+    "zh": "张驰有度，收放自如",
+    "en": "Bending but Not Breaking",
+    "kind": "hollow_event"
+  },
+  "弹性护膝": {
+    "zh": "弹性护膝",
+    "en": "Knee Pads",
+    "kind": "hollow_event"
+  },
+  "强力恢复": {
+    "zh": "强力恢复",
+    "en": "Powerful Recovery",
+    "kind": "hollow_event"
+  },
+  "强攻": {
+    "zh": "强攻",
+    "en": "Assault",
+    "kind": "mission"
+  },
+  "强攻战术交流": {
+    "zh": "强攻战术交流",
+    "en": "Assault Tactical Exchange",
+    "kind": "hollow_event"
+  },
+  "强攻极片试验": {
+    "zh": "强攻极片试验",
+    "en": "Assault Extreme Test",
+    "kind": "mission"
+  },
+  "强攻演练": {
+    "zh": "强攻演练",
+    "en": "Assault Drill",
+    "kind": "mission"
+  },
+  "强效杀虫剂": {
+    "zh": "强效杀虫剂",
+    "en": "Potent Insecticide",
+    "kind": "hollow_event"
+  },
+  "强效透析仪": {
+    "zh": "强效透析仪",
+    "en": "Potent Dialyzer",
+    "kind": "hollow_event"
+  },
+  "强行拜访": {
+    "zh": "强行拜访",
+    "en": "Forced Visit",
+    "kind": "hollow_event"
+  },
+  "强行闯入通道": {
+    "zh": "强行闯入通道",
+    "en": "Forced Entry Passage",
+    "kind": "hollow_event"
+  },
+  "强袭": {
+    "zh": "强袭",
+    "en": "Assault",
+    "kind": "hollow_event"
+  },
+  "当期剩余奖励次数": {
+    "zh": "当期剩余奖励次数",
+    "en": "Remaining Reward Attempts",
+    "kind": "screen_ui"
+  },
+  "录像店": {
+    "zh": "录像店",
+    "en": "Random Play",
+    "kind": "location"
+  },
+  "录像店营业点": {
+    "zh": "录像店营业点",
+    "en": "Video Store Business Point",
+    "kind": "location"
+  },
+  "彩弹环节": {
+    "zh": "彩弹环节",
+    "en": "Paintball Round",
+    "kind": "hollow_event"
+  },
+  "彩弹环节-a": {
+    "zh": "彩弹环节-a",
+    "en": "Paintball Round-a",
+    "kind": "hollow_event"
+  },
+  "彩弹环节-b": {
+    "zh": "彩弹环节-b",
+    "en": "Paintball Round-b",
+    "kind": "hollow_event"
+  },
+  "影像档案架": {
+    "zh": "影像档案架",
+    "en": "Image Archive",
+    "kind": "location"
+  },
+  "彷徨猎手": {
+    "zh": "彷徨猎手",
+    "en": "Wandering Hunter",
+    "kind": "mission"
+  },
+  "往日手感": {
+    "zh": "往日手感",
+    "en": "Familiar Touch",
+    "kind": "hollow_event"
+  },
+  "律动节能器": {
+    "zh": "律动节能器",
+    "en": "Rhythm Energy Saver",
+    "kind": "hollow_event"
+  },
+  "德丰大押": {
+    "zh": "德丰大押",
+    "en": "Dew Feng Pawnshop",
+    "kind": "location"
+  },
+  "心灵充电": {
+    "zh": "心灵充电",
+    "en": "Spiritual Charging",
+    "kind": "hollow_event"
+  },
+  "心灵复兴之印": {
+    "zh": "心灵复兴之印",
+    "en": "Seal of Spiritual Revival",
+    "kind": "hollow_event"
+  },
+  "心间舞雀": {
+    "zh": "心间舞雀",
+    "en": "Heartbeat Sparrow",
+    "kind": "hollow_event"
+  },
+  "忍了买吧": {
+    "zh": "忍了买吧",
+    "en": "Just Buy It",
+    "kind": "hollow_event"
+  },
+  "快乐转盘": {
+    "zh": "快乐转盘",
+    "en": "Happy Wheel",
+    "kind": "hollow_event"
+  },
+  "快捷使用": {
+    "zh": "快捷使用",
+    "en": "Quick Use",
+    "kind": "screen_ui"
+  },
+  "快捷导航": {
+    "zh": "快捷导航",
+    "en": "Quick Navigation",
+    "kind": "screen_ui"
+  },
+  "快捷手册-作战": {
+    "zh": "快捷手册-作战",
+    "en": "Quick Handbook - Combat",
+    "kind": "location"
+  },
+  "快捷手册-战术": {
+    "zh": "快捷手册-战术",
+    "en": "Quick Handbook - Tactics",
+    "kind": "location"
+  },
+  "快捷手册-日常": {
+    "zh": "快捷手册-日常",
+    "en": "Quick Handbook - Daily",
+    "kind": "location"
+  },
+  "快捷手册-目标": {
+    "zh": "快捷手册-目标",
+    "en": "Quick Handbook - Goals",
+    "kind": "location"
+  },
+  "快捷手册-训练": {
+    "zh": "快捷手册-训练",
+    "en": "Quick Handbook - Training",
+    "kind": "location"
+  },
+  "快速选择": {
+    "zh": "快速选择",
+    "en": "Quick Select",
+    "kind": "screen_ui"
+  },
+  "怀斯塔学会的前线补给据点": {
+    "zh": "怀斯塔学会的前线补给据点",
+    "en": "HIA Frontline Supply Point",
+    "kind": "hollow_event"
+  },
+  "怀斯塔学会的援助": {
+    "zh": "怀斯塔学会的援助",
+    "en": "HIA Assistance",
+    "kind": "hollow_event"
+  },
+  "怀斯塔学会研究站": {
+    "zh": "怀斯塔学会研究站",
+    "en": "HIA Research Station",
+    "kind": "hollow_event"
+  },
+  "怎么可能还有！不就你俩吗！": {
+    "zh": "怎么可能还有！不就你俩吗！",
+    "en": "How could there be more! Isn't it just the two of you!",
+    "kind": "hollow_event"
+  },
+  "怎么能让你加班呢": {
+    "zh": "怎么能让你加班呢",
+    "en": "How could I let you work overtime!",
+    "kind": "hollow_event"
+  },
+  "怒火报价": {
+    "zh": "怒火报价",
+    "en": "Fury Quotation",
+    "kind": "hollow_event"
+  },
+  "怒焰喷射器": {
+    "zh": "怒焰喷射器",
+    "en": "Fury Flame Sprayer",
+    "kind": "hollow_event"
+  },
+  "急冷冻喷雾": {
+    "zh": "急冷冻喷雾",
+    "en": "Quick Freeze Spray",
+    "kind": "hollow_event"
+  },
+  "怪兽与怪客": {
+    "zh": "怪兽与怪客",
+    "en": "Monsters and Freaks",
+    "kind": "mission"
+  },
+  "怪兽二重奏": {
+    "zh": "怪兽二重奏",
+    "en": "Monster Duet",
+    "kind": "mission"
+  },
+  "怪盗的魔法": {
+    "zh": "怪盗的魔法",
+    "en": "Phantom Thief's Magic",
+    "kind": "hollow_event"
+  },
+  "总之先烧成灰": {
+    "zh": "总之先烧成灰",
+    "en": "Anyway, burn it to ashes first.",
+    "kind": "hollow_event"
+  },
+  "恐吓贩卖机": {
+    "zh": "恐吓贩卖机",
+    "en": "Scare Vending Machine",
+    "kind": "hollow_event"
+  },
+  "恐慌雷管": {
+    "zh": "恐慌雷管",
+    "en": "Panic Detonator",
+    "kind": "hollow_event"
+  },
+  "恢复电量": {
+    "zh": "恢复电量",
+    "en": "Restore Battery",
+    "kind": "location"
+  },
+  "恢复身体": {
+    "zh": "恢复身体",
+    "en": "Restore Body",
+    "kind": "hollow_event"
+  },
+  "恭敬不如从命": {
+    "zh": "恭敬不如从命",
+    "en": "Better to obey than to be polite.",
+    "kind": "hollow_event"
+  },
+  "恶名·杜拉罕": {
+    "zh": "恶名·杜拉罕",
+    "en": "Notorious Dullahan",
+    "kind": "mission"
+  },
+  "恶名·装甲哈提": {
+    "zh": "恶名·装甲哈提",
+    "en": "Notorious Armored Hati",
+    "kind": "mission"
+  },
+  "恶名狩猎": {
+    "zh": "恶名狩猎",
+    "en": "Notorious Hunt",
+    "kind": "mission"
+  },
+  "恶害追打之印": {
+    "zh": "恶害追打之印",
+    "en": "Malicious Pursuit Mark",
+    "kind": "hollow_event"
+  },
+  "恶拳与凶枪": {
+    "zh": "恶拳与凶枪",
+    "en": "Evil Fist and Fierce Gun",
+    "kind": "mission"
+  },
+  "恶魔布": {
+    "zh": "恶魔布",
+    "en": "Demon Cloth",
+    "kind": "hollow_event"
+  },
+  "悬赏委托": {
+    "zh": "悬赏委托",
+    "en": "Bounty Commissions",
+    "kind": "screen_ui"
+  },
+  "惊蟄月华": {
+    "zh": "惊蟄月华",
+    "en": "Thunderous Moonlight",
+    "kind": "hollow_event"
+  },
+  "惊蟄月华-a": {
+    "zh": "惊蟄月华-a",
+    "en": "Thunderous Moonlight-a",
+    "kind": "hollow_event"
+  },
+  "惊蟄月华-b": {
+    "zh": "惊蟄月华-b",
+    "en": "Thunderous Moonlight-b",
+    "kind": "hollow_event"
+  },
+  "想要催化剂": {
+    "zh": "想要催化剂",
+    "en": "I want a Catalyst.",
+    "kind": "hollow_event"
+  },
+  "想要复制齿轮硬币": {
+    "zh": "想要复制齿轮硬币",
+    "en": "I want to copy Gear Coins.",
+    "kind": "hollow_event"
+  },
+  "想要点武装物资": {
+    "zh": "想要点武装物资",
+    "en": "I want some Armament Supplies.",
+    "kind": "hollow_event"
+  },
+  "意外之伤": {
+    "zh": "意外之伤",
+    "en": "Accidental Injury",
+    "kind": "hollow_event"
+  },
+  "感应扑克": {
+    "zh": "感应扑克",
+    "en": "Psychic Poker",
+    "kind": "hollow_event"
+  },
+  "感电": {
+    "zh": "感电",
+    "en": "Shock",
+    "kind": "hollow_event"
+  },
+  "感谢安比": {
+    "zh": "感谢安比",
+    "en": "Thank Anby",
+    "kind": "hollow_event"
+  },
+  "成长任务": {
+    "zh": "成长任务",
+    "en": "Growth Tasks",
+    "kind": "screen_ui"
+  },
+  "成长培养基": {
+    "zh": "成长培养基",
+    "en": "Growth Medium",
+    "kind": "hollow_event"
+  },
+  "我一定要珍惜地使用": {
+    "zh": "我一定要珍惜地使用",
+    "en": "I'll use it carefully.",
+    "kind": "hollow_event"
+  },
+  "我不喜欢合作": {
+    "zh": "我不喜欢合作",
+    "en": "I don't like cooperating.",
+    "kind": "hollow_event"
+  },
+  "我也来帮忙分担吧！": {
+    "zh": "我也来帮忙分担吧！",
+    "en": "I'll help share the burden!",
+    "kind": "hollow_event"
+  },
+  "我只能还齿轮硬币": {
+    "zh": "我只能还齿轮硬币",
+    "en": "I can only repay with Gear Coins.",
+    "kind": "hollow_event"
+  },
+  "我很期待": {
+    "zh": "我很期待",
+    "en": "I'm looking forward to it.",
+    "kind": "hollow_event"
+  },
+  "我我记住了马马上会去喝的": {
+    "zh": "我我记住了马马上会去喝的",
+    "en": "I-I remember. I'll go drink it right away.",
+    "kind": "hollow_event"
+  },
+  "我是法厄同，送我！": {
+    "zh": "我是法厄同，送我！",
+    "en": "I'm Phaethon, send me!",
+    "kind": "hollow_event"
+  },
+  "我最会保守秘密了！": {
+    "zh": "我最会保守秘密了！",
+    "en": "I'm the best at keeping secrets!",
+    "kind": "hollow_event"
+  },
+  "我相信你格莉丝": {
+    "zh": "我相信你格莉丝",
+    "en": "I believe you, Grace.",
+    "kind": "hollow_event"
+  },
+  "我要购物": {
+    "zh": "我要购物",
+    "en": "I want to shop.",
+    "kind": "hollow_event"
+  },
+  "我陪你去": {
+    "zh": "我陪你去",
+    "en": "I'll go with you.",
+    "kind": "hollow_event"
+  },
+  "我陪你找找吧": {
+    "zh": "我陪你找找吧",
+    "en": "I'll help you look.",
+    "kind": "hollow_event"
+  },
+  "战况": {
+    "zh": "战况",
+    "en": "Battle Status",
+    "kind": "screen_ui"
+  },
+  "战斗物资": {
+    "zh": "战斗物资",
+    "en": "Combat Supplies",
+    "kind": "hollow_event"
+  },
+  "战斗维生包": {
+    "zh": "战斗维生包",
+    "en": "Combat Survival Pack",
+    "kind": "hollow_event"
+  },
+  "战斗陀螺": {
+    "zh": "战斗陀螺",
+    "en": "Battle Top",
+    "kind": "hollow_event"
+  },
+  "战术": {
+    "zh": "战术",
+    "en": "Tactics",
+    "kind": "screen_ui"
+  },
+  "战术分析仪": {
+    "zh": "战术分析仪",
+    "en": "Tactical Analyzer",
+    "kind": "hollow_event"
+  },
+  "战术口罩": {
+    "zh": "战术口罩",
+    "en": "Tactical Mask",
+    "kind": "hollow_event"
+  },
+  "战术目镜": {
+    "zh": "战术目镜",
+    "en": "Tactical Goggles",
+    "kind": "hollow_event"
+  },
+  "战术背包": {
+    "zh": "战术背包",
+    "en": "Tactical Backpack",
+    "kind": "hollow_event"
+  },
+  "战线肃清": {
+    "zh": "战线肃清",
+    "en": "Frontline Clear",
+    "kind": "mission"
+  },
+  "户外蓄电池": {
+    "zh": "户外蓄电池",
+    "en": "Outdoor Battery",
+    "kind": "hollow_event"
+  },
+  "房屋残骸": {
+    "zh": "房屋残骸",
+    "en": "House Ruins",
+    "kind": "hollow_event"
+  },
+  "房间": {
+    "zh": "房间",
+    "en": "Room",
+    "kind": "location"
+  },
+  "手动发电器": {
+    "zh": "手动发电器",
+    "en": "Hand Generator",
+    "kind": "hollow_event"
+  },
+  "手摇刨冰机": {
+    "zh": "手摇刨冰机",
+    "en": "Hand-Cranked Ice Machine",
+    "kind": "hollow_event"
+  },
+  "手摇发电机": {
+    "zh": "手摇发电机",
+    "en": "Hand-Cranked Generator",
+    "kind": "hollow_event"
+  },
+  "扑击布": {
+    "zh": "扑击布",
+    "en": "Pounce Cloth",
+    "kind": "hollow_event"
+  },
+  "打开哦1】": {
+    "zh": "打开哦1】",
+    "en": "Open [1]",
+    "kind": "hollow_event"
+  },
+  "打开阀门": {
+    "zh": "打开阀门",
+    "en": "Open Valve",
+    "kind": "hollow_event"
+  },
+  "把次数兑换为补给品": {
+    "zh": "把次数兑换为补给品",
+    "en": "Exchange Attempts for Supplies",
+    "kind": "hollow_event"
+  },
+  "抑制手环": {
+    "zh": "抑制手环",
+    "en": "Suppression Bracelet",
+    "kind": "hollow_event"
+  },
+  "投机客": {
+    "zh": "投机客",
+    "en": "Speculator",
+    "kind": "hollow_event"
+  },
+  "投机客的提醒": {
+    "zh": "投机客的提醒",
+    "en": "Speculator's Reminder",
+    "kind": "hollow_event"
+  },
+  "折枝剑歌 静听嘉音": {
+    "zh": "折枝剑歌 静听嘉音",
+    "en": "Broken Branch Sword Song: Listen to the Melody",
+    "kind": "mission"
+  },
+  "护盾": {
+    "zh": "护盾",
+    "en": "Shield",
+    "kind": "hollow_event"
+  },
+  "报刊亭": {
+    "zh": "报刊亭",
+    "en": "Newsstand",
+    "kind": "location"
+  },
+  "抱歉下次一定": {
+    "zh": "抱歉下次一定",
+    "en": "Sorry, Next Time",
+    "kind": "hollow_event"
+  },
+  "拂晓生花 月光骑士颂": {
+    "zh": "拂晓生花 月光骑士颂",
+    "en": "Dawn Blossom: Ode to the Moon Knight",
+    "kind": "mission"
+  },
+  "拆开贩卖机一探究竞": {
+    "zh": "拆开贩卖机一探究竞",
+    "en": "Open the Vending Machine to Investigate",
+    "kind": "hollow_event"
+  },
+  "拆弹器": {
+    "zh": "拆弹器",
+    "en": "Defuser",
+    "kind": "hollow_event"
+  },
+  "拆解": {
+    "zh": "拆解",
+    "en": "Dismantle",
+    "kind": "screen_ui"
+  },
+  "拉一下": {
+    "zh": "拉一下",
+    "en": "Pull Once",
+    "kind": "hollow_event"
+  },
+  "拉四下": {
+    "zh": "拉四下",
+    "en": "Pull Four Times",
+    "kind": "hollow_event"
+  },
+  "拉面店": {
+    "zh": "拉面店",
+    "en": "Ramen Shop",
+    "kind": "location"
+  },
+  "拒绝他的好意": {
+    "zh": "拒绝他的好意",
+    "en": "Decline His Kindness",
+    "kind": "hollow_event"
+  },
+  "拒绝邀请": {
+    "zh": "拒绝邀请",
+    "en": "Decline Invitation",
+    "kind": "hollow_event"
+  },
+  "拔钉钳": {
+    "zh": "拔钉钳",
+    "en": "Nail Puller",
+    "kind": "hollow_event"
+  },
+  "招呼小队成员休息": {
+    "zh": "招呼小队成员休息",
+    "en": "Rest with Squad",
+    "kind": "hollow_event"
+  },
+  "招财布": {
+    "zh": "招财布",
+    "en": "Lucky Cloth",
+    "kind": "hollow_event"
+  },
+  "招财猫": {
+    "zh": "招财猫",
+    "en": "Lucky Cat",
+    "kind": "hollow_event"
+  },
+  "拜托1号队员": {
+    "zh": "拜托1号队员",
+    "en": "Ask No. 1",
+    "kind": "hollow_event"
+  },
+  "拜托2号队员": {
+    "zh": "拜托2号队员",
+    "en": "Ask No. 2",
+    "kind": "hollow_event"
+  },
+  "拜托3号队员": {
+    "zh": "拜托3号队员",
+    "en": "Ask No. 3",
+    "kind": "hollow_event"
+  },
+  "拜托你了可琳": {
+    "zh": "拜托你了可琳",
+    "en": "Please, Corin!",
+    "kind": "hollow_event"
+  },
+  "拜托你了本": {
+    "zh": "拜托你了本",
+    "en": "Please, Ben!",
+    "kind": "hollow_event"
+  },
+  "拟真鏖战试炼": {
+    "zh": "拟真鏖战试炼",
+    "en": "Simulated Battle Trial",
+    "kind": "location"
+  },
+  "拳法：综合果味": {
+    "zh": "拳法：综合果味",
+    "en": "Punch: Mixed Fruit",
+    "kind": "hollow_event"
+  },
+  "拿大袋子": {
+    "zh": "拿大袋子",
+    "en": "Take the Big Bag",
+    "kind": "hollow_event"
+  },
+  "拿小袋子": {
+    "zh": "拿小袋子",
+    "en": "Take the Small Bag",
+    "kind": "hollow_event"
+  },
+  "拿点垃圾物资": {
+    "zh": "拿点垃圾物资",
+    "en": "Take Some Junk Supplies",
+    "kind": "hollow_event"
+  },
+  "拿走一大筐炸弹": {
+    "zh": "拿走一大筐炸弹",
+    "en": "Take a Large Basket of Bombs",
+    "kind": "hollow_event"
+  },
+  "指南针": {
+    "zh": "指南针",
+    "en": "Compass",
+    "kind": "hollow_event"
+  },
+  "按自己的步调度过这一天": {
+    "zh": "按自己的步调度过这一天",
+    "en": "Spend the Day at Your Own Pace",
+    "kind": "screen_ui"
+  },
+  "挑战奖励": {
+    "zh": "挑战奖励",
+    "en": "Challenge Rewards",
+    "kind": "screen_ui"
+  },
+  "挑战等级": {
+    "zh": "挑战等级",
+    "en": "Challenge Level",
+    "kind": "screen_ui"
+  },
+  "挑战结果": {
+    "zh": "挑战结果",
+    "en": "Challenge Results",
+    "kind": "screen_ui"
+  },
+  "捕捉网发射器": {
+    "zh": "捕捉网发射器",
+    "en": "Capture Net Launcher",
+    "kind": "hollow_event"
+  },
+  "捕猎收获": {
+    "zh": "捕猎收获",
+    "en": "Hunting Harvest",
+    "kind": "hollow_event"
+  },
+  "捕猎游戏高分段位": {
+    "zh": "捕猎游戏高分段位",
+    "en": "Hunting Game High Score Tier",
+    "kind": "hollow_event"
+  },
+  "换下": {
+    "zh": "换下",
+    "en": "Swap Out",
+    "kind": "screen_ui"
+  },
+  "换人": {
+    "zh": "换人",
+    "en": "Swap",
+    "kind": "hollow_event"
+  },
+  "掠血夺心之印": {
+    "zh": "掠血夺心之印",
+    "en": "Seal of Blood and Heart",
+    "kind": "hollow_event"
+  },
+  "探查物资": {
+    "zh": "探查物资",
+    "en": "Search Supplies",
+    "kind": "hollow_event"
+  },
+  "探查路线": {
+    "zh": "探查路线",
+    "en": "Scout Route",
+    "kind": "hollow_event"
+  },
+  "接受他的好意": {
+    "zh": "接受他的好意",
+    "en": "Accept His Kindness",
+    "kind": "hollow_event"
+  },
+  "接受压力债务": {
+    "zh": "接受压力债务",
+    "en": "Accept Pressure Debt",
+    "kind": "hollow_event"
+  },
+  "接受压力实验": {
+    "zh": "接受压力实验",
+    "en": "Submit to Stress Test",
+    "kind": "hollow_event"
+  },
+  "接受学会的好意": {
+    "zh": "接受学会的好意",
+    "en": "Accept the Institute's Kindness",
+    "kind": "hollow_event"
+  },
+  "接受有代价的馈赠": {
+    "zh": "接受有代价的馈赠",
+    "en": "Accept the Costly Gift",
+    "kind": "hollow_event"
+  },
+  "接受检疫扫描": {
+    "zh": "接受检疫扫描",
+    "en": "Accept the Quarantine Scan",
+    "kind": "hollow_event"
+  },
+  "接受补给包": {
+    "zh": "接受补给包",
+    "en": "Accept the Supply Package",
+    "kind": "hollow_event"
+  },
+  "接受邀请": {
+    "zh": "接受邀请",
+    "en": "Accept Invitation",
+    "kind": "hollow_event"
+  },
+  "推荐上架": {
+    "zh": "推荐上架",
+    "en": "Recommend for Sale",
+    "kind": "screen_ui"
+  },
+  "提供充足的血液样本": {
+    "zh": "提供充足的血液样本",
+    "en": "Provide Sufficient Blood Sample",
+    "kind": "hollow_event"
+  },
+  "提供少量的血液样本": {
+    "zh": "提供少量的血液样本",
+    "en": "Provide a Small Blood Sample",
+    "kind": "hollow_event"
+  },
+  "提醒喝水小助手": {
+    "zh": "提醒喝水小助手",
+    "en": "Hydration Reminder",
+    "kind": "hollow_event"
+  },
+  "插头布": {
+    "zh": "插头布",
+    "en": "Plugboo",
+    "kind": "hollow_event"
+  },
+  "搜刮此处齿轮硬币": {
+    "zh": "搜刮此处齿轮硬币",
+    "en": "Loot Gear Coins Here",
+    "kind": "hollow_event"
+  },
+  "搜集浓缩医疗": {
+    "zh": "搜集浓缩医疗",
+    "en": "Collect Medical Concentrate",
+    "kind": "hollow_event"
+  },
+  "搞怪闹钟": {
+    "zh": "搞怪闹钟",
+    "en": "Funny Alarm Clock",
+    "kind": "hollow_event"
+  },
+  "携带": {
+    "zh": "携带",
+    "en": "Equip",
+    "kind": "screen_ui"
+  },
+  "携游": {
+    "zh": "携游",
+    "en": "Hang Out",
+    "kind": "hollow_event"
+  },
+  "摇摆爵士 混沌重金属": {
+    "zh": "摇摆爵士 混沌重金属",
+    "en": "Swing Jazz, Chaotic Heavy Metal",
+    "kind": "mission"
+  },
+  "摧毁面前的危楼": {
+    "zh": "摧毁面前的危楼",
+    "en": "Destroy the Dilapidated Building",
+    "kind": "hollow_event"
+  },
+  "撤退": {
+    "zh": "撤退",
+    "en": "Retreat",
+    "kind": "screen_ui"
+  },
+  "支付500齿轮硬币": {
+    "zh": "支付500齿轮硬币",
+    "en": "Pay 500 Gear Coins",
+    "kind": "hollow_event"
+  },
+  "支援": {
+    "zh": "支援",
+    "en": "Support",
+    "kind": "mission"
+  },
+  "支援分频试验": {
+    "zh": "支援分频试验",
+    "en": "Support the Crossover Test",
+    "kind": "mission"
+  },
+  "支援战术交流": {
+    "zh": "支援战术交流",
+    "en": "Support Tactical Exchange",
+    "kind": "hollow_event"
+  },
+  "支援演练": {
+    "zh": "支援演练",
+    "en": "Support Drill",
+    "kind": "mission"
+  },
+  "改装店": {
+    "zh": "改装店",
+    "en": "Mod Shop",
+    "kind": "location"
+  },
+  "攻击以骸": {
+    "zh": "攻击以骸",
+    "en": "Attack the Ethereal",
+    "kind": "hollow_event"
+  },
+  "放弃": {
+    "zh": "放弃",
+    "en": "Give Up",
+    "kind": "screen_ui"
+  },
+  "放弃挣扎，拥抱深渊": {
+    "zh": "放弃挣扎，拥抱深渊",
+    "en": "Cease Struggling, Embrace the Abyss",
+    "kind": "hollow_event"
+  },
+  "放弃治疗": {
+    "zh": "放弃治疗",
+    "en": "Give Up on Treatment",
+    "kind": "hollow_event"
+  },
+  "放心去照顾嘉音吧，我没问题的": {
+    "zh": "放心去照顾嘉音吧，我没问题的",
+    "en": "Go ahead and take care of Jia Yin, I'll be fine.",
+    "kind": "hollow_event"
+  },
+  "故友之踪迹": {
+    "zh": "故友之踪迹",
+    "en": "Traces of an Old Friend",
+    "kind": "hollow_event"
+  },
+  "故障干扰器": {
+    "zh": "故障干扰器",
+    "en": "Glitch Jammer",
+    "kind": "hollow_event"
+  },
+  "敌步稳健之印": {
+    "zh": "敌步稳健之印",
+    "en": "Seal of Steady Footing",
+    "kind": "hollow_event"
+  },
+  "救助伤势最重的人": {
+    "zh": "救助伤势最重的人",
+    "en": "Treat the Most Injured First",
+    "kind": "hollow_event"
+  },
+  "救助伤势比较轻的人": {
+    "zh": "救助伤势比较轻的人",
+    "en": "Treat the Less Injured First",
+    "kind": "hollow_event"
+  },
+  "救助伤员": {
+    "zh": "救助伤员",
+    "en": "Treat the Wounded",
+    "kind": "hollow_event"
+  },
+  "敕令玄幡": {
+    "zh": "敕令玄幡",
+    "en": "Edict: Mystic Banner",
+    "kind": "hollow_event"
+  },
+  "敛财手段": {
+    "zh": "敛财手段",
+    "en": "Means of Acquiring Wealth",
+    "kind": "hollow_event"
+  },
+  "散落的旋律": {
+    "zh": "散落的旋律",
+    "en": "Scattered Melody",
+    "kind": "hollow_event"
+  },
+  "文明施工": {
+    "zh": "文明施工",
+    "en": "Civilized Construction",
+    "kind": "hollow_event"
+  },
+  "断层之谜": {
+    "zh": "断层之谜",
+    "en": "Mystery of the Fault",
+    "kind": "mission"
+  },
+  "断我执": {
+    "zh": "断我执",
+    "en": "Severing Attachment",
+    "kind": "hollow_event"
+  },
+  "断我执-a": {
+    "zh": "断我执-a",
+    "en": "Severing Attachment-a",
+    "kind": "hollow_event"
+  },
+  "断我执-b": {
+    "zh": "断我执-b",
+    "en": "Severing Attachment-b",
+    "kind": "hollow_event"
+  },
+  "斯科特哨站": {
+    "zh": "斯科特哨站",
+    "en": "Scott Outpost",
+    "kind": "location"
+  },
+  "新艾利都特调": {
+    "zh": "新艾利都特调",
+    "en": "New Eridu Special",
+    "kind": "coffee"
+  },
+  "施工废墟": {
+    "zh": "施工废墟",
+    "en": "Construction Ruins",
+    "kind": "mission"
+  },
+  "施工废墟-内部": {
+    "zh": "施工废墟-内部",
+    "en": "Construction Ruins - Interior",
+    "kind": "mission"
+  },
+  "施工废墟-前线": {
+    "zh": "施工废墟-前线",
+    "en": "Construction Ruins - Frontline",
+    "kind": "mission"
+  },
+  "施工废墟-核心": {
+    "zh": "施工废墟-核心",
+    "en": "Construction Ruins - Core",
+    "kind": "mission"
+  },
+  "施工废墟-腹地": {
+    "zh": "施工废墟-腹地",
+    "en": "Construction Ruins - Hinterland",
+    "kind": "mission"
+  },
+  "旋转传动装置": {
+    "zh": "旋转传动装置",
+    "en": "Rotating Transmission",
+    "kind": "hollow_event"
+  },
+  "旋转木马": {
+    "zh": "旋转木马",
+    "en": "Carousel",
+    "kind": "hollow_event"
+  },
+  "无名之书": {
+    "zh": "无名之书",
+    "en": "Nameless Book",
+    "kind": "hollow_event"
+  },
+  "无报酬模式": {
+    "zh": "无报酬模式",
+    "en": "No Pay Mode",
+    "kind": "screen_ui"
+  },
+  "无效转接器": {
+    "zh": "无效转接器",
+    "en": "Invalid Adapter",
+    "kind": "hollow_event"
+  },
+  "无法聘用": {
+    "zh": "无法聘用",
+    "en": "Cannot Hire",
+    "kind": "screen_ui"
+  },
+  "无畏火炬": {
+    "zh": "无畏火炬",
+    "en": "Fearless Torch",
+    "kind": "hollow_event"
+  },
+  "无视信号": {
+    "zh": "无视信号",
+    "en": "Ignore Signal",
+    "kind": "hollow_event"
+  },
+  "无详情": {
+    "zh": "无详情",
+    "en": "No Details",
+    "kind": "hollow_event"
+  },
+  "无边飞雪": {
+    "zh": "无边飞雪",
+    "en": "Endless Snowfall",
+    "kind": "hollow_event"
+  },
+  "无需增援": {
+    "zh": "无需增援",
+    "en": "No Reinforcements Needed",
+    "kind": "hollow_event"
+  },
+  "无需增援over": {
+    "zh": "无需增援over",
+    "en": "No Reinforcements Over",
+    "kind": "hollow_event"
+  },
+  "日常": {
+    "zh": "日常",
+    "en": "Daily",
+    "kind": "mission"
+  },
+  "旧化过滤器": {
+    "zh": "旧化过滤器",
+    "en": "Aged Filter",
+    "kind": "hollow_event"
+  },
+  "旧都列车": {
+    "zh": "旧都列车",
+    "en": "Old Capital Train",
+    "kind": "mission"
+  },
+  "旧都列车-内部": {
+    "zh": "旧都列车-内部",
+    "en": "Old Capital Train - Interior",
+    "kind": "mission"
+  },
+  "旧都列车-前线": {
+    "zh": "旧都列车-前线",
+    "en": "Old Capital Train - Frontline",
+    "kind": "mission"
+  },
+  "旧都列车-外围": {
+    "zh": "旧都列车-外围",
+    "en": "Old Capital Train - Perimeter",
+    "kind": "mission"
+  },
+  "旧都列车-核心": {
+    "zh": "旧都列车-核心",
+    "en": "Old Capital Train - Core",
+    "kind": "mission"
+  },
+  "旧都列车-腹地": {
+    "zh": "旧都列车-腹地",
+    "en": "Old Capital Train - Hinterland",
+    "kind": "mission"
+  },
+  "旧都失物奇怪的侦探": {
+    "zh": "旧都失物奇怪的侦探",
+    "en": "Strange Detective of Old Capital Lost Items",
+    "kind": "hollow_event"
+  },
+  "旧都失物奇怪的少女": {
+    "zh": "旧都失物奇怪的少女",
+    "en": "Strange Girl of Old Capital Lost Items",
+    "kind": "hollow_event"
+  },
+  "昆虫图册": {
+    "zh": "昆虫图册",
+    "en": "Insect Album",
+    "kind": "hollow_event"
+  },
+  "明亮觉醒之印": {
+    "zh": "明亮觉醒之印",
+    "en": "Bright Awakening Seal",
+    "kind": "hollow_event"
+  },
+  "明天再来吧": {
+    "zh": "明天再来吧",
+    "en": "Come Back Tomorrow",
+    "kind": "screen_ui"
+  },
+  "星徽骑士再见": {
+    "zh": "星徽骑士再见",
+    "en": "Goodbye, Star Knight",
+    "kind": "hollow_event"
+  },
+  "星徽骑士的保养": {
+    "zh": "星徽骑士的保养",
+    "en": "Star Knight Maintenance",
+    "kind": "hollow_event"
+  },
+  "星徽骑士的推销": {
+    "zh": "星徽骑士的推销",
+    "en": "Star Knight Sales",
+    "kind": "hollow_event"
+  },
+  "星期": {
+    "zh": "星期",
+    "en": "Week",
+    "kind": "screen_ui"
+  },
+  "星海陨灭铠甲": {
+    "zh": "星海陨灭铠甲",
+    "en": "Stellar Sea Armor",
+    "kind": "hollow_event"
+  },
+  "星环": {
+    "zh": "星环",
+    "en": "Star Ring",
+    "kind": "location"
+  },
+  "星环VIP包厢": {
+    "zh": "星环VIP包厢",
+    "en": "Star Ring VIP Booth",
+    "kind": "location"
+  },
+  "星落圆舞曲": {
+    "zh": "星落圆舞曲",
+    "en": "Starfall Waltz",
+    "kind": "hollow_event"
+  },
+  "星落圆舞曲-a": {
+    "zh": "星落圆舞曲-a",
+    "en": "Starfall Waltz - A",
+    "kind": "hollow_event"
+  },
+  "星落圆舞曲-b": {
+    "zh": "星落圆舞曲-b",
+    "en": "Starfall Waltz - B",
+    "kind": "hollow_event"
+  },
+  "星见雅": {
+    "zh": "星见雅",
+    "en": "Star Gazer",
+    "kind": "hollow_event"
+  },
+  "昨日账本": {
+    "zh": "昨日账本",
+    "en": "Yesterday's Ledger",
+    "kind": "screen_ui"
+  },
+  "普通档案": {
+    "zh": "普通档案",
+    "en": "Ordinary File",
+    "kind": "hollow_event"
+  },
+  "普通版卡包": {
+    "zh": "普通版卡包",
+    "en": "Standard Card Pack",
+    "kind": "hollow_event"
+  },
+  "智能缓冲器": {
+    "zh": "智能缓冲器",
+    "en": "Smart Buffer",
+    "kind": "hollow_event"
+  },
+  "暂不需要援护": {
+    "zh": "暂不需要援护",
+    "en": "No Support Needed",
+    "kind": "hollow_event"
+  },
+  "暂时离开": {
+    "zh": "暂时离开",
+    "en": "Leave Temporarily",
+    "kind": "hollow_event"
+  },
+  "暴击": {
+    "zh": "暴击",
+    "en": "Crit",
+    "kind": "hollow_event"
+  },
+  "更多": {
+    "zh": "更多",
+    "en": "More",
+    "kind": "screen_ui"
+  },
+  "更多功能": {
+    "zh": "更多功能",
+    "en": "More Features",
+    "kind": "screen_ui"
+  },
+  "最佳对称拍档": {
+    "zh": "最佳对称拍档",
+    "en": "Best Symmetrical Partner",
+    "kind": "hollow_event"
+  },
+  "最好让小野猪们也休息一下哦": {
+    "zh": "最好让小野猪们也休息一下哦",
+    "en": "Better let the little boars rest too.",
+    "kind": "hollow_event"
+  },
+  "最高应急预案": {
+    "zh": "最高应急预案",
+    "en": "Maximum Emergency Plan",
+    "kind": "hollow_event"
+  },
+  "月刃逐影": {
+    "zh": "月刃逐影",
+    "en": "Moonblade Shadow",
+    "kind": "hollow_event"
+  },
+  "月刃逐影-a": {
+    "zh": "月刃逐影-a",
+    "en": "Moonblade Shadow-a",
+    "kind": "hollow_event"
+  },
+  "月刃逐影-b": {
+    "zh": "月刃逐影-b",
+    "en": "Moonblade Shadow-b",
+    "kind": "hollow_event"
+  },
+  "月城柳": {
+    "zh": "月城柳",
+    "en": "Yanagi",
+    "kind": "hollow_event"
+  },
+  "月壤摩咔": {
+    "zh": "月壤摩咔",
+    "en": "Lunar Soil Mocha",
+    "kind": "coffee"
+  },
+  "月壤摩咔（浓）": {
+    "zh": "月壤摩咔（浓）",
+    "en": "Lunar Soil Mocha (Strong)",
+    "kind": "coffee"
+  },
+  "月壤摩咔（淡）": {
+    "zh": "月壤摩咔（淡）",
+    "en": "Lunar Soil Mocha (Light)",
+    "kind": "coffee"
+  },
+  "月夜大冒险": {
+    "zh": "月夜大冒险",
+    "en": "Moonlit Night Adventure",
+    "kind": "hollow_event"
+  },
+  "月幻": {
+    "zh": "月幻",
+    "en": "Moon Illusion",
+    "kind": "hollow_event"
+  },
+  "月转天华": {
+    "zh": "月转天华",
+    "en": "Moonlit Sky",
+    "kind": "hollow_event"
+  },
+  "月魄凛光": {
+    "zh": "月魄凛光",
+    "en": "Lunar Gloom",
+    "kind": "hollow_event"
+  },
+  "月魄凛光-a": {
+    "zh": "月魄凛光-a",
+    "en": "Lunar Gloom-a",
+    "kind": "hollow_event"
+  },
+  "月魄凛光-b": {
+    "zh": "月魄凛光-b",
+    "en": "Lunar Gloom-b",
+    "kind": "hollow_event"
+  },
+  "有代价的齿轮硬币": {
+    "zh": "有代价的齿轮硬币",
+    "en": "Costly Gear Coin",
+    "kind": "hollow_event"
+  },
+  "有偿休息站": {
+    "zh": "有偿休息站",
+    "en": "Paid Rest Stop",
+    "kind": "hollow_event"
+  },
+  "有偿实验": {
+    "zh": "有偿实验",
+    "en": "Paid Experiment",
+    "kind": "hollow_event"
+  },
+  "有回报的损失生命值": {
+    "zh": "有回报的损失生命值",
+    "en": "Rewarding HP Loss",
+    "kind": "hollow_event"
+  },
+  "有备无患": {
+    "zh": "有备无患",
+    "en": "Preparedness",
+    "kind": "hollow_event"
+  },
+  "朋克皮带": {
+    "zh": "朋克皮带",
+    "en": "Punk Belt",
+    "kind": "hollow_event"
+  },
+  "木天蓼球": {
+    "zh": "木天蓼球",
+    "en": "Catnip Ball",
+    "kind": "hollow_event"
+  },
+  "木工小锤": {
+    "zh": "木工小锤",
+    "en": "Carpenter's Hammer",
+    "kind": "hollow_event"
+  },
+  "未凌绝顶": {
+    "zh": "未凌绝顶",
+    "en": "Not Yet at the Summit",
+    "kind": "hollow_event"
+  },
+  "未完成": {
+    "zh": "未完成",
+    "en": "Incomplete",
+    "kind": "screen_ui"
+  },
+  "未知复合侵蚀体": {
+    "zh": "未知复合侵蚀体",
+    "en": "Unknown Composite Erosion",
+    "kind": "mission"
+  },
+  "本": {
+    "zh": "本",
+    "en": "Ben",
+    "kind": "character"
+  },
+  "本能激发": {
+    "zh": "本能激发",
+    "en": "Instinct Activation",
+    "kind": "hollow_event"
+  },
+  "朱鸢": {
+    "zh": "朱鸢",
+    "en": "Zhu Yuan",
+    "kind": "character"
+  },
+  "机关鸽子": {
+    "zh": "机关鸽子",
+    "en": "Clockwork Pigeon",
+    "kind": "hollow_event"
+  },
+  "机师与叛甲": {
+    "zh": "机师与叛甲",
+    "en": "Pilot and the Traitor Armor",
+    "kind": "mission"
+  },
+  "机敏": {
+    "zh": "机敏",
+    "en": "Agile",
+    "kind": "hollow_event"
+  },
+  "机敏档位": {
+    "zh": "机敏档位",
+    "en": "Agile Shift",
+    "kind": "hollow_event"
+  },
+  "机敏蓄能盾": {
+    "zh": "机敏蓄能盾",
+    "en": "Agile Charged Shield",
+    "kind": "hollow_event"
+  },
+  "机械维修区": {
+    "zh": "机械维修区",
+    "en": "Mechanical Repair Area",
+    "kind": "location"
+  },
+  "机械马杀鸡": {
+    "zh": "机械马杀鸡",
+    "en": "Mechanical Massage",
+    "kind": "hollow_event"
+  },
+  "杀以骸焉用艾莲": {
+    "zh": "杀以骸焉用艾莲",
+    "en": "Kill the Hollow, Use Ellen",
+    "kind": "hollow_event"
+  },
+  "杂货店": {
+    "zh": "杂货店",
+    "en": "Grocery Store",
+    "kind": "location"
+  },
+  "杰佩托": {
+    "zh": "杰佩托",
+    "en": "Geppetto",
+    "kind": "hollow_event"
+  },
+  "果木炭": {
+    "zh": "果木炭",
+    "en": "Fruitwood Charcoal",
+    "kind": "hollow_event"
+  },
+  "果核布": {
+    "zh": "果核布",
+    "en": "Fruitcore Cloth",
+    "kind": "hollow_event"
+  },
+  "果泡拿提": {
+    "zh": "果泡拿提",
+    "en": "Fruity Bubble Latte",
+    "kind": "coffee"
+  },
+  "果泡拿提（淡）": {
+    "zh": "果泡拿提（淡）",
+    "en": "Fruity Bubble Latte (Light)",
+    "kind": "coffee"
+  },
+  "果蔬刨皮器": {
+    "zh": "果蔬刨皮器",
+    "en": "Fruit and Vegetable Peeler",
+    "kind": "hollow_event"
+  },
+  "枪口补偿器": {
+    "zh": "枪口补偿器",
+    "en": "Muzzle Compensator",
+    "kind": "hollow_event"
+  },
+  "枪手时间": {
+    "zh": "枪手时间",
+    "en": "Gunner Time",
+    "kind": "hollow_event"
+  },
+  "枯枝弹弓": {
+    "zh": "枯枝弹弓",
+    "en": "Dead Branch Slingshot",
+    "kind": "hollow_event"
+  },
+  "枯萎之都": {
+    "zh": "枯萎之都",
+    "en": "The Withered Capital",
+    "kind": "mission"
+  },
+  "柚叶": {
+    "zh": "柚叶",
+    "en": "Pomelo Leaf",
+    "kind": "hollow_event"
+  },
+  "柜台": {
+    "zh": "柜台",
+    "en": "Counter",
+    "kind": "location"
+  },
+  "柠猛小子": {
+    "zh": "柠猛小子",
+    "en": "Lemon Punch Kid",
+    "kind": "hollow_event"
+  },
+  "标识点筛选": {
+    "zh": "标识点筛选",
+    "en": "Marker Filter",
+    "kind": "screen_ui"
+  },
+  "格斗技巧": {
+    "zh": "格斗技巧",
+    "en": "Fighting Technique",
+    "kind": "hollow_event"
+  },
+  "格莉丝": {
+    "zh": "格莉丝",
+    "en": "Grace",
+    "kind": "character"
+  },
+  "桌面礼仪": {
+    "zh": "桌面礼仪",
+    "en": "Table Manners",
+    "kind": "hollow_event"
+  },
+  "桶之贤者": {
+    "zh": "桶之贤者",
+    "en": "Barrel Sage",
+    "kind": "location"
+  },
+  "棒球棍": {
+    "zh": "棒球棍",
+    "en": "Baseball Bat",
+    "kind": "hollow_event"
+  },
+  "植物图册": {
+    "zh": "植物图册",
+    "en": "Plant Album",
+    "kind": "hollow_event"
+  },
+  "植物标本册": {
+    "zh": "植物标本册",
+    "en": "Plant Specimen Book",
+    "kind": "hollow_event"
+  },
+  "橄榄球": {
+    "zh": "橄榄球",
+    "en": "Rugby",
+    "kind": "hollow_event"
+  },
+  "橘福福": {
+    "zh": "橘福福",
+    "en": "Orange Fufu",
+    "kind": "hollow_event"
+  },
+  "橙苏鲁": {
+    "zh": "橙苏鲁",
+    "en": "Orange Cthulhu",
+    "kind": "hollow_event"
+  },
+  "次数用尽": {
+    "zh": "次数用尽",
+    "en": "Attempts Exhausted",
+    "kind": "screen_ui"
+  },
+  "正在营业": {
+    "zh": "正在营业",
+    "en": "Open for Business",
+    "kind": "screen_ui"
+  },
+  "正常投币": {
+    "zh": "正常投币",
+    "en": "Normal Coin",
+    "kind": "hollow_event"
+  },
+  "正常治疗": {
+    "zh": "正常治疗",
+    "en": "Normal Treatment",
+    "kind": "hollow_event"
+  },
+  "步行区域": {
+    "zh": "步行区域",
+    "en": "Pedestrian Zone",
+    "kind": "location"
+  },
+  "武器箱": {
+    "zh": "武器箱",
+    "en": "Weapon Box",
+    "kind": "hollow_event"
+  },
+  "武装升级": {
+    "zh": "武装升级",
+    "en": "Armament Upgrade",
+    "kind": "hollow_event"
+  },
+  "殁相坠裁": {
+    "zh": "殁相坠裁",
+    "en": "Mortal Fall",
+    "kind": "hollow_event"
+  },
+  "殁相坠裁-a": {
+    "zh": "殁相坠裁-a",
+    "en": "Mortal Fall-a",
+    "kind": "hollow_event"
+  },
+  "殁相坠裁-b": {
+    "zh": "殁相坠裁-b",
+    "en": "Mortal Fall-b",
+    "kind": "hollow_event"
+  },
+  "殷红之杯": {
+    "zh": "殷红之杯",
+    "en": "Crimson Cup",
+    "kind": "hollow_event"
+  },
+  "每日可刮取一次": {
+    "zh": "每日可刮取一次",
+    "en": "Scratch Once Per Day",
+    "kind": "screen_ui"
+  },
+  "每日怪物卡双倍掉落次数": {
+    "zh": "每日怪物卡双倍掉落次数",
+    "en": "Daily Monster Card Double Drop Count",
+    "kind": "screen_ui"
+  },
+  "比利": {
+    "zh": "比利",
+    "en": "Billy",
+    "kind": "character"
+  },
+  "气压布": {
+    "zh": "气压布",
+    "en": "Pressure Cloth",
+    "kind": "hollow_event"
+  },
+  "气垫运动鞋": {
+    "zh": "气垫运动鞋",
+    "en": "Cushioned Sneakers",
+    "kind": "hollow_event"
+  },
+  "水色幻影水族馆": {
+    "zh": "水色幻影水族馆",
+    "en": "Aqua Phantom Aquarium",
+    "kind": "location"
+  },
+  "永冬风迹": {
+    "zh": "永冬风迹",
+    "en": "Eternal Winter Wind",
+    "kind": "hollow_event"
+  },
+  "汀曼咖啡": {
+    "zh": "汀曼咖啡",
+    "en": "Coffee Shop",
+    "kind": "location"
+  },
+  "汀曼大师": {
+    "zh": "汀曼大师",
+    "en": "Master Tingman",
+    "kind": "screen_ui"
+  },
+  "汀曼特调": {
+    "zh": "汀曼特调",
+    "en": "Tingman's Special",
+    "kind": "coffee"
+  },
+  "汀曼精选咖啡": {
+    "zh": "汀曼精选咖啡",
+    "en": "Dingman's Select Coffee",
+    "kind": "hollow_event"
+  },
+  "求救信号": {
+    "zh": "求救信号",
+    "en": "Distress Signal",
+    "kind": "hollow_event"
+  },
+  "求救对讲机": {
+    "zh": "求救对讲机",
+    "en": "Distress Radio",
+    "kind": "hollow_event"
+  },
+  "求救箱": {
+    "zh": "求救箱",
+    "en": "Distress Crate",
+    "kind": "hollow_event"
+  },
+  "求生之火": {
+    "zh": "求生之火",
+    "en": "Flame of Survival",
+    "kind": "hollow_event"
+  },
+  "求生工具箱": {
+    "zh": "求生工具箱",
+    "en": "Survival Toolbox",
+    "kind": "hollow_event"
+  },
+  "汉斯·蓄能型": {
+    "zh": "汉斯·蓄能型",
+    "en": "Hans: Energy Storage Type",
+    "kind": "mission"
+  },
+  "沙罗特调": {
+    "zh": "沙罗特调",
+    "en": "Saro's Special",
+    "kind": "coffee"
+  },
+  "沙罗特调（浓）": {
+    "zh": "沙罗特调（浓）",
+    "en": "Saro's Special (Strong)",
+    "kind": "coffee"
+  },
+  "沙罗特调（淡）": {
+    "zh": "沙罗特调（淡）",
+    "en": "Saro's Special (Mild)",
+    "kind": "coffee"
+  },
+  "没那回事可琳的表现是全队第一名": {
+    "zh": "没那回事可琳的表现是全队第一名",
+    "en": "No Way: Corin's Performance is First in the Team",
+    "kind": "hollow_event"
+  },
+  "沧浪行歌 流光咏叹": {
+    "zh": "沧浪行歌 流光咏叹",
+    "en": "The Roaming Tide & The Rhapsody of Flowing Light",
+    "kind": "mission"
+  },
+  "河豚电音 炎狱重金属": {
+    "zh": "河豚电音 炎狱重金属",
+    "en": "Pufferfish Electronica & Inferno Heavy Metal",
+    "kind": "mission"
+  },
+  "沸腾猎意": {
+    "zh": "沸腾猎意",
+    "en": "Boiling Hunt",
+    "kind": "hollow_event"
+  },
+  "治安官小队": {
+    "zh": "治安官小队",
+    "en": "Peacekeeper Squad",
+    "kind": "hollow_event"
+  },
+  "治安局办事处": {
+    "zh": "治安局办事处",
+    "en": "Public Security Office",
+    "kind": "location"
+  },
+  "治安局预备队": {
+    "zh": "治安局预备队",
+    "en": "Public Security Reserve",
+    "kind": "hollow_event"
+  },
+  "泅珑围": {
+    "zh": "泅珑围",
+    "en": "Qiulong Wey",
+    "kind": "location"
+  },
+  "泡泡枪": {
+    "zh": "泡泡枪",
+    "en": "Bubble Gun",
+    "kind": "hollow_event"
+  },
+  "波浪抓板": {
+    "zh": "波浪抓板",
+    "en": "Wave Catch Board",
+    "kind": "hollow_event"
+  },
+  "泪眼布": {
+    "zh": "泪眼布",
+    "en": "Tear-stained Cloth",
+    "kind": "hollow_event"
+  },
+  "洒金墨锭": {
+    "zh": "洒金墨锭",
+    "en": "Gold-flecked Ink Stick",
+    "kind": "hollow_event"
+  },
+  "活化结晶": {
+    "zh": "活化结晶",
+    "en": "Activated Crystal",
+    "kind": "hollow_event"
+  },
+  "活性传递装置": {
+    "zh": "活性传递装置",
+    "en": "Active Transfer Device",
+    "kind": "hollow_event"
+  },
+  "派派": {
+    "zh": "派派",
+    "en": "Piper",
+    "kind": "character"
+  },
+  "派驻邦布": {
+    "zh": "派驻邦布",
+    "en": "Deploy Bangboo",
+    "kind": "screen_ui"
+  },
+  "流光大厅": {
+    "zh": "流光大厅",
+    "en": "Hall of Flowing Light",
+    "kind": "location"
+  },
+  "流转映镜": {
+    "zh": "流转映镜",
+    "en": "Flowing Mirror",
+    "kind": "hollow_event"
+  },
+  "流转自如": {
+    "zh": "流转自如",
+    "en": "Unhindered Flow",
+    "kind": "hollow_event"
+  },
+  "浓缩咖啡": {
+    "zh": "浓缩咖啡",
+    "en": "Espresso",
+    "kind": "coffee"
+  },
+  "浩劫令牌": {
+    "zh": "浩劫令牌",
+    "en": "Calamity Token",
+    "kind": "hollow_event"
+  },
+  "涂鸦喷漆": {
+    "zh": "涂鸦喷漆",
+    "en": "Graffiti Spray",
+    "kind": "hollow_event"
+  },
+  "消费返利": {
+    "zh": "消费返利",
+    "en": "Cashback",
+    "kind": "hollow_event"
+  },
+  "液压缓冲器": {
+    "zh": "液压缓冲器",
+    "en": "Hydraulic Buffer",
+    "kind": "hollow_event"
+  },
+  "混元丹": {
+    "zh": "混元丹",
+    "en": "Hunyuan Pill",
+    "kind": "hollow_event"
+  },
+  "混沌异常之面": {
+    "zh": "混沌异常之面",
+    "en": "Chaos Anomaly Visage",
+    "kind": "hollow_event"
+  },
+  "混沌爵士 原始朋克": {
+    "zh": "混沌爵士 原始朋克",
+    "en": "Chaos Jazz: Original Punk",
+    "kind": "mission"
+  },
+  "混沌量杯": {
+    "zh": "混沌量杯",
+    "en": "Chaos Measuring Cup",
+    "kind": "hollow_event"
+  },
+  "清场裁决": {
+    "zh": "清场裁决",
+    "en": "Clearance Verdict",
+    "kind": "hollow_event"
+  },
+  "清算使者": {
+    "zh": "清算使者",
+    "en": "Clearing Envoy",
+    "kind": "hollow_event"
+  },
+  "清除压力": {
+    "zh": "清除压力",
+    "en": "Clear Pressure",
+    "kind": "hollow_event"
+  },
+  "清风之咏叹": {
+    "zh": "清风之咏叹",
+    "en": "Ode to the Clear Wind",
+    "kind": "hollow_event"
+  },
+  "港口步道": {
+    "zh": "港口步道",
+    "en": "Harbor Boardwalk",
+    "kind": "location"
+  },
+  "游侠与守卫": {
+    "zh": "游侠与守卫",
+    "en": "Ranger and Guard",
+    "kind": "mission"
+  },
+  "游刃有余": {
+    "zh": "游刃有余",
+    "en": "Handle with Ease",
+    "kind": "hollow_event"
+  },
+  "游历": {
+    "zh": "游历",
+    "en": "Travel",
+    "kind": "screen_ui"
+  },
+  "游历小队": {
+    "zh": "游历小队",
+    "en": "Travel Squad",
+    "kind": "screen_ui"
+  },
+  "游戏奖励": {
+    "zh": "游戏奖励",
+    "en": "Game Rewards",
+    "kind": "hollow_event"
+  },
+  "游戏数据已更新": {
+    "zh": "游戏数据已更新",
+    "en": "Game Data Updated",
+    "kind": "screen_ui"
+  },
+  "游戏时间": {
+    "zh": "游戏时间",
+    "en": "Game Time",
+    "kind": "hollow_event"
+  },
+  "溜冰鞋": {
+    "zh": "溜冰鞋",
+    "en": "Roller Skates",
+    "kind": "hollow_event"
+  },
+  "溯梦涌流": {
+    "zh": "溯梦涌流",
+    "en": "Dream Surge",
+    "kind": "hollow_event"
+  },
+  "溯梦涌流-a": {
+    "zh": "溯梦涌流-a",
+    "en": "Dream Surge-a",
+    "kind": "hollow_event"
+  },
+  "溯梦涌流-b": {
+    "zh": "溯梦涌流-b",
+    "en": "Dream Surge-b",
+    "kind": "hollow_event"
+  },
+  "溶剂弹射枪": {
+    "zh": "溶剂弹射枪",
+    "en": "Solvent Launcher",
+    "kind": "hollow_event"
+  },
+  "滑雪板": {
+    "zh": "滑雪板",
+    "en": "Snowboard",
+    "kind": "hollow_event"
+  },
+  "滚筒刷": {
+    "zh": "滚筒刷",
+    "en": "Roller Brush",
+    "kind": "hollow_event"
+  },
+  "漆黑斗篷": {
+    "zh": "漆黑斗篷",
+    "en": "Pitch-Black Cloak",
+    "kind": "hollow_event"
+  },
+  "潮汐规律": {
+    "zh": "潮汐规律",
+    "en": "Tidal Pattern",
+    "kind": "hollow_event"
+  },
+  "澄辉坪": {
+    "zh": "澄辉坪",
+    "en": "Clear Glow Plateau",
+    "kind": "location"
+  },
+  "激光瞄具": {
+    "zh": "激光瞄具",
+    "en": "Laser Sight",
+    "kind": "hollow_event"
+  },
+  "激光笔": {
+    "zh": "激光笔",
+    "en": "Laser Pointer",
+    "kind": "hollow_event"
+  },
+  "激素朋克 獠牙重金属": {
+    "zh": "激素朋克 獠牙重金属",
+    "en": "Hormone Punk: Fanged Heavy Metal",
+    "kind": "mission"
+  },
+  "激进治疗": {
+    "zh": "激进治疗",
+    "en": "Radical Treatment",
+    "kind": "hollow_event"
+  },
+  "火力全开": {
+    "zh": "火力全开",
+    "en": "Full Firepower",
+    "kind": "hollow_event"
+  },
+  "火力压制": {
+    "zh": "火力压制",
+    "en": "Suppressive Fire",
+    "kind": "hollow_event"
+  },
+  "火属性": {
+    "zh": "火属性",
+    "en": "Fire Attribute",
+    "kind": "mission"
+  },
+  "火枪喷灯": {
+    "zh": "火枪喷灯",
+    "en": "Flame Gun Blowtorch",
+    "kind": "hollow_event"
+  },
+  "灵巫御守": {
+    "zh": "灵巫御守",
+    "en": "Spirit Shaman's Charm",
+    "kind": "hollow_event"
+  },
+  "灵巫御守-a": {
+    "zh": "灵巫御守-a",
+    "en": "Spirit Shaman's Charm-a",
+    "kind": "hollow_event"
+  },
+  "灵巫御守-b": {
+    "zh": "灵巫御守-b",
+    "en": "Spirit Shaman's Charm-b",
+    "kind": "hollow_event"
+  },
+  "灵符虎魄": {
+    "zh": "灵符虎魄",
+    "en": "Spirit Talisman: Tiger Soul",
+    "kind": "hollow_event"
+  },
+  "灵符虎魄-a": {
+    "zh": "灵符虎魄-a",
+    "en": "Spirit Talisman: Tiger Soul-a",
+    "kind": "hollow_event"
+  },
+  "灵符虎魄-b": {
+    "zh": "灵符虎魄-b",
+    "en": "Spirit Talisman: Tiger Soul-b",
+    "kind": "hollow_event"
+  },
+  "灵铢和鸣": {
+    "zh": "灵铢和鸣",
+    "en": "Spirit Bead Harmony",
+    "kind": "hollow_event"
+  },
+  "灵铢和鸣-a": {
+    "zh": "灵铢和鸣-a",
+    "en": "Spirit Bead Harmony-a",
+    "kind": "hollow_event"
+  },
+  "灵铢和鸣-b": {
+    "zh": "灵铢和鸣-b",
+    "en": "Spirit Bead Harmony-b",
+    "kind": "hollow_event"
+  },
+  "灼业身": {
+    "zh": "灼业身",
+    "en": "Scorching Body",
+    "kind": "hollow_event"
+  },
+  "灼业身-a": {
+    "zh": "灼业身-a",
+    "en": "Scorching Body-a",
+    "kind": "hollow_event"
+  },
+  "灼业身-b": {
+    "zh": "灼业身-b",
+    "en": "Scorching Body-b",
+    "kind": "hollow_event"
+  },
+  "炸弹可乐": {
+    "zh": "炸弹可乐",
+    "en": "Bomb Cola",
+    "kind": "hollow_event"
+  },
+  "炸毛牛磺酸": {
+    "zh": "炸毛牛磺酸",
+    "en": "Frizzy Taurine",
+    "kind": "hollow_event"
+  },
+  "点击登录": {
+    "zh": "点击登录",
+    "en": "Click to Login",
+    "kind": "screen_ui"
+  },
+  "点击空白处关闭": {
+    "zh": "点击空白处关闭",
+    "en": "Click Blank to Close",
+    "kind": "screen_ui"
+  },
+  "点击空白处继续": {
+    "zh": "点击空白处继续",
+    "en": "Click Blank to Continue",
+    "kind": "screen_ui"
+  },
+  "点击进入游戏": {
+    "zh": "点击进入游戏",
+    "en": "Click to Enter Game",
+    "kind": "screen_ui"
+  },
+  "点单": {
+    "zh": "点单",
+    "en": "Order",
+    "kind": "screen_ui"
+  },
+  "点数兑换": {
+    "zh": "点数兑换",
+    "en": "Point Exchange",
+    "kind": "screen_ui"
+  },
+  "点赞枪": {
+    "zh": "点赞枪",
+    "en": "Like Gun",
+    "kind": "hollow_event"
+  },
+  "烈锤火花": {
+    "zh": "烈锤火花",
+    "en": "Fierce Hammer Sparks",
+    "kind": "hollow_event"
+  },
+  "热情大扫除": {
+    "zh": "热情大扫除",
+    "en": "Passionate Cleanup",
+    "kind": "hollow_event"
+  },
+  "热情夸赞他们空手套物资": {
+    "zh": "热情夸赞他们空手套物资",
+    "en": "Passionately praise them for their empty-handed supplies",
+    "kind": "hollow_event"
+  },
+  "热望角": {
+    "zh": "热望角",
+    "en": "Heatwish Corner",
+    "kind": "location"
+  },
+  "热水壶": {
+    "zh": "热水壶",
+    "en": "Hot Water Bottle",
+    "kind": "hollow_event"
+  },
+  "热焰冲浪": {
+    "zh": "热焰冲浪",
+    "en": "Blazing Surf",
+    "kind": "location"
+  },
+  "热闹的休息站": {
+    "zh": "热闹的休息站",
+    "en": "Lively Rest Stop",
+    "kind": "hollow_event"
+  },
+  "煤油灯": {
+    "zh": "煤油灯",
+    "en": "Kerosene Lamp",
+    "kind": "hollow_event"
+  },
+  "照": {
+    "zh": "照",
+    "en": "Shine",
+    "kind": "hollow_event"
+  },
+  "煮釜火锅店": {
+    "zh": "煮釜火锅店",
+    "en": "Boiling Pot Hotpot",
+    "kind": "location"
+  },
+  "煲汤为盟": {
+    "zh": "煲汤为盟",
+    "en": "Soup Alliance",
+    "kind": "hollow_event"
+  },
+  "熊熊怒火": {
+    "zh": "熊熊怒火",
+    "en": "Blazing Rage",
+    "kind": "hollow_event"
+  },
+  "熔火手套": {
+    "zh": "熔火手套",
+    "en": "Molten Gloves",
+    "kind": "hollow_event"
+  },
+  "燃油饮分享装": {
+    "zh": "燃油饮分享装",
+    "en": "Fuel Drink Sharing Pack",
+    "kind": "hollow_event"
+  },
+  "燃油饮欢宴": {
+    "zh": "燃油饮欢宴",
+    "en": "Fuel Drink Feast",
+    "kind": "hollow_event"
+  },
+  "燃烧玫瑰": {
+    "zh": "燃烧玫瑰",
+    "en": "Burning Rose",
+    "kind": "hollow_event"
+  },
+  "燃烧瓶": {
+    "zh": "燃烧瓶",
+    "en": "Molotov Cocktail",
+    "kind": "hollow_event"
+  },
+  "爆裂子弹": {
+    "zh": "爆裂子弹",
+    "en": "Explosive Bullets",
+    "kind": "hollow_event"
+  },
+  "爆裂子弹-a": {
+    "zh": "爆裂子弹-a",
+    "en": "Explosive Bullets-A",
+    "kind": "hollow_event"
+  },
+  "爆裂子弹-b": {
+    "zh": "爆裂子弹-b",
+    "en": "Explosive Bullets-B",
+    "kind": "hollow_event"
+  },
+  "爆裂试管": {
+    "zh": "爆裂试管",
+    "en": "Explosive Test Tube",
+    "kind": "hollow_event"
+  },
+  "爱丽丝": {
+    "zh": "爱丽丝",
+    "en": "Alice",
+    "kind": "hollow_event"
+  },
+  "物品遗失": {
+    "zh": "物品遗失",
+    "en": "Lost Item",
+    "kind": "hollow_event"
+  },
+  "物流仓储区": {
+    "zh": "物流仓储区",
+    "en": "Logistics Storage Area",
+    "kind": "location"
+  },
+  "物理": {
+    "zh": "物理",
+    "en": "Physical",
+    "kind": "mission"
+  },
+  "物资大礼包": {
+    "zh": "物资大礼包",
+    "en": "Supply Gift Pack",
+    "kind": "hollow_event"
+  },
+  "牲鬼·凶魁愚者": {
+    "zh": "牲鬼·凶魁愚者",
+    "en": "Sacrificial Beast: Fierce Fool",
+    "kind": "mission"
+  },
+  "牲鬼·卫律使者": {
+    "zh": "牲鬼·卫律使者",
+    "en": "Sacrificial Beast: Weilu Envoy",
+    "kind": "mission"
+  },
+  "牲鬼·布林格": {
+    "zh": "牲鬼·布林格",
+    "en": "Sacrificial Beast: Bringer",
+    "kind": "mission"
+  },
+  "特别对策": {
+    "zh": "特别对策",
+    "en": "Special Countermeasure",
+    "kind": "hollow_event"
+  },
+  "特别援助": {
+    "zh": "特别援助",
+    "en": "Special Assistance",
+    "kind": "hollow_event"
+  },
+  "特型鼓风机": {
+    "zh": "特型鼓风机",
+    "en": "Special Blower",
+    "kind": "hollow_event"
+  },
+  "特斯拉球": {
+    "zh": "特斯拉球",
+    "en": "Tesla Ball",
+    "kind": "hollow_event"
+  },
+  "特殊区域": {
+    "zh": "特殊区域",
+    "en": "Special Area",
+    "kind": "hollow_event"
+  },
+  "特殊区域播报": {
+    "zh": "特殊区域播报",
+    "en": "Special Area Report",
+    "kind": "hollow_event"
+  },
+  "特训目标": {
+    "zh": "特训目标",
+    "en": "Special Training Objective",
+    "kind": "mission"
+  },
+  "特调能量饮料": {
+    "zh": "特调能量饮料",
+    "en": "Special Blend Energy Drink",
+    "kind": "hollow_event"
+  },
+  "特遣任务": {
+    "zh": "特遣任务",
+    "en": "Special Commission",
+    "kind": "screen_ui"
+  },
+  "特遣调查": {
+    "zh": "特遣调查",
+    "en": "Special Investigation",
+    "kind": "mission"
+  },
+  "狗狗飞盘": {
+    "zh": "狗狗飞盘",
+    "en": "Dog Frisbee",
+    "kind": "hollow_event"
+  },
+  "狙击镜": {
+    "zh": "狙击镜",
+    "en": "Sniper Scope",
+    "kind": "hollow_event"
+  },
+  "狡兔屋的代理人前去谈判": {
+    "zh": "狡兔屋的代理人前去谈判",
+    "en": "Cunning Hares Agent Negotiates",
+    "kind": "hollow_event"
+  },
+  "狡兔的生意经": {
+    "zh": "狡兔的生意经",
+    "en": "Cunning Hares' Business",
+    "kind": "hollow_event"
+  },
+  "狡兔的逆鳞": {
+    "zh": "狡兔的逆鳞",
+    "en": "Cunning Hares' Reverse Scale",
+    "kind": "hollow_event"
+  },
+  "狩猎背鳍": {
+    "zh": "狩猎背鳍",
+    "en": "Hunting Dorsal Fin",
+    "kind": "hollow_event"
+  },
+  "狸影重重": {
+    "zh": "狸影重重",
+    "en": "Fox Shadows",
+    "kind": "hollow_event"
+  },
+  "狸影重重-a": {
+    "zh": "狸影重重-a",
+    "en": "Fox Shadows-a",
+    "kind": "hollow_event"
+  },
+  "狸影重重-b": {
+    "zh": "狸影重重-b",
+    "en": "Fox Shadows-b",
+    "kind": "hollow_event"
+  },
+  "猎人与忠犬": {
+    "zh": "猎人与忠犬",
+    "en": "Hunter and Loyal Dog",
+    "kind": "mission"
+  },
+  "猎手与凶兽": {
+    "zh": "猎手与凶兽",
+    "en": "Hunter and Beast",
+    "kind": "mission"
+  },
+  "猎血清道夫": {
+    "zh": "猎血清道夫",
+    "en": "Blood Hunter Scavenger",
+    "kind": "mission"
+  },
+  "猪猪存钱罐": {
+    "zh": "猪猪存钱罐",
+    "en": "Piggy Bank",
+    "kind": "hollow_event"
+  },
+  "猫又": {
+    "zh": "猫又",
+    "en": "Nekomata",
+    "kind": "character"
+  },
+  "猫毛针梳": {
+    "zh": "猫毛针梳",
+    "en": "Cat Hair Comb",
+    "kind": "hollow_event"
+  },
+  "猫耳耳机": {
+    "zh": "猫耳耳机",
+    "en": "Cat Ear Headphones",
+    "kind": "hollow_event"
+  },
+  "玄翎金箓": {
+    "zh": "玄翎金箓",
+    "en": "Darkfeather Gold Talisman",
+    "kind": "hollow_event"
+  },
+  "玄翎金箓-a": {
+    "zh": "玄翎金箓-a",
+    "en": "Darkfeather Gold Talisman-a",
+    "kind": "hollow_event"
+  },
+  "玄翎金箓-b": {
+    "zh": "玄翎金箓-b",
+    "en": "Darkfeather Gold Talisman-b",
+    "kind": "hollow_event"
+  },
+  "玉轮轧露": {
+    "zh": "玉轮轧露",
+    "en": "Jade Wheel's Dew",
+    "kind": "hollow_event"
+  },
+  "玉轮轧露-a": {
+    "zh": "玉轮轧露-a",
+    "en": "Jade Wheel's Dew-a",
+    "kind": "hollow_event"
+  },
+  "玉轮轧露-b": {
+    "zh": "玉轮轧露-b",
+    "en": "Jade Wheel's Dew-b",
+    "kind": "hollow_event"
+  },
+  "玩具光剑": {
+    "zh": "玩具光剑",
+    "en": "Toy Lightsaber",
+    "kind": "hollow_event"
+  },
+  "玩具听诊器": {
+    "zh": "玩具听诊器",
+    "en": "Toy Stethoscope",
+    "kind": "hollow_event"
+  },
+  "玩具店": {
+    "zh": "玩具店",
+    "en": "Toy Store",
+    "kind": "location"
+  },
+  "玩具救护车": {
+    "zh": "玩具救护车",
+    "en": "Toy Ambulance",
+    "kind": "hollow_event"
+  },
+  "玩石头剪子布": {
+    "zh": "玩石头剪子布",
+    "en": "Rock Paper Scissors",
+    "kind": "hollow_event"
+  },
+  "环岛射击": {
+    "zh": "环岛射击",
+    "en": "Ring Shooting",
+    "kind": "location"
+  },
+  "环链重锤": {
+    "zh": "环链重锤",
+    "en": "Chain Hammer",
+    "kind": "hollow_event"
+  },
+  "玻璃弹珠": {
+    "zh": "玻璃弹珠",
+    "en": "Glass Marble",
+    "kind": "hollow_event"
+  },
+  "珂蕾妞的破拆锤": {
+    "zh": "珂蕾妞的破拆锤",
+    "en": "Koleda's Demolition Hammer",
+    "kind": "hollow_event"
+  },
+  "珂蕾妲": {
+    "zh": "珂蕾妲",
+    "en": "Koleda",
+    "kind": "character"
+  },
+  "理财条款": {
+    "zh": "理财条款",
+    "en": "Financial Terms",
+    "kind": "hollow_event"
+  },
+  "琉音": {
+    "zh": "琉音",
+    "en": "Ryūin",
+    "kind": "hollow_event"
+  },
+  "瑜伽球": {
+    "zh": "瑜伽球",
+    "en": "Yoga Ball",
+    "kind": "hollow_event"
+  },
+  "璀璨时刻": {
+    "zh": "璀璨时刻",
+    "en": "Brilliant Moment",
+    "kind": "hollow_event"
+  },
+  "瓶中幸运星": {
+    "zh": "瓶中幸运星",
+    "en": "Lucky Star in a Bottle",
+    "kind": "hollow_event"
+  },
+  "生命值降低至1点并进入战斗": {
+    "zh": "生命值降低至1点并进入战斗",
+    "en": "Reduce HP to 1 and enter combat",
+    "kind": "hollow_event"
+  },
+  "生命起搏器": {
+    "zh": "生命起搏器",
+    "en": "Life Pacemaker",
+    "kind": "hollow_event"
+  },
+  "用1枚S级鸣徽更换3个随机鸣徽": {
+    "zh": "用1枚S级鸣徽更换3个随机鸣徽",
+    "en": "Exchange 1 S-Rank Resonia for 3 Random Resonia",
+    "kind": "hollow_event"
+  },
+  "用所有鸣徽，交换等量鸣徽": {
+    "zh": "用所有鸣徽，交换等量鸣徽",
+    "en": "Exchange all Resonia for an equal number of Resonia",
+    "kind": "hollow_event"
+  },
+  "电击布": {
+    "zh": "电击布",
+    "en": "Electro Cloth",
+    "kind": "hollow_event"
+  },
+  "电子火炬": {
+    "zh": "电子火炬",
+    "en": "Electronic Torch",
+    "kind": "hollow_event"
+  },
+  "电子烧烤架": {
+    "zh": "电子烧烤架",
+    "en": "Electronic Grill",
+    "kind": "hollow_event"
+  },
+  "电属性": {
+    "zh": "电属性",
+    "en": "Electric",
+    "kind": "mission"
+  },
+  "电影院": {
+    "zh": "电影院",
+    "en": "Cinema",
+    "kind": "location"
+  },
+  "电流测试": {
+    "zh": "电流测试",
+    "en": "Current Test",
+    "kind": "mission"
+  },
+  "电瀑": {
+    "zh": "电瀑",
+    "en": "Electric Waterfall",
+    "kind": "hollow_event"
+  },
+  "电玩店": {
+    "zh": "电玩店",
+    "en": "Arcade",
+    "kind": "location"
+  },
+  "电蚊拍": {
+    "zh": "电蚊拍",
+    "en": "Electric Flyswatter",
+    "kind": "hollow_event"
+  },
+  "电霆鞭": {
+    "zh": "电霆鞭",
+    "en": "Thunder Whip",
+    "kind": "hollow_event"
+  },
+  "画饼充饥": {
+    "zh": "画饼充饥",
+    "en": "Drawing a Cake to Satisfy Hunger",
+    "kind": "hollow_event"
+  },
+  "疗愈竖琴": {
+    "zh": "疗愈竖琴",
+    "en": "Healing Harp",
+    "kind": "hollow_event"
+  },
+  "疯子与追随者": {
+    "zh": "疯子与追随者",
+    "en": "The Madman and the Follower",
+    "kind": "mission"
+  },
+  "疯跑滚轮": {
+    "zh": "疯跑滚轮",
+    "en": "Mad Run Wheel",
+    "kind": "hollow_event"
+  },
+  "登录": {
+    "zh": "登录",
+    "en": "Login",
+    "kind": "screen_ui"
+  },
+  "登录/注册": {
+    "zh": "登录/注册",
+    "en": "Login / Register",
+    "kind": "screen_ui"
+  },
+  "登录记录": {
+    "zh": "登录记录",
+    "en": "Login Records",
+    "kind": "screen_ui"
+  },
+  "登陆其他账号": {
+    "zh": "登陆其他账号",
+    "en": "Login with Another Account",
+    "kind": "screen_ui"
+  },
+  "白仔益生菌": {
+    "zh": "白仔益生菌",
+    "en": "White Probiotics",
+    "kind": "hollow_event"
+  },
+  "白抵重工的代理人擅长挑选物资": {
+    "zh": "白抵重工的代理人擅长挑选物资",
+    "en": "Belobog Heavy Industries' Agents Excel at Picking Supplies",
+    "kind": "hollow_event"
+  },
+  "百炼重刃": {
+    "zh": "百炼重刃",
+    "en": "Tempered Heavy Blade",
+    "kind": "hollow_event"
+  },
+  "百通宝-周期": {
+    "zh": "百通宝-周期",
+    "en": "Baitong Bao - Cycle",
+    "kind": "screen_ui"
+  },
+  "盗洞客": {
+    "zh": "盗洞客",
+    "en": "Hollow Raiders",
+    "kind": "hollow_event"
+  },
+  "盗洞客集会": {
+    "zh": "盗洞客集会",
+    "en": "Hollow Raiders Gathering",
+    "kind": "hollow_event"
+  },
+  "目前不需要支援": {
+    "zh": "目前不需要支援",
+    "en": "No Support Needed Right Now",
+    "kind": "hollow_event"
+  },
+  "目标": {
+    "zh": "目标",
+    "en": "Objective",
+    "kind": "mission"
+  },
+  "盲盒区域": {
+    "zh": "盲盒区域",
+    "en": "Blind Box Area",
+    "kind": "hollow_event"
+  },
+  "直接使用一点点": {
+    "zh": "直接使用一点点",
+    "en": "Use a Little",
+    "kind": "hollow_event"
+  },
+  "直接抢一个物资箱": {
+    "zh": "直接抢一个物资箱",
+    "en": "Grab a Supply Crate",
+    "kind": "hollow_event"
+  },
+  "直接离开": {
+    "zh": "直接离开",
+    "en": "Leave Directly",
+    "kind": "hollow_event"
+  },
+  "直接购买物资": {
+    "zh": "直接购买物资",
+    "en": "Buy Supplies Directly",
+    "kind": "hollow_event"
+  },
+  "直接进入": {
+    "zh": "直接进入",
+    "en": "Enter Directly",
+    "kind": "hollow_event"
+  },
+  "直面恐惧": {
+    "zh": "直面恐惧",
+    "en": "Face the Fear",
+    "kind": "hollow_event"
+  },
+  "看向妮可": {
+    "zh": "看向妮可",
+    "en": "Look at Nicole",
+    "kind": "hollow_event"
+  },
+  "真心话与大冒险": {
+    "zh": "真心话与大冒险",
+    "en": "Truth or Dare",
+    "kind": "hollow_event"
+  },
+  "真相": {
+    "zh": "真相",
+    "en": "Truth",
+    "kind": "hollow_event"
+  },
+  "真诚的赠品": {
+    "zh": "真诚的赠品",
+    "en": "Sincere Gift",
+    "kind": "hollow_event"
+  },
+  "矩阵行动": {
+    "zh": "矩阵行动",
+    "en": "Matrix Operation",
+    "kind": "mission"
+  },
+  "短锯霰弹枪": {
+    "zh": "短锯霰弹枪",
+    "en": "Short Saw Shotgun",
+    "kind": "hollow_event"
+  },
+  "石头": {
+    "zh": "石头",
+    "en": "Rock",
+    "kind": "hollow_event"
+  },
+  "石头剪子布高手": {
+    "zh": "石头剪子布高手",
+    "en": "Rock Paper Scissors Master",
+    "kind": "hollow_event"
+  },
+  "矿石集运区": {
+    "zh": "矿石集运区",
+    "en": "Ore Collection Zone",
+    "kind": "location"
+  },
+  "矿脉旧墟": {
+    "zh": "矿脉旧墟",
+    "en": "Old Ore Ruins",
+    "kind": "location"
+  },
+  "研究": {
+    "zh": "研究",
+    "en": "Research",
+    "kind": "hollow_event"
+  },
+  "研究显微镜": {
+    "zh": "研究显微镜",
+    "en": "Study Microscope",
+    "kind": "hollow_event"
+  },
+  "砥砺同行": {
+    "zh": "砥砺同行",
+    "en": "Through Thick and Thin",
+    "kind": "hollow_event"
+  },
+  "破产风险": {
+    "zh": "破产风险",
+    "en": "Bankruptcy Risk",
+    "kind": "hollow_event"
+  },
+  "破军鸣铎": {
+    "zh": "破军鸣铎",
+    "en": "Pojun's Bell",
+    "kind": "hollow_event"
+  },
+  "破拆锤": {
+    "zh": "破拆锤",
+    "en": "Sledgehammer",
+    "kind": "hollow_event"
+  },
+  "破损芯片": {
+    "zh": "破损芯片",
+    "en": "Damaged Chip",
+    "kind": "hollow_event"
+  },
+  "破窗锤": {
+    "zh": "破窗锤",
+    "en": "Window Breaker",
+    "kind": "hollow_event"
+  },
+  "破门器": {
+    "zh": "破门器",
+    "en": "Door Breacher",
+    "kind": "hollow_event"
+  },
+  "确定": {
+    "zh": "确定",
+    "en": "Confirm",
+    "kind": "screen_ui"
+  },
+  "确定并出战": {
+    "zh": "确定并出战",
+    "en": "Confirm and Deploy",
+    "kind": "screen_ui"
+  },
+  "确认": {
+    "zh": "确认",
+    "en": "Confirm",
+    "kind": "screen_ui"
+  },
+  "确认派驻": {
+    "zh": "确认派驻",
+    "en": "Confirm Assignment",
+    "kind": "screen_ui"
+  },
+  "确认继续": {
+    "zh": "确认继续",
+    "en": "Confirm to Continue",
+    "kind": "hollow_event"
+  },
+  "碳卡烤肉味": {
+    "zh": "碳卡烤肉味",
+    "en": "Carbon Card BBQ Flavor",
+    "kind": "hollow_event"
+  },
+  "磁力布": {
+    "zh": "磁力布",
+    "en": "Magnetic Cloth",
+    "kind": "hollow_event"
+  },
+  "磁吸飞镖": {
+    "zh": "磁吸飞镖",
+    "en": "Magnetic Shuriken",
+    "kind": "hollow_event"
+  },
+  "磨牙玩具": {
+    "zh": "磨牙玩具",
+    "en": "Chew Toy",
+    "kind": "hollow_event"
+  },
+  "神奇礼帽": {
+    "zh": "神奇礼帽",
+    "en": "Magic Hat",
+    "kind": "hollow_event"
+  },
+  "神秘变身器": {
+    "zh": "神秘变身器",
+    "en": "Mysterious Transmogrifier",
+    "kind": "hollow_event"
+  },
+  "祸首·通缉打手": {
+    "zh": "祸首·通缉打手",
+    "en": "Culprit: Wanted Thug",
+    "kind": "mission"
+  },
+  "福来梅饼": {
+    "zh": "福来梅饼",
+    "en": "Fortunate Plum Cake",
+    "kind": "hollow_event"
+  },
+  "离开": {
+    "zh": "离开",
+    "en": "Leave",
+    "kind": "hollow_event"
+  },
+  "私闯民宅是违反规定的吧": {
+    "zh": "私闯民宅是违反规定的吧",
+    "en": "Trespassing is against the rules, right?",
+    "kind": "hollow_event"
+  },
+  "秋水洄鸣": {
+    "zh": "秋水洄鸣",
+    "en": "Autumn Water Echo",
+    "kind": "hollow_event"
+  },
+  "秋水洄鸣-a": {
+    "zh": "秋水洄鸣-a",
+    "en": "Autumn Water Echo-a",
+    "kind": "hollow_event"
+  },
+  "秋水洄鸣-b": {
+    "zh": "秋水洄鸣-b",
+    "en": "Autumn Water Echo-b",
+    "kind": "hollow_event"
+  },
+  "秘医": {
+    "zh": "秘医",
+    "en": "Mystic Doctor",
+    "kind": "hollow_event"
+  },
+  "秘密档案": {
+    "zh": "秘密档案",
+    "en": "Secret Files",
+    "kind": "hollow_event"
+  },
+  "秘技·伞槌！": {
+    "zh": "秘技·伞槌！",
+    "en": "Secret Skill: Umbrella Hammer!",
+    "kind": "hollow_event"
+  },
+  "秘技·伞槌！-a": {
+    "zh": "秘技·伞槌！-a",
+    "en": "Secret Skill: Umbrella Hammer! - A",
+    "kind": "hollow_event"
+  },
+  "秘技·伞槌！-b": {
+    "zh": "秘技·伞槌！-b",
+    "en": "Secret Skill: Umbrella Hammer! - B",
+    "kind": "hollow_event"
+  },
+  "积木城堡": {
+    "zh": "积木城堡",
+    "en": "Block Castle",
+    "kind": "hollow_event"
+  },
+  "称手板砖": {
+    "zh": "称手板砖",
+    "en": "Handy Brick",
+    "kind": "hollow_event"
+  },
+  "秽息司祭": {
+    "zh": "秽息司祭",
+    "en": "Defiled Priest",
+    "kind": "mission"
+  },
+  "秽息蚀者·阿瓦鲁斯": {
+    "zh": "秽息蚀者·阿瓦鲁斯",
+    "en": "Defiled Eroder Avarus",
+    "kind": "mission"
+  },
+  "秽息行者·蝎骸": {
+    "zh": "秽息行者·蝎骸",
+    "en": "Defiled Walker: Scorpion Remains",
+    "kind": "mission"
+  },
+  "秽蚀·狛野真斗": {
+    "zh": "秽蚀·狛野真斗",
+    "en": "Corrupted Komano Masato",
+    "kind": "mission"
+  },
+  "稍作休息": {
+    "zh": "稍作休息",
+    "en": "Take a Break",
+    "kind": "hollow_event"
+  },
+  "稍微被侵蚀的物资也可以": {
+    "zh": "稍微被侵蚀的物资也可以",
+    "en": "Slightly Corrupted Supplies Are Fine",
+    "kind": "hollow_event"
+  },
+  "稳定牵制": {
+    "zh": "稳定牵制",
+    "en": "Stable Containment",
+    "kind": "hollow_event"
+  },
+  "究极光耀圣剑": {
+    "zh": "究极光耀圣剑",
+    "en": "Ultimate Shining Holy Sword",
+    "kind": "hollow_event"
+  },
+  "空域戒戍者": {
+    "zh": "空域戒戍者",
+    "en": "Aerial Guardian",
+    "kind": "mission"
+  },
+  "空泡摩咔": {
+    "zh": "空泡摩咔",
+    "en": "Bubble Mocha",
+    "kind": "coffee"
+  },
+  "空泡摩咔（淡）": {
+    "zh": "空泡摩咔（淡）",
+    "en": "Bubble Mocha (Light)",
+    "kind": "coffee"
+  },
+  "空洞": {
+    "zh": "空洞",
+    "en": "Hollow",
+    "kind": "hollow_event"
+  },
+  "空洞交响曲": {
+    "zh": "空洞交响曲",
+    "en": "Hollow Symphony",
+    "kind": "hollow_event"
+  },
+  "空洞墨利诺厄入口": {
+    "zh": "空洞墨利诺厄入口",
+    "en": "Hollow Melinoe Entrance",
+    "kind": "location"
+  },
+  "空电池": {
+    "zh": "空电池",
+    "en": "Empty Battery",
+    "kind": "hollow_event"
+  },
+  "立即启动「声波驱鼠程序」！": {
+    "zh": "立即启动「声波驱鼠程序」！",
+    "en": "Start \"Sonic Rodent Repellent\" Immediately!",
+    "kind": "hollow_event"
+  },
+  "童真泡泡机": {
+    "zh": "童真泡泡机",
+    "en": "Innocent Bubble Machine",
+    "kind": "hollow_event"
+  },
+  "第二章间章": {
+    "zh": "第二章间章",
+    "en": "Chapter 2 Interlude",
+    "kind": "screen_ui"
+  },
+  "等待猫又吧已经习惯了": {
+    "zh": "等待猫又吧已经习惯了",
+    "en": "Waiting for Nekomata? Already Used To It.",
+    "kind": "hollow_event"
+  },
+  "等级回馈": {
+    "zh": "等级回馈",
+    "en": "Level Rewards",
+    "kind": "screen_ui"
+  },
+  "等遇到大问题再找你帮忙": {
+    "zh": "等遇到大问题再找你帮忙",
+    "en": "Ask For Help When There's A Big Problem.",
+    "kind": "hollow_event"
+  },
+  "筹码纸币": {
+    "zh": "筹码纸币",
+    "en": "Token Bills",
+    "kind": "hollow_event"
+  },
+  "简": {
+    "zh": "简",
+    "en": "Jane",
+    "kind": "hollow_event"
+  },
+  "简单恢复": {
+    "zh": "简单恢复",
+    "en": "Simple Recovery",
+    "kind": "hollow_event"
+  },
+  "简约低调": {
+    "zh": "简约低调",
+    "en": "Minimalist",
+    "kind": "hollow_event"
+  },
+  "算了算了": {
+    "zh": "算了算了",
+    "en": "Never Mind",
+    "kind": "hollow_event"
+  },
+  "篝火如家般温暖": {
+    "zh": "篝火如家般温暖",
+    "en": "Campfire's Warmth",
+    "kind": "hollow_event"
+  },
+  "篮球战术板": {
+    "zh": "篮球战术板",
+    "en": "Basketball Playbook",
+    "kind": "hollow_event"
+  },
+  "篷搭建的临时补给点": {
+    "zh": "篷搭建的临时补给点",
+    "en": "Temporary Supply Point",
+    "kind": "hollow_event"
+  },
+  "精准打击之印": {
+    "zh": "精准打击之印",
+    "en": "Precision Strike Seal",
+    "kind": "hollow_event"
+  },
+  "精选盲盒": {
+    "zh": "精选盲盒",
+    "en": "Selected Blind Box",
+    "kind": "hollow_event"
+  },
+  "精锐邦布助手": {
+    "zh": "精锐邦布助手",
+    "en": "Elite Bangboo Assistant",
+    "kind": "hollow_event"
+  },
+  "糊涂记账法": {
+    "zh": "糊涂记账法",
+    "en": "Messy Accounting",
+    "kind": "hollow_event"
+  },
+  "紊乱麻醉弹": {
+    "zh": "紊乱麻醉弹",
+    "en": "Disorder Anesthesia Bullet",
+    "kind": "hollow_event"
+  },
+  "索恩区": {
+    "zh": "索恩区",
+    "en": "Thorn District",
+    "kind": "hollow_event"
+  },
+  "紧急撤离点": {
+    "zh": "紧急撤离点",
+    "en": "Emergency Evacuation Point",
+    "kind": "hollow_event"
+  },
+  "紧急避险": {
+    "zh": "紧急避险",
+    "en": "Emergency Evasion",
+    "kind": "hollow_event"
+  },
+  "红男爵-青柠味": {
+    "zh": "红男爵-青柠味",
+    "en": "Red Baron - Lime Flavor",
+    "kind": "hollow_event"
+  },
+  "红男爵隐藏款": {
+    "zh": "红男爵隐藏款",
+    "en": "Red Baron Hidden Edition",
+    "kind": "hollow_event"
+  },
+  "红茶拿提": {
+    "zh": "红茶拿提",
+    "en": "Black Tea Latte",
+    "kind": "coffee"
+  },
+  "红茶拿提（浓）": {
+    "zh": "红茶拿提（浓）",
+    "en": "Black Tea Latte (Strong)",
+    "kind": "coffee"
+  },
+  "红茶拿提（淡）": {
+    "zh": "红茶拿提（淡）",
+    "en": "Black Tea Latte (Light)",
+    "kind": "coffee"
+  },
+  "纸壳布": {
+    "zh": "纸壳布",
+    "en": "Cardboard Cloth",
+    "kind": "hollow_event"
+  },
+  "纸袋布": {
+    "zh": "纸袋布",
+    "en": "Paper Bag Cloth",
+    "kind": "hollow_event"
+  },
+  "纸飞机": {
+    "zh": "纸飞机",
+    "en": "Paper Airplane",
+    "kind": "hollow_event"
+  },
+  "织锦香囊": {
+    "zh": "织锦香囊",
+    "en": "Brocade Sachet",
+    "kind": "hollow_event"
+  },
+  "终结": {
+    "zh": "终结",
+    "en": "End",
+    "kind": "hollow_event"
+  },
+  "终结的决心": {
+    "zh": "终结的决心",
+    "en": "Determination to End",
+    "kind": "hollow_event"
+  },
+  "经营": {
+    "zh": "经营",
+    "en": "Manage",
+    "kind": "screen_ui"
+  },
+  "经营状况": {
+    "zh": "经营状况",
+    "en": "Business Status",
+    "kind": "screen_ui"
+  },
+  "结束后一定请你吃": {
+    "zh": "结束后一定请你吃",
+    "en": "I'll treat you after it's over",
+    "kind": "hollow_event"
+  },
+  "结束痛苦": {
+    "zh": "结束痛苦",
+    "en": "End the Pain",
+    "kind": "hollow_event"
+  },
+  "给与1个浓缩医疗": {
+    "zh": "给与1个浓缩医疗",
+    "en": "Give 1 Concentrated Medical",
+    "kind": "hollow_event"
+  },
+  "给与1个浓缩医疗Ⅱ型": {
+    "zh": "给与1个浓缩医疗Ⅱ型",
+    "en": "Give 1 Concentrated Medical Type II",
+    "kind": "hollow_event"
+  },
+  "给与1个集成补给或集成补给Ⅱ型": {
+    "zh": "给与1个集成补给或集成补给Ⅱ型",
+    "en": "Grant 1 Integrated Supply or Integrated Supply Type II",
+    "kind": "hollow_event"
+  },
+  "给他们一些物资": {
+    "zh": "给他们一些物资",
+    "en": "Give them some supplies",
+    "kind": "hollow_event"
+  },
+  "绝境": {
+    "zh": "绝境",
+    "en": "Desperate",
+    "kind": "hollow_event"
+  },
+  "绝对不要": {
+    "zh": "绝对不要",
+    "en": "Absolutely No",
+    "kind": "hollow_event"
+  },
+  "绝杀球板": {
+    "zh": "绝杀球板",
+    "en": "Kill Shot Paddle",
+    "kind": "hollow_event"
+  },
+  "绮梦度假村": {
+    "zh": "绮梦度假村",
+    "en": "Dream Resort",
+    "kind": "location"
+  },
+  "绯色鼓点": {
+    "zh": "绯色鼓点",
+    "en": "Crimson Drumbeat",
+    "kind": "hollow_event"
+  },
+  "绯色鼓点-a": {
+    "zh": "绯色鼓点-a",
+    "en": "Crimson Drumbeat-a",
+    "kind": "hollow_event"
+  },
+  "绯色鼓点-b": {
+    "zh": "绯色鼓点-b",
+    "en": "Crimson Drumbeat-b",
+    "kind": "hollow_event"
+  },
+  "绳匠传奇": {
+    "zh": "绳匠传奇",
+    "en": "Proxy Legend",
+    "kind": "mission"
+  },
+  "绳缚艺术": {
+    "zh": "绳缚艺术",
+    "en": "Rope Art",
+    "kind": "hollow_event"
+  },
+  "绳网": {
+    "zh": "绳网",
+    "en": "Inter-Knot",
+    "kind": "screen_ui"
+  },
+  "绳网信用": {
+    "zh": "绳网信用",
+    "en": "Inter-Knot Credits",
+    "kind": "screen_ui"
+  },
+  "绵延长笛": {
+    "zh": "绵延长笛",
+    "en": "Extended Flute",
+    "kind": "hollow_event"
+  },
+  "绿耳机之谜": {
+    "zh": "绿耳机之谜",
+    "en": "The Mystery of the Green Earphones",
+    "kind": "hollow_event"
+  },
+  "缆车-澄辉坪站": {
+    "zh": "缆车-澄辉坪站",
+    "en": "Cable Car - Chenghui Station",
+    "kind": "location"
+  },
+  "缝缝补补防御术": {
+    "zh": "缝缝补补防御术",
+    "en": "Patchwork Defense",
+    "kind": "hollow_event"
+  },
+  "缴纳血样": {
+    "zh": "缴纳血样",
+    "en": "Submit Blood Sample",
+    "kind": "hollow_event"
+  },
+  "缴纳齿轮硬币": {
+    "zh": "缴纳齿轮硬币",
+    "en": "Submit Gear Coins",
+    "kind": "hollow_event"
+  },
+  "网球拍": {
+    "zh": "网球拍",
+    "en": "Tennis Racket",
+    "kind": "hollow_event"
+  },
+  "美工刀": {
+    "zh": "美工刀",
+    "en": "Utility Knife",
+    "kind": "hollow_event"
+  },
+  "羽毛球": {
+    "zh": "羽毛球",
+    "en": "Shuttlecock",
+    "kind": "hollow_event"
+  },
+  "羽毛逗猫棒": {
+    "zh": "羽毛逗猫棒",
+    "en": "Feather Cat Teaser",
+    "kind": "hollow_event"
+  },
+  "翩飞神乐": {
+    "zh": "翩飞神乐",
+    "en": "Fluttering Divine Music",
+    "kind": "hollow_event"
+  },
+  "耀嘉音": {
+    "zh": "耀嘉音",
+    "en": "Yao Jiayin",
+    "kind": "hollow_event"
+  },
+  "老式火柴盒": {
+    "zh": "老式火柴盒",
+    "en": "Old Matchbox",
+    "kind": "hollow_event"
+  },
+  "老练的调查员": {
+    "zh": "老练的调查员",
+    "en": "Veteran Investigator",
+    "kind": "hollow_event"
+  },
+  "聘用": {
+    "zh": "聘用",
+    "en": "Hire",
+    "kind": "screen_ui"
+  },
+  "聚合徽标": {
+    "zh": "聚合徽标",
+    "en": "Convergence Badge",
+    "kind": "hollow_event"
+  },
+  "聚合鸣徽": {
+    "zh": "聚合鸣徽",
+    "en": "Convergence Resonia",
+    "kind": "hollow_event"
+  },
+  "肌肉狂欢": {
+    "zh": "肌肉狂欢",
+    "en": "Muscle Carnival",
+    "kind": "hollow_event"
+  },
+  "背包": {
+    "zh": "背包",
+    "en": "Inventory",
+    "kind": "screen_ui"
+  },
+  "背包已满": {
+    "zh": "背包已满",
+    "en": "Inventory Full",
+    "kind": "screen_ui"
+  },
+  "胡椒拿提": {
+    "zh": "胡椒拿提",
+    "en": "Pepper Latte",
+    "kind": "coffee"
+  },
+  "胡椒拿提（淡）": {
+    "zh": "胡椒拿提（淡）",
+    "en": "Pepper Latte (Mild)",
+    "kind": "coffee"
+  },
+  "胧月清辉": {
+    "zh": "胧月清辉",
+    "en": "Misty Moonlight",
+    "kind": "hollow_event"
+  },
+  "胧月清辉-a": {
+    "zh": "胧月清辉-a",
+    "en": "Misty Moonlight - A",
+    "kind": "hollow_event"
+  },
+  "胧月清辉-b": {
+    "zh": "胧月清辉-b",
+    "en": "Misty Moonlight - B",
+    "kind": "hollow_event"
+  },
+  "能换成补给物资援助吗": {
+    "zh": "能换成补给物资援助吗",
+    "en": "Can I exchange for supplies?",
+    "kind": "hollow_event"
+  },
+  "能量": {
+    "zh": "能量",
+    "en": "Energy",
+    "kind": "hollow_event"
+  },
+  "能量恢复器Ⅰ型": {
+    "zh": "能量恢复器Ⅰ型",
+    "en": "Energy Recovery Device I",
+    "kind": "hollow_event"
+  },
+  "能量恢复器Ⅱ型": {
+    "zh": "能量恢复器Ⅱ型",
+    "en": "Energy Recovery Device II",
+    "kind": "hollow_event"
+  },
+  "能量献祭之印": {
+    "zh": "能量献祭之印",
+    "en": "Energy Sacrifice Seal",
+    "kind": "hollow_event"
+  },
+  "脉冲点火器": {
+    "zh": "脉冲点火器",
+    "en": "Pulse Igniter",
+    "kind": "hollow_event"
+  },
+  "脱离卡死": {
+    "zh": "脱离卡死",
+    "en": "Unstuck",
+    "kind": "screen_ui"
+  },
+  "自制狼牙棒": {
+    "zh": "自制狼牙棒",
+    "en": "Homemade Spiked Club",
+    "kind": "hollow_event"
+  },
+  "自动": {
+    "zh": "自动",
+    "en": "Auto",
+    "kind": "screen_ui"
+  },
+  "自助索赔": {
+    "zh": "自助索赔",
+    "en": "Self-Service Claim",
+    "kind": "hollow_event"
+  },
+  "自定义卡组1": {
+    "zh": "自定义卡组1",
+    "en": "Custom Deck 1",
+    "kind": "mission"
+  },
+  "自定义卡组2": {
+    "zh": "自定义卡组2",
+    "en": "Custom Deck 2",
+    "kind": "mission"
+  },
+  "自定义卡组3": {
+    "zh": "自定义卡组3",
+    "en": "Custom Deck 3",
+    "kind": "mission"
+  },
+  "自定义卡组4": {
+    "zh": "自定义卡组4",
+    "en": "Custom Deck 4",
+    "kind": "mission"
+  },
+  "自定义卡组5": {
+    "zh": "自定义卡组5",
+    "en": "Custom Deck 5",
+    "kind": "mission"
+  },
+  "自定义模板": {
+    "zh": "自定义模板",
+    "en": "Custom Template",
+    "kind": "mission"
+  },
+  "自由蓝调 极地重金属": {
+    "zh": "自由蓝调 极地重金属",
+    "en": "Freedom Blues Polar Metal",
+    "kind": "mission"
+  },
+  "自行车周围还有别的吗？": {
+    "zh": "自行车周围还有别的吗？",
+    "en": "Is there anything else around the bicycle?",
+    "kind": "hollow_event"
+  },
+  "致命仪式": {
+    "zh": "致命仪式",
+    "en": "Deadly Ritual",
+    "kind": "hollow_event"
+  },
+  "致命仪式-a": {
+    "zh": "致命仪式-a",
+    "en": "Deadly Ritual - A",
+    "kind": "hollow_event"
+  },
+  "致命仪式-b": {
+    "zh": "致命仪式-b",
+    "en": "Deadly Ritual - B",
+    "kind": "hollow_event"
+  },
+  "致命回击之印": {
+    "zh": "致命回击之印",
+    "en": "Deadly Counter Seal",
+    "kind": "hollow_event"
+  },
+  "般岳": {
+    "zh": "般岳",
+    "en": "Banyue",
+    "kind": "hollow_event"
+  },
+  "色雷斯人": {
+    "zh": "色雷斯人",
+    "en": "Thracian",
+    "kind": "mission"
+  },
+  "艾米莉安": {
+    "zh": "艾米莉安",
+    "en": "Emilian",
+    "kind": "hollow_event"
+  },
+  "艾莲": {
+    "zh": "艾莲",
+    "en": "Ellen Joe",
+    "kind": "character"
+  },
+  "艾莲？该出发了！": {
+    "zh": "艾莲？该出发了！",
+    "en": "Ellen? Time to go!",
+    "kind": "hollow_event"
+  },
+  "节能载具": {
+    "zh": "节能载具",
+    "en": "Energy-Saving Vehicle",
+    "kind": "hollow_event"
+  },
+  "芝托邦餐厅": {
+    "zh": "芝托邦餐厅",
+    "en": "Cheetopia Restaurant",
+    "kind": "location"
+  },
+  "芭莱大厦前": {
+    "zh": "芭莱大厦前",
+    "en": "Bale Building Front",
+    "kind": "location"
+  },
+  "花店": {
+    "zh": "花店",
+    "en": "Flower Shop",
+    "kind": "location"
+  },
+  "花费时间求情拿1个物资箱": {
+    "zh": "花费时间求情拿1个物资箱",
+    "en": "Beg for 1 Supply Crate",
+    "kind": "hollow_event"
+  },
+  "花间憩蜂": {
+    "zh": "花间憩蜂",
+    "en": "Resting Bee",
+    "kind": "hollow_event"
+  },
+  "花间雀": {
+    "zh": "花间雀",
+    "en": "Sparrow Among Flowers",
+    "kind": "hollow_event"
+  },
+  "苍角": {
+    "zh": "苍角",
+    "en": "Soukaku",
+    "kind": "character"
+  },
+  "苍角，先垫垫肚子吧？": {
+    "zh": "苍角，先垫垫肚子吧？",
+    "en": "Soukaku, let's have a snack?",
+    "kind": "hollow_event"
+  },
+  "茶歇时间到": {
+    "zh": "茶歇时间到",
+    "en": "Tea Break Time!",
+    "kind": "hollow_event"
+  },
+  "茶歇时间到-a": {
+    "zh": "茶歇时间到-a",
+    "en": "Tea Break Time - A",
+    "kind": "hollow_event"
+  },
+  "茶歇时间到-b": {
+    "zh": "茶歇时间到-b",
+    "en": "Tea Break Time - B",
+    "kind": "hollow_event"
+  },
+  "荆刺镣铐之印": {
+    "zh": "荆刺镣铐之印",
+    "en": "Mark of Thorn Shackles",
+    "kind": "hollow_event"
+  },
+  "荒野地图": {
+    "zh": "荒野地图",
+    "en": "Wilderness Map",
+    "kind": "hollow_event"
+  },
+  "荣耀同路": {
+    "zh": "荣耀同路",
+    "en": "Glory Together",
+    "kind": "hollow_event"
+  },
+  "莱卡恩": {
+    "zh": "莱卡恩",
+    "en": "Lycaon",
+    "kind": "character"
+  },
+  "莱姆尼安空洞": {
+    "zh": "莱姆尼安空洞",
+    "en": "Lemnian Hollow",
+    "kind": "hollow_event"
+  },
+  "莱特的口袋里": {
+    "zh": "莱特的口袋里",
+    "en": "In Lighter's Pocket",
+    "kind": "hollow_event"
+  },
+  "获取大量受侵蚀的补给品": {
+    "zh": "获取大量受侵蚀的补给品",
+    "en": "Obtain Large Amount of Corrupted Supplies",
+    "kind": "hollow_event"
+  },
+  "获取少量补给品": {
+    "zh": "获取少量补给品",
+    "en": "Obtain Small Amount of Supplies",
+    "kind": "hollow_event"
+  },
+  "获得": {
+    "zh": "获得",
+    "en": "Obtain",
+    "kind": "screen_ui"
+  },
+  "获得基础礼包": {
+    "zh": "获得基础礼包",
+    "en": "Obtain Basic Gift Pack",
+    "kind": "hollow_event"
+  },
+  "获得武装物资": {
+    "zh": "获得武装物资",
+    "en": "Obtain Gear Supplies",
+    "kind": "hollow_event"
+  },
+  "获得鸣徽": {
+    "zh": "获得鸣徽",
+    "en": "Obtain Resonia",
+    "kind": "hollow_event"
+  },
+  "莽撞的勇士": {
+    "zh": "莽撞的勇士",
+    "en": "Reckless Warrior",
+    "kind": "hollow_event"
+  },
+  "菜单": {
+    "zh": "菜单",
+    "en": "Menu",
+    "kind": "location"
+  },
+  "菜单-更多功能": {
+    "zh": "菜单-更多功能",
+    "en": "Menu - More Functions",
+    "kind": "location"
+  },
+  "葡萄味的压力对策": {
+    "zh": "葡萄味的压力对策",
+    "en": "Grape-Flavored Stress Reliever",
+    "kind": "hollow_event"
+  },
+  "蓄势架子鼓": {
+    "zh": "蓄势架子鼓",
+    "en": "Charging Drum Kit",
+    "kind": "hollow_event"
+  },
+  "蓄电甩棍": {
+    "zh": "蓄电甩棍",
+    "en": "Charged Baton",
+    "kind": "hollow_event"
+  },
+  "薄荷黑咖": {
+    "zh": "薄荷黑咖",
+    "en": "Peppermint Black Coffee",
+    "kind": "coffee"
+  },
+  "藏品": {
+    "zh": "藏品",
+    "en": "Collectibles",
+    "kind": "screen_ui"
+  },
+  "蛮横力士": {
+    "zh": "蛮横力士",
+    "en": "Bully Brute",
+    "kind": "mission"
+  },
+  "蜜瓜": {
+    "zh": "蜜瓜",
+    "en": "Melon",
+    "kind": "hollow_event"
+  },
+  "血样": {
+    "zh": "血样",
+    "en": "Blood Sample",
+    "kind": "hollow_event"
+  },
+  "街区": {
+    "zh": "街区",
+    "en": "Block",
+    "kind": "screen_ui"
+  },
+  "街头滑板": {
+    "zh": "街头滑板",
+    "en": "Street Skateboard",
+    "kind": "hollow_event"
+  },
+  "袖中捷刃": {
+    "zh": "袖中捷刃",
+    "en": "Quick Blade",
+    "kind": "hollow_event"
+  },
+  "被甲弹头": {
+    "zh": "被甲弹头",
+    "en": "Jacketed Bullet",
+    "kind": "hollow_event"
+  },
+  "裂损驱动": {
+    "zh": "裂损驱动",
+    "en": "Fractured Drive",
+    "kind": "hollow_event"
+  },
+  "裂隙": {
+    "zh": "裂隙",
+    "en": "Fissure",
+    "kind": "hollow_event"
+  },
+  "要调查什么呢": {
+    "zh": "要调查什么呢",
+    "en": "What would you like to investigate?",
+    "kind": "hollow_event"
+  },
+  "观众席板凳": {
+    "zh": "观众席板凳",
+    "en": "Audience Bench",
+    "kind": "hollow_event"
+  },
+  "览海道": {
+    "zh": "览海道",
+    "en": "Lanhai Road",
+    "kind": "location"
+  },
+  "认真修理一番": {
+    "zh": "认真修理一番",
+    "en": "Fix It Up Properly",
+    "kind": "hollow_event"
+  },
+  "让1号队员离队体整": {
+    "zh": "让1号队员离队休整",
+    "en": "Let team member 1 rest",
+    "kind": "hollow_event"
+  },
+  "让2号队员离队体整": {
+    "zh": "让2号队员离队休整",
+    "en": "Let team member 2 rest",
+    "kind": "hollow_event"
+  },
+  "让3号队员离队体整": {
+    "zh": "让3号队员离队休整",
+    "en": "Let team member 3 rest",
+    "kind": "hollow_event"
+  },
+  "训练": {
+    "zh": "训练",
+    "en": "Training",
+    "kind": "coffee"
+  },
+  "记住毕业照上同学的名字": {
+    "zh": "记住毕业照上同学的名字",
+    "en": "Remember the Names of Classmates in the Graduation Photo",
+    "kind": "hollow_event"
+  },
+  "讴歌喧响之唇": {
+    "zh": "讴歌喧响之唇",
+    "en": "Lip of the Resounding Ode",
+    "kind": "hollow_event"
+  },
+  "设置": {
+    "zh": "设置",
+    "en": "Settings",
+    "kind": "screen_ui"
+  },
+  "诡影疾袭": {
+    "zh": "诡影疾袭",
+    "en": "Shadow Swift Assault",
+    "kind": "hollow_event"
+  },
+  "诡影疾袭-a": {
+    "zh": "诡影疾袭-a",
+    "en": "Shadow Swift Assault - A",
+    "kind": "hollow_event"
+  },
+  "诡影疾袭-b": {
+    "zh": "诡影疾袭-b",
+    "en": "Shadow Swift Assault - B",
+    "kind": "hollow_event"
+  },
+  "诡术": {
+    "zh": "诡术",
+    "en": "Deception",
+    "kind": "hollow_event"
+  },
+  "诡步与重壁": {
+    "zh": "诡步与重壁",
+    "en": "Deft Steps and Heavy Walls",
+    "kind": "mission"
+  },
+  "诡步轻甲": {
+    "zh": "诡步轻甲",
+    "en": "Light Armor of Deft Steps",
+    "kind": "hollow_event"
+  },
+  "诡诈筹码": {
+    "zh": "诡诈筹码",
+    "en": "Deceptive Chips",
+    "kind": "hollow_event"
+  },
+  "询问特殊服务": {
+    "zh": "询问特殊服务",
+    "en": "Ask About Special Service",
+    "kind": "hollow_event"
+  },
+  "详情": {
+    "zh": "详情",
+    "en": "Details",
+    "kind": "screen_ui"
+  },
+  "调查专项": {
+    "zh": "调查专项",
+    "en": "Special Investigation",
+    "kind": "mission"
+  },
+  "调查协会补给站": {
+    "zh": "调查协会补给站",
+    "en": "Investigation Association Supply Station",
+    "kind": "hollow_event"
+  },
+  "调查员": {
+    "zh": "调查员",
+    "en": "Investigator",
+    "kind": "hollow_event"
+  },
+  "调查员培训课": {
+    "zh": "调查员培训课",
+    "en": "Investigator Training Course",
+    "kind": "location"
+  },
+  "谑笑追戏": {
+    "zh": "谑笑追戏",
+    "en": "Teasing Chase",
+    "kind": "hollow_event"
+  },
+  "谑笑追戏-a": {
+    "zh": "谑笑追戏-a",
+    "en": "Teasing Chase-a",
+    "kind": "hollow_event"
+  },
+  "谑笑追戏-b": {
+    "zh": "谑笑追戏-b",
+    "en": "Teasing Chase-b",
+    "kind": "hollow_event"
+  },
+  "谢谢你的好意下次一定": {
+    "zh": "谢谢你的好意下次一定",
+    "en": "Thanks for the offer, next time for sure.",
+    "kind": "hollow_event"
+  },
+  "谢谢可琳这次不用": {
+    "zh": "谢谢可琳这次不用",
+    "en": "Thanks, Corin, not this time.",
+    "kind": "hollow_event"
+  },
+  "谢谢露西但我能搞定": {
+    "zh": "谢谢露西但我能搞定",
+    "en": "Thanks, Lucy, but I can handle it.",
+    "kind": "hollow_event"
+  },
+  "豪华服务我请你们": {
+    "zh": "豪华服务我请你们",
+    "en": "Luxury service, my treat.",
+    "kind": "hollow_event"
+  },
+  "账号密码": {
+    "zh": "账号密码",
+    "en": "Account Password",
+    "kind": "screen_ui"
+  },
+  "账目屏知之印": {
+    "zh": "账目屏知之印",
+    "en": "Ledger Screen Seal of Knowledge",
+    "kind": "hollow_event"
+  },
+  "购买": {
+    "zh": "购买",
+    "en": "Purchase",
+    "kind": "hollow_event"
+  },
+  "贵宾的礼遇": {
+    "zh": "贵宾的礼遇",
+    "en": "VIP Treatment",
+    "kind": "hollow_event"
+  },
+  "资源回收小组": {
+    "zh": "资源回收小组",
+    "en": "Resource Recovery Team",
+    "kind": "hollow_event"
+  },
+  "资源置换": {
+    "zh": "资源置换",
+    "en": "Resource Exchange",
+    "kind": "hollow_event"
+  },
+  "赏金专项": {
+    "zh": "赏金专项",
+    "en": "Bounty Special",
+    "kind": "mission"
+  },
+  "赤红莫库斯": {
+    "zh": "赤红莫库斯",
+    "en": "Crimson Moccus",
+    "kind": "hollow_event"
+  },
+  "超级物资": {
+    "zh": "超级物资",
+    "en": "Super Supplies",
+    "kind": "hollow_event"
+  },
+  "超越绝境之志": {
+    "zh": "超越绝境之志",
+    "en": "Will to Transcend Despair",
+    "kind": "hollow_event"
+  },
+  "超频机敏模式": {
+    "zh": "超频机敏模式",
+    "en": "Overclocked Agile Mode",
+    "kind": "hollow_event"
+  },
+  "跟其他独立调查员沟通": {
+    "zh": "跟其他独立调查员沟通",
+    "en": "Communicate with other independent investigators.",
+    "kind": "hollow_event"
+  },
+  "跟随他前进": {
+    "zh": "跟随他前进",
+    "en": "Follow him forward.",
+    "kind": "hollow_event"
+  },
+  "跳过": {
+    "zh": "跳过",
+    "en": "Skip",
+    "kind": "hollow_event"
+  },
+  "身份检查": {
+    "zh": "身份检查",
+    "en": "Identity Check",
+    "kind": "hollow_event"
+  },
+  "身体康复训练": {
+    "zh": "身体康复训练",
+    "en": "Physical Rehab Training",
+    "kind": "hollow_event"
+  },
+  "车库": {
+    "zh": "车库",
+    "en": "Garage",
+    "kind": "location"
+  },
+  "转身就跑": {
+    "zh": "转身就跑",
+    "en": "Turn and Run",
+    "kind": "hollow_event"
+  },
+  "轻型扳手": {
+    "zh": "轻型扳手",
+    "en": "Light Wrench",
+    "kind": "hollow_event"
+  },
+  "轻盈花剑": {
+    "zh": "轻盈花剑",
+    "en": "Light Foil",
+    "kind": "hollow_event"
+  },
+  "轻质枪托": {
+    "zh": "轻质枪托",
+    "en": "Light Stock",
+    "kind": "hollow_event"
+  },
+  "轻飘飘的物资箱": {
+    "zh": "轻飘飘的物资箱",
+    "en": "Floating Supply Box",
+    "kind": "hollow_event"
+  },
+  "输入密码": {
+    "zh": "输入密码",
+    "en": "Enter Password",
+    "kind": "screen_ui"
+  },
+  "辛苦了兄弟下次一起": {
+    "zh": "辛苦了兄弟下次一起",
+    "en": "Thanks, bro. Next time.",
+    "kind": "hollow_event"
+  },
+  "迅刃回旋": {
+    "zh": "迅刃回旋",
+    "en": "Swift Blade Spin",
+    "kind": "hollow_event"
+  },
+  "迅刃回旋-a": {
+    "zh": "迅刃回旋-a",
+    "en": "Swift Blade Spin-a",
+    "kind": "hollow_event"
+  },
+  "迅刃回旋-b": {
+    "zh": "迅刃回旋-b",
+    "en": "Swift Blade Spin-b",
+    "kind": "hollow_event"
+  },
+  "过期会员卡": {
+    "zh": "过期会员卡",
+    "en": "Expired Membership Card",
+    "kind": "hollow_event"
+  },
+  "过载分流": {
+    "zh": "过载分流",
+    "en": "Overload Shunt",
+    "kind": "hollow_event"
+  },
+  "过载驱动": {
+    "zh": "过载驱动",
+    "en": "Overload Drive",
+    "kind": "hollow_event"
+  },
+  "运动护目镜": {
+    "zh": "运动护目镜",
+    "en": "Sports Goggles",
+    "kind": "hollow_event"
+  },
+  "近海石礁": {
+    "zh": "近海石礁",
+    "en": "Offshore Reef",
+    "kind": "location"
+  },
+  "近身突刺": {
+    "zh": "近身突刺",
+    "en": "Close Range Thrust",
+    "kind": "hollow_event"
+  },
+  "返回": {
+    "zh": "返回",
+    "en": "Return",
+    "kind": "screen_ui"
+  },
+  "返场时刻": {
+    "zh": "返场时刻",
+    "en": "Encore",
+    "kind": "hollow_event"
+  },
+  "还不到常胜冠军出马的时候": {
+    "zh": "还不到常胜冠军出马的时候",
+    "en": "It's not time for the Ever-Victorious Champion to step in.",
+    "kind": "hollow_event"
+  },
+  "还不用请出白祇重工": {
+    "zh": "还不用请出白祇重工",
+    "en": "No need to call in Belobog Heavy Industries.",
+    "kind": "hollow_event"
+  },
+  "还是离开吧": {
+    "zh": "还是离开吧",
+    "en": "Leave",
+    "kind": "hollow_event"
+  },
+  "还是算了": {
+    "zh": "还是算了",
+    "en": "Never mind.",
+    "kind": "hollow_event"
+  },
+  "还有别的物资吗": {
+    "zh": "还有别的物资吗",
+    "en": "Any other supplies?",
+    "kind": "hollow_event"
+  },
+  "还没到偷懒的时间": {
+    "zh": "还没到偷懒的时间",
+    "en": "Not time to slack off yet.",
+    "kind": "hollow_event"
+  },
+  "这些人是安比的朋友？": {
+    "zh": "这些人是安比的朋友？",
+    "en": "Are these Anby's friends?",
+    "kind": "hollow_event"
+  },
+  "这些家伙绝对认错人了吧？": {
+    "zh": "这些家伙绝对认错人了吧？",
+    "en": "These guys must have the wrong person.",
+    "kind": "hollow_event"
+  },
+  "这次不用快回去吃饭吧": {
+    "zh": "这次不用快回去吃饭吧",
+    "en": "No need to rush back for dinner this time.",
+    "kind": "hollow_event"
+  },
+  "这次没有研究的机会": {
+    "zh": "这次没有研究的机会",
+    "en": "No chance to research this time.",
+    "kind": "hollow_event"
+  },
+  "这点小事不用专家出马": {
+    "zh": "这点小事不用专家出马",
+    "en": "This little thing doesn't need an expert.",
+    "kind": "hollow_event"
+  },
+  "进入游戏": {
+    "zh": "进入游戏",
+    "en": "Enter Game",
+    "kind": "screen_ui"
+  },
+  "进行信号源分析": {
+    "zh": "进行信号源分析",
+    "en": "Conduct Signal Source Analysis",
+    "kind": "hollow_event"
+  },
+  "远海极钓": {
+    "zh": "远海极钓",
+    "en": "Deep Sea Fishing",
+    "kind": "location"
+  },
+  "迷你沙袋": {
+    "zh": "迷你沙袋",
+    "en": "Mini Sandbag",
+    "kind": "hollow_event"
+  },
+  "迷你雪橇": {
+    "zh": "迷你雪橇",
+    "en": "Mini Sled",
+    "kind": "hollow_event"
+  },
+  "迷失之地": {
+    "zh": "迷失之地",
+    "en": "Lost Void",
+    "kind": "mission"
+  },
+  "迷失之地-入口": {
+    "zh": "迷失之地-入口",
+    "en": "Lost Void - Entrance",
+    "kind": "location"
+  },
+  "追踪": {
+    "zh": "追踪",
+    "en": "Track",
+    "kind": "screen_ui"
+  },
+  "退出": {
+    "zh": "退出",
+    "en": "Exit",
+    "kind": "screen_ui"
+  },
+  "退出战斗": {
+    "zh": "退出战斗",
+    "en": "Exit Battle",
+    "kind": "screen_ui"
+  },
+  "退出登录": {
+    "zh": "退出登录",
+    "en": "Logout",
+    "kind": "screen_ui"
+  },
+  "适度消费": {
+    "zh": "适度消费",
+    "en": "Spend Moderately",
+    "kind": "hollow_event"
+  },
+  "选个最便宜的": {
+    "zh": "选个最便宜的",
+    "en": "Choose the Cheapest",
+    "kind": "hollow_event"
+  },
+  "选个豪华服务": {
+    "zh": "选个豪华服务",
+    "en": "Choose the Luxury Service",
+    "kind": "hollow_event"
+  },
+  "选择": {
+    "zh": "选择",
+    "en": "Select",
+    "kind": "screen_ui"
+  },
+  "选择1枚诡术鸣徽": {
+    "zh": "选择1枚诡术鸣徽",
+    "en": "Select 1 Trick Resonia",
+    "kind": "hollow_event"
+  },
+  "选择宣传员": {
+    "zh": "选择宣传员",
+    "en": "Select Promoter",
+    "kind": "screen_ui"
+  },
+  "通用": {
+    "zh": "通用",
+    "en": "General",
+    "kind": "mission"
+  },
+  "通过夹缝离开": {
+    "zh": "通过夹缝离开",
+    "en": "Exit Through the Crevice",
+    "kind": "hollow_event"
+  },
+  "通道": {
+    "zh": "通道",
+    "en": "Passage",
+    "kind": "hollow_event"
+  },
+  "速度与亲情": {
+    "zh": "速度与亲情",
+    "en": "Speed and Family",
+    "kind": "hollow_event"
+  },
+  "邂逅": {
+    "zh": "邂逅",
+    "en": "Encounter",
+    "kind": "hollow_event"
+  },
+  "那就拜托你了": {
+    "zh": "那就拜托你了",
+    "en": "Then I'll leave it to you.",
+    "kind": "hollow_event"
+  },
+  "那样很快会被盯上的！": {
+    "zh": "那样很快会被盯上的！",
+    "en": "That'll get you noticed quickly!",
+    "kind": "hollow_event"
+  },
+  "那自行车的主人呢？": {
+    "zh": "那自行车的主人呢？",
+    "en": "What about the owner of the bicycle?",
+    "kind": "hollow_event"
+  },
+  "邦巢柜": {
+    "zh": "邦巢柜",
+    "en": "Bangboo Cabinet",
+    "kind": "location"
+  },
+  "邦布": {
+    "zh": "邦布",
+    "en": "Bangboo",
+    "kind": "hollow_event"
+  },
+  "邦布抱枕": {
+    "zh": "邦布抱枕",
+    "en": "Bangboo Pillow",
+    "kind": "hollow_event"
+  },
+  "邦布插件": {
+    "zh": "邦布插件",
+    "en": "Bangboo Plug",
+    "kind": "hollow_event"
+  },
+  "邦布插件包": {
+    "zh": "邦布插件包",
+    "en": "Bangboo Plug Pack",
+    "kind": "hollow_event"
+  },
+  "邦布的秘宝": {
+    "zh": "邦布的秘宝",
+    "en": "Bangboo's Secret Treasure",
+    "kind": "hollow_event"
+  },
+  "邦布赐予我力量": {
+    "zh": "邦布赐予我力量",
+    "en": "Bangboo Grant Me Strength",
+    "kind": "hollow_event"
+  },
+  "邮件": {
+    "zh": "邮件",
+    "en": "Mail",
+    "kind": "screen_ui"
+  },
+  "邻里心愿": {
+    "zh": "邻里心愿",
+    "en": "Neighborhood Wishes",
+    "kind": "screen_ui"
+  },
+  "邻里街坊": {
+    "zh": "邻里街坊",
+    "en": "Neighborhood",
+    "kind": "screen_ui"
+  },
+  "醒醒！艾莲！！！": {
+    "zh": "醒醒！艾莲！！！",
+    "en": "Wake Up! Ellen!!!",
+    "kind": "hollow_event"
+  },
+  "采矿作业区": {
+    "zh": "采矿作业区",
+    "en": "Mining Zone",
+    "kind": "location"
+  },
+  "释电手套": {
+    "zh": "释电手套",
+    "en": "Shock Gloves",
+    "kind": "hollow_event"
+  },
+  "里面装了什么好喝的": {
+    "zh": "里面装了什么好喝的",
+    "en": "What's in that tasty drink?",
+    "kind": "hollow_event"
+  },
+  "重击鼓槌": {
+    "zh": "重击鼓槌",
+    "en": "Heavy Drumstick",
+    "kind": "hollow_event"
+  },
+  "重播": {
+    "zh": "重播",
+    "en": "Replay",
+    "kind": "screen_ui"
+  },
+  "重播合成器": {
+    "zh": "重播合成器",
+    "en": "Replay Synthesizer",
+    "kind": "hollow_event"
+  },
+  "重新开始": {
+    "zh": "重新开始",
+    "en": "Restart",
+    "kind": "screen_ui"
+  },
+  "重试": {
+    "zh": "重试",
+    "en": "Retry",
+    "kind": "screen_ui"
+  },
+  "野火镇": {
+    "zh": "野火镇",
+    "en": "Wildfire Town",
+    "kind": "location"
+  },
+  "金牌调解师": {
+    "zh": "金牌调解师",
+    "en": "Gold Medal Mediator",
+    "kind": "hollow_event"
+  },
+  "金钱攻势": {
+    "zh": "金钱攻势",
+    "en": "Money Offensive",
+    "kind": "hollow_event"
+  },
+  "金钱攻势·强化版": {
+    "zh": "金钱攻势·强化版",
+    "en": "Money Offensive: Enhanced",
+    "kind": "hollow_event"
+  },
+  "金鱼躲避屋": {
+    "zh": "金鱼躲避屋",
+    "en": "Goldfish Dodge House",
+    "kind": "hollow_event"
+  },
+  "鎏金旋刃": {
+    "zh": "鎏金旋刃",
+    "en": "Gilded Spinblade",
+    "kind": "hollow_event"
+  },
+  "鎏金旋刃-a": {
+    "zh": "鎏金旋刃-a",
+    "en": "Gilded Spinblade-a",
+    "kind": "hollow_event"
+  },
+  "鎏金旋刃-b": {
+    "zh": "鎏金旋刃-b",
+    "en": "Gilded Spinblade-b",
+    "kind": "hollow_event"
+  },
+  "钢制于锯": {
+    "zh": "钢制于锯",
+    "en": "Steel Saw",
+    "kind": "hollow_event"
+  },
+  "钻入狭缝通道": {
+    "zh": "钻入狭缝通道",
+    "en": "Drill into the Crevice Passage",
+    "kind": "hollow_event"
+  },
+  "铁律与狂徒": {
+    "zh": "铁律与狂徒",
+    "en": "Iron Law and the Rogue",
+    "kind": "mission"
+  },
+  "银心的鸣破": {
+    "zh": "银心的鸣破",
+    "en": "Silver Heart's Blast",
+    "kind": "hollow_event"
+  },
+  "锈蚀音擎": {
+    "zh": "锈蚀音擎",
+    "en": "Rusty W-Engine",
+    "kind": "hollow_event"
+  },
+  "锐牙与钝斧": {
+    "zh": "锐牙与钝斧",
+    "en": "Sharp Teeth and Blunt Axes",
+    "kind": "mission"
+  },
+  "锯木盘": {
+    "zh": "锯木盘",
+    "en": "Sawblade",
+    "kind": "hollow_event"
+  },
+  "锯片驾驶指南": {
+    "zh": "锯片驾驶指南",
+    "en": "Blade Driving Guide",
+    "kind": "hollow_event"
+  },
+  "锵鸣琳琅": {
+    "zh": "锵鸣琳琅",
+    "en": "Clang and Bang",
+    "kind": "hollow_event"
+  },
+  "锵鸣琳琅-a": {
+    "zh": "锵鸣琳琅-a",
+    "en": "Clang and Bang-a",
+    "kind": "hollow_event"
+  },
+  "锵鸣琳琅-b": {
+    "zh": "锵鸣琳琅-b",
+    "en": "Clang and Bang-b",
+    "kind": "hollow_event"
+  },
+  "镀剂专项": {
+    "zh": "镀剂专项",
+    "en": "Plating Special",
+    "kind": "mission"
+  },
+  "镇风地": {
+    "zh": "镇风地",
+    "en": "Windbreak Ground",
+    "kind": "location"
+  },
+  "镜花匿影": {
+    "zh": "镜花匿影",
+    "en": "Mirror Flower Hidden Shadow",
+    "kind": "hollow_event"
+  },
+  "镜花匿影-a": {
+    "zh": "镜花匿影-a",
+    "en": "Mirror Flower Hidden Shadow-a",
+    "kind": "hollow_event"
+  },
+  "镜花匿影-b": {
+    "zh": "镜花匿影-b",
+    "en": "Mirror Flower Hidden Shadow-b",
+    "kind": "hollow_event"
+  },
+  "长柄草叉": {
+    "zh": "长柄草叉",
+    "en": "Long-handled Pitchfork",
+    "kind": "hollow_event"
+  },
+  "门扉禁闭-侵蚀": {
+    "zh": "门扉禁闭-侵蚀",
+    "en": "Door Lockdown - Erosion",
+    "kind": "hollow_event"
+  },
+  "门扉禁闭-善战": {
+    "zh": "门扉禁闭-善战",
+    "en": "Door Lockdown - Combat",
+    "kind": "hollow_event"
+  },
+  "门扉禁闭-财富": {
+    "zh": "门扉禁闭-财富",
+    "en": "Door Lockdown - Wealth",
+    "kind": "hollow_event"
+  },
+  "闪避": {
+    "zh": "闪避",
+    "en": "Dodge",
+    "kind": "hollow_event"
+  },
+  "防切割手套": {
+    "zh": "防切割手套",
+    "en": "Cut-resistant Gloves",
+    "kind": "hollow_event"
+  },
+  "防卫军后勤站": {
+    "zh": "防卫军后勤站",
+    "en": "Defense Force Logistics Station",
+    "kind": "hollow_event"
+  },
+  "防卫军的做法": {
+    "zh": "防卫军的做法",
+    "en": "Defense Force's Method",
+    "kind": "hollow_event"
+  },
+  "防寒睡袋": {
+    "zh": "防寒睡袋",
+    "en": "Cold-weather Sleeping Bag",
+    "kind": "hollow_event"
+  },
+  "防护": {
+    "zh": "防护",
+    "en": "Protection",
+    "kind": "mission"
+  },
+  "防护头盔": {
+    "zh": "防护头盔",
+    "en": "Protective Helmet",
+    "kind": "hollow_event"
+  },
+  "防护安全带": {
+    "zh": "防护安全带",
+    "en": "Safety Harness",
+    "kind": "hollow_event"
+  },
+  "防护战术交流": {
+    "zh": "防护战术交流",
+    "en": "Protective Tactical Exchange",
+    "kind": "hollow_event"
+  },
+  "防护演练": {
+    "zh": "防护演练",
+    "en": "Protective Drill",
+    "kind": "mission"
+  },
+  "防护音圈试验": {
+    "zh": "防护音圈试验",
+    "en": "Protective Voice Coil Test",
+    "kind": "mission"
+  },
+  "防暴叉": {
+    "zh": "防暴叉",
+    "en": "Riot Fork",
+    "kind": "hollow_event"
+  },
+  "防暴头盔": {
+    "zh": "防暴头盔",
+    "en": "Riot Helmet",
+    "kind": "hollow_event"
+  },
+  "防爆盾": {
+    "zh": "防爆盾",
+    "en": "Blast Shield",
+    "kind": "hollow_event"
+  },
+  "防身电击器": {
+    "zh": "防身电击器",
+    "en": "Self-defense Stunner",
+    "kind": "hollow_event"
+  },
+  "阵痛激素": {
+    "zh": "阵痛激素",
+    "en": "Contraction Hormone",
+    "kind": "hollow_event"
+  },
+  "阿全": {
+    "zh": "阿全",
+    "en": "A Quan",
+    "kind": "hollow_event"
+  },
+  "阿崔巡查": {
+    "zh": "阿崔巡查",
+    "en": "Officer Cui's Patrol",
+    "kind": "hollow_event"
+  },
+  "阿朔": {
+    "zh": "阿朔",
+    "en": "Ashuo",
+    "kind": "location"
+  },
+  "附赠CD": {
+    "zh": "附赠CD",
+    "en": "Bonus CD",
+    "kind": "hollow_event"
+  },
+  "降压条款": {
+    "zh": "降压条款",
+    "en": "Depressurization Clause",
+    "kind": "hollow_event"
+  },
+  "限时战斗": {
+    "zh": "限时战斗",
+    "en": "Timed Battle",
+    "kind": "hollow_event"
+  },
+  "陶瓷花瓶": {
+    "zh": "陶瓷花瓶",
+    "en": "Ceramic Vase",
+    "kind": "hollow_event"
+  },
+  "随便观": {
+    "zh": "随便观",
+    "en": "Suibian Temple",
+    "kind": "location"
+  },
+  "随便观-入口": {
+    "zh": "随便观-入口",
+    "en": "Suibian Temple - Entrance",
+    "kind": "location"
+  },
+  "随便观外庭": {
+    "zh": "随便观外庭",
+    "en": "Suibian Temple Outer Courtyard",
+    "kind": "location"
+  },
+  "随性的打听消息": {
+    "zh": "随性的打听消息",
+    "en": "Casual Inquiry",
+    "kind": "hollow_event"
+  },
+  "随机交换": {
+    "zh": "随机交换",
+    "en": "Random Exchange",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级以太类型鸣徽": {
+    "zh": "随机获得一枚S级或A级以太类型鸣徽",
+    "en": "Randomly obtain one S or A rank Ether Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级决斗类型鸣徽": {
+    "zh": "随机获得一枚S级或A级决斗类型鸣徽",
+    "en": "Randomly obtain one S or A rank Duel Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级冻结类型鸣徽": {
+    "zh": "随机获得一枚S级或A级冻结类型鸣徽",
+    "en": "Randomly obtain one S or A rank Freeze Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级引燃类型鸣徽": {
+    "zh": "随机获得一枚S级或A级引燃类型鸣徽",
+    "en": "Randomly obtain one S or A rank Burn Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级强袭类型鸣徽": {
+    "zh": "随机获得一枚S级或A级强袭类型鸣徽",
+    "en": "Randomly obtain one S or A rank Assault Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级感电类型鸣徽": {
+    "zh": "随机获得一枚S级或A级感电类型鸣徽",
+    "en": "Randomly obtain one S or A rank Shock Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级护盾类型鸣徽": {
+    "zh": "随机获得一枚S级或A级护盾类型鸣徽",
+    "en": "Randomly obtain one S or A rank Shield Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级支援类型鸣徽": {
+    "zh": "随机获得一枚S级或A级支援类型鸣徽",
+    "en": "Randomly obtain one S or A rank Support Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级暴击类型鸣徽": {
+    "zh": "随机获得一枚S级或A级暴击类型鸣徽",
+    "en": "Randomly obtain one S or A rank Crit Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级能量类型鸣微": {
+    "zh": "随机获得一枚S级或A级能量类型鸣微",
+    "en": "Randomly obtain one S or A rank Energy Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级通用类型鸣徽": {
+    "zh": "随机获得一枚S级或A级通用类型鸣徽",
+    "en": "Randomly obtain one S or A rank Universal Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级闪避类型鸣徽": {
+    "zh": "随机获得一枚S级或A级闪避类型鸣徽",
+    "en": "Randomly obtain one S or A rank Dodge Resonia",
+    "kind": "hollow_event"
+  },
+  "随机获得一枚S级或A级顽强类型鸣徽": {
+    "zh": "随机获得一枚S级或A级顽强类型鸣徽",
+    "en": "Randomly obtain one S or A rank Fortitude Resonia",
+    "kind": "hollow_event"
+  },
+  "难度": {
+    "zh": "难度",
+    "en": "Difficulty",
+    "kind": "screen_ui"
+  },
+  "雅努斯区": {
+    "zh": "雅努斯区",
+    "en": "Janus Zone",
+    "kind": "hollow_event"
+  },
+  "雪兔梦游仙境 囚徒手记": {
+    "zh": "雪兔梦游仙境 囚徒手记",
+    "en": "Snow Hare's Wonderland: Prisoner's Notes",
+    "kind": "mission"
+  },
+  "雪暴修剪法": {
+    "zh": "雪暴修剪法",
+    "en": "Snowstorm Pruning Method",
+    "kind": "hollow_event"
+  },
+  "零号业绩": {
+    "zh": "零号业绩",
+    "en": "Zero Performance",
+    "kind": "hollow_event"
+  },
+  "零号空洞": {
+    "zh": "零号空洞",
+    "en": "Hollow Zero",
+    "kind": "mission"
+  },
+  "零号银行": {
+    "zh": "零号银行",
+    "en": "Zero Bank",
+    "kind": "hollow_event"
+  },
+  "雷光电戟": {
+    "zh": "雷光电戟",
+    "en": "Thunderbolt Halberd",
+    "kind": "hollow_event"
+  },
+  "雾汐回涌": {
+    "zh": "雾汐回涌",
+    "en": "Mist Tide Reflux",
+    "kind": "hollow_event"
+  },
+  "雾汐回涌-a": {
+    "zh": "雾汐回涌-a",
+    "en": "Mist Tide Reflux - a",
+    "kind": "hollow_event"
+  },
+  "雾汐回涌-b": {
+    "zh": "雾汐回涌-b",
+    "en": "Mist Tide Reflux - b",
+    "kind": "hollow_event"
+  },
+  "需要缓解侵蚀症状的物资": {
+    "zh": "需要缓解侵蚀症状的物资",
+    "en": "Supplies Needed to Alleviate Corrosion Symptoms",
+    "kind": "hollow_event"
+  },
+  "震星迪斯科 雷暴重金属": {
+    "zh": "震星迪斯科 雷暴重金属",
+    "en": "Shockstar Disco: Thunderstorm Heavy Metal",
+    "kind": "mission"
+  },
+  "震荡拳套": {
+    "zh": "震荡拳套",
+    "en": "Shock Gloves",
+    "kind": "hollow_event"
+  },
+  "霓虹协奏": {
+    "zh": "霓虹协奏",
+    "en": "Neon Concerto",
+    "kind": "hollow_event"
+  },
+  "霓虹协奏-a": {
+    "zh": "霓虹协奏-a",
+    "en": "Neon Concerto - a",
+    "kind": "hollow_event"
+  },
+  "霓虹协奏-b": {
+    "zh": "霓虹协奏-b",
+    "en": "Neon Concerto - b",
+    "kind": "hollow_event"
+  },
+  "霓虹可乐": {
+    "zh": "霓虹可乐",
+    "en": "Neon Cola",
+    "kind": "hollow_event"
+  },
+  "霜月残雪": {
+    "zh": "霜月残雪",
+    "en": "Frost Moon's Remnant Snow",
+    "kind": "hollow_event"
+  },
+  "霜炎烈灼": {
+    "zh": "霜炎烈灼",
+    "en": "Frostfire Blaze",
+    "kind": "hollow_event"
+  },
+  "霜炎烈灼-a": {
+    "zh": "霜炎烈灼-a",
+    "en": "Frostfire Blaze - a",
+    "kind": "hollow_event"
+  },
+  "霜炎烈灼-b": {
+    "zh": "霜炎烈灼-b",
+    "en": "Frostfire Blaze - b",
+    "kind": "hollow_event"
+  },
+  "霜芒重奏": {
+    "zh": "霜芒重奏",
+    "en": "Frostlight Reprise",
+    "kind": "hollow_event"
+  },
+  "霜芒重奏-a": {
+    "zh": "霜芒重奏-a",
+    "en": "Frostlight Reprise - a",
+    "kind": "hollow_event"
+  },
+  "霜芒重奏-b": {
+    "zh": "霜芒重奏-b",
+    "en": "Frostlight Reprise - b",
+    "kind": "hollow_event"
+  },
+  "霜锋缚杀": {
+    "zh": "霜锋缚杀",
+    "en": "Frost Blade Bind",
+    "kind": "hollow_event"
+  },
+  "霜锋缚杀-a": {
+    "zh": "霜锋缚杀-a",
+    "en": "Frost Blade Bind - a",
+    "kind": "hollow_event"
+  },
+  "霜锋缚杀-b": {
+    "zh": "霜锋缚杀-b",
+    "en": "Frost Blade Bind - b",
+    "kind": "hollow_event"
+  },
+  "露西": {
+    "zh": "露西",
+    "en": "Lucy",
+    "kind": "character"
+  },
+  "霸主同行": {
+    "zh": "霸主同行",
+    "en": "Overlord's Company",
+    "kind": "hollow_event"
+  },
+  "青鸾贯影": {
+    "zh": "青鸾贯影",
+    "en": "Azure Phoenix Piercing Shadow",
+    "kind": "hollow_event"
+  },
+  "青鸾贯影-a": {
+    "zh": "青鸾贯影-a",
+    "en": "Azure Phoenix Piercing Shadow - a",
+    "kind": "hollow_event"
+  },
+  "青鸾贯影-b": {
+    "zh": "青鸾贯影-b",
+    "en": "Azure Phoenix Piercing Shadow - b",
+    "kind": "hollow_event"
+  },
+  "静电现象": {
+    "zh": "静电现象",
+    "en": "Static Phenomenon",
+    "kind": "hollow_event"
+  },
+  "靠你了安东": {
+    "zh": "靠你了安东",
+    "en": "Counting on You, Anton",
+    "kind": "hollow_event"
+  },
+  "面子的力量": {
+    "zh": "面子的力量",
+    "en": "The Power of Face",
+    "kind": "hollow_event"
+  },
+  "靶向抗体": {
+    "zh": "靶向抗体",
+    "en": "Targeted Antibody",
+    "kind": "hollow_event"
+  },
+  "音像店": {
+    "zh": "音像店",
+    "en": "Random Play",
+    "kind": "location"
+  },
+  "音擎专项": {
+    "zh": "音擎专项",
+    "en": "W-Engine Special",
+    "kind": "mission"
+  },
+  "音擎仓库": {
+    "zh": "音擎仓库",
+    "en": "W-Engine Warehouse",
+    "kind": "screen_ui"
+  },
+  "音擎改装": {
+    "zh": "音擎改装",
+    "en": "W-Engine Modification",
+    "kind": "mission"
+  },
+  "音擎经验": {
+    "zh": "音擎经验",
+    "en": "W-Engine EXP",
+    "kind": "mission"
+  },
+  "顶楼": {
+    "zh": "顶楼",
+    "en": "Rooftop",
+    "kind": "location"
+  },
+  "顽劣追袭": {
+    "zh": "顽劣追袭",
+    "en": "Vicious Pursuit",
+    "kind": "hollow_event"
+  },
+  "顽强": {
+    "zh": "顽强",
+    "en": "Tenacity",
+    "kind": "hollow_event"
+  },
+  "预备出战": {
+    "zh": "预备出战",
+    "en": "Prepare for Battle",
+    "kind": "screen_ui"
+  },
+  "预备编队": {
+    "zh": "预备编队",
+    "en": "Prepare Team",
+    "kind": "screen_ui"
+  },
+  "领取": {
+    "zh": "领取",
+    "en": "Claim",
+    "kind": "screen_ui"
+  },
+  "领取存款返利": {
+    "zh": "领取存款返利",
+    "en": "Claim Deposit Rebate",
+    "kind": "hollow_event"
+  },
+  "风切测试": {
+    "zh": "风切测试",
+    "en": "Wind Shear Test",
+    "kind": "mission"
+  },
+  "风属性": {
+    "zh": "风属性",
+    "en": "Wind",
+    "kind": "mission"
+  },
+  "飓风飞椅": {
+    "zh": "飓风飞椅",
+    "en": "Hurricane Chair",
+    "kind": "hollow_event"
+  },
+  "飙速布": {
+    "zh": "飙速布",
+    "en": "Speed Bangboo",
+    "kind": "hollow_event"
+  },
+  "飞靶布": {
+    "zh": "飞靶布",
+    "en": "Target Bangboo",
+    "kind": "hollow_event"
+  },
+  "饭前运动": {
+    "zh": "饭前运动",
+    "en": "Exercise Before Meals",
+    "kind": "hollow_event"
+  },
+  "饮茶仙": {
+    "zh": "饮茶仙",
+    "en": "Tea Master",
+    "kind": "location"
+  },
+  "饮茶仙宴会厅": {
+    "zh": "饮茶仙宴会厅",
+    "en": "Tea Master Banquet Hall",
+    "kind": "location"
+  },
+  "馅饼天降": {
+    "zh": "馅饼天降",
+    "en": "Pies from Heaven",
+    "kind": "hollow_event"
+  },
+  "香氛蜡烛": {
+    "zh": "香氛蜡烛",
+    "en": "Scented Candle",
+    "kind": "hollow_event"
+  },
+  "驱动仓库": {
+    "zh": "驱动仓库",
+    "en": "Drive Disc Storage",
+    "kind": "screen_ui"
+  },
+  "驱动盘拆解": {
+    "zh": "驱动盘拆解",
+    "en": "Dismantle Drive Discs",
+    "kind": "screen_ui"
+  },
+  "驱动盘数量已达到可拥有上限": {
+    "zh": "驱动盘数量已达到可拥有上限",
+    "en": "Drive Disc count has reached the maximum limit",
+    "kind": "screen_ui"
+  },
+  "驱动盘经验": {
+    "zh": "驱动盘经验",
+    "en": "Drive Disc EXP",
+    "kind": "mission"
+  },
+  "骑士布": {
+    "zh": "骑士布",
+    "en": "Knight Bangboo",
+    "kind": "hollow_event"
+  },
+  "高压绝缘靴": {
+    "zh": "高压绝缘靴",
+    "en": "High-Voltage Insulated Boots",
+    "kind": "hollow_event"
+  },
+  "高压风险": {
+    "zh": "高压风险",
+    "en": "High-Voltage Risk",
+    "kind": "hollow_event"
+  },
+  "高坂": {
+    "zh": "高坂",
+    "en": "Kousaka",
+    "kind": "screen_ui"
+  },
+  "高塔与巨炮": {
+    "zh": "高塔与巨炮",
+    "en": "The Tower and the Cannon",
+    "kind": "mission"
+  },
+  "高效保险杠": {
+    "zh": "高效保险杠",
+    "en": "Efficient Bumper",
+    "kind": "hollow_event"
+  },
+  "高效时刻": {
+    "zh": "高效时刻",
+    "en": "Efficient Moment",
+    "kind": "hollow_event"
+  },
+  "高效清洁法": {
+    "zh": "高效清洁法",
+    "en": "Efficient Cleaning Method",
+    "kind": "hollow_event"
+  },
+  "高效清洁法-a": {
+    "zh": "高效清洁法-a",
+    "en": "Efficient Cleaning Method-A",
+    "kind": "hollow_event"
+  },
+  "高效清洁法-b": {
+    "zh": "高效清洁法-b",
+    "en": "Efficient Cleaning Method-B",
+    "kind": "hollow_event"
+  },
+  "高档冰桶": {
+    "zh": "高档冰桶",
+    "en": "Premium Ice Bucket",
+    "kind": "hollow_event"
+  },
+  "高爆于雷": {
+    "zh": "高爆于雷",
+    "en": "Explosion Amid Thunder",
+    "kind": "hollow_event"
+  },
+  "高频通讯器": {
+    "zh": "高频通讯器",
+    "en": "High-Frequency Communicator",
+    "kind": "hollow_event"
+  },
+  "鬼鬼祟祟的学者": {
+    "zh": "鬼鬼祟祟的学者",
+    "en": "Sneaky Scholar",
+    "kind": "hollow_event"
+  },
+  "魇缚者·叶释渊": {
+    "zh": "魇缚者·叶释渊",
+    "en": "Yanfuzhe: Ye Shiyuan",
+    "kind": "mission"
+  },
+  "魔术手套": {
+    "zh": "魔术手套",
+    "en": "Magic Gloves",
+    "kind": "hollow_event"
+  },
+  "鲨牙布": {
+    "zh": "鲨牙布",
+    "en": "Shark Tooth Cloth",
+    "kind": "hollow_event"
+  },
+  "鸣徽组合-便携装": {
+    "zh": "鸣徽组合-便携装",
+    "en": "Resonia Set: Portable",
+    "kind": "hollow_event"
+  },
+  "鸣徽组合-畅享装": {
+    "zh": "鸣徽组合-畅享装",
+    "en": "Resonia Set: Deluxe",
+    "kind": "hollow_event"
+  },
+  "鸣徽组合-迷你装": {
+    "zh": "鸣徽组合-迷你装",
+    "en": "Resonia Set: Mini",
+    "kind": "hollow_event"
+  },
+  "麦草拿提": {
+    "zh": "麦草拿提",
+    "en": "Wheatgrass Latte",
+    "kind": "coffee"
+  },
+  "麦草拿提（浓）": {
+    "zh": "麦草拿提（浓）",
+    "en": "Wheatgrass Latte (Strong)",
+    "kind": "coffee"
+  },
+  "麦草拿提（淡）": {
+    "zh": "麦草拿提（淡）",
+    "en": "Wheatgrass Latte (Mild)",
+    "kind": "coffee"
+  },
+  "黄铜镇纸": {
+    "zh": "黄铜镇纸",
+    "en": "Brass Paperweight",
+    "kind": "hollow_event"
+  },
+  "黑雁工地旧址": {
+    "zh": "黑雁工地旧址",
+    "en": "Black Goose Construction Site Ruins",
+    "kind": "location"
+  },
+  "齿轮硬币": {
+    "zh": "齿轮硬币",
+    "en": "Gear Coin",
+    "kind": "hollow_event"
+  },
+  "丢弃鸣徽": {
+    "zh": "丢弃鸣徽",
+    "en": "Discard Resonia",
+    "kind": "python_lng"
+  },
+  "交换鸣徽": {
+    "zh": "交换鸣徽",
+    "en": "Swap Resonia",
+    "kind": "python_lng"
+  },
+  "关键进展": {
+    "zh": "关键进展",
+    "en": "Key Progress",
+    "kind": "python_lng"
+  },
+  "制造": {
+    "zh": "制造",
+    "en": "Craft",
+    "kind": "python_lng"
+  },
+  "及时补给": {
+    "zh": "及时补给",
+    "en": "Timely Supply",
+    "kind": "python_lng"
+  },
+  "已选择": {
+    "zh": "已选择",
+    "en": "Selected",
+    "kind": "python_lng"
+  },
+  "恶名狩猎战斗": {
+    "zh": "恶名狩猎战斗",
+    "en": "Notorious Hunt Battle",
+    "kind": "python_lng"
+  },
+  "有同流派武备": {
+    "zh": "有同流派武备",
+    "en": "Has Same Faction Gear",
+    "kind": "python_lng"
+  },
+  "正确时机点击按键上鱼": {
+    "zh": "正确时机点击按键上鱼",
+    "en": "Press button at correct timing to catch fish",
+    "kind": "python_lng"
+  },
+  "清除侵蚀症状": {
+    "zh": "清除侵蚀症状",
+    "en": "Clear Corruption Symptoms",
+    "kind": "python_lng"
+  },
+  "点击按键抛竿": {
+    "zh": "点击按键抛竿",
+    "en": "Press button to cast",
+    "kind": "python_lng"
+  },
+  "确认鸣徽": {
+    "zh": "确认鸣徽",
+    "en": "Confirm Resonia",
+    "kind": "python_lng"
+  },
+  "离开空洞": {
+    "zh": "离开空洞",
+    "en": "Leave Hollow",
+    "kind": "python_lng"
+  },
+  "空洞操作器": {
+    "zh": "空洞操作器",
+    "en": "Hollow Operator",
+    "kind": "python_lng"
+  },
+  "等待上鱼": {
+    "zh": "等待上鱼",
+    "en": "Wait for fish to bite",
+    "kind": "python_lng"
+  },
+  "自动托管": {
+    "zh": "自动托管",
+    "en": "Auto Mode",
+    "kind": "python_lng"
+  },
+  "连点": {
+    "zh": "连点",
+    "en": "Rapid Tap",
+    "kind": "python_lng"
+  },
+  "邦巢": {
+    "zh": "邦巢",
+    "en": "Bangboo Nest",
+    "kind": "python_lng"
+  },
+  "邦布商人": {
+    "zh": "邦布商人",
+    "en": "Bangboo Merchant",
+    "kind": "python_lng"
+  },
+  "长按": {
+    "zh": "长按",
+    "en": "Hold",
+    "kind": "python_lng"
+  },
+  "随便观-游历派遣": {
+    "zh": "随便观-游历派遣",
+    "en": "Suibian Temple - Expedition",
+    "kind": "python_lng"
+  },
+  "齿轮硬币不足": {
+    "zh": "齿轮硬币不足",
+    "en": "Insufficient Gear Coins",
+    "kind": "python_lng"
+  }
+}

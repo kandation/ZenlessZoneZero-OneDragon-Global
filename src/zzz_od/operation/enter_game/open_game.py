@@ -5,7 +5,7 @@ from one_dragon.base.operation.operation import Operation
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils.i18_utils import gt
-from one_dragon.utils.log_i18n import log_nt
+from one_dragon.utils.log_i18n import format_log_message, log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from one_dragon.i18n import Lng
@@ -25,7 +25,9 @@ class OpenGame(Operation):
         :return:
         """
         if self.ctx.game_account_config.game_path == '':
-            return self.round_fail('未配置游戏路径，请前往 [ 账户管理 ] -> [ 游戏路径 ] 手动设置')
+            return self.round_fail(format_log_message(
+                'Game path not configured. Go to [ Account Management ] -> [ Game Path ] to set manually.',
+            ))
         full_path = self.ctx.game_account_config.game_path
         dir_path = os.path.dirname(full_path)
         exe_name = os.path.basename(full_path)

@@ -124,6 +124,27 @@ See phases A–E in the previous checklist — run **one category** per session:
 2. Run the matching app / operation in-game
 3. Enable `OCR_I18N_DEBUG=1` if OCR misses
 
+## YAML game_data (bulk OCR catalog)
+
+Screen `text`, map `tp_list`, agent names, hollow events, compendium missions, etc. stay **Chinese in YAML**. Populate OCR catalogs with:
+
+```shell
+uv run --env-file .env.local python tools/translate_game_yaml.py scan --summary
+uv run --env-file .env.local python tools/translate_game_yaml.py translate
+uv run --env-file .env.local python tools/translate_game_yaml.py sync-po
+uv run --env-file .env.local python tools/translate_game_yaml.py compile
+# or all steps:
+uv run --env-file .env.local python tools/translate_game_yaml.py run --summary
+```
+
+- **msgid** = Chinese literal from YAML (CN client) or `lng_game_k_*` key (Python)
+- **en msgstr** = exact global client on-screen English (character names stay Latin; spelling must match game UI)
+- **th msgstr** = same as en (ZZZ has no Thai client; reserved for tooling)
+- Cache: `translations/game_ocr_cache.json`
+- Report: `.debug/i18n/game_yaml_catalog.json`
+
+Do **not** change YAML `screen_name` / `area_name` — they are internal routing keys, not OCR targets.
+
 ## Related
 
 - UI strings: [user_facing_i18n.md](user_facing_i18n.md)

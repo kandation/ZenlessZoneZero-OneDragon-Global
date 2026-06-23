@@ -1,0 +1,22 @@
+---
+description: No Chinese in user-facing file content; use Thai or English only
+alwaysApply: true
+---
+
+# Language policy (Thai / English only)
+
+When editing or creating files in this workspace:
+
+- **Do not use Chinese** in comments, docstrings, docs, commit messages you draft, UI copy you add, or user-facing strings you introduce.
+- Use **English** for code comments, dev tooling, and technical docs unless the user asks for Thai.
+- Use **Thai** when the user asks for Thai UI/docs, or for end-user-facing Thai localization.
+
+## Exceptions (data keys, not prose)
+
+- **i18n msgids** in `.po` files and translation dict **keys** may stay as upstream Chinese literals — they are lookup keys tied to `gt('...')` in source, not author prose.
+- Do not rewrite upstream Chinese `gt()` msgids or YAML game-data identifiers unless explicitly requested.
+
+## When touching existing upstream files
+
+- New comments/docstrings you add: English or Thai only.
+- Do not expand scope to translate the entire upstream codebase unless asked.

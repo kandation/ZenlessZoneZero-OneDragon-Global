@@ -49,16 +49,20 @@ def log_nt(msgid: str, /, **params: Any) -> tuple[Any, ...]:
 
 
 def log_pt(msgid: str, /, *args: Any) -> tuple[Any, ...]:
-    """Return args for ``%(p0)s``, ``%(p1)s``, … placeholders (positional call style).
+    """Return args for ``logger.info(*log_pt(...))``.
 
-    Positional values are mapped to ``p0``, ``p1``, … for gettext reordering in ``.po``.
-    Prefer :func:`log_nt` when parameter names carry meaning.
+    Positional values map to ``p0``, ``p1``, … when the translated template uses
+    ``%(p0)s``-style placeholders (gettext reordering). Legacy ``%s`` / ``%.2f``
+    templates receive plain positional args for :mod:`logging` compatibility.
     """
     template = resolve_log_template(msgid)
     if not args:
         return (template,)
-    mapping = {f'p{i}': value for i, value in enumerate(args)}
-    return template, mapping
+    uses_named = any(f'%(p{i})' in template for i in range(len(args)))
+    if uses_named:
+        mapping = {f'p{i}': value for i, value in enumerate(args)}
+        return template, mapping
+    return (template, *args)
 
 
 def format_log_message(msgid: str, /, **params: Any) -> str:

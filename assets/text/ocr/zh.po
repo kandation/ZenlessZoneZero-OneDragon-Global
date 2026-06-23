@@ -1,99 +1,5100 @@
+#
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 # game zh
-msgid 'lng_game_k_01f3de6f8f'
-msgstr '邦布商人'
+msgid "lng_game_k_01f3de6f8f"
+msgstr "邦布商人"
 
-msgid 'lng_game_k_11e7735d0a'
-msgstr '正确时机点击按键上鱼'
+msgid "lng_game_k_11e7735d0a"
+msgstr "正确时机点击按键上鱼"
 
-msgid 'lng_game_k_184219e01b'
-msgstr '制造'
+msgid "lng_game_k_184219e01b"
+msgstr "制造"
 
-msgid 'lng_game_k_1b3969e363'
-msgstr '有同流派武备'
+msgid "lng_game_k_1b3969e363"
+msgstr "有同流派武备"
 
-msgid 'lng_game_k_1d410d8793'
-msgstr '及时补给'
+msgid "lng_game_k_1d410d8793"
+msgstr "及时补给"
 
-msgid 'lng_game_k_254c9df741'
-msgstr '交换鸣徽'
+msgid "lng_game_k_254c9df741"
+msgstr "交换鸣徽"
 
-msgid 'lng_game_k_292bca4d66'
-msgstr '游历'
+msgid "lng_game_k_292bca4d66"
+msgstr "游历"
 
-msgid 'lng_game_k_2b40493127'
-msgstr '邦巢'
+msgid "lng_game_k_2b40493127"
+msgstr "邦巢"
 
-msgid 'lng_game_k_2d8662f77a'
-msgstr '自动托管'
+msgid "lng_game_k_2d8662f77a"
+msgstr "自动托管"
 
-msgid 'lng_game_k_3466d5f4db'
-msgstr '长按'
+msgid "lng_game_k_3466d5f4db"
+msgstr "长按"
 
-msgid 'lng_game_k_3eab44ee9a'
-msgstr '点击按键抛竿'
+msgid "lng_game_k_3eab44ee9a"
+msgstr "点击按键抛竿"
 
-msgid 'lng_game_k_4ff67d888a'
-msgstr '随便观'
+msgid "lng_game_k_4ff67d888a"
+msgstr "随便观"
 
-msgid 'lng_game_k_516b6b4606'
-msgstr '随便观-游历派遣'
+msgid "lng_game_k_516b6b4606"
+msgstr "随便观-游历派遣"
 
-msgid 'lng_game_k_5c6d3364c9'
-msgstr '确认鸣徽'
+msgid "lng_game_k_5c6d3364c9"
+msgstr "确认鸣徽"
 
-msgid 'lng_game_k_5f67c41f8f'
-msgstr '离开空洞'
+msgid "lng_game_k_5f67c41f8f"
+msgstr "离开空洞"
 
-msgid 'lng_game_k_633a4fb7a4'
-msgstr '等待上鱼'
+msgid "lng_game_k_633a4fb7a4"
+msgstr "等待上鱼"
 
-msgid 'lng_game_k_6fde4a2d24'
-msgstr '德丰大押'
+msgid "lng_game_k_6fde4a2d24"
+msgstr "德丰大押"
 
-msgid 'lng_game_k_733f796445'
-msgstr '不宜久留'
+msgid "lng_game_k_733f796445"
+msgstr "不宜久留"
 
-msgid 'lng_game_k_96d0694edb'
-msgstr '齿轮硬币不足'
+msgid "lng_game_k_96d0694edb"
+msgstr "齿轮硬币不足"
 
-msgid 'lng_game_k_9ce557018e'
-msgstr '好物铺'
+msgid "lng_game_k_9ce557018e"
+msgstr "好物铺"
 
-msgid 'lng_game_k_a491b4e793'
-msgstr '饮茶仙'
+msgid "lng_game_k_a491b4e793"
+msgstr "饮茶仙"
 
-msgid 'lng_game_k_aed1cc6d25'
-msgstr '连点'
+msgid "lng_game_k_aed1cc6d25"
+msgstr "连点"
 
-msgid 'lng_game_k_b6b784a958'
-msgstr '恶名狩猎战斗'
+msgid "lng_game_k_b6b784a958"
+msgstr "恶名狩猎战斗"
 
-msgid 'lng_game_k_bdc336339c'
-msgstr '购买'
+msgid "lng_game_k_bdc336339c"
+msgstr "购买"
 
-msgid 'lng_game_k_c4590777f8'
-msgstr '关键进展'
+msgid "lng_game_k_c4590777f8"
+msgstr "关键进展"
 
-msgid 'lng_game_k_cee6c599fd'
-msgstr '售卖铺'
+msgid "lng_game_k_cee6c599fd"
+msgstr "售卖铺"
 
-msgid 'lng_game_k_d08d1d4c89'
-msgstr '丢弃鸣徽'
+msgid "lng_game_k_d08d1d4c89"
+msgstr "丢弃鸣徽"
 
-msgid 'lng_game_k_d9c84462d3'
-msgstr '清除侵蚀症状'
+msgid "lng_game_k_d9c84462d3"
+msgstr "清除侵蚀症状"
 
-msgid 'lng_game_k_f08afd1f82'
-msgstr '已选择'
+msgid "lng_game_k_f08afd1f82"
+msgstr "已选择"
 
-msgid 'lng_game_k_f98dca8909'
-msgstr '空洞操作器'
+msgid "lng_game_k_f98dca8909"
+msgstr "空洞操作器"
 
-msgid 'lng_game_shiyu_defense'
-msgstr '式舆防卫战'
+msgid "lng_game_shiyu_defense"
+msgstr "式舆防卫战"
 
+msgid "0001-起点"
+msgstr "0001-起点"
+
+msgid "0002-齿轮硬币箱"
+msgstr "0002-齿轮硬币箱"
+
+msgid "0003-危机"
+msgstr "0003-危机"
+
+msgid "0004-业绩考察点"
+msgstr "0004-业绩考察点"
+
+msgid "0006-及时补给"
+msgstr "0006-及时补给"
+
+msgid "0007-插件获取"
+msgstr "0007-插件获取"
+
+msgid "0008-扭蛋机"
+msgstr "0008-扭蛋机"
+
+msgid "0009-呼叫增援"
+msgstr "0009-呼叫增援"
+
+msgid "0010-秘径"
+msgstr "0010-秘径"
+
+msgid "0011-操纵杆"
+msgstr "0011-操纵杆"
+
+msgid "0012-邂逅"
+msgstr "0012-邂逅"
+
+msgid "0013-侵蚀扭蛋机"
+msgstr "0013-侵蚀扭蛋机"
+
+msgid "0014-临时拍档"
+msgstr "0014-临时拍档"
+
+msgid "0015-假面研究者"
+msgstr "0015-假面研究者"
+
+msgid "0016-鸣徽催化剂"
+msgstr "0016-鸣徽催化剂"
+
+msgid "0017-调查员"
+msgstr "0017-调查员"
+
+msgid "0018-盗洞客"
+msgstr "0018-盗洞客"
+
+msgid "0019-邦布商人"
+msgstr "0019-邦布商人"
+
+msgid "0020-门扉禁闭-财富"
+msgstr "0020-门扉禁闭-财富"
+
+msgid "0021-顽固的障碍物"
+msgstr "0021-顽固的障碍物"
+
+msgid "0022-门扉禁闭-侵蚀"
+msgstr "0022-门扉禁闭-侵蚀"
+
+msgid "0023-残破的障碍物"
+msgstr "0023-残破的障碍物"
+
+msgid "0024-双重危机"
+msgstr "0024-双重危机"
+
+msgid "0025-门扉禁闭-善战"
+msgstr "0025-门扉禁闭-善战"
+
+msgid "0026-开启的门"
+msgstr "0026-开启的门"
+
+msgid "0027-安全区"
+msgstr "0027-安全区"
+
+msgid "0028-休息区"
+msgstr "0028-休息区"
+
+msgid "0029-失联"
+msgstr "0029-失联"
+
+msgid "0030-侵蚀"
+msgstr "0030-侵蚀"
+
+msgid "0031-净化室"
+msgstr "0031-净化室"
+
+msgid "0032-传送点"
+msgstr "0032-传送点"
+
+msgid "0033-真相"
+msgstr "0033-真相"
+
+msgid "0034-通道"
+msgstr "0034-通道"
+
+msgid "0035-巨兽"
+msgstr "0035-巨兽"
+
+msgid "0036-奇货"
+msgstr "0036-奇货"
+
+msgid "0037-盲盒区域"
+msgstr "0037-盲盒区域"
+
+msgid "0038-不宜久留"
+msgstr "0038-不宜久留"
+
+msgid "0039-奇怪的侦探"
+msgstr "0039-奇怪的侦探"
+
+msgid "0040-求救的信号"
+msgstr "0040-求救的信号"
+
+msgid "0041-调查协会补给站"
+msgstr "0041-调查协会补给站"
+
+msgid "0042-精锐邦布助手"
+msgstr "0042-精锐邦布助手"
+
+msgid "0043-治安官小队"
+msgstr "0043-治安官小队"
+
+msgid "0044-有偿休息站"
+msgstr "0044-有偿休息站"
+
+msgid "0045-馅饼天降"
+msgstr "0045-馅饼天降"
+
+msgid "0046-怀斯塔学会研究站"
+msgstr "0046-怀斯塔学会研究站"
+
+msgid "0047-活化结晶"
+msgstr "0047-活化结晶"
+
+msgid "0048-守门人"
+msgstr "0048-守门人"
+
+msgid "0049-裂隙"
+msgstr "0049-裂隙"
+
+msgid "0051-紧急撤离点"
+msgstr "0051-紧急撤离点"
+
+msgid "0052-防卫军后勤站"
+msgstr "0052-防卫军后勤站"
+
+msgid "0053-王牌邦布助手"
+msgstr "0053-王牌邦布助手"
+
+msgid "0054-未知区域"
+msgstr "0054-未知区域"
+
+msgid "0055-奇怪的学生"
+msgstr "0055-奇怪的学生"
+
+msgid "0056-零号银行"
+msgstr "0056-零号银行"
+
+msgid "0057-失效节点"
+msgstr "0057-失效节点"
+
+msgid "0058-资源回收小组"
+msgstr "0058-资源回收小组"
+
+msgid "0059-按压式开关"
+msgstr "0059-按压式开关"
+
+msgid "0060-弹射-上"
+msgstr "0060-弹射-上"
+
+msgid "0061-轨道-上"
+msgstr "0061-轨道-上"
+
+msgid "0062-同伴"
+msgstr "0062-同伴"
+
+msgid "0063-弹射-下"
+msgstr "0063-弹射-下"
+
+msgid "0064-弹射-左"
+msgstr "0064-弹射-左"
+
+msgid "0065-弹射-右"
+msgstr "0065-弹射-右"
+
+msgid "0066-轨道-下"
+msgstr "0066-轨道-下"
+
+msgid "0067-轨道-左"
+msgstr "0067-轨道-左"
+
+msgid "0068-轨道-右"
+msgstr "0068-轨道-右"
+
+msgid "0069-房屋残骸"
+msgstr "0069-房屋残骸"
+
+msgid "0070-投机客"
+msgstr "0070-投机客"
+
+msgid "0071-诡雾"
+msgstr "0071-诡雾"
+
+msgid "0072-限时战斗"
+msgstr "0072-限时战斗"
+
+msgid "0073-业绩考察点空"
+msgstr "0073-业绩考察点空"
+
+msgid "0074-秘医"
+msgstr "0074-秘医"
+
+msgid "0075-全自动医疗仓"
+msgstr "0075-全自动医疗仓"
+
+msgid "0076-危险目标"
+msgstr "0076-危险目标"
+
+msgid "11号"
+msgstr "11号"
+
+msgid "404入口"
+msgstr "404入口"
+
+msgid "404演播厅"
+msgstr "404演播厅"
+
+msgid "8000-电视底座绿"
+msgstr "8000-电视底座绿"
+
+msgid "8001-电视底座红"
+msgstr "8001-电视底座红"
+
+msgid "8002-电视底座大"
+msgstr "8002-电视底座大"
+
+msgid "9000-当前"
+msgstr "9000-当前"
+
+msgid "9001-空白未通行"
+msgstr "9001-空白未通行"
+
+msgid "9002-空白已通行"
+msgstr "9002-空白已通行"
+
+msgid "9003-空白无法通行"
+msgstr "9003-空白无法通行"
+
+msgid "9005-空白未通行红"
+msgstr "9005-空白未通行红"
+
+msgid "9999-未知"
+msgstr "9999-未知"
+
+msgid "A及以下"
+msgstr "A及以下"
+
+msgid "BUG盾"
+msgstr "BUG盾"
+
+msgid "EMP手雷"
+msgstr "EMP手雷"
+
+msgid "Fairy智能介入"
+msgstr "Fairy智能介入"
+
+msgid "Fairy转播中"
+msgstr "Fairy转播中"
+
+msgid "HAND广场入口"
+msgstr "HAND广场入口"
+
+msgid "HAND总部"
+msgstr "HAND总部"
+
+msgid "HIA俱乐部"
+msgstr "HIA俱乐部"
+
+msgid "RPG弹头"
+msgstr "RPG弹头"
+
+msgid "S及以下"
+msgstr "S及以下"
+
+msgid "T型拐"
+msgstr "T型拐"
+
+msgid "[材料]游历-"
+msgstr "[材料]游历-"
+
+msgid "[空洞]中央制造区"
+msgstr "[空洞]中央制造区"
+
+msgid "[空洞]旧建筑群"
+msgstr "[空洞]旧建筑群"
+
+msgid "[空洞]昔丘"
+msgstr "[空洞]昔丘"
+
+msgid "[空洞]港口工厂旧址"
+msgstr "[空洞]港口工厂旧址"
+
+msgid "[空洞]社区储运站"
+msgstr "[空洞]社区储运站"
+
+msgid "[空洞]科研院旧址"
+msgstr "[空洞]科研院旧址"
+
+msgid "[空洞]粗加工中心"
+msgstr "[空洞]粗加工中心"
+
+msgid "[空洞]职工社区旧址"
+msgstr "[空洞]职工社区旧址"
+
+msgid "[空洞]航天城"
+msgstr "[空洞]航天城"
+
+msgid "[空洞]航天科学站"
+msgstr "[空洞]航天科学站"
+
+msgid "[空洞]轻松公寓"
+msgstr "[空洞]轻松公寓"
+
+msgid "[空洞]辉岭石矿场"
+msgstr "[空洞]辉岭石矿场"
+
+msgid "[空洞]辉瓷加工基地"
+msgstr "[空洞]辉瓷加工基地"
+
+msgid "[空洞]青溟秘境"
+msgstr "[空洞]青溟秘境"
+
+msgid "[获取]经营-制造"
+msgstr "[获取]经营-制造"
+
+msgid "bilibili游戏隐私政策提示"
+msgstr "bilibili游戏隐私政策提示"
+
+msgid "「不动如山」马拉松"
+msgstr "「不动如山」马拉松"
+
+msgid "「共犯」的默契"
+msgstr "「共犯」的默契"
+
+msgid "「凡人之躯」马拉松"
+msgstr "「凡人之躯」马拉松"
+
+msgid "「强风吹拂」马拉松"
+msgstr "「强风吹拂」马拉松"
+
+msgid "「悭吝人」马拉松"
+msgstr "「悭吝人」马拉松"
+
+msgid "「挥金如土」马拉松"
+msgstr "「挥金如土」马拉松"
+
+msgid "「提丰·重击者型」"
+msgstr "「提丰·重击者型」"
+
+msgid "「符号学原理」马拉松"
+msgstr "「符号学原理」马拉松"
+
+msgid "「霸主侵蚀体·庞培」"
+msgstr "「霸主侵蚀体·庞培」"
+
+msgid "「风雷」之音"
+msgstr "「风雷」之音"
+
+msgid "「风雷」之音-a"
+msgstr "「风雷」之音-a"
+
+msgid "「风雷」之音-b"
+msgstr "「风雷」之音-b"
+
+msgid "一个医药箱"
+msgstr "一个医药箱"
+
+msgid "一个破损的邦布插件"
+msgstr "一个破损的邦布插件"
+
+msgid "一串狗牌"
+msgstr "一串狗牌"
+
+msgid "一手交钱一手拿货"
+msgstr "一手交钱一手拿货"
+
+msgid "一支精神放松剂"
+msgstr "一支精神放松剂"
+
+msgid "一次性手套"
+msgstr "一次性手套"
+
+msgid "一毛不拔"
+msgstr "一毛不拔"
+
+msgid "丁尼"
+msgstr "丁尼"
+
+msgid "万能催化剂"
+msgstr "万能催化剂"
+
+msgid "三Z设计工作室"
+msgstr "三Z设计工作室"
+
+msgid "三个火枪手"
+msgstr "三个火枪手"
+
+msgid "三只小猪"
+msgstr "三只小猪"
+
+msgid "三头玩具听诊器"
+msgstr "三头玩具听诊器"
+
+msgid "三枚玻璃弹珠"
+msgstr "三枚玻璃弹珠"
+
+msgid "三相战斗陀螺"
+msgstr "三相战斗陀螺"
+
+msgid "上层区域"
+msgstr "上层区域"
+
+msgid "上架"
+msgstr "上架"
+
+msgid "上架筛选"
+msgstr "上架筛选"
+
+msgid "下一次一起玩"
+msgstr "下一次一起玩"
+
+msgid "下一步"
+msgstr "下一步"
+
+msgid "下一防线"
+msgstr "下一防线"
+
+msgid "下不为例哦"
+msgstr "下不为例哦"
+
+msgid "下层区域"
+msgstr "下层区域"
+
+msgid "下架"
+msgstr "下架"
+
+msgid "下次再一起找灵感吧"
+msgstr "下次再一起找灵感吧"
+
+msgid "下次再依靠你"
+msgstr "下次再依靠你"
+
+msgid "下次再雇你"
+msgstr "下次再雇你"
+
+msgid "下次指名你"
+msgstr "下次指名你"
+
+msgid "不付费直接使用"
+msgstr "不付费直接使用"
+
+msgid "不使用"
+msgstr "不使用"
+
+msgid "不存了"
+msgstr "不存了"
+
+msgid "不宜久留"
+msgstr "不宜久留"
+
+msgid "不幸的撕裂伤"
+msgstr "不幸的撕裂伤"
+
+msgid "不得不听了…"
+msgstr "不得不听了…"
+
+msgid "不打扰你工作了"
+msgstr "不打扰你工作了"
+
+msgid "不掩小铺"
+msgstr "不掩小铺"
+
+msgid "不玩了"
+msgstr "不玩了"
+
+msgid "不用了"
+msgstr "不用了"
+
+msgid "不用领取了"
+msgstr "不用领取了"
+
+msgid "不能被小瞧"
+msgstr "不能被小瞧"
+
+msgid "不良布"
+msgstr "不良布"
+
+msgid "不要白不要"
+msgstr "不要白不要"
+
+msgid "不需要"
+msgstr "不需要"
+
+msgid "不需要借款"
+msgstr "不需要借款"
+
+msgid "不需要按下按钮"
+msgstr "不需要按下按钮"
+
+msgid "与你的旋律"
+msgstr "与你的旋律"
+
+msgid "专业挑战室"
+msgstr "专业挑战室"
+
+msgid "严正拒绝！"
+msgstr "严正拒绝！"
+
+msgid "临界推演"
+msgstr "临界推演"
+
+msgid "为妮可打灯照明"
+msgstr "为妮可打灯照明"
+
+msgid "丽娜"
+msgstr "丽娜"
+
+msgid "丽都周纪"
+msgstr "丽都周纪"
+
+msgid "举手之劳"
+msgstr "举手之劳"
+
+msgid "之后有机会再一起玩吧"
+msgstr "之后有机会再一起玩吧"
+
+msgid "买1个物资箱"
+msgstr "买1个物资箱"
+
+msgid "事件人工自动贩卖机"
+msgstr "事件人工自动贩卖机"
+
+msgid "事件协会支援站"
+msgstr "事件协会支援站"
+
+msgid "事件坍塌的房屋"
+msgstr "事件坍塌的房屋"
+
+msgid "事件埋伏"
+msgstr "事件埋伏"
+
+msgid "事件安全车厢"
+msgstr "事件安全车厢"
+
+msgid "事件对空部特遣队"
+msgstr "事件对空部特遣队"
+
+msgid "事件应急撒离点"
+msgstr "事件应急撒离点"
+
+msgid "事件怀斯塔学会研究站"
+msgstr "事件怀斯塔学会研究站"
+
+msgid "事件搏命盗洞客"
+msgstr "事件搏命盗洞客"
+
+msgid "事件有偿休息站"
+msgstr "事件有偿休息站"
+
+msgid "事件求救信号"
+msgstr "事件求救信号"
+
+msgid "事件精锐邦布助手"
+msgstr "事件精锐邦布助手"
+
+msgid "事件药剂说明书"
+msgstr "事件药剂说明书"
+
+msgid "事件裂隙"
+msgstr "事件裂隙"
+
+msgid "云岿如我 山大王"
+msgstr "云岿如我 山大王"
+
+msgid "云纹徽-周期"
+msgstr "云纹徽-周期"
+
+msgid "互通有无"
+msgstr "互通有无"
+
+msgid "五界天符"
+msgstr "五界天符"
+
+msgid "亡者拨盘"
+msgstr "亡者拨盘"
+
+msgid "亡语惊铃"
+msgstr "亡语惊铃"
+
+msgid "亡语惊铃-a"
+msgstr "亡语惊铃-a"
+
+msgid "亡语惊铃-b"
+msgstr "亡语惊铃-b"
+
+msgid "交换"
+msgstr "交换"
+
+msgid "享受更多帮助"
+msgstr "享受更多帮助"
+
+msgid "人为财死邦布也是"
+msgstr "人为财死邦布也是"
+
+msgid "今日最大活跃度"
+msgstr "今日最大活跃度"
+
+msgid "从坍塌处离开"
+msgstr "从坍塌处离开"
+
+msgid "仓储区"
+msgstr "仓储区"
+
+msgid "仓库"
+msgstr "仓库"
+
+msgid "仓库-音擎仓库"
+msgstr "仓库-音擎仓库"
+
+msgid "仓库-驱动仓库"
+msgstr "仓库-驱动仓库"
+
+msgid "仓库-驱动仓库-驱动盘拆解"
+msgstr "仓库-驱动仓库-驱动盘拆解"
+
+msgid "付费道路"
+msgstr "付费道路"
+
+msgid "代理人技能"
+msgstr "代理人技能"
+
+msgid "代理人方案培养"
+msgstr "代理人方案培养"
+
+msgid "代理人晋升"
+msgstr "代理人晋升"
+
+msgid "代理人经验"
+msgstr "代理人经验"
+
+msgid "以太"
+msgstr "以太"
+
+msgid "以太反应装置"
+msgstr "以太反应装置"
+
+msgid "以太露滴"
+msgstr "以太露滴"
+
+msgid "以血还血"
+msgstr "以血还血"
+
+msgid "仪玄"
+msgstr "仪玄"
+
+msgid "企鹅布"
+msgstr "企鹅布"
+
+msgid "伊德海莉"
+msgstr "伊德海莉"
+
+msgid "伊芙琳"
+msgstr "伊芙琳"
+
+msgid "伏龙与战车"
+msgstr "伏龙与战车"
+
+msgid "伐木斧"
+msgstr "伐木斧"
+
+msgid "伐木机"
+msgstr "伐木机"
+
+msgid "休息是为了更好地工作"
+msgstr "休息是为了更好地工作"
+
+msgid "休闲区域"
+msgstr "休闲区域"
+
+msgid "优厚分红"
+msgstr "优厚分红"
+
+msgid "优厚分红·强化版"
+msgstr "优厚分红·强化版"
+
+msgid "伤害风险"
+msgstr "伤害风险"
+
+msgid "伴郎领结"
+msgstr "伴郎领结"
+
+msgid "低燃点涂装"
+msgstr "低燃点涂装"
+
+msgid "体系的力量"
+msgstr "体系的力量"
+
+msgid "余响跹环"
+msgstr "余响跹环"
+
+msgid "余响跹环-a"
+msgstr "余响跹环-a"
+
+msgid "余响跹环-b"
+msgstr "余响跹环-b"
+
+msgid "余音古筝"
+msgstr "余音古筝"
+
+msgid "作战"
+msgstr "作战"
+
+msgid "作战靴"
+msgstr "作战靴"
+
+msgid "你们想玩什么呢？"
+msgstr "你们想玩什么呢？"
+
+msgid "你先放下锯子"
+msgstr "你先放下锯子"
+
+msgid "使用"
+msgstr "使用"
+
+msgid "使用共犯的钥匙扣"
+msgstr "使用共犯的钥匙扣"
+
+msgid "使用抗侵蚀剂"
+msgstr "使用抗侵蚀剂"
+
+msgid "侵蚀扭蛋机"
+msgstr "侵蚀扭蛋机"
+
+msgid "侵蚀钱袋"
+msgstr "侵蚀钱袋"
+
+msgid "便携制冰机"
+msgstr "便携制冰机"
+
+msgid "便携医药箱"
+msgstr "便携医药箱"
+
+msgid "便携式雷管"
+msgstr "便携式雷管"
+
+msgid "保养佩刀"
+msgstr "保养佩刀"
+
+msgid "保存方案"
+msgstr "保存方案"
+
+msgid "保暖护腕"
+msgstr "保暖护腕"
+
+msgid "保湿面膜"
+msgstr "保湿面膜"
+
+msgid "修罗道"
+msgstr "修罗道"
+
+msgid "修罗道-a"
+msgstr "修罗道-a"
+
+msgid "修罗道-b"
+msgstr "修罗道-b"
+
+msgid "修者纪行"
+msgstr "修者纪行"
+
+msgid "俳句剑法"
+msgstr "俳句剑法"
+
+msgid "倒带"
+msgstr "倒带"
+
+msgid "借1688齿轮硬币"
+msgstr "借1688齿轮硬币"
+
+msgid "借1899齿轮硬币"
+msgstr "借1899齿轮硬币"
+
+msgid "借2488齿轮硬币"
+msgstr "借2488齿轮硬币"
+
+msgid "借2699齿轮硬币"
+msgstr "借2699齿轮硬币"
+
+msgid "借888齿轮硬币"
+msgstr "借888齿轮硬币"
+
+msgid "借999齿轮硬币"
+msgstr "借999齿轮硬币"
+
+msgid "倾听潮汐"
+msgstr "倾听潮汐"
+
+msgid "倾心筑梦"
+msgstr "倾心筑梦"
+
+msgid "倾心筑梦-a"
+msgstr "倾心筑梦-a"
+
+msgid "倾心筑梦-b"
+msgstr "倾心筑梦-b"
+
+msgid "假面研究者"
+msgstr "假面研究者"
+
+msgid "停止追踪"
+msgstr "停止追踪"
+
+msgid "停滞限时器"
+msgstr "停滞限时器"
+
+msgid "催化剂"
+msgstr "催化剂"
+
+msgid "催眠怀表"
+msgstr "催眠怀表"
+
+msgid "儿童餐盒"
+msgstr "儿童餐盒"
+
+msgid "充气游泳圈"
+msgstr "充气游泳圈"
+
+msgid "充气背甲"
+msgstr "充气背甲"
+
+msgid "充气锤"
+msgstr "充气锤"
+
+msgid "充盈电鸣"
+msgstr "充盈电鸣"
+
+msgid "先不劳烦青衣了"
+msgstr "先不劳烦青衣了"
+
+msgid "先礼后兵"
+msgstr "先礼后兵"
+
+msgid "先进底盘"
+msgstr "先进底盘"
+
+msgid "光映广场"
+msgstr "光映广场"
+
+msgid "光映站"
+msgstr "光映站"
+
+msgid "兑换"
+msgstr "兑换"
+
+msgid "兑换码"
+msgstr "兑换码"
+
+msgid "兔兔不倒翁"
+msgstr "兔兔不倒翁"
+
+msgid "入口通道"
+msgstr "入口通道"
+
+msgid "全息诱饵"
+msgstr "全息诱饵"
+
+msgid "全自动医疗仓"
+msgstr "全自动医疗仓"
+
+msgid "全选已弃置"
+msgstr "全选已弃置"
+
+msgid "全部催化"
+msgstr "全部催化"
+
+msgid "全部还款"
+msgstr "全部还款"
+
+msgid "全部领取"
+msgstr "全部领取"
+
+msgid "公平交易"
+msgstr "公平交易"
+
+msgid "六分街"
+msgstr "六分街"
+
+msgid "六分街站"
+msgstr "六分街站"
+
+msgid "共鸣布"
+msgstr "共鸣布"
+
+msgid "共鸣测试"
+msgstr "共鸣测试"
+
+msgid "关窍显绽之印"
+msgstr "关窍显绽之印"
+
+msgid "典藏版卡包"
+msgstr "典藏版卡包"
+
+msgid "养气香囊"
+msgstr "养气香囊"
+
+msgid "再多要一些"
+msgstr "再多要一些"
+
+msgid "再来一次"
+msgstr "再来一次"
+
+msgid "冒风险才有收益"
+msgstr "冒风险才有收益"
+
+msgid "军用水壶"
+msgstr "军用水壶"
+
+msgid "冥宁芙·双子"
+msgstr "冥宁芙·双子"
+
+msgid "冰冷逐客令"
+msgstr "冰冷逐客令"
+
+msgid "冰屑枪"
+msgstr "冰屑枪"
+
+msgid "冰属性"
+msgstr "冰属性"
+
+msgid "冰柱发射器"
+msgstr "冰柱发射器"
+
+msgid "冰渊巡猎"
+msgstr "冰渊巡猎"
+
+msgid "冰渊巡猎-a"
+msgstr "冰渊巡猎-a"
+
+msgid "冰渊巡猎-b"
+msgstr "冰渊巡猎-b"
+
+msgid "冰温瓶"
+msgstr "冰温瓶"
+
+msgid "冰球格"
+msgstr "冰球格"
+
+msgid "冰结测试"
+msgstr "冰结测试"
+
+msgid "冰袋"
+msgstr "冰袋"
+
+msgid "冰触手套"
+msgstr "冰触手套"
+
+msgid "冲击电钻"
+msgstr "冲击电钻"
+
+msgid "冲击钻"
+msgstr "冲击钻"
+
+msgid "冲刺隧道"
+msgstr "冲刺隧道"
+
+msgid "冲力反馈装置"
+msgstr "冲力反馈装置"
+
+msgid "决斗"
+msgstr "决斗"
+
+msgid "决斗礼仪"
+msgstr "决斗礼仪"
+
+msgid "决斗礼仪-a"
+msgstr "决斗礼仪-a"
+
+msgid "决斗礼仪-b"
+msgstr "决斗礼仪-b"
+
+msgid "决斗邀请函"
+msgstr "决斗邀请函"
+
+msgid "冷藏箱"
+msgstr "冷藏箱"
+
+msgid "冻炎不灭"
+msgstr "冻炎不灭"
+
+msgid "冻结"
+msgstr "冻结"
+
+msgid "冻霜刀刃"
+msgstr "冻霜刀刃"
+
+msgid "冽光傍身"
+msgstr "冽光傍身"
+
+msgid "冽光傍身-a"
+msgstr "冽光傍身-a"
+
+msgid "冽光傍身-b"
+msgstr "冽光傍身-b"
+
+msgid "净化侵蚀"
+msgstr "净化侵蚀"
+
+msgid "凌空月华"
+msgstr "凌空月华"
+
+msgid "减缓侵蚀"
+msgstr "减缓侵蚀"
+
+msgid "凛霜彻骨"
+msgstr "凛霜彻骨"
+
+msgid "凛霜彻骨-a"
+msgstr "凛霜彻骨-a"
+
+msgid "凛霜彻骨-b"
+msgstr "凛霜彻骨-b"
+
+msgid "凯撒！不好了！有人来砸卡吕冬之子的场"
+msgstr "凯撒！不好了！有人来砸卡吕冬之子的场"
+
+msgid "凶险轴承"
+msgstr "凶险轴承"
+
+msgid "出刃刀"
+msgstr "出刃刀"
+
+msgid "出战"
+msgstr "出战"
+
+msgid "击破"
+msgstr "击破"
+
+msgid "击破战术交流"
+msgstr "击破战术交流"
+
+msgid "击破振膜试验"
+msgstr "击破振膜试验"
+
+msgid "击破演练"
+msgstr "击破演练"
+
+msgid "分析"
+msgstr "分析"
+
+msgid "切，你很懂邦布吗？"
+msgstr "切，你很懂邦布吗？"
+
+msgid "刚性测试"
+msgstr "刚性测试"
+
+msgid "初生死路屠夫"
+msgstr "初生死路屠夫"
+
+msgid "刮刮卡"
+msgstr "刮刮卡"
+
+msgid "制作为治疗喷雾"
+msgstr "制作为治疗喷雾"
+
+msgid "制冰机"
+msgstr "制冰机"
+
+msgid "制造坊"
+msgstr "制造坊"
+
+msgid "刷新"
+msgstr "刷新"
+
+msgid "前人藏宝，后人生财"
+msgstr "前人藏宝，后人生财"
+
+msgid "前哨区域"
+msgstr "前哨区域"
+
+msgid "前哨档案"
+msgstr "前哨档案"
+
+msgid "前往"
+msgstr "前往"
+
+msgid "前往挑战"
+msgstr "前往挑战"
+
+msgid "前次行动最佳记录"
+msgstr "前次行动最佳记录"
+
+msgid "剑引青霜"
+msgstr "剑引青霜"
+
+msgid "剑引青霜-a"
+msgstr "剑引青霜-a"
+
+msgid "剑引青霜-b"
+msgstr "剑引青霜-b"
+
+msgid "剑映孤心"
+msgstr "剑映孤心"
+
+msgid "剧变节点"
+msgstr "剧变节点"
+
+msgid "剧变节点奖励领取"
+msgstr "剧变节点奖励领取"
+
+msgid "剩余奖励次数"
+msgstr "剩余奖励次数"
+
+msgid "剪子"
+msgstr "剪子"
+
+msgid "加工为回复药剂"
+msgstr "加工为回复药剂"
+
+msgid "加工为战斗物资"
+msgstr "加工为战斗物资"
+
+msgid "加工为放松神经的物品"
+msgstr "加工为放松神经的物品"
+
+msgid "加特林机枪"
+msgstr "加特林机枪"
+
+msgid "动态传感器"
+msgstr "动态传感器"
+
+msgid "动态校准装置"
+msgstr "动态校准装置"
+
+msgid "动感电击枪"
+msgstr "动感电击枪"
+
+msgid "劳逸结合"
+msgstr "劳逸结合"
+
+msgid "勇者披风"
+msgstr "勇者披风"
+
+msgid "包扎一下伤口吧？疼不疼？"
+msgstr "包扎一下伤口吧？疼不疼？"
+
+msgid "化合刺激剂"
+msgstr "化合刺激剂"
+
+msgid "匣珥瞬光"
+msgstr "匣珥瞬光"
+
+msgid "匣珥瞬光-a"
+msgstr "匣珥瞬光-a"
+
+msgid "匣珥瞬光-b"
+msgstr "匣珥瞬光-b"
+
+msgid "区域巡防"
+msgstr "区域巡防"
+
+msgid "医疗条款"
+msgstr "医疗条款"
+
+msgid "医疗资金"
+msgstr "医疗资金"
+
+msgid "十七项检查"
+msgstr "十七项检查"
+
+msgid "升温测试"
+msgstr "升温测试"
+
+msgid "升级可购买物资礼包"
+msgstr "升级可购买物资礼包"
+
+msgid "升级武备"
+msgstr "升级武备"
+
+msgid "半指手套"
+msgstr "半指手套"
+
+msgid "华丽手杖"
+msgstr "华丽手杖"
+
+msgid "协助"
+msgstr "协助"
+
+msgid "卡式炉"
+msgstr "卡式炉"
+
+msgid "卡牌"
+msgstr "卡牌"
+
+msgid "卢西娅"
+msgstr "卢西娅"
+
+msgid "卫非地"
+msgstr "卫非地"
+
+msgid "危局强袭战"
+msgstr "危局强袭战"
+
+msgid "厄匹斯港"
+msgstr "厄匹斯港"
+
+msgid "厄运破伤风"
+msgstr "厄运破伤风"
+
+msgid "压缩饼干盒红豆包"
+msgstr "压缩饼干盒红豆包"
+
+msgid "参汤黑咖"
+msgstr "参汤黑咖"
+
+msgid "双倍幸运兔耳"
+msgstr "双倍幸运兔耳"
+
+msgid "双节棍"
+msgstr "双节棍"
+
+msgid "双面注射器"
+msgstr "双面注射器"
+
+msgid "双面荆甲"
+msgstr "双面荆甲"
+
+msgid "反将匪帮一军"
+msgstr "反将匪帮一军"
+
+msgid "发声铃"
+msgstr "发声铃"
+
+msgid "发起偷袭"
+msgstr "发起偷袭"
+
+msgid "取消"
+msgstr "取消"
+
+msgid "变焦镜头"
+msgstr "变焦镜头"
+
+msgid "口舌与刀兵"
+msgstr "口舌与刀兵"
+
+msgid "古怪装置"
+msgstr "古怪装置"
+
+msgid "古旧怀表"
+msgstr "古旧怀表"
+
+msgid "叫醒他"
+msgstr "叫醒他"
+
+msgid "叫醒嗷呜"
+msgstr "叫醒嗷呜"
+
+msgid "可再次触发事件"
+msgstr "可再次触发事件"
+
+msgid "可爱冰垫"
+msgstr "可爱冰垫"
+
+msgid "可琳"
+msgstr "可琳"
+
+msgid "叶瞬光"
+msgstr "叶瞬光"
+
+msgid "合金指虎"
+msgstr "合金指虎"
+
+msgid "同伴"
+msgstr "同伴"
+
+msgid "同意"
+msgstr "同意"
+
+msgid "同意秘医抽取充足血液"
+msgstr "同意秘医抽取充足血液"
+
+msgid "同意秘医抽取微量血液"
+msgstr "同意秘医抽取微量血液"
+
+msgid "名刀图册"
+msgstr "名刀图册"
+
+msgid "后勤商店"
+msgstr "后勤商店"
+
+msgid "向敌人撒火吧"
+msgstr "向敌人撒火吧"
+
+msgid "吓我一大跳！"
+msgstr "吓我一大跳！"
+
+msgid "听从安比的建议，休息一会儿"
+msgstr "听从安比的建议，休息一会儿"
+
+msgid "启动医疗仓"
+msgstr "启动医疗仓"
+
+msgid "呃··可以不要风险么？"
+msgstr "呃··可以不要风险么？"
+
+msgid "告知凯撒残酷的事实"
+msgstr "告知凯撒残酷的事实"
+
+msgid "告知实情"
+msgstr "告知实情"
+
+msgid "周期"
+msgstr "周期"
+
+msgid "呼叫增援"
+msgstr "呼叫增援"
+
+msgid "呼叫帮手"
+msgstr "呼叫帮手"
+
+msgid "呼叫邦布"
+msgstr "呼叫邦布"
+
+msgid "呼啸沙龙 拂晓行纪"
+msgstr "呼啸沙龙 拂晓行纪"
+
+msgid "命破"
+msgstr "命破"
+
+msgid "命破共鸣试验"
+msgstr "命破共鸣试验"
+
+msgid "命破战术交流"
+msgstr "命破战术交流"
+
+msgid "命破演练"
+msgstr "命破演练"
+
+msgid "和声回响"
+msgstr "和声回响"
+
+msgid "咖啡店"
+msgstr "咖啡店"
+
+msgid "哨站区域"
+msgstr "哨站区域"
+
+msgid "售卖铺"
+msgstr "售卖铺"
+
+msgid "啄木鸟电音 灵魂摇滚"
+msgstr "啄木鸟电音 灵魂摇滚"
+
+msgid "商业街"
+msgstr "商业街"
+
+msgid "喵吉长官"
+msgstr "喵吉长官"
+
+msgid "喷水枪"
+msgstr "喷水枪"
+
+msgid "嗷呜"
+msgstr "嗷呜"
+
+msgid "嗷呜睡得很香甜要不要惊动它呢"
+msgstr "嗷呜睡得很香甜要不要惊动它呢"
+
+msgid "嗷呜被你叫醒了"
+msgstr "嗷呜被你叫醒了"
+
+msgid "噪点水吧"
+msgstr "噪点水吧"
+
+msgid "回声室"
+msgstr "回声室"
+
+msgid "回复生命值"
+msgstr "回复生命值"
+
+msgid "回收"
+msgstr "回收"
+
+msgid "回答正确"
+msgstr "回答正确"
+
+msgid "回答错误"
+msgstr "回答错误"
+
+msgid "因缘再会"
+msgstr "因缘再会"
+
+msgid "因缘际会"
+msgstr "因缘际会"
+
+msgid "园艺剪"
+msgstr "园艺剪"
+
+msgid "围猎时间"
+msgstr "围猎时间"
+
+msgid "围猎时间-a"
+msgstr "围猎时间-a"
+
+msgid "围猎时间-b"
+msgstr "围猎时间-b"
+
+msgid "固体酒精"
+msgstr "固体酒精"
+
+msgid "图例详情"
+msgstr "图例详情"
+
+msgid "在列车中歇一歇"
+msgstr "在列车中歇一歇"
+
+msgid "在我的BGM里"
+msgstr "在我的BGM里"
+
+msgid "基地内部"
+msgstr "基地内部"
+
+msgid "基地外围"
+msgstr "基地外围"
+
+msgid "基塔布鲁"
+msgstr "基塔布鲁"
+
+msgid "基础材料"
+msgstr "基础材料"
+
+msgid "塞牙罐头"
+msgstr "塞牙罐头"
+
+msgid "增幅手环"
+msgstr "增幅手环"
+
+msgid "处决指令"
+msgstr "处决指令"
+
+msgid "备用弹夹"
+msgstr "备用弹夹"
+
+msgid "备用护盾发生器"
+msgstr "备用护盾发生器"
+
+msgid "外环人的优质睡眠"
+msgstr "外环人的优质睡眠"
+
+msgid "外环地带"
+msgstr "外环地带"
+
+msgid "外骨骼臂甲"
+msgstr "外骨骼臂甲"
+
+msgid "多佩冈亚·简"
+msgstr "多佩冈亚·简"
+
+msgid "多功能军刀"
+msgstr "多功能军刀"
+
+msgid "多彩手电"
+msgstr "多彩手电"
+
+msgid "夜籁盈生"
+msgstr "夜籁盈生"
+
+msgid "夜籁盈生-a"
+msgstr "夜籁盈生-a"
+
+msgid "夜籁盈生-b"
+msgstr "夜籁盈生-b"
+
+msgid "大世界"
+msgstr "大世界"
+
+msgid "大世界-普通"
+msgstr "大世界-普通"
+
+msgid "大垄断家"
+msgstr "大垄断家"
+
+msgid "大小姐冲锋"
+msgstr "大小姐冲锋"
+
+msgid "大楼东侧"
+msgstr "大楼东侧"
+
+msgid "大楼西侧"
+msgstr "大楼西侧"
+
+msgid "大袋食盐"
+msgstr "大袋食盐"
+
+msgid "大量催化"
+msgstr "大量催化"
+
+msgid "大量投币"
+msgstr "大量投币"
+
+msgid "大额交易"
+msgstr "大额交易"
+
+msgid "大魔头法厄同"
+msgstr "大魔头法厄同"
+
+msgid "天琴座"
+msgstr "天琴座"
+
+msgid "天衣无缝"
+msgstr "天衣无缝"
+
+msgid "天降馅饼"
+msgstr "天降馅饼"
+
+msgid "失去1 枚B级鸣徽，获得1枚A级鸣徽"
+msgstr "失去1 枚B级鸣徽，获得1枚A级鸣徽"
+
+msgid "失去1枚A级鸣徽，获得1枚S级鸣徽"
+msgstr "失去1枚A级鸣徽，获得1枚S级鸣徽"
+
+msgid "失控焰影"
+msgstr "失控焰影"
+
+msgid "失控焰影-a"
+msgstr "失控焰影-a"
+
+msgid "失控焰影-b"
+msgstr "失控焰影-b"
+
+msgid "失眠女仆"
+msgstr "失眠女仆"
+
+msgid "失落的机动要塞"
+msgstr "失落的机动要塞"
+
+msgid "失衡猎杀之印"
+msgstr "失衡猎杀之印"
+
+msgid "奇怪的侦探"
+msgstr "奇怪的侦探"
+
+msgid "奇怪的学生"
+msgstr "奇怪的学生"
+
+msgid "奇货"
+msgstr "奇货"
+
+msgid "奇迹星辉"
+msgstr "奇迹星辉"
+
+msgid "契合"
+msgstr "契合"
+
+msgid "奖励"
+msgstr "奖励"
+
+msgid "奖励预览"
+msgstr "奖励预览"
+
+msgid "奢华火机"
+msgstr "奢华火机"
+
+msgid "女仆小碎步"
+msgstr "女仆小碎步"
+
+msgid "奶牛大尉"
+msgstr "奶牛大尉"
+
+msgid "好吧我带你去个没人的安全区域"
+msgstr "好吧我带你去个没人的安全区域"
+
+msgid "好吧那休息一会儿"
+msgstr "好吧那休息一会儿"
+
+msgid "好吧，「驱鼠绝招」启动！"
+msgstr "好吧，「驱鼠绝招」启动！"
+
+msgid "好大威风"
+msgstr "好大威风"
+
+msgid "好物铺"
+msgstr "好物铺"
+
+msgid "如影相随 法厄同之歌"
+msgstr "如影相随 法厄同之歌"
+
+msgid "如鱼得水"
+msgstr "如鱼得水"
+
+msgid "妮可"
+msgstr "妮可"
+
+msgid "威猛拳拳"
+msgstr "威猛拳拳"
+
+msgid "存入齿轮硬币"
+msgstr "存入齿轮硬币"
+
+msgid "存款"
+msgstr "存款"
+
+msgid "守花照寂"
+msgstr "守花照寂"
+
+msgid "安东"
+msgstr "安东"
+
+msgid "安全气囊"
+msgstr "安全气囊"
+
+msgid "安比"
+msgstr "安比"
+
+msgid "完全看不出来呢"
+msgstr "完全看不出来呢"
+
+msgid "完成"
+msgstr "完成"
+
+msgid "完美救场"
+msgstr "完美救场"
+
+msgid "定位卡-力战"
+msgstr "定位卡-力战"
+
+msgid "定位卡-奇遇"
+msgstr "定位卡-奇遇"
+
+msgid "定位卡-恶咒"
+msgstr "定位卡-恶咒"
+
+msgid "定位卡-捷径"
+msgstr "定位卡-捷径"
+
+msgid "定位卡-理财"
+msgstr "定位卡-理财"
+
+msgid "定位卡-破雾"
+msgstr "定位卡-破雾"
+
+msgid "定位卡-索引"
+msgstr "定位卡-索引"
+
+msgid "定期采办"
+msgstr "定期采办"
+
+msgid "宝贝丢了"
+msgstr "宝贝丢了"
+
+msgid "实战模拟室"
+msgstr "实战模拟室"
+
+msgid "实验「副」产物"
+msgstr "实验「副」产物"
+
+msgid "审判时刻"
+msgstr "审判时刻"
+
+msgid "密开"
+msgstr "密开"
+
+msgid "密齿锉刀"
+msgstr "密齿锉刀"
+
+msgid "对对不起"
+msgstr "对对不起"
+
+msgid "对敌型起床气"
+msgstr "对敌型起床气"
+
+msgid "对空六课办公室"
+msgstr "对空六课办公室"
+
+msgid "对空部特遣队"
+msgstr "对空部特遣队"
+
+msgid "寻宝布"
+msgstr "寻宝布"
+
+msgid "寻找幸存者"
+msgstr "寻找幸存者"
+
+msgid "寻血厉齿"
+msgstr "寻血厉齿"
+
+msgid "导游旗"
+msgstr "导游旗"
+
+msgid "导电线圈"
+msgstr "导电线圈"
+
+msgid "导航数据组"
+msgstr "导航数据组"
+
+msgid "射吸式焊炬"
+msgstr "射吸式焊炬"
+
+msgid "将以太露滴收集储存"
+msgstr "将以太露滴收集储存"
+
+msgid "少女的阳伞"
+msgstr "少女的阳伞"
+
+msgid "少量催化"
+msgstr "少量催化"
+
+msgid "少量齿轮硬币"
+msgstr "少量齿轮硬币"
+
+msgid "尖头铁锹"
+msgstr "尖头铁锹"
+
+msgid "尖峰毒獠"
+msgstr "尖峰毒獠"
+
+msgid "尖笑"
+msgstr "尖笑"
+
+msgid "就修一下大门吧"
+msgstr "就修一下大门吧"
+
+msgid "山君破煞"
+msgstr "山君破煞"
+
+msgid "山君破煞-a"
+msgstr "山君破煞-a"
+
+msgid "山君破煞-b"
+msgstr "山君破煞-b"
+
+msgid "岚霜扑朔"
+msgstr "岚霜扑朔"
+
+msgid "岚霜扑朔-a"
+msgstr "岚霜扑朔-a"
+
+msgid "岚霜扑朔-b"
+msgstr "岚霜扑朔-b"
+
+msgid "巅峰猎手"
+msgstr "巅峰猎手"
+
+msgid "工业级干劲"
+msgstr "工业级干劲"
+
+msgid "工业级自律"
+msgstr "工业级自律"
+
+msgid "左轮布"
+msgstr "左轮布"
+
+msgid "巨厦遗骸"
+msgstr "巨厦遗骸"
+
+msgid "巨厦遗骸-内部"
+msgstr "巨厦遗骸-内部"
+
+msgid "巨厦遗骸-核心"
+msgstr "巨厦遗骸-核心"
+
+msgid "巨厦遗骸-腹地"
+msgstr "巨厦遗骸-腹地"
+
+msgid "已达成"
+msgstr "已达成"
+
+msgid "巴特勒"
+msgstr "巴特勒"
+
+msgid "市民更需要你"
+msgstr "市民更需要你"
+
+msgid "布"
+msgstr "布"
+
+msgid "希望的力量"
+msgstr "希望的力量"
+
+msgid "常规"
+msgstr "常规"
+
+msgid "干票大的"
+msgstr "干票大的"
+
+msgid "干纸鹤"
+msgstr "干纸鹤"
+
+msgid "幽魄凝心"
+msgstr "幽魄凝心"
+
+msgid "幽魄凝心-a"
+msgstr "幽魄凝心-a"
+
+msgid "幽魄凝心-b"
+msgstr "幽魄凝心-b"
+
+msgid "广场步道"
+msgstr "广场步道"
+
+msgid "庆典锣"
+msgstr "庆典锣"
+
+msgid "应急强化装置"
+msgstr "应急强化装置"
+
+msgid "应急手电"
+msgstr "应急手电"
+
+msgid "应急挡板"
+msgstr "应急挡板"
+
+msgid "废墟上的花"
+msgstr "废墟上的花"
+
+msgid "废旧増幅器"
+msgstr "废旧増幅器"
+
+msgid "废旧鱼叉枪"
+msgstr "废旧鱼叉枪"
+
+msgid "度假村接待处"
+msgstr "度假村接待处"
+
+msgid "开启丽都城募"
+msgstr "开启丽都城募"
+
+msgid "开始"
+msgstr "开始"
+
+msgid "开始吧安东"
+msgstr "开始吧安东"
+
+msgid "开始挑战"
+msgstr "开始挑战"
+
+msgid "开始游戏"
+msgstr "开始游戏"
+
+msgid "开始营业"
+msgstr "开始营业"
+
+msgid "异化检疫门"
+msgstr "异化检疫门"
+
+msgid "异常"
+msgstr "异常"
+
+msgid "异常·击破"
+msgstr "异常·击破"
+
+msgid "异常封掩之印"
+msgstr "异常封掩之印"
+
+msgid "异常战术交流"
+msgstr "异常战术交流"
+
+msgid "异常演练"
+msgstr "异常演练"
+
+msgid "异常磁体试验"
+msgstr "异常磁体试验"
+
+msgid "异常突破之印"
+msgstr "异常突破之印"
+
+msgid "式舆防卫战"
+msgstr "式舆防卫战"
+
+msgid "引燃"
+msgstr "引燃"
+
+msgid "引路明灯"
+msgstr "引路明灯"
+
+msgid "引雷针"
+msgstr "引雷针"
+
+msgid "张驰有度，收放自如"
+msgstr "张驰有度，收放自如"
+
+msgid "弹性护膝"
+msgstr "弹性护膝"
+
+msgid "强力恢复"
+msgstr "强力恢复"
+
+msgid "强攻"
+msgstr "强攻"
+
+msgid "强攻战术交流"
+msgstr "强攻战术交流"
+
+msgid "强攻极片试验"
+msgstr "强攻极片试验"
+
+msgid "强攻演练"
+msgstr "强攻演练"
+
+msgid "强效杀虫剂"
+msgstr "强效杀虫剂"
+
+msgid "强效透析仪"
+msgstr "强效透析仪"
+
+msgid "强行拜访"
+msgstr "强行拜访"
+
+msgid "强行闯入通道"
+msgstr "强行闯入通道"
+
+msgid "强袭"
+msgstr "强袭"
+
+msgid "当期剩余奖励次数"
+msgstr "当期剩余奖励次数"
+
+msgid "录像店"
+msgstr "录像店"
+
+msgid "录像店营业点"
+msgstr "录像店营业点"
+
+msgid "彩弹环节"
+msgstr "彩弹环节"
+
+msgid "彩弹环节-a"
+msgstr "彩弹环节-a"
+
+msgid "彩弹环节-b"
+msgstr "彩弹环节-b"
+
+msgid "影像档案架"
+msgstr "影像档案架"
+
+msgid "彷徨猎手"
+msgstr "彷徨猎手"
+
+msgid "往日手感"
+msgstr "往日手感"
+
+msgid "律动节能器"
+msgstr "律动节能器"
+
+msgid "德丰大押"
+msgstr "德丰大押"
+
+msgid "心灵充电"
+msgstr "心灵充电"
+
+msgid "心灵复兴之印"
+msgstr "心灵复兴之印"
+
+msgid "心间舞雀"
+msgstr "心间舞雀"
+
+msgid "忍了买吧"
+msgstr "忍了买吧"
+
+msgid "快乐转盘"
+msgstr "快乐转盘"
+
+msgid "快捷使用"
+msgstr "快捷使用"
+
+msgid "快捷导航"
+msgstr "快捷导航"
+
+msgid "快捷手册-作战"
+msgstr "快捷手册-作战"
+
+msgid "快捷手册-战术"
+msgstr "快捷手册-战术"
+
+msgid "快捷手册-日常"
+msgstr "快捷手册-日常"
+
+msgid "快捷手册-目标"
+msgstr "快捷手册-目标"
+
+msgid "快捷手册-训练"
+msgstr "快捷手册-训练"
+
+msgid "快速选择"
+msgstr "快速选择"
+
+msgid "怀斯塔学会的前线补给据点"
+msgstr "怀斯塔学会的前线补给据点"
+
+msgid "怀斯塔学会的援助"
+msgstr "怀斯塔学会的援助"
+
+msgid "怀斯塔学会研究站"
+msgstr "怀斯塔学会研究站"
+
+msgid "怎么可能还有！不就你俩吗！"
+msgstr "怎么可能还有！不就你俩吗！"
+
+msgid "怎么能让你加班呢"
+msgstr "怎么能让你加班呢"
+
+msgid "怒火报价"
+msgstr "怒火报价"
+
+msgid "怒焰喷射器"
+msgstr "怒焰喷射器"
+
+msgid "急冷冻喷雾"
+msgstr "急冷冻喷雾"
+
+msgid "怪兽与怪客"
+msgstr "怪兽与怪客"
+
+msgid "怪兽二重奏"
+msgstr "怪兽二重奏"
+
+msgid "怪盗的魔法"
+msgstr "怪盗的魔法"
+
+msgid "总之先烧成灰"
+msgstr "总之先烧成灰"
+
+msgid "恐吓贩卖机"
+msgstr "恐吓贩卖机"
+
+msgid "恐慌雷管"
+msgstr "恐慌雷管"
+
+msgid "恢复电量"
+msgstr "恢复电量"
+
+msgid "恢复身体"
+msgstr "恢复身体"
+
+msgid "恭敬不如从命"
+msgstr "恭敬不如从命"
+
+msgid "恶名·杜拉罕"
+msgstr "恶名·杜拉罕"
+
+msgid "恶名·装甲哈提"
+msgstr "恶名·装甲哈提"
+
+msgid "恶名狩猎"
+msgstr "恶名狩猎"
+
+msgid "恶害追打之印"
+msgstr "恶害追打之印"
+
+msgid "恶拳与凶枪"
+msgstr "恶拳与凶枪"
+
+msgid "恶魔布"
+msgstr "恶魔布"
+
+msgid "悬赏委托"
+msgstr "悬赏委托"
+
+msgid "惊蟄月华"
+msgstr "惊蟄月华"
+
+msgid "惊蟄月华-a"
+msgstr "惊蟄月华-a"
+
+msgid "惊蟄月华-b"
+msgstr "惊蟄月华-b"
+
+msgid "想要催化剂"
+msgstr "想要催化剂"
+
+msgid "想要复制齿轮硬币"
+msgstr "想要复制齿轮硬币"
+
+msgid "想要点武装物资"
+msgstr "想要点武装物资"
+
+msgid "意外之伤"
+msgstr "意外之伤"
+
+msgid "感应扑克"
+msgstr "感应扑克"
+
+msgid "感电"
+msgstr "感电"
+
+msgid "感谢安比"
+msgstr "感谢安比"
+
+msgid "成长任务"
+msgstr "成长任务"
+
+msgid "成长培养基"
+msgstr "成长培养基"
+
+msgid "我一定要珍惜地使用"
+msgstr "我一定要珍惜地使用"
+
+msgid "我不喜欢合作"
+msgstr "我不喜欢合作"
+
+msgid "我也来帮忙分担吧！"
+msgstr "我也来帮忙分担吧！"
+
+msgid "我只能还齿轮硬币"
+msgstr "我只能还齿轮硬币"
+
+msgid "我很期待"
+msgstr "我很期待"
+
+msgid "我我记住了马马上会去喝的"
+msgstr "我我记住了马马上会去喝的"
+
+msgid "我是法厄同，送我！"
+msgstr "我是法厄同，送我！"
+
+msgid "我最会保守秘密了！"
+msgstr "我最会保守秘密了！"
+
+msgid "我相信你格莉丝"
+msgstr "我相信你格莉丝"
+
+msgid "我要购物"
+msgstr "我要购物"
+
+msgid "我陪你去"
+msgstr "我陪你去"
+
+msgid "我陪你找找吧"
+msgstr "我陪你找找吧"
+
+msgid "战况"
+msgstr "战况"
+
+msgid "战斗物资"
+msgstr "战斗物资"
+
+msgid "战斗维生包"
+msgstr "战斗维生包"
+
+msgid "战斗陀螺"
+msgstr "战斗陀螺"
+
+msgid "战术"
+msgstr "战术"
+
+msgid "战术分析仪"
+msgstr "战术分析仪"
+
+msgid "战术口罩"
+msgstr "战术口罩"
+
+msgid "战术目镜"
+msgstr "战术目镜"
+
+msgid "战术背包"
+msgstr "战术背包"
+
+msgid "战线肃清"
+msgstr "战线肃清"
+
+msgid "户外蓄电池"
+msgstr "户外蓄电池"
+
+msgid "房屋残骸"
+msgstr "房屋残骸"
+
+msgid "房间"
+msgstr "房间"
+
+msgid "手动发电器"
+msgstr "手动发电器"
+
+msgid "手摇刨冰机"
+msgstr "手摇刨冰机"
+
+msgid "手摇发电机"
+msgstr "手摇发电机"
+
+msgid "扑击布"
+msgstr "扑击布"
+
+msgid "打开哦1】"
+msgstr "打开哦1】"
+
+msgid "打开阀门"
+msgstr "打开阀门"
+
+msgid "把次数兑换为补给品"
+msgstr "把次数兑换为补给品"
+
+msgid "抑制手环"
+msgstr "抑制手环"
+
+msgid "投机客"
+msgstr "投机客"
+
+msgid "投机客的提醒"
+msgstr "投机客的提醒"
+
+msgid "折枝剑歌 静听嘉音"
+msgstr "折枝剑歌 静听嘉音"
+
+msgid "护盾"
+msgstr "护盾"
+
+msgid "报刊亭"
+msgstr "报刊亭"
+
+msgid "抱歉下次一定"
+msgstr "抱歉下次一定"
+
+msgid "拂晓生花 月光骑士颂"
+msgstr "拂晓生花 月光骑士颂"
+
+msgid "拆开贩卖机一探究竞"
+msgstr "拆开贩卖机一探究竞"
+
+msgid "拆弹器"
+msgstr "拆弹器"
+
+msgid "拆解"
+msgstr "拆解"
+
+msgid "拉一下"
+msgstr "拉一下"
+
+msgid "拉四下"
+msgstr "拉四下"
+
+msgid "拉面店"
+msgstr "拉面店"
+
+msgid "拒绝他的好意"
+msgstr "拒绝他的好意"
+
+msgid "拒绝邀请"
+msgstr "拒绝邀请"
+
+msgid "拔钉钳"
+msgstr "拔钉钳"
+
+msgid "招呼小队成员休息"
+msgstr "招呼小队成员休息"
+
+msgid "招财布"
+msgstr "招财布"
+
+msgid "招财猫"
+msgstr "招财猫"
+
+msgid "拜托1号队员"
+msgstr "拜托1号队员"
+
+msgid "拜托2号队员"
+msgstr "拜托2号队员"
+
+msgid "拜托3号队员"
+msgstr "拜托3号队员"
+
+msgid "拜托你了可琳"
+msgstr "拜托你了可琳"
+
+msgid "拜托你了本"
+msgstr "拜托你了本"
+
+msgid "拟真鏖战试炼"
+msgstr "拟真鏖战试炼"
+
+msgid "拳法：综合果味"
+msgstr "拳法：综合果味"
+
+msgid "拿大袋子"
+msgstr "拿大袋子"
+
+msgid "拿小袋子"
+msgstr "拿小袋子"
+
+msgid "拿点垃圾物资"
+msgstr "拿点垃圾物资"
+
+msgid "拿走一大筐炸弹"
+msgstr "拿走一大筐炸弹"
+
+msgid "指南针"
+msgstr "指南针"
+
+msgid "按自己的步调度过这一天"
+msgstr "按自己的步调度过这一天"
+
+msgid "挑战奖励"
+msgstr "挑战奖励"
+
+msgid "挑战等级"
+msgstr "挑战等级"
+
+msgid "挑战结果"
+msgstr "挑战结果"
+
+msgid "捕捉网发射器"
+msgstr "捕捉网发射器"
+
+msgid "捕猎收获"
+msgstr "捕猎收获"
+
+msgid "捕猎游戏高分段位"
+msgstr "捕猎游戏高分段位"
+
+msgid "换下"
+msgstr "换下"
+
+msgid "换人"
+msgstr "换人"
+
+msgid "掠血夺心之印"
+msgstr "掠血夺心之印"
+
+msgid "探查物资"
+msgstr "探查物资"
+
+msgid "探查路线"
+msgstr "探查路线"
+
+msgid "接受他的好意"
+msgstr "接受他的好意"
+
+msgid "接受压力债务"
+msgstr "接受压力债务"
+
+msgid "接受压力实验"
+msgstr "接受压力实验"
+
+msgid "接受学会的好意"
+msgstr "接受学会的好意"
+
+msgid "接受有代价的馈赠"
+msgstr "接受有代价的馈赠"
+
+msgid "接受检疫扫描"
+msgstr "接受检疫扫描"
+
+msgid "接受补给包"
+msgstr "接受补给包"
+
+msgid "接受邀请"
+msgstr "接受邀请"
+
+msgid "推荐上架"
+msgstr "推荐上架"
+
+msgid "提供充足的血液样本"
+msgstr "提供充足的血液样本"
+
+msgid "提供少量的血液样本"
+msgstr "提供少量的血液样本"
+
+msgid "提醒喝水小助手"
+msgstr "提醒喝水小助手"
+
+msgid "插头布"
+msgstr "插头布"
+
+msgid "搜刮此处齿轮硬币"
+msgstr "搜刮此处齿轮硬币"
+
+msgid "搜集浓缩医疗"
+msgstr "搜集浓缩医疗"
+
+msgid "搞怪闹钟"
+msgstr "搞怪闹钟"
+
+msgid "携带"
+msgstr "携带"
+
+msgid "携游"
+msgstr "携游"
+
+msgid "摇摆爵士 混沌重金属"
+msgstr "摇摆爵士 混沌重金属"
+
+msgid "摧毁面前的危楼"
+msgstr "摧毁面前的危楼"
+
+msgid "撤退"
+msgstr "撤退"
+
+msgid "支付500齿轮硬币"
+msgstr "支付500齿轮硬币"
+
+msgid "支援"
+msgstr "支援"
+
+msgid "支援分频试验"
+msgstr "支援分频试验"
+
+msgid "支援战术交流"
+msgstr "支援战术交流"
+
+msgid "支援演练"
+msgstr "支援演练"
+
+msgid "改装店"
+msgstr "改装店"
+
+msgid "攻击以骸"
+msgstr "攻击以骸"
+
+msgid "放弃"
+msgstr "放弃"
+
+msgid "放弃挣扎，拥抱深渊"
+msgstr "放弃挣扎，拥抱深渊"
+
+msgid "放弃治疗"
+msgstr "放弃治疗"
+
+msgid "放心去照顾嘉音吧，我没问题的"
+msgstr "放心去照顾嘉音吧，我没问题的"
+
+msgid "故友之踪迹"
+msgstr "故友之踪迹"
+
+msgid "故障干扰器"
+msgstr "故障干扰器"
+
+msgid "敌步稳健之印"
+msgstr "敌步稳健之印"
+
+msgid "救助伤势最重的人"
+msgstr "救助伤势最重的人"
+
+msgid "救助伤势比较轻的人"
+msgstr "救助伤势比较轻的人"
+
+msgid "救助伤员"
+msgstr "救助伤员"
+
+msgid "敕令玄幡"
+msgstr "敕令玄幡"
+
+msgid "敛财手段"
+msgstr "敛财手段"
+
+msgid "散落的旋律"
+msgstr "散落的旋律"
+
+msgid "文明施工"
+msgstr "文明施工"
+
+msgid "断层之谜"
+msgstr "断层之谜"
+
+msgid "断我执"
+msgstr "断我执"
+
+msgid "断我执-a"
+msgstr "断我执-a"
+
+msgid "断我执-b"
+msgstr "断我执-b"
+
+msgid "斯科特哨站"
+msgstr "斯科特哨站"
+
+msgid "新艾利都特调"
+msgstr "新艾利都特调"
+
+msgid "施工废墟"
+msgstr "施工废墟"
+
+msgid "施工废墟-内部"
+msgstr "施工废墟-内部"
+
+msgid "施工废墟-前线"
+msgstr "施工废墟-前线"
+
+msgid "施工废墟-核心"
+msgstr "施工废墟-核心"
+
+msgid "施工废墟-腹地"
+msgstr "施工废墟-腹地"
+
+msgid "旋转传动装置"
+msgstr "旋转传动装置"
+
+msgid "旋转木马"
+msgstr "旋转木马"
+
+msgid "无名之书"
+msgstr "无名之书"
+
+msgid "无报酬模式"
+msgstr "无报酬模式"
+
+msgid "无效转接器"
+msgstr "无效转接器"
+
+msgid "无法聘用"
+msgstr "无法聘用"
+
+msgid "无畏火炬"
+msgstr "无畏火炬"
+
+msgid "无视信号"
+msgstr "无视信号"
+
+msgid "无详情"
+msgstr "无详情"
+
+msgid "无边飞雪"
+msgstr "无边飞雪"
+
+msgid "无需增援"
+msgstr "无需增援"
+
+msgid "无需增援over"
+msgstr "无需增援over"
+
+msgid "日常"
+msgstr "日常"
+
+msgid "旧化过滤器"
+msgstr "旧化过滤器"
+
+msgid "旧都列车"
+msgstr "旧都列车"
+
+msgid "旧都列车-内部"
+msgstr "旧都列车-内部"
+
+msgid "旧都列车-前线"
+msgstr "旧都列车-前线"
+
+msgid "旧都列车-外围"
+msgstr "旧都列车-外围"
+
+msgid "旧都列车-核心"
+msgstr "旧都列车-核心"
+
+msgid "旧都列车-腹地"
+msgstr "旧都列车-腹地"
+
+msgid "旧都失物奇怪的侦探"
+msgstr "旧都失物奇怪的侦探"
+
+msgid "旧都失物奇怪的少女"
+msgstr "旧都失物奇怪的少女"
+
+msgid "昆虫图册"
+msgstr "昆虫图册"
+
+msgid "明亮觉醒之印"
+msgstr "明亮觉醒之印"
+
+msgid "明天再来吧"
+msgstr "明天再来吧"
+
+msgid "星徽骑士再见"
+msgstr "星徽骑士再见"
+
+msgid "星徽骑士的保养"
+msgstr "星徽骑士的保养"
+
+msgid "星徽骑士的推销"
+msgstr "星徽骑士的推销"
+
+msgid "星期"
+msgstr "星期"
+
+msgid "星海陨灭铠甲"
+msgstr "星海陨灭铠甲"
+
+msgid "星环"
+msgstr "星环"
+
+msgid "星环VIP包厢"
+msgstr "星环VIP包厢"
+
+msgid "星落圆舞曲"
+msgstr "星落圆舞曲"
+
+msgid "星落圆舞曲-a"
+msgstr "星落圆舞曲-a"
+
+msgid "星落圆舞曲-b"
+msgstr "星落圆舞曲-b"
+
+msgid "星见雅"
+msgstr "星见雅"
+
+msgid "昨日账本"
+msgstr "昨日账本"
+
+msgid "普通档案"
+msgstr "普通档案"
+
+msgid "普通版卡包"
+msgstr "普通版卡包"
+
+msgid "智能缓冲器"
+msgstr "智能缓冲器"
+
+msgid "暂不需要援护"
+msgstr "暂不需要援护"
+
+msgid "暂时离开"
+msgstr "暂时离开"
+
+msgid "暴击"
+msgstr "暴击"
+
+msgid "更多"
+msgstr "更多"
+
+msgid "更多功能"
+msgstr "更多功能"
+
+msgid "最佳对称拍档"
+msgstr "最佳对称拍档"
+
+msgid "最好让小野猪们也休息一下哦"
+msgstr "最好让小野猪们也休息一下哦"
+
+msgid "最高应急预案"
+msgstr "最高应急预案"
+
+msgid "月刃逐影"
+msgstr "月刃逐影"
+
+msgid "月刃逐影-a"
+msgstr "月刃逐影-a"
+
+msgid "月刃逐影-b"
+msgstr "月刃逐影-b"
+
+msgid "月城柳"
+msgstr "月城柳"
+
+msgid "月壤摩咔"
+msgstr "月壤摩咔"
+
+msgid "月壤摩咔（浓）"
+msgstr "月壤摩咔（浓）"
+
+msgid "月壤摩咔（淡）"
+msgstr "月壤摩咔（淡）"
+
+msgid "月夜大冒险"
+msgstr "月夜大冒险"
+
+msgid "月幻"
+msgstr "月幻"
+
+msgid "月转天华"
+msgstr "月转天华"
+
+msgid "月魄凛光"
+msgstr "月魄凛光"
+
+msgid "月魄凛光-a"
+msgstr "月魄凛光-a"
+
+msgid "月魄凛光-b"
+msgstr "月魄凛光-b"
+
+msgid "有代价的齿轮硬币"
+msgstr "有代价的齿轮硬币"
+
+msgid "有偿休息站"
+msgstr "有偿休息站"
+
+msgid "有偿实验"
+msgstr "有偿实验"
+
+msgid "有回报的损失生命值"
+msgstr "有回报的损失生命值"
+
+msgid "有备无患"
+msgstr "有备无患"
+
+msgid "朋克皮带"
+msgstr "朋克皮带"
+
+msgid "木天蓼球"
+msgstr "木天蓼球"
+
+msgid "木工小锤"
+msgstr "木工小锤"
+
+msgid "未凌绝顶"
+msgstr "未凌绝顶"
+
+msgid "未完成"
+msgstr "未完成"
+
+msgid "未知复合侵蚀体"
+msgstr "未知复合侵蚀体"
+
+msgid "本"
+msgstr "本"
+
+msgid "本能激发"
+msgstr "本能激发"
+
+msgid "朱鸢"
+msgstr "朱鸢"
+
+msgid "机关鸽子"
+msgstr "机关鸽子"
+
+msgid "机师与叛甲"
+msgstr "机师与叛甲"
+
+msgid "机敏"
+msgstr "机敏"
+
+msgid "机敏档位"
+msgstr "机敏档位"
+
+msgid "机敏蓄能盾"
+msgstr "机敏蓄能盾"
+
+msgid "机械维修区"
+msgstr "机械维修区"
+
+msgid "机械马杀鸡"
+msgstr "机械马杀鸡"
+
+msgid "杀以骸焉用艾莲"
+msgstr "杀以骸焉用艾莲"
+
+msgid "杂货店"
+msgstr "杂货店"
+
+msgid "杰佩托"
+msgstr "杰佩托"
+
+msgid "果木炭"
+msgstr "果木炭"
+
+msgid "果核布"
+msgstr "果核布"
+
+msgid "果泡拿提"
+msgstr "果泡拿提"
+
+msgid "果泡拿提（淡）"
+msgstr "果泡拿提（淡）"
+
+msgid "果蔬刨皮器"
+msgstr "果蔬刨皮器"
+
+msgid "枪口补偿器"
+msgstr "枪口补偿器"
+
+msgid "枪手时间"
+msgstr "枪手时间"
+
+msgid "枯枝弹弓"
+msgstr "枯枝弹弓"
+
+msgid "枯萎之都"
+msgstr "枯萎之都"
+
+msgid "柚叶"
+msgstr "柚叶"
+
+msgid "柜台"
+msgstr "柜台"
+
+msgid "柠猛小子"
+msgstr "柠猛小子"
+
+msgid "标识点筛选"
+msgstr "标识点筛选"
+
+msgid "格斗技巧"
+msgstr "格斗技巧"
+
+msgid "格莉丝"
+msgstr "格莉丝"
+
+msgid "桌面礼仪"
+msgstr "桌面礼仪"
+
+msgid "桶之贤者"
+msgstr "桶之贤者"
+
+msgid "棒球棍"
+msgstr "棒球棍"
+
+msgid "植物图册"
+msgstr "植物图册"
+
+msgid "植物标本册"
+msgstr "植物标本册"
+
+msgid "橄榄球"
+msgstr "橄榄球"
+
+msgid "橘福福"
+msgstr "橘福福"
+
+msgid "橙苏鲁"
+msgstr "橙苏鲁"
+
+msgid "次数用尽"
+msgstr "次数用尽"
+
+msgid "正在营业"
+msgstr "正在营业"
+
+msgid "正常投币"
+msgstr "正常投币"
+
+msgid "正常治疗"
+msgstr "正常治疗"
+
+msgid "步行区域"
+msgstr "步行区域"
+
+msgid "武器箱"
+msgstr "武器箱"
+
+msgid "武装升级"
+msgstr "武装升级"
+
+msgid "殁相坠裁"
+msgstr "殁相坠裁"
+
+msgid "殁相坠裁-a"
+msgstr "殁相坠裁-a"
+
+msgid "殁相坠裁-b"
+msgstr "殁相坠裁-b"
+
+msgid "殷红之杯"
+msgstr "殷红之杯"
+
+msgid "每日可刮取一次"
+msgstr "每日可刮取一次"
+
+msgid "每日怪物卡双倍掉落次数"
+msgstr "每日怪物卡双倍掉落次数"
+
+msgid "比利"
+msgstr "比利"
+
+msgid "气压布"
+msgstr "气压布"
+
+msgid "气垫运动鞋"
+msgstr "气垫运动鞋"
+
+msgid "水色幻影水族馆"
+msgstr "水色幻影水族馆"
+
+msgid "永冬风迹"
+msgstr "永冬风迹"
+
+msgid "汀曼咖啡"
+msgstr "汀曼咖啡"
+
+msgid "汀曼大师"
+msgstr "汀曼大师"
+
+msgid "汀曼特调"
+msgstr "汀曼特调"
+
+msgid "汀曼精选咖啡"
+msgstr "汀曼精选咖啡"
+
+msgid "求救信号"
+msgstr "求救信号"
+
+msgid "求救对讲机"
+msgstr "求救对讲机"
+
+msgid "求救箱"
+msgstr "求救箱"
+
+msgid "求生之火"
+msgstr "求生之火"
+
+msgid "求生工具箱"
+msgstr "求生工具箱"
+
+msgid "汉斯·蓄能型"
+msgstr "汉斯·蓄能型"
+
+msgid "沙罗特调"
+msgstr "沙罗特调"
+
+msgid "沙罗特调（浓）"
+msgstr "沙罗特调（浓）"
+
+msgid "沙罗特调（淡）"
+msgstr "沙罗特调（淡）"
+
+msgid "没那回事可琳的表现是全队第一名"
+msgstr "没那回事可琳的表现是全队第一名"
+
+msgid "沧浪行歌 流光咏叹"
+msgstr "沧浪行歌 流光咏叹"
+
+msgid "河豚电音 炎狱重金属"
+msgstr "河豚电音 炎狱重金属"
+
+msgid "沸腾猎意"
+msgstr "沸腾猎意"
+
+msgid "治安官小队"
+msgstr "治安官小队"
+
+msgid "治安局办事处"
+msgstr "治安局办事处"
+
+msgid "治安局预备队"
+msgstr "治安局预备队"
+
+msgid "泅珑围"
+msgstr "泅珑围"
+
+msgid "泡泡枪"
+msgstr "泡泡枪"
+
+msgid "波浪抓板"
+msgstr "波浪抓板"
+
+msgid "泪眼布"
+msgstr "泪眼布"
+
+msgid "洒金墨锭"
+msgstr "洒金墨锭"
+
+msgid "活化结晶"
+msgstr "活化结晶"
+
+msgid "活性传递装置"
+msgstr "活性传递装置"
+
+msgid "派派"
+msgstr "派派"
+
+msgid "派驻邦布"
+msgstr "派驻邦布"
+
+msgid "流光大厅"
+msgstr "流光大厅"
+
+msgid "流转映镜"
+msgstr "流转映镜"
+
+msgid "流转自如"
+msgstr "流转自如"
+
+msgid "浓缩咖啡"
+msgstr "浓缩咖啡"
+
+msgid "浩劫令牌"
+msgstr "浩劫令牌"
+
+msgid "涂鸦喷漆"
+msgstr "涂鸦喷漆"
+
+msgid "消费返利"
+msgstr "消费返利"
+
+msgid "液压缓冲器"
+msgstr "液压缓冲器"
+
+msgid "混元丹"
+msgstr "混元丹"
+
+msgid "混沌异常之面"
+msgstr "混沌异常之面"
+
+msgid "混沌爵士 原始朋克"
+msgstr "混沌爵士 原始朋克"
+
+msgid "混沌量杯"
+msgstr "混沌量杯"
+
+msgid "清场裁决"
+msgstr "清场裁决"
+
+msgid "清算使者"
+msgstr "清算使者"
+
+msgid "清除压力"
+msgstr "清除压力"
+
+msgid "清风之咏叹"
+msgstr "清风之咏叹"
+
+msgid "港口步道"
+msgstr "港口步道"
+
+msgid "游侠与守卫"
+msgstr "游侠与守卫"
+
+msgid "游刃有余"
+msgstr "游刃有余"
+
+msgid "游历"
+msgstr "游历"
+
+msgid "游历小队"
+msgstr "游历小队"
+
+msgid "游戏奖励"
+msgstr "游戏奖励"
+
+msgid "游戏数据已更新"
+msgstr "游戏数据已更新"
+
+msgid "游戏时间"
+msgstr "游戏时间"
+
+msgid "溜冰鞋"
+msgstr "溜冰鞋"
+
+msgid "溯梦涌流"
+msgstr "溯梦涌流"
+
+msgid "溯梦涌流-a"
+msgstr "溯梦涌流-a"
+
+msgid "溯梦涌流-b"
+msgstr "溯梦涌流-b"
+
+msgid "溶剂弹射枪"
+msgstr "溶剂弹射枪"
+
+msgid "滑雪板"
+msgstr "滑雪板"
+
+msgid "滚筒刷"
+msgstr "滚筒刷"
+
+msgid "漆黑斗篷"
+msgstr "漆黑斗篷"
+
+msgid "潮汐规律"
+msgstr "潮汐规律"
+
+msgid "澄辉坪"
+msgstr "澄辉坪"
+
+msgid "激光瞄具"
+msgstr "激光瞄具"
+
+msgid "激光笔"
+msgstr "激光笔"
+
+msgid "激素朋克 獠牙重金属"
+msgstr "激素朋克 獠牙重金属"
+
+msgid "激进治疗"
+msgstr "激进治疗"
+
+msgid "火力全开"
+msgstr "火力全开"
+
+msgid "火力压制"
+msgstr "火力压制"
+
+msgid "火属性"
+msgstr "火属性"
+
+msgid "火枪喷灯"
+msgstr "火枪喷灯"
+
+msgid "灵巫御守"
+msgstr "灵巫御守"
+
+msgid "灵巫御守-a"
+msgstr "灵巫御守-a"
+
+msgid "灵巫御守-b"
+msgstr "灵巫御守-b"
+
+msgid "灵符虎魄"
+msgstr "灵符虎魄"
+
+msgid "灵符虎魄-a"
+msgstr "灵符虎魄-a"
+
+msgid "灵符虎魄-b"
+msgstr "灵符虎魄-b"
+
+msgid "灵铢和鸣"
+msgstr "灵铢和鸣"
+
+msgid "灵铢和鸣-a"
+msgstr "灵铢和鸣-a"
+
+msgid "灵铢和鸣-b"
+msgstr "灵铢和鸣-b"
+
+msgid "灼业身"
+msgstr "灼业身"
+
+msgid "灼业身-a"
+msgstr "灼业身-a"
+
+msgid "灼业身-b"
+msgstr "灼业身-b"
+
+msgid "炸弹可乐"
+msgstr "炸弹可乐"
+
+msgid "炸毛牛磺酸"
+msgstr "炸毛牛磺酸"
+
+msgid "点击登录"
+msgstr "点击登录"
+
+msgid "点击空白处关闭"
+msgstr "点击空白处关闭"
+
+msgid "点击空白处继续"
+msgstr "点击空白处继续"
+
+msgid "点击进入游戏"
+msgstr "点击进入游戏"
+
+msgid "点单"
+msgstr "点单"
+
+msgid "点数兑换"
+msgstr "点数兑换"
+
+msgid "点赞枪"
+msgstr "点赞枪"
+
+msgid "烈锤火花"
+msgstr "烈锤火花"
+
+msgid "热情大扫除"
+msgstr "热情大扫除"
+
+msgid "热情夸赞他们空手套物资"
+msgstr "热情夸赞他们空手套物资"
+
+msgid "热望角"
+msgstr "热望角"
+
+msgid "热水壶"
+msgstr "热水壶"
+
+msgid "热焰冲浪"
+msgstr "热焰冲浪"
+
+msgid "热闹的休息站"
+msgstr "热闹的休息站"
+
+msgid "煤油灯"
+msgstr "煤油灯"
+
+msgid "照"
+msgstr "照"
+
+msgid "煮釜火锅店"
+msgstr "煮釜火锅店"
+
+msgid "煲汤为盟"
+msgstr "煲汤为盟"
+
+msgid "熊熊怒火"
+msgstr "熊熊怒火"
+
+msgid "熔火手套"
+msgstr "熔火手套"
+
+msgid "燃油饮分享装"
+msgstr "燃油饮分享装"
+
+msgid "燃油饮欢宴"
+msgstr "燃油饮欢宴"
+
+msgid "燃烧玫瑰"
+msgstr "燃烧玫瑰"
+
+msgid "燃烧瓶"
+msgstr "燃烧瓶"
+
+msgid "爆裂子弹"
+msgstr "爆裂子弹"
+
+msgid "爆裂子弹-a"
+msgstr "爆裂子弹-a"
+
+msgid "爆裂子弹-b"
+msgstr "爆裂子弹-b"
+
+msgid "爆裂试管"
+msgstr "爆裂试管"
+
+msgid "爱丽丝"
+msgstr "爱丽丝"
+
+msgid "物品遗失"
+msgstr "物品遗失"
+
+msgid "物流仓储区"
+msgstr "物流仓储区"
+
+msgid "物理"
+msgstr "物理"
+
+msgid "物资大礼包"
+msgstr "物资大礼包"
+
+msgid "牲鬼·凶魁愚者"
+msgstr "牲鬼·凶魁愚者"
+
+msgid "牲鬼·卫律使者"
+msgstr "牲鬼·卫律使者"
+
+msgid "牲鬼·布林格"
+msgstr "牲鬼·布林格"
+
+msgid "特别对策"
+msgstr "特别对策"
+
+msgid "特别援助"
+msgstr "特别援助"
+
+msgid "特型鼓风机"
+msgstr "特型鼓风机"
+
+msgid "特斯拉球"
+msgstr "特斯拉球"
+
+msgid "特殊区域"
+msgstr "特殊区域"
+
+msgid "特殊区域播报"
+msgstr "特殊区域播报"
+
+msgid "特训目标"
+msgstr "特训目标"
+
+msgid "特调能量饮料"
+msgstr "特调能量饮料"
+
+msgid "特遣任务"
+msgstr "特遣任务"
+
+msgid "特遣调查"
+msgstr "特遣调查"
+
+msgid "狗狗飞盘"
+msgstr "狗狗飞盘"
+
+msgid "狙击镜"
+msgstr "狙击镜"
+
+msgid "狡兔屋的代理人前去谈判"
+msgstr "狡兔屋的代理人前去谈判"
+
+msgid "狡兔的生意经"
+msgstr "狡兔的生意经"
+
+msgid "狡兔的逆鳞"
+msgstr "狡兔的逆鳞"
+
+msgid "狩猎背鳍"
+msgstr "狩猎背鳍"
+
+msgid "狸影重重"
+msgstr "狸影重重"
+
+msgid "狸影重重-a"
+msgstr "狸影重重-a"
+
+msgid "狸影重重-b"
+msgstr "狸影重重-b"
+
+msgid "猎人与忠犬"
+msgstr "猎人与忠犬"
+
+msgid "猎手与凶兽"
+msgstr "猎手与凶兽"
+
+msgid "猎血清道夫"
+msgstr "猎血清道夫"
+
+msgid "猪猪存钱罐"
+msgstr "猪猪存钱罐"
+
+msgid "猫又"
+msgstr "猫又"
+
+msgid "猫毛针梳"
+msgstr "猫毛针梳"
+
+msgid "猫耳耳机"
+msgstr "猫耳耳机"
+
+msgid "玄翎金箓"
+msgstr "玄翎金箓"
+
+msgid "玄翎金箓-a"
+msgstr "玄翎金箓-a"
+
+msgid "玄翎金箓-b"
+msgstr "玄翎金箓-b"
+
+msgid "玉轮轧露"
+msgstr "玉轮轧露"
+
+msgid "玉轮轧露-a"
+msgstr "玉轮轧露-a"
+
+msgid "玉轮轧露-b"
+msgstr "玉轮轧露-b"
+
+msgid "玩具光剑"
+msgstr "玩具光剑"
+
+msgid "玩具听诊器"
+msgstr "玩具听诊器"
+
+msgid "玩具店"
+msgstr "玩具店"
+
+msgid "玩具救护车"
+msgstr "玩具救护车"
+
+msgid "玩石头剪子布"
+msgstr "玩石头剪子布"
+
+msgid "环岛射击"
+msgstr "环岛射击"
+
+msgid "环链重锤"
+msgstr "环链重锤"
+
+msgid "玻璃弹珠"
+msgstr "玻璃弹珠"
+
+msgid "珂蕾妞的破拆锤"
+msgstr "珂蕾妞的破拆锤"
+
+msgid "珂蕾妲"
+msgstr "珂蕾妲"
+
+msgid "理财条款"
+msgstr "理财条款"
+
+msgid "琉音"
+msgstr "琉音"
+
+msgid "瑜伽球"
+msgstr "瑜伽球"
+
+msgid "璀璨时刻"
+msgstr "璀璨时刻"
+
+msgid "瓶中幸运星"
+msgstr "瓶中幸运星"
+
+msgid "生命值降低至1点并进入战斗"
+msgstr "生命值降低至1点并进入战斗"
+
+msgid "生命起搏器"
+msgstr "生命起搏器"
+
+msgid "用1枚S级鸣徽更换3个随机鸣徽"
+msgstr "用1枚S级鸣徽更换3个随机鸣徽"
+
+msgid "用所有鸣徽，交换等量鸣徽"
+msgstr "用所有鸣徽，交换等量鸣徽"
+
+msgid "电击布"
+msgstr "电击布"
+
+msgid "电子火炬"
+msgstr "电子火炬"
+
+msgid "电子烧烤架"
+msgstr "电子烧烤架"
+
+msgid "电属性"
+msgstr "电属性"
+
+msgid "电影院"
+msgstr "电影院"
+
+msgid "电流测试"
+msgstr "电流测试"
+
+msgid "电瀑"
+msgstr "电瀑"
+
+msgid "电玩店"
+msgstr "电玩店"
+
+msgid "电蚊拍"
+msgstr "电蚊拍"
+
+msgid "电霆鞭"
+msgstr "电霆鞭"
+
+msgid "画饼充饥"
+msgstr "画饼充饥"
+
+msgid "疗愈竖琴"
+msgstr "疗愈竖琴"
+
+msgid "疯子与追随者"
+msgstr "疯子与追随者"
+
+msgid "疯跑滚轮"
+msgstr "疯跑滚轮"
+
+msgid "登录"
+msgstr "登录"
+
+msgid "登录/注册"
+msgstr "登录/注册"
+
+msgid "登录记录"
+msgstr "登录记录"
+
+msgid "登陆其他账号"
+msgstr "登陆其他账号"
+
+msgid "白仔益生菌"
+msgstr "白仔益生菌"
+
+msgid "白抵重工的代理人擅长挑选物资"
+msgstr "白抵重工的代理人擅长挑选物资"
+
+msgid "百炼重刃"
+msgstr "百炼重刃"
+
+msgid "百通宝-周期"
+msgstr "百通宝-周期"
+
+msgid "盗洞客"
+msgstr "盗洞客"
+
+msgid "盗洞客集会"
+msgstr "盗洞客集会"
+
+msgid "目前不需要支援"
+msgstr "目前不需要支援"
+
+msgid "目标"
+msgstr "目标"
+
+msgid "盲盒区域"
+msgstr "盲盒区域"
+
+msgid "直接使用一点点"
+msgstr "直接使用一点点"
+
+msgid "直接抢一个物资箱"
+msgstr "直接抢一个物资箱"
+
+msgid "直接离开"
+msgstr "直接离开"
+
+msgid "直接购买物资"
+msgstr "直接购买物资"
+
+msgid "直接进入"
+msgstr "直接进入"
+
+msgid "直面恐惧"
+msgstr "直面恐惧"
+
+msgid "看向妮可"
+msgstr "看向妮可"
+
+msgid "真心话与大冒险"
+msgstr "真心话与大冒险"
+
+msgid "真相"
+msgstr "真相"
+
+msgid "真诚的赠品"
+msgstr "真诚的赠品"
+
+msgid "矩阵行动"
+msgstr "矩阵行动"
+
+msgid "短锯霰弹枪"
+msgstr "短锯霰弹枪"
+
+msgid "石头"
+msgstr "石头"
+
+msgid "石头剪子布高手"
+msgstr "石头剪子布高手"
+
+msgid "矿石集运区"
+msgstr "矿石集运区"
+
+msgid "矿脉旧墟"
+msgstr "矿脉旧墟"
+
+msgid "研究"
+msgstr "研究"
+
+msgid "研究显微镜"
+msgstr "研究显微镜"
+
+msgid "砥砺同行"
+msgstr "砥砺同行"
+
+msgid "破产风险"
+msgstr "破产风险"
+
+msgid "破军鸣铎"
+msgstr "破军鸣铎"
+
+msgid "破拆锤"
+msgstr "破拆锤"
+
+msgid "破损芯片"
+msgstr "破损芯片"
+
+msgid "破窗锤"
+msgstr "破窗锤"
+
+msgid "破门器"
+msgstr "破门器"
+
+msgid "确定"
+msgstr "确定"
+
+msgid "确定并出战"
+msgstr "确定并出战"
+
+msgid "确认"
+msgstr "确认"
+
+msgid "确认派驻"
+msgstr "确认派驻"
+
+msgid "确认继续"
+msgstr "确认继续"
+
+msgid "碳卡烤肉味"
+msgstr "碳卡烤肉味"
+
+msgid "磁力布"
+msgstr "磁力布"
+
+msgid "磁吸飞镖"
+msgstr "磁吸飞镖"
+
+msgid "磨牙玩具"
+msgstr "磨牙玩具"
+
+msgid "神奇礼帽"
+msgstr "神奇礼帽"
+
+msgid "神秘变身器"
+msgstr "神秘变身器"
+
+msgid "祸首·通缉打手"
+msgstr "祸首·通缉打手"
+
+msgid "福来梅饼"
+msgstr "福来梅饼"
+
+msgid "离开"
+msgstr "离开"
+
+msgid "私闯民宅是违反规定的吧"
+msgstr "私闯民宅是违反规定的吧"
+
+msgid "秋水洄鸣"
+msgstr "秋水洄鸣"
+
+msgid "秋水洄鸣-a"
+msgstr "秋水洄鸣-a"
+
+msgid "秋水洄鸣-b"
+msgstr "秋水洄鸣-b"
+
+msgid "秘医"
+msgstr "秘医"
+
+msgid "秘密档案"
+msgstr "秘密档案"
+
+msgid "秘技·伞槌！"
+msgstr "秘技·伞槌！"
+
+msgid "秘技·伞槌！-a"
+msgstr "秘技·伞槌！-a"
+
+msgid "秘技·伞槌！-b"
+msgstr "秘技·伞槌！-b"
+
+msgid "积木城堡"
+msgstr "积木城堡"
+
+msgid "称手板砖"
+msgstr "称手板砖"
+
+msgid "秽息司祭"
+msgstr "秽息司祭"
+
+msgid "秽息蚀者·阿瓦鲁斯"
+msgstr "秽息蚀者·阿瓦鲁斯"
+
+msgid "秽息行者·蝎骸"
+msgstr "秽息行者·蝎骸"
+
+msgid "秽蚀·狛野真斗"
+msgstr "秽蚀·狛野真斗"
+
+msgid "稍作休息"
+msgstr "稍作休息"
+
+msgid "稍微被侵蚀的物资也可以"
+msgstr "稍微被侵蚀的物资也可以"
+
+msgid "稳定牵制"
+msgstr "稳定牵制"
+
+msgid "究极光耀圣剑"
+msgstr "究极光耀圣剑"
+
+msgid "空域戒戍者"
+msgstr "空域戒戍者"
+
+msgid "空泡摩咔"
+msgstr "空泡摩咔"
+
+msgid "空泡摩咔（淡）"
+msgstr "空泡摩咔（淡）"
+
+msgid "空洞"
+msgstr "空洞"
+
+msgid "空洞交响曲"
+msgstr "空洞交响曲"
+
+msgid "空洞墨利诺厄入口"
+msgstr "空洞墨利诺厄入口"
+
+msgid "空电池"
+msgstr "空电池"
+
+msgid "立即启动「声波驱鼠程序」！"
+msgstr "立即启动「声波驱鼠程序」！"
+
+msgid "童真泡泡机"
+msgstr "童真泡泡机"
+
+msgid "第二章间章"
+msgstr "第二章间章"
+
+msgid "等待猫又吧已经习惯了"
+msgstr "等待猫又吧已经习惯了"
+
+msgid "等级回馈"
+msgstr "等级回馈"
+
+msgid "等遇到大问题再找你帮忙"
+msgstr "等遇到大问题再找你帮忙"
+
+msgid "筹码纸币"
+msgstr "筹码纸币"
+
+msgid "简"
+msgstr "简"
+
+msgid "简单恢复"
+msgstr "简单恢复"
+
+msgid "简约低调"
+msgstr "简约低调"
+
+msgid "算了算了"
+msgstr "算了算了"
+
+msgid "篝火如家般温暖"
+msgstr "篝火如家般温暖"
+
+msgid "篮球战术板"
+msgstr "篮球战术板"
+
+msgid "篷搭建的临时补给点"
+msgstr "篷搭建的临时补给点"
+
+msgid "精准打击之印"
+msgstr "精准打击之印"
+
+msgid "精选盲盒"
+msgstr "精选盲盒"
+
+msgid "精锐邦布助手"
+msgstr "精锐邦布助手"
+
+msgid "糊涂记账法"
+msgstr "糊涂记账法"
+
+msgid "紊乱麻醉弹"
+msgstr "紊乱麻醉弹"
+
+msgid "索恩区"
+msgstr "索恩区"
+
+msgid "紧急撤离点"
+msgstr "紧急撤离点"
+
+msgid "紧急避险"
+msgstr "紧急避险"
+
+msgid "红男爵-青柠味"
+msgstr "红男爵-青柠味"
+
+msgid "红男爵隐藏款"
+msgstr "红男爵隐藏款"
+
+msgid "红茶拿提"
+msgstr "红茶拿提"
+
+msgid "红茶拿提（浓）"
+msgstr "红茶拿提（浓）"
+
+msgid "红茶拿提（淡）"
+msgstr "红茶拿提（淡）"
+
+msgid "纸壳布"
+msgstr "纸壳布"
+
+msgid "纸袋布"
+msgstr "纸袋布"
+
+msgid "纸飞机"
+msgstr "纸飞机"
+
+msgid "织锦香囊"
+msgstr "织锦香囊"
+
+msgid "终结"
+msgstr "终结"
+
+msgid "终结的决心"
+msgstr "终结的决心"
+
+msgid "经营"
+msgstr "经营"
+
+msgid "经营状况"
+msgstr "经营状况"
+
+msgid "结束后一定请你吃"
+msgstr "结束后一定请你吃"
+
+msgid "结束痛苦"
+msgstr "结束痛苦"
+
+msgid "给与1个浓缩医疗"
+msgstr "给与1个浓缩医疗"
+
+msgid "给与1个浓缩医疗Ⅱ型"
+msgstr "给与1个浓缩医疗Ⅱ型"
+
+msgid "给与1个集成补给或集成补给Ⅱ型"
+msgstr "给与1个集成补给或集成补给Ⅱ型"
+
+msgid "给他们一些物资"
+msgstr "给他们一些物资"
+
+msgid "绝境"
+msgstr "绝境"
+
+msgid "绝对不要"
+msgstr "绝对不要"
+
+msgid "绝杀球板"
+msgstr "绝杀球板"
+
+msgid "绮梦度假村"
+msgstr "绮梦度假村"
+
+msgid "绯色鼓点"
+msgstr "绯色鼓点"
+
+msgid "绯色鼓点-a"
+msgstr "绯色鼓点-a"
+
+msgid "绯色鼓点-b"
+msgstr "绯色鼓点-b"
+
+msgid "绳匠传奇"
+msgstr "绳匠传奇"
+
+msgid "绳缚艺术"
+msgstr "绳缚艺术"
+
+msgid "绳网"
+msgstr "绳网"
+
+msgid "绳网信用"
+msgstr "绳网信用"
+
+msgid "绵延长笛"
+msgstr "绵延长笛"
+
+msgid "绿耳机之谜"
+msgstr "绿耳机之谜"
+
+msgid "缆车-澄辉坪站"
+msgstr "缆车-澄辉坪站"
+
+msgid "缝缝补补防御术"
+msgstr "缝缝补补防御术"
+
+msgid "缴纳血样"
+msgstr "缴纳血样"
+
+msgid "缴纳齿轮硬币"
+msgstr "缴纳齿轮硬币"
+
+msgid "网球拍"
+msgstr "网球拍"
+
+msgid "美工刀"
+msgstr "美工刀"
+
+msgid "羽毛球"
+msgstr "羽毛球"
+
+msgid "羽毛逗猫棒"
+msgstr "羽毛逗猫棒"
+
+msgid "翩飞神乐"
+msgstr "翩飞神乐"
+
+msgid "耀嘉音"
+msgstr "耀嘉音"
+
+msgid "老式火柴盒"
+msgstr "老式火柴盒"
+
+msgid "老练的调查员"
+msgstr "老练的调查员"
+
+msgid "聘用"
+msgstr "聘用"
+
+msgid "聚合徽标"
+msgstr "聚合徽标"
+
+msgid "聚合鸣徽"
+msgstr "聚合鸣徽"
+
+msgid "肌肉狂欢"
+msgstr "肌肉狂欢"
+
+msgid "背包"
+msgstr "背包"
+
+msgid "背包已满"
+msgstr "背包已满"
+
+msgid "胡椒拿提"
+msgstr "胡椒拿提"
+
+msgid "胡椒拿提（淡）"
+msgstr "胡椒拿提（淡）"
+
+msgid "胧月清辉"
+msgstr "胧月清辉"
+
+msgid "胧月清辉-a"
+msgstr "胧月清辉-a"
+
+msgid "胧月清辉-b"
+msgstr "胧月清辉-b"
+
+msgid "能换成补给物资援助吗"
+msgstr "能换成补给物资援助吗"
+
+msgid "能量"
+msgstr "能量"
+
+msgid "能量恢复器Ⅰ型"
+msgstr "能量恢复器Ⅰ型"
+
+msgid "能量恢复器Ⅱ型"
+msgstr "能量恢复器Ⅱ型"
+
+msgid "能量献祭之印"
+msgstr "能量献祭之印"
+
+msgid "脉冲点火器"
+msgstr "脉冲点火器"
+
+msgid "脱离卡死"
+msgstr "脱离卡死"
+
+msgid "自制狼牙棒"
+msgstr "自制狼牙棒"
+
+msgid "自动"
+msgstr "自动"
+
+msgid "自助索赔"
+msgstr "自助索赔"
+
+msgid "自定义卡组1"
+msgstr "自定义卡组1"
+
+msgid "自定义卡组2"
+msgstr "自定义卡组2"
+
+msgid "自定义卡组3"
+msgstr "自定义卡组3"
+
+msgid "自定义卡组4"
+msgstr "自定义卡组4"
+
+msgid "自定义卡组5"
+msgstr "自定义卡组5"
+
+msgid "自定义模板"
+msgstr "自定义模板"
+
+msgid "自由蓝调 极地重金属"
+msgstr "自由蓝调 极地重金属"
+
+msgid "自行车周围还有别的吗？"
+msgstr "自行车周围还有别的吗？"
+
+msgid "致命仪式"
+msgstr "致命仪式"
+
+msgid "致命仪式-a"
+msgstr "致命仪式-a"
+
+msgid "致命仪式-b"
+msgstr "致命仪式-b"
+
+msgid "致命回击之印"
+msgstr "致命回击之印"
+
+msgid "野火镇"
+msgstr "野火镇"
+
+msgid "般岳"
+msgstr "般岳"
+
+msgid "色雷斯人"
+msgstr "色雷斯人"
+
+msgid "艾米莉安"
+msgstr "艾米莉安"
+
+msgid "艾莲"
+msgstr "艾莲"
+
+msgid "艾莲？该出发了！"
+msgstr "艾莲？该出发了！"
+
+msgid "节能载具"
+msgstr "节能载具"
+
+msgid "芝托邦餐厅"
+msgstr "芝托邦餐厅"
+
+msgid "芭莱大厦前"
+msgstr "芭莱大厦前"
+
+msgid "花店"
+msgstr "花店"
+
+msgid "花费时间求情拿1个物资箱"
+msgstr "花费时间求情拿1个物资箱"
+
+msgid "花间憩蜂"
+msgstr "花间憩蜂"
+
+msgid "花间雀"
+msgstr "花间雀"
+
+msgid "苍角"
+msgstr "苍角"
+
+msgid "苍角，先垫垫肚子吧？"
+msgstr "苍角，先垫垫肚子吧？"
+
+msgid "茶歇时间到"
+msgstr "茶歇时间到"
+
+msgid "茶歇时间到-a"
+msgstr "茶歇时间到-a"
+
+msgid "茶歇时间到-b"
+msgstr "茶歇时间到-b"
+
+msgid "荆刺镣铐之印"
+msgstr "荆刺镣铐之印"
+
+msgid "荒野地图"
+msgstr "荒野地图"
+
+msgid "荣耀同路"
+msgstr "荣耀同路"
+
+msgid "莱卡恩"
+msgstr "莱卡恩"
+
+msgid "莱姆尼安空洞"
+msgstr "莱姆尼安空洞"
+
+msgid "莱特的口袋里"
+msgstr "莱特的口袋里"
+
+msgid "获取大量受侵蚀的补给品"
+msgstr "获取大量受侵蚀的补给品"
+
+msgid "获取少量补给品"
+msgstr "获取少量补给品"
+
+msgid "获得"
+msgstr "获得"
+
+msgid "获得基础礼包"
+msgstr "获得基础礼包"
+
+msgid "获得武装物资"
+msgstr "获得武装物资"
+
+msgid "获得鸣徽"
+msgstr "获得鸣徽"
+
+msgid "莽撞的勇士"
+msgstr "莽撞的勇士"
+
+msgid "菜单"
+msgstr "菜单"
+
+msgid "菜单-更多功能"
+msgstr "菜单-更多功能"
+
+msgid "葡萄味的压力对策"
+msgstr "葡萄味的压力对策"
+
+msgid "蓄势架子鼓"
+msgstr "蓄势架子鼓"
+
+msgid "蓄电甩棍"
+msgstr "蓄电甩棍"
+
+msgid "薄荷黑咖"
+msgstr "薄荷黑咖"
+
+msgid "藏品"
+msgstr "藏品"
+
+msgid "蛮横力士"
+msgstr "蛮横力士"
+
+msgid "蜜瓜"
+msgstr "蜜瓜"
+
+msgid "血样"
+msgstr "血样"
+
+msgid "街区"
+msgstr "街区"
+
+msgid "街头滑板"
+msgstr "街头滑板"
+
+msgid "袖中捷刃"
+msgstr "袖中捷刃"
+
+msgid "被甲弹头"
+msgstr "被甲弹头"
+
+msgid "裂损驱动"
+msgstr "裂损驱动"
+
+msgid "裂隙"
+msgstr "裂隙"
+
+msgid "要调查什么呢"
+msgstr "要调查什么呢"
+
+msgid "观众席板凳"
+msgstr "观众席板凳"
+
+msgid "览海道"
+msgstr "览海道"
+
+msgid "认真修理一番"
+msgstr "认真修理一番"
+
+msgid "让1号队员离队体整"
+msgstr "让1号队员离队体整"
+
+msgid "让2号队员离队体整"
+msgstr "让2号队员离队体整"
+
+msgid "让3号队员离队体整"
+msgstr "让3号队员离队体整"
+
+msgid "训练"
+msgstr "训练"
+
+msgid "记住毕业照上同学的名字"
+msgstr "记住毕业照上同学的名字"
+
+msgid "讴歌喧响之唇"
+msgstr "讴歌喧响之唇"
+
+msgid "设置"
+msgstr "设置"
+
+msgid "诡影疾袭"
+msgstr "诡影疾袭"
+
+msgid "诡影疾袭-a"
+msgstr "诡影疾袭-a"
+
+msgid "诡影疾袭-b"
+msgstr "诡影疾袭-b"
+
+msgid "诡术"
+msgstr "诡术"
+
+msgid "诡步与重壁"
+msgstr "诡步与重壁"
+
+msgid "诡步轻甲"
+msgstr "诡步轻甲"
+
+msgid "诡诈筹码"
+msgstr "诡诈筹码"
+
+msgid "询问特殊服务"
+msgstr "询问特殊服务"
+
+msgid "详情"
+msgstr "详情"
+
+msgid "调查专项"
+msgstr "调查专项"
+
+msgid "调查协会补给站"
+msgstr "调查协会补给站"
+
+msgid "调查员"
+msgstr "调查员"
+
+msgid "调查员培训课"
+msgstr "调查员培训课"
+
+msgid "谑笑追戏"
+msgstr "谑笑追戏"
+
+msgid "谑笑追戏-a"
+msgstr "谑笑追戏-a"
+
+msgid "谑笑追戏-b"
+msgstr "谑笑追戏-b"
+
+msgid "谢谢你的好意下次一定"
+msgstr "谢谢你的好意下次一定"
+
+msgid "谢谢可琳这次不用"
+msgstr "谢谢可琳这次不用"
+
+msgid "谢谢露西但我能搞定"
+msgstr "谢谢露西但我能搞定"
+
+msgid "豪华服务我请你们"
+msgstr "豪华服务我请你们"
+
+msgid "账号密码"
+msgstr "账号密码"
+
+msgid "账目屏知之印"
+msgstr "账目屏知之印"
+
+msgid "购买"
+msgstr "购买"
+
+msgid "贵宾的礼遇"
+msgstr "贵宾的礼遇"
+
+msgid "资源回收小组"
+msgstr "资源回收小组"
+
+msgid "资源置换"
+msgstr "资源置换"
+
+msgid "赏金专项"
+msgstr "赏金专项"
+
+msgid "赤红莫库斯"
+msgstr "赤红莫库斯"
+
+msgid "超级物资"
+msgstr "超级物资"
+
+msgid "超越绝境之志"
+msgstr "超越绝境之志"
+
+msgid "超频机敏模式"
+msgstr "超频机敏模式"
+
+msgid "跟其他独立调查员沟通"
+msgstr "跟其他独立调查员沟通"
+
+msgid "跟随他前进"
+msgstr "跟随他前进"
+
+msgid "跳过"
+msgstr "跳过"
+
+msgid "身份检查"
+msgstr "身份检查"
+
+msgid "身体康复训练"
+msgstr "身体康复训练"
+
+msgid "车库"
+msgstr "车库"
+
+msgid "转身就跑"
+msgstr "转身就跑"
+
+msgid "轻型扳手"
+msgstr "轻型扳手"
+
+msgid "轻盈花剑"
+msgstr "轻盈花剑"
+
+msgid "轻质枪托"
+msgstr "轻质枪托"
+
+msgid "轻飘飘的物资箱"
+msgstr "轻飘飘的物资箱"
+
+msgid "输入密码"
+msgstr "输入密码"
+
+msgid "辛苦了兄弟下次一起"
+msgstr "辛苦了兄弟下次一起"
+
+msgid "迅刃回旋"
+msgstr "迅刃回旋"
+
+msgid "迅刃回旋-a"
+msgstr "迅刃回旋-a"
+
+msgid "迅刃回旋-b"
+msgstr "迅刃回旋-b"
+
+msgid "过期会员卡"
+msgstr "过期会员卡"
+
+msgid "过载分流"
+msgstr "过载分流"
+
+msgid "过载驱动"
+msgstr "过载驱动"
+
+msgid "运动护目镜"
+msgstr "运动护目镜"
+
+msgid "近海石礁"
+msgstr "近海石礁"
+
+msgid "近身突刺"
+msgstr "近身突刺"
+
+msgid "返回"
+msgstr "返回"
+
+msgid "返场时刻"
+msgstr "返场时刻"
+
+msgid "还不到常胜冠军出马的时候"
+msgstr "还不到常胜冠军出马的时候"
+
+msgid "还不用请出白祇重工"
+msgstr "还不用请出白祇重工"
+
+msgid "还是离开吧"
+msgstr "还是离开吧"
+
+msgid "还是算了"
+msgstr "还是算了"
+
+msgid "还有别的物资吗"
+msgstr "还有别的物资吗"
+
+msgid "还没到偷懒的时间"
+msgstr "还没到偷懒的时间"
+
+msgid "这些人是安比的朋友？"
+msgstr "这些人是安比的朋友？"
+
+msgid "这些家伙绝对认错人了吧？"
+msgstr "这些家伙绝对认错人了吧？"
+
+msgid "这次不用快回去吃饭吧"
+msgstr "这次不用快回去吃饭吧"
+
+msgid "这次没有研究的机会"
+msgstr "这次没有研究的机会"
+
+msgid "这点小事不用专家出马"
+msgstr "这点小事不用专家出马"
+
+msgid "进入游戏"
+msgstr "进入游戏"
+
+msgid "进行信号源分析"
+msgstr "进行信号源分析"
+
+msgid "远海极钓"
+msgstr "远海极钓"
+
+msgid "迷你沙袋"
+msgstr "迷你沙袋"
+
+msgid "迷你雪橇"
+msgstr "迷你雪橇"
+
+msgid "迷失之地"
+msgstr "迷失之地"
+
+msgid "迷失之地-入口"
+msgstr "迷失之地-入口"
+
+msgid "追踪"
+msgstr "追踪"
+
+msgid "退出"
+msgstr "退出"
+
+msgid "退出战斗"
+msgstr "退出战斗"
+
+msgid "退出登录"
+msgstr "退出登录"
+
+msgid "适度消费"
+msgstr "适度消费"
+
+msgid "选个最便宜的"
+msgstr "选个最便宜的"
+
+msgid "选个豪华服务"
+msgstr "选个豪华服务"
+
+msgid "选择"
+msgstr "选择"
+
+msgid "选择1枚诡术鸣徽"
+msgstr "选择1枚诡术鸣徽"
+
+msgid "选择宣传员"
+msgstr "选择宣传员"
+
+msgid "通用"
+msgstr "通用"
+
+msgid "通过夹缝离开"
+msgstr "通过夹缝离开"
+
+msgid "通道"
+msgstr "通道"
+
+msgid "速度与亲情"
+msgstr "速度与亲情"
+
+msgid "邂逅"
+msgstr "邂逅"
+
+msgid "那就拜托你了"
+msgstr "那就拜托你了"
+
+msgid "那样很快会被盯上的！"
+msgstr "那样很快会被盯上的！"
+
+msgid "那自行车的主人呢？"
+msgstr "那自行车的主人呢？"
+
+msgid "邦巢柜"
+msgstr "邦巢柜"
+
+msgid "邦布"
+msgstr "邦布"
+
+msgid "邦布抱枕"
+msgstr "邦布抱枕"
+
+msgid "邦布插件"
+msgstr "邦布插件"
+
+msgid "邦布插件包"
+msgstr "邦布插件包"
+
+msgid "邦布的秘宝"
+msgstr "邦布的秘宝"
+
+msgid "邦布赐予我力量"
+msgstr "邦布赐予我力量"
+
+msgid "邮件"
+msgstr "邮件"
+
+msgid "邻里心愿"
+msgstr "邻里心愿"
+
+msgid "邻里街坊"
+msgstr "邻里街坊"
+
+msgid "醒醒！艾莲！！！"
+msgstr "醒醒！艾莲！！！"
+
+msgid "采矿作业区"
+msgstr "采矿作业区"
+
+msgid "释电手套"
+msgstr "释电手套"
+
+msgid "里面装了什么好喝的"
+msgstr "里面装了什么好喝的"
+
+msgid "重击鼓槌"
+msgstr "重击鼓槌"
+
+msgid "重播"
+msgstr "重播"
+
+msgid "重播合成器"
+msgstr "重播合成器"
+
+msgid "重新开始"
+msgstr "重新开始"
+
+msgid "重试"
+msgstr "重试"
+
+msgid "金牌调解师"
+msgstr "金牌调解师"
+
+msgid "金钱攻势"
+msgstr "金钱攻势"
+
+msgid "金钱攻势·强化版"
+msgstr "金钱攻势·强化版"
+
+msgid "金鱼躲避屋"
+msgstr "金鱼躲避屋"
+
+msgid "鎏金旋刃"
+msgstr "鎏金旋刃"
+
+msgid "鎏金旋刃-a"
+msgstr "鎏金旋刃-a"
+
+msgid "鎏金旋刃-b"
+msgstr "鎏金旋刃-b"
+
+msgid "钢制于锯"
+msgstr "钢制于锯"
+
+msgid "钻入狭缝通道"
+msgstr "钻入狭缝通道"
+
+msgid "铁律与狂徒"
+msgstr "铁律与狂徒"
+
+msgid "银心的鸣破"
+msgstr "银心的鸣破"
+
+msgid "锈蚀音擎"
+msgstr "锈蚀音擎"
+
+msgid "锐牙与钝斧"
+msgstr "锐牙与钝斧"
+
+msgid "锯木盘"
+msgstr "锯木盘"
+
+msgid "锯片驾驶指南"
+msgstr "锯片驾驶指南"
+
+msgid "锵鸣琳琅"
+msgstr "锵鸣琳琅"
+
+msgid "锵鸣琳琅-a"
+msgstr "锵鸣琳琅-a"
+
+msgid "锵鸣琳琅-b"
+msgstr "锵鸣琳琅-b"
+
+msgid "镀剂专项"
+msgstr "镀剂专项"
+
+msgid "镇风地"
+msgstr "镇风地"
+
+msgid "镜花匿影"
+msgstr "镜花匿影"
+
+msgid "镜花匿影-a"
+msgstr "镜花匿影-a"
+
+msgid "镜花匿影-b"
+msgstr "镜花匿影-b"
+
+msgid "长柄草叉"
+msgstr "长柄草叉"
+
+msgid "门扉禁闭-侵蚀"
+msgstr "门扉禁闭-侵蚀"
+
+msgid "门扉禁闭-善战"
+msgstr "门扉禁闭-善战"
+
+msgid "门扉禁闭-财富"
+msgstr "门扉禁闭-财富"
+
+msgid "闪避"
+msgstr "闪避"
+
+msgid "防切割手套"
+msgstr "防切割手套"
+
+msgid "防卫军后勤站"
+msgstr "防卫军后勤站"
+
+msgid "防卫军的做法"
+msgstr "防卫军的做法"
+
+msgid "防寒睡袋"
+msgstr "防寒睡袋"
+
+msgid "防护"
+msgstr "防护"
+
+msgid "防护头盔"
+msgstr "防护头盔"
+
+msgid "防护安全带"
+msgstr "防护安全带"
+
+msgid "防护战术交流"
+msgstr "防护战术交流"
+
+msgid "防护演练"
+msgstr "防护演练"
+
+msgid "防护音圈试验"
+msgstr "防护音圈试验"
+
+msgid "防暴叉"
+msgstr "防暴叉"
+
+msgid "防暴头盔"
+msgstr "防暴头盔"
+
+msgid "防爆盾"
+msgstr "防爆盾"
+
+msgid "防身电击器"
+msgstr "防身电击器"
+
+msgid "阵痛激素"
+msgstr "阵痛激素"
+
+msgid "阿全"
+msgstr "阿全"
+
+msgid "阿崔巡查"
+msgstr "阿崔巡查"
+
+msgid "阿朔"
+msgstr "阿朔"
+
+msgid "附赠CD"
+msgstr "附赠CD"
+
+msgid "降压条款"
+msgstr "降压条款"
+
+msgid "限时战斗"
+msgstr "限时战斗"
+
+msgid "陶瓷花瓶"
+msgstr "陶瓷花瓶"
+
+msgid "随便观"
+msgstr "随便观"
+
+msgid "随便观-入口"
+msgstr "随便观-入口"
+
+msgid "随便观外庭"
+msgstr "随便观外庭"
+
+msgid "随性的打听消息"
+msgstr "随性的打听消息"
+
+msgid "随机交换"
+msgstr "随机交换"
+
+msgid "随机获得一枚S级或A级以太类型鸣徽"
+msgstr "随机获得一枚S级或A级以太类型鸣徽"
+
+msgid "随机获得一枚S级或A级决斗类型鸣徽"
+msgstr "随机获得一枚S级或A级决斗类型鸣徽"
+
+msgid "随机获得一枚S级或A级冻结类型鸣徽"
+msgstr "随机获得一枚S级或A级冻结类型鸣徽"
+
+msgid "随机获得一枚S级或A级引燃类型鸣徽"
+msgstr "随机获得一枚S级或A级引燃类型鸣徽"
+
+msgid "随机获得一枚S级或A级强袭类型鸣徽"
+msgstr "随机获得一枚S级或A级强袭类型鸣徽"
+
+msgid "随机获得一枚S级或A级感电类型鸣徽"
+msgstr "随机获得一枚S级或A级感电类型鸣徽"
+
+msgid "随机获得一枚S级或A级护盾类型鸣徽"
+msgstr "随机获得一枚S级或A级护盾类型鸣徽"
+
+msgid "随机获得一枚S级或A级支援类型鸣徽"
+msgstr "随机获得一枚S级或A级支援类型鸣徽"
+
+msgid "随机获得一枚S级或A级暴击类型鸣徽"
+msgstr "随机获得一枚S级或A级暴击类型鸣徽"
+
+msgid "随机获得一枚S级或A级能量类型鸣微"
+msgstr "随机获得一枚S级或A级能量类型鸣微"
+
+msgid "随机获得一枚S级或A级通用类型鸣徽"
+msgstr "随机获得一枚S级或A级通用类型鸣徽"
+
+msgid "随机获得一枚S级或A级闪避类型鸣徽"
+msgstr "随机获得一枚S级或A级闪避类型鸣徽"
+
+msgid "随机获得一枚S级或A级顽强类型鸣徽"
+msgstr "随机获得一枚S级或A级顽强类型鸣徽"
+
+msgid "难度"
+msgstr "难度"
+
+msgid "雅努斯区"
+msgstr "雅努斯区"
+
+msgid "雪兔梦游仙境 囚徒手记"
+msgstr "雪兔梦游仙境 囚徒手记"
+
+msgid "雪暴修剪法"
+msgstr "雪暴修剪法"
+
+msgid "零号业绩"
+msgstr "零号业绩"
+
+msgid "零号空洞"
+msgstr "零号空洞"
+
+msgid "零号银行"
+msgstr "零号银行"
+
+msgid "雷光电戟"
+msgstr "雷光电戟"
+
+msgid "雾汐回涌"
+msgstr "雾汐回涌"
+
+msgid "雾汐回涌-a"
+msgstr "雾汐回涌-a"
+
+msgid "雾汐回涌-b"
+msgstr "雾汐回涌-b"
+
+msgid "需要缓解侵蚀症状的物资"
+msgstr "需要缓解侵蚀症状的物资"
+
+msgid "震星迪斯科 雷暴重金属"
+msgstr "震星迪斯科 雷暴重金属"
+
+msgid "震荡拳套"
+msgstr "震荡拳套"
+
+msgid "霓虹协奏"
+msgstr "霓虹协奏"
+
+msgid "霓虹协奏-a"
+msgstr "霓虹协奏-a"
+
+msgid "霓虹协奏-b"
+msgstr "霓虹协奏-b"
+
+msgid "霓虹可乐"
+msgstr "霓虹可乐"
+
+msgid "霜月残雪"
+msgstr "霜月残雪"
+
+msgid "霜炎烈灼"
+msgstr "霜炎烈灼"
+
+msgid "霜炎烈灼-a"
+msgstr "霜炎烈灼-a"
+
+msgid "霜炎烈灼-b"
+msgstr "霜炎烈灼-b"
+
+msgid "霜芒重奏"
+msgstr "霜芒重奏"
+
+msgid "霜芒重奏-a"
+msgstr "霜芒重奏-a"
+
+msgid "霜芒重奏-b"
+msgstr "霜芒重奏-b"
+
+msgid "霜锋缚杀"
+msgstr "霜锋缚杀"
+
+msgid "霜锋缚杀-a"
+msgstr "霜锋缚杀-a"
+
+msgid "霜锋缚杀-b"
+msgstr "霜锋缚杀-b"
+
+msgid "露西"
+msgstr "露西"
+
+msgid "霸主同行"
+msgstr "霸主同行"
+
+msgid "青鸾贯影"
+msgstr "青鸾贯影"
+
+msgid "青鸾贯影-a"
+msgstr "青鸾贯影-a"
+
+msgid "青鸾贯影-b"
+msgstr "青鸾贯影-b"
+
+msgid "静电现象"
+msgstr "静电现象"
+
+msgid "靠你了安东"
+msgstr "靠你了安东"
+
+msgid "面子的力量"
+msgstr "面子的力量"
+
+msgid "靶向抗体"
+msgstr "靶向抗体"
+
+msgid "音像店"
+msgstr "音像店"
+
+msgid "音擎专项"
+msgstr "音擎专项"
+
+msgid "音擎仓库"
+msgstr "音擎仓库"
+
+msgid "音擎改装"
+msgstr "音擎改装"
+
+msgid "音擎经验"
+msgstr "音擎经验"
+
+msgid "顶楼"
+msgstr "顶楼"
+
+msgid "顽劣追袭"
+msgstr "顽劣追袭"
+
+msgid "顽强"
+msgstr "顽强"
+
+msgid "预备出战"
+msgstr "预备出战"
+
+msgid "预备编队"
+msgstr "预备编队"
+
+msgid "领取"
+msgstr "领取"
+
+msgid "领取存款返利"
+msgstr "领取存款返利"
+
+msgid "风切测试"
+msgstr "风切测试"
+
+msgid "风属性"
+msgstr "风属性"
+
+msgid "飓风飞椅"
+msgstr "飓风飞椅"
+
+msgid "飙速布"
+msgstr "飙速布"
+
+msgid "飞靶布"
+msgstr "飞靶布"
+
+msgid "饭前运动"
+msgstr "饭前运动"
+
+msgid "饮茶仙"
+msgstr "饮茶仙"
+
+msgid "饮茶仙宴会厅"
+msgstr "饮茶仙宴会厅"
+
+msgid "馅饼天降"
+msgstr "馅饼天降"
+
+msgid "香氛蜡烛"
+msgstr "香氛蜡烛"
+
+msgid "驱动仓库"
+msgstr "驱动仓库"
+
+msgid "驱动盘拆解"
+msgstr "驱动盘拆解"
+
+msgid "驱动盘数量已达到可拥有上限"
+msgstr "驱动盘数量已达到可拥有上限"
+
+msgid "驱动盘经验"
+msgstr "驱动盘经验"
+
+msgid "骑士布"
+msgstr "骑士布"
+
+msgid "高压绝缘靴"
+msgstr "高压绝缘靴"
+
+msgid "高压风险"
+msgstr "高压风险"
+
+msgid "高坂"
+msgstr "高坂"
+
+msgid "高塔与巨炮"
+msgstr "高塔与巨炮"
+
+msgid "高效保险杠"
+msgstr "高效保险杠"
+
+msgid "高效时刻"
+msgstr "高效时刻"
+
+msgid "高效清洁法"
+msgstr "高效清洁法"
+
+msgid "高效清洁法-a"
+msgstr "高效清洁法-a"
+
+msgid "高效清洁法-b"
+msgstr "高效清洁法-b"
+
+msgid "高档冰桶"
+msgstr "高档冰桶"
+
+msgid "高爆于雷"
+msgstr "高爆于雷"
+
+msgid "高频通讯器"
+msgstr "高频通讯器"
+
+msgid "鬼鬼祟祟的学者"
+msgstr "鬼鬼祟祟的学者"
+
+msgid "魇缚者·叶释渊"
+msgstr "魇缚者·叶释渊"
+
+msgid "魔术手套"
+msgstr "魔术手套"
+
+msgid "鲨牙布"
+msgstr "鲨牙布"
+
+msgid "鸣徽组合-便携装"
+msgstr "鸣徽组合-便携装"
+
+msgid "鸣徽组合-畅享装"
+msgstr "鸣徽组合-畅享装"
+
+msgid "鸣徽组合-迷你装"
+msgstr "鸣徽组合-迷你装"
+
+msgid "麦草拿提"
+msgstr "麦草拿提"
+
+msgid "麦草拿提（浓）"
+msgstr "麦草拿提（浓）"
+
+msgid "麦草拿提（淡）"
+msgstr "麦草拿提（淡）"
+
+msgid "黄铜镇纸"
+msgstr "黄铜镇纸"
+
+msgid "黑雁工地旧址"
+msgstr "黑雁工地旧址"
+
+msgid "齿轮硬币"
+msgstr "齿轮硬币"
+
+msgid "丢弃鸣徽"
+msgstr "丢弃鸣徽"
+
+msgid "交换鸣徽"
+msgstr "交换鸣徽"
+
+msgid "关键进展"
+msgstr "关键进展"
+
+msgid "制造"
+msgstr "制造"
+
+msgid "及时补给"
+msgstr "及时补给"
+
+msgid "已选择"
+msgstr "已选择"
+
+msgid "恶名狩猎战斗"
+msgstr "恶名狩猎战斗"
+
+msgid "有同流派武备"
+msgstr "有同流派武备"
+
+msgid "正确时机点击按键上鱼"
+msgstr "正确时机点击按键上鱼"
+
+msgid "清除侵蚀症状"
+msgstr "清除侵蚀症状"
+
+msgid "点击按键抛竿"
+msgstr "点击按键抛竿"
+
+msgid "确认鸣徽"
+msgstr "确认鸣徽"
+
+msgid "离开空洞"
+msgstr "离开空洞"
+
+msgid "空洞操作器"
+msgstr "空洞操作器"
+
+msgid "等待上鱼"
+msgstr "等待上鱼"
+
+msgid "自动托管"
+msgstr "自动托管"
+
+msgid "连点"
+msgstr "连点"
+
+msgid "邦巢"
+msgstr "邦巢"
+
+msgid "邦布商人"
+msgstr "邦布商人"
+
+msgid "长按"
+msgstr "长按"
+
+msgid "随便观-游历派遣"
+msgstr "随便观-游历派遣"
+
+msgid "齿轮硬币不足"
+msgstr "齿轮硬币不足"

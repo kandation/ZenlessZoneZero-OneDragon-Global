@@ -3843,3 +3843,18 @@ msgstr "[Gear chase] Added opening gear to top priority: [%(p0)s]"
 
 msgid "Added co-op agent gear attribute to top priority: [%(p0)s]"
 msgstr "Added co-op agent gear attribute to top priority: [%(p0)s]"
+
+msgid "Operation [ %(name)s ]"
+msgstr "Operation [ %(name)s ]"
+
+msgid "%(p0)s node %(p1)s returned status %(p2)s"
+msgstr "%(p0)s node %(p1)s returned status %(p2)s"
+
+msgid "%(p0)s execution succeeded, returned status %(p1)s"
+msgstr "%(p0)s execution succeeded, returned status %(p1)s"
+
+msgid "%(p0)s execution failed, returned status %(p1)s"
+msgstr "%(p0)s execution failed, returned status %(p1)s"
+
+msgid "Game window not open: %(title)s"
+msgstr "Game window not open: %(title)s"

@@ -15,7 +15,7 @@ msgid "lng_op_eat_ramen"
 msgstr "กินราเมน"
 
 msgid "lng_op_enter_game"
-msgstr "进入游戏"
+msgstr "เข้าเกม"
 
 msgid "lng_op_enter_hdd_dungeon"
 msgstr "เข้าดันgeons HDD"
@@ -51,7 +51,7 @@ msgid "lng_op_k_02e91ded2d"
 msgstr "检查画面"
 
 msgid "lng_op_k_0508ff47ca"
-msgstr "画面识别"
+msgstr "จดจำหน้าจอ"
 
 msgid "lng_op_k_050bcde168"
 msgstr "选择邦布"
@@ -90,7 +90,7 @@ msgid "lng_op_k_0ca66ea7bf"
 msgstr "选择章节"
 
 msgid "lng_op_k_0ccff9bbe8"
-msgstr "禁用自动HDR"
+msgstr "ปิด HDR อัตโนมัติ"
 
 msgid "lng_op_k_0cf8b44081"
 msgstr "挑战完成"
@@ -408,7 +408,7 @@ msgid "lng_op_k_4c0ebc2151"
 msgstr "点单后跳过"
 
 msgid "lng_op_k_4c1842e533"
-msgstr "开始体力计划"
+msgstr "เริ่มแผนพลังงาน"
 
 msgid "lng_op_k_4c763bb67e"
 msgstr "รัน"
@@ -474,7 +474,7 @@ msgid "lng_op_k_5bd1c4b0f4"
 msgstr "收获后重新派遣"
 
 msgid "lng_op_k_5bf7867e33"
-msgstr "打开菜单"
+msgstr "เปิดเมนู"
 
 msgid "lng_op_k_5c15d555d8"
 msgstr "保存错误信息"
@@ -588,7 +588,7 @@ msgid "lng_op_k_7031f38f1c"
 msgstr "选择子副本"
 
 msgid "lng_op_k_70dd28b769"
-msgstr "启用自动HDR"
+msgstr "เปิด HDR อัตโนมัติ"
 
 msgid "lng_op_k_70f8e5a03c"
 msgstr "点击携带"
@@ -600,7 +600,7 @@ msgid "lng_op_k_71fa3bd0e5"
 msgstr "登录成功"
 
 msgid "lng_op_k_721512cd6a"
-msgstr "获取应用组配置"
+msgstr "ดึงค่ากำหนดกลุ่มแอป"
 
 msgid "lng_op_k_723561de78"
 msgstr "购买百通宝商品"
@@ -684,7 +684,7 @@ msgid "lng_op_k_7ef71f86c6"
 msgstr "战斗失败撤退"
 
 msgid "lng_op_k_805d8d51cf"
-msgstr "点击进入游戏"
+msgstr "คลิกเข้าเกม"
 
 msgid "lng_op_k_80e252fc70"
 msgstr "检查回到委托列表"
@@ -693,7 +693,7 @@ msgid "lng_op_k_81855c088a"
 msgstr "兑换后确认"
 
 msgid "lng_op_k_8185b85cab"
-msgstr "执行应用"
+msgstr "รันแอป"
 
 msgid "lng_op_k_821e0282aa"
 msgstr "识别编队角色"
@@ -753,7 +753,7 @@ msgid "lng_op_k_89d65214bc"
 msgstr "抉择恶名狩猎"
 
 msgid "lng_op_k_8bd843bfad"
-msgstr "识别电量"
+msgstr "ตรวจจับพลังงาน"
 
 msgid "lng_op_k_8bf32762ce"
 msgstr "完成后等待加载"
@@ -867,7 +867,7 @@ msgid "lng_op_k_9b9d683fde"
 msgstr "快捷手册-日常"
 
 msgid "lng_op_k_9bd8fad4ca"
-msgstr "打开并进入游戏"
+msgstr "เปิดและเข้าเกม"
 
 msgid "lng_op_k_9d9262eb5c"
 msgstr "已在好物铺-购买"
@@ -951,7 +951,7 @@ msgid "lng_op_k_afc09c80c9"
 msgstr "识别特殊移动"
 
 msgid "lng_op_k_afd5dcd4eb"
-msgstr "切换账号后处理"
+msgstr "หลังสลับบัญชี"
 
 msgid "lng_op_k_b0ef904897"
 msgstr "丢弃"
@@ -1098,13 +1098,13 @@ msgid "lng_op_k_c63dd3e808"
 msgstr "เทเลพอร์ตบนแผนที่"
 
 msgid "lng_op_k_c64c0a02ed"
-msgstr "检测游戏窗口"
+msgstr "ตรวจสอบหน้าต่างเกม"
 
 msgid "lng_op_k_c7524d1b3a"
 msgstr "任务全部领取"
 
 msgid "lng_op_k_c794ce99de"
-msgstr "切换实例配置"
+msgstr "สลับคอนฟิกอินสแตนซ์"
 
 msgid "lng_op_k_c83696e119"
 msgstr "传送回录像店"
@@ -1172,10 +1172,10 @@ msgid "lng_op_k_d89666e308"
 msgstr "领取积分"
 
 msgid "lng_op_k_d8e807f1ed"
-msgstr "运行应用组"
+msgstr "รันกลุ่มแอป"
 
 msgid "lng_op_k_d9665506a3"
-msgstr "未知画面"
+msgstr "หน้าจอไม่รู้จัก"
 
 msgid "lng_op_k_da656945ec"
 msgstr "确认恢复电量"
@@ -1259,7 +1259,7 @@ msgid "lng_op_k_eaeb621df7"
 msgstr "国服-输入账号密码"
 
 msgid "lng_op_k_eaf4789c80"
-msgstr "等待游戏打开"
+msgstr "รอเกมเปิด"
 
 msgid "lng_op_k_eb3bf178c2"
 msgstr "选择云纹徽商品"
@@ -1322,7 +1322,7 @@ msgid "lng_op_k_f91c4f940f"
 msgstr "点击取消售卖"
 
 msgid "lng_op_k_faa170c2c8"
-msgstr "查找并选择下一个可执行任务"
+msgstr "ค้นหาและเลือกงานถัดไป"
 
 msgid "lng_op_k_faaadc447b"
 msgstr "ลำดับ"
@@ -1514,7 +1514,7 @@ msgid "lng_status_k_2129e5c52e"
 msgstr "已选择邦布"
 
 msgid "lng_status_k_22c7dfbd9c"
-msgstr "没有可运行的计划"
+msgstr "ไม่มีแผนที่รันได้"
 
 msgid "lng_status_k_2322c7b4c7"
 msgstr "未找到可购买商品"
@@ -1835,7 +1835,7 @@ msgid "lng_status_k_846c7cbb5a"
 msgstr "开始移动"
 
 msgid "lng_status_k_84f2932f54"
-msgstr "未在地图页面"
+msgstr "ไม่อยู่ในหน้าแผนที่"
 
 msgid "lng_status_k_85b437b427"
 msgstr "未找到返回按钮"
@@ -1979,7 +1979,7 @@ msgid "lng_status_k_b3a70578f0"
 msgstr "可收获"
 
 msgid "lng_status_k_b4a3e3e2e0"
-msgstr "大世界"
+msgstr "โลกเปิด"
 
 msgid "lng_status_k_b5bddf6088"
 msgstr "没有加成"
@@ -2213,7 +2213,7 @@ msgid "lng_status_k_fce8a33b99"
 msgstr "迷失之地-大世界"
 
 msgid "lng_status_k_fe0cc2a89a"
-msgstr "全部结束"
+msgstr "เสร็จสิ้นทั้งหมด"
 
 msgid "lng_status_k_fe1f394c35"
 msgstr "手柄灵敏度检测需先完成鼠标灵敏度检测 (turn_dx)"
@@ -3372,7 +3372,7 @@ msgid "lng_ui_k_5f24084433"
 msgstr "เลื่อน Y ชั้นภาพ"
 
 msgid "lng_ui_k_5f411223ca"
-msgstr "返回"
+msgstr "กลับ"
 
 msgid "lng_ui_k_5f4d71f977"
 msgstr "ลำดับความสำคัญประเภทโซน"
@@ -6149,3 +6149,78 @@ msgstr "โปรดจัดการด้วยตนเองอย่าง
 
 msgid "Auto-fill related configuration after selection"
 msgstr "เติมค่าการกำหนดค่าที่เกี่ยวข้องโดยอัตโนมัติหลังจากเลือก"
+
+msgid "HDR disabled"
+msgstr "ปิด HDR แล้ว"
+
+msgid "HDR enabled"
+msgstr "เปิด HDR แล้ว"
+
+msgid "Retry"
+msgstr "ลองใหม่"
+
+msgid "Wait"
+msgstr "รอ"
+
+msgid "Game window not open: %(title)s"
+msgstr "ยังไม่เปิดหน้าต่างเกม %(title)s"
+
+msgid "Game path not configured"
+msgstr "ยังไม่ได้ตั้งค่าเส้นทางเกม"
+
+msgid "Game path not configured. Go to [ Account Management ] -> [ Game Path ] to set manually."
+msgstr "ยังไม่ได้ตั้งค่าเส้นทางเกม ไปที่ [ จัดการบัญชี ] -> [ เส้นทางเกม ] เพื่อตั้งค่าด้วยตนเอง"
+
+msgid "Failed to set registry"
+msgstr "ตั้งค่ารีจิสทรีล้มเหลว"
+
+msgid "Failed to modify registry"
+msgstr "แก้ไขรีจิสทรีล้มเหลว"
+
+msgid "No game screenshot captured"
+msgstr "ไม่ได้รับภาพหน้าจอเกม"
+
+msgid "Account/password not configured"
+msgstr "ยังไม่ได้ตั้งค่าบัญชี/รหัสผ่าน"
+
+msgid "Bilibili username not configured; cannot switch logged-in Bilibili account"
+msgstr "ยังไม่ได้ตั้งค่าชื่อผู้ใช้ Bilibili ไม่สามารถสลับบัญชี Bilibili ที่ล็อกอินอยู่ได้"
+
+msgid "Logged-in user not found: %(name)s"
+msgstr "ไม่พบผู้ใช้ที่ล็อกอิน: %(name)s"
+
+msgid "Resource download timed out"
+msgstr "ดาวน์โหลดทรัพยากรหมดเวลา"
+
+msgid "Waiting to switch account"
+msgstr "รอสลับบัญชี"
+
+msgid "Waiting after enter-game click"
+msgstr "รอหลังคลิกเข้าเกม"
+
+msgid "Waiting for loading or open world after login"
+msgstr "รอโหลดหรือเข้าโลกเปิดหลังล็อกอินสำเร็จ"
+
+msgid "Exception"
+msgstr "ข้อผิดพลาด"
+
+msgid "Game client language"
+msgstr "ภาษาในเกม (client)"
+
+msgid "Thai"
+msgstr "ไทย"
+
+msgid "大世界-普通"
+msgstr "โลกเปิด-ปกติ"
+
+msgid "按钮-菜单"
+msgstr "ปุ่ม-เมนู"
+
+msgid "按钮-返回"
+msgstr "ปุ่ม-กลับ"
+
+msgid "菜单"
+msgstr "เมนู"
+
+msgid "地图"
+msgstr "แผนที่"

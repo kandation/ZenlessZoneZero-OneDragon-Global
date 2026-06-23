@@ -1,6 +1,8 @@
 from enum import Enum
 from typing import Any
 
+from one_dragon.i18n import Lng
+
 
 class OperationRoundResultEnum(Enum):
     RETRY = 0  # See code.
@@ -34,12 +36,12 @@ class OperationRoundResult:
     @property
     def status_display(self) -> str:
         if self.result == OperationRoundResultEnum.SUCCESS:
-            return '成功'
+            return Lng.OP_SUCCESS
         elif self.result == OperationRoundResultEnum.RETRY:
-            return '重试'
+            return 'Retry'
         elif self.result == OperationRoundResultEnum.WAIT:
-            return '等待'
+            return 'Wait'
         elif self.result == OperationRoundResultEnum.FAIL:
-            return '失败'
+            return Lng.OP_K_ACD5CB847A
         else:
-            return '未知'
+            return Lng.OP_K_1622DC9B6B

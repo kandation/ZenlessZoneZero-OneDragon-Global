@@ -26,9 +26,11 @@ _gt_game_warned = False
 
 
 def ocr_locale_for_game_client(game_language: str | None) -> str:
-    """Map account ``game_language`` (cn/en) to OCR catalog locale."""
+    """Map account ``game_language`` (cn/en/th) to OCR catalog locale."""
     if game_language == 'en':
         return 'en'
+    if game_language == 'th':
+        return 'th'
     return 'zh'
 
 

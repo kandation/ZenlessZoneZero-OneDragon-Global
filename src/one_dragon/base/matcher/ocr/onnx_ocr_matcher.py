@@ -1,4 +1,5 @@
 import os
+import shutil
 import threading
 import time
 from collections.abc import Callable
@@ -12,12 +13,30 @@ from one_dragon.base.matcher.ocr.ocr_match_result import OcrMatchResult
 from one_dragon.base.matcher.ocr.ocr_matcher import OcrMatcher
 from one_dragon.base.web.common_downloader import CommonDownloaderParam
 from one_dragon.base.web.zip_downloader import ZipDownloader
-from one_dragon.utils import os_utils, str_utils
+from one_dragon.utils import http_utils, os_utils, str_utils
 from one_dragon.utils.i18_utils import gt
-from one_dragon.utils.log_i18n import log_nt, log_pt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 DEFAULT_OCR_MODEL_NAME: str = 'ppocrv5'
+TH_OCR_MODEL_NAME: str = 'ppocrv5_th'
+THAI_REC_ONNX_URL: str = (
+    'https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/thai/rec.onnx'
+)
+THAI_DICT_URL: str = (
+    'https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/thai/dict.txt'
+)
+
+
+def _log_ocr_debug(summary: str, elapsed_s: float) -> None:
+    """Log OCR at DEBUG only when text was recognized (skip empty scans)."""
+    if not log.isEnabledFor(DEBUG) or not summary:
+        return
+    log.debug(*log_nt(
+        'OCR result %(texts)s in %(seconds).2f s',
+        texts=summary,
+        seconds=elapsed_s,
+    ))
 GITHUB_DOWNLOAD_URL: str = 'https://github.com/OneDragon-Anything/OneDragon-Env/releases/download'
 GITEE_DOWNLOAD_URL: str = 'https://gitee.com/OneDragon-Anything/OneDragon-Env/releases/download'
 
@@ -44,13 +63,85 @@ def get_final_file_list(ocr_model_name: str) -> list[str]:
     :return:
     """
     base_dir = get_ocr_model_dir(ocr_model_name)
+    dict_name = 'ppocrv5_th_dict.txt' if ocr_model_name == TH_OCR_MODEL_NAME else 'ppocrv5_dict.txt'
     return [
         os.path.join(base_dir, 'det.onnx'),
         os.path.join(base_dir, 'rec.onnx'),
         os.path.join(base_dir, 'cls.onnx'),
-        os.path.join(base_dir, 'ppocrv5_dict.txt'),
+        os.path.join(base_dir, dict_name),
         os.path.join(base_dir, 'simfang.ttf'),
     ]
+
+
+def ocr_model_for_game_language(game_language: str | None) -> str:
+    """Pick ONNX OCR bundle from game client language (not UI language)."""
+    if game_language == 'th':
+        return TH_OCR_MODEL_NAME
+    return DEFAULT_OCR_MODEL_NAME
+
+
+def _download_url_to_file(
+    url: str,
+    dest_path: str,
+    *,
+    proxy_url: str | None = None,
+    progress_callback: Callable[[float, str], None] | None = None,
+) -> bool:
+    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+    try:
+        return http_utils.download_file(
+            url,
+            dest_path,
+            proxy=proxy_url,
+            progress_callback=progress_callback,
+        )
+    except Exception:
+        log.error(*log_nt('Failed to download OCR asset from %(url)s', url=url), exc_info=True)
+        return False
+
+
+def ensure_thai_ocr_model_files(
+    *,
+    proxy_url: str | None = None,
+    progress_callback: Callable[[float, str], None] | None = None,
+) -> bool:
+    """Assemble ``ppocrv5_th``: shared det/cls from ``ppocrv5`` + Thai rec/dict from HuggingFace."""
+    th_dir = get_ocr_model_dir(TH_OCR_MODEL_NAME)
+    base_dir = get_ocr_model_dir(DEFAULT_OCR_MODEL_NAME)
+    os.makedirs(th_dir, exist_ok=True)
+
+    for name in ('det.onnx', 'cls.onnx', 'simfang.ttf'):
+        dst = os.path.join(th_dir, name)
+        src = os.path.join(base_dir, name)
+        if os.path.isfile(dst):
+            continue
+        if not os.path.isfile(src):
+            log.error(*log_nt('Base OCR model missing %(path)s — download ppocrv5 first', path=src))
+            return False
+        shutil.copy2(src, dst)
+
+    rec_path = os.path.join(th_dir, 'rec.onnx')
+    dict_path = os.path.join(th_dir, 'ppocrv5_th_dict.txt')
+    if not os.path.isfile(rec_path):
+        log.info(*log_nt('Downloading Thai OCR recognition model'))
+        if not _download_url_to_file(
+            THAI_REC_ONNX_URL,
+            rec_path,
+            proxy_url=proxy_url,
+            progress_callback=progress_callback,
+        ):
+            return False
+    if not os.path.isfile(dict_path):
+        log.info(*log_nt('Downloading Thai OCR character dictionary'))
+        if not _download_url_to_file(
+            THAI_DICT_URL,
+            dict_path,
+            proxy_url=proxy_url,
+            progress_callback=progress_callback,
+        ):
+            return False
+
+    return all(os.path.isfile(path) for path in get_final_file_list(TH_OCR_MODEL_NAME))
 
 
 class OnnxOcrParam:
@@ -110,6 +201,26 @@ class OnnxOcrParam:
             'det_limit_side_len': self.det_limit_side_len,
         }
 
+
+def build_ocr_param_for_game_language(
+    game_language: str | None,
+    *,
+    use_gpu: bool,
+    det_limit_side_len: float,
+) -> OnnxOcrParam:
+    """Build OCR params; Thai clients use ``ppocrv5_th`` (Thai+English rec model)."""
+    model_name = ocr_model_for_game_language(game_language)
+    if model_name == TH_OCR_MODEL_NAME:
+        return OnnxOcrParam(
+            ocr_model_name=TH_OCR_MODEL_NAME,
+            dict_name='ppocrv5_th_dict.txt',
+            use_gpu=use_gpu,
+            det_limit_side_len=det_limit_side_len,
+        )
+    return OnnxOcrParam(
+        use_gpu=use_gpu,
+        det_limit_side_len=det_limit_side_len,
+    )
 
 
 class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
@@ -187,19 +298,43 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
                 log.info(*log_nt('OCR model loaded'))
                 return True
 
-            # See code.
-            done: bool = self.download(
-                download_by_github=download_by_github,
-                download_by_gitee=download_by_gitee,
-                download_by_mirror_chan=download_by_mirror_chan,
-                proxy_url=proxy_url,
-                ghproxy_url=ghproxy_url,
-                skip_if_existed=skip_if_existed,
-                progress_callback=progress_callback
-            )
-            if not done:
-                log.error(*log_nt('Failed to download OCR model'))
-                return False
+            if self._ocr_param.ocr_model_name == TH_OCR_MODEL_NAME:
+                base = OnnxOcrMatcher(
+                    OnnxOcrParam(
+                        use_gpu=self._ocr_param.use_gpu,
+                        det_limit_side_len=self._ocr_param.det_limit_side_len,
+                    )
+                )
+                if not base.download(
+                    download_by_github=download_by_github,
+                    download_by_gitee=download_by_gitee,
+                    download_by_mirror_chan=download_by_mirror_chan,
+                    proxy_url=proxy_url,
+                    ghproxy_url=ghproxy_url,
+                    skip_if_existed=skip_if_existed,
+                    progress_callback=progress_callback,
+                ):
+                    log.error(*log_nt('Failed to download base OCR model for Thai bundle'))
+                    return False
+                if not ensure_thai_ocr_model_files(
+                    proxy_url=proxy_url,
+                    progress_callback=progress_callback,
+                ):
+                    log.error(*log_nt('Failed to prepare Thai OCR model'))
+                    return False
+            else:
+                done: bool = self.download(
+                    download_by_github=download_by_github,
+                    download_by_gitee=download_by_gitee,
+                    download_by_mirror_chan=download_by_mirror_chan,
+                    proxy_url=proxy_url,
+                    ghproxy_url=ghproxy_url,
+                    skip_if_existed=skip_if_existed,
+                    progress_callback=progress_callback
+                )
+                if not done:
+                    log.error(*log_nt('Failed to download OCR model'))
+                    return False
 
             # See code.
             from onnxocr.onnx_paddleocr import ONNXPaddleOcr
@@ -267,8 +402,6 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             cls=self._ocr_param.use_angle_cls
         )
         if len(scan_result_list) == 0:
-            if log.isEnabledFor(DEBUG):
-                log.debug(*log_pt('OCR result %s took %.2f seconds', result_map.keys(), time.time() - start_time))
             return result_map
 
         scan_result = scan_result_list[0]
@@ -302,8 +435,8 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         self._emit_overlay_vision(result_map)
         self._emit_overlay_perf_and_timeline(elapsed_ms, len(result_map))
 
-        if log.isEnabledFor(DEBUG):
-            log.debug(*log_pt('OCR result %s took %.2f seconds', result_map.keys(), time.time() - start_time))
+        if result_map:
+            _log_ocr_debug(', '.join(result_map.keys()), time.time() - start_time)
         return result_map
 
     def _run_ocr_without_det(self, image: MatLike, threshold: float = 0) -> str:
@@ -330,8 +463,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         if img_result[0][1] < threshold:
             log.debug(*log_nt('OCR model recognition confidence below threshold'))
             return ""
-        if log.isEnabledFor(DEBUG):
-            log.debug(*log_pt('OCR result %s took %.2f seconds', scan_result, time.time() - start_time))
+        _log_ocr_debug(img_result[0][0], time.time() - start_time)
         return img_result[0][0]
 
     def match_words(
@@ -429,8 +561,11 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         self._emit_overlay_vision_from_ocr_results(ocr_result_list)
         self._emit_overlay_perf_and_timeline(elapsed_ms, len(ocr_result_list))
 
-        if log.isEnabledFor(DEBUG):
-            log.debug(*log_pt('OCR result %s took %.2f seconds', [i.data for i in ocr_result_list], time.time() - start_time))
+        if ocr_result_list:
+            _log_ocr_debug(
+                ', '.join(i.data for i in ocr_result_list),
+                time.time() - start_time,
+            )
 
         return ocr_result_list
 

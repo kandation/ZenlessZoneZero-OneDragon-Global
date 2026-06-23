@@ -14,7 +14,11 @@ from one_dragon.base.controller.controller_base import ControllerBase
 from one_dragon.base.controller.pc_button.pc_button_listener import PcButtonListener
 from one_dragon.base.matcher.ocr.ocr_matcher import OcrMatcher
 from one_dragon.base.matcher.ocr.ocr_service import OcrService
-from one_dragon.base.matcher.ocr.onnx_ocr_matcher import OnnxOcrMatcher, OnnxOcrParam
+from one_dragon.base.matcher.ocr.onnx_ocr_matcher import (
+    OnnxOcrMatcher,
+    OnnxOcrParam,
+    build_ocr_param_for_game_language,
+)
 from one_dragon.base.matcher.template_matcher import TemplateMatcher
 from one_dragon.base.operation.application.application_factory_manager import (
     ApplicationFactoryManager,
@@ -69,12 +73,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         self.tm: TemplateMatcher = TemplateMatcher(self.template_loader)
         self.tm.overlay_debug_bus = self.overlay_debug_bus
 
-        self.ocr: OcrMatcher = OnnxOcrMatcher(
-            OnnxOcrParam(
-                use_gpu=self.model_config.ocr_use_gpu,
-                det_limit_side_len=max(self.project_config.screen_standard_width, self.project_config.screen_standard_height),
-            )
-        )
+        self.ocr = self._create_ocr_matcher()
         self.ocr.overlay_debug_bus = self.overlay_debug_bus
         self.ocr_service: OcrService = OcrService(ocr_matcher=self.ocr)
         self.controller: ControllerBase | None = None
@@ -277,13 +276,13 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
                 self.app_group_manager.set_default_apps(self.run_context.default_group_apps)
                 self._application_registered = True
 
-            self.init_ocr()
-
             self.screen_loader.reload()
             self._load_plugin_screens()
 
             # See code.
             self.reload_instance_config()
+
+            self.init_ocr()
 
             # See code.
             self.init_controller()
@@ -483,6 +482,53 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
                 del self.__dict__[prop]
 
         self.sync_ocr_text_language()
+        self.sync_ocr_engine()
+
+    def _ocr_det_limit_side_len(self) -> float:
+        return float(max(
+            self.project_config.screen_standard_width,
+            self.project_config.screen_standard_height,
+        ))
+
+    def _game_language_for_ocr(self) -> str | None:
+        try:
+            return self.game_account_config.game_language
+        except Exception:
+            return None
+
+    def _create_ocr_matcher(self) -> OnnxOcrMatcher:
+        param = build_ocr_param_for_game_language(
+            self._game_language_for_ocr(),
+            use_gpu=self.model_config.ocr_use_gpu,
+            det_limit_side_len=self._ocr_det_limit_side_len(),
+        )
+        matcher = OnnxOcrMatcher(param)
+        matcher.overlay_debug_bus = self.overlay_debug_bus
+        return matcher
+
+    def sync_ocr_engine(self) -> None:
+        """Recreate OCR matcher when game client language changes (e.g. cn → th model)."""
+        new_param = build_ocr_param_for_game_language(
+            self._game_language_for_ocr(),
+            use_gpu=self.model_config.ocr_use_gpu,
+            det_limit_side_len=self._ocr_det_limit_side_len(),
+        )
+        if isinstance(self.ocr, OnnxOcrMatcher):
+            old = self.ocr._ocr_param
+            if (
+                old.ocr_model_name == new_param.ocr_model_name
+                and old.rec_char_dict_path == new_param.rec_char_dict_path
+                and old.use_gpu == new_param.use_gpu
+                and old.det_limit_side_len == new_param.det_limit_side_len
+            ):
+                return
+        log.info(*log_nt(
+            'Switching OCR model to %(model)s for game language',
+            model=new_param.ocr_model_name,
+        ))
+        self.ocr = OnnxOcrMatcher(new_param)
+        self.ocr.overlay_debug_bus = self.overlay_debug_bus
+        self.ocr_service = OcrService(ocr_matcher=self.ocr)
 
     def sync_ocr_text_language(self) -> str:
         """Align OCR catalog locale with game client language (not UI language)."""

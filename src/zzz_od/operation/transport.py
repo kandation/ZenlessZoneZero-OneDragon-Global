@@ -16,7 +16,7 @@ from one_dragon.i18n import Lng
 
 class Transport(ZOperation):
 
-    STATUS_NOT_IN_MAP: ClassVar[str] = '未在地图页面'
+    STATUS_NOT_IN_MAP: ClassVar[str] = Lng.STATUS_K_84F2932F54
 
     def __init__(self, ctx: ZContext, area_name: str, tp_name: str, wait_at_last: bool = True):
         """

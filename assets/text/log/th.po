@@ -3941,3 +3941,63 @@ msgstr "[Gear chase] Added opening gear to top priority: [%(p0)s]"
 
 msgid "Added co-op agent gear attribute to top priority: [%(p0)s]"
 msgstr "Added co-op agent gear attribute to top priority: [%(p0)s]"
+
+msgid "Operation [ %(name)s ]"
+msgstr "คำสั่ง [ %(name)s ]"
+
+msgid "%(p0)s node %(p1)s returned status %(p2)s"
+msgstr "%(p0)s โหนด %(p1)s สถานะส่งคืน %(p2)s"
+
+msgid "%(p0)s execution succeeded, returned status %(p1)s"
+msgstr "%(p0)s ดำเนินการสำเร็จ สถานะส่งคืน %(p1)s"
+
+msgid "%(p0)s execution failed, returned status %(p1)s"
+msgstr "%(p0)s ดำเนินการล้มเหลว สถานะส่งคืน %(p1)s"
+
+msgid "Game window not open: %(title)s"
+msgstr "ยังไม่เปิดหน้าต่างเกม %(title)s"
+
+msgid "OCR result %(texts)s in %(seconds).2f s"
+msgstr "ผลลัพธ์ OCR %(texts)s ใช้เวลา %(seconds).2f"
+
+msgid "Application disabled: %(name)s"
+msgstr "แอปถูกปิดใช้งาน %(name)s"
+
+msgid "Application completed: %(name)s"
+msgstr "แอปเสร็จแล้ว %(name)s"
+
+msgid "Application not found: %(app_id)s"
+msgstr "ไม่พบแอป %(app_id)s"
+
+msgid "Application group not found: %(group_id)s"
+msgstr "ไม่พบกลุ่มแอป %(group_id)s"
+
+msgid "Not found: %(target)s"
+msgstr "ไม่พบ %(target)s"
+
+msgid "Remaining battery: %(value)s"
+msgstr "พลังงานคงเหลือ %(value)s"
+
+msgid "No account switch needed"
+msgstr "ไม่ต้องสลับบัญชี"
+
+msgid "Switching OCR model to %(model)s for game language"
+msgstr "สลับโมเดล OCR เป็น %(model)s ตามภาษาเกม"
+
+msgid "Downloading Thai OCR recognition model"
+msgstr "กำลังดาวน์โหลดโมเดล OCR ภาษาไทย"
+
+msgid "Downloading Thai OCR character dictionary"
+msgstr "กำลังดาวน์โหลดพจนานุกรมตัวอักษร OCR ภาษาไทย"
+
+msgid "Failed to prepare Thai OCR model"
+msgstr "เตรียมโมเดล OCR ภาษาไทยไม่สำเร็จ"
+
+msgid "Failed to download base OCR model for Thai bundle"
+msgstr "ดาวน์โหลดโมเดล OCR พื้นฐานสำหรับชุดภาษาไทยไม่สำเร็จ"
+
+msgid "Failed to download OCR asset from %(url)s"
+msgstr "ดาวน์โหลดไฟล์ OCR จาก %(url)s ไม่สำเร็จ"
+
+msgid "Base OCR model missing %(path)s — download ppocrv5 first"
+msgstr "ไม่พบโมเดล OCR พื้นฐาน %(path)s — ดาวน์โหลด ppocrv5 ก่อน"

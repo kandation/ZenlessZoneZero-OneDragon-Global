@@ -9,13 +9,15 @@ from one_dragon.base.operation.operation import Operation
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
-from one_dragon.utils.i18_utils import gt
 from one_dragon.i18n import Lng
+from one_dragon.i18n.display_text import resolve_display_text
+from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import format_log_message
 
 
 class GroupApplication(Application):
 
-    STATUS_ALL_DONE: ClassVar[str] = '全部结束'
+    STATUS_ALL_DONE: ClassVar[str] = Lng.STATUS_K_FE0CC2A89A
     STATUS_NEXT: ClassVar[str] = '下一个'
 
     def __init__(
@@ -47,7 +49,10 @@ class GroupApplication(Application):
             group_id=self._group_id,
         )
         if self._group_config is None:
-            return self.round_fail(status=f"未找到应用组 {self._group_id}")
+            return self.round_fail(status=format_log_message(
+                'Application group not found: %(group_id)s',
+                group_id=self._group_id,
+            ))
 
         self._current_app_idx = 0
         return self.round_success()
@@ -72,9 +77,15 @@ class GroupApplication(Application):
         )
         self._current_app_idx += 1
         if app is None:
-            return self.round_fail(status=f"未找到应用 {config_item.app_id}")
+            return self.round_fail(status=format_log_message(
+                'Application not found: %(app_id)s',
+                app_id=config_item.app_id,
+            ))
         if not config_item.enabled:
-            return self.round_success(status=f'应用未启用 {app.op_name}')
+            return self.round_success(status=format_log_message(
+                'Application disabled: %(name)s',
+                name=resolve_display_text(app.op_name),
+            ))
         run_record = self.ctx.run_context.get_run_record(
             app_id=app.app_id,
             instance_idx=self.ctx.current_instance_idx,
@@ -82,7 +93,10 @@ class GroupApplication(Application):
         if run_record is not None:
             run_record.check_and_update_status()
             if run_record.is_done:
-                return self.round_success(status=f'应用已完成 {app.op_name}')
+                return self.round_success(status=format_log_message(
+                    'Application completed: %(name)s',
+                    name=resolve_display_text(app.op_name),
+                ))
 
         old_group_id = self.ctx.run_context.current_group_id
         old_app_id = self.ctx.run_context.current_app_id

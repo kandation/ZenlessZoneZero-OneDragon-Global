@@ -1,99 +1,5100 @@
+#
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 # game en
-msgid 'lng_game_k_01f3de6f8f'
-msgstr '邦布商人'
+msgid "lng_game_k_01f3de6f8f"
+msgstr "Bangboo Merchant"
 
-msgid 'lng_game_k_11e7735d0a'
-msgstr '正确时机点击按键上鱼'
+msgid "lng_game_k_11e7735d0a"
+msgstr "Press button at correct timing to catch fish"
 
-msgid 'lng_game_k_184219e01b'
-msgstr '制造'
+msgid "lng_game_k_184219e01b"
+msgstr "Craft"
 
-msgid 'lng_game_k_1b3969e363'
-msgstr '有同流派武备'
+msgid "lng_game_k_1b3969e363"
+msgstr "Has Same Faction Gear"
 
-msgid 'lng_game_k_1d410d8793'
-msgstr '及时补给'
+msgid "lng_game_k_1d410d8793"
+msgstr "Timely Supply"
 
-msgid 'lng_game_k_254c9df741'
-msgstr '交换鸣徽'
+msgid "lng_game_k_254c9df741"
+msgstr "Swap Resonia"
 
-msgid 'lng_game_k_292bca4d66'
-msgstr '游历'
+msgid "lng_game_k_292bca4d66"
+msgstr "Travel"
 
-msgid 'lng_game_k_2b40493127'
-msgstr '邦巢'
+msgid "lng_game_k_2b40493127"
+msgstr "Bangboo Nest"
 
-msgid 'lng_game_k_2d8662f77a'
-msgstr '自动托管'
+msgid "lng_game_k_2d8662f77a"
+msgstr "Auto Mode"
 
-msgid 'lng_game_k_3466d5f4db'
-msgstr '长按'
+msgid "lng_game_k_3466d5f4db"
+msgstr "Hold"
 
-msgid 'lng_game_k_3eab44ee9a'
-msgstr '点击按键抛竿'
+msgid "lng_game_k_3eab44ee9a"
+msgstr "Press button to cast"
 
-msgid 'lng_game_k_4ff67d888a'
-msgstr '随便观'
+msgid "lng_game_k_4ff67d888a"
+msgstr "Suibian Temple"
 
-msgid 'lng_game_k_516b6b4606'
-msgstr '随便观-游历派遣'
+msgid "lng_game_k_516b6b4606"
+msgstr "Suibian Temple - Expedition"
 
-msgid 'lng_game_k_5c6d3364c9'
-msgstr '确认鸣徽'
+msgid "lng_game_k_5c6d3364c9"
+msgstr "Confirm Resonia"
 
-msgid 'lng_game_k_5f67c41f8f'
-msgstr '离开空洞'
+msgid "lng_game_k_5f67c41f8f"
+msgstr "Leave Hollow"
 
-msgid 'lng_game_k_633a4fb7a4'
-msgstr '等待上鱼'
+msgid "lng_game_k_633a4fb7a4"
+msgstr "Wait for fish to bite"
 
-msgid 'lng_game_k_6fde4a2d24'
-msgstr '德丰大押'
+msgid "lng_game_k_6fde4a2d24"
+msgstr "Dew Feng Pawnshop"
 
-msgid 'lng_game_k_733f796445'
-msgstr '不宜久留'
+msgid "lng_game_k_733f796445"
+msgstr "Don't Linger"
 
-msgid 'lng_game_k_96d0694edb'
-msgstr '齿轮硬币不足'
+msgid "lng_game_k_96d0694edb"
+msgstr "Insufficient Gear Coins"
 
-msgid 'lng_game_k_9ce557018e'
-msgstr '好物铺'
+msgid "lng_game_k_9ce557018e"
+msgstr "Goods Shop"
 
-msgid 'lng_game_k_a491b4e793'
-msgstr '饮茶仙'
+msgid "lng_game_k_a491b4e793"
+msgstr "Tea Master"
 
-msgid 'lng_game_k_aed1cc6d25'
-msgstr '连点'
+msgid "lng_game_k_aed1cc6d25"
+msgstr "Rapid Tap"
 
-msgid 'lng_game_k_b6b784a958'
-msgstr '恶名狩猎战斗'
+msgid "lng_game_k_b6b784a958"
+msgstr "Notorious Hunt Battle"
 
-msgid 'lng_game_k_bdc336339c'
-msgstr '购买'
+msgid "lng_game_k_bdc336339c"
+msgstr "Purchase"
 
-msgid 'lng_game_k_c4590777f8'
-msgstr '关键进展'
+msgid "lng_game_k_c4590777f8"
+msgstr "Key Progress"
 
-msgid 'lng_game_k_cee6c599fd'
-msgstr '售卖铺'
+msgid "lng_game_k_cee6c599fd"
+msgstr "Vendor"
 
-msgid 'lng_game_k_d08d1d4c89'
-msgstr '丢弃鸣徽'
+msgid "lng_game_k_d08d1d4c89"
+msgstr "Discard Resonia"
 
-msgid 'lng_game_k_d9c84462d3'
-msgstr '清除侵蚀症状'
+msgid "lng_game_k_d9c84462d3"
+msgstr "Clear Corruption Symptoms"
 
-msgid 'lng_game_k_f08afd1f82'
-msgstr '已选择'
+msgid "lng_game_k_f08afd1f82"
+msgstr "Selected"
 
-msgid 'lng_game_k_f98dca8909'
-msgstr '空洞操作器'
+msgid "lng_game_k_f98dca8909"
+msgstr "Hollow Operator"
 
-msgid 'lng_game_shiyu_defense'
-msgstr 'Shiyu Defense'
+msgid "lng_game_shiyu_defense"
+msgstr "Shiyu Defense"
 
+msgid "0001-起点"
+msgstr "0001-Start"
+
+msgid "0002-齿轮硬币箱"
+msgstr "0002-Gear Coin Box"
+
+msgid "0003-危机"
+msgstr "0003-Crisis"
+
+msgid "0004-业绩考察点"
+msgstr "0004-Performance Checkpoint"
+
+msgid "0006-及时补给"
+msgstr "0006-Timely Supply"
+
+msgid "0007-插件获取"
+msgstr "0007-Plugin Acquisition"
+
+msgid "0008-扭蛋机"
+msgstr "0008-Gachapon Machine"
+
+msgid "0009-呼叫增援"
+msgstr "0009-Call for Backup"
+
+msgid "0010-秘径"
+msgstr "0010-Secret Path"
+
+msgid "0011-操纵杆"
+msgstr "0011-Joystick"
+
+msgid "0012-邂逅"
+msgstr "0012-Encounter"
+
+msgid "0013-侵蚀扭蛋机"
+msgstr "0013-Corrupted Gachapon Machine"
+
+msgid "0014-临时拍档"
+msgstr "0014-Temporary Partner"
+
+msgid "0015-假面研究者"
+msgstr "0015-Masked Researcher"
+
+msgid "0016-鸣徽催化剂"
+msgstr "0016-Resonia Catalyst"
+
+msgid "0017-调查员"
+msgstr "0017-Investigator"
+
+msgid "0018-盗洞客"
+msgstr "0018-Tunnel Digger"
+
+msgid "0019-邦布商人"
+msgstr "0019-Bangboo Merchant"
+
+msgid "0020-门扉禁闭-财富"
+msgstr "0020-Door Closed - Wealth"
+
+msgid "0021-顽固的障碍物"
+msgstr "0021-Stubborn Obstacle"
+
+msgid "0022-门扉禁闭-侵蚀"
+msgstr "0022-Door Closed - Erosion"
+
+msgid "0023-残破的障碍物"
+msgstr "0023-Broken Obstacle"
+
+msgid "0024-双重危机"
+msgstr "0024-Double Crisis"
+
+msgid "0025-门扉禁闭-善战"
+msgstr "0025-Door Closed - Combat"
+
+msgid "0026-开启的门"
+msgstr "0026-Open Door"
+
+msgid "0027-安全区"
+msgstr "0027-Safe Zone"
+
+msgid "0028-休息区"
+msgstr "0028-Rest Area"
+
+msgid "0029-失联"
+msgstr "0029-Lost Contact"
+
+msgid "0030-侵蚀"
+msgstr "0030-Erosion"
+
+msgid "0031-净化室"
+msgstr "0031-Purification Room"
+
+msgid "0032-传送点"
+msgstr "Transfer Point"
+
+msgid "0033-真相"
+msgstr "Truth"
+
+msgid "0034-通道"
+msgstr "Passage"
+
+msgid "0035-巨兽"
+msgstr "Behemoth"
+
+msgid "0036-奇货"
+msgstr "Rare Goods"
+
+msgid "0037-盲盒区域"
+msgstr "Blind Box Area"
+
+msgid "0038-不宜久留"
+msgstr "Don't Linger"
+
+msgid "0039-奇怪的侦探"
+msgstr "Strange Detective"
+
+msgid "0040-求救的信号"
+msgstr "Distress Signal"
+
+msgid "0041-调查协会补给站"
+msgstr "Investigation Association Supply Station"
+
+msgid "0042-精锐邦布助手"
+msgstr "Elite Bangboo Assistant"
+
+msgid "0043-治安官小队"
+msgstr "Officer Squad"
+
+msgid "0044-有偿休息站"
+msgstr "Paid Rest Stop"
+
+msgid "0045-馅饼天降"
+msgstr "Pie from the Sky"
+
+msgid "0046-怀斯塔学会研究站"
+msgstr "Wista Society Research Station"
+
+msgid "0047-活化结晶"
+msgstr "Activated Crystal"
+
+msgid "0048-守门人"
+msgstr "Gatekeeper"
+
+msgid "0049-裂隙"
+msgstr "Fissure"
+
+msgid "0051-紧急撤离点"
+msgstr "Emergency Evacuation Point"
+
+msgid "0052-防卫军后勤站"
+msgstr "Defense Force Logistics Station"
+
+msgid "0053-王牌邦布助手"
+msgstr "Ace Bangboo Assistant"
+
+msgid "0054-未知区域"
+msgstr "Unknown Area"
+
+msgid "0055-奇怪的学生"
+msgstr "Strange Student"
+
+msgid "0056-零号银行"
+msgstr "Zero Bank"
+
+msgid "0057-失效节点"
+msgstr "Failed Node"
+
+msgid "0058-资源回收小组"
+msgstr "Resource Recovery Team"
+
+msgid "0059-按压式开关"
+msgstr "Press Switch"
+
+msgid "0060-弹射-上"
+msgstr "Launch - Up"
+
+msgid "0061-轨道-上"
+msgstr "Orbit - Up"
+
+msgid "0062-同伴"
+msgstr "Companion"
+
+msgid "0063-弹射-下"
+msgstr "Warp - Down"
+
+msgid "0064-弹射-左"
+msgstr "Warp - Left"
+
+msgid "0065-弹射-右"
+msgstr "Warp - Right"
+
+msgid "0066-轨道-下"
+msgstr "Rail - Down"
+
+msgid "0067-轨道-左"
+msgstr "Rail - Left"
+
+msgid "0068-轨道-右"
+msgstr "Rail - Right"
+
+msgid "0069-房屋残骸"
+msgstr "House Ruins"
+
+msgid "0070-投机客"
+msgstr "Speculator"
+
+msgid "0071-诡雾"
+msgstr "Mist"
+
+msgid "0072-限时战斗"
+msgstr "Timed Battle"
+
+msgid "0073-业绩考察点空"
+msgstr "Performance Review (Empty)"
+
+msgid "0074-秘医"
+msgstr "Mysterious Doctor"
+
+msgid "0075-全自动医疗仓"
+msgstr "Medical Pod"
+
+msgid "0076-危险目标"
+msgstr "Dangerous Target"
+
+msgid "11号"
+msgstr "Soldier 11"
+
+msgid "404入口"
+msgstr "404 Entrance"
+
+msgid "404演播厅"
+msgstr "404 Studio"
+
+msgid "8000-电视底座绿"
+msgstr "Green TV Base"
+
+msgid "8001-电视底座红"
+msgstr "Red TV Base"
+
+msgid "8002-电视底座大"
+msgstr "Large TV Base"
+
+msgid "9000-当前"
+msgstr "Current"
+
+msgid "9001-空白未通行"
+msgstr "Blank (Not Passed)"
+
+msgid "9002-空白已通行"
+msgstr "Blank (Passed)"
+
+msgid "9003-空白无法通行"
+msgstr "Blank (Impassable)"
+
+msgid "9005-空白未通行红"
+msgstr "Blank (Not Passed) Red"
+
+msgid "9999-未知"
+msgstr "Unknown"
+
+msgid "A及以下"
+msgstr "A and below"
+
+msgid "BUG盾"
+msgstr "BUG Shield"
+
+msgid "EMP手雷"
+msgstr "EMP Grenade"
+
+msgid "Fairy智能介入"
+msgstr "Fairy Intervention"
+
+msgid "Fairy转播中"
+msgstr "Fairy Broadcasting"
+
+msgid "HAND广场入口"
+msgstr "HAND Plaza Entrance"
+
+msgid "HAND总部"
+msgstr "HAND Headquarters"
+
+msgid "HIA俱乐部"
+msgstr "HIA Club"
+
+msgid "RPG弹头"
+msgstr "RPG Warhead"
+
+msgid "S及以下"
+msgstr "S and Below"
+
+msgid "T型拐"
+msgstr "T-Shaped Crowbar"
+
+msgid "[材料]游历-"
+msgstr "[Mat.] Adventure-"
+
+msgid "[空洞]中央制造区"
+msgstr "[Hollow] Central Manufacturing Zone"
+
+msgid "[空洞]旧建筑群"
+msgstr "[Hollow] Old Building Complex"
+
+msgid "[空洞]昔丘"
+msgstr "[Hollow] Former Hill"
+
+msgid "[空洞]港口工厂旧址"
+msgstr "[Hollow] Old Port Factory"
+
+msgid "[空洞]社区储运站"
+msgstr "[Hollow] Community Storage Station"
+
+msgid "[空洞]科研院旧址"
+msgstr "[Hollow] Old Research Institute"
+
+msgid "[空洞]粗加工中心"
+msgstr "[Hollow] Rough Processing Center"
+
+msgid "[空洞]职工社区旧址"
+msgstr "[Hollow] Old Worker Community"
+
+msgid "[空洞]航天城"
+msgstr "[Hollow] Aerospace City"
+
+msgid "[空洞]航天科学站"
+msgstr "[Hollow] Aerospace Science Station"
+
+msgid "[空洞]轻松公寓"
+msgstr "[Hollow] Relaxed Apartments"
+
+msgid "[空洞]辉岭石矿场"
+msgstr "[Hollow] Huiling Stone Quarry"
+
+msgid "[空洞]辉瓷加工基地"
+msgstr "[Hollow] Huici Processing Base"
+
+msgid "[空洞]青溟秘境"
+msgstr "[Hollow] Qingming Secret Realm"
+
+msgid "[获取]经营-制造"
+msgstr "[Acquire] Business - Manufacturing"
+
+msgid "bilibili游戏隐私政策提示"
+msgstr "bilibili Game Privacy Policy Notice"
+
+msgid "「不动如山」马拉松"
+msgstr "「Immovable Mountain」Marathon"
+
+msgid "「共犯」的默契"
+msgstr "「Accomplice」Tacit Understanding"
+
+msgid "「凡人之躯」马拉松"
+msgstr "「Mortal Body」Marathon"
+
+msgid "「强风吹拂」马拉松"
+msgstr "「Strong Wind」Marathon"
+
+msgid "「悭吝人」马拉松"
+msgstr "「Miser」Marathon"
+
+msgid "「挥金如土」马拉松"
+msgstr "「Spendthrift」Marathon"
+
+msgid "「提丰·重击者型」"
+msgstr "「Typhon - Heavy Striker Type」"
+
+msgid "「符号学原理」马拉松"
+msgstr "「Semiotics Marathon」"
+
+msgid "「霸主侵蚀体·庞培」"
+msgstr "「Corrupted Overlord - Pompeii」"
+
+msgid "「风雷」之音"
+msgstr "「Sound of Wind and Thunder」"
+
+msgid "「风雷」之音-a"
+msgstr "「Sound of Wind and Thunder-a」"
+
+msgid "「风雷」之音-b"
+msgstr "「Sound of Wind and Thunder-b」"
+
+msgid "一个医药箱"
+msgstr "A Medical Kit"
+
+msgid "一个破损的邦布插件"
+msgstr "A Damaged Bangboo Plug-in"
+
+msgid "一串狗牌"
+msgstr "A String of Dog Tags"
+
+msgid "一手交钱一手拿货"
+msgstr "Cash on Delivery"
+
+msgid "一支精神放松剂"
+msgstr "A Mental Relaxant"
+
+msgid "一次性手套"
+msgstr "Disposable Gloves"
+
+msgid "一毛不拔"
+msgstr "Stingy"
+
+msgid "丁尼"
+msgstr "Dennies"
+
+msgid "万能催化剂"
+msgstr "Universal Catalyst"
+
+msgid "三Z设计工作室"
+msgstr "3Z Design Studio"
+
+msgid "三个火枪手"
+msgstr "The Three Musketeers"
+
+msgid "三只小猪"
+msgstr "The Three Little Pigs"
+
+msgid "三头玩具听诊器"
+msgstr "Three-headed Toy Stethoscope"
+
+msgid "三枚玻璃弹珠"
+msgstr "Three Glass Marbles"
+
+msgid "三相战斗陀螺"
+msgstr "Tri-Phase Battle Top"
+
+msgid "上层区域"
+msgstr "Upper Zone"
+
+msgid "上架"
+msgstr "List"
+
+msgid "上架筛选"
+msgstr "List Filter"
+
+msgid "下一次一起玩"
+msgstr "Play Together Next Time"
+
+msgid "下一步"
+msgstr "Next"
+
+msgid "下一防线"
+msgstr "Next Defense"
+
+msgid "下不为例哦"
+msgstr "No More Next Time"
+
+msgid "下层区域"
+msgstr "Lower Zone"
+
+msgid "下架"
+msgstr "Delist"
+
+msgid "下次再一起找灵感吧"
+msgstr "Let's find inspiration together next time"
+
+msgid "下次再依靠你"
+msgstr "I'll rely on you next time"
+
+msgid "下次再雇你"
+msgstr "I'll hire you next time"
+
+msgid "下次指名你"
+msgstr "I'll request you next time"
+
+msgid "不付费直接使用"
+msgstr "Use for free"
+
+msgid "不使用"
+msgstr "Do Not Use"
+
+msgid "不存了"
+msgstr "Don't Save"
+
+msgid "不宜久留"
+msgstr "Don't Linger"
+
+msgid "不幸的撕裂伤"
+msgstr "Unfortunate Laceration"
+
+msgid "不得不听了…"
+msgstr "I have to listen..."
+
+msgid "不打扰你工作了"
+msgstr "I won't disturb your work"
+
+msgid "不掩小铺"
+msgstr "Bunny's Shop"
+
+msgid "不玩了"
+msgstr "I'm not playing anymore"
+
+msgid "不用了"
+msgstr "No, thanks"
+
+msgid "不用领取了"
+msgstr "No Need to Claim"
+
+msgid "不能被小瞧"
+msgstr "Not to be underestimated"
+
+msgid "不良布"
+msgstr "Bad Bangboo"
+
+msgid "不要白不要"
+msgstr "Don't Pass Up a Freebie"
+
+msgid "不需要"
+msgstr "Not Needed"
+
+msgid "不需要借款"
+msgstr "No Need to Borrow"
+
+msgid "不需要按下按钮"
+msgstr "No Need to Press the Button"
+
+msgid "与你的旋律"
+msgstr "Your Melody"
+
+msgid "专业挑战室"
+msgstr "Professional Challenge Room"
+
+msgid "严正拒绝！"
+msgstr "I Refuse!"
+
+msgid "临界推演"
+msgstr "Critical Deduction"
+
+msgid "为妮可打灯照明"
+msgstr "Light the Way for Nicole"
+
+msgid "丽娜"
+msgstr "Rina"
+
+msgid "丽都周纪"
+msgstr "Eridu Weekly"
+
+msgid "举手之劳"
+msgstr "A Small Favor"
+
+msgid "之后有机会再一起玩吧"
+msgstr "Let's play together again sometime"
+
+msgid "买1个物资箱"
+msgstr "Buy 1 Supply Box"
+
+msgid "事件人工自动贩卖机"
+msgstr "Event: Automatic Vending Machine"
+
+msgid "事件协会支援站"
+msgstr "Event: Association Support Station"
+
+msgid "事件坍塌的房屋"
+msgstr "Event: Collapsed House"
+
+msgid "事件埋伏"
+msgstr "Event: Ambush"
+
+msgid "事件安全车厢"
+msgstr "Event: Safe Carriage"
+
+msgid "事件对空部特遣队"
+msgstr "Event: Hollow Raiders Task Force"
+
+msgid "事件应急撒离点"
+msgstr "Event: Emergency Evacuation Point"
+
+msgid "事件怀斯塔学会研究站"
+msgstr "Event: H.I.A. Research Station"
+
+msgid "事件搏命盗洞客"
+msgstr "Event: Desperate Digger"
+
+msgid "事件有偿休息站"
+msgstr "Event: Paid Rest Stop"
+
+msgid "事件求救信号"
+msgstr "Event: Distress Signal"
+
+msgid "事件精锐邦布助手"
+msgstr "Event: Elite Bangboo Assistant"
+
+msgid "事件药剂说明书"
+msgstr "Event: Potion Instructions"
+
+msgid "事件裂隙"
+msgstr "Event: Fissure"
+
+msgid "云岿如我 山大王"
+msgstr "Clouds Like Me, Mountain King"
+
+msgid "云纹徽-周期"
+msgstr "Cloud Emblem - Cycle"
+
+msgid "互通有无"
+msgstr "Reciprocity"
+
+msgid "五界天符"
+msgstr "Five Realms Talisman"
+
+msgid "亡者拨盘"
+msgstr "Dead Man's Dial"
+
+msgid "亡语惊铃"
+msgstr "Death Knell"
+
+msgid "亡语惊铃-a"
+msgstr "Death Knell - A"
+
+msgid "亡语惊铃-b"
+msgstr "Death Knell - B"
+
+msgid "交换"
+msgstr "Exchange"
+
+msgid "享受更多帮助"
+msgstr "Enjoy More Help"
+
+msgid "人为财死邦布也是"
+msgstr "Humans Die for Wealth, Bangboo Too"
+
+msgid "今日最大活跃度"
+msgstr "Daily Max Activity"
+
+msgid "从坍塌处离开"
+msgstr "Leave from the Collapse"
+
+msgid "仓储区"
+msgstr "Storage Area"
+
+msgid "仓库"
+msgstr "Warehouse"
+
+msgid "仓库-音擎仓库"
+msgstr "W-Engine Warehouse"
+
+msgid "仓库-驱动仓库"
+msgstr "Drive Disc Warehouse"
+
+msgid "仓库-驱动仓库-驱动盘拆解"
+msgstr "Drive Disc Disassembly"
+
+msgid "付费道路"
+msgstr "Toll Road"
+
+msgid "代理人技能"
+msgstr "Agent Skills"
+
+msgid "代理人方案培养"
+msgstr "Agent Training"
+
+msgid "代理人晋升"
+msgstr "Agent Promotion"
+
+msgid "代理人经验"
+msgstr "Agent Experience"
+
+msgid "以太"
+msgstr "Ether"
+
+msgid "以太反应装置"
+msgstr "Ether Reactor"
+
+msgid "以太露滴"
+msgstr "Ether Dewdrops"
+
+msgid "以血还血"
+msgstr "Blood for Blood"
+
+msgid "仪玄"
+msgstr "Yixuan"
+
+msgid "企鹅布"
+msgstr "Penguinboo"
+
+msgid "伊德海莉"
+msgstr "Idythe"
+
+msgid "伊芙琳"
+msgstr "Evelyn"
+
+msgid "伏龙与战车"
+msgstr "The Dragon and the Chariot"
+
+msgid "伐木斧"
+msgstr "Lumber Axe"
+
+msgid "伐木机"
+msgstr "The Lumberjack"
+
+msgid "休息是为了更好地工作"
+msgstr "Rest to Work Better"
+
+msgid "休闲区域"
+msgstr "Leisure Area"
+
+msgid "优厚分红"
+msgstr "Generous Dividends"
+
+msgid "优厚分红·强化版"
+msgstr "Generous Dividends (Enhanced)"
+
+msgid "伤害风险"
+msgstr "Damage Risk"
+
+msgid "伴郎领结"
+msgstr "Best Man Bow Tie"
+
+msgid "低燃点涂装"
+msgstr "Low Flash Point Coating"
+
+msgid "体系的力量"
+msgstr "Strength of the System"
+
+msgid "余响跹环"
+msgstr "Echoing Dance Ring"
+
+msgid "余响跹环-a"
+msgstr "Echoing Dance Ring A"
+
+msgid "余响跹环-b"
+msgstr "Echoing Dance Ring B"
+
+msgid "余音古筝"
+msgstr "Echoing Guzheng"
+
+msgid "作战"
+msgstr "Combat"
+
+msgid "作战靴"
+msgstr "Combat Boots"
+
+msgid "你们想玩什么呢？"
+msgstr "What do you want to play?"
+
+msgid "你先放下锯子"
+msgstr "Put down the saw first."
+
+msgid "使用"
+msgstr "Use"
+
+msgid "使用共犯的钥匙扣"
+msgstr "Use Accomplice's Keychain"
+
+msgid "使用抗侵蚀剂"
+msgstr "Use Anti-Corruption Agent"
+
+msgid "侵蚀扭蛋机"
+msgstr "Corruption Capsule Machine"
+
+msgid "侵蚀钱袋"
+msgstr "Corruption Money Bag"
+
+msgid "便携制冰机"
+msgstr "Portable Ice Maker"
+
+msgid "便携医药箱"
+msgstr "Portable Medical Kit"
+
+msgid "便携式雷管"
+msgstr "Portable Detonator"
+
+msgid "保养佩刀"
+msgstr "Maintain Saber"
+
+msgid "保存方案"
+msgstr "Save Plan"
+
+msgid "保暖护腕"
+msgstr "Thermal Wristband"
+
+msgid "保湿面膜"
+msgstr "Moisturizing Mask"
+
+msgid "修罗道"
+msgstr "Shura Path"
+
+msgid "修罗道-a"
+msgstr "Shura Path-a"
+
+msgid "修罗道-b"
+msgstr "Shura Path-b"
+
+msgid "修者纪行"
+msgstr "Cultivator's Chronicle"
+
+msgid "俳句剑法"
+msgstr "Haiku Swordplay"
+
+msgid "倒带"
+msgstr "Rewind"
+
+msgid "借1688齿轮硬币"
+msgstr "Borrow 1688 Gear Coins"
+
+msgid "借1899齿轮硬币"
+msgstr "Borrow 1899 Gear Coins"
+
+msgid "借2488齿轮硬币"
+msgstr "Borrow 2488 Gear Coins"
+
+msgid "借2699齿轮硬币"
+msgstr "Borrow 2699 Gear Coins"
+
+msgid "借888齿轮硬币"
+msgstr "Borrow 888 Gear Coins"
+
+msgid "借999齿轮硬币"
+msgstr "Borrow 999 Gear Coins"
+
+msgid "倾听潮汐"
+msgstr "Listen to the Tide"
+
+msgid "倾心筑梦"
+msgstr "Heartfelt Dream"
+
+msgid "倾心筑梦-a"
+msgstr "Heartfelt Dream - A"
+
+msgid "倾心筑梦-b"
+msgstr "Heartfelt Dream - B"
+
+msgid "假面研究者"
+msgstr "Masked Researcher"
+
+msgid "停止追踪"
+msgstr "Stop Tracking"
+
+msgid "停滞限时器"
+msgstr "Limiter Stagnation"
+
+msgid "催化剂"
+msgstr "Catalyst"
+
+msgid "催眠怀表"
+msgstr "Hypnotic Pocket Watch"
+
+msgid "儿童餐盒"
+msgstr "Children's Lunchbox"
+
+msgid "充气游泳圈"
+msgstr "Inflatable Swim Ring"
+
+msgid "充气背甲"
+msgstr "Inflatable Carapace"
+
+msgid "充气锤"
+msgstr "Inflatable Hammer"
+
+msgid "充盈电鸣"
+msgstr "Resounding Thunder"
+
+msgid "先不劳烦青衣了"
+msgstr "I won't trouble Qing Yi for now."
+
+msgid "先礼后兵"
+msgstr "Diplomacy Before Force"
+
+msgid "先进底盘"
+msgstr "Advanced Chassis"
+
+msgid "光映广场"
+msgstr "Lumina Square"
+
+msgid "光映站"
+msgstr "Lumina Station"
+
+msgid "兑换"
+msgstr "Exchange"
+
+msgid "兑换码"
+msgstr "Redeem Code"
+
+msgid "兔兔不倒翁"
+msgstr "Bunny Roly-Poly"
+
+msgid "入口通道"
+msgstr "Entrance Passage"
+
+msgid "全息诱饵"
+msgstr "Holographic Decoy"
+
+msgid "全自动医疗仓"
+msgstr "Fully Automatic Medical Pod"
+
+msgid "全选已弃置"
+msgstr "Select All Discarded"
+
+msgid "全部催化"
+msgstr "Catalyze All"
+
+msgid "全部还款"
+msgstr "Repay All"
+
+msgid "全部领取"
+msgstr "Claim All"
+
+msgid "公平交易"
+msgstr "Fair Trade"
+
+msgid "六分街"
+msgstr "Sixth Street"
+
+msgid "六分街站"
+msgstr "Sixth Street Station"
+
+msgid "共鸣布"
+msgstr "Resonance Cloth"
+
+msgid "共鸣测试"
+msgstr "Resonance Test"
+
+msgid "关窍显绽之印"
+msgstr "Seal of Revealed Apertures"
+
+msgid "典藏版卡包"
+msgstr "Collector's Edition Card Pack"
+
+msgid "养气香囊"
+msgstr "Qi-Nourishing Sachet"
+
+msgid "再多要一些"
+msgstr "Give me more"
+
+msgid "再来一次"
+msgstr "Try Again"
+
+msgid "冒风险才有收益"
+msgstr "Risk for Reward"
+
+msgid "军用水壶"
+msgstr "Military Canteen"
+
+msgid "冥宁芙·双子"
+msgstr "Ming Nymph · Gemini"
+
+msgid "冰冷逐客令"
+msgstr "Cold Expulsion Order"
+
+msgid "冰屑枪"
+msgstr "Ice Shard Gun"
+
+msgid "冰属性"
+msgstr "Ice"
+
+msgid "冰柱发射器"
+msgstr "Icicle Launcher"
+
+msgid "冰渊巡猎"
+msgstr "Frozen Depths Hunt"
+
+msgid "冰渊巡猎-a"
+msgstr "Frozen Depths Hunt-A"
+
+msgid "冰渊巡猎-b"
+msgstr "Frozen Depths Hunt-B"
+
+msgid "冰温瓶"
+msgstr "Ice Flask"
+
+msgid "冰球格"
+msgstr "Ice Ball Cell"
+
+msgid "冰结测试"
+msgstr "Freeze Test"
+
+msgid "冰袋"
+msgstr "Ice Pack"
+
+msgid "冰触手套"
+msgstr "Ice Touch Gloves"
+
+msgid "冲击电钻"
+msgstr "Impact Drill"
+
+msgid "冲击钻"
+msgstr "Impact Drill"
+
+msgid "冲刺隧道"
+msgstr "Sprint Tunnel"
+
+msgid "冲力反馈装置"
+msgstr "Impact Feedback Device"
+
+msgid "决斗"
+msgstr "Duel"
+
+msgid "决斗礼仪"
+msgstr "Duel Etiquette"
+
+msgid "决斗礼仪-a"
+msgstr "Duel Etiquette-A"
+
+msgid "决斗礼仪-b"
+msgstr "Duelling Etiquette-b"
+
+msgid "决斗邀请函"
+msgstr "Duelling Invitation"
+
+msgid "冷藏箱"
+msgstr "Cooler"
+
+msgid "冻炎不灭"
+msgstr "Frostfire"
+
+msgid "冻结"
+msgstr "Freeze"
+
+msgid "冻霜刀刃"
+msgstr "Frostblade"
+
+msgid "冽光傍身"
+msgstr "Chilling Glow"
+
+msgid "冽光傍身-a"
+msgstr "Chilling Glow-a"
+
+msgid "冽光傍身-b"
+msgstr "Chilling Glow-b"
+
+msgid "净化侵蚀"
+msgstr "Purify Corruption"
+
+msgid "凌空月华"
+msgstr "Moonlight"
+
+msgid "减缓侵蚀"
+msgstr "Slow Corruption"
+
+msgid "凛霜彻骨"
+msgstr "Biting Frost"
+
+msgid "凛霜彻骨-a"
+msgstr "Biting Frost-a"
+
+msgid "凛霜彻骨-b"
+msgstr "Biting Frost-b"
+
+msgid "凯撒！不好了！有人来砸卡吕冬之子的场"
+msgstr "Caesar! Oh no! Someone is here to mess with the Sons of Calydon"
+
+msgid "凶险轴承"
+msgstr "Dangerous Bearing"
+
+msgid "出刃刀"
+msgstr "Blade"
+
+msgid "出战"
+msgstr "Set Out"
+
+msgid "击破"
+msgstr "Stun"
+
+msgid "击破战术交流"
+msgstr "Stun Tactical Communication"
+
+msgid "击破振膜试验"
+msgstr "Stun Resonator Test"
+
+msgid "击破演练"
+msgstr "Stun Drill"
+
+msgid "分析"
+msgstr "Analysis"
+
+msgid "切，你很懂邦布吗？"
+msgstr "Hmph, you think you know Bangboo?"
+
+msgid "刚性测试"
+msgstr "Rigidity Test"
+
+msgid "初生死路屠夫"
+msgstr "Rookie Dead End Butcher"
+
+msgid "刮刮卡"
+msgstr "Scratch Card"
+
+msgid "制作为治疗喷雾"
+msgstr "Make Into Healing Spray"
+
+msgid "制冰机"
+msgstr "Ice Maker"
+
+msgid "制造坊"
+msgstr "Workshop"
+
+msgid "刷新"
+msgstr "Refresh"
+
+msgid "前人藏宝，后人生财"
+msgstr "Previous Generations' Treasure, Future Generations' Wealth"
+
+msgid "前哨区域"
+msgstr "Outpost Area"
+
+msgid "前哨档案"
+msgstr "Outpost Archives"
+
+msgid "前往"
+msgstr "Go"
+
+msgid "前往挑战"
+msgstr "Challenge"
+
+msgid "前次行动最佳记录"
+msgstr "Previous Best Record"
+
+msgid "剑引青霜"
+msgstr "Sword of Azure Frost"
+
+msgid "剑引青霜-a"
+msgstr "Sword of Azure Frost - A"
+
+msgid "剑引青霜-b"
+msgstr "Sword of Azure Frost - B"
+
+msgid "剑映孤心"
+msgstr "Sword of the Lonely Heart"
+
+msgid "剧变节点"
+msgstr "Cataclysm Node"
+
+msgid "剧变节点奖励领取"
+msgstr "Cataclysm Node Reward Claim"
+
+msgid "剩余奖励次数"
+msgstr "Remaining Reward Attempts"
+
+msgid "剪子"
+msgstr "Scissors"
+
+msgid "加工为回复药剂"
+msgstr "Craft into Recovery Potion"
+
+msgid "加工为战斗物资"
+msgstr "Craft into Combat Supplies"
+
+msgid "加工为放松神经的物品"
+msgstr "Craft into Relaxation Items"
+
+msgid "加特林机枪"
+msgstr "Gatling Gun"
+
+msgid "动态传感器"
+msgstr "Dynamic Sensor"
+
+msgid "动态校准装置"
+msgstr "Dynamic Calibration Device"
+
+msgid "动感电击枪"
+msgstr "Dynamic Stun Gun"
+
+msgid "劳逸结合"
+msgstr "Balance Work and Rest"
+
+msgid "勇者披风"
+msgstr "Hero's Cape"
+
+msgid "包扎一下伤口吧？疼不疼？"
+msgstr "Let me bandage your wound? Does it hurt?"
+
+msgid "化合刺激剂"
+msgstr "Chemical Stimulant"
+
+msgid "匣珥瞬光"
+msgstr "Box and Ear Flash"
+
+msgid "匣珥瞬光-a"
+msgstr "Box and Ear Flash - A"
+
+msgid "匣珥瞬光-b"
+msgstr "Box and Ear Flash - B"
+
+msgid "区域巡防"
+msgstr "Zone Patrol"
+
+msgid "医疗条款"
+msgstr "Medical Clause"
+
+msgid "医疗资金"
+msgstr "Medical Fund"
+
+msgid "十七项检查"
+msgstr "Seventeen Checks"
+
+msgid "升温测试"
+msgstr "Heating Test"
+
+msgid "升级可购买物资礼包"
+msgstr "Upgradeable Supply Pack"
+
+msgid "升级武备"
+msgstr "Upgrade Gear"
+
+msgid "半指手套"
+msgstr "Half Finger Gloves"
+
+msgid "华丽手杖"
+msgstr "Ornate Staff"
+
+msgid "协助"
+msgstr "Assist"
+
+msgid "卡式炉"
+msgstr "Portable Stove"
+
+msgid "卡牌"
+msgstr "Card"
+
+msgid "卢西娅"
+msgstr "Lucia"
+
+msgid "卫非地"
+msgstr "Safe Ground"
+
+msgid "危局强袭战"
+msgstr "Deadly Assault"
+
+msgid "厄匹斯港"
+msgstr "Epis Port"
+
+msgid "厄运破伤风"
+msgstr "Misfortune Tetanus"
+
+msgid "压缩饼干盒红豆包"
+msgstr "Compressed Biscuit and Red Bean Bun"
+
+msgid "参汤黑咖"
+msgstr "Ginseng Black Coffee"
+
+msgid "双倍幸运兔耳"
+msgstr "Double Lucky Rabbit Ears"
+
+msgid "双节棍"
+msgstr "Nunchucks"
+
+msgid "双面注射器"
+msgstr "Double-Sided Syringe"
+
+msgid "双面荆甲"
+msgstr "Double-Sided Thorn Armor"
+
+msgid "反将匪帮一军"
+msgstr "Checkmate the Bandits"
+
+msgid "发声铃"
+msgstr "Ringing Bell"
+
+msgid "发起偷袭"
+msgstr "Launch Ambush"
+
+msgid "取消"
+msgstr "Cancel"
+
+msgid "变焦镜头"
+msgstr "Zoom Lens"
+
+msgid "口舌与刀兵"
+msgstr "Words and Arms"
+
+msgid "古怪装置"
+msgstr "Strange Device"
+
+msgid "古旧怀表"
+msgstr "Antique Pocket Watch"
+
+msgid "叫醒他"
+msgstr "Wake Up"
+
+msgid "叫醒嗷呜"
+msgstr "Wake Up Awu"
+
+msgid "可再次触发事件"
+msgstr "Repeatable Event"
+
+msgid "可爱冰垫"
+msgstr "Cute Ice Cushion"
+
+msgid "可琳"
+msgstr "Corin"
+
+msgid "叶瞬光"
+msgstr "Ye Shun Guang"
+
+msgid "合金指虎"
+msgstr "Alloy Knuckles"
+
+msgid "同伴"
+msgstr "Companion"
+
+msgid "同意"
+msgstr "Agree"
+
+msgid "同意秘医抽取充足血液"
+msgstr "Agree to the Secret Doctor drawing sufficient blood"
+
+msgid "同意秘医抽取微量血液"
+msgstr "Agree to the Secret Doctor drawing a small amount of blood"
+
+msgid "名刀图册"
+msgstr "Famous Sword Album"
+
+msgid "后勤商店"
+msgstr "Logistics Store"
+
+msgid "向敌人撒火吧"
+msgstr "Rain fire on the enemy"
+
+msgid "吓我一大跳！"
+msgstr "You scared me!"
+
+msgid "听从安比的建议，休息一会儿"
+msgstr "Follow Anby's advice and rest a while"
+
+msgid "启动医疗仓"
+msgstr "Activate Medical Pod"
+
+msgid "呃··可以不要风险么？"
+msgstr "Uh... can we do this without risk?"
+
+msgid "告知凯撒残酷的事实"
+msgstr "Tell Caesar the cruel truth"
+
+msgid "告知实情"
+msgstr "Tell the truth"
+
+msgid "周期"
+msgstr "Cycle"
+
+msgid "呼叫增援"
+msgstr "Call for Reinforcements"
+
+msgid "呼叫帮手"
+msgstr "Call for Backup"
+
+msgid "呼叫邦布"
+msgstr "Call Bangboo"
+
+msgid "呼啸沙龙 拂晓行纪"
+msgstr "Howling Salon: Dawn Chronicle"
+
+msgid "命破"
+msgstr "Fate Break"
+
+msgid "命破共鸣试验"
+msgstr "Fate Break Resonance Test"
+
+msgid "命破战术交流"
+msgstr "Fate Break Tactical Exchange"
+
+msgid "命破演练"
+msgstr "Fate Break Drill"
+
+msgid "和声回响"
+msgstr "Echo of Harmony"
+
+msgid "咖啡店"
+msgstr "Coffee Shop"
+
+msgid "哨站区域"
+msgstr "Outpost Area"
+
+msgid "售卖铺"
+msgstr "Vendor"
+
+msgid "啄木鸟电音 灵魂摇滚"
+msgstr "Woodpecker Electro: Soul Rock"
+
+msgid "商业街"
+msgstr "Commercial Street"
+
+msgid "喵吉长官"
+msgstr "Officer Mewmew"
+
+msgid "喷水枪"
+msgstr "Water Blaster"
+
+msgid "嗷呜"
+msgstr "Rawr"
+
+msgid "嗷呜睡得很香甜要不要惊动它呢"
+msgstr "Rawr is sleeping soundly. Should we wake it?"
+
+msgid "嗷呜被你叫醒了"
+msgstr "Rawr was awakened by you."
+
+msgid "噪点水吧"
+msgstr "Pixel Bar"
+
+msgid "回声室"
+msgstr "Echo Chamber"
+
+msgid "回复生命值"
+msgstr "Restore HP"
+
+msgid "回收"
+msgstr "Recycle"
+
+msgid "回答正确"
+msgstr "Correct"
+
+msgid "回答错误"
+msgstr "Incorrect"
+
+msgid "因缘再会"
+msgstr "Fated Reunion"
+
+msgid "因缘际会"
+msgstr "Fated Encounter"
+
+msgid "园艺剪"
+msgstr "Garden Shears"
+
+msgid "围猎时间"
+msgstr "Encircling Hunt"
+
+msgid "围猎时间-a"
+msgstr "Encircling Hunt-a"
+
+msgid "围猎时间-b"
+msgstr "Encircling Hunt-b"
+
+msgid "固体酒精"
+msgstr "Solid Alcohol"
+
+msgid "图例详情"
+msgstr "Legend Details"
+
+msgid "在列车中歇一歇"
+msgstr "Rest in the Train"
+
+msgid "在我的BGM里"
+msgstr "In My BGM"
+
+msgid "基地内部"
+msgstr "Base Interior"
+
+msgid "基地外围"
+msgstr "Base Perimeter"
+
+msgid "基塔布鲁"
+msgstr "Kitaburu"
+
+msgid "基础材料"
+msgstr "Basic Material"
+
+msgid "塞牙罐头"
+msgstr "Canned Food"
+
+msgid "增幅手环"
+msgstr "Amplifying Bracelet"
+
+msgid "处决指令"
+msgstr "Execution Command"
+
+msgid "备用弹夹"
+msgstr "Spare Magazine"
+
+msgid "备用护盾发生器"
+msgstr "Spare Shield Generator"
+
+msgid "外环人的优质睡眠"
+msgstr "Quality Sleep of the Outer Ring"
+
+msgid "外环地带"
+msgstr "Outer Ring Zone"
+
+msgid "外骨骼臂甲"
+msgstr "Exoskeleton Arm Guard"
+
+msgid "多佩冈亚·简"
+msgstr "Doppelganger Jane"
+
+msgid "多功能军刀"
+msgstr "Multi-purpose Knife"
+
+msgid "多彩手电"
+msgstr "Multicolor Flashlight"
+
+msgid "夜籁盈生"
+msgstr "Night's Whisper"
+
+msgid "夜籁盈生-a"
+msgstr "Night's Whisper-a"
+
+msgid "夜籁盈生-b"
+msgstr "Night's Whisper-b"
+
+msgid "大世界"
+msgstr "Overworld"
+
+msgid "大世界-普通"
+msgstr "Overworld - Normal"
+
+msgid "大垄断家"
+msgstr "Grand Monopolist"
+
+msgid "大小姐冲锋"
+msgstr "Young Lady's Charge"
+
+msgid "大楼东侧"
+msgstr "East Side of the Building"
+
+msgid "大楼西侧"
+msgstr "West Side of the Building"
+
+msgid "大袋食盐"
+msgstr "Large Bag of Salt"
+
+msgid "大量催化"
+msgstr "Mass Catalysis"
+
+msgid "大量投币"
+msgstr "Large Coin Insertion"
+
+msgid "大额交易"
+msgstr "Big Transaction"
+
+msgid "大魔头法厄同"
+msgstr "Great Demon Phaethon"
+
+msgid "天琴座"
+msgstr "Lyra"
+
+msgid "天衣无缝"
+msgstr "Seamless"
+
+msgid "天降馅饼"
+msgstr "Windfall"
+
+msgid "失去1 枚B级鸣徽，获得1枚A级鸣徽"
+msgstr "Lose 1 B-Rank Resonia, gain 1 A-Rank Resonia"
+
+msgid "失去1枚A级鸣徽，获得1枚S级鸣徽"
+msgstr "Lose 1 A-Rank Resonia, gain 1 S-Rank Resonia"
+
+msgid "失控焰影"
+msgstr "Rampant Flame"
+
+msgid "失控焰影-a"
+msgstr "Rampant Flame-a"
+
+msgid "失控焰影-b"
+msgstr "Rampant Flame-b"
+
+msgid "失眠女仆"
+msgstr "Sleepless Maid"
+
+msgid "失落的机动要塞"
+msgstr "Lost Mobile Fortress"
+
+msgid "失衡猎杀之印"
+msgstr "Mark of the Unbalanced Hunt"
+
+msgid "奇怪的侦探"
+msgstr "The Strange Detective"
+
+msgid "奇怪的学生"
+msgstr "The Strange Student"
+
+msgid "奇货"
+msgstr "Rare Goods"
+
+msgid "奇迹星辉"
+msgstr "Miracle Starshine"
+
+msgid "契合"
+msgstr "Synergy"
+
+msgid "奖励"
+msgstr "Rewards"
+
+msgid "奖励预览"
+msgstr "Rewards Preview"
+
+msgid "奢华火机"
+msgstr "Luxury Lighter"
+
+msgid "女仆小碎步"
+msgstr "Maid's Light Steps"
+
+msgid "奶牛大尉"
+msgstr "Dairy Captain"
+
+msgid "好吧我带你去个没人的安全区域"
+msgstr "Alright, I'll take you to a safe area with no one around."
+
+msgid "好吧那休息一会儿"
+msgstr "Alright, let's rest for a bit."
+
+msgid "好吧，「驱鼠绝招」启动！"
+msgstr "Alright, activating 'Mouse Repelling Ultimate'!"
+
+msgid "好大威风"
+msgstr "Overwhelming Awe"
+
+msgid "好物铺"
+msgstr "Goods Shop"
+
+msgid "如影相随 法厄同之歌"
+msgstr "Like Shadow, Follow: Song of Phaethon"
+
+msgid "如鱼得水"
+msgstr "Like a Fish in Water"
+
+msgid "妮可"
+msgstr "Nicole"
+
+msgid "威猛拳拳"
+msgstr "Mighty Fists"
+
+msgid "存入齿轮硬币"
+msgstr "Deposit Gear Coins"
+
+msgid "存款"
+msgstr "Deposit"
+
+msgid "守花照寂"
+msgstr "Guarding the Solitary Flower"
+
+msgid "安东"
+msgstr "Anton"
+
+msgid "安全气囊"
+msgstr "Airbag"
+
+msgid "安比"
+msgstr "Anby Demara"
+
+msgid "完全看不出来呢"
+msgstr "I can't tell at all."
+
+msgid "完成"
+msgstr "Complete"
+
+msgid "完美救场"
+msgstr "Perfect Save"
+
+msgid "定位卡-力战"
+msgstr "Fate Card: Combat"
+
+msgid "定位卡-奇遇"
+msgstr "Fate Card: Adventure"
+
+msgid "定位卡-恶咒"
+msgstr "Fate Card: Curse"
+
+msgid "定位卡-捷径"
+msgstr "Fate Card: Shortcut"
+
+msgid "定位卡-理财"
+msgstr "Fate Card: Wealth"
+
+msgid "定位卡-破雾"
+msgstr "Fate Card: Fog"
+
+msgid "定位卡-索引"
+msgstr "Fate Card: Index"
+
+msgid "定期采办"
+msgstr "Regular Procurement"
+
+msgid "宝贝丢了"
+msgstr "Lost Baby"
+
+msgid "实战模拟室"
+msgstr "Combat Simulation Room"
+
+msgid "实验「副」产物"
+msgstr "Experimental \"Byproduct\""
+
+msgid "审判时刻"
+msgstr "Judgment Hour"
+
+msgid "密开"
+msgstr "Secret Open"
+
+msgid "密齿锉刀"
+msgstr "Fine-toothed File"
+
+msgid "对对不起"
+msgstr "Sorry, sorry"
+
+msgid "对敌型起床气"
+msgstr "Hostile Wake-up"
+
+msgid "对空六课办公室"
+msgstr "Section 6 Office"
+
+msgid "对空部特遣队"
+msgstr "Hollow Special Operations Task Force"
+
+msgid "寻宝布"
+msgstr "Treasure Cloth"
+
+msgid "寻找幸存者"
+msgstr "Search for Survivors"
+
+msgid "寻血厉齿"
+msgstr "Bloodthirsty Fangs"
+
+msgid "导游旗"
+msgstr "Guide Flag"
+
+msgid "导电线圈"
+msgstr "Conductive Coil"
+
+msgid "导航数据组"
+msgstr "Navigation Data Set"
+
+msgid "射吸式焊炬"
+msgstr "Injection Welding Torch"
+
+msgid "将以太露滴收集储存"
+msgstr "Ether Dewdrop Storage"
+
+msgid "少女的阳伞"
+msgstr "Maiden's Parasol"
+
+msgid "少量催化"
+msgstr "Minor Catalysis"
+
+msgid "少量齿轮硬币"
+msgstr "Small Gear Coins"
+
+msgid "尖头铁锹"
+msgstr "Pointed Spade"
+
+msgid "尖峰毒獠"
+msgstr "Spike Poison Fang"
+
+msgid "尖笑"
+msgstr "Piercing Laugh"
+
+msgid "就修一下大门吧"
+msgstr "Just Repair the Gate"
+
+msgid "山君破煞"
+msgstr "Mountain Lord's Exorcism"
+
+msgid "山君破煞-a"
+msgstr "Mountain Lord's Exorcism - A"
+
+msgid "山君破煞-b"
+msgstr "Mountain Lord's Exorcism - B"
+
+msgid "岚霜扑朔"
+msgstr "Mist Frost Pounce"
+
+msgid "岚霜扑朔-a"
+msgstr "Mist Frost Pounce - A"
+
+msgid "岚霜扑朔-b"
+msgstr "Mist Frost Pounce - B"
+
+msgid "巅峰猎手"
+msgstr "Peak Hunter"
+
+msgid "工业级干劲"
+msgstr "Industrial Drive"
+
+msgid "工业级自律"
+msgstr "Industrial Discipline"
+
+msgid "左轮布"
+msgstr "Revolver Boo"
+
+msgid "巨厦遗骸"
+msgstr "Grand Mansion Remains"
+
+msgid "巨厦遗骸-内部"
+msgstr "Grand Mansion Remains - Interior"
+
+msgid "巨厦遗骸-核心"
+msgstr "Grand Mansion Remains - Core"
+
+msgid "巨厦遗骸-腹地"
+msgstr "Grand Mansion Remains - Hinterland"
+
+msgid "已达成"
+msgstr "Completed"
+
+msgid "巴特勒"
+msgstr "Butler"
+
+msgid "市民更需要你"
+msgstr "The Citizens Need You More"
+
+msgid "布"
+msgstr "Boo"
+
+msgid "希望的力量"
+msgstr "Power of Hope"
+
+msgid "常规"
+msgstr "Normal"
+
+msgid "干票大的"
+msgstr "Go Big"
+
+msgid "干纸鹤"
+msgstr "Paper Crane"
+
+msgid "幽魄凝心"
+msgstr "Ethereal Coagulation"
+
+msgid "幽魄凝心-a"
+msgstr "Ethereal Coagulation-a"
+
+msgid "幽魄凝心-b"
+msgstr "Ethereal Coagulation-b"
+
+msgid "广场步道"
+msgstr "Plaza Walkway"
+
+msgid "庆典锣"
+msgstr "Celebration Gong"
+
+msgid "应急强化装置"
+msgstr "Emergency Reinforcement Device"
+
+msgid "应急手电"
+msgstr "Emergency Flashlight"
+
+msgid "应急挡板"
+msgstr "Emergency Barrier"
+
+msgid "废墟上的花"
+msgstr "Flower on the Ruins"
+
+msgid "废旧増幅器"
+msgstr "Scrap Amplifier"
+
+msgid "废旧鱼叉枪"
+msgstr "Scrap Harpoon Gun"
+
+msgid "度假村接待处"
+msgstr "Resort Reception"
+
+msgid "开启丽都城募"
+msgstr "Start Lidu City Recruitment"
+
+msgid "开始"
+msgstr "Start"
+
+msgid "开始吧安东"
+msgstr "Let's Go, Anton"
+
+msgid "开始挑战"
+msgstr "Start Challenge"
+
+msgid "开始游戏"
+msgstr "Start Game"
+
+msgid "开始营业"
+msgstr "Start Business"
+
+msgid "异化检疫门"
+msgstr "Alienation Quarantine Gate"
+
+msgid "异常"
+msgstr "Anomaly"
+
+msgid "异常·击破"
+msgstr "Anomaly·Break"
+
+msgid "异常封掩之印"
+msgstr "Anomaly Sealing Stamp"
+
+msgid "异常战术交流"
+msgstr "Anomaly Tactical Exchange"
+
+msgid "异常演练"
+msgstr "Anomaly Drill"
+
+msgid "异常磁体试验"
+msgstr "Anomaly Magnet Test"
+
+msgid "异常突破之印"
+msgstr "Anomaly Breakthrough Seal"
+
+msgid "式舆防卫战"
+msgstr "Shiyu Defense"
+
+msgid "引燃"
+msgstr "Ignite"
+
+msgid "引路明灯"
+msgstr "Guiding Light"
+
+msgid "引雷针"
+msgstr "Lightning Rod"
+
+msgid "张驰有度，收放自如"
+msgstr "Bending but Not Breaking"
+
+msgid "弹性护膝"
+msgstr "Knee Pads"
+
+msgid "强力恢复"
+msgstr "Powerful Recovery"
+
+msgid "强攻"
+msgstr "Assault"
+
+msgid "强攻战术交流"
+msgstr "Assault Tactical Exchange"
+
+msgid "强攻极片试验"
+msgstr "Assault Extreme Test"
+
+msgid "强攻演练"
+msgstr "Assault Drill"
+
+msgid "强效杀虫剂"
+msgstr "Potent Insecticide"
+
+msgid "强效透析仪"
+msgstr "Potent Dialyzer"
+
+msgid "强行拜访"
+msgstr "Forced Visit"
+
+msgid "强行闯入通道"
+msgstr "Forced Entry Passage"
+
+msgid "强袭"
+msgstr "Assault"
+
+msgid "当期剩余奖励次数"
+msgstr "Remaining Reward Attempts"
+
+msgid "录像店"
+msgstr "Random Play"
+
+msgid "录像店营业点"
+msgstr "Video Store Business Point"
+
+msgid "彩弹环节"
+msgstr "Paintball Round"
+
+msgid "彩弹环节-a"
+msgstr "Paintball Round-a"
+
+msgid "彩弹环节-b"
+msgstr "Paintball Round-b"
+
+msgid "影像档案架"
+msgstr "Image Archive"
+
+msgid "彷徨猎手"
+msgstr "Wandering Hunter"
+
+msgid "往日手感"
+msgstr "Familiar Touch"
+
+msgid "律动节能器"
+msgstr "Rhythm Energy Saver"
+
+msgid "德丰大押"
+msgstr "Dew Feng Pawnshop"
+
+msgid "心灵充电"
+msgstr "Spiritual Charging"
+
+msgid "心灵复兴之印"
+msgstr "Seal of Spiritual Revival"
+
+msgid "心间舞雀"
+msgstr "Heartbeat Sparrow"
+
+msgid "忍了买吧"
+msgstr "Just Buy It"
+
+msgid "快乐转盘"
+msgstr "Happy Wheel"
+
+msgid "快捷使用"
+msgstr "Quick Use"
+
+msgid "快捷导航"
+msgstr "Quick Navigation"
+
+msgid "快捷手册-作战"
+msgstr "Quick Handbook - Combat"
+
+msgid "快捷手册-战术"
+msgstr "Quick Handbook - Tactics"
+
+msgid "快捷手册-日常"
+msgstr "Quick Handbook - Daily"
+
+msgid "快捷手册-目标"
+msgstr "Quick Handbook - Goals"
+
+msgid "快捷手册-训练"
+msgstr "Quick Handbook - Training"
+
+msgid "快速选择"
+msgstr "Quick Select"
+
+msgid "怀斯塔学会的前线补给据点"
+msgstr "HIA Frontline Supply Point"
+
+msgid "怀斯塔学会的援助"
+msgstr "HIA Assistance"
+
+msgid "怀斯塔学会研究站"
+msgstr "HIA Research Station"
+
+msgid "怎么可能还有！不就你俩吗！"
+msgstr "How could there be more! Isn't it just the two of you!"
+
+msgid "怎么能让你加班呢"
+msgstr "How could I let you work overtime!"
+
+msgid "怒火报价"
+msgstr "Fury Quotation"
+
+msgid "怒焰喷射器"
+msgstr "Fury Flame Sprayer"
+
+msgid "急冷冻喷雾"
+msgstr "Quick Freeze Spray"
+
+msgid "怪兽与怪客"
+msgstr "Monsters and Freaks"
+
+msgid "怪兽二重奏"
+msgstr "Monster Duet"
+
+msgid "怪盗的魔法"
+msgstr "Phantom Thief's Magic"
+
+msgid "总之先烧成灰"
+msgstr "Anyway, burn it to ashes first."
+
+msgid "恐吓贩卖机"
+msgstr "Scare Vending Machine"
+
+msgid "恐慌雷管"
+msgstr "Panic Detonator"
+
+msgid "恢复电量"
+msgstr "Restore Battery"
+
+msgid "恢复身体"
+msgstr "Restore Body"
+
+msgid "恭敬不如从命"
+msgstr "Better to obey than to be polite."
+
+msgid "恶名·杜拉罕"
+msgstr "Notorious Dullahan"
+
+msgid "恶名·装甲哈提"
+msgstr "Notorious Armored Hati"
+
+msgid "恶名狩猎"
+msgstr "Notorious Hunt"
+
+msgid "恶害追打之印"
+msgstr "Malicious Pursuit Mark"
+
+msgid "恶拳与凶枪"
+msgstr "Evil Fist and Fierce Gun"
+
+msgid "恶魔布"
+msgstr "Demon Cloth"
+
+msgid "悬赏委托"
+msgstr "Bounty Commissions"
+
+msgid "惊蟄月华"
+msgstr "Thunderous Moonlight"
+
+msgid "惊蟄月华-a"
+msgstr "Thunderous Moonlight-a"
+
+msgid "惊蟄月华-b"
+msgstr "Thunderous Moonlight-b"
+
+msgid "想要催化剂"
+msgstr "I want a Catalyst."
+
+msgid "想要复制齿轮硬币"
+msgstr "I want to copy Gear Coins."
+
+msgid "想要点武装物资"
+msgstr "I want some Armament Supplies."
+
+msgid "意外之伤"
+msgstr "Accidental Injury"
+
+msgid "感应扑克"
+msgstr "Psychic Poker"
+
+msgid "感电"
+msgstr "Shock"
+
+msgid "感谢安比"
+msgstr "Thank Anby"
+
+msgid "成长任务"
+msgstr "Growth Tasks"
+
+msgid "成长培养基"
+msgstr "Growth Medium"
+
+msgid "我一定要珍惜地使用"
+msgstr "I'll use it carefully."
+
+msgid "我不喜欢合作"
+msgstr "I don't like cooperating."
+
+msgid "我也来帮忙分担吧！"
+msgstr "I'll help share the burden!"
+
+msgid "我只能还齿轮硬币"
+msgstr "I can only repay with Gear Coins."
+
+msgid "我很期待"
+msgstr "I'm looking forward to it."
+
+msgid "我我记住了马马上会去喝的"
+msgstr "I-I remember. I'll go drink it right away."
+
+msgid "我是法厄同，送我！"
+msgstr "I'm Phaethon, send me!"
+
+msgid "我最会保守秘密了！"
+msgstr "I'm the best at keeping secrets!"
+
+msgid "我相信你格莉丝"
+msgstr "I believe you, Grace."
+
+msgid "我要购物"
+msgstr "I want to shop."
+
+msgid "我陪你去"
+msgstr "I'll go with you."
+
+msgid "我陪你找找吧"
+msgstr "I'll help you look."
+
+msgid "战况"
+msgstr "Battle Status"
+
+msgid "战斗物资"
+msgstr "Combat Supplies"
+
+msgid "战斗维生包"
+msgstr "Combat Survival Pack"
+
+msgid "战斗陀螺"
+msgstr "Battle Top"
+
+msgid "战术"
+msgstr "Tactics"
+
+msgid "战术分析仪"
+msgstr "Tactical Analyzer"
+
+msgid "战术口罩"
+msgstr "Tactical Mask"
+
+msgid "战术目镜"
+msgstr "Tactical Goggles"
+
+msgid "战术背包"
+msgstr "Tactical Backpack"
+
+msgid "战线肃清"
+msgstr "Frontline Clear"
+
+msgid "户外蓄电池"
+msgstr "Outdoor Battery"
+
+msgid "房屋残骸"
+msgstr "House Ruins"
+
+msgid "房间"
+msgstr "Room"
+
+msgid "手动发电器"
+msgstr "Hand Generator"
+
+msgid "手摇刨冰机"
+msgstr "Hand-Cranked Ice Machine"
+
+msgid "手摇发电机"
+msgstr "Hand-Cranked Generator"
+
+msgid "扑击布"
+msgstr "Pounce Cloth"
+
+msgid "打开哦1】"
+msgstr "Open [1]"
+
+msgid "打开阀门"
+msgstr "Open Valve"
+
+msgid "把次数兑换为补给品"
+msgstr "Exchange Attempts for Supplies"
+
+msgid "抑制手环"
+msgstr "Suppression Bracelet"
+
+msgid "投机客"
+msgstr "Speculator"
+
+msgid "投机客的提醒"
+msgstr "Speculator's Reminder"
+
+msgid "折枝剑歌 静听嘉音"
+msgstr "Broken Branch Sword Song: Listen to the Melody"
+
+msgid "护盾"
+msgstr "Shield"
+
+msgid "报刊亭"
+msgstr "Newsstand"
+
+msgid "抱歉下次一定"
+msgstr "Sorry, Next Time"
+
+msgid "拂晓生花 月光骑士颂"
+msgstr "Dawn Blossom: Ode to the Moon Knight"
+
+msgid "拆开贩卖机一探究竞"
+msgstr "Open the Vending Machine to Investigate"
+
+msgid "拆弹器"
+msgstr "Defuser"
+
+msgid "拆解"
+msgstr "Dismantle"
+
+msgid "拉一下"
+msgstr "Pull Once"
+
+msgid "拉四下"
+msgstr "Pull Four Times"
+
+msgid "拉面店"
+msgstr "Ramen Shop"
+
+msgid "拒绝他的好意"
+msgstr "Decline His Kindness"
+
+msgid "拒绝邀请"
+msgstr "Decline Invitation"
+
+msgid "拔钉钳"
+msgstr "Nail Puller"
+
+msgid "招呼小队成员休息"
+msgstr "Rest with Squad"
+
+msgid "招财布"
+msgstr "Lucky Cloth"
+
+msgid "招财猫"
+msgstr "Lucky Cat"
+
+msgid "拜托1号队员"
+msgstr "Ask No. 1"
+
+msgid "拜托2号队员"
+msgstr "Ask No. 2"
+
+msgid "拜托3号队员"
+msgstr "Ask No. 3"
+
+msgid "拜托你了可琳"
+msgstr "Please, Corin!"
+
+msgid "拜托你了本"
+msgstr "Please, Ben!"
+
+msgid "拟真鏖战试炼"
+msgstr "Simulated Battle Trial"
+
+msgid "拳法：综合果味"
+msgstr "Punch: Mixed Fruit"
+
+msgid "拿大袋子"
+msgstr "Take the Big Bag"
+
+msgid "拿小袋子"
+msgstr "Take the Small Bag"
+
+msgid "拿点垃圾物资"
+msgstr "Take Some Junk Supplies"
+
+msgid "拿走一大筐炸弹"
+msgstr "Take a Large Basket of Bombs"
+
+msgid "指南针"
+msgstr "Compass"
+
+msgid "按自己的步调度过这一天"
+msgstr "Spend the Day at Your Own Pace"
+
+msgid "挑战奖励"
+msgstr "Challenge Rewards"
+
+msgid "挑战等级"
+msgstr "Challenge Level"
+
+msgid "挑战结果"
+msgstr "Challenge Results"
+
+msgid "捕捉网发射器"
+msgstr "Capture Net Launcher"
+
+msgid "捕猎收获"
+msgstr "Hunting Harvest"
+
+msgid "捕猎游戏高分段位"
+msgstr "Hunting Game High Score Tier"
+
+msgid "换下"
+msgstr "Swap Out"
+
+msgid "换人"
+msgstr "Swap"
+
+msgid "掠血夺心之印"
+msgstr "Seal of Blood and Heart"
+
+msgid "探查物资"
+msgstr "Search Supplies"
+
+msgid "探查路线"
+msgstr "Scout Route"
+
+msgid "接受他的好意"
+msgstr "Accept His Kindness"
+
+msgid "接受压力债务"
+msgstr "Accept Pressure Debt"
+
+msgid "接受压力实验"
+msgstr "Submit to Stress Test"
+
+msgid "接受学会的好意"
+msgstr "Accept the Institute's Kindness"
+
+msgid "接受有代价的馈赠"
+msgstr "Accept the Costly Gift"
+
+msgid "接受检疫扫描"
+msgstr "Accept the Quarantine Scan"
+
+msgid "接受补给包"
+msgstr "Accept the Supply Package"
+
+msgid "接受邀请"
+msgstr "Accept Invitation"
+
+msgid "推荐上架"
+msgstr "Recommend for Sale"
+
+msgid "提供充足的血液样本"
+msgstr "Provide Sufficient Blood Sample"
+
+msgid "提供少量的血液样本"
+msgstr "Provide a Small Blood Sample"
+
+msgid "提醒喝水小助手"
+msgstr "Hydration Reminder"
+
+msgid "插头布"
+msgstr "Plugboo"
+
+msgid "搜刮此处齿轮硬币"
+msgstr "Loot Gear Coins Here"
+
+msgid "搜集浓缩医疗"
+msgstr "Collect Medical Concentrate"
+
+msgid "搞怪闹钟"
+msgstr "Funny Alarm Clock"
+
+msgid "携带"
+msgstr "Equip"
+
+msgid "携游"
+msgstr "Hang Out"
+
+msgid "摇摆爵士 混沌重金属"
+msgstr "Swing Jazz, Chaotic Heavy Metal"
+
+msgid "摧毁面前的危楼"
+msgstr "Destroy the Dilapidated Building"
+
+msgid "撤退"
+msgstr "Retreat"
+
+msgid "支付500齿轮硬币"
+msgstr "Pay 500 Gear Coins"
+
+msgid "支援"
+msgstr "Support"
+
+msgid "支援分频试验"
+msgstr "Support the Crossover Test"
+
+msgid "支援战术交流"
+msgstr "Support Tactical Exchange"
+
+msgid "支援演练"
+msgstr "Support Drill"
+
+msgid "改装店"
+msgstr "Mod Shop"
+
+msgid "攻击以骸"
+msgstr "Attack the Ethereal"
+
+msgid "放弃"
+msgstr "Give Up"
+
+msgid "放弃挣扎，拥抱深渊"
+msgstr "Cease Struggling, Embrace the Abyss"
+
+msgid "放弃治疗"
+msgstr "Give Up on Treatment"
+
+msgid "放心去照顾嘉音吧，我没问题的"
+msgstr "Go ahead and take care of Jia Yin, I'll be fine."
+
+msgid "故友之踪迹"
+msgstr "Traces of an Old Friend"
+
+msgid "故障干扰器"
+msgstr "Glitch Jammer"
+
+msgid "敌步稳健之印"
+msgstr "Seal of Steady Footing"
+
+msgid "救助伤势最重的人"
+msgstr "Treat the Most Injured First"
+
+msgid "救助伤势比较轻的人"
+msgstr "Treat the Less Injured First"
+
+msgid "救助伤员"
+msgstr "Treat the Wounded"
+
+msgid "敕令玄幡"
+msgstr "Edict: Mystic Banner"
+
+msgid "敛财手段"
+msgstr "Means of Acquiring Wealth"
+
+msgid "散落的旋律"
+msgstr "Scattered Melody"
+
+msgid "文明施工"
+msgstr "Civilized Construction"
+
+msgid "断层之谜"
+msgstr "Mystery of the Fault"
+
+msgid "断我执"
+msgstr "Severing Attachment"
+
+msgid "断我执-a"
+msgstr "Severing Attachment-a"
+
+msgid "断我执-b"
+msgstr "Severing Attachment-b"
+
+msgid "斯科特哨站"
+msgstr "Scott Outpost"
+
+msgid "新艾利都特调"
+msgstr "New Eridu Special"
+
+msgid "施工废墟"
+msgstr "Construction Ruins"
+
+msgid "施工废墟-内部"
+msgstr "Construction Ruins - Interior"
+
+msgid "施工废墟-前线"
+msgstr "Construction Ruins - Frontline"
+
+msgid "施工废墟-核心"
+msgstr "Construction Ruins - Core"
+
+msgid "施工废墟-腹地"
+msgstr "Construction Ruins - Hinterland"
+
+msgid "旋转传动装置"
+msgstr "Rotating Transmission"
+
+msgid "旋转木马"
+msgstr "Carousel"
+
+msgid "无名之书"
+msgstr "Nameless Book"
+
+msgid "无报酬模式"
+msgstr "No Pay Mode"
+
+msgid "无效转接器"
+msgstr "Invalid Adapter"
+
+msgid "无法聘用"
+msgstr "Cannot Hire"
+
+msgid "无畏火炬"
+msgstr "Fearless Torch"
+
+msgid "无视信号"
+msgstr "Ignore Signal"
+
+msgid "无详情"
+msgstr "No Details"
+
+msgid "无边飞雪"
+msgstr "Endless Snowfall"
+
+msgid "无需增援"
+msgstr "No Reinforcements Needed"
+
+msgid "无需增援over"
+msgstr "No Reinforcements Over"
+
+msgid "日常"
+msgstr "Daily"
+
+msgid "旧化过滤器"
+msgstr "Aged Filter"
+
+msgid "旧都列车"
+msgstr "Old Capital Train"
+
+msgid "旧都列车-内部"
+msgstr "Old Capital Train - Interior"
+
+msgid "旧都列车-前线"
+msgstr "Old Capital Train - Frontline"
+
+msgid "旧都列车-外围"
+msgstr "Old Capital Train - Perimeter"
+
+msgid "旧都列车-核心"
+msgstr "Old Capital Train - Core"
+
+msgid "旧都列车-腹地"
+msgstr "Old Capital Train - Hinterland"
+
+msgid "旧都失物奇怪的侦探"
+msgstr "Strange Detective of Old Capital Lost Items"
+
+msgid "旧都失物奇怪的少女"
+msgstr "Strange Girl of Old Capital Lost Items"
+
+msgid "昆虫图册"
+msgstr "Insect Album"
+
+msgid "明亮觉醒之印"
+msgstr "Bright Awakening Seal"
+
+msgid "明天再来吧"
+msgstr "Come Back Tomorrow"
+
+msgid "星徽骑士再见"
+msgstr "Goodbye, Star Knight"
+
+msgid "星徽骑士的保养"
+msgstr "Star Knight Maintenance"
+
+msgid "星徽骑士的推销"
+msgstr "Star Knight Sales"
+
+msgid "星期"
+msgstr "Week"
+
+msgid "星海陨灭铠甲"
+msgstr "Stellar Sea Armor"
+
+msgid "星环"
+msgstr "Star Ring"
+
+msgid "星环VIP包厢"
+msgstr "Star Ring VIP Booth"
+
+msgid "星落圆舞曲"
+msgstr "Starfall Waltz"
+
+msgid "星落圆舞曲-a"
+msgstr "Starfall Waltz - A"
+
+msgid "星落圆舞曲-b"
+msgstr "Starfall Waltz - B"
+
+msgid "星见雅"
+msgstr "Star Gazer"
+
+msgid "昨日账本"
+msgstr "Yesterday's Ledger"
+
+msgid "普通档案"
+msgstr "Ordinary File"
+
+msgid "普通版卡包"
+msgstr "Standard Card Pack"
+
+msgid "智能缓冲器"
+msgstr "Smart Buffer"
+
+msgid "暂不需要援护"
+msgstr "No Support Needed"
+
+msgid "暂时离开"
+msgstr "Leave Temporarily"
+
+msgid "暴击"
+msgstr "Crit"
+
+msgid "更多"
+msgstr "More"
+
+msgid "更多功能"
+msgstr "More Features"
+
+msgid "最佳对称拍档"
+msgstr "Best Symmetrical Partner"
+
+msgid "最好让小野猪们也休息一下哦"
+msgstr "Better let the little boars rest too."
+
+msgid "最高应急预案"
+msgstr "Maximum Emergency Plan"
+
+msgid "月刃逐影"
+msgstr "Moonblade Shadow"
+
+msgid "月刃逐影-a"
+msgstr "Moonblade Shadow-a"
+
+msgid "月刃逐影-b"
+msgstr "Moonblade Shadow-b"
+
+msgid "月城柳"
+msgstr "Yanagi"
+
+msgid "月壤摩咔"
+msgstr "Lunar Soil Mocha"
+
+msgid "月壤摩咔（浓）"
+msgstr "Lunar Soil Mocha (Strong)"
+
+msgid "月壤摩咔（淡）"
+msgstr "Lunar Soil Mocha (Light)"
+
+msgid "月夜大冒险"
+msgstr "Moonlit Night Adventure"
+
+msgid "月幻"
+msgstr "Moon Illusion"
+
+msgid "月转天华"
+msgstr "Moonlit Sky"
+
+msgid "月魄凛光"
+msgstr "Lunar Gloom"
+
+msgid "月魄凛光-a"
+msgstr "Lunar Gloom-a"
+
+msgid "月魄凛光-b"
+msgstr "Lunar Gloom-b"
+
+msgid "有代价的齿轮硬币"
+msgstr "Costly Gear Coin"
+
+msgid "有偿休息站"
+msgstr "Paid Rest Stop"
+
+msgid "有偿实验"
+msgstr "Paid Experiment"
+
+msgid "有回报的损失生命值"
+msgstr "Rewarding HP Loss"
+
+msgid "有备无患"
+msgstr "Preparedness"
+
+msgid "朋克皮带"
+msgstr "Punk Belt"
+
+msgid "木天蓼球"
+msgstr "Catnip Ball"
+
+msgid "木工小锤"
+msgstr "Carpenter's Hammer"
+
+msgid "未凌绝顶"
+msgstr "Not Yet at the Summit"
+
+msgid "未完成"
+msgstr "Incomplete"
+
+msgid "未知复合侵蚀体"
+msgstr "Unknown Composite Erosion"
+
+msgid "本"
+msgstr "Ben"
+
+msgid "本能激发"
+msgstr "Instinct Activation"
+
+msgid "朱鸢"
+msgstr "Zhu Yuan"
+
+msgid "机关鸽子"
+msgstr "Clockwork Pigeon"
+
+msgid "机师与叛甲"
+msgstr "Pilot and the Traitor Armor"
+
+msgid "机敏"
+msgstr "Agile"
+
+msgid "机敏档位"
+msgstr "Agile Shift"
+
+msgid "机敏蓄能盾"
+msgstr "Agile Charged Shield"
+
+msgid "机械维修区"
+msgstr "Mechanical Repair Area"
+
+msgid "机械马杀鸡"
+msgstr "Mechanical Massage"
+
+msgid "杀以骸焉用艾莲"
+msgstr "Kill the Hollow, Use Ellen"
+
+msgid "杂货店"
+msgstr "Grocery Store"
+
+msgid "杰佩托"
+msgstr "Geppetto"
+
+msgid "果木炭"
+msgstr "Fruitwood Charcoal"
+
+msgid "果核布"
+msgstr "Fruitcore Cloth"
+
+msgid "果泡拿提"
+msgstr "Fruity Bubble Latte"
+
+msgid "果泡拿提（淡）"
+msgstr "Fruity Bubble Latte (Light)"
+
+msgid "果蔬刨皮器"
+msgstr "Fruit and Vegetable Peeler"
+
+msgid "枪口补偿器"
+msgstr "Muzzle Compensator"
+
+msgid "枪手时间"
+msgstr "Gunner Time"
+
+msgid "枯枝弹弓"
+msgstr "Dead Branch Slingshot"
+
+msgid "枯萎之都"
+msgstr "The Withered Capital"
+
+msgid "柚叶"
+msgstr "Pomelo Leaf"
+
+msgid "柜台"
+msgstr "Counter"
+
+msgid "柠猛小子"
+msgstr "Lemon Punch Kid"
+
+msgid "标识点筛选"
+msgstr "Marker Filter"
+
+msgid "格斗技巧"
+msgstr "Fighting Technique"
+
+msgid "格莉丝"
+msgstr "Grace"
+
+msgid "桌面礼仪"
+msgstr "Table Manners"
+
+msgid "桶之贤者"
+msgstr "Barrel Sage"
+
+msgid "棒球棍"
+msgstr "Baseball Bat"
+
+msgid "植物图册"
+msgstr "Plant Album"
+
+msgid "植物标本册"
+msgstr "Plant Specimen Book"
+
+msgid "橄榄球"
+msgstr "Rugby"
+
+msgid "橘福福"
+msgstr "Orange Fufu"
+
+msgid "橙苏鲁"
+msgstr "Orange Cthulhu"
+
+msgid "次数用尽"
+msgstr "Attempts Exhausted"
+
+msgid "正在营业"
+msgstr "Open for Business"
+
+msgid "正常投币"
+msgstr "Normal Coin"
+
+msgid "正常治疗"
+msgstr "Normal Treatment"
+
+msgid "步行区域"
+msgstr "Pedestrian Zone"
+
+msgid "武器箱"
+msgstr "Weapon Box"
+
+msgid "武装升级"
+msgstr "Armament Upgrade"
+
+msgid "殁相坠裁"
+msgstr "Mortal Fall"
+
+msgid "殁相坠裁-a"
+msgstr "Mortal Fall-a"
+
+msgid "殁相坠裁-b"
+msgstr "Mortal Fall-b"
+
+msgid "殷红之杯"
+msgstr "Crimson Cup"
+
+msgid "每日可刮取一次"
+msgstr "Scratch Once Per Day"
+
+msgid "每日怪物卡双倍掉落次数"
+msgstr "Daily Monster Card Double Drop Count"
+
+msgid "比利"
+msgstr "Billy"
+
+msgid "气压布"
+msgstr "Pressure Cloth"
+
+msgid "气垫运动鞋"
+msgstr "Cushioned Sneakers"
+
+msgid "水色幻影水族馆"
+msgstr "Aqua Phantom Aquarium"
+
+msgid "永冬风迹"
+msgstr "Eternal Winter Wind"
+
+msgid "汀曼咖啡"
+msgstr "Coffee Shop"
+
+msgid "汀曼大师"
+msgstr "Master Tingman"
+
+msgid "汀曼特调"
+msgstr "Tingman's Special"
+
+msgid "汀曼精选咖啡"
+msgstr "Dingman's Select Coffee"
+
+msgid "求救信号"
+msgstr "Distress Signal"
+
+msgid "求救对讲机"
+msgstr "Distress Radio"
+
+msgid "求救箱"
+msgstr "Distress Crate"
+
+msgid "求生之火"
+msgstr "Flame of Survival"
+
+msgid "求生工具箱"
+msgstr "Survival Toolbox"
+
+msgid "汉斯·蓄能型"
+msgstr "Hans: Energy Storage Type"
+
+msgid "沙罗特调"
+msgstr "Saro's Special"
+
+msgid "沙罗特调（浓）"
+msgstr "Saro's Special (Strong)"
+
+msgid "沙罗特调（淡）"
+msgstr "Saro's Special (Mild)"
+
+msgid "没那回事可琳的表现是全队第一名"
+msgstr "No Way: Corin's Performance is First in the Team"
+
+msgid "沧浪行歌 流光咏叹"
+msgstr "The Roaming Tide & The Rhapsody of Flowing Light"
+
+msgid "河豚电音 炎狱重金属"
+msgstr "Pufferfish Electronica & Inferno Heavy Metal"
+
+msgid "沸腾猎意"
+msgstr "Boiling Hunt"
+
+msgid "治安官小队"
+msgstr "Peacekeeper Squad"
+
+msgid "治安局办事处"
+msgstr "Public Security Office"
+
+msgid "治安局预备队"
+msgstr "Public Security Reserve"
+
+msgid "泅珑围"
+msgstr "Qiulong Wey"
+
+msgid "泡泡枪"
+msgstr "Bubble Gun"
+
+msgid "波浪抓板"
+msgstr "Wave Catch Board"
+
+msgid "泪眼布"
+msgstr "Tear-stained Cloth"
+
+msgid "洒金墨锭"
+msgstr "Gold-flecked Ink Stick"
+
+msgid "活化结晶"
+msgstr "Activated Crystal"
+
+msgid "活性传递装置"
+msgstr "Active Transfer Device"
+
+msgid "派派"
+msgstr "Piper"
+
+msgid "派驻邦布"
+msgstr "Deploy Bangboo"
+
+msgid "流光大厅"
+msgstr "Hall of Flowing Light"
+
+msgid "流转映镜"
+msgstr "Flowing Mirror"
+
+msgid "流转自如"
+msgstr "Unhindered Flow"
+
+msgid "浓缩咖啡"
+msgstr "Espresso"
+
+msgid "浩劫令牌"
+msgstr "Calamity Token"
+
+msgid "涂鸦喷漆"
+msgstr "Graffiti Spray"
+
+msgid "消费返利"
+msgstr "Cashback"
+
+msgid "液压缓冲器"
+msgstr "Hydraulic Buffer"
+
+msgid "混元丹"
+msgstr "Hunyuan Pill"
+
+msgid "混沌异常之面"
+msgstr "Chaos Anomaly Visage"
+
+msgid "混沌爵士 原始朋克"
+msgstr "Chaos Jazz: Original Punk"
+
+msgid "混沌量杯"
+msgstr "Chaos Measuring Cup"
+
+msgid "清场裁决"
+msgstr "Clearance Verdict"
+
+msgid "清算使者"
+msgstr "Clearing Envoy"
+
+msgid "清除压力"
+msgstr "Clear Pressure"
+
+msgid "清风之咏叹"
+msgstr "Ode to the Clear Wind"
+
+msgid "港口步道"
+msgstr "Harbor Boardwalk"
+
+msgid "游侠与守卫"
+msgstr "Ranger and Guard"
+
+msgid "游刃有余"
+msgstr "Handle with Ease"
+
+msgid "游历"
+msgstr "Travel"
+
+msgid "游历小队"
+msgstr "Travel Squad"
+
+msgid "游戏奖励"
+msgstr "Game Rewards"
+
+msgid "游戏数据已更新"
+msgstr "Game Data Updated"
+
+msgid "游戏时间"
+msgstr "Game Time"
+
+msgid "溜冰鞋"
+msgstr "Roller Skates"
+
+msgid "溯梦涌流"
+msgstr "Dream Surge"
+
+msgid "溯梦涌流-a"
+msgstr "Dream Surge-a"
+
+msgid "溯梦涌流-b"
+msgstr "Dream Surge-b"
+
+msgid "溶剂弹射枪"
+msgstr "Solvent Launcher"
+
+msgid "滑雪板"
+msgstr "Snowboard"
+
+msgid "滚筒刷"
+msgstr "Roller Brush"
+
+msgid "漆黑斗篷"
+msgstr "Pitch-Black Cloak"
+
+msgid "潮汐规律"
+msgstr "Tidal Pattern"
+
+msgid "澄辉坪"
+msgstr "Clear Glow Plateau"
+
+msgid "激光瞄具"
+msgstr "Laser Sight"
+
+msgid "激光笔"
+msgstr "Laser Pointer"
+
+msgid "激素朋克 獠牙重金属"
+msgstr "Hormone Punk: Fanged Heavy Metal"
+
+msgid "激进治疗"
+msgstr "Radical Treatment"
+
+msgid "火力全开"
+msgstr "Full Firepower"
+
+msgid "火力压制"
+msgstr "Suppressive Fire"
+
+msgid "火属性"
+msgstr "Fire Attribute"
+
+msgid "火枪喷灯"
+msgstr "Flame Gun Blowtorch"
+
+msgid "灵巫御守"
+msgstr "Spirit Shaman's Charm"
+
+msgid "灵巫御守-a"
+msgstr "Spirit Shaman's Charm-a"
+
+msgid "灵巫御守-b"
+msgstr "Spirit Shaman's Charm-b"
+
+msgid "灵符虎魄"
+msgstr "Spirit Talisman: Tiger Soul"
+
+msgid "灵符虎魄-a"
+msgstr "Spirit Talisman: Tiger Soul-a"
+
+msgid "灵符虎魄-b"
+msgstr "Spirit Talisman: Tiger Soul-b"
+
+msgid "灵铢和鸣"
+msgstr "Spirit Bead Harmony"
+
+msgid "灵铢和鸣-a"
+msgstr "Spirit Bead Harmony-a"
+
+msgid "灵铢和鸣-b"
+msgstr "Spirit Bead Harmony-b"
+
+msgid "灼业身"
+msgstr "Scorching Body"
+
+msgid "灼业身-a"
+msgstr "Scorching Body-a"
+
+msgid "灼业身-b"
+msgstr "Scorching Body-b"
+
+msgid "炸弹可乐"
+msgstr "Bomb Cola"
+
+msgid "炸毛牛磺酸"
+msgstr "Frizzy Taurine"
+
+msgid "点击登录"
+msgstr "Click to Login"
+
+msgid "点击空白处关闭"
+msgstr "Click Blank to Close"
+
+msgid "点击空白处继续"
+msgstr "Click Blank to Continue"
+
+msgid "点击进入游戏"
+msgstr "Click to Enter Game"
+
+msgid "点单"
+msgstr "Order"
+
+msgid "点数兑换"
+msgstr "Point Exchange"
+
+msgid "点赞枪"
+msgstr "Like Gun"
+
+msgid "烈锤火花"
+msgstr "Fierce Hammer Sparks"
+
+msgid "热情大扫除"
+msgstr "Passionate Cleanup"
+
+msgid "热情夸赞他们空手套物资"
+msgstr "Passionately praise them for their empty-handed supplies"
+
+msgid "热望角"
+msgstr "Heatwish Corner"
+
+msgid "热水壶"
+msgstr "Hot Water Bottle"
+
+msgid "热焰冲浪"
+msgstr "Blazing Surf"
+
+msgid "热闹的休息站"
+msgstr "Lively Rest Stop"
+
+msgid "煤油灯"
+msgstr "Kerosene Lamp"
+
+msgid "照"
+msgstr "Shine"
+
+msgid "煮釜火锅店"
+msgstr "Boiling Pot Hotpot"
+
+msgid "煲汤为盟"
+msgstr "Soup Alliance"
+
+msgid "熊熊怒火"
+msgstr "Blazing Rage"
+
+msgid "熔火手套"
+msgstr "Molten Gloves"
+
+msgid "燃油饮分享装"
+msgstr "Fuel Drink Sharing Pack"
+
+msgid "燃油饮欢宴"
+msgstr "Fuel Drink Feast"
+
+msgid "燃烧玫瑰"
+msgstr "Burning Rose"
+
+msgid "燃烧瓶"
+msgstr "Molotov Cocktail"
+
+msgid "爆裂子弹"
+msgstr "Explosive Bullets"
+
+msgid "爆裂子弹-a"
+msgstr "Explosive Bullets-A"
+
+msgid "爆裂子弹-b"
+msgstr "Explosive Bullets-B"
+
+msgid "爆裂试管"
+msgstr "Explosive Test Tube"
+
+msgid "爱丽丝"
+msgstr "Alice"
+
+msgid "物品遗失"
+msgstr "Lost Item"
+
+msgid "物流仓储区"
+msgstr "Logistics Storage Area"
+
+msgid "物理"
+msgstr "Physical"
+
+msgid "物资大礼包"
+msgstr "Supply Gift Pack"
+
+msgid "牲鬼·凶魁愚者"
+msgstr "Sacrificial Beast: Fierce Fool"
+
+msgid "牲鬼·卫律使者"
+msgstr "Sacrificial Beast: Weilu Envoy"
+
+msgid "牲鬼·布林格"
+msgstr "Sacrificial Beast: Bringer"
+
+msgid "特别对策"
+msgstr "Special Countermeasure"
+
+msgid "特别援助"
+msgstr "Special Assistance"
+
+msgid "特型鼓风机"
+msgstr "Special Blower"
+
+msgid "特斯拉球"
+msgstr "Tesla Ball"
+
+msgid "特殊区域"
+msgstr "Special Area"
+
+msgid "特殊区域播报"
+msgstr "Special Area Report"
+
+msgid "特训目标"
+msgstr "Special Training Objective"
+
+msgid "特调能量饮料"
+msgstr "Special Blend Energy Drink"
+
+msgid "特遣任务"
+msgstr "Special Commission"
+
+msgid "特遣调查"
+msgstr "Special Investigation"
+
+msgid "狗狗飞盘"
+msgstr "Dog Frisbee"
+
+msgid "狙击镜"
+msgstr "Sniper Scope"
+
+msgid "狡兔屋的代理人前去谈判"
+msgstr "Cunning Hares Agent Negotiates"
+
+msgid "狡兔的生意经"
+msgstr "Cunning Hares' Business"
+
+msgid "狡兔的逆鳞"
+msgstr "Cunning Hares' Reverse Scale"
+
+msgid "狩猎背鳍"
+msgstr "Hunting Dorsal Fin"
+
+msgid "狸影重重"
+msgstr "Fox Shadows"
+
+msgid "狸影重重-a"
+msgstr "Fox Shadows-a"
+
+msgid "狸影重重-b"
+msgstr "Fox Shadows-b"
+
+msgid "猎人与忠犬"
+msgstr "Hunter and Loyal Dog"
+
+msgid "猎手与凶兽"
+msgstr "Hunter and Beast"
+
+msgid "猎血清道夫"
+msgstr "Blood Hunter Scavenger"
+
+msgid "猪猪存钱罐"
+msgstr "Piggy Bank"
+
+msgid "猫又"
+msgstr "Nekomata"
+
+msgid "猫毛针梳"
+msgstr "Cat Hair Comb"
+
+msgid "猫耳耳机"
+msgstr "Cat Ear Headphones"
+
+msgid "玄翎金箓"
+msgstr "Darkfeather Gold Talisman"
+
+msgid "玄翎金箓-a"
+msgstr "Darkfeather Gold Talisman-a"
+
+msgid "玄翎金箓-b"
+msgstr "Darkfeather Gold Talisman-b"
+
+msgid "玉轮轧露"
+msgstr "Jade Wheel's Dew"
+
+msgid "玉轮轧露-a"
+msgstr "Jade Wheel's Dew-a"
+
+msgid "玉轮轧露-b"
+msgstr "Jade Wheel's Dew-b"
+
+msgid "玩具光剑"
+msgstr "Toy Lightsaber"
+
+msgid "玩具听诊器"
+msgstr "Toy Stethoscope"
+
+msgid "玩具店"
+msgstr "Toy Store"
+
+msgid "玩具救护车"
+msgstr "Toy Ambulance"
+
+msgid "玩石头剪子布"
+msgstr "Rock Paper Scissors"
+
+msgid "环岛射击"
+msgstr "Ring Shooting"
+
+msgid "环链重锤"
+msgstr "Chain Hammer"
+
+msgid "玻璃弹珠"
+msgstr "Glass Marble"
+
+msgid "珂蕾妞的破拆锤"
+msgstr "Koleda's Demolition Hammer"
+
+msgid "珂蕾妲"
+msgstr "Koleda"
+
+msgid "理财条款"
+msgstr "Financial Terms"
+
+msgid "琉音"
+msgstr "Ryūin"
+
+msgid "瑜伽球"
+msgstr "Yoga Ball"
+
+msgid "璀璨时刻"
+msgstr "Brilliant Moment"
+
+msgid "瓶中幸运星"
+msgstr "Lucky Star in a Bottle"
+
+msgid "生命值降低至1点并进入战斗"
+msgstr "Reduce HP to 1 and enter combat"
+
+msgid "生命起搏器"
+msgstr "Life Pacemaker"
+
+msgid "用1枚S级鸣徽更换3个随机鸣徽"
+msgstr "Exchange 1 S-Rank Resonia for 3 Random Resonia"
+
+msgid "用所有鸣徽，交换等量鸣徽"
+msgstr "Exchange all Resonia for an equal number of Resonia"
+
+msgid "电击布"
+msgstr "Electro Cloth"
+
+msgid "电子火炬"
+msgstr "Electronic Torch"
+
+msgid "电子烧烤架"
+msgstr "Electronic Grill"
+
+msgid "电属性"
+msgstr "Electric"
+
+msgid "电影院"
+msgstr "Cinema"
+
+msgid "电流测试"
+msgstr "Current Test"
+
+msgid "电瀑"
+msgstr "Electric Waterfall"
+
+msgid "电玩店"
+msgstr "Arcade"
+
+msgid "电蚊拍"
+msgstr "Electric Flyswatter"
+
+msgid "电霆鞭"
+msgstr "Thunder Whip"
+
+msgid "画饼充饥"
+msgstr "Drawing a Cake to Satisfy Hunger"
+
+msgid "疗愈竖琴"
+msgstr "Healing Harp"
+
+msgid "疯子与追随者"
+msgstr "The Madman and the Follower"
+
+msgid "疯跑滚轮"
+msgstr "Mad Run Wheel"
+
+msgid "登录"
+msgstr "Login"
+
+msgid "登录/注册"
+msgstr "Login / Register"
+
+msgid "登录记录"
+msgstr "Login Records"
+
+msgid "登陆其他账号"
+msgstr "Login with Another Account"
+
+msgid "白仔益生菌"
+msgstr "White Probiotics"
+
+msgid "白抵重工的代理人擅长挑选物资"
+msgstr "Belobog Heavy Industries' Agents Excel at Picking Supplies"
+
+msgid "百炼重刃"
+msgstr "Tempered Heavy Blade"
+
+msgid "百通宝-周期"
+msgstr "Baitong Bao - Cycle"
+
+msgid "盗洞客"
+msgstr "Hollow Raiders"
+
+msgid "盗洞客集会"
+msgstr "Hollow Raiders Gathering"
+
+msgid "目前不需要支援"
+msgstr "No Support Needed Right Now"
+
+msgid "目标"
+msgstr "Objective"
+
+msgid "盲盒区域"
+msgstr "Blind Box Area"
+
+msgid "直接使用一点点"
+msgstr "Use a Little"
+
+msgid "直接抢一个物资箱"
+msgstr "Grab a Supply Crate"
+
+msgid "直接离开"
+msgstr "Leave Directly"
+
+msgid "直接购买物资"
+msgstr "Buy Supplies Directly"
+
+msgid "直接进入"
+msgstr "Enter Directly"
+
+msgid "直面恐惧"
+msgstr "Face the Fear"
+
+msgid "看向妮可"
+msgstr "Look at Nicole"
+
+msgid "真心话与大冒险"
+msgstr "Truth or Dare"
+
+msgid "真相"
+msgstr "Truth"
+
+msgid "真诚的赠品"
+msgstr "Sincere Gift"
+
+msgid "矩阵行动"
+msgstr "Matrix Operation"
+
+msgid "短锯霰弹枪"
+msgstr "Short Saw Shotgun"
+
+msgid "石头"
+msgstr "Rock"
+
+msgid "石头剪子布高手"
+msgstr "Rock Paper Scissors Master"
+
+msgid "矿石集运区"
+msgstr "Ore Collection Zone"
+
+msgid "矿脉旧墟"
+msgstr "Old Ore Ruins"
+
+msgid "研究"
+msgstr "Research"
+
+msgid "研究显微镜"
+msgstr "Study Microscope"
+
+msgid "砥砺同行"
+msgstr "Through Thick and Thin"
+
+msgid "破产风险"
+msgstr "Bankruptcy Risk"
+
+msgid "破军鸣铎"
+msgstr "Pojun's Bell"
+
+msgid "破拆锤"
+msgstr "Sledgehammer"
+
+msgid "破损芯片"
+msgstr "Damaged Chip"
+
+msgid "破窗锤"
+msgstr "Window Breaker"
+
+msgid "破门器"
+msgstr "Door Breacher"
+
+msgid "确定"
+msgstr "Confirm"
+
+msgid "确定并出战"
+msgstr "Confirm and Deploy"
+
+msgid "确认"
+msgstr "Confirm"
+
+msgid "确认派驻"
+msgstr "Confirm Assignment"
+
+msgid "确认继续"
+msgstr "Confirm to Continue"
+
+msgid "碳卡烤肉味"
+msgstr "Carbon Card BBQ Flavor"
+
+msgid "磁力布"
+msgstr "Magnetic Cloth"
+
+msgid "磁吸飞镖"
+msgstr "Magnetic Shuriken"
+
+msgid "磨牙玩具"
+msgstr "Chew Toy"
+
+msgid "神奇礼帽"
+msgstr "Magic Hat"
+
+msgid "神秘变身器"
+msgstr "Mysterious Transmogrifier"
+
+msgid "祸首·通缉打手"
+msgstr "Culprit: Wanted Thug"
+
+msgid "福来梅饼"
+msgstr "Fortunate Plum Cake"
+
+msgid "离开"
+msgstr "Leave"
+
+msgid "私闯民宅是违反规定的吧"
+msgstr "Trespassing is against the rules, right?"
+
+msgid "秋水洄鸣"
+msgstr "Autumn Water Echo"
+
+msgid "秋水洄鸣-a"
+msgstr "Autumn Water Echo-a"
+
+msgid "秋水洄鸣-b"
+msgstr "Autumn Water Echo-b"
+
+msgid "秘医"
+msgstr "Mystic Doctor"
+
+msgid "秘密档案"
+msgstr "Secret Files"
+
+msgid "秘技·伞槌！"
+msgstr "Secret Skill: Umbrella Hammer!"
+
+msgid "秘技·伞槌！-a"
+msgstr "Secret Skill: Umbrella Hammer! - A"
+
+msgid "秘技·伞槌！-b"
+msgstr "Secret Skill: Umbrella Hammer! - B"
+
+msgid "积木城堡"
+msgstr "Block Castle"
+
+msgid "称手板砖"
+msgstr "Handy Brick"
+
+msgid "秽息司祭"
+msgstr "Defiled Priest"
+
+msgid "秽息蚀者·阿瓦鲁斯"
+msgstr "Defiled Eroder Avarus"
+
+msgid "秽息行者·蝎骸"
+msgstr "Defiled Walker: Scorpion Remains"
+
+msgid "秽蚀·狛野真斗"
+msgstr "Corrupted Komano Masato"
+
+msgid "稍作休息"
+msgstr "Take a Break"
+
+msgid "稍微被侵蚀的物资也可以"
+msgstr "Slightly Corrupted Supplies Are Fine"
+
+msgid "稳定牵制"
+msgstr "Stable Containment"
+
+msgid "究极光耀圣剑"
+msgstr "Ultimate Shining Holy Sword"
+
+msgid "空域戒戍者"
+msgstr "Aerial Guardian"
+
+msgid "空泡摩咔"
+msgstr "Bubble Mocha"
+
+msgid "空泡摩咔（淡）"
+msgstr "Bubble Mocha (Light)"
+
+msgid "空洞"
+msgstr "Hollow"
+
+msgid "空洞交响曲"
+msgstr "Hollow Symphony"
+
+msgid "空洞墨利诺厄入口"
+msgstr "Hollow Melinoe Entrance"
+
+msgid "空电池"
+msgstr "Empty Battery"
+
+msgid "立即启动「声波驱鼠程序」！"
+msgstr "Start \"Sonic Rodent Repellent\" Immediately!"
+
+msgid "童真泡泡机"
+msgstr "Innocent Bubble Machine"
+
+msgid "第二章间章"
+msgstr "Chapter 2 Interlude"
+
+msgid "等待猫又吧已经习惯了"
+msgstr "Waiting for Nekomata? Already Used To It."
+
+msgid "等级回馈"
+msgstr "Level Rewards"
+
+msgid "等遇到大问题再找你帮忙"
+msgstr "Ask For Help When There's A Big Problem."
+
+msgid "筹码纸币"
+msgstr "Token Bills"
+
+msgid "简"
+msgstr "Jane"
+
+msgid "简单恢复"
+msgstr "Simple Recovery"
+
+msgid "简约低调"
+msgstr "Minimalist"
+
+msgid "算了算了"
+msgstr "Never Mind"
+
+msgid "篝火如家般温暖"
+msgstr "Campfire's Warmth"
+
+msgid "篮球战术板"
+msgstr "Basketball Playbook"
+
+msgid "篷搭建的临时补给点"
+msgstr "Temporary Supply Point"
+
+msgid "精准打击之印"
+msgstr "Precision Strike Seal"
+
+msgid "精选盲盒"
+msgstr "Selected Blind Box"
+
+msgid "精锐邦布助手"
+msgstr "Elite Bangboo Assistant"
+
+msgid "糊涂记账法"
+msgstr "Messy Accounting"
+
+msgid "紊乱麻醉弹"
+msgstr "Disorder Anesthesia Bullet"
+
+msgid "索恩区"
+msgstr "Thorn District"
+
+msgid "紧急撤离点"
+msgstr "Emergency Evacuation Point"
+
+msgid "紧急避险"
+msgstr "Emergency Evasion"
+
+msgid "红男爵-青柠味"
+msgstr "Red Baron - Lime Flavor"
+
+msgid "红男爵隐藏款"
+msgstr "Red Baron Hidden Edition"
+
+msgid "红茶拿提"
+msgstr "Black Tea Latte"
+
+msgid "红茶拿提（浓）"
+msgstr "Black Tea Latte (Strong)"
+
+msgid "红茶拿提（淡）"
+msgstr "Black Tea Latte (Light)"
+
+msgid "纸壳布"
+msgstr "Cardboard Cloth"
+
+msgid "纸袋布"
+msgstr "Paper Bag Cloth"
+
+msgid "纸飞机"
+msgstr "Paper Airplane"
+
+msgid "织锦香囊"
+msgstr "Brocade Sachet"
+
+msgid "终结"
+msgstr "End"
+
+msgid "终结的决心"
+msgstr "Determination to End"
+
+msgid "经营"
+msgstr "Manage"
+
+msgid "经营状况"
+msgstr "Business Status"
+
+msgid "结束后一定请你吃"
+msgstr "I'll treat you after it's over"
+
+msgid "结束痛苦"
+msgstr "End the Pain"
+
+msgid "给与1个浓缩医疗"
+msgstr "Give 1 Concentrated Medical"
+
+msgid "给与1个浓缩医疗Ⅱ型"
+msgstr "Give 1 Concentrated Medical Type II"
+
+msgid "给与1个集成补给或集成补给Ⅱ型"
+msgstr "Grant 1 Integrated Supply or Integrated Supply Type II"
+
+msgid "给他们一些物资"
+msgstr "Give them some supplies"
+
+msgid "绝境"
+msgstr "Desperate"
+
+msgid "绝对不要"
+msgstr "Absolutely No"
+
+msgid "绝杀球板"
+msgstr "Kill Shot Paddle"
+
+msgid "绮梦度假村"
+msgstr "Dream Resort"
+
+msgid "绯色鼓点"
+msgstr "Crimson Drumbeat"
+
+msgid "绯色鼓点-a"
+msgstr "Crimson Drumbeat-a"
+
+msgid "绯色鼓点-b"
+msgstr "Crimson Drumbeat-b"
+
+msgid "绳匠传奇"
+msgstr "Proxy Legend"
+
+msgid "绳缚艺术"
+msgstr "Rope Art"
+
+msgid "绳网"
+msgstr "Inter-Knot"
+
+msgid "绳网信用"
+msgstr "Inter-Knot Credits"
+
+msgid "绵延长笛"
+msgstr "Extended Flute"
+
+msgid "绿耳机之谜"
+msgstr "The Mystery of the Green Earphones"
+
+msgid "缆车-澄辉坪站"
+msgstr "Cable Car - Chenghui Station"
+
+msgid "缝缝补补防御术"
+msgstr "Patchwork Defense"
+
+msgid "缴纳血样"
+msgstr "Submit Blood Sample"
+
+msgid "缴纳齿轮硬币"
+msgstr "Submit Gear Coins"
+
+msgid "网球拍"
+msgstr "Tennis Racket"
+
+msgid "美工刀"
+msgstr "Utility Knife"
+
+msgid "羽毛球"
+msgstr "Shuttlecock"
+
+msgid "羽毛逗猫棒"
+msgstr "Feather Cat Teaser"
+
+msgid "翩飞神乐"
+msgstr "Fluttering Divine Music"
+
+msgid "耀嘉音"
+msgstr "Yao Jiayin"
+
+msgid "老式火柴盒"
+msgstr "Old Matchbox"
+
+msgid "老练的调查员"
+msgstr "Veteran Investigator"
+
+msgid "聘用"
+msgstr "Hire"
+
+msgid "聚合徽标"
+msgstr "Convergence Badge"
+
+msgid "聚合鸣徽"
+msgstr "Convergence Resonia"
+
+msgid "肌肉狂欢"
+msgstr "Muscle Carnival"
+
+msgid "背包"
+msgstr "Inventory"
+
+msgid "背包已满"
+msgstr "Inventory Full"
+
+msgid "胡椒拿提"
+msgstr "Pepper Latte"
+
+msgid "胡椒拿提（淡）"
+msgstr "Pepper Latte (Mild)"
+
+msgid "胧月清辉"
+msgstr "Misty Moonlight"
+
+msgid "胧月清辉-a"
+msgstr "Misty Moonlight - A"
+
+msgid "胧月清辉-b"
+msgstr "Misty Moonlight - B"
+
+msgid "能换成补给物资援助吗"
+msgstr "Can I exchange for supplies?"
+
+msgid "能量"
+msgstr "Energy"
+
+msgid "能量恢复器Ⅰ型"
+msgstr "Energy Recovery Device I"
+
+msgid "能量恢复器Ⅱ型"
+msgstr "Energy Recovery Device II"
+
+msgid "能量献祭之印"
+msgstr "Energy Sacrifice Seal"
+
+msgid "脉冲点火器"
+msgstr "Pulse Igniter"
+
+msgid "脱离卡死"
+msgstr "Unstuck"
+
+msgid "自制狼牙棒"
+msgstr "Homemade Spiked Club"
+
+msgid "自动"
+msgstr "Auto"
+
+msgid "自助索赔"
+msgstr "Self-Service Claim"
+
+msgid "自定义卡组1"
+msgstr "Custom Deck 1"
+
+msgid "自定义卡组2"
+msgstr "Custom Deck 2"
+
+msgid "自定义卡组3"
+msgstr "Custom Deck 3"
+
+msgid "自定义卡组4"
+msgstr "Custom Deck 4"
+
+msgid "自定义卡组5"
+msgstr "Custom Deck 5"
+
+msgid "自定义模板"
+msgstr "Custom Template"
+
+msgid "自由蓝调 极地重金属"
+msgstr "Freedom Blues Polar Metal"
+
+msgid "自行车周围还有别的吗？"
+msgstr "Is there anything else around the bicycle?"
+
+msgid "致命仪式"
+msgstr "Deadly Ritual"
+
+msgid "致命仪式-a"
+msgstr "Deadly Ritual - A"
+
+msgid "致命仪式-b"
+msgstr "Deadly Ritual - B"
+
+msgid "致命回击之印"
+msgstr "Deadly Counter Seal"
+
+msgid "野火镇"
+msgstr "Wildfire Town"
+
+msgid "般岳"
+msgstr "Banyue"
+
+msgid "色雷斯人"
+msgstr "Thracian"
+
+msgid "艾米莉安"
+msgstr "Emilian"
+
+msgid "艾莲"
+msgstr "Ellen Joe"
+
+msgid "艾莲？该出发了！"
+msgstr "Ellen? Time to go!"
+
+msgid "节能载具"
+msgstr "Energy-Saving Vehicle"
+
+msgid "芝托邦餐厅"
+msgstr "Cheetopia Restaurant"
+
+msgid "芭莱大厦前"
+msgstr "Bale Building Front"
+
+msgid "花店"
+msgstr "Flower Shop"
+
+msgid "花费时间求情拿1个物资箱"
+msgstr "Beg for 1 Supply Crate"
+
+msgid "花间憩蜂"
+msgstr "Resting Bee"
+
+msgid "花间雀"
+msgstr "Sparrow Among Flowers"
+
+msgid "苍角"
+msgstr "Soukaku"
+
+msgid "苍角，先垫垫肚子吧？"
+msgstr "Soukaku, let's have a snack?"
+
+msgid "茶歇时间到"
+msgstr "Tea Break Time!"
+
+msgid "茶歇时间到-a"
+msgstr "Tea Break Time - A"
+
+msgid "茶歇时间到-b"
+msgstr "Tea Break Time - B"
+
+msgid "荆刺镣铐之印"
+msgstr "Mark of Thorn Shackles"
+
+msgid "荒野地图"
+msgstr "Wilderness Map"
+
+msgid "荣耀同路"
+msgstr "Glory Together"
+
+msgid "莱卡恩"
+msgstr "Lycaon"
+
+msgid "莱姆尼安空洞"
+msgstr "Lemnian Hollow"
+
+msgid "莱特的口袋里"
+msgstr "In Lighter's Pocket"
+
+msgid "获取大量受侵蚀的补给品"
+msgstr "Obtain Large Amount of Corrupted Supplies"
+
+msgid "获取少量补给品"
+msgstr "Obtain Small Amount of Supplies"
+
+msgid "获得"
+msgstr "Obtain"
+
+msgid "获得基础礼包"
+msgstr "Obtain Basic Gift Pack"
+
+msgid "获得武装物资"
+msgstr "Obtain Gear Supplies"
+
+msgid "获得鸣徽"
+msgstr "Obtain Resonia"
+
+msgid "莽撞的勇士"
+msgstr "Reckless Warrior"
+
+msgid "菜单"
+msgstr "Menu"
+
+msgid "菜单-更多功能"
+msgstr "Menu - More Functions"
+
+msgid "葡萄味的压力对策"
+msgstr "Grape-Flavored Stress Reliever"
+
+msgid "蓄势架子鼓"
+msgstr "Charging Drum Kit"
+
+msgid "蓄电甩棍"
+msgstr "Charged Baton"
+
+msgid "薄荷黑咖"
+msgstr "Peppermint Black Coffee"
+
+msgid "藏品"
+msgstr "Collectibles"
+
+msgid "蛮横力士"
+msgstr "Bully Brute"
+
+msgid "蜜瓜"
+msgstr "Melon"
+
+msgid "血样"
+msgstr "Blood Sample"
+
+msgid "街区"
+msgstr "Block"
+
+msgid "街头滑板"
+msgstr "Street Skateboard"
+
+msgid "袖中捷刃"
+msgstr "Quick Blade"
+
+msgid "被甲弹头"
+msgstr "Jacketed Bullet"
+
+msgid "裂损驱动"
+msgstr "Fractured Drive"
+
+msgid "裂隙"
+msgstr "Fissure"
+
+msgid "要调查什么呢"
+msgstr "What would you like to investigate?"
+
+msgid "观众席板凳"
+msgstr "Audience Bench"
+
+msgid "览海道"
+msgstr "Lanhai Road"
+
+msgid "认真修理一番"
+msgstr "Fix It Up Properly"
+
+msgid "让1号队员离队体整"
+msgstr "Let team member 1 rest"
+
+msgid "让2号队员离队体整"
+msgstr "Let team member 2 rest"
+
+msgid "让3号队员离队体整"
+msgstr "Let team member 3 rest"
+
+msgid "训练"
+msgstr "Training"
+
+msgid "记住毕业照上同学的名字"
+msgstr "Remember the Names of Classmates in the Graduation Photo"
+
+msgid "讴歌喧响之唇"
+msgstr "Lip of the Resounding Ode"
+
+msgid "设置"
+msgstr "Settings"
+
+msgid "诡影疾袭"
+msgstr "Shadow Swift Assault"
+
+msgid "诡影疾袭-a"
+msgstr "Shadow Swift Assault - A"
+
+msgid "诡影疾袭-b"
+msgstr "Shadow Swift Assault - B"
+
+msgid "诡术"
+msgstr "Deception"
+
+msgid "诡步与重壁"
+msgstr "Deft Steps and Heavy Walls"
+
+msgid "诡步轻甲"
+msgstr "Light Armor of Deft Steps"
+
+msgid "诡诈筹码"
+msgstr "Deceptive Chips"
+
+msgid "询问特殊服务"
+msgstr "Ask About Special Service"
+
+msgid "详情"
+msgstr "Details"
+
+msgid "调查专项"
+msgstr "Special Investigation"
+
+msgid "调查协会补给站"
+msgstr "Investigation Association Supply Station"
+
+msgid "调查员"
+msgstr "Investigator"
+
+msgid "调查员培训课"
+msgstr "Investigator Training Course"
+
+msgid "谑笑追戏"
+msgstr "Teasing Chase"
+
+msgid "谑笑追戏-a"
+msgstr "Teasing Chase-a"
+
+msgid "谑笑追戏-b"
+msgstr "Teasing Chase-b"
+
+msgid "谢谢你的好意下次一定"
+msgstr "Thanks for the offer, next time for sure."
+
+msgid "谢谢可琳这次不用"
+msgstr "Thanks, Corin, not this time."
+
+msgid "谢谢露西但我能搞定"
+msgstr "Thanks, Lucy, but I can handle it."
+
+msgid "豪华服务我请你们"
+msgstr "Luxury service, my treat."
+
+msgid "账号密码"
+msgstr "Account Password"
+
+msgid "账目屏知之印"
+msgstr "Ledger Screen Seal of Knowledge"
+
+msgid "购买"
+msgstr "Purchase"
+
+msgid "贵宾的礼遇"
+msgstr "VIP Treatment"
+
+msgid "资源回收小组"
+msgstr "Resource Recovery Team"
+
+msgid "资源置换"
+msgstr "Resource Exchange"
+
+msgid "赏金专项"
+msgstr "Bounty Special"
+
+msgid "赤红莫库斯"
+msgstr "Crimson Moccus"
+
+msgid "超级物资"
+msgstr "Super Supplies"
+
+msgid "超越绝境之志"
+msgstr "Will to Transcend Despair"
+
+msgid "超频机敏模式"
+msgstr "Overclocked Agile Mode"
+
+msgid "跟其他独立调查员沟通"
+msgstr "Communicate with other independent investigators."
+
+msgid "跟随他前进"
+msgstr "Follow him forward."
+
+msgid "跳过"
+msgstr "Skip"
+
+msgid "身份检查"
+msgstr "Identity Check"
+
+msgid "身体康复训练"
+msgstr "Physical Rehab Training"
+
+msgid "车库"
+msgstr "Garage"
+
+msgid "转身就跑"
+msgstr "Turn and Run"
+
+msgid "轻型扳手"
+msgstr "Light Wrench"
+
+msgid "轻盈花剑"
+msgstr "Light Foil"
+
+msgid "轻质枪托"
+msgstr "Light Stock"
+
+msgid "轻飘飘的物资箱"
+msgstr "Floating Supply Box"
+
+msgid "输入密码"
+msgstr "Enter Password"
+
+msgid "辛苦了兄弟下次一起"
+msgstr "Thanks, bro. Next time."
+
+msgid "迅刃回旋"
+msgstr "Swift Blade Spin"
+
+msgid "迅刃回旋-a"
+msgstr "Swift Blade Spin-a"
+
+msgid "迅刃回旋-b"
+msgstr "Swift Blade Spin-b"
+
+msgid "过期会员卡"
+msgstr "Expired Membership Card"
+
+msgid "过载分流"
+msgstr "Overload Shunt"
+
+msgid "过载驱动"
+msgstr "Overload Drive"
+
+msgid "运动护目镜"
+msgstr "Sports Goggles"
+
+msgid "近海石礁"
+msgstr "Offshore Reef"
+
+msgid "近身突刺"
+msgstr "Close Range Thrust"
+
+msgid "返回"
+msgstr "Return"
+
+msgid "返场时刻"
+msgstr "Encore"
+
+msgid "还不到常胜冠军出马的时候"
+msgstr "It's not time for the Ever-Victorious Champion to step in."
+
+msgid "还不用请出白祇重工"
+msgstr "No need to call in Belobog Heavy Industries."
+
+msgid "还是离开吧"
+msgstr "Leave"
+
+msgid "还是算了"
+msgstr "Never mind."
+
+msgid "还有别的物资吗"
+msgstr "Any other supplies?"
+
+msgid "还没到偷懒的时间"
+msgstr "Not time to slack off yet."
+
+msgid "这些人是安比的朋友？"
+msgstr "Are these Anby's friends?"
+
+msgid "这些家伙绝对认错人了吧？"
+msgstr "These guys must have the wrong person."
+
+msgid "这次不用快回去吃饭吧"
+msgstr "No need to rush back for dinner this time."
+
+msgid "这次没有研究的机会"
+msgstr "No chance to research this time."
+
+msgid "这点小事不用专家出马"
+msgstr "This little thing doesn't need an expert."
+
+msgid "进入游戏"
+msgstr "Enter Game"
+
+msgid "进行信号源分析"
+msgstr "Conduct Signal Source Analysis"
+
+msgid "远海极钓"
+msgstr "Deep Sea Fishing"
+
+msgid "迷你沙袋"
+msgstr "Mini Sandbag"
+
+msgid "迷你雪橇"
+msgstr "Mini Sled"
+
+msgid "迷失之地"
+msgstr "Lost Void"
+
+msgid "迷失之地-入口"
+msgstr "Lost Void - Entrance"
+
+msgid "追踪"
+msgstr "Track"
+
+msgid "退出"
+msgstr "Exit"
+
+msgid "退出战斗"
+msgstr "Exit Battle"
+
+msgid "退出登录"
+msgstr "Logout"
+
+msgid "适度消费"
+msgstr "Spend Moderately"
+
+msgid "选个最便宜的"
+msgstr "Choose the Cheapest"
+
+msgid "选个豪华服务"
+msgstr "Choose the Luxury Service"
+
+msgid "选择"
+msgstr "Select"
+
+msgid "选择1枚诡术鸣徽"
+msgstr "Select 1 Trick Resonia"
+
+msgid "选择宣传员"
+msgstr "Select Promoter"
+
+msgid "通用"
+msgstr "General"
+
+msgid "通过夹缝离开"
+msgstr "Exit Through the Crevice"
+
+msgid "通道"
+msgstr "Passage"
+
+msgid "速度与亲情"
+msgstr "Speed and Family"
+
+msgid "邂逅"
+msgstr "Encounter"
+
+msgid "那就拜托你了"
+msgstr "Then I'll leave it to you."
+
+msgid "那样很快会被盯上的！"
+msgstr "That'll get you noticed quickly!"
+
+msgid "那自行车的主人呢？"
+msgstr "What about the owner of the bicycle?"
+
+msgid "邦巢柜"
+msgstr "Bangboo Cabinet"
+
+msgid "邦布"
+msgstr "Bangboo"
+
+msgid "邦布抱枕"
+msgstr "Bangboo Pillow"
+
+msgid "邦布插件"
+msgstr "Bangboo Plug"
+
+msgid "邦布插件包"
+msgstr "Bangboo Plug Pack"
+
+msgid "邦布的秘宝"
+msgstr "Bangboo's Secret Treasure"
+
+msgid "邦布赐予我力量"
+msgstr "Bangboo Grant Me Strength"
+
+msgid "邮件"
+msgstr "Mail"
+
+msgid "邻里心愿"
+msgstr "Neighborhood Wishes"
+
+msgid "邻里街坊"
+msgstr "Neighborhood"
+
+msgid "醒醒！艾莲！！！"
+msgstr "Wake Up! Ellen!!!"
+
+msgid "采矿作业区"
+msgstr "Mining Zone"
+
+msgid "释电手套"
+msgstr "Shock Gloves"
+
+msgid "里面装了什么好喝的"
+msgstr "What's in that tasty drink?"
+
+msgid "重击鼓槌"
+msgstr "Heavy Drumstick"
+
+msgid "重播"
+msgstr "Replay"
+
+msgid "重播合成器"
+msgstr "Replay Synthesizer"
+
+msgid "重新开始"
+msgstr "Restart"
+
+msgid "重试"
+msgstr "Retry"
+
+msgid "金牌调解师"
+msgstr "Gold Medal Mediator"
+
+msgid "金钱攻势"
+msgstr "Money Offensive"
+
+msgid "金钱攻势·强化版"
+msgstr "Money Offensive: Enhanced"
+
+msgid "金鱼躲避屋"
+msgstr "Goldfish Dodge House"
+
+msgid "鎏金旋刃"
+msgstr "Gilded Spinblade"
+
+msgid "鎏金旋刃-a"
+msgstr "Gilded Spinblade-a"
+
+msgid "鎏金旋刃-b"
+msgstr "Gilded Spinblade-b"
+
+msgid "钢制于锯"
+msgstr "Steel Saw"
+
+msgid "钻入狭缝通道"
+msgstr "Drill into the Crevice Passage"
+
+msgid "铁律与狂徒"
+msgstr "Iron Law and the Rogue"
+
+msgid "银心的鸣破"
+msgstr "Silver Heart's Blast"
+
+msgid "锈蚀音擎"
+msgstr "Rusty W-Engine"
+
+msgid "锐牙与钝斧"
+msgstr "Sharp Teeth and Blunt Axes"
+
+msgid "锯木盘"
+msgstr "Sawblade"
+
+msgid "锯片驾驶指南"
+msgstr "Blade Driving Guide"
+
+msgid "锵鸣琳琅"
+msgstr "Clang and Bang"
+
+msgid "锵鸣琳琅-a"
+msgstr "Clang and Bang-a"
+
+msgid "锵鸣琳琅-b"
+msgstr "Clang and Bang-b"
+
+msgid "镀剂专项"
+msgstr "Plating Special"
+
+msgid "镇风地"
+msgstr "Windbreak Ground"
+
+msgid "镜花匿影"
+msgstr "Mirror Flower Hidden Shadow"
+
+msgid "镜花匿影-a"
+msgstr "Mirror Flower Hidden Shadow-a"
+
+msgid "镜花匿影-b"
+msgstr "Mirror Flower Hidden Shadow-b"
+
+msgid "长柄草叉"
+msgstr "Long-handled Pitchfork"
+
+msgid "门扉禁闭-侵蚀"
+msgstr "Door Lockdown - Erosion"
+
+msgid "门扉禁闭-善战"
+msgstr "Door Lockdown - Combat"
+
+msgid "门扉禁闭-财富"
+msgstr "Door Lockdown - Wealth"
+
+msgid "闪避"
+msgstr "Dodge"
+
+msgid "防切割手套"
+msgstr "Cut-resistant Gloves"
+
+msgid "防卫军后勤站"
+msgstr "Defense Force Logistics Station"
+
+msgid "防卫军的做法"
+msgstr "Defense Force's Method"
+
+msgid "防寒睡袋"
+msgstr "Cold-weather Sleeping Bag"
+
+msgid "防护"
+msgstr "Protection"
+
+msgid "防护头盔"
+msgstr "Protective Helmet"
+
+msgid "防护安全带"
+msgstr "Safety Harness"
+
+msgid "防护战术交流"
+msgstr "Protective Tactical Exchange"
+
+msgid "防护演练"
+msgstr "Protective Drill"
+
+msgid "防护音圈试验"
+msgstr "Protective Voice Coil Test"
+
+msgid "防暴叉"
+msgstr "Riot Fork"
+
+msgid "防暴头盔"
+msgstr "Riot Helmet"
+
+msgid "防爆盾"
+msgstr "Blast Shield"
+
+msgid "防身电击器"
+msgstr "Self-defense Stunner"
+
+msgid "阵痛激素"
+msgstr "Contraction Hormone"
+
+msgid "阿全"
+msgstr "A Quan"
+
+msgid "阿崔巡查"
+msgstr "Officer Cui's Patrol"
+
+msgid "阿朔"
+msgstr "Ashuo"
+
+msgid "附赠CD"
+msgstr "Bonus CD"
+
+msgid "降压条款"
+msgstr "Depressurization Clause"
+
+msgid "限时战斗"
+msgstr "Timed Battle"
+
+msgid "陶瓷花瓶"
+msgstr "Ceramic Vase"
+
+msgid "随便观"
+msgstr "Suibian Temple"
+
+msgid "随便观-入口"
+msgstr "Suibian Temple - Entrance"
+
+msgid "随便观外庭"
+msgstr "Suibian Temple Outer Courtyard"
+
+msgid "随性的打听消息"
+msgstr "Casual Inquiry"
+
+msgid "随机交换"
+msgstr "Random Exchange"
+
+msgid "随机获得一枚S级或A级以太类型鸣徽"
+msgstr "Randomly obtain one S or A rank Ether Resonia"
+
+msgid "随机获得一枚S级或A级决斗类型鸣徽"
+msgstr "Randomly obtain one S or A rank Duel Resonia"
+
+msgid "随机获得一枚S级或A级冻结类型鸣徽"
+msgstr "Randomly obtain one S or A rank Freeze Resonia"
+
+msgid "随机获得一枚S级或A级引燃类型鸣徽"
+msgstr "Randomly obtain one S or A rank Burn Resonia"
+
+msgid "随机获得一枚S级或A级强袭类型鸣徽"
+msgstr "Randomly obtain one S or A rank Assault Resonia"
+
+msgid "随机获得一枚S级或A级感电类型鸣徽"
+msgstr "Randomly obtain one S or A rank Shock Resonia"
+
+msgid "随机获得一枚S级或A级护盾类型鸣徽"
+msgstr "Randomly obtain one S or A rank Shield Resonia"
+
+msgid "随机获得一枚S级或A级支援类型鸣徽"
+msgstr "Randomly obtain one S or A rank Support Resonia"
+
+msgid "随机获得一枚S级或A级暴击类型鸣徽"
+msgstr "Randomly obtain one S or A rank Crit Resonia"
+
+msgid "随机获得一枚S级或A级能量类型鸣微"
+msgstr "Randomly obtain one S or A rank Energy Resonia"
+
+msgid "随机获得一枚S级或A级通用类型鸣徽"
+msgstr "Randomly obtain one S or A rank Universal Resonia"
+
+msgid "随机获得一枚S级或A级闪避类型鸣徽"
+msgstr "Randomly obtain one S or A rank Dodge Resonia"
+
+msgid "随机获得一枚S级或A级顽强类型鸣徽"
+msgstr "Randomly obtain one S or A rank Fortitude Resonia"
+
+msgid "难度"
+msgstr "Difficulty"
+
+msgid "雅努斯区"
+msgstr "Janus Zone"
+
+msgid "雪兔梦游仙境 囚徒手记"
+msgstr "Snow Hare's Wonderland: Prisoner's Notes"
+
+msgid "雪暴修剪法"
+msgstr "Snowstorm Pruning Method"
+
+msgid "零号业绩"
+msgstr "Zero Performance"
+
+msgid "零号空洞"
+msgstr "Hollow Zero"
+
+msgid "零号银行"
+msgstr "Zero Bank"
+
+msgid "雷光电戟"
+msgstr "Thunderbolt Halberd"
+
+msgid "雾汐回涌"
+msgstr "Mist Tide Reflux"
+
+msgid "雾汐回涌-a"
+msgstr "Mist Tide Reflux - a"
+
+msgid "雾汐回涌-b"
+msgstr "Mist Tide Reflux - b"
+
+msgid "需要缓解侵蚀症状的物资"
+msgstr "Supplies Needed to Alleviate Corrosion Symptoms"
+
+msgid "震星迪斯科 雷暴重金属"
+msgstr "Shockstar Disco: Thunderstorm Heavy Metal"
+
+msgid "震荡拳套"
+msgstr "Shock Gloves"
+
+msgid "霓虹协奏"
+msgstr "Neon Concerto"
+
+msgid "霓虹协奏-a"
+msgstr "Neon Concerto - a"
+
+msgid "霓虹协奏-b"
+msgstr "Neon Concerto - b"
+
+msgid "霓虹可乐"
+msgstr "Neon Cola"
+
+msgid "霜月残雪"
+msgstr "Frost Moon's Remnant Snow"
+
+msgid "霜炎烈灼"
+msgstr "Frostfire Blaze"
+
+msgid "霜炎烈灼-a"
+msgstr "Frostfire Blaze - a"
+
+msgid "霜炎烈灼-b"
+msgstr "Frostfire Blaze - b"
+
+msgid "霜芒重奏"
+msgstr "Frostlight Reprise"
+
+msgid "霜芒重奏-a"
+msgstr "Frostlight Reprise - a"
+
+msgid "霜芒重奏-b"
+msgstr "Frostlight Reprise - b"
+
+msgid "霜锋缚杀"
+msgstr "Frost Blade Bind"
+
+msgid "霜锋缚杀-a"
+msgstr "Frost Blade Bind - a"
+
+msgid "霜锋缚杀-b"
+msgstr "Frost Blade Bind - b"
+
+msgid "露西"
+msgstr "Lucy"
+
+msgid "霸主同行"
+msgstr "Overlord's Company"
+
+msgid "青鸾贯影"
+msgstr "Azure Phoenix Piercing Shadow"
+
+msgid "青鸾贯影-a"
+msgstr "Azure Phoenix Piercing Shadow - a"
+
+msgid "青鸾贯影-b"
+msgstr "Azure Phoenix Piercing Shadow - b"
+
+msgid "静电现象"
+msgstr "Static Phenomenon"
+
+msgid "靠你了安东"
+msgstr "Counting on You, Anton"
+
+msgid "面子的力量"
+msgstr "The Power of Face"
+
+msgid "靶向抗体"
+msgstr "Targeted Antibody"
+
+msgid "音像店"
+msgstr "Random Play"
+
+msgid "音擎专项"
+msgstr "W-Engine Special"
+
+msgid "音擎仓库"
+msgstr "W-Engine Warehouse"
+
+msgid "音擎改装"
+msgstr "W-Engine Modification"
+
+msgid "音擎经验"
+msgstr "W-Engine EXP"
+
+msgid "顶楼"
+msgstr "Rooftop"
+
+msgid "顽劣追袭"
+msgstr "Vicious Pursuit"
+
+msgid "顽强"
+msgstr "Tenacity"
+
+msgid "预备出战"
+msgstr "Prepare for Battle"
+
+msgid "预备编队"
+msgstr "Prepare Team"
+
+msgid "领取"
+msgstr "Claim"
+
+msgid "领取存款返利"
+msgstr "Claim Deposit Rebate"
+
+msgid "风切测试"
+msgstr "Wind Shear Test"
+
+msgid "风属性"
+msgstr "Wind"
+
+msgid "飓风飞椅"
+msgstr "Hurricane Chair"
+
+msgid "飙速布"
+msgstr "Speed Bangboo"
+
+msgid "飞靶布"
+msgstr "Target Bangboo"
+
+msgid "饭前运动"
+msgstr "Exercise Before Meals"
+
+msgid "饮茶仙"
+msgstr "Tea Master"
+
+msgid "饮茶仙宴会厅"
+msgstr "Tea Master Banquet Hall"
+
+msgid "馅饼天降"
+msgstr "Pies from Heaven"
+
+msgid "香氛蜡烛"
+msgstr "Scented Candle"
+
+msgid "驱动仓库"
+msgstr "Drive Disc Storage"
+
+msgid "驱动盘拆解"
+msgstr "Dismantle Drive Discs"
+
+msgid "驱动盘数量已达到可拥有上限"
+msgstr "Drive Disc count has reached the maximum limit"
+
+msgid "驱动盘经验"
+msgstr "Drive Disc EXP"
+
+msgid "骑士布"
+msgstr "Knight Bangboo"
+
+msgid "高压绝缘靴"
+msgstr "High-Voltage Insulated Boots"
+
+msgid "高压风险"
+msgstr "High-Voltage Risk"
+
+msgid "高坂"
+msgstr "Kousaka"
+
+msgid "高塔与巨炮"
+msgstr "The Tower and the Cannon"
+
+msgid "高效保险杠"
+msgstr "Efficient Bumper"
+
+msgid "高效时刻"
+msgstr "Efficient Moment"
+
+msgid "高效清洁法"
+msgstr "Efficient Cleaning Method"
+
+msgid "高效清洁法-a"
+msgstr "Efficient Cleaning Method-A"
+
+msgid "高效清洁法-b"
+msgstr "Efficient Cleaning Method-B"
+
+msgid "高档冰桶"
+msgstr "Premium Ice Bucket"
+
+msgid "高爆于雷"
+msgstr "Explosion Amid Thunder"
+
+msgid "高频通讯器"
+msgstr "High-Frequency Communicator"
+
+msgid "鬼鬼祟祟的学者"
+msgstr "Sneaky Scholar"
+
+msgid "魇缚者·叶释渊"
+msgstr "Yanfuzhe: Ye Shiyuan"
+
+msgid "魔术手套"
+msgstr "Magic Gloves"
+
+msgid "鲨牙布"
+msgstr "Shark Tooth Cloth"
+
+msgid "鸣徽组合-便携装"
+msgstr "Resonia Set: Portable"
+
+msgid "鸣徽组合-畅享装"
+msgstr "Resonia Set: Deluxe"
+
+msgid "鸣徽组合-迷你装"
+msgstr "Resonia Set: Mini"
+
+msgid "麦草拿提"
+msgstr "Wheatgrass Latte"
+
+msgid "麦草拿提（浓）"
+msgstr "Wheatgrass Latte (Strong)"
+
+msgid "麦草拿提（淡）"
+msgstr "Wheatgrass Latte (Mild)"
+
+msgid "黄铜镇纸"
+msgstr "Brass Paperweight"
+
+msgid "黑雁工地旧址"
+msgstr "Black Goose Construction Site Ruins"
+
+msgid "齿轮硬币"
+msgstr "Gear Coin"
+
+msgid "丢弃鸣徽"
+msgstr "Discard Resonia"
+
+msgid "交换鸣徽"
+msgstr "Swap Resonia"
+
+msgid "关键进展"
+msgstr "Key Progress"
+
+msgid "制造"
+msgstr "Craft"
+
+msgid "及时补给"
+msgstr "Timely Supply"
+
+msgid "已选择"
+msgstr "Selected"
+
+msgid "恶名狩猎战斗"
+msgstr "Notorious Hunt Battle"
+
+msgid "有同流派武备"
+msgstr "Has Same Faction Gear"
+
+msgid "正确时机点击按键上鱼"
+msgstr "Press button at correct timing to catch fish"
+
+msgid "清除侵蚀症状"
+msgstr "Clear Corruption Symptoms"
+
+msgid "点击按键抛竿"
+msgstr "Press button to cast"
+
+msgid "确认鸣徽"
+msgstr "Confirm Resonia"
+
+msgid "离开空洞"
+msgstr "Leave Hollow"
+
+msgid "空洞操作器"
+msgstr "Hollow Operator"
+
+msgid "等待上鱼"
+msgstr "Wait for fish to bite"
+
+msgid "自动托管"
+msgstr "Auto Mode"
+
+msgid "连点"
+msgstr "Rapid Tap"
+
+msgid "邦巢"
+msgstr "Bangboo Nest"
+
+msgid "邦布商人"
+msgstr "Bangboo Merchant"
+
+msgid "长按"
+msgstr "Hold"
+
+msgid "随便观-游历派遣"
+msgstr "Suibian Temple - Expedition"
+
+msgid "齿轮硬币不足"
+msgstr "Insufficient Gear Coins"

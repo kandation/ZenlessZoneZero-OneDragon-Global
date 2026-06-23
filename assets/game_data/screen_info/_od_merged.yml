@@ -1297,6 +1297,13 @@
     - 770
     - 1110
     - 830
+    text: ''
+    lcs_percent: null
+    template_sub_dir: ''
+    template_id: ''
+    template_match_threshold: null
+    color_range: null
+    goto_list: []
   - area_name: 对话框内容
     id_mark: false
     pc_rect:
@@ -1304,6 +1311,13 @@
     - 831
     - 1500
     - 980
+    text: ''
+    lcs_percent: null
+    template_sub_dir: ''
+    template_id: ''
+    template_match_threshold: null
+    color_range: null
+    goto_list: []
   - area_name: 右侧选项区域
     id_mark: false
     pc_rect:
@@ -1311,6 +1325,13 @@
     - 536
     - 1914
     - 830
+    text: ''
+    lcs_percent: null
+    template_sub_dir: ''
+    template_id: ''
+    template_match_threshold: null
+    color_range: null
+    goto_list: []
   - area_name: 中间选项区域
     id_mark: false
     pc_rect:
@@ -1402,6 +1423,13 @@
     - 213
     - 565
     - 285
+    text: ''
+    lcs_percent: null
+    template_sub_dir: ''
+    template_id: ''
+    template_match_threshold: null
+    color_range: null
+    goto_list: []
   - area_name: 按钮-短信-关闭
     id_mark: false
     pc_rect:

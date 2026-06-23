@@ -20,6 +20,7 @@ from one_dragon.base.operation.operation_round_result import (
 )
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import format_log_message
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
 from one_dragon.i18n import Lng
@@ -74,7 +75,7 @@ class EnterGame(ZOperation):
         # cv2_utils.show_image(self.last_screenshot, win_name='debug', wait=1)
 
         if self.last_screenshot is None:
-            return self.round_retry('未获取到游戏截图', wait=1)
+            return self.round_retry('No game screenshot captured', wait=1)
 
         data_updated_result = self.check_game_data_updated(self.last_screenshot, back_to_check_screen=False)
         if data_updated_result is not None:
@@ -82,7 +83,7 @@ class EnterGame(ZOperation):
 
         match_word, _ = self.check_enter_click_status_text(self.last_screenshot)
         if match_word is not None:
-            return self.round_success('点击进入游戏', wait=1)
+            return self.round_success(Lng.OP_K_805D8D51CF, wait=1)
 
         login_result = self.check_login_related(self.last_screenshot)
         if login_result is not None:
@@ -120,7 +121,7 @@ class EnterGame(ZOperation):
         result = self.round_by_find_area(screen, '打开游戏', '点击进入游戏')
         if result.is_success:
             self.resource_download_start_time = None
-            return self.round_success('点击进入游戏', wait=1)
+            return self.round_success(Lng.OP_K_805D8D51CF, wait=1)
 
         result = self.round_by_find_and_click_area(screen, '打开游戏', '国服-账号密码')
         if result.is_success:
@@ -169,7 +170,7 @@ class EnterGame(ZOperation):
     @operation_node(Lng.OP_K_EAEB621DF7)
     def input_account_password(self) -> OperationRoundResult:
         if self.ctx.game_account_config.account == '' or self.ctx.game_account_config.password == '':
-            return self.round_fail('未配置账号密码')
+            return self.round_fail('Account/password not configured')
 
         self.round_by_click_area('打开游戏', '国服-账号输入区域')
         time.sleep(0.5)
@@ -204,7 +205,7 @@ class EnterGame(ZOperation):
         @return:
         """
         if self.ctx.game_account_config.account == '' or self.ctx.game_account_config.password == '':
-            return self.round_fail('未配置账号密码')
+            return self.round_fail('Account/password not configured')
 
         self.round_by_click_area('打开游戏', '国服-账号输入区域-新')
         time.sleep(0.5)
@@ -234,7 +235,7 @@ class EnterGame(ZOperation):
     @operation_node(Lng.OP_K_DD442B73A2)
     def input_bilibili_account_password(self) -> OperationRoundResult:
         if self.ctx.game_account_config.account == '' or self.ctx.game_account_config.password == '':
-            return self.round_fail('未配置账号密码')
+            return self.round_fail('Account/password not configured')
 
         self.round_by_click_area('打开游戏', 'B服-账号输入区域')
         time.sleep(0.5)
@@ -272,7 +273,9 @@ class EnterGame(ZOperation):
     def click_drop_button(self) -> OperationRoundResult:
         name = self.ctx.game_account_config.bilibili_account_name.strip()
         if not name:
-            return self.round_fail('未配置B服用户名, 无法切换已登录的B服账号')
+            return self.round_fail(
+                'Bilibili username not configured; cannot switch logged-in Bilibili account',
+            )
 
         return self.round_by_find_and_click_area(self.last_screenshot, '打开游戏', 'B服新-切换账号', success_wait=0.8)
 
@@ -299,7 +302,10 @@ class EnterGame(ZOperation):
                 break
         if not find:
             masked = (striped_name[:1] + '*' * max(len(striped_name) - 2, 1) + striped_name[-1:]) if len(striped_name) >= 2 else '*'
-            return self.round_retry(f"未找到已登录的用户: {masked}")
+            return self.round_retry(
+                format_log_message('Logged-in user not found: %(name)s', name=masked),
+                wait=1,
+            )
         # endregion
 
         screen = self.screenshot()
@@ -311,7 +317,7 @@ class EnterGame(ZOperation):
     @operation_node(Lng.OP_K_C1FF2834BB)
     def input_account_password_intl(self) -> OperationRoundResult:
         if self.ctx.game_account_config.account == '' or self.ctx.game_account_config.password == '':
-            return self.round_fail('未配置账号密码')
+            return self.round_fail('Account/password not configured')
 
         self.round_by_click_area('打开游戏', '国际服-账号输入区域')
         time.sleep(0.5)
@@ -502,7 +508,7 @@ class EnterGame(ZOperation):
             screen_name_list=world_screens,
         )
         if current_screen in world_screens:
-            return self.round_success('大世界', wait=1)
+            return self.round_success(Lng.STATUS_K_B4A3E3E2E0, wait=1)
         return None
 
     def is_gray_loading_screen(self, screen: MatLike) -> bool:
@@ -549,7 +555,7 @@ class EnterGame(ZOperation):
             return OperationRoundResult(result=OperationRoundResultEnum.WAIT, status='资源下载中')
 
         self.resource_download_start_time = None
-        return self.round_fail('资源下载超时')
+        return self.round_fail('Resource download timed out')
 
     def check_enter_click_status_text(
             self,
@@ -617,7 +623,7 @@ class EnterGame(ZOperation):
                 self.resource_download_start_time = None
                 return self.round_wait(result.status, wait=1)
 
-            return self.round_retry('等待切换账号', wait=1)
+            return self.round_retry('Waiting to switch account', wait=1)
 
         match_word, _ = self.check_enter_click_status_text(
             self.last_screenshot,
@@ -657,7 +663,7 @@ class EnterGame(ZOperation):
                 return login_error_result
             return self.round_success(EnterGame.STATUS_LOADING)
 
-        return self.round_retry('进入游戏点击后等待', wait=1)
+        return self.round_retry('Waiting after enter-game click', wait=1)
 
     @node_from(from_name=Lng.OP_K_805D8D51CF, status=STATUS_LOGIN_SUCCESS)
     @node_from(from_name=Lng.OP_K_805D8D51CF, status=STATUS_LOADING)
@@ -691,7 +697,7 @@ class EnterGame(ZOperation):
         if not return_result.is_success:
             return return_result
 
-        return self.round_retry('登录成功后等待加载中或大世界', wait=2)
+        return self.round_retry('Waiting for loading or open world after login', wait=2)
 
 
 def __debug():
