@@ -24,7 +24,7 @@ if "%path_check%" neq "%path_check: =%" echo [WARN] Install path contains spaces
 echo -------------------------------
 echo Running with administrator privileges...
 echo -------------------------------
-echo.&echo 1. Configure Python environment&echo 2. Add Git safe directory&echo 3. Reinstall PyAutoGUI libraries&echo 4. Check PowerShell PATH&echo 5. Recreate virtual environment&echo 6. Install onnxruntime&echo 7. Configure Git SSL backend&echo 8. Run OneDragon in DEBUG mode&echo 9. Check supported version&echo 10. Delete logs and cache files&echo 11. Build i18n translations (.po / .mo)&echo 12. Exit
+echo.&echo 1. Configure Python environment&echo 2. Add Git safe directory&echo 3. Reinstall PyAutoGUI libraries&echo 4. Check PowerShell PATH&echo 5. Recreate virtual environment&echo 6. Install onnxruntime&echo 7. Configure Git SSL backend&echo 8. Run OneDragon in DEBUG mode&echo 9. Check supported version&echo 10. Delete logs and cache files&echo 11. Build i18n translations (.po / .mo)&echo 12. Run Qt UI automation test&echo 13. Exit
 
 echo.
 set /p choice=Enter option number and press Enter:
@@ -40,7 +40,8 @@ if "%choice%"=="8" goto :DEBUG
 if "%choice%"=="9" goto :CHECK_VERSION
 if "%choice%"=="10" goto :CLEAN_FILES
 if "%choice%"=="11" goto :I18N_BUILD
-if "%choice%"=="12" exit /b
+if "%choice%"=="12" goto :UI_AUTOMATION
+if "%choice%"=="13" exit /b
 echo [ERROR] Invalid option. Please try again.
 
 goto :MENU
@@ -432,6 +433,31 @@ echo [PASS] i18n build finished. Restart the app to apply UI language changes.
 echo [NOTE] Edit translations: .venv\Scripts\pyside6-linguist.exe translations\ui_th.ts
 
 goto :END
+
+:UI_AUTOMATION
+echo -------------------------------
+echo UI i18n audit (visible window, nav + submenu only)
+echo -------------------------------
+echo.
+echo - Shows window with click highlights
+echo - Scans Chinese / untranslated text
+echo - Git sync DISABLED during run
+echo - Report: .debug\ui_automation\latest_report.txt
+echo.
+set /p ui_lang=UI language [th]: 
+set /p ui_delay=Step delay ms [800]: 
+set "UI_ARGS=--lang th"
+if not "%ui_lang%"=="" set "UI_ARGS=--lang %ui_lang%"
+if not "%ui_delay%"=="" set "UI_ARGS=%UI_ARGS% --step-delay-ms %ui_delay%"
+call "%~dp0tools\ui_automation.bat" %UI_ARGS%
+echo.
+if %errorlevel% equ 0 (
+    echo [PASS] UI automation finished with no errors.
+) else (
+    echo [FAIL] See .debug\ui_automation\latest_report.txt
+)
+pause
+goto :MENU
 
 :END
 echo Done.
