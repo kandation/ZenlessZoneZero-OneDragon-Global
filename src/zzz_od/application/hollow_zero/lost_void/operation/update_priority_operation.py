@@ -4,6 +4,7 @@ from typing import List
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
@@ -37,11 +38,11 @@ class UpdatePriorityOperation(ZOperation):
         使用CV流水线识别藏品，并通过空间关联，识别等级1或2的武备，并提取其分类作为优先级
         """
         # 1. CV
-        log.info("开始执行CV流水线 [迷失之地-藏品类型识别]...")
+        log.info(*log_nt('Starting CV pipeline [Lost Land - Collection Type Recognition]...'))
         pipeline_result = self.ctx.cv_service.run_pipeline('迷失之地-藏品类型识别', self.last_screenshot)
 
         if not pipeline_result.ocr_result:
-            log.info("流水线未识别到任何藏品，动态优先级设置为空")
+            log.info(*log_nt('No collectibles detected in pipeline, dynamic priority cleared'))
             self.ctx.lost_void.dynamic_priority_list = []
             return self.round_success("未发现需优先的藏品")
 
@@ -61,7 +62,7 @@ class UpdatePriorityOperation(ZOperation):
                 level_blocks.append(block)
 
         if not level_blocks:
-            log.info("未识别到任何等级1或等级2的藏品")
+            log.info(*log_nt('No level 1 or level 2 collection items recognized'))
             self.ctx.lost_void.dynamic_priority_list = []
             return self.round_success("未发现需优先的藏品")
 
@@ -94,14 +95,14 @@ class UpdatePriorityOperation(ZOperation):
                 artifact = self.ctx.lost_void.match_artifact_by_ocr_full(best_candidate.text)
                 # 5. “”
                 if artifact and artifact.is_gear:
-                    log.info(f"发现低等级【武备】: {artifact.display_name}，添加优先级: {artifact.category}")
+                    log.info(*log_pt('Found low-level weapon: %(p0)s, add priority: %(p1)s', artifact.display_name, artifact.category))
                     new_priorities.add(artifact.category)
                 elif artifact:
-                    log.debug(f"发现低等级【非武备】藏品: {artifact.display_name}，已忽略")
+                    log.debug(*log_pt('Found low-level non-weapon collectible: %(p0)s, ignored', artifact.display_name))
 
         # 6.
         self.ctx.lost_void.dynamic_priority_list = list(new_priorities)
-        log.debug(f"动态优先级列表已更新: {self.ctx.lost_void.dynamic_priority_list}")
+        log.debug(*log_pt('Dynamic priority list updated: %(p0)s', self.ctx.lost_void.dynamic_priority_list))
         return self.round_success("动态优先级存储成功")
 
     @node_from(from_name=Lng.OP_K_0EB50A4081)

@@ -11,6 +11,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cal_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.suibian_temple.suibian_temple_config import (
     PawnshopCrestGoods,
@@ -203,7 +204,7 @@ class SuibianTemplePawnshop(ZOperation):
 
             goods_list.append(GoodsPos(name=target_word_list[idx], pos=ocr_result.rect))
 
-        log.info('识别商品列表: %s', [goods.name for goods in goods_list])
+        log.info(*log_nt('Recognize item list: %(p0)s', p0=[goods.name for goods in goods_list]))
 
         # See code.
         for ocr_result in ocr_result_list:
@@ -234,7 +235,7 @@ class SuibianTemplePawnshop(ZOperation):
                 target_goods.unlimited = True
 
         filter_goods_list = [goods for goods in goods_list if not goods.sold_out]
-        log.info('可购买商品列表: %s', [goods.name for goods in filter_goods_list])
+        log.info(*log_nt('Purchasable item list: %(p0)s', p0=[goods.name for goods in filter_goods_list]))
 
         return filter_goods_list
 

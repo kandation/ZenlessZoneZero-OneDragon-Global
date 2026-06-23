@@ -13,6 +13,7 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.base.screen import screen_utils
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from typing import ClassVar
 from zzz_od.application.hollow_zero.lost_void import lost_void_const
@@ -463,7 +464,7 @@ class LostVoidApp(ZApplication):
                     if text[0] == '[':
                         text = text[1:3]
                     self.ctx.lost_void.challenge_config.artifact_priority_in_battle.append(text)
-                    log.info('添加协战代理人属性武备至第一优先级: [' + text + ']')
+                    log.info(*log_nt('Added co-op agent gear attribute to top priority: [%(p0)s]', p0=text))
                 return self.round_success('已选择协战代理人')
 
         return self.round_retry('未找到协战', wait=0.5)
@@ -571,7 +572,7 @@ class LostVoidApp(ZApplication):
             self.priority_agent_list = [x.data for x in match_agent_list]
 
             display_name: str = ', '.join([i.agent_name for i in self.priority_agent_list])
-            log.info(f'当前识别UP代理人列表: [{display_name}]')
+            log.info(*log_pt('Current agent list: [%(p0)s]', display_name))
 
             if len(self.priority_agent_list) > 0:
                 return self.round_success()
@@ -597,9 +598,7 @@ class LostVoidApp(ZApplication):
 
         # [DEBUG]
         config = self.ctx.lost_void.challenge_config
-        log.debug(f"【决策检查】 追新模式: {config.chase_new_mode}, "
-                  f"当前挑战配置: {config.module_name}, "
-                  f"预设调查战略: {config.investigation_strategy}")
+        log.debug(*log_pt('[Decision Check] Chase mode: %(p0)s, current challenge config: %(p1)s, preset survey strategy: %(p2)s', config.chase_new_mode, config.module_name, config.investigation_strategy))
 
         # See code.
         if config.chase_new_mode:
@@ -613,44 +612,41 @@ class LostVoidApp(ZApplication):
         追新模式下的选择逻辑
         """
         # See code.
-        log.debug("【追新模式】 开始执行无等级圈圈流水线分析...")
+        log.debug(*log_nt('[Chase Mode] Starting level-less circle pipeline analysis...'))
         no_level_context = self.ctx.cv_service.run_pipeline('调查战略无等级圈圈', self.last_screenshot)
         if no_level_context.is_success and no_level_context.contours:
             target_contour = no_level_context.contours[0]
             M = cv2.moments(target_contour)
             if M["m00"] == 0:
-                log.debug("【追新模式】 轮廓面积为零，跳过无等级战略检测")
+                log.debug(*log_nt('[Chase Mode] Contour area is zero, skip level-less strategy detection'))
             else:
                 center_x = int(M["m10"] / M["m00"])
                 center_y = int(M["m01"] / M["m00"])
                 offset_x, offset_y = no_level_context.crop_offset
                 click_pos = Point(center_x + offset_x, center_y + offset_y)
-                log.debug(
-                    f"【追新模式】 找到无等级战略，点击坐标: {click_pos} (相对: ({center_x}, {center_y}), 偏移: {no_level_context.crop_offset})"
-                )
+                log.debug(*log_pt('[Chase Mode] Found level-less strategy, click coord: %(p0)s (relative: (%(p1)s, %(p2)s), offset: %(p3)s)', click_pos, center_x, center_y, no_level_context.crop_offset))
                 self.ctx.controller.click(click_pos)
                 time.sleep(1)
                 return self._click_confirm_after_strategy_chosen()
 
-        log.debug("【追新模式】 未找到无等级战略，使用原有逻辑...")
+        log.debug(*log_nt('[Chase Mode] No level-less strategy found, using original logic...'))
 
         swipe_attempts = 0
         MAX_SWIPES = 3
 
         while swipe_attempts < MAX_SWIPES:
-            log.debug("【追新模式】 开始执行CV流水线分析...")
+            log.debug(*log_nt('[Chase Mode] Starting CV pipeline analysis...'))
             frame_context = self.ctx.cv_service.run_pipeline('调查战略等级圈圈', self.last_screenshot)
             digit_context = self.ctx.cv_service.run_pipeline('调查战略等级分析', self.last_screenshot)
 
             if not frame_context.is_success or not frame_context.contours:
-                log.debug("【追新模式】 未找到任何战略外框，执行滑动...")
+                log.debug(*log_nt('[Chase Mode] No strategy frames found, performing swipe...'))
                 self._swipe_strategy_list()
                 swipe_attempts += 1
                 continue
 
             target_contour_to_click = None
-            log.debug(f"【追新模式】 找到 {len(frame_context.contours)} 个战略外框，"
-                      f"{len(digit_context.contours) if digit_context.is_success and digit_context.contours else 0} 个等级数字。开始匹配...")
+            log.debug(*log_pt('[Chase Mode] Found %(p0)s strategy frames, %(p1)s level numbers. Starting matching...', len(frame_context.contours), len(digit_context.contours) if digit_context.is_success and digit_context.contours else 0))
             for frame_contour in frame_context.contours:
                 frame_rect = cv2.boundingRect(frame_contour)
                 found_digit_contour = None
@@ -668,7 +664,7 @@ class LostVoidApp(ZApplication):
                             break
 
                 if found_digit_contour is None:
-                    log.debug("【追新模式】 找到一个未满级/无等级目标，准备点击。")
+                    log.debug(*log_nt('[Chase Mode] Found a non-max level/level-less target, ready to click.'))
                     target_contour_to_click = frame_contour
                     break
 
@@ -678,14 +674,12 @@ class LostVoidApp(ZApplication):
                 center_y = int(M["m01"] / M["m00"])
                 offset_x, offset_y = frame_context.crop_offset
                 click_pos = Point(center_x + offset_x, center_y + offset_y)
-                log.debug(
-                    f"【追新模式】 点击目标坐标: {click_pos} (相对: ({center_x}, {center_y}), 偏移: {frame_context.crop_offset})"
-                )
+                log.debug(*log_pt('[Chase Mode] Click target coord: %(p0)s (relative: (%(p1)s, %(p2)s), offset: %(p3)s)', click_pos, center_x, center_y, frame_context.crop_offset))
                 self.ctx.controller.click(click_pos)
                 time.sleep(1)
                 return self._click_confirm_after_strategy_chosen()
 
-            log.debug("【追新模式】 当前屏幕无可选择目标，执行滑动...")
+            log.debug(*log_nt('[Chase Mode] No selectable target on screen, performing swipe...'))
             self._swipe_strategy_list()
             self.screenshot()
             swipe_attempts += 1
@@ -699,7 +693,7 @@ class LostVoidApp(ZApplication):
             center_y = int(M["m01"] / M["m00"])
             offset_x, offset_y = frame_context.crop_offset
             click_pos = Point(center_x + offset_x, center_y + offset_y)
-            log.debug(f"【追新模式-回退】 点击目标坐标: {click_pos} (相对: ({center_x}, {center_y}), 偏移: {frame_context.crop_offset})")
+            log.debug(*log_pt('[Chase Mode-Fallback] Click target coord: %(p0)s (relative: (%(p1)s, %(p2)s), offset: %(p3)s)', click_pos, center_x, center_y, frame_context.crop_offset))
             self.ctx.controller.click(click_pos)
             time.sleep(1)
             return self._click_confirm_after_strategy_chosen()
@@ -851,7 +845,7 @@ class LostVoidApp(ZApplication):
     @node_from(from_name=Lng.OP_K_984E3A4C67)
     @operation_node(Lng.OP_K_984E3A4C67)
     def run_level(self) -> OperationRoundResult:
-        log.info(f'推测楼层类型 {self.next_region_type.value.value}')
+        log.info(*log_pt('Inferred floor type %(p0)s', self.next_region_type.value.value))
         op = LostVoidRunLevel(self.ctx, self.next_region_type)
         op_result = op.execute()
         if op_result.success:

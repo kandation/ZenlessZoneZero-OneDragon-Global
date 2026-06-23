@@ -7,6 +7,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.suibian_temple.suibian_temple_config import SuibianTempleConfig
 from zzz_od.context.zzz_context import ZContext
@@ -80,7 +81,7 @@ class SuibianTempleGoodGoods(ZOperation):
             if not confirm_result.is_success:
                 return self.round_retry(status=Lng.STATUS_K_86274C47C4)
             self.purchased_count += 1
-            log.info(f"成功购买第{self.purchased_count}个商品")
+            log.info(*log_pt('Successfully purchased item #%(p0)s', self.purchased_count))
             return self.round_success(status=Lng.STATUS_K_68209B8D88)
 
         # See code.

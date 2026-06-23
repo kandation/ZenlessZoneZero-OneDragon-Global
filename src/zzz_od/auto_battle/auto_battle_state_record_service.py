@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from one_dragon.base.conditional_operation.state_record_service import StateRecordService
 from one_dragon.base.conditional_operation.state_recorder import StateRecorder
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.auto_battle.auto_battle_dodge_context import YoloStateEventEnum
 from zzz_od.auto_battle.auto_battle_state import BattleStateEnum
@@ -35,7 +36,7 @@ class AutoBattleStateRecordService(StateRecordService):
         if self.is_valid_state(state_name):
             return StateRecorder(state_name, mutex_list=self.mutex_list.get(state_name, None))
         else:
-            log.error(f'使用了不合法的状态 {state_name}')
+            log.error(*log_pt('Used illegal state %(p0)s', state_name))
             return None
 
     @lru_cache(maxsize=None)

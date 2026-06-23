@@ -4,6 +4,8 @@ import sys
 
 from one_dragon.launcher.exe_launcher import ExeLauncher
 from one_dragon.i18n import Lng
+from one_dragon.utils.log_i18n import log_pt
+from one_dragon.utils.log_utils import log
 
 
 class RuntimeLauncher(ExeLauncher):
@@ -24,7 +26,6 @@ class RuntimeLauncher(ExeLauncher):
         from one_dragon.envs.git_service import GitService
         from one_dragon.envs.project_config import ProjectConfig
         from one_dragon.utils.i18_utils import gt
-        from one_dragon.utils.log_utils import log
 
         env_config = EnvConfig()
         git_service = GitService(ProjectConfig(), env_config)
@@ -43,10 +44,10 @@ class RuntimeLauncher(ExeLauncher):
                 del sys.modules[name]
             importlib.invalidate_caches()
         elif first_run:
-            log.info(f"{gt(Lng.UI_K_AF0A77F431)}: {msg}")
+            log.info(*log_pt('%(p0)s: %(p1)s', gt(Lng.UI_K_AF0A77F431), msg))
             sys.exit(1)
         else:
-            log.info(f"{gt(Lng.UI_K_573C7A0C10)}: {msg}")
+            log.info(*log_pt('%(p0)s: %(p1)s', gt(Lng.UI_K_573C7A0C10), msg))
 
     @staticmethod
     def _hide_console() -> None:

@@ -26,6 +26,7 @@ from qfluentwidgets import (
 )
 
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.utils.layout_utils import IconSize, Margins
 from one_dragon_qt.widgets.adapter_init_mixin import AdapterInitMixin
@@ -317,7 +318,7 @@ class JsonEditorMixin:
             # JSON，
             pass
         except Exception:
-            log.error('格式化 JSON 失败', exc_info=True)
+            log.error(*log_nt('Failed to format JSON'), exc_info=True)
 
     def _compact_json(self, text: str) -> str:
         """将JSON内容紧凑化（去除空格和换行）"""
@@ -330,7 +331,7 @@ class JsonEditorMixin:
             # JSON，
             return text
         except Exception:
-            log.error('紧凑化 JSON 失败', exc_info=True)
+            log.error(*log_nt('JSON minification failed'), exc_info=True)
             return text
 
     def _is_compact_json(self, text: str) -> bool:
@@ -507,7 +508,7 @@ class PythonCodeEditorDialog(BaseCodeEditorDialog):
         if QDesktopServices.openUrl(QUrl.fromLocalFile(self._script_path)):
             self.reject()
         else:
-            log.error('打开外部编辑器失败: %s', self._script_path)
+            log.error(*log_nt('Failed to open external editor: %(p0)s', p0=self._script_path))
 
     def get_code(self) -> str:
         return self.editor.toPlainText()

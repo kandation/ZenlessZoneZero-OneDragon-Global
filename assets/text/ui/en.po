@@ -5215,3 +5215,135 @@ msgstr 'Window Size'
 msgid 'lng_ui_wrong_password'
 msgstr 'Wrong password~'
 
+msgid "SMTP邮件"
+msgstr "SMTP Email"
+
+msgid "通用Webhook"
+msgstr "Generic Webhook"
+
+msgid "钉钉机器人"
+msgstr "DingTalk Bot"
+
+msgid "飞书/Lark 机器人"
+msgstr "Feishu/Lark Bot"
+
+msgid "企业微信机器人"
+msgstr "WeCom Bot"
+
+msgid "企业微信应用"
+msgstr "WeCom App"
+
+msgid "下面的方法无人维护，遇到问题请自行解决"
+msgstr "The methods below are unmaintained; fix issues yourself"
+
+msgid "Discord 机器人"
+msgstr "Discord Bot"
+
+msgid "智能微秘书"
+msgstr "AI Secretary Bot"
+
+msgid "微加机器人"
+msgstr "WePlus Bot"
+
+msgid "Qmsg 酱"
+msgstr "Qmsg"
+
+msgid "Server酱"
+msgstr "ServerChan"
+
+msgid "Bark"
+msgstr "Bark"
+
+msgid "OneBot"
+msgstr "OneBot"
+
+msgid "PushPlus"
+msgstr "PushPlus"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "ntfy"
+msgstr "ntfy"
+
+msgid "GOTIFY"
+msgstr "GOTIFY"
+
+msgid "WxPusher"
+msgstr "WxPusher"
+
+msgid "PushMe"
+msgstr "PushMe"
+
+msgid "Chronocat"
+msgstr "Chronocat"
+
+msgid "iGot"
+msgstr "iGot"
+
+msgid "PushDeer"
+msgstr "PushDeer"
+
+msgid "Synology Chat"
+msgstr "Synology Chat"
+
+msgid "Application launcher"
+msgstr "Application launcher"
+
+msgid "Show help message"
+msgstr "Show help message"
+
+msgid "Close the game after the run completes"
+msgstr "Close the game after the run completes"
+
+msgid "Shut down PC after run; optional delay in seconds (default 60)"
+msgstr "Shut down PC after run; optional delay in seconds (default 60)"
+
+msgid "Account instance indices to run, comma-separated (e.g. 1,2)"
+msgstr "Account instance indices to run, comma-separated (e.g. 1,2)"
+
+msgid "OneDragon application launcher"
+msgstr "OneDragon application launcher"
+
+msgid "Installed"
+msgstr "Installed"
+
+msgid "Synced"
+msgstr "Synced"
+
+msgid "Configured"
+msgstr "Configured"
+
+msgid "Not installed"
+msgstr "Not installed"
+
+msgid "Not synced"
+msgstr "Not synced"
+
+msgid "Not configured"
+msgstr "Not configured"
+
+msgid "Update required"
+msgstr "Update required"
+
+msgid "闪避"
+msgstr "Dodge"
+
+msgid "切换角色-下一个"
+msgstr "Switch Character - Next"
+
+msgid "切换角色-强攻"
+msgstr "Switch Character - Assault"
+
+msgid "智能格挡"
+msgstr "Smart Parry"
+
+msgid "本-格挡"
+msgstr "Ben - Parry"
+
+msgid "闪A切下一个"
+msgstr "Dodge-A Switch Next"
+
+msgid "闪A切强攻"
+msgstr "Dodge-A Switch Assault"
+

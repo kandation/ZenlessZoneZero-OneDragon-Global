@@ -13,6 +13,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -120,9 +121,9 @@ class Chronocat(PushChannel):
 
                 if self._send_message(api_url, headers, data):
                     success_count += 1
-                    log.info(f"Chronocat QQ个人消息:{user_id} 推送成功")
+                    log.info(*log_pt('Chronocat QQ private message: %(p0)s push succeeded', user_id))
                 else:
-                    log.error(f"Chronocat QQ个人消息:{user_id} 推送失败")
+                    log.error(*log_pt('Chronocat QQ private message: %(p0)s push failed', user_id))
 
             # (chatType=2)
             for group_id in group_ids:
@@ -139,9 +140,9 @@ class Chronocat(PushChannel):
 
                 if self._send_message(api_url, headers, data):
                     success_count += 1
-                    log.info(f"Chronocat QQ群消息:{group_id} 推送成功")
+                    log.info(*log_pt('Chronocat QQ group message: %(p0)s push succeeded', group_id))
                 else:
-                    log.error(f"Chronocat QQ群消息:{group_id} 推送失败")
+                    log.error(*log_pt('Chronocat QQ group message: %(p0)s push failed', group_id))
 
             if success_count == 0:
                 return False, "所有消息推送失败"
@@ -151,7 +152,7 @@ class Chronocat(PushChannel):
                 return True, "推送成功"
 
         except Exception as e:
-            log.error("Chronocat 推送异常", exc_info=True)
+            log.error(*log_nt('Chronocat push exception'), exc_info=True)
             return False, f"Chronocat 推送异常: {str(e)}"
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
@@ -226,5 +227,5 @@ class Chronocat(PushChannel):
             response = requests.post(url, headers=headers, data=json.dumps(data), timeout=15)
             return response.status_code == 200
         except Exception:
-            log.error("Chronocat 推送异常", exc_info=True)
+            log.error(*log_nt('Chronocat push exception'), exc_info=True)
             return False

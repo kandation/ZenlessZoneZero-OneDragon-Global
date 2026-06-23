@@ -17,6 +17,7 @@ from one_dragon.base.operation.operation_round_result import (
 )
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.commission_assistant import commission_assistant_const
 from zzz_od.application.commission_assistant.commission_assistant_config import (
@@ -433,7 +434,7 @@ class CommissionAssistantApp(ZApplication):
             result = self.round_by_ocr_and_click(self.last_screenshot, '跳过', area=area, pre_delay=0, success_wait=0.4,
                                                  color_range=[[240, 240, 240], [255, 255, 255]])
             if result.is_success:
-                log.info('节点 委托助手 -> 剧情模式 返回状态点击跳过键')
+                log.info(*log_nt('Node: Delegation -> Story mode: returned state, click skip'))
             else:
                 # ()  //,
                 result = self.round_by_ocr_and_click_by_priority(['菜单', '自动'], area=area, pre_delay=0,

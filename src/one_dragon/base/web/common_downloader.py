@@ -2,6 +2,7 @@ import os
 from collections.abc import Callable
 
 from one_dragon.utils import http_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -78,7 +79,7 @@ class CommonDownloader:
             download_url = self.param.mirror_chan_download_url
 
         if download_url == '':
-            log.error('没有指定下载方法或对应的下载地址')
+            log.error(*log_nt('Download method or URL not specified'))
             return False
 
         return http_utils.download_file(

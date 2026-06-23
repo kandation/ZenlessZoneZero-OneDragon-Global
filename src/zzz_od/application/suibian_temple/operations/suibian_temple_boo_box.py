@@ -9,6 +9,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cal_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.suibian_temple.suibian_temple_config import (
     BangbooPrice,
@@ -124,7 +125,7 @@ class SuibianTempleBooBox(ZOperation):
         if len(s_bangboo_list) > 0:
             # See code.
             price_info = ','.join([i[0] for i in s_bangboo_list])
-            log.info(f"找到S级邦布，价格: {price_info}")
+            log.info(*log_pt('Found S-rank Bangboo, price: %(p0)s', price_info))
 
             # See code.
             for bangboo in s_bangboo_list:
@@ -152,20 +153,20 @@ class SuibianTempleBooBox(ZOperation):
         whole_ocr_list = self.ctx.ocr_service.get_ocr_result_list(self.last_screenshot)
         for ocr_result in whole_ocr_list:
             if '次数用尽' in ocr_result.data:
-                log.info(f"邦巢购买完成 - 购买邦布数量: {self.bought_count}, 刷新次数: {self.refresh_count}")
+                log.info(*log_pt('Nest purchase completed - purchased Bangboo count: %(p0)s, refresh count: %(p1)s', self.bought_count, self.refresh_count))
                 return self.round_success(status=Lng.STATUS_K_0253001221)
 
         # See code.
         if self.refresh_count >= self.max_refresh_count:
-            log.info(f"达到最大刷新次数限制({self.max_refresh_count}) - 购买邦布数量: {self.bought_count}, 刷新次数: {self.refresh_count}")
+            log.info(*log_pt('Reached max refresh limit (%(p0)s) - purchased Bangboo count: %(p1)s, refresh count: %(p2)s', self.max_refresh_count, self.bought_count, self.refresh_count))
             return self.round_success(status=Lng.STATUS_K_0253001221)
 
         # S，
         self.refresh_count += 1
-        log.info(f"尝试点击刷新区域 (第{self.refresh_count}次)")
+        log.info(*log_pt('Attempting to click refresh area (attempt %(p0)s)', self.refresh_count))
         # See code.
         current_screen = self.check_and_update_current_screen(self.last_screenshot)
-        log.info(f"当前识别的屏幕: {current_screen}")
+        log.info(*log_pt('Current screen: %(p0)s', current_screen))
 
         self.round_by_click_area('随便观-邦巢', '按钮-刷新')
 
@@ -223,7 +224,7 @@ class SuibianTempleBooBox(ZOperation):
 
         if click_result.is_success:
             self.bought_count += 1
-            log.info(f"成功购买第{self.bought_count}个S级邦布")
+            log.info(*log_pt('Successfully purchased S-rank bangboo #%(p0)s', self.bought_count))
             return self.round_success(status=Lng.OP_K_C3F01AB0B9, wait=2)
         else:
             return self.round_retry(status=Lng.STATUS_K_E037FC4028, wait=1)
@@ -236,7 +237,7 @@ class SuibianTempleBooBox(ZOperation):
         if result.is_success:
             result = self.round_by_find_and_click_area(self.last_screenshot, '随便观-邦巢', '取消', success_wait=1)
             if result.is_success:
-                log.info("派驻邦布持有数量已达上限，停止邦巢购买")
+                log.info(*log_nt('Max Bangboo count reached, stop Bangnest purchase'))
                 return self.round_success(status=Lng.STATUS_K_541FD2D395)
 
         ocr_result_map = self.ctx.ocr.run_ocr(self.last_screenshot)

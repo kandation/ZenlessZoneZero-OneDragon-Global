@@ -9,6 +9,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.game_data.agent import Agent, AgentEnum
@@ -70,7 +71,7 @@ class CallForSupport(ZOperation):
 
         self.new_agent = self._get_support_agent(self.last_screenshot)
         if self.new_agent is None:
-            log.error('无法识别当前增援角色')
+            log.error(*log_nt('Cannot identify current reinforcement character'))
         self.should_call_pos = self._should_call_backup(agent_list, self.new_agent)
 
         if self.should_call_pos is not None:

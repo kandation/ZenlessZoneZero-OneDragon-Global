@@ -1958,3 +1958,1824 @@ msgstr "飞书图片上传异常"
 
 msgid "首次运行，正在同步代码仓库..."
 msgstr "首次运行，正在同步代码仓库..."
+
+msgid "Refreshing application registration..."
+msgstr "开始刷新应用注册..."
+
+msgid "Application registration refresh complete"
+msgstr "应用注册刷新完成"
+
+msgid "Loading instance config %(instance)d"
+msgstr "开始加载实例配置 %(instance)d"
+
+msgid "%(p0)s %(p1)s"
+msgstr "%(p0)s %(p1)s"
+
+msgid "%(p0)s: %(p1)s"
+msgstr "%(p0)s: %(p1)s"
+
+msgid "%(p0)s: %(p1)s -> %(p2)s"
+msgstr "%(p0)s: %(p1)s -> %(p2)s"
+
+msgid "Aliyun WebTracking returned %(p0)s: %(p1)s"
+msgstr "Aliyun WebTracking returned %(p0)s: %(p1)s"
+
+msgid "Check runner failed: %(p0)s"
+msgstr "Check runner failed: %(p0)s"
+
+msgid "Failed to send event to Aliyun WebTracking: %(p0)s"
+msgstr "Failed to send event to Aliyun WebTracking: %(p0)s"
+
+msgid "Telemetry init failed: %(p0)s"
+msgstr "Telemetry init failed: %(p0)s"
+
+msgid "Telemetry shutdown failed: %(p0)s"
+msgstr "Telemetry shutdown failed: %(p0)s"
+
+msgid ""
+"Overlap found: Equipment[%(p0)s] (%(p1)s,%(p2)s,%(p3)s,%(p4)s) matches "
+"Level[%(p5)s] (%(p6)s,%(p7)s,%(p8)s,%(p9)s) !!!"
+msgstr ""
+"  !!! 发现重叠: 武备[%(p0)s] (%(p1)s,%(p2)s,%(p3)s,%(p4)s) 与 等级[%(p5)s] "
+"(%(p6)s,%(p7)s,%(p8)s,%(p9)s) 匹配成功 !!!"
+
+msgid "%(p0)s exchange quantity %(p1)s"
+msgstr "%(p0)s 兑换数量 %(p1)s"
+
+msgid "%(p0)s page %(p1)s"
+msgstr "%(p0)s 第%(p1)s页"
+
+msgid "%(p0)s file: %(p1)s -> %(p2)s"
+msgstr "%(p0)s文件: %(p1)s -> %(p2)s"
+
+msgid "%(p0)s file failed %(p1)s: %(p2)s"
+msgstr "%(p0)s文件失败 %(p1)s: %(p2)s"
+
+msgid "%(p0)s directory: %(p1)s -> %(p2)s"
+msgstr "%(p0)s目录: %(p1)s -> %(p2)s"
+
+msgid "%(p0)s directory failed %(p1)s: %(p2)s"
+msgstr "%(p0)s目录失败 %(p1)s: %(p2)s"
+
+msgid "%s matches badge %s"
+msgstr "%s 匹配鸣徽 %s"
+
+msgid "%s Weakness:%s Resistance:%s Team:%s"
+msgstr "%s 弱点:%s 抗性:%s 配队:%s"
+
+msgid "%s execution error"
+msgstr "%s 执行出错"
+
+msgid "%s execution error, related screenshot saved to %s"
+msgstr "%s 执行出错 相关截图保存至 %s"
+
+msgid "%s execution failed, returned status %s"
+msgstr "%s 执行失败 返回状态 %s"
+
+msgid "%s execution succeeded, returned status %s"
+msgstr "%s 执行成功 返回状态 %s"
+
+msgid "%s execution result error %s"
+msgstr "%s 执行返回结果错误 %s"
+
+msgid "%s node %s returned status %s"
+msgstr "%s 节点 %s 返回状态 %s"
+
+msgid "Chronocat QQ private message: %(p0)s push failed"
+msgstr "Chronocat QQ个人消息:%(p0)s 推送失败"
+
+msgid "Chronocat QQ private message: %(p0)s push succeeded"
+msgstr "Chronocat QQ个人消息:%(p0)s 推送成功"
+
+msgid "Chronocat QQ group message: %(p0)s push failed"
+msgstr "Chronocat QQ群消息:%(p0)s 推送失败"
+
+msgid "Chronocat QQ group message: %(p0)s push succeeded"
+msgstr "Chronocat QQ群消息:%(p0)s 推送成功"
+
+msgid "Chronocat push exception"
+msgstr "Chronocat 推送异常"
+
+msgid "Discord push exception"
+msgstr "Discord 推送异常"
+
+msgid "Gotify does not support image push yet, only sending text message"
+msgstr "Gotify 暂不支持图片推送，仅发送文本消息"
+
+msgid "JSON cache saved: %(p0)s"
+msgstr "JSON缓存已保存: %(p0)s"
+
+msgid "OCR inference error"
+msgstr "OCR推理出错"
+
+msgid "OCR model loading error"
+msgstr "OCR模型加载出错"
+
+msgid "OCR model recognition confidence below threshold"
+msgstr "OCR模型返回的识别结果置信度低于阈值"
+
+msgid "OCR result %s took %.2f seconds"
+msgstr "OCR结果 %s 耗时 %.2f"
+
+msgid "OCR result [] took %.2f seconds"
+msgstr "OCR结果 [] 耗时 %.2f"
+
+msgid "OCR cache cleared"
+msgstr "OCR缓存已清空"
+
+msgid "OCR recognized teleport point name: %(p0)s"
+msgstr "OCR识别到传送点名称：%(p0)s"
+
+msgid "OCR input image is None"
+msgstr "OCR输入的图片为None"
+
+msgid "OneBot %(p0)s succeeded!"
+msgstr "OneBot %(p0)s成功！"
+
+msgid "OneBot private chat push succeeded!"
+msgstr "OneBot 私聊推送成功！"
+
+msgid "OneBot group chat push succeeded!"
+msgstr "OneBot 群聊推送成功！"
+
+msgid "Overlay enabled, will show when game window is available"
+msgstr "Overlay 已启用，等待游戏窗口可用后显示"
+
+msgid "Overlay disabled: system version below Windows 10 2004 (build 19041)"
+msgstr "Overlay 已禁用：系统版本低于 Windows 10 2004（build 19041）"
+
+msgid "PushDeer push error"
+msgstr "PushDeer 推送异常"
+
+msgid "PushMe push error"
+msgstr "PushMe 推送异常"
+
+msgid "Qmsg push error"
+msgstr "Qmsg酱 推送异常"
+
+msgid "ReleaseDC failed"
+msgstr "ReleaseDC 失败"
+
+msgid "SMTP email merge push error"
+msgstr "SMTP邮件合并推送异常"
+
+msgid "SMTP email push error"
+msgstr "SMTP邮件推送异常"
+
+msgid "Synology Chat push error"
+msgstr "Synology Chat 推送异常"
+
+msgid "Webhook push error"
+msgstr "Webhook推送异常"
+
+msgid "[%(p0)s] Current escape direction %(p1)s"
+msgstr "[%(p0)s] 本次脱困方向 %(p1)s"
+
+msgid "[%(p0)s] Escape attempt %(p1)s/6, direction %(p2)s"
+msgstr "[%(p0)s] 脱困尝试 %(p1)s/6，方向 %(p2)s"
+
+msgid "[with-pos] Stuck again, skip current route"
+msgstr "[with-pos]再次卡住，跳过当前路线"
+
+msgid "[with-pos] Stuck, restart current route"
+msgstr "[with-pos]卡住，重启当前路线"
+
+msgid "[Position] Updated to click position"
+msgstr "[位置] 更新为点击位置"
+
+msgid "[Merge to big map] Done"
+msgstr "[合并到大地图] 完成"
+
+msgid "[Merge to big map] Start"
+msgstr "[合并到大地图] 开始"
+
+msgid "[Undo] Restore previous big map, can only restore once"
+msgstr "[回退] 恢复上一步大地图 只能恢复一次"
+
+msgid "[Icon] Selected icon %(p0)s position (%(p1)s, %(p2)s)"
+msgstr "[图标] 选中图标 %(p0)s 位置 (%(p1)s, %(p2)s)"
+
+msgid ""
+"[Minimap] Dynamic matching minimap coordinates: (%(p0)s, %(p1)s) - (%(p2)s, "
+"%(p3)s)"
+msgstr "[小地图] 动态匹配小地图坐标: (%(p0)s, %(p1)s) - (%(p2)s, %(p3)s)"
+
+msgid "[Screenshot] Done"
+msgstr "[截图] 完成"
+
+msgid "[Screenshot] Start"
+msgstr "[截图] 开始"
+
+msgid "[Screenshot] Calculate minimap roads Done"
+msgstr "[截图] 计算小地图道路 完成"
+
+msgid "[Screenshot] Calculate minimap roads Start"
+msgstr "[截图] 计算小地图道路 开始"
+
+msgid "[Screenshot] Please select area to load map first"
+msgstr "[截图] 请先选择区域加载地图"
+
+msgid ""
+"[Add move] Coordinates: (%(p0)s, %(p1)s), current route operations: %(p2)s"
+msgstr "[添加移动] 坐标: (%(p0)s, %(p1)s), 当前路线操作数: %(p2)s"
+
+msgid "[Calc Coord] Done Current coord: %(p0)s"
+msgstr "[计算坐标] 完成 当前坐标: %(p0)s"
+
+msgid "[Calc Coord] Start"
+msgstr "[计算坐标] 开始"
+
+msgid "[Calc Coord] Current coord: %(p0)s"
+msgstr "[计算坐标] 当前坐标: %(p0)s"
+
+msgid "[Calc Coord] No map currently, skip"
+msgstr "[计算坐标] 当前未有地图 跳过"
+
+msgid "[Calc Coord] Current coord calculation failed"
+msgstr "[计算坐标] 当前计算坐标失败"
+
+msgid "[Calc Coord] No previous coord, please click to select one"
+msgstr "[计算坐标] 未有上次坐标 请选点击选择一个坐标"
+
+msgid "[Overlap] Change overlap display mode"
+msgstr "[重叠] 更改重叠显示方式"
+
+msgid "Banner image cached: %(p0)s"
+msgstr "banner图片已缓存: %(p0)s"
+
+msgid "Gotify push succeeded!"
+msgstr "gotify 推送成功！"
+
+msgid "iGot push exception"
+msgstr "iGot 推送异常"
+
+msgid "win.restore failed, trying ShowWindow fallback"
+msgstr "win.restore 失败，尝试 ShowWindow 兜底"
+
+msgid ""
+"[Decision Check] Chase mode: %(p0)s, current challenge config: %(p1)s, "
+"preset survey strategy: %(p2)s"
+msgstr "【决策检查】 追新模式: %(p0)s, 当前挑战配置: %(p1)s, 预设调查战略: %(p2)s"
+
+msgid "[Weapon Chase] Current selectable unobtained weapons: %(p0)s"
+msgstr "【武备追新】当前可选未获取武备 %(p0)s"
+
+msgid "[Weapon Chase] All weapons obtained, fall back to priority"
+msgstr "【武备追新】所有武备都已获取，回退至优先级"
+
+msgid ""
+"[Chase Mode-Fallback] Click target coord: %(p0)s (relative: (%(p1)s, "
+"%(p2)s), offset: %(p3)s)"
+msgstr "【追新模式-回退】 点击目标坐标: %(p0)s (相对: (%(p1)s, %(p2)s), 偏移: %(p3)s)"
+
+msgid "[Chase Mode] Starting CV pipeline analysis..."
+msgstr "【追新模式】 开始执行CV流水线分析..."
+
+msgid "[Chase Mode] Starting level-less circle pipeline analysis..."
+msgstr "【追新模式】 开始执行无等级圈圈流水线分析..."
+
+msgid "[Chase Mode] No selectable target on screen, performing swipe..."
+msgstr "【追新模式】 当前屏幕无可选择目标，执行滑动..."
+
+msgid ""
+"[Chase Mode] Found %(p0)s strategy frames, %(p1)s level numbers. Starting "
+"matching..."
+msgstr "【追新模式】 找到 %(p0)s 个战略外框，%(p1)s 个等级数字。开始匹配..."
+
+msgid "[Chase Mode] Found a non-max level/level-less target, ready to click."
+msgstr "【追新模式】 找到一个未满级/无等级目标，准备点击。"
+
+msgid ""
+"[Chase Mode] Found level-less strategy, click coord: %(p0)s (relative: "
+"(%(p1)s, %(p2)s), offset: %(p3)s)"
+msgstr "【追新模式】 找到无等级战略，点击坐标: %(p0)s (相对: (%(p1)s, %(p2)s), 偏移: %(p3)s)"
+
+msgid "[Chase Mode] No strategy frames found, performing swipe..."
+msgstr "【追新模式】 未找到任何战略外框，执行滑动..."
+
+msgid "[Chase Mode] No level-less strategy found, using original logic..."
+msgstr "【追新模式】 未找到无等级战略，使用原有逻辑..."
+
+msgid ""
+"[Chase Mode] Click target coord: %(p0)s (relative: (%(p1)s, %(p2)s), offset:"
+" %(p3)s)"
+msgstr "【追新模式】 点击目标坐标: %(p0)s (相对: (%(p1)s, %(p2)s), 偏移: %(p3)s)"
+
+msgid "[Chase Mode] Contour area is zero, skip level-less strategy detection"
+msgstr "【追新模式】 轮廓面积为零，跳过无等级战略检测"
+
+msgid "One-click install start"
+msgstr "一键安装 开始"
+
+msgid "One-click install next"
+msgstr "一键安装 开始下一个"
+
+msgid "Distance unchanged since last move, trying to escape"
+msgstr "上次移动后距离没有发生变化 尝试脱困"
+
+msgid "Distance unchanged since last escape, change escape direction"
+msgstr "上次脱困后距离没有发生变化 更换脱困方向"
+
+msgid "Next instance %s"
+msgstr "下一个实例 %s"
+
+msgid "Failed to download OCR model"
+msgstr "下载OCR模型失败"
+
+msgid "Failed to download model (download failure)"
+msgstr "下载失败模型失败"
+
+msgid "Download completed %s"
+msgstr "下载完成 %s"
+
+msgid "Failed to download related file: %(p0)s"
+msgstr "下载相关文件失败: %(p0)s"
+
+msgid "Temporary image saved %s"
+msgstr "临时图片保存 %s"
+
+msgid "Post-interaction processing, last interaction target: %s %s"
+msgstr "交互后处理 上次交互对象为 %s %s"
+
+msgid "Failed to build screenshot from bitmap"
+msgstr "从位图构建截图失败"
+
+msgid "Loaded banner image from cache: %(p0)s"
+msgstr "从缓存加载banner图片: %(p0)s"
+
+msgid "Failed to load image from cache: %(p0)s"
+msgstr "从缓存加载图片失败: %(p0)s"
+
+msgid "Created local branch from remote branch: %(p0)s"
+msgstr "从远程分支创建本地分支: %(p0)s"
+
+msgid "Agent matching failed: %(p0)s"
+msgstr "代理人匹配失败: %(p0)s"
+
+msgid "WeCom (Work WeChat) app Access Token obtained successfully"
+msgstr "企业微信应用 Access Token 获取成功"
+
+msgid ""
+"WeCom app temporary image material uploaded successfully, media_id: %(p0)s"
+msgstr "企业微信应用临时图片素材上传成功，media_id: %(p0)s"
+
+msgid "WeCom app temporary image material upload request exception"
+msgstr "企业微信应用临时图片素材上传请求异常"
+
+msgid ""
+"WeCom app news message sending failed: %(p0)s, trying to send plain text "
+"message."
+msgstr "企业微信应用图文消息发送失败：%(p0)s，尝试发送纯文本消息。"
+
+msgid ""
+"WeCom app both news and text messages failed: %(p0)s; text fallback failed: "
+"%(p1)s"
+msgstr "企业微信应用图文消息和文本消息均失败: %(p0)s; 文本回退失败: %(p1)s"
+
+msgid "WeCom app news message failed, fell back to text message successfully"
+msgstr "企业微信应用图文消息失败，已回退至文本消息推送成功"
+
+msgid "WeCom app image uploaded successfully, permanent URL obtained: %(p0)s"
+msgstr "企业微信应用图片上传成功，获取永久URL: %(p0)s"
+
+msgid ""
+"WeCom app image upload failed to get temporary media_id, cannot use as cover"
+" image. Error: %(p0)s"
+msgstr "企业微信应用图片上传获取临时media_id失败，无法作为封面图。错误: %(p0)s"
+
+msgid ""
+"WeCom app image upload failed to get permanent URL, cannot insert image in "
+"message body. Error: %(p0)s"
+msgstr "企业微信应用图片上传获取永久URL失败，无法在消息体中插入图片。错误: %(p0)s"
+
+msgid "WeCom app image upload request exception"
+msgstr "企业微信应用图片上传请求异常"
+
+msgid "WeCom app push failed: %(p0)s"
+msgstr "企业微信应用推送失败：%(p0)s"
+
+msgid "WeCom app validation failed: %(p0)s"
+msgstr "企业微信应用校验失败：%(p0)s"
+
+msgid "WeCom app message send request exception"
+msgstr "企业微信应用消息发送请求异常"
+
+msgid "WeCom robot image push successful!"
+msgstr "企业微信机器人图片推送成功！"
+
+msgid "WeCom robot text push successful!"
+msgstr "企业微信机器人文字推送成功！"
+
+msgid "Priority [One-step]"
+msgstr "优先级 [一步]"
+
+msgid "Priority [Fallback]"
+msgstr "优先级 [兜底]"
+
+msgid "Priority [Direction]"
+msgstr "优先级 [方向]"
+
+msgid "Priority [Blank passed]"
+msgstr "优先级 [空白已通行]"
+
+msgid "Priority [Destination]"
+msgstr "优先级 [终点]"
+
+msgid "Priority [Waypoint]"
+msgstr "优先级 [途经]"
+
+msgid "Priority [Random Step]"
+msgstr "优先级 [随机一步]"
+
+msgid "Priority [Random Adjacent]"
+msgstr "优先级 [随机相邻]"
+
+msgid "Priority enqueue order index=%(p0)s"
+msgstr "优先级入队顺序 下标=%(p0)s"
+
+msgid "Priority group ignore=%(p0)s primary=%(p1)s secondary=%(p2)s"
+msgstr "优先级分组 忽略下标=%(p0)s 主选下标=%(p1)s 次选下标=%(p2)s"
+
+msgid "Priority rule first=%(p0)s"
+msgstr "优先级规则 第一优先级=%(p0)s"
+
+msgid "Priority rule second=%(p0)s"
+msgstr "优先级规则 第二优先级=%(p0)s"
+
+msgid "Priority input candidates (before dedup) count=%(p0)s: %(p1)s"
+msgstr "优先级输入候选(去重前) 共%(p0)s个: %(p1)s"
+
+msgid "Priority input candidates (after dedup) count=%(p0)s: %(p1)s"
+msgstr "优先级输入候选(去重后) 共%(p0)s个: %(p1)s"
+
+msgid "Used illegal state %(p0)s"
+msgstr "使用了不合法的状态 %(p0)s"
+
+msgid "Save Overlay %(p0)s style failed"
+msgstr "保存 Overlay %(p0)s 样式失败"
+
+msgid "Save Overlay %(p0)s window mode failed"
+msgstr "保存 Overlay %(p0)s 窗口模式失败"
+
+msgid "Save Overlay edit mode failed"
+msgstr "保存 Overlay 编辑模式失败"
+
+msgid "Save Overlay panel position failed"
+msgstr "保存 Overlay 面板位置失败"
+
+msgid "Save JSON cache failed: %(p0)s"
+msgstr "保存JSON缓存失败: %(p0)s"
+
+msgid "Save OCR error debug image failed"
+msgstr "保存OCR错误调试图片失败"
+
+msgid "Save banner image to cache failed: %(p0)s"
+msgstr "保存banner图片到缓存失败: %(p0)s"
+
+msgid "Save area map succeeded: %(p0)s"
+msgstr "保存区域地图成功: %(p0)s"
+
+msgid "Save related files failed: %(p0)s"
+msgstr "保存相关文件失败: %(p0)s"
+
+msgid "Save route list failed: %(p0)s"
+msgstr "保存路线列表失败: %(p0)s"
+
+msgid "Save route list succeeded: %(p0)s"
+msgstr "保存路线列表成功: %(p0)s"
+
+msgid "Save route list succeeded: %(p0)s (%(p1)s)"
+msgstr "保存路线列表成功: %(p0)s (%(p1)s)"
+
+msgid "Save route failed: %(p0)s"
+msgstr "保存路线失败: %(p0)s"
+
+msgid "Save route succeeded: %(p0)s - %(p1)s (%(p2)s)"
+msgstr "保存路线成功: %(p0)s - %(p1)s (%(p2)s)"
+
+msgid "Keep %(p0)s, remove %(p1)s"
+msgstr "保留 %(p0)s，移除 %(p1)s"
+
+msgid "Modify registry failed: %s"
+msgstr "修改注册表失败: %s"
+
+msgid "Candidate enqueue %(p0)s reason=%(p1)s"
+msgstr "候选入队 %(p0)s 原因=%(p1)s"
+
+msgid "Stop recognizing new characters"
+msgstr "停止识别新角色"
+
+msgid "Stop running"
+msgstr "停止运行"
+
+msgid ""
+"Fallback click collection success, reached target count after can_choose "
+"ends"
+msgstr "兜底点击藏品成功 can_choose结束后达到目标数量"
+
+msgid ""
+"Fallback click collection success, first round hit same school weapon, "
+"%(p0)s/%(p1)s"
+msgstr "兜底点击藏品成功 第一轮命中同流派武备 第%(p0)s/%(p1)s个"
+
+msgid ""
+"Fallback click collection success, second round hit selected, %(p0)s/%(p1)s"
+msgstr "兜底点击藏品成功 第二轮命中已选择 第%(p0)s/%(p1)s个"
+
+msgid ""
+"Fallback click collection success, detected selected after second round ends"
+msgstr "兜底点击藏品成功 第二轮结束后检测到已选择"
+
+msgid "Fallback click collection success, reached target count via can_choose"
+msgstr "兜底点击藏品成功 通过can_choose达到目标数量"
+
+msgid ""
+"Fallback click collection end, can_choose candidates exhausted without "
+"reaching target count"
+msgstr "兜底点击藏品结束 can_choose候选耗尽仍未达到目标数量"
+
+msgid "Close game failed"
+msgstr "关闭游戏失败"
+
+msgid "Close game succeeded"
+msgstr "关闭游戏成功"
+
+msgid "Switch to branch %(p0)s failed"
+msgstr "切换到分支 %(p0)s 失败"
+
+msgid "Switch to game window failed"
+msgstr "切换到游戏窗口失败"
+
+msgid "Create OCR ONNX Runtime session completed providers=%s"
+msgstr "创建OCR ONNX Runtime会话完成 providers=%s"
+
+msgid "Create ONNX Runtime session completed providers=%s"
+msgstr "创建ONNX Runtime会话完成 providers=%s"
+
+msgid "Create bitmap resource failed: %s"
+msgstr "创建位图资源失败: %s"
+
+msgid "Create local branch %(p0)s failed"
+msgstr "创建本地分支 %(p0)s 失败"
+
+msgid "Create cache directory failed: %(p0)s"
+msgstr "创建缓存目录失败: %(p0)s"
+
+msgid "Create remote repository: %(p0)s -> %(p1)s"
+msgstr "创建远程仓库: %(p0)s -> %(p1)s"
+
+msgid "Initialize %(p0)s failed"
+msgstr "初始化 %(p0)s 失败"
+
+msgid "Initialization teleport search completed, target: %(p0)s"
+msgstr "初始化传送点搜索完成，目标：%(p0)s"
+
+msgid "Initialization error"
+msgstr "初始化出错"
+
+msgid "Initialization failed"
+msgstr "初始化失败"
+
+msgid "Delete mfcDC failed"
+msgstr "删除 mfcDC 失败"
+
+msgid "Delete saveBitMap failed"
+msgstr "删除 saveBitMap 失败"
+
+msgid "Delete backup file: %(p0)s"
+msgstr "删除备份文件: %(p0)s"
+
+msgid "Delete backup file failed %(p0)s: %(p1)s"
+msgstr "删除备份文件失败 %(p0)s: %(p1)s"
+
+msgid "Delete backup directory: %(p0)s"
+msgstr "删除备份目录: %(p0)s"
+
+msgid "Delete backup directory failed %(p0)s: %(p1)s"
+msgstr "删除备份目录失败 %(p0)s: %(p1)s"
+
+msgid "Delete old saveBitMap failed"
+msgstr "删除旧 saveBitMap 失败"
+
+msgid "Delete old version residual file: %(p0)s"
+msgstr "删除旧版本遗留文件: %(p0)s"
+
+msgid "Delete old version residual file failed %(p0)s: %(p1)s"
+msgstr "删除旧版本遗留文件失败 %(p0)s: %(p1)s"
+
+msgid "Delete route list failed: %(p0)s"
+msgstr "删除路线列表失败: %(p0)s"
+
+msgid "Delete route list success"
+msgstr "删除路线列表成功"
+
+msgid "Delete route list success: %(p0)s"
+msgstr "删除路线列表成功: %(p0)s"
+
+msgid "Delete route failed: %(p0)s"
+msgstr "删除路线失败: %(p0)s"
+
+msgid "Delete route success: %(p0)s - %(p1)s (%(p2)s)"
+msgstr "删除路线成功: %(p0)s - %(p1)s (%(p2)s)"
+
+msgid "Refresh Overlay status panel failed"
+msgstr "刷新 Overlay 状态面板失败"
+
+msgid "Error refreshing background: %(p0)s"
+msgstr "刷新背景时出错: %(p0)s"
+
+msgid "Front character %(p0)s in chain skill, switch to %(p1)s"
+msgstr "前台角色 %(p0)s 在连携技中，切换到 %(p1)s"
+
+msgid "Go to target: [%(p0)s] current move: [%(p1)s]"
+msgstr "前往目标: [%(p0)s] 当前移动: [%(p1)s]"
+
+msgid "OCR model loaded"
+msgstr "加载OCR模型完毕"
+
+msgid "Load banner image failed: %(p0)s"
+msgstr "加载banner图片失败: %(p0)s"
+
+msgid "Load yaml: %(p0)s"
+msgstr "加载yaml: %(p0)s"
+
+msgid "Loading sound template"
+msgstr "加载声音模板中"
+
+msgid "Sound template loaded"
+msgstr "加载声音模板完成"
+
+msgid "Load factory: %(p0)s (default_group=%(p1)s)"
+msgstr "加载工厂: %(p0)s (default_group=%(p1)s)"
+
+msgid "Load factory file %(p0)s failed: %(p1)s"
+msgstr "加载工厂文件 %(p0)s 失败: %(p1)s"
+
+msgid "Load app settings file failed: %(p0)s"
+msgstr "加载应用设置文件失败: %(p0)s"
+
+msgid "Load base map success: %(p0)s, shape: %(p1)s"
+msgstr "加载底图成功: %(p0)s, 形状: %(p1)s"
+
+msgid "Load success"
+msgstr "加载成功"
+
+msgid "Load plugin screen: %(p0)s"
+msgstr "加载插件画面: %(p0)s"
+
+msgid "Load model %s"
+msgstr "加载模型 %s"
+
+msgid "Load second image success: %(p0)s, shape: %(p1)s"
+msgstr "加载第二张图成功: %(p0)s, 形状: %(p1)s"
+
+msgid "Load contributor data failed: %(p0)s"
+msgstr "加载贡献者数据失败: %(p0)s"
+
+msgid "Load route: %(p0)s (%(p1)s steps)"
+msgstr "加载路线: %(p0)s (%(p1)s步)"
+
+msgid "Load route list failed: %(p0)s, error: %(p1)s"
+msgstr "加载路线列表失败: %(p0)s, 错误: %(p1)s"
+
+msgid "Load route file failed: %(p0)s, error: %(p1)s"
+msgstr "加载路线文件失败: %(p0)s, 错误: %(p1)s"
+
+msgid "Load config item failed"
+msgstr "加载配置项失败"
+
+msgid "Dynamic priority list updated: %(p0)s"
+msgstr "动态优先级列表已更新: %(p0)s"
+
+msgid "Match success, match rate: %(p0)s"
+msgstr "匹配成功，匹配度: %(p0)s"
+
+msgid "Match normal event [%s]"
+msgstr "匹配普通事件 [%s]"
+
+msgid "Match special event [%s]"
+msgstr "匹配特殊事件 [%s]"
+
+msgid "Match result %s %s"
+msgstr "匹配结果 %s %s"
+
+msgid "Match result: none"
+msgstr "匹配结果 无"
+
+msgid "Uninstall plugin module: %(p0)s"
+msgstr "卸载插件模块: %(p0)s"
+
+msgid "Found %(p0)s app settings providers"
+msgstr "发现 %(p0)s 个应用设置提供者"
+
+msgid "Found low-level weapon: %(p0)s, add priority: %(p1)s"
+msgstr "发现低等级【武备】: %(p0)s，添加优先级: %(p1)s"
+
+msgid "Found low-level non-weapon collectible: %(p0)s, ignored"
+msgstr "发现低等级【非武备】藏品: %(p0)s，已忽略"
+
+msgid "Found node [%(p0)s]"
+msgstr "发现节点 [%(p0)s]"
+
+msgid "Found overlapping collectibles: %(p0)s and %(p1)s, distance: %(p2)s"
+msgstr "发现重叠藏品: %(p0)s 和 %(p1)s, 距离: %(p2)s"
+
+msgid "Failed to send WM_ACTIVATE"
+msgstr "发送 WM_ACTIVATE 失败"
+
+msgid "Cancel edit route: %(p0)s"
+msgstr "取消编辑路线: %(p0)s"
+
+msgid "Purchasable item list: %s"
+msgstr "可购买商品列表: %s"
+
+msgid "Merge push failed: %(p0)s %(p1)s"
+msgstr "合并推送失败: %(p0)s %(p1)s"
+
+msgid "Merge push succeeded: %(p0)s"
+msgstr "合并推送成功: %(p0)s"
+
+msgid "Non-dict entry in merged screen config, skipped: %(p0)s"
+msgstr "合并画面配置中存在非字典条目，已跳过: %(p0)s"
+
+msgid "Merge screen config file not found, loading empty config: %(p0)s"
+msgstr "合并画面配置文件不存在，按空配置加载: %(p0)s"
+
+msgid "Merge screen config format error, ignored: %(p0)s"
+msgstr "合并画面配置格式错误，已忽略: %(p0)s"
+
+msgid "Background drag failed"
+msgstr "后台拖拽失败"
+
+msgid ""
+"Background mode: action %(p0)s contains unregistered controller key %(p1)s"
+msgstr "后台模式: 动作 %(p0)s 包含未注册手柄键 %(p1)s"
+
+msgid "Background mode: no controller key mapping found for action %(p0)s"
+msgstr "后台模式: 未找到动作 %(p0)s 的手柄键映射"
+
+msgid "Background click failed"
+msgstr "后台点击失败"
+
+msgid "Starting... about 10+ seconds"
+msgstr "启动中...大约需要10+秒"
+
+msgid "Failed to enable background mode: vgamepad/ViGEmBus not detected"
+msgstr "启用后台模式失败: 未检测到 vgamepad/ViGEmBus"
+
+msgid "Command line instruction %s"
+msgstr "命令行指令 %s"
+
+msgid "Backtrack succeeded, reached %(p0)s"
+msgstr "回溯成功，已到达 %(p0)s"
+
+msgid "Backtrack timeout"
+msgstr "回溯超时"
+
+msgid "Backtrack skipped, point same as last"
+msgstr "回溯跳过，回溯点与上次相同"
+
+msgid "Backtracking, distance to target %(p0)s, remaining %(p1)s seconds"
+msgstr "回溯进行中，当前距离目标 %(p0)s，剩余时间 %(p1)s秒"
+
+msgid "Undo operation: %(p0)s, remaining operations: %(p1)s"
+msgstr "回退操作: %(p0)s, 剩余操作数: %(p1)s"
+
+msgid "Undo move operation: (%(p0)s, %(p1)s), remaining operations: %(p2)s"
+msgstr "回退移动操作: (%(p0)s, %(p1)s), 剩余操作数: %(p2)s"
+
+msgid "Image saved successfully: %(p0)s"
+msgstr "图像保存成功: %(p0)s"
+
+msgid "Image merge failed: %(p0)s"
+msgstr "图像合并失败: %(p0)s"
+
+msgid "Image merge completed"
+msgstr "图像合并完成"
+
+msgid "Icon list updated"
+msgstr "图标列表已更新"
+
+msgid "Icon match threshold updated to: %(p0)s"
+msgstr "图标匹配阈值已更新为: %(p0)s"
+
+msgid "Image processing failed: %(p0)s"
+msgstr "图片处理失败: %(p0)s"
+
+msgid "Image copied to clipboard"
+msgstr "图片已复制到剪贴板"
+
+msgid "Coordinate deviation discarded %(p0)s"
+msgstr "坐标方向偏离 舍弃 %(p0)s"
+
+msgid ""
+"Coordinate jump too large, discarded %(p0)s distance %(p1)s allowed %(p2)s"
+msgstr "坐标跳变过大 舍弃 %(p0)s 距离 %(p1)s 允许 %(p2)s"
+
+msgid "Incremental pull failed (%(p0)s), retrying with depth=1"
+msgstr "增量拉取失败(%(p0)s)，使用 depth=1 重试"
+
+msgid "Copy text to clipboard: %(p0)s"
+msgstr "复制文字到剪切板:%(p0)s"
+
+msgid "Copy text to clipboard succeeded"
+msgstr "复制文字到剪切板成功"
+
+msgid "Compound interrupt condition met, executing interrupt"
+msgstr "复合中断条件满足，执行中断"
+
+msgid "Installation failed, help document opened automatically"
+msgstr "安装失败，已自动打开帮助文档"
+
+msgid "Housekeeping vouchers count: %d"
+msgstr "家政券数量 %d"
+
+msgid "Housekeeping vouchers count is 0"
+msgstr "家政券数量为 0"
+
+msgid "Pathfinding failed, starting retry %(p0)s"
+msgstr "寻路失败，开始第 %(p0)s 次重试"
+
+msgid "Attempting to use alternative model %(p0)s"
+msgstr "尝试使用备用模型 %(p0)s"
+
+msgid "Attempting to backtrack to previous target %(p0)s"
+msgstr "尝试回溯到上一个目标点 %(p0)s"
+
+msgid "Attempting to click refresh area (attempt %(p0)s)"
+msgstr "尝试点击刷新区域 (第%(p0)s次)"
+
+msgid "Attempting to auto-start game, path: %s"
+msgstr "尝试自动启动游戏 路径为 %s"
+
+msgid "Loaded from config [Abnormal State] detection interval: %(p0)ss"
+msgstr "已从配置加载 [异常状态] 检测间隔: %(p0)ss"
+
+msgid "Loaded from config [Target Lock] detection interval: %(p0)ss"
+msgstr "已从配置加载 [目标锁定] 检测间隔: %(p0)ss"
+
+msgid "Saved original HDR settings: %s"
+msgstr "已保存原始HDR设置: %s"
+
+msgid "Deleted HDR setting key value"
+msgstr "已删除HDR设置键值"
+
+msgid "Reached target point, reset escape count"
+msgstr "已到达目标点，重置脱困计数"
+
+msgid "Cancelled shutdown plan"
+msgstr "已取消关机计划"
+
+msgid "Enabled foreground mode: pyautogui click + keyboard"
+msgstr "已启用前台模式: pyautogui 点击 + 键盘"
+
+msgid "Enabled background mode: PostMessage click + DS4 controller"
+msgstr "已启用后台模式: PostMessage 点击 + DS4 手柄"
+
+msgid "Enabled background mode: PostMessage click + Xbox controller"
+msgstr "已启用后台模式: PostMessage 点击 + Xbox 手柄"
+
+msgid "Restored original HDR settings: %s"
+msgstr "已恢复原始HDR设置: %s"
+
+msgid "Stamina plan runs reset by game refresh day: %s"
+msgstr "已按游戏刷新日重置体力计划已运行次数 %s"
+
+msgid "Another application is already running"
+msgstr "已有应用在运行中"
+
+msgid "All images cleared"
+msgstr "已清空所有图像"
+
+msgid "Registry key set: %s -> AutoHDREnable=2096"
+msgstr "已设置注册表键值: %s -> AutoHDREnable=2096"
+
+msgid "Records reset"
+msgstr "已重置记录"
+
+msgid "Application %s not registered"
+msgstr "应用 {} 未注册"
+
+msgid "App X offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+msgstr "应用X偏移: Δ%(p0)s, 新位置: (%(p1)s, %(p2)s)"
+
+msgid "App Y offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+msgstr "应用Y偏移: Δ%(p0)s, 新位置: (%(p1)s, %(p2)s)"
+
+msgid "Start downloading %s %s"
+msgstr "开始下载 %s %s"
+
+msgid "Creating OCR ONNX Runtime session %s providers=%s"
+msgstr "开始创建OCR ONNX Runtime会话 %s providers=%s"
+
+msgid "Creating ONNX Runtime session %s providers=%s"
+msgstr "开始创建ONNX Runtime会话 %s providers=%s"
+
+msgid "Start canceling selected quantity %d"
+msgstr "开始取消已选择数量 %d"
+
+msgid "Starting CV pipeline [Lost Land - Collection Type Recognition]..."
+msgstr "开始执行CV流水线 [迷失之地-藏品类型识别]..."
+
+msgid "Starting round %(p0)s/%(p1)s of grinding"
+msgstr "开始第 %(p0)s/%(p1)s 轮锄大地"
+
+msgid "Start unzipping file %s"
+msgstr "开始解压文件 %s"
+
+msgid "Start selecting quantity %d"
+msgstr "开始选择数量 %d"
+
+msgid "Async execution failed"
+msgstr "异步执行失败"
+
+msgid "Async detection task failed [task_id=%(p0)s]"
+msgstr "异步检测任务失败 [task_id=%(p0)s]"
+
+msgid "Weakness: %s"
+msgstr "弱点: %s"
+
+msgid "Force update succeeded: %(p0)s -> %(p1)s"
+msgstr "强制更新成功: %(p0)s -> %(p1)s"
+
+msgid "Current reference position: %(p0)s(%(p1)s, %(p2)s)"
+msgstr "当前参考位置：%(p0)s(%(p1)s, %(p2)s)"
+
+msgid "Currently purchasable collection %(p0)s"
+msgstr "当前可购买藏品 %(p0)s"
+
+msgid "Currently selectable collections count=%(p0)s %(p1)s"
+msgstr "当前可选藏品 数量=%(p0)s %(p1)s"
+
+msgid "Current scene %(p0)s, current condition %(p1)s"
+msgstr "当前场景 %(p0)s 当前条件 %(p1)s"
+
+msgid "Current scene main loop, current condition %(p0)s"
+msgstr "当前场景 主循环 当前条件 %(p0)s"
+
+msgid "Currently selected collections count=%(p0)s %(p1)s"
+msgstr "当前已选藏品 数量=%(p0)s %(p1)s"
+
+msgid "No download tasks currently running"
+msgstr "当前没有下载任务在运行"
+
+msgid "Currently matching priority list %(p0)s"
+msgstr "当前符合优先级列表 %(p0)s"
+
+msgid ""
+"Currently considering priorities count=%(p0)s NEW!=%(p1)s first "
+"priority=%(p2)s second priority=%(p3)s others=%(p4)s"
+msgstr "当前考虑优先级 数量=%(p0)s NEW!=%(p1)s 第一优先级=%(p2)s 第二优先级=%(p3)s 其他=%(p4)s"
+
+msgid "Current node %d"
+msgstr "当前节点 %d"
+
+msgid "Current angle %(p0)s"
+msgstr "当前角度 %(p0)s"
+
+msgid "Current recognition %s %s"
+msgstr "当前识别 %s %s"
+
+msgid "Current agent list: [%(p0)s]"
+msgstr "当前识别UP代理人列表: [%(p0)s]"
+
+msgid "Current item %s"
+msgstr "当前识别商品 %s"
+
+msgid "Current direction %(p0)s"
+msgstr "当前识别朝向 %(p0)s"
+
+msgid "Current weapon %(p0)s"
+msgstr "当前识别武备 %(p0)s"
+
+msgid "Current screen %(p0)s"
+msgstr "当前识别画面 %(p0)s"
+
+msgid "Current screen: %(p0)s"
+msgstr "当前识别的屏幕: %(p0)s"
+
+msgid "Current collection: primary=%(p0)s secondary=%(p1)s %(p2)s"
+msgstr "当前识别藏品 主选=%(p0)s 次选=%(p1)s %(p2)s"
+
+msgid "Current badge options count %d"
+msgstr "当前识别鸣徽选项数量 %d"
+
+msgid "WeiJia robot push anomaly"
+msgstr "微加机器人 推送异常"
+
+msgid "Fast forward update success: %(p0)s -> %(p1)s"
+msgstr "快进更新成功: %(p0)s -> %(p1)s"
+
+msgid "Failed to restore original DC object"
+msgstr "恢复原始 DC 对象失败"
+
+msgid "Restore zoom state: %(p0)s% (current: %(p1)s%)"
+msgstr "恢复缩放状态: %(p0)s% (当前: %(p1)s%)"
+
+msgid "Resume operation"
+msgstr "恢复运行"
+
+msgid "Notorious hunt remaining rewards %s"
+msgstr "恶名狩猎剩余奖励次数 %s"
+
+msgid "Successfully switched to branch %(p0)s"
+msgstr "成功切换到分支 %(p0)s"
+
+msgid "Successfully matched waypoint: %(p0)s"
+msgstr "成功匹配到传送点：%(p0)s"
+
+msgid "Successfully purchased S-rank bangboo #%(p0)s"
+msgstr "成功购买第%(p0)s个S级邦布"
+
+msgid "Successfully purchased item #%(p0)s"
+msgstr "成功购买第%(p0)s个商品"
+
+msgid "I know you're anxious but hold on, running now"
+msgstr "我知道你很急 但你先别急 正在运行了"
+
+msgid "Recognition interaction anomaly in combat"
+msgstr "战斗中识别交互出现异常"
+
+msgid "Screenshot method not initialized, call init_screenshot() first"
+msgstr "截图方法尚未初始化，请先调用 init_screenshot()"
+
+msgid "All candidate agents match failed, scroll down to retry"
+msgstr "所有候选代理人匹配失败, 向下滚动重试"
+
+msgid "All icon recognition failed, performing random drag"
+msgstr "所有图标识别失败，执行随机拖动"
+
+msgid "All states reset to initial values."
+msgstr "所有状态已重置为初始值。"
+
+msgid "Required theme %(p0)s"
+msgstr "所需主题 %(p0)s"
+
+msgid ""
+"Gamepad turn speed=%(p0)s (turn_dx=%(p1)s, avg angle diff=%(p2)s°, test "
+"duration=%(p3)ss)"
+msgstr ""
+"手柄转速 gamepad_turn_speed=%(p0)s (turn_dx=%(p1)s, 平均角度差=%(p2)s°, 测试时长=%(p3)ss)"
+
+msgid "Failed to open external editor: %s"
+msgstr "打开外部编辑器失败: %s"
+
+msgid "Failed to open local repository"
+msgstr "打开本地仓库失败"
+
+msgid "Command execution failed"
+msgstr "执行命令失败"
+
+msgid ""
+"Exact drag: from %(p0)s(%(p1)s, %(p2)s) to %(p3)s(%(p4)s, %(p5)s) "
+"offset(%(p6)s, %(p7)s) -> direction(%(p8)s, %(p9)s)"
+msgstr ""
+"执行精确拖动：从 %(p0)s(%(p1)s, %(p2)s) 向 %(p3)s(%(p4)s, %(p5)s) 坐标差(%(p6)s, %(p7)s)"
+" -> 拖动方向(%(p8)s, %(p9)s)"
+
+msgid "Random drag: %(p0)s"
+msgstr "执行随机拖动：%(p0)s"
+
+msgid "Found S-rank Bangboo, price: %(p0)s"
+msgstr "找到S级邦布，价格: %(p0)s"
+
+msgid "Found agent target, final point: %(p0)s"
+msgstr "找到代理人目标，最终目标点: %(p0)s"
+
+msgid "Found agent target, click position: %(p0)s"
+msgstr "找到代理人目标，点击位置: %(p0)s"
+
+msgid "Found target teleport: %(p0)s"
+msgstr "找到目标传送点：%(p0)s"
+
+msgid "Resistance: %s"
+msgstr "抗性: %s"
+
+msgid "Drag end not in game window (%s)"
+msgstr "拖拽终点不在游戏窗口区域 (%s)"
+
+msgid "Drag start not in game window (%s)"
+msgstr "拖拽起点不在游戏窗口区域 (%s)"
+
+msgid "Splice direction set to: %(p0)s"
+msgstr "拼接方向设置为: %(p0)s"
+
+msgid "Command execution error"
+msgstr "指令执行出错"
+
+msgid "Command template load failed"
+msgstr "指令模板加载失败"
+
+msgid "Specified run instance: %(p0)s"
+msgstr "指定运行实例: %(p0)s"
+
+msgid "Button count hit: selected=%(p0)s, target=%(p1)s"
+msgstr "按钮计数命中 已选=%(p0)s 目标=%(p1)s"
+
+msgid "Button count ignore: text=%(p0)s, parsed=%(p1)s/%(p2)s, target=%(p3)s"
+msgstr "按钮计数忽略 文本=%(p0)s 解析=%(p1)s/%(p2)s 目标=%(p3)s"
+
+msgid "Button count miss, fallback click count=%(p0)s"
+msgstr "按钮计数未命中，使用点击次数兜底=%(p0)s"
+
+msgid "Capture Overlay image failed"
+msgstr "捕获 Overlay 图像失败"
+
+msgid "Inferred floor type %(p0)s"
+msgstr "推测楼层类型 %(p0)s"
+
+msgid "Push failed: %(p0)s %(p1)s"
+msgstr "推送失败: %(p0)s %(p1)s"
+
+msgid "Push succeeded: %(p0)s"
+msgstr "推送成功: %(p0)s"
+
+msgid "Plugin screen ID conflict, skipped: %(p0)s"
+msgstr "插件画面ID冲突，已跳过: %(p0)s"
+
+msgid "Plugin screen name conflict, skipped: %(p0)s"
+msgstr "插件画面名称冲突，已跳过: %(p0)s"
+
+msgid "Plugin screen config format error, skipped: %(p0)s"
+msgstr "插件画面配置格式错误，已跳过: %(p0)s"
+
+msgid "File read failed %(p0)s"
+msgstr "文件读取失败 %(p0)s"
+
+msgid "File read failed, using default %(p0)s"
+msgstr "文件读取失败 将使用默认值 %(p0)s"
+
+msgid "After new refresh, go to 'Shiyu Defense' to reset run records"
+msgstr "新一期刷新后 可到「式舆防卫战」重置运行记录"
+
+msgid "New route: %(p0)s - teleport: %(p1)s (idx: %(p2)s)"
+msgstr "新建路线: %(p0)s - 传送点: %(p1)s (idx: %(p2)s)"
+
+msgid "New route list: %(p0)s"
+msgstr "新建路线列表: %(p0)s"
+
+msgid "Invalid parameter value: %(p0)s"
+msgstr "无效的参数值: %(p0)s"
+
+msgid "Invalid window handle, attempting to reset window"
+msgstr "无效的窗口句柄，尝试重置窗口"
+
+msgid "Cannot switch to keyboard-mouse mode, background drag failed"
+msgstr "无法切到键鼠模式，后台拖拽失败"
+
+msgid "Cannot switch to keyboard-mouse mode, background click failed"
+msgstr "无法切到键鼠模式，后台点击失败"
+
+msgid "Cannot delete unsaved route"
+msgstr "无法删除未保存的路线"
+
+msgid "Cannot match teleport point name: %(p0)s"
+msgstr "无法匹配传送点名称：%(p0)s"
+
+msgid "Cannot copy image to clipboard: %s"
+msgstr "无法将图片复制到剪贴板: %s"
+
+msgid "Cannot get screen DC"
+msgstr "无法获取屏幕 DC"
+
+msgid "Cannot parse module path: %(p0)s"
+msgstr "无法解析模块路径: %(p0)s"
+
+msgid "Cannot identify current reinforcement character"
+msgstr "无法识别当前增援角色"
+
+msgid ""
+"Cannot identify collection item, two rounds of fallback ended without "
+"detecting target marker"
+msgstr "无法识别藏品 兜底两轮结束仍未检测到目标标志"
+
+msgid ""
+"Cannot identify collection item, fallback click did not recognize collection"
+" name text block"
+msgstr "无法识别藏品 兜底点击未识别到藏品名称文本块"
+
+msgid ""
+"Cannot identify collection item, fallback first round, text blocks "
+"count=%(p0)s"
+msgstr "无法识别藏品 兜底第一轮 文本块数量=%(p0)s"
+
+msgid ""
+"Cannot identify collection item, fallback second round, text blocks "
+"count=%(p0)s"
+msgstr "无法识别藏品 兜底第二轮 文本块数量=%(p0)s"
+
+msgid "Paused running"
+msgstr "暂停运行"
+
+msgid "Failed to update Overlay interaction mode"
+msgstr "更新 Overlay 交互模式失败"
+
+msgid "Failed to update Overlay window"
+msgstr "更新 Overlay 窗口失败"
+
+msgid "Update remote repository URL: %(p0)s -> %(p1)s"
+msgstr "更新远程仓库地址: %(p0)s -> %(p1)s"
+
+msgid "Failed to update remote repository URL"
+msgstr "更新远程仓库地址失败"
+
+msgid "Final selection details %(p0)s"
+msgstr "最终选择明细 %(p0)s"
+
+msgid "Controller not initialized"
+msgstr "未初始化控制器"
+
+msgid "Template not loaded %(p0)s"
+msgstr "未加载模板 %(p0)s"
+
+msgid "Initialization incomplete, cannot run"
+msgstr "未完成初始化 无法运行"
+
+msgid "GPU execution provider not found, falling back to CPU"
+msgstr "未找到GPU执行提供程序，回退到CPU"
+
+msgid "Initial coordinates not found, please check route configuration"
+msgstr "未找到初始坐标，请检查路线配置"
+
+msgid "No available context found, cannot open help document"
+msgstr "未找到可用的 ctx，无法打开帮助文档"
+
+msgid "Specified route not found"
+msgstr "未找到指定路线"
+
+msgid "No valid agent avatar found, performing swipe operation"
+msgstr "未找到有效的代理人头像，执行滑动操作"
+
+msgid "No valid instance found"
+msgstr "未找到有效的实例"
+
+msgid "Target teleport point configuration not found %(p0)s"
+msgstr "未找到目标传送点配置 %(p0)s"
+
+msgid "No map data"
+msgstr "未有地图数据"
+
+msgid "No map data, create new"
+msgstr "未有地图数据 新建"
+
+msgid "Unknown TargetCheckWay: %(p0)s for state %(p1)s"
+msgstr "未知的 TargetCheckWay: %(p0)s for state %(p1)s"
+
+msgid "OCR failed to recognize teleport point name"
+msgstr "未能OCR识别到传送点名称"
+
+msgid "No level 1 or level 2 collection items recognized"
+msgstr "未识别到任何等级1或等级2的藏品"
+
+msgid "Failed to recognize household coupon count"
+msgstr "未识别到家政券数量"
+
+msgid "No resource selected"
+msgstr "未选择资源"
+
+msgid "Login operation not configured"
+msgstr "未配置登录操作"
+
+msgid "Local code is up to date: %(p0)s"
+msgstr "本地代码已是最新: %(p0)s"
+
+msgid "Branch %(p0)s does not exist locally or remotely"
+msgstr "本地和远程都不存在分支 %(p0)s"
+
+msgid "This escape direction %s"
+msgstr "本次脱困方向 %s"
+
+msgid "This angle offset %(p0)s"
+msgstr "本次角度偏移 %(p0)s"
+
+msgid "Release all keys"
+msgstr "松开所有按键"
+
+msgid ""
+"Title judgment OCR=%(p0)s rule=%(p1)s need select count=%(p2)s select "
+"collection=%(p3)s select equipment=%(p4)s equipment branch=%(p5)s"
+msgstr ""
+"标题判定 OCR=%(p0)s 规则=%(p1)s 需选数量=%(p2)s 选择藏品=%(p3)s 选择武备=%(p4)s 武备分支=%(p5)s"
+
+msgid "Failed to format JSON"
+msgstr "格式化 JSON 失败"
+
+msgid "Error checking module list, skip check"
+msgstr "检查模块清单时出错，跳过检查"
+
+msgid "Checking icon %(p0)s/%(p1)s"
+msgstr "检查第 %(p0)s/%(p1)s 个图标"
+
+msgid "Failed to check cache file time: %(p0)s"
+msgstr "检查缓存文件时间失败: %(p0)s"
+
+msgid ""
+"Detected front character %(p0)s ultimate available, add state [Custom-"
+"Ultimate forced release]"
+msgstr "检测到前台角色 %(p0)s 终结技可用，增加状态[自定义-终结技被强制释放]"
+
+msgid "Detected invalid window handle, reset cache and retry"
+msgstr "检测到失效窗口句柄，重置缓存后重试"
+
+msgid "Detected that the defense battle is completed"
+msgstr "检测到式舆防卫战已完成"
+
+msgid "Failed to detect if current code has changes"
+msgstr "检测当前代码是否有修改失败"
+
+msgid "Failed to detect chain bar outline"
+msgstr "检测连携条轮廓失败"
+
+msgid ""
+"Found multiple AppSettingProvider in module %(p0)s: %(p1)s, using first only"
+msgstr "模块 %(p0)s 中发现多个 AppSettingProvider: %(p1)s，仅使用第一个"
+
+msgid "Module list changed, blocking code update. Target: %(p0)s"
+msgstr "模块清单已变更，阻止代码更新。目标: %(p0)s"
+
+msgid "Model %(p0)s download failed, try changing proxy to download"
+msgstr "模型 %(p0)s 未下载成功 请尝试更换代理下载"
+
+msgid "Model loading failed"
+msgstr "模型加载失败"
+
+msgid "Downloading %(p0)s: %(p1)s/%(p2)s MB (%(p3)s%)"
+msgstr "正在下载 %(p0)s: %(p1)s/%(p2)s MB (%(p3)s%)"
+
+msgid "Loading OCR model"
+msgstr "正在加载OCR模型"
+
+msgid "Cancelling download..."
+msgstr "正在取消下载..."
+
+msgid "Clearing %(p0)s states..."
+msgstr "正在清空 %(p0)s 个状态..."
+
+msgid "Step installation failed, help document opened automatically"
+msgstr "步骤安装失败，已自动打开帮助文档"
+
+msgid "Equipment selection succeeded, priority update flag set"
+msgstr "武备选择成功，已设置优先级更新标志"
+
+msgid "No route to save"
+msgstr "没有可保存的路线"
+
+msgid "No route to delete"
+msgstr "没有可删除的路线"
+
+msgid "No icon to edit"
+msgstr "没有可编辑的图标"
+
+msgid "Original HDR settings not found"
+msgstr "没有找到原始HDR设置"
+
+msgid "Download method or URL not specified"
+msgstr "没有指定下载方法或对应的下载地址"
+
+msgid "No route being edited"
+msgstr "没有正在编辑的路线"
+
+msgid "Max Bangboo count reached, stop Bangnest purchase"
+msgstr "派驻邦布持有数量已达上限，停止邦巢购买"
+
+msgid "No collectibles detected in pipeline, dynamic priority cleared"
+msgstr "流水线未识别到任何藏品，动态优先级设置为空"
+
+msgid "Add entire area: %(p0)s (%(p1)s routes)"
+msgstr "添加整个区域: %(p0)s (%(p1)s条路线)"
+
+msgid "Add route: %(p0)s"
+msgstr "添加路线: %(p0)s"
+
+msgid "Clean temporary files failed: %(p0)s"
+msgstr "清理临时文件失败: %(p0)s"
+
+msgid "Game window not ready, cannot send WM_ACTIVATE"
+msgstr "游戏窗口未就绪，无法发送 WM_ACTIVATE"
+
+msgid "Game window not ready, cannot drag in background"
+msgstr "游戏窗口未就绪，无法后台拖拽"
+
+msgid "Game window not ready, cannot click in background"
+msgstr "游戏窗口未就绪，无法后台点击"
+
+msgid "Scroll position not in game window area (%s)"
+msgstr "滚动位置不在游戏窗口区域 (%s)"
+
+msgid "Not found after multiple scrolls, selecting default position"
+msgstr "滚动多次仍未找到, 选择默认位置"
+
+msgid "Activate window failed"
+msgstr "激活窗口失败"
+
+msgid "Gray mask image confidence [%2f]"
+msgstr "灰遮罩图片置信度 [%2f]"
+
+msgid "Go button not found after clicking icon"
+msgstr "点击图标后未找到前往按钮"
+
+msgid "Clicked non-game window area (%s)"
+msgstr "点击非游戏窗口区域 (%s)"
+
+msgid ""
+"Status %(p0)s: OCR text='%(p1)s', candidates='%(p2)s', best match='%(p3)s', "
+"score=%(p4)s (threshold %(p5)s)"
+msgstr ""
+"状态 %(p0)s: OCR文本='%(p1)s', 候选='%(p2)s', 最佳匹配='%(p3)s', 分数=%(p4)s (阈值 %(p5)s)"
+
+msgid "Status %(p0)s: Contour not found"
+msgstr "状态 %(p0)s: 未找到轮廓"
+
+msgid ""
+"Status %(p0)s: Contour index %(p1)s out of bounds (total %(p2)s contours)"
+msgstr "状态 %(p0)s: 轮廓索引 %(p1)s 越界 (共 %(p2)s 个轮廓)"
+
+msgid "Status %(p0)s: Mask width is 0"
+msgstr "状态 %(p0)s: 遮罩宽度为0"
+
+msgid "Standalone mode screenshot failed"
+msgstr "独立模式截图失败"
+
+msgid "Standalone mode resource release failed"
+msgstr "独立模式资源释放失败"
+
+msgid "Picture-in-picture screenshotter initialization failed"
+msgstr "画中画截图器初始化失败"
+
+msgid "Picture-in-picture screenshot failed"
+msgstr "画中画截图失败"
+
+msgid "Picture-in-picture polling exception"
+msgstr "画中画轮询异常"
+
+msgid "Image ID conflict, skipped: %(p0)s"
+msgstr "画面ID冲突，已跳过: %(p0)s"
+
+msgid "Found %(p0)s teleport icons in image, checking one by one"
+msgstr "画面内发现 %(p0)s 个传送点图标，开始逐个检查"
+
+msgid "No teleport icon in image, performing random drag"
+msgstr "画面内无传送点图标，执行随机拖动"
+
+msgid "Image name conflict, skipped: %(p0)s"
+msgstr "画面名称冲突，已跳过: %(p0)s"
+
+msgid "Image path %s -> %s cannot find target image"
+msgstr "画面路径 %s -> %s 无法找到目标画面"
+
+msgid "Image path not initialized %s"
+msgstr "画面路径没有初始化 %s"
+
+msgid "Image config format error, skipped: %(p0)s"
+msgstr "画面配置格式错误，已跳过: %(p0)s"
+
+msgid "Suspected archive corruption, re-downloading"
+msgstr "疑似压缩包损毁 重新下载"
+
+msgid "Multiple %(p1)s files found in directory %(p0)s, skipped: %(p2)s"
+msgstr "目录 %(p0)s 中发现多个%(p1)s文件，已跳过: %(p2)s"
+
+msgid "Target position: %(p0)s(%(p1)s, %(p2)s)"
+msgstr "目标位置：%(p0)s(%(p1)s, %(p2)s)"
+
+msgid "Related files downloaded: %(p0)s"
+msgstr "相关文件已下载: %(p0)s"
+
+msgid "Disabled OCR model returned multiple recognition results"
+msgstr "禁检测的OCR模型返回多个识别结果"
+
+msgid "Remove route: %(p0)s"
+msgstr "移除路线: %(p0)s"
+
+msgid "Hollow map recognition took %.2f seconds"
+msgstr "空洞地图识别 耗时 %.2f 秒"
+
+msgid ""
+"Round %(p0)s/%(p1)s task terminated due to silent failure from interface "
+"disappearance, route %(p2)s"
+msgstr "第 %(p0)s/%(p1)s 轮因界面消失静默失败终止任务 路线 %(p2)s"
+
+msgid ""
+"Round %(p0)s/%(p1)s took %(p2)ss, minimum occupancy %(p3)ss, will wait "
+"%(p4)ss"
+msgstr "第 %(p0)s/%(p1)s 轮耗时 %(p2)ss 最少占用 %(p3)ss 将等待 %(p4)ss"
+
+msgid "New position of second image: (%(p0)s, %(p1)s)"
+msgstr "第二张图新位置: (%(p0)s, %(p1)s)"
+
+msgid "Waiting for app %(p0)s initialization timeout"
+msgstr "等待应用 {} 初始化超时"
+
+msgid "Waiting for game to release file lock (10s)..."
+msgstr "等待游戏占用文件释放(10s)..."
+
+msgid "Paste text, press Ctrl"
+msgstr "粘贴文字, 按下 Ctrl"
+
+msgid "Paste text, press Ctrl+V"
+msgstr "粘贴文字, 按下 Ctrl+V"
+
+msgid "Paste text, press V"
+msgstr "粘贴文字, 按下 V"
+
+msgid "Paste text, find clipboard"
+msgstr "粘贴文字, 查找剪切板"
+
+msgid "Paste text, obtained: %(p0)s"
+msgstr "粘贴文字, 获取到:%(p0)s"
+
+msgid "Paste text, release V"
+msgstr "粘贴文字, 释放 V"
+
+msgid "JSON minification failed"
+msgstr "紧凑化 JSON 失败"
+
+msgid ""
+"Combination select: no clickable candidate in priority layer, need=%(p0)s "
+"selected=%(p1)s available=%(p2)s, will fallback"
+msgstr "组合选择 优先级层无可点击候选 需选=%(p0)s 已选=%(p1)s 可选=%(p2)s 将进入兜底层"
+
+msgid "Combination select: this round click %(p0)s @(%(p1)s,%(p2)s)"
+msgstr "组合选择 本轮点击 %(p0)s @(%(p1)s,%(p2)s)"
+
+msgid ""
+"Combination select: need=%(p0)s selected=%(p1)s still need=%(p2)s "
+"available=%(p3)s new=%(p4)s priority=%(p5)s merged=%(p6)s"
+msgstr ""
+"组合选择 需选=%(p0)s 已选=%(p1)s 还需=%(p2)s 可选=%(p3)s NEW=%(p4)s 优先级=%(p5)s "
+"合并后=%(p6)s"
+
+msgid "Cache directory ensured: %(p0)s"
+msgstr "缓存目录已确保存在: %(p0)s"
+
+msgid "Formation: %(p0)s Agent: %(p1)s"
+msgstr "编队名称: %(p0)s 识别代理人: %(p1)s"
+
+msgid "Missing map data, cannot compute coordinates"
+msgstr "缺少大地图数据，无法计算坐标"
+
+msgid "Network request error"
+msgstr "网络请求异常"
+
+msgid "Auto-loaded map: %(p0)s"
+msgstr "自动加载地图成功: %(p0)s"
+
+msgid "Auto-match failed: %(p0)s"
+msgstr "自动匹配失败: %(p0)s"
+
+msgid "Auto-match done, offset: (%(p0)s, %(p1)s)"
+msgstr "自动匹配完成，调整偏移: (%(p0)s, %(p1)s)"
+
+msgid "Auto combat: %s"
+msgstr "自动战斗: %s"
+
+msgid "Auto combat init failed; if shared formation, notify author"
+msgstr "自动战斗初始化失败 如果是共享配队文件请在群内提醒对应作者修复"
+
+msgid "Auto combat config %(p0)s not found, fallback to %(p1)s"
+msgstr "自动战斗配置 %(p0)s 不存在，回退到 %(p1)s"
+
+msgid "Auto combat config loaded: %(p0)s"
+msgstr "自动战斗配置加载成功 %(p0)s"
+
+msgid "Auto stitch position: (%(p0)s, %(p1)s)"
+msgstr "自动拼接位置: (%(p0)s, %(p1)s)"
+
+msgid "Failed to get free proxy address"
+msgstr "自动获取免费代理地址失败"
+
+msgid "Failed to get free proxy address: invalid domain %s"
+msgstr "自动获取免费代理地址失败 提取域名不合法 %s"
+
+msgid "Failed to get free proxy address: multiple <a href> tags"
+msgstr "自动获取免费代理地址失败 有多个 <a href> 标签"
+
+msgid "Got free proxy address: %s"
+msgstr "自动获取免费代理地址成功 %s"
+
+msgid "Node: Delegation -> Story mode: returned state, click skip"
+msgstr "节点 委托助手 -> 剧情模式 返回状态点击跳过键"
+
+msgid "Failed to get ONNX Runtime execution provider, fallback to serial"
+msgstr "获取ONNX Runtime执行提供程序失败，将保守串行化执行"
+
+msgid "Failed to get commit iterator"
+msgstr "获取commit遍历器失败"
+
+msgid "Failed to get WeCom app Access Token"
+msgstr "获取企业微信应用 Access Token 请求异常"
+
+msgid "Failed to get area: screen=%(p0)s area=area-collection err=%(p1)s"
+msgstr "获取区域失败 screen=%(p0)s area=区域-藏品名称 err=%(p1)s"
+
+msgid "Failed to get current branch"
+msgstr "获取当前分支失败"
+
+msgid "Failed to get latest tag"
+msgstr "获取最新标签失败"
+
+msgid "Failed to get remote code"
+msgstr "获取远程代码失败"
+
+msgid "Collection selected, priority update flag set"
+msgstr "藏品选择成功，已设置优先级更新标志"
+
+msgid "Rule hit %(p0)s-%(p1)s rule=\"%(p2)s\" hit=%(p3)s"
+msgstr "规则命中 %(p0)s-%(p1)s 规则=\"%(p2)s\" 命中=%(p3)s"
+
+msgid "Rule not hit %(p0)s-%(p1)s rule=\"%(p2)s\""
+msgstr "规则未命中 %(p0)s-%(p1)s 规则=\"%(p2)s\""
+
+msgid "Extracted %(p0)s to %(p1)s"
+msgstr "解压完成 %(p0)s 到 %(p1)s"
+
+msgid "Extracted %s"
+msgstr "解压完成 %s"
+
+msgid "Parse failed"
+msgstr "解析失败"
+
+msgid "Failed to parse submission ID: %(p0)s"
+msgstr "解析提交ID失败: %(p0)s"
+
+msgid "Error computing contour width to mask width ratio: %(p0)s"
+msgstr "计算轮廓宽度与遮罩宽度比率时出错: %(p0)s"
+
+msgid "Record navigation reference point: %(p0)s (%(p1)s, %(p2)s)"
+msgstr "记录导航参考点：%(p0)s(%(p1)s, %(p2)s)"
+
+msgid "Failed to set registry: %s"
+msgstr "设置注册表失败: %s"
+
+msgid "Recognize event no option %s"
+msgstr "识别事件无选项 %s"
+
+msgid "Recognize event option %s"
+msgstr "识别事件选项 %s"
+
+msgid "Recognize item list: %s"
+msgstr "识别商品列表: %s"
+
+msgid "Recognize quick support failed"
+msgstr "识别快速支援失败"
+
+msgid "Recognize battle end failed"
+msgstr "识别战斗结束失败"
+
+msgid "Recognize interacting"
+msgstr "识别正在交互"
+
+msgid "Recognize screen character failed"
+msgstr "识别画面角色失败"
+
+msgid "Recognize screen flash failed"
+msgstr "识别画面闪光失败"
+
+msgid "Recognize character avatar failed"
+msgstr "识别角色头像失败"
+
+msgid "Recognize character status failed"
+msgstr "识别角色状态失败"
+
+msgid "Recognize distance: %(p0)s"
+msgstr "识别距离: %(p0)s"
+
+msgid "Recognize distance failed"
+msgstr "识别距离失败"
+
+msgid "Error recognizing chain skill"
+msgstr "识别连携技出错"
+
+msgid "Recognize chain skill character avatar failed"
+msgstr "识别连携技角色头像失败"
+
+msgid "Please create a new route first"
+msgstr "请先新建路线"
+
+msgid "Please stop other running functions first before starting"
+msgstr "请先结束其他运行中的功能 再启动"
+
+msgid "Please select a teleport point first"
+msgstr "请先选择传送点"
+
+msgid "Please select an area first"
+msgstr "请先选择区域"
+
+msgid "Please select a route first"
+msgstr "请先选择路线"
+
+msgid "Failed to read local module manifest, skipping check"
+msgstr "读取本地模块清单失败，跳过检查"
+
+msgid "Failed to read cache file: %(p0)s"
+msgstr "读取缓存文件失败: %(p0)s"
+
+msgid "Debug exception"
+msgstr "调试异常"
+
+msgid "No backwardable operation in route"
+msgstr "路线中没有可回退的操作"
+
+msgid "Route save failed"
+msgstr "路线保存失败"
+
+msgid "Route saved successfully: %(p0)s"
+msgstr "路线保存成功: %(p0)s"
+
+msgid "Route list file does not exist: %(p0)s"
+msgstr "路线列表文件不存在: %(p0)s"
+
+msgid "Route operations updated, current operation count: %(p0)s"
+msgstr "路线操作已更新，当前操作数: %(p0)s"
+
+msgid "Route file does not exist: %(p0)s"
+msgstr "路线文件不存在: %(p0)s"
+
+msgid ""
+"Steering command: X=%(p0)s, Y=%(p1)s, current X ratio: %(p2)s, moving: "
+"%(p3)s, calibration axis: %(p4)s"
+msgstr "转向指令: X=%(p0)s, Y=%(p1)s, 当前X比例: %(p2)s, 移动中: %(p3)s, 校准轴: %(p4)s"
+
+msgid "Steering coefficient turn_dx=%(p0)s"
+msgstr "转向系数 turn_dx=%(p0)s"
+
+msgid ""
+"Reached max refresh limit (%(p0)s) - purchased Bangboo count: %(p1)s, "
+"refresh count: %(p2)s"
+msgstr "达到最大刷新次数限制(%(p0)s) - 购买邦布数量: %(p1)s, 刷新次数: %(p2)s"
+
+msgid "Failed to run app %(p0)s"
+msgstr "运行应用 {} 失败"
+
+msgid "Run record not initialized"
+msgstr "运行记录未初始化"
+
+msgid "Select room: %s"
+msgstr "选择房间: %s"
+
+msgid ""
+"Selection overview: required selected count=%(p0)s, selected count=%(p1)s, "
+"available count=%(p2)s"
+msgstr "选择概览 需选数量=%(p0)s 已选数量=%(p1)s 可选数量=%(p2)s"
+
+msgid "Select path %s"
+msgstr "选择路径 %s"
+
+msgid ""
+"Nest purchase completed - purchased Bangboo count: %(p0)s, refresh count: "
+"%(p1)s"
+msgstr "邦巢购买完成 - 购买邦布数量: %(p0)s, 刷新次数: %(p1)s"
+
+msgid "Config file read error, skip %s"
+msgstr "配置文件读取错误 跳过 %s"
+
+msgid "Team composition: %s"
+msgstr "配队: %s"
+
+msgid "Overlap ratio set: width %(p0)s%, height %(p1)s%"
+msgstr "重叠比例设置为: 宽度%(p0)s%, 高度%(p1)s%"
+
+msgid "Duplicate app setting app_id '%(p0)s', skip: %(p1)s"
+msgstr "重复的应用设置 app_id '%(p0)s'，跳过: %(p1)s"
+
+msgid "Re-identify new character"
+msgstr "重新识别新角色"
+
+msgid "Reset to commit %(p0)s failed"
+msgstr "重置到提交 %(p0)s 失败"
+
+msgid "Reset to remote commit succeeded: %(p0)s"
+msgstr "重置到远程提交成功: %(p0)s"
+
+msgid "Reset succeeded"
+msgstr "重置成功"
+
+msgid "Retry limit reached, preparing to exit challenge"
+msgstr "重试次数已达上限，准备退出挑战"
+
+msgid "All clearing cycles completed, total %(p0)s rounds"
+msgstr "锄大地全部循环已完成 共 %(p0)s 轮"
+
+msgid "Today's clearing completed %(p0)s/%(p1)s rounds, no need to run more"
+msgstr "锄大地当日已完成 %(p0)s/%(p1)s 轮，无需再跑"
+
+msgid "Stage %d"
+msgstr "阶段 %d"
+
+msgid "Feishu image upload failed %(p0)s"
+msgstr "飞书图片上传失败 %(p0)s"
+
+msgid "Feishu image upload failed status_code=%(p0)s"
+msgstr "飞书图片上传失败 status_code=%(p0)s"
+
+msgid "Feishu image upload failed, cannot get image_key %(p0)s"
+msgstr "飞书图片上传失败 无法获取image_key %(p0)s"
+
+msgid "Feishu image upload exception"
+msgstr "飞书图片上传异常"
+
+msgid "[Gear chase] Added opening gear to top priority: [%(p0)s]"
+msgstr "[Gear chase] Added opening gear to top priority: [%(p0)s]"
+
+msgid "Added co-op agent gear attribute to top priority: [%(p0)s]"
+msgstr "Added co-op agent gear attribute to top priority: [%(p0)s]"

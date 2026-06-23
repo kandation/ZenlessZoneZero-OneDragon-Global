@@ -8,6 +8,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 from .aliyun_web_tracking import AliyunWebTrackingClient
@@ -54,7 +55,7 @@ class TelemetryManager:
             log.debug("Telemetry initialized")
             return True
         except Exception as e:
-            log.debug(f"Telemetry init failed: {e}")
+            log.debug(*log_pt('Telemetry init failed: %(p0)s', e))
             return False
 
     def shutdown(self) -> None:
@@ -68,7 +69,7 @@ class TelemetryManager:
             })
             log.debug("Telemetry shutdown")
         except Exception as e:
-            log.debug(f"Telemetry shutdown failed: {e}")
+            log.debug(*log_pt('Telemetry shutdown failed: %(p0)s', e))
         finally:
             self._initialized = False
 

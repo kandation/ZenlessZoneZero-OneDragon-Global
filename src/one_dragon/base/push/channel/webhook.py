@@ -9,6 +9,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -140,7 +141,7 @@ class Webhook(PushChannel):
                             image_bytes.seek(0)
                             image_base64 = base64.b64encode(image_bytes.getvalue()).decode('utf-8')
                     except Exception as e:
-                        log.error(f"图片处理失败: {e}")
+                        log.error(*log_pt('Image processing failed: %(p0)s', e))
                         image_base64 = ""
 
                 processed_body = processed_body.replace("$image", image_base64)
@@ -178,10 +179,10 @@ class Webhook(PushChannel):
             return True, f"Webhook推送成功！状态码: {response.status_code}"
 
         except requests.RequestException as e:
-            log.error("网络请求异常", exc_info=True)
+            log.error(*log_nt('Network request error'), exc_info=True)
             return False, f"网络请求异常: {str(e)}"
         except Exception as e:
-            log.error("Webhook推送异常", exc_info=True)
+            log.error(*log_nt('Webhook push error'), exc_info=True)
             return False, f"Webhook推送异常: {str(e)}"
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:

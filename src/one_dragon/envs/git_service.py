@@ -23,6 +23,7 @@ from one_dragon.envs.env_config import EnvConfig, RepositoryTypeEnum
 from one_dragon.envs.project_config import ProjectConfig
 from one_dragon.utils import os_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 
@@ -103,12 +104,12 @@ class GitService:
                 return remote
 
             # URL，
-            log.info(f'更新远程仓库地址: {remote.url} -> {remote_url}')
+            log.info(*log_pt('Update remote repository URL: %(p0)s -> %(p1)s', remote.url, remote_url))
             repo.remotes.set_url(remote_name, remote_url)
             return repo.remotes[remote_name]
 
         # ，
-        log.info(f'创建远程仓库: {remote_name} -> {remote_url}')
+        log.info(*log_pt('Create remote repository: %(p0)s -> %(p1)s', remote_name, remote_url))
         repo.remotes.create(remote_name, remote_url)
         return repo.remotes[remote_name]
 
@@ -175,7 +176,7 @@ class GitService:
             except KeyError as e:
                 # ， depth=1
                 if 'object not found' in str(e) and depth == 0:
-                    log.warning(f'增量拉取失败({e})，使用 depth=1 重试')
+                    log.warning(*log_pt('Incremental pull failed (%(p0)s), retrying with depth=1', e))
                     remote.fetch(refspecs=refspecs, proxy=proxy, depth=1)
                 else:
                     raise
@@ -183,7 +184,7 @@ class GitService:
             log.info(gt(Lng.UI_K_21C89D70EE))
             return True
         except Exception:
-            log.error('获取远程代码失败', exc_info=True)
+            log.error(*log_nt('Failed to get remote code'), exc_info=True)
             return False
 
     def _reset_hard(self, target_id: str | Oid) -> bool:
@@ -212,7 +213,7 @@ class GitService:
             repo.reset(target_oid, ResetMode.HARD)
             return True
         except Exception:
-            log.error(f'重置到提交 {target_id} 失败', exc_info=True)
+            log.error(*log_pt('Reset to commit %(p0)s failed', target_id), exc_info=True)
             return False
 
     def _get_local_and_remote_oid(self) -> tuple[str | None, str | None, str]:
@@ -258,7 +259,7 @@ class GitService:
             repo = self._open_repo()
             is_clean = len(repo.status()) == 0
         except Exception:
-            log.error('检测当前代码是否有修改失败', exc_info=True)
+            log.error(*log_nt('Failed to detect if current code has changes'), exc_info=True)
             return False, gt(Lng.UI_K_82527044D4)
 
         if not is_clean and not self.env_config.force_update:
@@ -280,7 +281,7 @@ class GitService:
             head_target = repo.head.target
             return repo.walk(head_target, sort_mode)
         except Exception:
-            log.error('获取commit遍历器失败', exc_info=True)
+            log.error(*log_nt('Failed to get commit iterator'), exc_info=True)
             return None
 
     def _get_file_at_commit(self, commit_oid: Oid, file_path: str) -> bytes | None:
@@ -329,7 +330,7 @@ class GitService:
         try:
             local_manifest = local_manifest_path.read_bytes()
         except Exception:
-            log.warning('读取本地模块清单失败，跳过检查', exc_info=True)
+            log.warning(*log_nt('Failed to read local module manifest, skipping check'), exc_info=True)
             return True, ''
 
         # commit  project.yml
@@ -346,7 +347,7 @@ class GitService:
             return True, ''
 
         msg = gt(Lng.UI_K_E9BE1E5EE6)
-        log.warning(f'模块清单已变更，阻止代码更新。目标: {str(target_oid)[:7]}')
+        log.warning(*log_pt('Module list changed, blocking code update. Target: %(p0)s', str(target_oid)[:7]))
         return False, msg
 
     def _get_manifest_path_from_commit(self, commit_oid: Oid) -> str | None:
@@ -384,7 +385,7 @@ class GitService:
             remote_oid = repo.references[remote_ref].target
             return self._check_manifest_compatible(remote_oid)
         except Exception:
-            log.warning('检查模块清单时出错，跳过检查', exc_info=True)
+            log.warning(*log_nt('Error checking module list, skip check'), exc_info=True)
             return True, ''
 
     def _checkout_branch(self) -> bool:
@@ -396,7 +397,7 @@ class GitService:
         try:
             repo = self._open_repo()
         except Exception:
-            log.error('打开本地仓库失败', exc_info=True)
+            log.error(*log_nt('Failed to open local repository'), exc_info=True)
             return False
 
         remote_name = self.env_config.git_remote
@@ -412,22 +413,22 @@ class GitService:
                 try:
                     remote_commit = repo.get(repo.references[remote_ref].target)
                     repo.create_branch(branch_name, remote_commit)
-                    log.debug(f'从远程分支创建本地分支: {branch_name}')
+                    log.debug(*log_pt('Created local branch from remote branch: %(p0)s', branch_name))
                 except Exception:
-                    log.error(f'创建本地分支 {branch_name} 失败', exc_info=True)
+                    log.error(*log_pt('Create local branch %(p0)s failed', branch_name), exc_info=True)
                     return False
             else:
-                log.error(f'本地和远程都不存在分支 {branch_name}')
+                log.error(*log_pt('Branch %(p0)s does not exist locally or remotely', branch_name))
                 return False
 
         # See code.
         try:
             repo.checkout(local_ref, strategy=CheckoutStrategy.FORCE)
             repo.set_head(local_ref)
-            log.info(f'成功切换到分支 {branch_name}')
+            log.info(*log_pt('Successfully switched to branch %(p0)s', branch_name))
             return True
         except Exception:
-            log.error(f'切换到分支 {branch_name} 失败', exc_info=True)
+            log.error(*log_pt('Switch to branch %(p0)s failed', branch_name), exc_info=True)
             return False
 
     def _sync_with_remote(self, force: bool) -> tuple[bool, str]:
@@ -449,11 +450,11 @@ class GitService:
             if force:
                 if self._reset_hard(remote_oid):
                     msg = gt(Lng.UI_K_ED4A903AD9)
-                    log.debug(f'重置到远程提交成功: {str(remote_oid)[:7]}')
+                    log.debug(*log_pt('Reset to remote commit succeeded: %(p0)s', str(remote_oid)[:7]))
                     return True, msg
 
                 msg = gt(Lng.UI_K_C459208240)
-                log.error(f'{msg}: {str(remote_oid)[:7]}')
+                log.error(*log_pt('%(p0)s: %(p1)s', msg, str(remote_oid)[:7]))
                 return False, msg
 
             msg = gt(Lng.UI_K_8B86E9CC16)
@@ -462,7 +463,7 @@ class GitService:
 
         # See code.
         if local_oid == remote_oid:
-            log.info(f'本地代码已是最新: {str(local_oid)[:7]}')
+            log.info(*log_pt('Local code is up to date: %(p0)s', str(local_oid)[:7]))
             return True, gt(Lng.UI_K_6F79D31A94)  # See code.
         can_fast_forward = False
         with contextlib.suppress(Exception):
@@ -473,27 +474,27 @@ class GitService:
         if can_fast_forward:
             if self._reset_hard(remote_oid):
                 msg = gt(Lng.UI_K_ED4A903AD9)
-                log.debug(f'快进更新成功: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
+                log.debug(*log_pt('Fast forward update success: %(p0)s -> %(p1)s', str(local_oid)[:7], str(remote_oid)[:7]))
                 return True, msg
 
             msg = gt(Lng.UI_K_8FAD07CDA8)
-            log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
+            log.error(*log_pt('%(p0)s: %(p1)s -> %(p2)s', msg, str(local_oid)[:7], str(remote_oid)[:7]))
             return False, msg
 
         # See code.
         if force:
             if self._reset_hard(remote_oid):
                 msg = gt(Lng.UI_K_ED4A903AD9)
-                log.debug(f'强制更新成功: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
+                log.debug(*log_pt('Force update succeeded: %(p0)s -> %(p1)s', str(local_oid)[:7], str(remote_oid)[:7]))
                 return True, msg
 
             msg = gt(Lng.UI_K_850257C5FA)
-            log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
+            log.error(*log_pt('%(p0)s: %(p1)s -> %(p2)s', msg, str(local_oid)[:7], str(remote_oid)[:7]))
             return False, msg
 
         # See code.
         msg = gt(Lng.UI_K_29F279588C)
-        log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
+        log.error(*log_pt('%(p0)s: %(p1)s -> %(p2)s', msg, str(local_oid)[:7], str(remote_oid)[:7]))
         return False, msg
 
     def _clone_repository(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[bool, str]:
@@ -604,7 +605,7 @@ class GitService:
             head = repo.head
             return head.shorthand if head else None
         except Exception:
-            log.error('获取当前分支失败', exc_info=True)
+            log.error(*log_nt('Failed to get current branch'), exc_info=True)
             return None
 
     def get_head_commit_id(self, short: bool = False) -> str | None:
@@ -653,7 +654,7 @@ class GitService:
         Returns:
             GitLog列表
         """
-        log.info(f"{gt(Lng.UI_K_3EF92382B2)} 第{page_num + 1}页")
+        log.info(*log_pt('%(p0)s page %(p1)s', gt(Lng.UI_K_3EF92382B2), page_num + 1))
         walker = self._get_commit_walker()
         if not walker:
             return []
@@ -684,7 +685,7 @@ class GitService:
         try:
             self._ensure_remote()
         except Exception:
-            log.error('更新远程仓库地址失败', exc_info=True)
+            log.error(*log_nt('Failed to update remote repository URL'), exc_info=True)
 
     def reset_to_commit(self, commit_id: str) -> tuple[bool, str]:
         """
@@ -698,7 +699,7 @@ class GitService:
             obj = repo.revparse_single(commit_id)
             target_oid = obj.id
         except Exception:
-            log.error(f'解析提交ID失败: {commit_id}', exc_info=True)
+            log.error(*log_pt('Failed to parse submission ID: %(p0)s', commit_id), exc_info=True)
             return False, gt(Lng.UI_K_4CEBC856A0)
 
         compatible, msg = self._check_manifest_compatible(target_oid)
@@ -730,7 +731,7 @@ class GitService:
             remote = self._ensure_remote()
             heads = remote.list_heads(proxy=self._get_proxy_address())
         except Exception:
-            log.error('获取最新标签失败', exc_info=True)
+            log.error(*log_nt('Failed to get latest tag'), exc_info=True)
             return '', ''
 
         # Version

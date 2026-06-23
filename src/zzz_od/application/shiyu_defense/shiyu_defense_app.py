@@ -6,6 +6,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_notify import NotifyTiming, node_notify
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.shiyu_defense import (
     shiyu_defense_const,
@@ -114,7 +115,7 @@ class ShiyuDefenseApp(ZApplication):
         # See code.
         result = self.round_by_find_area(self.last_screenshot, '式舆防卫战', '下一步')
         if result.is_success:
-            log.info('当前节点 %d', self.current_node_idx)
+            log.info(*log_nt('Current node %(p0)d', p0=self.current_node_idx))
             return self.round_success(result.status, wait=1)
 
         # See code.
@@ -135,7 +136,7 @@ class ShiyuDefenseApp(ZApplication):
         # ，（5/5）
         result3 = self.round_by_find_area(self.last_screenshot, '式舆防卫战', '剧变节点5/5')
         if result3.is_success:
-            log.info('检测到式舆防卫战已完成')
+            log.info(*log_nt('Detected that the defense battle is completed'))
             return self.round_success(ShiyuDefenseApp.STATUS_ALL_FINISHED)
 
         area = self.ctx.screen_loader.get_area('式舆防卫战', '节点区域')
@@ -156,10 +157,7 @@ class ShiyuDefenseApp(ZApplication):
             )
             for idx, team in enumerate(self.room_teams):
                 predefined_team = self.ctx.team_config.get_team_by_idx(team.team_idx)
-                log.info('%s 弱点:%s 抗性:%s 配队:%s',
-                         ROOM_NAMES[idx], [i.value for i in team.phase_weakness],
-                         [i.value for i in team.phase_resistance],
-                         predefined_team.name if predefined_team else '无')
+                log.info(*log_nt('%(p0)s Weakness:%(p1)s Resistance:%(p2)s Team:%(p3)s', p0=ROOM_NAMES[idx], p1=[i.value for i in team.phase_weakness], p2=[i.value for i in team.phase_resistance], p3=predefined_team.name if predefined_team else '无'))
 
             if len(self.room_teams) < self.multi_room_config.room_count:
                 return self.round_retry('配队计算失败 请检查配置', wait=1)
@@ -173,11 +171,11 @@ class ShiyuDefenseApp(ZApplication):
 
         for idx, team in enumerate(self.phase_team_list):
             predefined_team = self.ctx.team_config.get_team_by_idx(team.team_idx)
-            log.info('阶段 %d', idx)
-            log.info('弱点: %s', [i.value for i in team.phase_weakness])
-            log.info('抗性: %s', [i.value for i in team.phase_resistance])
-            log.info('配队: %s', predefined_team.name)
-            log.info('自动战斗: %s', predefined_team.auto_battle)
+            log.info(*log_nt('Stage %(p0)d', p0=idx))
+            log.info(*log_nt('Weakness: %(p0)s', p0=[i.value for i in team.phase_weakness]))
+            log.info(*log_nt('Resistance: %(p0)s', p0=[i.value for i in team.phase_resistance]))
+            log.info(*log_nt('Team composition: %(p0)s', p0=predefined_team.name))
+            log.info(*log_nt('Auto combat: %(p0)s', p0=predefined_team.auto_battle))
 
         if len(self.phase_team_list) < 2:
             return self.round_retry('当前配置计算配队未足够多阶段 请检查配置', wait=1)
@@ -198,7 +196,7 @@ class ShiyuDefenseApp(ZApplication):
     @node_from(from_name=Lng.OP_K_9309434BBE, status=STATUS_ROOM_COMPLETE)
     @operation_node(Lng.OP_K_B8190FCA0D)
     def multi_room_select(self) -> OperationRoundResult:
-        log.info('选择房间: %s', ROOM_NAMES[self.current_room_idx])
+        log.info(*log_nt('Select room: %(p0)s', p0=ROOM_NAMES[self.current_room_idx]))
         return self.round_by_click_area(self.multi_room_config.screen_template, ROOM_NAMES[self.current_room_idx], success_wait=1)
 
     @node_from(from_name=Lng.OP_K_B8190FCA0D)
@@ -359,7 +357,7 @@ class ShiyuDefenseApp(ZApplication):
     @node_from(from_name=Lng.OP_K_D708601CD9)
     @operation_node(Lng.OP_K_8F9C88A3F5)
     def back_after_all(self) -> OperationRoundResult:
-        log.info('新一期刷新后 可到「式舆防卫战」重置运行记录')
+        log.info(*log_nt("After new refresh, go to 'Shiyu Defense' to reset run records"))
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 

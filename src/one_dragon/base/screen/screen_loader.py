@@ -5,6 +5,7 @@ import yaml
 from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.base.screen.screen_info import ScreenInfo
 from one_dragon.utils import os_utils, yaml_utils
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 
 
@@ -102,18 +103,18 @@ class ScreenContext:
                 if file_path.name == '_od_merged.yml':
                     continue
                 with file_path.open(encoding='utf-8') as file:
-                    log.debug(f"加载yaml: {file_path}")
+                    log.debug(*log_pt('Load yaml: %(p0)s', file_path))
                     data = yaml_utils.safe_load(file)
                 if not isinstance(data, dict):
-                    log.warning(f"画面配置格式错误，已跳过: {file_path}")
+                    log.warning(*log_pt('Image config format error, skipped: %(p0)s', file_path))
                     continue
 
                 screen_info = ScreenInfo(data)
                 if screen_info.screen_name in self.screen_info_map:
-                    log.warning(f"画面名称冲突，已跳过: {screen_info.screen_name}")
+                    log.warning(*log_pt('Image name conflict, skipped: %(p0)s', screen_info.screen_name))
                     continue
                 if screen_info.screen_id in self._id_2_screen:
-                    log.warning(f"画面ID冲突，已跳过: {screen_info.screen_id}")
+                    log.warning(*log_pt('Image ID conflict, skipped: %(p0)s', screen_info.screen_id))
                     continue
 
                 self.screen_info_list.append(screen_info)
@@ -127,25 +128,25 @@ class ScreenContext:
             file_path = self.merge_yml_file_path
             if file_path.exists():
                 with file_path.open(encoding='utf-8') as file:
-                    log.debug(f"加载yaml: {file_path}")
+                    log.debug(*log_pt('Load yaml: %(p0)s', file_path))
                     yaml_data = yaml_utils.safe_load(file)
             else:
-                log.info(f"合并画面配置文件不存在，按空配置加载: {file_path}")
+                log.info(*log_pt('Merge screen config file not found, loading empty config: %(p0)s', file_path))
                 yaml_data = []
             if not isinstance(yaml_data, list):
                 if yaml_data is not None:
-                    log.warning(f"合并画面配置格式错误，已忽略: {file_path}")
+                    log.warning(*log_pt('Merge screen config format error, ignored: %(p0)s', file_path))
                 yaml_data = []
             for data in yaml_data:
                 if not isinstance(data, dict):
-                    log.warning(f"合并画面配置中存在非字典条目，已跳过: {file_path}")
+                    log.warning(*log_pt('Non-dict entry in merged screen config, skipped: %(p0)s', file_path))
                     continue
                 screen_info = ScreenInfo(data)
                 if screen_info.screen_name in self.screen_info_map:
-                    log.warning(f"画面名称冲突，已跳过: {screen_info.screen_name}")
+                    log.warning(*log_pt('Image name conflict, skipped: %(p0)s', screen_info.screen_name))
                     continue
                 if screen_info.screen_id in self._id_2_screen:
-                    log.warning(f"画面ID冲突，已跳过: {screen_info.screen_id}")
+                    log.warning(*log_pt('Image ID conflict, skipped: %(p0)s', screen_info.screen_id))
                     continue
 
                 self.screen_info_list.append(screen_info)
@@ -180,10 +181,10 @@ class ScreenContext:
             if file_path.suffix != '.yml':
                 continue
             with file_path.open(encoding='utf-8') as file:
-                log.debug(f"加载插件画面: {file_path}")
+                log.debug(*log_pt('Load plugin screen: %(p0)s', file_path))
                 data = yaml_utils.safe_load(file)
             if not isinstance(data, dict):
-                log.warning(f"插件画面配置格式错误，已跳过: {file_path}")
+                log.warning(*log_pt('Plugin screen config format error, skipped: %(p0)s', file_path))
                 continue
 
             if default_app_id and not data.get('app_id'):
@@ -191,10 +192,10 @@ class ScreenContext:
 
             screen_info = ScreenInfo(data)
             if screen_info.screen_name in self.screen_info_map:
-                log.warning(f"插件画面名称冲突，已跳过: {screen_info.screen_name}")
+                log.warning(*log_pt('Plugin screen name conflict, skipped: %(p0)s', screen_info.screen_name))
                 continue
             if screen_info.screen_id in self._id_2_screen:
-                log.warning(f"插件画面ID冲突，已跳过: {screen_info.screen_id}")
+                log.warning(*log_pt('Plugin screen ID conflict, skipped: %(p0)s', screen_info.screen_id))
                 continue
 
             self.screen_info_list.append(screen_info)
@@ -361,11 +362,11 @@ class ScreenContext:
                     continue
                 from_screen_route = self.screen_route_map[screen_info.screen_name]
                 if from_screen_route is None:
-                    log.error('画面路径没有初始化 %s', screen_info.screen_name)
+                    log.error(*log_nt('Image path not initialized %(p0)s', p0=screen_info.screen_name))
                     continue
                 for goto_screen_name in area.goto_list:
                     if goto_screen_name not in from_screen_route:
-                        log.error('画面路径 %s -> %s 无法找到目标画面', screen_info.screen_name, goto_screen_name)
+                        log.error(*log_nt('Image path %(p0)s -> %(p1)s cannot find target image', p0=screen_info.screen_name, p1=goto_screen_name))
                         continue
                     from_screen_route[goto_screen_name].node_list.append(
                         ScreenRouteNode(

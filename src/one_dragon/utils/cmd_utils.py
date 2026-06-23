@@ -4,6 +4,7 @@ from typing import List, Optional, Callable
 import threading
 
 from one_dragon.utils import os_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -73,7 +74,7 @@ def run_command(commands: List[str], cwd: Optional[str] = None,
         else:
             return None
     except Exception:
-        log.error("执行命令失败", exc_info=True)
+        log.error(*log_nt('Command execution failed'), exc_info=True)
         return None
 
 

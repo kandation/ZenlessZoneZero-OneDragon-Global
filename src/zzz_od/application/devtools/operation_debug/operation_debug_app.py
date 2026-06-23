@@ -6,6 +6,7 @@ from one_dragon.base.operation.application import application_const
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.devtools.operation_debug import operation_debug_const
 from zzz_od.application.devtools.operation_debug.operation_debug_config import (
@@ -112,7 +113,7 @@ class OperationDebugApp(ZApplication):
             self.op_idx = 0
             return self.round_success()
         except Exception:
-            log.error('指令模板加载失败', exc_info=True)
+            log.error(*log_nt('Command template load failed'), exc_info=True)
             return self.round_fail()
 
     @node_from(from_name=Lng.OP_K_BD887C0B09)

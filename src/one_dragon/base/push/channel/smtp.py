@@ -11,6 +11,7 @@ from cv2.typing import MatLike
 from one_dragon.base.operation.notify_pool import NotifyPoolItem
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -173,14 +174,14 @@ class Smtp(PushChannel):
                 return True, "SMTP邮件推送成功"
 
             except Exception as e:
-                log.error('SMTP邮件推送异常', exc_info=True)
+                log.error(*log_nt('SMTP email push error'), exc_info=True)
                 return False, f"SMTP邮件推送异常: {str(e)}"
 
             finally:
                 smtp_server.close()
 
         except Exception as e:
-            log.error('SMTP邮件推送异常', exc_info=True)
+            log.error(*log_nt('SMTP email push error'), exc_info=True)
             return False, f"SMTP邮件推送异常: {str(e)}"
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:
@@ -311,11 +312,11 @@ class Smtp(PushChannel):
                 smtp_server.sendmail(email_addr, email_addr, message.as_bytes())
                 return True, 'SMTP邮件合并推送成功'
             except Exception as e:
-                log.error('SMTP邮件合并推送异常', exc_info=True)
+                log.error(*log_nt('SMTP email merge push error'), exc_info=True)
                 return False, f'SMTP邮件合并推送异常: {str(e)}'
             finally:
                 smtp_server.close()
 
         except Exception as e:
-            log.error('SMTP邮件合并推送异常', exc_info=True)
+            log.error(*log_nt('SMTP email merge push error'), exc_info=True)
             return False, f'SMTP邮件合并推送异常: {str(e)}'

@@ -1958,3 +1958,1888 @@ msgstr "飞书图片上传异常"
 
 msgid "首次运行，正在同步代码仓库..."
 msgstr "首次运行，正在同步代码仓库..."
+
+msgid "Refreshing application registration..."
+msgstr "Refreshing application registration..."
+
+msgid "Application registration refresh complete"
+msgstr "Application registration refresh complete"
+
+msgid "Loading instance config %(instance)d"
+msgstr "Loading instance config %(instance)d"
+
+msgid "%(p0)s %(p1)s"
+msgstr "%(p0)s %(p1)s"
+
+msgid "%(p0)s: %(p1)s"
+msgstr "%(p0)s: %(p1)s"
+
+msgid "%(p0)s: %(p1)s -> %(p2)s"
+msgstr "%(p0)s: %(p1)s -> %(p2)s"
+
+msgid "Aliyun WebTracking returned %(p0)s: %(p1)s"
+msgstr "Aliyun WebTracking returned %(p0)s: %(p1)s"
+
+msgid "Check runner failed: %(p0)s"
+msgstr "Check runner failed: %(p0)s"
+
+msgid "Failed to send event to Aliyun WebTracking: %(p0)s"
+msgstr "Failed to send event to Aliyun WebTracking: %(p0)s"
+
+msgid "Telemetry init failed: %(p0)s"
+msgstr "Telemetry init failed: %(p0)s"
+
+msgid "Telemetry shutdown failed: %(p0)s"
+msgstr "Telemetry shutdown failed: %(p0)s"
+
+msgid ""
+"Overlap found: Equipment[%(p0)s] (%(p1)s,%(p2)s,%(p3)s,%(p4)s) matches "
+"Level[%(p5)s] (%(p6)s,%(p7)s,%(p8)s,%(p9)s) !!!"
+msgstr ""
+"Overlap found: Equipment[%(p0)s] (%(p1)s,%(p2)s,%(p3)s,%(p4)s) matches "
+"Level[%(p5)s] (%(p6)s,%(p7)s,%(p8)s,%(p9)s) !!!"
+
+msgid "%(p0)s exchange quantity %(p1)s"
+msgstr "%(p0)s exchange quantity %(p1)s"
+
+msgid "%(p0)s page %(p1)s"
+msgstr "%(p0)s page %(p1)s"
+
+msgid "%(p0)s file: %(p1)s -> %(p2)s"
+msgstr "%(p0)s file: %(p1)s -> %(p2)s"
+
+msgid "%(p0)s file failed %(p1)s: %(p2)s"
+msgstr "%(p0)s file failed %(p1)s: %(p2)s"
+
+msgid "%(p0)s directory: %(p1)s -> %(p2)s"
+msgstr "%(p0)s directory: %(p1)s -> %(p2)s"
+
+msgid "%(p0)s directory failed %(p1)s: %(p2)s"
+msgstr "%(p0)s directory failed %(p1)s: %(p2)s"
+
+msgid "%s matches badge %s"
+msgstr "%s matches badge %s"
+
+msgid "%s Weakness:%s Resistance:%s Team:%s"
+msgstr "%s Weakness:%s Resistance:%s Team:%s"
+
+msgid "%s execution error"
+msgstr "%s execution error"
+
+msgid "%s execution error, related screenshot saved to %s"
+msgstr "%s execution error, related screenshot saved to %s"
+
+msgid "%s execution failed, returned status %s"
+msgstr "%s execution failed, returned status %s"
+
+msgid "%s execution succeeded, returned status %s"
+msgstr "%s execution succeeded, returned status %s"
+
+msgid "%s execution result error %s"
+msgstr "%s execution result error %s"
+
+msgid "%s node %s returned status %s"
+msgstr "%s node %s returned status %s"
+
+msgid "Chronocat QQ private message: %(p0)s push failed"
+msgstr "Chronocat QQ private message: %(p0)s push failed"
+
+msgid "Chronocat QQ private message: %(p0)s push succeeded"
+msgstr "Chronocat QQ private message: %(p0)s push succeeded"
+
+msgid "Chronocat QQ group message: %(p0)s push failed"
+msgstr "Chronocat QQ group message: %(p0)s push failed"
+
+msgid "Chronocat QQ group message: %(p0)s push succeeded"
+msgstr "Chronocat QQ group message: %(p0)s push succeeded"
+
+msgid "Chronocat push exception"
+msgstr "Chronocat push exception"
+
+msgid "Discord push exception"
+msgstr "Discord push exception"
+
+msgid "Gotify does not support image push yet, only sending text message"
+msgstr "Gotify does not support image push yet, only sending text message"
+
+msgid "JSON cache saved: %(p0)s"
+msgstr "JSON cache saved: %(p0)s"
+
+msgid "OCR inference error"
+msgstr "OCR inference error"
+
+msgid "OCR model loading error"
+msgstr "OCR model loading error"
+
+msgid "OCR model recognition confidence below threshold"
+msgstr "OCR model recognition confidence below threshold"
+
+msgid "OCR result %s took %.2f seconds"
+msgstr "OCR result %s took %.2f seconds"
+
+msgid "OCR result [] took %.2f seconds"
+msgstr "OCR result [] took %.2f seconds"
+
+msgid "OCR cache cleared"
+msgstr "OCR cache cleared"
+
+msgid "OCR recognized teleport point name: %(p0)s"
+msgstr "OCR recognized teleport point name: %(p0)s"
+
+msgid "OCR input image is None"
+msgstr "OCR input image is None"
+
+msgid "OneBot %(p0)s succeeded!"
+msgstr "OneBot %(p0)s succeeded!"
+
+msgid "OneBot private chat push succeeded!"
+msgstr "OneBot private chat push succeeded!"
+
+msgid "OneBot group chat push succeeded!"
+msgstr "OneBot group chat push succeeded!"
+
+msgid "Overlay enabled, will show when game window is available"
+msgstr "Overlay enabled, will show when game window is available"
+
+msgid "Overlay disabled: system version below Windows 10 2004 (build 19041)"
+msgstr "Overlay disabled: system version below Windows 10 2004 (build 19041)"
+
+msgid "PushDeer push error"
+msgstr "PushDeer push error"
+
+msgid "PushMe push error"
+msgstr "PushMe push error"
+
+msgid "Qmsg push error"
+msgstr "Qmsg push error"
+
+msgid "ReleaseDC failed"
+msgstr "ReleaseDC failed"
+
+msgid "SMTP email merge push error"
+msgstr "SMTP email merge push error"
+
+msgid "SMTP email push error"
+msgstr "SMTP email push error"
+
+msgid "Synology Chat push error"
+msgstr "Synology Chat push error"
+
+msgid "Webhook push error"
+msgstr "Webhook push error"
+
+msgid "[%(p0)s] Current escape direction %(p1)s"
+msgstr "[%(p0)s] Current escape direction %(p1)s"
+
+msgid "[%(p0)s] Escape attempt %(p1)s/6, direction %(p2)s"
+msgstr "[%(p0)s] Escape attempt %(p1)s/6, direction %(p2)s"
+
+msgid "[with-pos] Stuck again, skip current route"
+msgstr "[with-pos] Stuck again, skip current route"
+
+msgid "[with-pos] Stuck, restart current route"
+msgstr "[with-pos] Stuck, restart current route"
+
+msgid "[Position] Updated to click position"
+msgstr "[Position] Updated to click position"
+
+msgid "[Merge to big map] Done"
+msgstr "[Merge to big map] Done"
+
+msgid "[Merge to big map] Start"
+msgstr "[Merge to big map] Start"
+
+msgid "[Undo] Restore previous big map, can only restore once"
+msgstr "[Undo] Restore previous big map, can only restore once"
+
+msgid "[Icon] Selected icon %(p0)s position (%(p1)s, %(p2)s)"
+msgstr "[Icon] Selected icon %(p0)s position (%(p1)s, %(p2)s)"
+
+msgid ""
+"[Minimap] Dynamic matching minimap coordinates: (%(p0)s, %(p1)s) - (%(p2)s, "
+"%(p3)s)"
+msgstr ""
+"[Minimap] Dynamic matching minimap coordinates: (%(p0)s, %(p1)s) - (%(p2)s, "
+"%(p3)s)"
+
+msgid "[Screenshot] Done"
+msgstr "[Screenshot] Done"
+
+msgid "[Screenshot] Start"
+msgstr "[Screenshot] Start"
+
+msgid "[Screenshot] Calculate minimap roads Done"
+msgstr "[Screenshot] Calculate minimap roads Done"
+
+msgid "[Screenshot] Calculate minimap roads Start"
+msgstr "[Screenshot] Calculate minimap roads Start"
+
+msgid "[Screenshot] Please select area to load map first"
+msgstr "[Screenshot] Please select area to load map first"
+
+msgid ""
+"[Add move] Coordinates: (%(p0)s, %(p1)s), current route operations: %(p2)s"
+msgstr ""
+"[Add move] Coordinates: (%(p0)s, %(p1)s), current route operations: %(p2)s"
+
+msgid "[Calc Coord] Done Current coord: %(p0)s"
+msgstr "[Calc Coord] Done Current coord: %(p0)s"
+
+msgid "[Calc Coord] Start"
+msgstr "[Calc Coord] Start"
+
+msgid "[Calc Coord] Current coord: %(p0)s"
+msgstr "[Calc Coord] Current coord: %(p0)s"
+
+msgid "[Calc Coord] No map currently, skip"
+msgstr "[Calc Coord] No map currently, skip"
+
+msgid "[Calc Coord] Current coord calculation failed"
+msgstr "[Calc Coord] Current coord calculation failed"
+
+msgid "[Calc Coord] No previous coord, please click to select one"
+msgstr "[Calc Coord] No previous coord, please click to select one"
+
+msgid "[Overlap] Change overlap display mode"
+msgstr "[Overlap] Change overlap display mode"
+
+msgid "Banner image cached: %(p0)s"
+msgstr "Banner image cached: %(p0)s"
+
+msgid "Gotify push succeeded!"
+msgstr "Gotify push succeeded!"
+
+msgid "iGot push exception"
+msgstr "iGot push exception"
+
+msgid "win.restore failed, trying ShowWindow fallback"
+msgstr "win.restore failed, trying ShowWindow fallback"
+
+msgid ""
+"[Decision Check] Chase mode: %(p0)s, current challenge config: %(p1)s, "
+"preset survey strategy: %(p2)s"
+msgstr ""
+"[Decision Check] Chase mode: %(p0)s, current challenge config: %(p1)s, "
+"preset survey strategy: %(p2)s"
+
+msgid "[Weapon Chase] Current selectable unobtained weapons: %(p0)s"
+msgstr "[Weapon Chase] Current selectable unobtained weapons: %(p0)s"
+
+msgid "[Weapon Chase] All weapons obtained, fall back to priority"
+msgstr "[Weapon Chase] All weapons obtained, fall back to priority"
+
+msgid ""
+"[Chase Mode-Fallback] Click target coord: %(p0)s (relative: (%(p1)s, "
+"%(p2)s), offset: %(p3)s)"
+msgstr ""
+"[Chase Mode-Fallback] Click target coord: %(p0)s (relative: (%(p1)s, "
+"%(p2)s), offset: %(p3)s)"
+
+msgid "[Chase Mode] Starting CV pipeline analysis..."
+msgstr "[Chase Mode] Starting CV pipeline analysis..."
+
+msgid "[Chase Mode] Starting level-less circle pipeline analysis..."
+msgstr "[Chase Mode] Starting level-less circle pipeline analysis..."
+
+msgid "[Chase Mode] No selectable target on screen, performing swipe..."
+msgstr "[Chase Mode] No selectable target on screen, performing swipe..."
+
+msgid ""
+"[Chase Mode] Found %(p0)s strategy frames, %(p1)s level numbers. Starting "
+"matching..."
+msgstr ""
+"[Chase Mode] Found %(p0)s strategy frames, %(p1)s level numbers. Starting "
+"matching..."
+
+msgid "[Chase Mode] Found a non-max level/level-less target, ready to click."
+msgstr "[Chase Mode] Found a non-max level/level-less target, ready to click."
+
+msgid ""
+"[Chase Mode] Found level-less strategy, click coord: %(p0)s (relative: "
+"(%(p1)s, %(p2)s), offset: %(p3)s)"
+msgstr ""
+"[Chase Mode] Found level-less strategy, click coord: %(p0)s (relative: "
+"(%(p1)s, %(p2)s), offset: %(p3)s)"
+
+msgid "[Chase Mode] No strategy frames found, performing swipe..."
+msgstr "[Chase Mode] No strategy frames found, performing swipe..."
+
+msgid "[Chase Mode] No level-less strategy found, using original logic..."
+msgstr "[Chase Mode] No level-less strategy found, using original logic..."
+
+msgid ""
+"[Chase Mode] Click target coord: %(p0)s (relative: (%(p1)s, %(p2)s), offset:"
+" %(p3)s)"
+msgstr ""
+"[Chase Mode] Click target coord: %(p0)s (relative: (%(p1)s, %(p2)s), offset:"
+" %(p3)s)"
+
+msgid "[Chase Mode] Contour area is zero, skip level-less strategy detection"
+msgstr "[Chase Mode] Contour area is zero, skip level-less strategy detection"
+
+msgid "One-click install start"
+msgstr "One-click install start"
+
+msgid "One-click install next"
+msgstr "One-click install next"
+
+msgid "Distance unchanged since last move, trying to escape"
+msgstr "Distance unchanged since last move, trying to escape"
+
+msgid "Distance unchanged since last escape, change escape direction"
+msgstr "Distance unchanged since last escape, change escape direction"
+
+msgid "Next instance %s"
+msgstr "Next instance %s"
+
+msgid "Failed to download OCR model"
+msgstr "Failed to download OCR model"
+
+msgid "Failed to download model (download failure)"
+msgstr "Failed to download model (download failure)"
+
+msgid "Download completed %s"
+msgstr "Download completed %s"
+
+msgid "Failed to download related file: %(p0)s"
+msgstr "Failed to download related file: %(p0)s"
+
+msgid "Temporary image saved %s"
+msgstr "Temporary image saved %s"
+
+msgid "Post-interaction processing, last interaction target: %s %s"
+msgstr "Post-interaction processing, last interaction target: %s %s"
+
+msgid "Failed to build screenshot from bitmap"
+msgstr "Failed to build screenshot from bitmap"
+
+msgid "Loaded banner image from cache: %(p0)s"
+msgstr "Loaded banner image from cache: %(p0)s"
+
+msgid "Failed to load image from cache: %(p0)s"
+msgstr "Failed to load image from cache: %(p0)s"
+
+msgid "Created local branch from remote branch: %(p0)s"
+msgstr "Created local branch from remote branch: %(p0)s"
+
+msgid "Agent matching failed: %(p0)s"
+msgstr "Agent matching failed: %(p0)s"
+
+msgid "WeCom (Work WeChat) app Access Token obtained successfully"
+msgstr "WeCom (Work WeChat) app Access Token obtained successfully"
+
+msgid ""
+"WeCom app temporary image material uploaded successfully, media_id: %(p0)s"
+msgstr ""
+"WeCom app temporary image material uploaded successfully, media_id: %(p0)s"
+
+msgid "WeCom app temporary image material upload request exception"
+msgstr "WeCom app temporary image material upload request exception"
+
+msgid ""
+"WeCom app news message sending failed: %(p0)s, trying to send plain text "
+"message."
+msgstr ""
+"WeCom app news message sending failed: %(p0)s, trying to send plain text "
+"message."
+
+msgid ""
+"WeCom app both news and text messages failed: %(p0)s; text fallback failed: "
+"%(p1)s"
+msgstr ""
+"WeCom app both news and text messages failed: %(p0)s; text fallback failed: "
+"%(p1)s"
+
+msgid "WeCom app news message failed, fell back to text message successfully"
+msgstr "WeCom app news message failed, fell back to text message successfully"
+
+msgid "WeCom app image uploaded successfully, permanent URL obtained: %(p0)s"
+msgstr "WeCom app image uploaded successfully, permanent URL obtained: %(p0)s"
+
+msgid ""
+"WeCom app image upload failed to get temporary media_id, cannot use as cover"
+" image. Error: %(p0)s"
+msgstr ""
+"WeCom app image upload failed to get temporary media_id, cannot use as cover"
+" image. Error: %(p0)s"
+
+msgid ""
+"WeCom app image upload failed to get permanent URL, cannot insert image in "
+"message body. Error: %(p0)s"
+msgstr ""
+"WeCom app image upload failed to get permanent URL, cannot insert image in "
+"message body. Error: %(p0)s"
+
+msgid "WeCom app image upload request exception"
+msgstr "WeCom app image upload request exception"
+
+msgid "WeCom app push failed: %(p0)s"
+msgstr "WeCom app push failed: %(p0)s"
+
+msgid "WeCom app validation failed: %(p0)s"
+msgstr "WeCom app validation failed: %(p0)s"
+
+msgid "WeCom app message send request exception"
+msgstr "WeCom app message send request exception"
+
+msgid "WeCom robot image push successful!"
+msgstr "WeCom robot image push successful!"
+
+msgid "WeCom robot text push successful!"
+msgstr "WeCom robot text push successful!"
+
+msgid "Priority [One-step]"
+msgstr "Priority [One-step]"
+
+msgid "Priority [Fallback]"
+msgstr "Priority [Fallback]"
+
+msgid "Priority [Direction]"
+msgstr "Priority [Direction]"
+
+msgid "Priority [Blank passed]"
+msgstr "Priority [Blank passed]"
+
+msgid "Priority [Destination]"
+msgstr "Priority [Destination]"
+
+msgid "Priority [Waypoint]"
+msgstr "Priority [Waypoint]"
+
+msgid "Priority [Random Step]"
+msgstr "Priority [Random Step]"
+
+msgid "Priority [Random Adjacent]"
+msgstr "Priority [Random Adjacent]"
+
+msgid "Priority enqueue order index=%(p0)s"
+msgstr "Priority enqueue order index=%(p0)s"
+
+msgid "Priority group ignore=%(p0)s primary=%(p1)s secondary=%(p2)s"
+msgstr "Priority group ignore=%(p0)s primary=%(p1)s secondary=%(p2)s"
+
+msgid "Priority rule first=%(p0)s"
+msgstr "Priority rule first=%(p0)s"
+
+msgid "Priority rule second=%(p0)s"
+msgstr "Priority rule second=%(p0)s"
+
+msgid "Priority input candidates (before dedup) count=%(p0)s: %(p1)s"
+msgstr "Priority input candidates (before dedup) count=%(p0)s: %(p1)s"
+
+msgid "Priority input candidates (after dedup) count=%(p0)s: %(p1)s"
+msgstr "Priority input candidates (after dedup) count=%(p0)s: %(p1)s"
+
+msgid "Used illegal state %(p0)s"
+msgstr "Used illegal state %(p0)s"
+
+msgid "Save Overlay %(p0)s style failed"
+msgstr "Save Overlay %(p0)s style failed"
+
+msgid "Save Overlay %(p0)s window mode failed"
+msgstr "Save Overlay %(p0)s window mode failed"
+
+msgid "Save Overlay edit mode failed"
+msgstr "Save Overlay edit mode failed"
+
+msgid "Save Overlay panel position failed"
+msgstr "Save Overlay panel position failed"
+
+msgid "Save JSON cache failed: %(p0)s"
+msgstr "Save JSON cache failed: %(p0)s"
+
+msgid "Save OCR error debug image failed"
+msgstr "Save OCR error debug image failed"
+
+msgid "Save banner image to cache failed: %(p0)s"
+msgstr "Save banner image to cache failed: %(p0)s"
+
+msgid "Save area map succeeded: %(p0)s"
+msgstr "Save area map succeeded: %(p0)s"
+
+msgid "Save related files failed: %(p0)s"
+msgstr "Save related files failed: %(p0)s"
+
+msgid "Save route list failed: %(p0)s"
+msgstr "Save route list failed: %(p0)s"
+
+msgid "Save route list succeeded: %(p0)s"
+msgstr "Save route list succeeded: %(p0)s"
+
+msgid "Save route list succeeded: %(p0)s (%(p1)s)"
+msgstr "Save route list succeeded: %(p0)s (%(p1)s)"
+
+msgid "Save route failed: %(p0)s"
+msgstr "Save route failed: %(p0)s"
+
+msgid "Save route succeeded: %(p0)s - %(p1)s (%(p2)s)"
+msgstr "Save route succeeded: %(p0)s - %(p1)s (%(p2)s)"
+
+msgid "Keep %(p0)s, remove %(p1)s"
+msgstr "Keep %(p0)s, remove %(p1)s"
+
+msgid "Modify registry failed: %s"
+msgstr "Modify registry failed: %s"
+
+msgid "Candidate enqueue %(p0)s reason=%(p1)s"
+msgstr "Candidate enqueue %(p0)s reason=%(p1)s"
+
+msgid "Stop recognizing new characters"
+msgstr "Stop recognizing new characters"
+
+msgid "Stop running"
+msgstr "Stop running"
+
+msgid ""
+"Fallback click collection success, reached target count after can_choose "
+"ends"
+msgstr ""
+"Fallback click collection success, reached target count after can_choose "
+"ends"
+
+msgid ""
+"Fallback click collection success, first round hit same school weapon, "
+"%(p0)s/%(p1)s"
+msgstr ""
+"Fallback click collection success, first round hit same school weapon, "
+"%(p0)s/%(p1)s"
+
+msgid ""
+"Fallback click collection success, second round hit selected, %(p0)s/%(p1)s"
+msgstr ""
+"Fallback click collection success, second round hit selected, %(p0)s/%(p1)s"
+
+msgid ""
+"Fallback click collection success, detected selected after second round ends"
+msgstr ""
+"Fallback click collection success, detected selected after second round ends"
+
+msgid "Fallback click collection success, reached target count via can_choose"
+msgstr ""
+"Fallback click collection success, reached target count via can_choose"
+
+msgid ""
+"Fallback click collection end, can_choose candidates exhausted without "
+"reaching target count"
+msgstr ""
+"Fallback click collection end, can_choose candidates exhausted without "
+"reaching target count"
+
+msgid "Close game failed"
+msgstr "Close game failed"
+
+msgid "Close game succeeded"
+msgstr "Close game succeeded"
+
+msgid "Switch to branch %(p0)s failed"
+msgstr "Switch to branch %(p0)s failed"
+
+msgid "Switch to game window failed"
+msgstr "Switch to game window failed"
+
+msgid "Create OCR ONNX Runtime session completed providers=%s"
+msgstr "Create OCR ONNX Runtime session completed providers=%s"
+
+msgid "Create ONNX Runtime session completed providers=%s"
+msgstr "Create ONNX Runtime session completed providers=%s"
+
+msgid "Create bitmap resource failed: %s"
+msgstr "Create bitmap resource failed: %s"
+
+msgid "Create local branch %(p0)s failed"
+msgstr "Create local branch %(p0)s failed"
+
+msgid "Create cache directory failed: %(p0)s"
+msgstr "Create cache directory failed: %(p0)s"
+
+msgid "Create remote repository: %(p0)s -> %(p1)s"
+msgstr "Create remote repository: %(p0)s -> %(p1)s"
+
+msgid "Initialize %(p0)s failed"
+msgstr "Initialize %(p0)s failed"
+
+msgid "Initialization teleport search completed, target: %(p0)s"
+msgstr "Initialization teleport search completed, target: %(p0)s"
+
+msgid "Initialization error"
+msgstr "Initialization error"
+
+msgid "Initialization failed"
+msgstr "Initialization failed"
+
+msgid "Delete mfcDC failed"
+msgstr "Delete mfcDC failed"
+
+msgid "Delete saveBitMap failed"
+msgstr "Delete saveBitMap failed"
+
+msgid "Delete backup file: %(p0)s"
+msgstr "Delete backup file: %(p0)s"
+
+msgid "Delete backup file failed %(p0)s: %(p1)s"
+msgstr "Delete backup file failed %(p0)s: %(p1)s"
+
+msgid "Delete backup directory: %(p0)s"
+msgstr "Delete backup directory: %(p0)s"
+
+msgid "Delete backup directory failed %(p0)s: %(p1)s"
+msgstr "Delete backup directory failed %(p0)s: %(p1)s"
+
+msgid "Delete old saveBitMap failed"
+msgstr "Delete old saveBitMap failed"
+
+msgid "Delete old version residual file: %(p0)s"
+msgstr "Delete old version residual file: %(p0)s"
+
+msgid "Delete old version residual file failed %(p0)s: %(p1)s"
+msgstr "Delete old version residual file failed %(p0)s: %(p1)s"
+
+msgid "Delete route list failed: %(p0)s"
+msgstr "Delete route list failed: %(p0)s"
+
+msgid "Delete route list success"
+msgstr "Delete route list success"
+
+msgid "Delete route list success: %(p0)s"
+msgstr "Delete route list success: %(p0)s"
+
+msgid "Delete route failed: %(p0)s"
+msgstr "Delete route failed: %(p0)s"
+
+msgid "Delete route success: %(p0)s - %(p1)s (%(p2)s)"
+msgstr "Delete route success: %(p0)s - %(p1)s (%(p2)s)"
+
+msgid "Refresh Overlay status panel failed"
+msgstr "Refresh Overlay status panel failed"
+
+msgid "Error refreshing background: %(p0)s"
+msgstr "Error refreshing background: %(p0)s"
+
+msgid "Front character %(p0)s in chain skill, switch to %(p1)s"
+msgstr "Front character %(p0)s in chain skill, switch to %(p1)s"
+
+msgid "Go to target: [%(p0)s] current move: [%(p1)s]"
+msgstr "Go to target: [%(p0)s] current move: [%(p1)s]"
+
+msgid "OCR model loaded"
+msgstr "OCR model loaded"
+
+msgid "Load banner image failed: %(p0)s"
+msgstr "Load banner image failed: %(p0)s"
+
+msgid "Load yaml: %(p0)s"
+msgstr "Load yaml: %(p0)s"
+
+msgid "Loading sound template"
+msgstr "Loading sound template"
+
+msgid "Sound template loaded"
+msgstr "Sound template loaded"
+
+msgid "Load factory: %(p0)s (default_group=%(p1)s)"
+msgstr "Load factory: %(p0)s (default_group=%(p1)s)"
+
+msgid "Load factory file %(p0)s failed: %(p1)s"
+msgstr "Load factory file %(p0)s failed: %(p1)s"
+
+msgid "Load app settings file failed: %(p0)s"
+msgstr "Load app settings file failed: %(p0)s"
+
+msgid "Load base map success: %(p0)s, shape: %(p1)s"
+msgstr "Load base map success: %(p0)s, shape: %(p1)s"
+
+msgid "Load success"
+msgstr "Load success"
+
+msgid "Load plugin screen: %(p0)s"
+msgstr "Load plugin screen: %(p0)s"
+
+msgid "Load model %s"
+msgstr "Load model %s"
+
+msgid "Load second image success: %(p0)s, shape: %(p1)s"
+msgstr "Load second image success: %(p0)s, shape: %(p1)s"
+
+msgid "Load contributor data failed: %(p0)s"
+msgstr "Load contributor data failed: %(p0)s"
+
+msgid "Load route: %(p0)s (%(p1)s steps)"
+msgstr "Load route: %(p0)s (%(p1)s steps)"
+
+msgid "Load route list failed: %(p0)s, error: %(p1)s"
+msgstr "Load route list failed: %(p0)s, error: %(p1)s"
+
+msgid "Load route file failed: %(p0)s, error: %(p1)s"
+msgstr "Load route file failed: %(p0)s, error: %(p1)s"
+
+msgid "Load config item failed"
+msgstr "Load config item failed"
+
+msgid "Dynamic priority list updated: %(p0)s"
+msgstr "Dynamic priority list updated: %(p0)s"
+
+msgid "Match success, match rate: %(p0)s"
+msgstr "Match success, match rate: %(p0)s"
+
+msgid "Match normal event [%s]"
+msgstr "Match normal event [%s]"
+
+msgid "Match special event [%s]"
+msgstr "Match special event [%s]"
+
+msgid "Match result %s %s"
+msgstr "Match result %s %s"
+
+msgid "Match result: none"
+msgstr "Match result: none"
+
+msgid "Uninstall plugin module: %(p0)s"
+msgstr "Uninstall plugin module: %(p0)s"
+
+msgid "Found %(p0)s app settings providers"
+msgstr "Found %(p0)s app settings providers"
+
+msgid "Found low-level weapon: %(p0)s, add priority: %(p1)s"
+msgstr "Found low-level weapon: %(p0)s, add priority: %(p1)s"
+
+msgid "Found low-level non-weapon collectible: %(p0)s, ignored"
+msgstr "Found low-level non-weapon collectible: %(p0)s, ignored"
+
+msgid "Found node [%(p0)s]"
+msgstr "Found node [%(p0)s]"
+
+msgid "Found overlapping collectibles: %(p0)s and %(p1)s, distance: %(p2)s"
+msgstr "Found overlapping collectibles: %(p0)s and %(p1)s, distance: %(p2)s"
+
+msgid "Failed to send WM_ACTIVATE"
+msgstr "Failed to send WM_ACTIVATE"
+
+msgid "Cancel edit route: %(p0)s"
+msgstr "Cancel edit route: %(p0)s"
+
+msgid "Purchasable item list: %s"
+msgstr "Purchasable item list: %s"
+
+msgid "Merge push failed: %(p0)s %(p1)s"
+msgstr "Merge push failed: %(p0)s %(p1)s"
+
+msgid "Merge push succeeded: %(p0)s"
+msgstr "Merge push succeeded: %(p0)s"
+
+msgid "Non-dict entry in merged screen config, skipped: %(p0)s"
+msgstr "Non-dict entry in merged screen config, skipped: %(p0)s"
+
+msgid "Merge screen config file not found, loading empty config: %(p0)s"
+msgstr "Merge screen config file not found, loading empty config: %(p0)s"
+
+msgid "Merge screen config format error, ignored: %(p0)s"
+msgstr "Merge screen config format error, ignored: %(p0)s"
+
+msgid "Background drag failed"
+msgstr "Background drag failed"
+
+msgid ""
+"Background mode: action %(p0)s contains unregistered controller key %(p1)s"
+msgstr ""
+"Background mode: action %(p0)s contains unregistered controller key %(p1)s"
+
+msgid "Background mode: no controller key mapping found for action %(p0)s"
+msgstr "Background mode: no controller key mapping found for action %(p0)s"
+
+msgid "Background click failed"
+msgstr "Background click failed"
+
+msgid "Starting... about 10+ seconds"
+msgstr "Starting... about 10+ seconds"
+
+msgid "Failed to enable background mode: vgamepad/ViGEmBus not detected"
+msgstr "Failed to enable background mode: vgamepad/ViGEmBus not detected"
+
+msgid "Command line instruction %s"
+msgstr "Command line instruction %s"
+
+msgid "Backtrack succeeded, reached %(p0)s"
+msgstr "Backtrack succeeded, reached %(p0)s"
+
+msgid "Backtrack timeout"
+msgstr "Backtrack timeout"
+
+msgid "Backtrack skipped, point same as last"
+msgstr "Backtrack skipped, point same as last"
+
+msgid "Backtracking, distance to target %(p0)s, remaining %(p1)s seconds"
+msgstr "Backtracking, distance to target %(p0)s, remaining %(p1)s seconds"
+
+msgid "Undo operation: %(p0)s, remaining operations: %(p1)s"
+msgstr "Undo operation: %(p0)s, remaining operations: %(p1)s"
+
+msgid "Undo move operation: (%(p0)s, %(p1)s), remaining operations: %(p2)s"
+msgstr "Undo move operation: (%(p0)s, %(p1)s), remaining operations: %(p2)s"
+
+msgid "Image saved successfully: %(p0)s"
+msgstr "Image saved successfully: %(p0)s"
+
+msgid "Image merge failed: %(p0)s"
+msgstr "Image merge failed: %(p0)s"
+
+msgid "Image merge completed"
+msgstr "Image merge completed"
+
+msgid "Icon list updated"
+msgstr "Icon list updated"
+
+msgid "Icon match threshold updated to: %(p0)s"
+msgstr "Icon match threshold updated to: %(p0)s"
+
+msgid "Image processing failed: %(p0)s"
+msgstr "Image processing failed: %(p0)s"
+
+msgid "Image copied to clipboard"
+msgstr "Image copied to clipboard"
+
+msgid "Coordinate deviation discarded %(p0)s"
+msgstr "Coordinate deviation discarded %(p0)s"
+
+msgid ""
+"Coordinate jump too large, discarded %(p0)s distance %(p1)s allowed %(p2)s"
+msgstr ""
+"Coordinate jump too large, discarded %(p0)s distance %(p1)s allowed %(p2)s"
+
+msgid "Incremental pull failed (%(p0)s), retrying with depth=1"
+msgstr "Incremental pull failed (%(p0)s), retrying with depth=1"
+
+msgid "Copy text to clipboard: %(p0)s"
+msgstr "Copy text to clipboard: %(p0)s"
+
+msgid "Copy text to clipboard succeeded"
+msgstr "Copy text to clipboard succeeded"
+
+msgid "Compound interrupt condition met, executing interrupt"
+msgstr "Compound interrupt condition met, executing interrupt"
+
+msgid "Installation failed, help document opened automatically"
+msgstr "Installation failed, help document opened automatically"
+
+msgid "Housekeeping vouchers count: %d"
+msgstr "Housekeeping vouchers count: %d"
+
+msgid "Housekeeping vouchers count is 0"
+msgstr "Housekeeping vouchers count is 0"
+
+msgid "Pathfinding failed, starting retry %(p0)s"
+msgstr "Pathfinding failed, starting retry %(p0)s"
+
+msgid "Attempting to use alternative model %(p0)s"
+msgstr "Attempting to use alternative model %(p0)s"
+
+msgid "Attempting to backtrack to previous target %(p0)s"
+msgstr "Attempting to backtrack to previous target %(p0)s"
+
+msgid "Attempting to click refresh area (attempt %(p0)s)"
+msgstr "Attempting to click refresh area (attempt %(p0)s)"
+
+msgid "Attempting to auto-start game, path: %s"
+msgstr "Attempting to auto-start game, path: %s"
+
+msgid "Loaded from config [Abnormal State] detection interval: %(p0)ss"
+msgstr "Loaded from config [Abnormal State] detection interval: %(p0)ss"
+
+msgid "Loaded from config [Target Lock] detection interval: %(p0)ss"
+msgstr "Loaded from config [Target Lock] detection interval: %(p0)ss"
+
+msgid "Saved original HDR settings: %s"
+msgstr "Saved original HDR settings: %s"
+
+msgid "Deleted HDR setting key value"
+msgstr "Deleted HDR setting key value"
+
+msgid "Reached target point, reset escape count"
+msgstr "Reached target point, reset escape count"
+
+msgid "Cancelled shutdown plan"
+msgstr "Cancelled shutdown plan"
+
+msgid "Enabled foreground mode: pyautogui click + keyboard"
+msgstr "Enabled foreground mode: pyautogui click + keyboard"
+
+msgid "Enabled background mode: PostMessage click + DS4 controller"
+msgstr "Enabled background mode: PostMessage click + DS4 controller"
+
+msgid "Enabled background mode: PostMessage click + Xbox controller"
+msgstr "Enabled background mode: PostMessage click + Xbox controller"
+
+msgid "Restored original HDR settings: %s"
+msgstr "Restored original HDR settings: %s"
+
+msgid "Stamina plan runs reset by game refresh day: %s"
+msgstr "Stamina plan runs reset by game refresh day: %s"
+
+msgid "Another application is already running"
+msgstr "Another application is already running"
+
+msgid "All images cleared"
+msgstr "All images cleared"
+
+msgid "Registry key set: %s -> AutoHDREnable=2096"
+msgstr "Registry key set: %s -> AutoHDREnable=2096"
+
+msgid "Records reset"
+msgstr "Records reset"
+
+msgid "Application %s not registered"
+msgstr "Application %s not registered"
+
+msgid "App X offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+msgstr "App X offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+
+msgid "App Y offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+msgstr "App Y offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+
+msgid "Start downloading %s %s"
+msgstr "Start downloading %s %s"
+
+msgid "Creating OCR ONNX Runtime session %s providers=%s"
+msgstr "Creating OCR ONNX Runtime session %s providers=%s"
+
+msgid "Creating ONNX Runtime session %s providers=%s"
+msgstr "Creating ONNX Runtime session %s providers=%s"
+
+msgid "Start canceling selected quantity %d"
+msgstr "Start canceling selected quantity %d"
+
+msgid "Starting CV pipeline [Lost Land - Collection Type Recognition]..."
+msgstr "Starting CV pipeline [Lost Land - Collection Type Recognition]..."
+
+msgid "Starting round %(p0)s/%(p1)s of grinding"
+msgstr "Starting round %(p0)s/%(p1)s of grinding"
+
+msgid "Start unzipping file %s"
+msgstr "Start unzipping file %s"
+
+msgid "Start selecting quantity %d"
+msgstr "Start selecting quantity %d"
+
+msgid "Async execution failed"
+msgstr "Async execution failed"
+
+msgid "Async detection task failed [task_id=%(p0)s]"
+msgstr "Async detection task failed [task_id=%(p0)s]"
+
+msgid "Weakness: %s"
+msgstr "Weakness: %s"
+
+msgid "Force update succeeded: %(p0)s -> %(p1)s"
+msgstr "Force update succeeded: %(p0)s -> %(p1)s"
+
+msgid "Current reference position: %(p0)s(%(p1)s, %(p2)s)"
+msgstr "Current reference position: %(p0)s(%(p1)s, %(p2)s)"
+
+msgid "Currently purchasable collection %(p0)s"
+msgstr "Currently purchasable collection %(p0)s"
+
+msgid "Currently selectable collections count=%(p0)s %(p1)s"
+msgstr "Currently selectable collections count=%(p0)s %(p1)s"
+
+msgid "Current scene %(p0)s, current condition %(p1)s"
+msgstr "Current scene %(p0)s, current condition %(p1)s"
+
+msgid "Current scene main loop, current condition %(p0)s"
+msgstr "Current scene main loop, current condition %(p0)s"
+
+msgid "Currently selected collections count=%(p0)s %(p1)s"
+msgstr "Currently selected collections count=%(p0)s %(p1)s"
+
+msgid "No download tasks currently running"
+msgstr "No download tasks currently running"
+
+msgid "Currently matching priority list %(p0)s"
+msgstr "Currently matching priority list %(p0)s"
+
+msgid ""
+"Currently considering priorities count=%(p0)s NEW!=%(p1)s first "
+"priority=%(p2)s second priority=%(p3)s others=%(p4)s"
+msgstr ""
+"Currently considering priorities count=%(p0)s NEW!=%(p1)s first "
+"priority=%(p2)s second priority=%(p3)s others=%(p4)s"
+
+msgid "Current node %d"
+msgstr "Current node %d"
+
+msgid "Current angle %(p0)s"
+msgstr "Current angle %(p0)s"
+
+msgid "Current recognition %s %s"
+msgstr "Current recognition %s %s"
+
+msgid "Current agent list: [%(p0)s]"
+msgstr "Current agent list: [%(p0)s]"
+
+msgid "Current item %s"
+msgstr "Current item %s"
+
+msgid "Current direction %(p0)s"
+msgstr "Current direction %(p0)s"
+
+msgid "Current weapon %(p0)s"
+msgstr "Current weapon %(p0)s"
+
+msgid "Current screen %(p0)s"
+msgstr "Current screen %(p0)s"
+
+msgid "Current screen: %(p0)s"
+msgstr "Current screen: %(p0)s"
+
+msgid "Current collection: primary=%(p0)s secondary=%(p1)s %(p2)s"
+msgstr "Current collection: primary=%(p0)s secondary=%(p1)s %(p2)s"
+
+msgid "Current badge options count %d"
+msgstr "Current badge options count %d"
+
+msgid "WeiJia robot push anomaly"
+msgstr "WeiJia robot push anomaly"
+
+msgid "Fast forward update success: %(p0)s -> %(p1)s"
+msgstr "Fast forward update success: %(p0)s -> %(p1)s"
+
+msgid "Failed to restore original DC object"
+msgstr "Failed to restore original DC object"
+
+msgid "Restore zoom state: %(p0)s% (current: %(p1)s%)"
+msgstr "Restore zoom state: %(p0)s% (current: %(p1)s%)"
+
+msgid "Resume operation"
+msgstr "Resume operation"
+
+msgid "Notorious hunt remaining rewards %s"
+msgstr "Notorious hunt remaining rewards %s"
+
+msgid "Successfully switched to branch %(p0)s"
+msgstr "Successfully switched to branch %(p0)s"
+
+msgid "Successfully matched waypoint: %(p0)s"
+msgstr "Successfully matched waypoint: %(p0)s"
+
+msgid "Successfully purchased S-rank bangboo #%(p0)s"
+msgstr "Successfully purchased S-rank bangboo #%(p0)s"
+
+msgid "Successfully purchased item #%(p0)s"
+msgstr "Successfully purchased item #%(p0)s"
+
+msgid "I know you're anxious but hold on, running now"
+msgstr "I know you're anxious but hold on, running now"
+
+msgid "Recognition interaction anomaly in combat"
+msgstr "Recognition interaction anomaly in combat"
+
+msgid "Screenshot method not initialized, call init_screenshot() first"
+msgstr "Screenshot method not initialized, call init_screenshot() first"
+
+msgid "All candidate agents match failed, scroll down to retry"
+msgstr "All candidate agents match failed, scroll down to retry"
+
+msgid "All icon recognition failed, performing random drag"
+msgstr "All icon recognition failed, performing random drag"
+
+msgid "All states reset to initial values."
+msgstr "All states reset to initial values."
+
+msgid "Required theme %(p0)s"
+msgstr "Required theme %(p0)s"
+
+msgid ""
+"Gamepad turn speed=%(p0)s (turn_dx=%(p1)s, avg angle diff=%(p2)s°, test "
+"duration=%(p3)ss)"
+msgstr ""
+"Gamepad turn speed=%(p0)s (turn_dx=%(p1)s, avg angle diff=%(p2)s°, test "
+"duration=%(p3)ss)"
+
+msgid "Failed to open external editor: %s"
+msgstr "Failed to open external editor: %s"
+
+msgid "Failed to open local repository"
+msgstr "Failed to open local repository"
+
+msgid "Command execution failed"
+msgstr "Command execution failed"
+
+msgid ""
+"Exact drag: from %(p0)s(%(p1)s, %(p2)s) to %(p3)s(%(p4)s, %(p5)s) "
+"offset(%(p6)s, %(p7)s) -> direction(%(p8)s, %(p9)s)"
+msgstr ""
+"Exact drag: from %(p0)s(%(p1)s, %(p2)s) to %(p3)s(%(p4)s, %(p5)s) "
+"offset(%(p6)s, %(p7)s) -> direction(%(p8)s, %(p9)s)"
+
+msgid "Random drag: %(p0)s"
+msgstr "Random drag: %(p0)s"
+
+msgid "Found S-rank Bangboo, price: %(p0)s"
+msgstr "Found S-rank Bangboo, price: %(p0)s"
+
+msgid "Found agent target, final point: %(p0)s"
+msgstr "Found agent target, final point: %(p0)s"
+
+msgid "Found agent target, click position: %(p0)s"
+msgstr "Found agent target, click position: %(p0)s"
+
+msgid "Found target teleport: %(p0)s"
+msgstr "Found target teleport: %(p0)s"
+
+msgid "Resistance: %s"
+msgstr "Resistance: %s"
+
+msgid "Drag end not in game window (%s)"
+msgstr "Drag end not in game window (%s)"
+
+msgid "Drag start not in game window (%s)"
+msgstr "Drag start not in game window (%s)"
+
+msgid "Splice direction set to: %(p0)s"
+msgstr "Splice direction set to: %(p0)s"
+
+msgid "Command execution error"
+msgstr "Command execution error"
+
+msgid "Command template load failed"
+msgstr "Command template load failed"
+
+msgid "Specified run instance: %(p0)s"
+msgstr "Specified run instance: %(p0)s"
+
+msgid "Button count hit: selected=%(p0)s, target=%(p1)s"
+msgstr "Button count hit: selected=%(p0)s, target=%(p1)s"
+
+msgid "Button count ignore: text=%(p0)s, parsed=%(p1)s/%(p2)s, target=%(p3)s"
+msgstr "Button count ignore: text=%(p0)s, parsed=%(p1)s/%(p2)s, target=%(p3)s"
+
+msgid "Button count miss, fallback click count=%(p0)s"
+msgstr "Button count miss, fallback click count=%(p0)s"
+
+msgid "Capture Overlay image failed"
+msgstr "Capture Overlay image failed"
+
+msgid "Inferred floor type %(p0)s"
+msgstr "Inferred floor type %(p0)s"
+
+msgid "Push failed: %(p0)s %(p1)s"
+msgstr "Push failed: %(p0)s %(p1)s"
+
+msgid "Push succeeded: %(p0)s"
+msgstr "Push succeeded: %(p0)s"
+
+msgid "Plugin screen ID conflict, skipped: %(p0)s"
+msgstr "Plugin screen ID conflict, skipped: %(p0)s"
+
+msgid "Plugin screen name conflict, skipped: %(p0)s"
+msgstr "Plugin screen name conflict, skipped: %(p0)s"
+
+msgid "Plugin screen config format error, skipped: %(p0)s"
+msgstr "Plugin screen config format error, skipped: %(p0)s"
+
+msgid "File read failed %(p0)s"
+msgstr "File read failed %(p0)s"
+
+msgid "File read failed, using default %(p0)s"
+msgstr "File read failed, using default %(p0)s"
+
+msgid "After new refresh, go to 'Shiyu Defense' to reset run records"
+msgstr "After new refresh, go to 'Shiyu Defense' to reset run records"
+
+msgid "New route: %(p0)s - teleport: %(p1)s (idx: %(p2)s)"
+msgstr "New route: %(p0)s - teleport: %(p1)s (idx: %(p2)s)"
+
+msgid "New route list: %(p0)s"
+msgstr "New route list: %(p0)s"
+
+msgid "Invalid parameter value: %(p0)s"
+msgstr "Invalid parameter value: %(p0)s"
+
+msgid "Invalid window handle, attempting to reset window"
+msgstr "Invalid window handle, attempting to reset window"
+
+msgid "Cannot switch to keyboard-mouse mode, background drag failed"
+msgstr "Cannot switch to keyboard-mouse mode, background drag failed"
+
+msgid "Cannot switch to keyboard-mouse mode, background click failed"
+msgstr "Cannot switch to keyboard-mouse mode, background click failed"
+
+msgid "Cannot delete unsaved route"
+msgstr "Cannot delete unsaved route"
+
+msgid "Cannot match teleport point name: %(p0)s"
+msgstr "Cannot match teleport point name: %(p0)s"
+
+msgid "Cannot copy image to clipboard: %s"
+msgstr "Cannot copy image to clipboard: %s"
+
+msgid "Cannot get screen DC"
+msgstr "Cannot get screen DC"
+
+msgid "Cannot parse module path: %(p0)s"
+msgstr "Cannot parse module path: %(p0)s"
+
+msgid "Cannot identify current reinforcement character"
+msgstr "Cannot identify current reinforcement character"
+
+msgid ""
+"Cannot identify collection item, two rounds of fallback ended without "
+"detecting target marker"
+msgstr ""
+"Cannot identify collection item, two rounds of fallback ended without "
+"detecting target marker"
+
+msgid ""
+"Cannot identify collection item, fallback click did not recognize collection"
+" name text block"
+msgstr ""
+"Cannot identify collection item, fallback click did not recognize collection"
+" name text block"
+
+msgid ""
+"Cannot identify collection item, fallback first round, text blocks "
+"count=%(p0)s"
+msgstr ""
+"Cannot identify collection item, fallback first round, text blocks "
+"count=%(p0)s"
+
+msgid ""
+"Cannot identify collection item, fallback second round, text blocks "
+"count=%(p0)s"
+msgstr ""
+"Cannot identify collection item, fallback second round, text blocks "
+"count=%(p0)s"
+
+msgid "Paused running"
+msgstr "Paused running"
+
+msgid "Failed to update Overlay interaction mode"
+msgstr "Failed to update Overlay interaction mode"
+
+msgid "Failed to update Overlay window"
+msgstr "Failed to update Overlay window"
+
+msgid "Update remote repository URL: %(p0)s -> %(p1)s"
+msgstr "Update remote repository URL: %(p0)s -> %(p1)s"
+
+msgid "Failed to update remote repository URL"
+msgstr "Failed to update remote repository URL"
+
+msgid "Final selection details %(p0)s"
+msgstr "Final selection details %(p0)s"
+
+msgid "Controller not initialized"
+msgstr "Controller not initialized"
+
+msgid "Template not loaded %(p0)s"
+msgstr "Template not loaded %(p0)s"
+
+msgid "Initialization incomplete, cannot run"
+msgstr "Initialization incomplete, cannot run"
+
+msgid "GPU execution provider not found, falling back to CPU"
+msgstr "GPU execution provider not found, falling back to CPU"
+
+msgid "Initial coordinates not found, please check route configuration"
+msgstr "Initial coordinates not found, please check route configuration"
+
+msgid "No available context found, cannot open help document"
+msgstr "No available context found, cannot open help document"
+
+msgid "Specified route not found"
+msgstr "Specified route not found"
+
+msgid "No valid agent avatar found, performing swipe operation"
+msgstr "No valid agent avatar found, performing swipe operation"
+
+msgid "No valid instance found"
+msgstr "No valid instance found"
+
+msgid "Target teleport point configuration not found %(p0)s"
+msgstr "Target teleport point configuration not found %(p0)s"
+
+msgid "No map data"
+msgstr "No map data"
+
+msgid "No map data, create new"
+msgstr "No map data, create new"
+
+msgid "Unknown TargetCheckWay: %(p0)s for state %(p1)s"
+msgstr "Unknown TargetCheckWay: %(p0)s for state %(p1)s"
+
+msgid "OCR failed to recognize teleport point name"
+msgstr "OCR failed to recognize teleport point name"
+
+msgid "No level 1 or level 2 collection items recognized"
+msgstr "No level 1 or level 2 collection items recognized"
+
+msgid "Failed to recognize household coupon count"
+msgstr "Failed to recognize household coupon count"
+
+msgid "No resource selected"
+msgstr "No resource selected"
+
+msgid "Login operation not configured"
+msgstr "Login operation not configured"
+
+msgid "Local code is up to date: %(p0)s"
+msgstr "Local code is up to date: %(p0)s"
+
+msgid "Branch %(p0)s does not exist locally or remotely"
+msgstr "Branch %(p0)s does not exist locally or remotely"
+
+msgid "This escape direction %s"
+msgstr "This escape direction %s"
+
+msgid "This angle offset %(p0)s"
+msgstr "This angle offset %(p0)s"
+
+msgid "Release all keys"
+msgstr "Release all keys"
+
+msgid ""
+"Title judgment OCR=%(p0)s rule=%(p1)s need select count=%(p2)s select "
+"collection=%(p3)s select equipment=%(p4)s equipment branch=%(p5)s"
+msgstr ""
+"Title judgment OCR=%(p0)s rule=%(p1)s need select count=%(p2)s select "
+"collection=%(p3)s select equipment=%(p4)s equipment branch=%(p5)s"
+
+msgid "Failed to format JSON"
+msgstr "Failed to format JSON"
+
+msgid "Error checking module list, skip check"
+msgstr "Error checking module list, skip check"
+
+msgid "Checking icon %(p0)s/%(p1)s"
+msgstr "Checking icon %(p0)s/%(p1)s"
+
+msgid "Failed to check cache file time: %(p0)s"
+msgstr "Failed to check cache file time: %(p0)s"
+
+msgid ""
+"Detected front character %(p0)s ultimate available, add state [Custom-"
+"Ultimate forced release]"
+msgstr ""
+"Detected front character %(p0)s ultimate available, add state [Custom-"
+"Ultimate forced release]"
+
+msgid "Detected invalid window handle, reset cache and retry"
+msgstr "Detected invalid window handle, reset cache and retry"
+
+msgid "Detected that the defense battle is completed"
+msgstr "Detected that the defense battle is completed"
+
+msgid "Failed to detect if current code has changes"
+msgstr "Failed to detect if current code has changes"
+
+msgid "Failed to detect chain bar outline"
+msgstr "Failed to detect chain bar outline"
+
+msgid ""
+"Found multiple AppSettingProvider in module %(p0)s: %(p1)s, using first only"
+msgstr ""
+"Found multiple AppSettingProvider in module %(p0)s: %(p1)s, using first only"
+
+msgid "Module list changed, blocking code update. Target: %(p0)s"
+msgstr "Module list changed, blocking code update. Target: %(p0)s"
+
+msgid "Model %(p0)s download failed, try changing proxy to download"
+msgstr "Model %(p0)s download failed, try changing proxy to download"
+
+msgid "Model loading failed"
+msgstr "Model loading failed"
+
+msgid "Downloading %(p0)s: %(p1)s/%(p2)s MB (%(p3)s%)"
+msgstr "Downloading %(p0)s: %(p1)s/%(p2)s MB (%(p3)s%)"
+
+msgid "Loading OCR model"
+msgstr "Loading OCR model"
+
+msgid "Cancelling download..."
+msgstr "Cancelling download..."
+
+msgid "Clearing %(p0)s states..."
+msgstr "Clearing %(p0)s states..."
+
+msgid "Step installation failed, help document opened automatically"
+msgstr "Step installation failed, help document opened automatically"
+
+msgid "Equipment selection succeeded, priority update flag set"
+msgstr "Equipment selection succeeded, priority update flag set"
+
+msgid "No route to save"
+msgstr "No route to save"
+
+msgid "No route to delete"
+msgstr "No route to delete"
+
+msgid "No icon to edit"
+msgstr "No icon to edit"
+
+msgid "Original HDR settings not found"
+msgstr "Original HDR settings not found"
+
+msgid "Download method or URL not specified"
+msgstr "Download method or URL not specified"
+
+msgid "No route being edited"
+msgstr "No route being edited"
+
+msgid "Max Bangboo count reached, stop Bangnest purchase"
+msgstr "Max Bangboo count reached, stop Bangnest purchase"
+
+msgid "No collectibles detected in pipeline, dynamic priority cleared"
+msgstr "No collectibles detected in pipeline, dynamic priority cleared"
+
+msgid "Add entire area: %(p0)s (%(p1)s routes)"
+msgstr "Add entire area: %(p0)s (%(p1)s routes)"
+
+msgid "Add route: %(p0)s"
+msgstr "Add route: %(p0)s"
+
+msgid "Clean temporary files failed: %(p0)s"
+msgstr "Clean temporary files failed: %(p0)s"
+
+msgid "Game window not ready, cannot send WM_ACTIVATE"
+msgstr "Game window not ready, cannot send WM_ACTIVATE"
+
+msgid "Game window not ready, cannot drag in background"
+msgstr "Game window not ready, cannot drag in background"
+
+msgid "Game window not ready, cannot click in background"
+msgstr "Game window not ready, cannot click in background"
+
+msgid "Scroll position not in game window area (%s)"
+msgstr "Scroll position not in game window area (%s)"
+
+msgid "Not found after multiple scrolls, selecting default position"
+msgstr "Not found after multiple scrolls, selecting default position"
+
+msgid "Activate window failed"
+msgstr "Activate window failed"
+
+msgid "Gray mask image confidence [%2f]"
+msgstr "Gray mask image confidence [%2f]"
+
+msgid "Go button not found after clicking icon"
+msgstr "Go button not found after clicking icon"
+
+msgid "Clicked non-game window area (%s)"
+msgstr "Clicked non-game window area (%s)"
+
+msgid ""
+"Status %(p0)s: OCR text='%(p1)s', candidates='%(p2)s', best match='%(p3)s', "
+"score=%(p4)s (threshold %(p5)s)"
+msgstr ""
+"Status %(p0)s: OCR text='%(p1)s', candidates='%(p2)s', best match='%(p3)s', "
+"score=%(p4)s (threshold %(p5)s)"
+
+msgid "Status %(p0)s: Contour not found"
+msgstr "Status %(p0)s: Contour not found"
+
+msgid ""
+"Status %(p0)s: Contour index %(p1)s out of bounds (total %(p2)s contours)"
+msgstr ""
+"Status %(p0)s: Contour index %(p1)s out of bounds (total %(p2)s contours)"
+
+msgid "Status %(p0)s: Mask width is 0"
+msgstr "Status %(p0)s: Mask width is 0"
+
+msgid "Standalone mode screenshot failed"
+msgstr "Standalone mode screenshot failed"
+
+msgid "Standalone mode resource release failed"
+msgstr "Standalone mode resource release failed"
+
+msgid "Picture-in-picture screenshotter initialization failed"
+msgstr "Picture-in-picture screenshotter initialization failed"
+
+msgid "Picture-in-picture screenshot failed"
+msgstr "Picture-in-picture screenshot failed"
+
+msgid "Picture-in-picture polling exception"
+msgstr "Picture-in-picture polling exception"
+
+msgid "Image ID conflict, skipped: %(p0)s"
+msgstr "Image ID conflict, skipped: %(p0)s"
+
+msgid "Found %(p0)s teleport icons in image, checking one by one"
+msgstr "Found %(p0)s teleport icons in image, checking one by one"
+
+msgid "No teleport icon in image, performing random drag"
+msgstr "No teleport icon in image, performing random drag"
+
+msgid "Image name conflict, skipped: %(p0)s"
+msgstr "Image name conflict, skipped: %(p0)s"
+
+msgid "Image path %s -> %s cannot find target image"
+msgstr "Image path %s -> %s cannot find target image"
+
+msgid "Image path not initialized %s"
+msgstr "Image path not initialized %s"
+
+msgid "Image config format error, skipped: %(p0)s"
+msgstr "Image config format error, skipped: %(p0)s"
+
+msgid "Suspected archive corruption, re-downloading"
+msgstr "Suspected archive corruption, re-downloading"
+
+msgid "Multiple %(p1)s files found in directory %(p0)s, skipped: %(p2)s"
+msgstr "Multiple %(p1)s files found in directory %(p0)s, skipped: %(p2)s"
+
+msgid "Target position: %(p0)s(%(p1)s, %(p2)s)"
+msgstr "Target position: %(p0)s(%(p1)s, %(p2)s)"
+
+msgid "Related files downloaded: %(p0)s"
+msgstr "Related files downloaded: %(p0)s"
+
+msgid "Disabled OCR model returned multiple recognition results"
+msgstr "Disabled OCR model returned multiple recognition results"
+
+msgid "Remove route: %(p0)s"
+msgstr "Remove route: %(p0)s"
+
+msgid "Hollow map recognition took %.2f seconds"
+msgstr "Hollow map recognition took %.2f seconds"
+
+msgid ""
+"Round %(p0)s/%(p1)s task terminated due to silent failure from interface "
+"disappearance, route %(p2)s"
+msgstr ""
+"Round %(p0)s/%(p1)s task terminated due to silent failure from interface "
+"disappearance, route %(p2)s"
+
+msgid ""
+"Round %(p0)s/%(p1)s took %(p2)ss, minimum occupancy %(p3)ss, will wait "
+"%(p4)ss"
+msgstr ""
+"Round %(p0)s/%(p1)s took %(p2)ss, minimum occupancy %(p3)ss, will wait "
+"%(p4)ss"
+
+msgid "New position of second image: (%(p0)s, %(p1)s)"
+msgstr "New position of second image: (%(p0)s, %(p1)s)"
+
+msgid "Waiting for app %(p0)s initialization timeout"
+msgstr "Waiting for app %(p0)s initialization timeout"
+
+msgid "Waiting for game to release file lock (10s)..."
+msgstr "Waiting for game to release file lock (10s)..."
+
+msgid "Paste text, press Ctrl"
+msgstr "Paste text, press Ctrl"
+
+msgid "Paste text, press Ctrl+V"
+msgstr "Paste text, press Ctrl+V"
+
+msgid "Paste text, press V"
+msgstr "Paste text, press V"
+
+msgid "Paste text, find clipboard"
+msgstr "Paste text, find clipboard"
+
+msgid "Paste text, obtained: %(p0)s"
+msgstr "Paste text, obtained: %(p0)s"
+
+msgid "Paste text, release V"
+msgstr "Paste text, release V"
+
+msgid "JSON minification failed"
+msgstr "JSON minification failed"
+
+msgid ""
+"Combination select: no clickable candidate in priority layer, need=%(p0)s "
+"selected=%(p1)s available=%(p2)s, will fallback"
+msgstr ""
+"Combination select: no clickable candidate in priority layer, need=%(p0)s "
+"selected=%(p1)s available=%(p2)s, will fallback"
+
+msgid "Combination select: this round click %(p0)s @(%(p1)s,%(p2)s)"
+msgstr "Combination select: this round click %(p0)s @(%(p1)s,%(p2)s)"
+
+msgid ""
+"Combination select: need=%(p0)s selected=%(p1)s still need=%(p2)s "
+"available=%(p3)s new=%(p4)s priority=%(p5)s merged=%(p6)s"
+msgstr ""
+"Combination select: need=%(p0)s selected=%(p1)s still need=%(p2)s "
+"available=%(p3)s new=%(p4)s priority=%(p5)s merged=%(p6)s"
+
+msgid "Cache directory ensured: %(p0)s"
+msgstr "Cache directory ensured: %(p0)s"
+
+msgid "Formation: %(p0)s Agent: %(p1)s"
+msgstr "Formation: %(p0)s Agent: %(p1)s"
+
+msgid "Missing map data, cannot compute coordinates"
+msgstr "Missing map data, cannot compute coordinates"
+
+msgid "Network request error"
+msgstr "Network request error"
+
+msgid "Auto-loaded map: %(p0)s"
+msgstr "Auto-loaded map: %(p0)s"
+
+msgid "Auto-match failed: %(p0)s"
+msgstr "Auto-match failed: %(p0)s"
+
+msgid "Auto-match done, offset: (%(p0)s, %(p1)s)"
+msgstr "Auto-match done, offset: (%(p0)s, %(p1)s)"
+
+msgid "Auto combat: %s"
+msgstr "Auto combat: %s"
+
+msgid "Auto combat init failed; if shared formation, notify author"
+msgstr "Auto combat init failed; if shared formation, notify author"
+
+msgid "Auto combat config %(p0)s not found, fallback to %(p1)s"
+msgstr "Auto combat config %(p0)s not found, fallback to %(p1)s"
+
+msgid "Auto combat config loaded: %(p0)s"
+msgstr "Auto combat config loaded: %(p0)s"
+
+msgid "Auto stitch position: (%(p0)s, %(p1)s)"
+msgstr "Auto stitch position: (%(p0)s, %(p1)s)"
+
+msgid "Failed to get free proxy address"
+msgstr "Failed to get free proxy address"
+
+msgid "Failed to get free proxy address: invalid domain %s"
+msgstr "Failed to get free proxy address: invalid domain %s"
+
+msgid "Failed to get free proxy address: multiple <a href> tags"
+msgstr "Failed to get free proxy address: multiple <a href> tags"
+
+msgid "Got free proxy address: %s"
+msgstr "Got free proxy address: %s"
+
+msgid "Node: Delegation -> Story mode: returned state, click skip"
+msgstr "Node: Delegation -> Story mode: returned state, click skip"
+
+msgid "Failed to get ONNX Runtime execution provider, fallback to serial"
+msgstr "Failed to get ONNX Runtime execution provider, fallback to serial"
+
+msgid "Failed to get commit iterator"
+msgstr "Failed to get commit iterator"
+
+msgid "Failed to get WeCom app Access Token"
+msgstr "Failed to get WeCom app Access Token"
+
+msgid "Failed to get area: screen=%(p0)s area=area-collection err=%(p1)s"
+msgstr "Failed to get area: screen=%(p0)s area=area-collection err=%(p1)s"
+
+msgid "Failed to get current branch"
+msgstr "Failed to get current branch"
+
+msgid "Failed to get latest tag"
+msgstr "Failed to get latest tag"
+
+msgid "Failed to get remote code"
+msgstr "Failed to get remote code"
+
+msgid "Collection selected, priority update flag set"
+msgstr "Collection selected, priority update flag set"
+
+msgid "Rule hit %(p0)s-%(p1)s rule=\"%(p2)s\" hit=%(p3)s"
+msgstr "Rule hit %(p0)s-%(p1)s rule=\"%(p2)s\" hit=%(p3)s"
+
+msgid "Rule not hit %(p0)s-%(p1)s rule=\"%(p2)s\""
+msgstr "Rule not hit %(p0)s-%(p1)s rule=\"%(p2)s\""
+
+msgid "Extracted %(p0)s to %(p1)s"
+msgstr "Extracted %(p0)s to %(p1)s"
+
+msgid "Extracted %s"
+msgstr "Extracted %s"
+
+msgid "Parse failed"
+msgstr "Parse failed"
+
+msgid "Failed to parse submission ID: %(p0)s"
+msgstr "Failed to parse submission ID: %(p0)s"
+
+msgid "Error computing contour width to mask width ratio: %(p0)s"
+msgstr "Error computing contour width to mask width ratio: %(p0)s"
+
+msgid "Record navigation reference point: %(p0)s (%(p1)s, %(p2)s)"
+msgstr "Record navigation reference point: %(p0)s (%(p1)s, %(p2)s)"
+
+msgid "Failed to set registry: %s"
+msgstr "Failed to set registry: %s"
+
+msgid "Recognize event no option %s"
+msgstr "Recognize event no option %s"
+
+msgid "Recognize event option %s"
+msgstr "Recognize event option %s"
+
+msgid "Recognize item list: %s"
+msgstr "Recognize item list: %s"
+
+msgid "Recognize quick support failed"
+msgstr "Recognize quick support failed"
+
+msgid "Recognize battle end failed"
+msgstr "Recognize battle end failed"
+
+msgid "Recognize interacting"
+msgstr "Recognize interacting"
+
+msgid "Recognize screen character failed"
+msgstr "Recognize screen character failed"
+
+msgid "Recognize screen flash failed"
+msgstr "Recognize screen flash failed"
+
+msgid "Recognize character avatar failed"
+msgstr "Recognize character avatar failed"
+
+msgid "Recognize character status failed"
+msgstr "Recognize character status failed"
+
+msgid "Recognize distance: %(p0)s"
+msgstr "Recognize distance: %(p0)s"
+
+msgid "Recognize distance failed"
+msgstr "Recognize distance failed"
+
+msgid "Error recognizing chain skill"
+msgstr "Error recognizing chain skill"
+
+msgid "Recognize chain skill character avatar failed"
+msgstr "Recognize chain skill character avatar failed"
+
+msgid "Please create a new route first"
+msgstr "Please create a new route first"
+
+msgid "Please stop other running functions first before starting"
+msgstr "Please stop other running functions first before starting"
+
+msgid "Please select a teleport point first"
+msgstr "Please select a teleport point first"
+
+msgid "Please select an area first"
+msgstr "Please select an area first"
+
+msgid "Please select a route first"
+msgstr "Please select a route first"
+
+msgid "Failed to read local module manifest, skipping check"
+msgstr "Failed to read local module manifest, skipping check"
+
+msgid "Failed to read cache file: %(p0)s"
+msgstr "Failed to read cache file: %(p0)s"
+
+msgid "Debug exception"
+msgstr "Debug exception"
+
+msgid "No backwardable operation in route"
+msgstr "No backwardable operation in route"
+
+msgid "Route save failed"
+msgstr "Route save failed"
+
+msgid "Route saved successfully: %(p0)s"
+msgstr "Route saved successfully: %(p0)s"
+
+msgid "Route list file does not exist: %(p0)s"
+msgstr "Route list file does not exist: %(p0)s"
+
+msgid "Route operations updated, current operation count: %(p0)s"
+msgstr "Route operations updated, current operation count: %(p0)s"
+
+msgid "Route file does not exist: %(p0)s"
+msgstr "Route file does not exist: %(p0)s"
+
+msgid ""
+"Steering command: X=%(p0)s, Y=%(p1)s, current X ratio: %(p2)s, moving: "
+"%(p3)s, calibration axis: %(p4)s"
+msgstr ""
+"Steering command: X=%(p0)s, Y=%(p1)s, current X ratio: %(p2)s, moving: "
+"%(p3)s, calibration axis: %(p4)s"
+
+msgid "Steering coefficient turn_dx=%(p0)s"
+msgstr "Steering coefficient turn_dx=%(p0)s"
+
+msgid ""
+"Reached max refresh limit (%(p0)s) - purchased Bangboo count: %(p1)s, "
+"refresh count: %(p2)s"
+msgstr ""
+"Reached max refresh limit (%(p0)s) - purchased Bangboo count: %(p1)s, "
+"refresh count: %(p2)s"
+
+msgid "Failed to run app %(p0)s"
+msgstr "Failed to run app %(p0)s"
+
+msgid "Run record not initialized"
+msgstr "Run record not initialized"
+
+msgid "Select room: %s"
+msgstr "Select room: %s"
+
+msgid ""
+"Selection overview: required selected count=%(p0)s, selected count=%(p1)s, "
+"available count=%(p2)s"
+msgstr ""
+"Selection overview: required selected count=%(p0)s, selected count=%(p1)s, "
+"available count=%(p2)s"
+
+msgid "Select path %s"
+msgstr "Select path %s"
+
+msgid ""
+"Nest purchase completed - purchased Bangboo count: %(p0)s, refresh count: "
+"%(p1)s"
+msgstr ""
+"Nest purchase completed - purchased Bangboo count: %(p0)s, refresh count: "
+"%(p1)s"
+
+msgid "Config file read error, skip %s"
+msgstr "Config file read error, skip %s"
+
+msgid "Team composition: %s"
+msgstr "Team composition: %s"
+
+msgid "Overlap ratio set: width %(p0)s%, height %(p1)s%"
+msgstr "Overlap ratio set: width %(p0)s%, height %(p1)s%"
+
+msgid "Duplicate app setting app_id '%(p0)s', skip: %(p1)s"
+msgstr "Duplicate app setting app_id '%(p0)s', skip: %(p1)s"
+
+msgid "Re-identify new character"
+msgstr "Re-identify new character"
+
+msgid "Reset to commit %(p0)s failed"
+msgstr "Reset to commit %(p0)s failed"
+
+msgid "Reset to remote commit succeeded: %(p0)s"
+msgstr "Reset to remote commit succeeded: %(p0)s"
+
+msgid "Reset succeeded"
+msgstr "Reset succeeded"
+
+msgid "Retry limit reached, preparing to exit challenge"
+msgstr "Retry limit reached, preparing to exit challenge"
+
+msgid "All clearing cycles completed, total %(p0)s rounds"
+msgstr "All clearing cycles completed, total %(p0)s rounds"
+
+msgid "Today's clearing completed %(p0)s/%(p1)s rounds, no need to run more"
+msgstr "Today's clearing completed %(p0)s/%(p1)s rounds, no need to run more"
+
+msgid "Stage %d"
+msgstr "Stage %d"
+
+msgid "Feishu image upload failed %(p0)s"
+msgstr "Feishu image upload failed %(p0)s"
+
+msgid "Feishu image upload failed status_code=%(p0)s"
+msgstr "Feishu image upload failed status_code=%(p0)s"
+
+msgid "Feishu image upload failed, cannot get image_key %(p0)s"
+msgstr "Feishu image upload failed, cannot get image_key %(p0)s"
+
+msgid "Feishu image upload exception"
+msgstr "Feishu image upload exception"
+
+msgid "[Gear chase] Added opening gear to top priority: [%(p0)s]"
+msgstr "[Gear chase] Added opening gear to top priority: [%(p0)s]"
+
+msgid "Added co-op agent gear attribute to top priority: [%(p0)s]"
+msgstr "Added co-op agent gear attribute to top priority: [%(p0)s]"

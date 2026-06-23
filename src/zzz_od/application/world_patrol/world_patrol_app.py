@@ -5,6 +5,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_notify import NotifyTiming, node_notify
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.world_patrol import world_patrol_const
 from zzz_od.application.world_patrol.operation.world_patrol_run_route import (
@@ -80,7 +81,7 @@ class WorldPatrolApp(ZApplication):
         # ， finished
         self.run_record.reset_round_timing()
         if self.run_record.current_round > self.run_record.total_rounds:
-            log.info(f'锄大地当日已完成 {self.run_record.completed_rounds}/{self.run_record.total_rounds} 轮，无需再跑')
+            log.info(*log_pt("Today's clearing completed %(p0)s/%(p1)s rounds, no need to run more", self.run_record.completed_rounds, self.run_record.total_rounds))
         return self.round_success(status=f'加载路线 {len(self.route_list)}')
 
     @node_from(from_name=Lng.OP_K_2CB472FF9C)
@@ -134,7 +135,7 @@ class WorldPatrolApp(ZApplication):
         # ：
         if self.run_record.round_start_time is None:
             self.run_record.round_start_time = time.monotonic()
-            log.info(f'开始第 {self.run_record.current_round}/{self.run_record.total_rounds} 轮锄大地')
+            log.info(*log_pt('Starting round %(p0)s/%(p1)s of grinding', self.run_record.current_round, self.run_record.total_rounds))
 
         if self.route_idx >= len(self.route_list):
             return self.round_success(status=Lng.STATUS_K_169912E7B5)
@@ -165,10 +166,7 @@ class WorldPatrolApp(ZApplication):
             if result.status == WorldPatrolRunRoute.STATUS_UI_DISAPPEARED:
                 action = self.config.ui_disappear_action
                 if action == WorldPatrolConfig.UI_DISAPPEAR_SILENT_FAIL:
-                    log.warning(
-                        f'第 {self.run_record.current_round}/{self.run_record.total_rounds} 轮因界面消失静默失败终止任务 '
-                        f'路线 {route.full_id}'
-                    )
+                    log.warning(*log_pt('Round %(p0)s/%(p1)s task terminated due to silent failure from interface disappearance, route %(p2)s', self.run_record.current_round, self.run_record.total_rounds, route.full_id))
                     self._stop_route_actions()
                     return self.round_fail(status=f'{WorldPatrolRunRoute.STATUS_UI_DISAPPEARED} {route.full_id}')
 
@@ -219,14 +217,14 @@ class WorldPatrolApp(ZApplication):
         - 还有下一轮 → 计入当日已完成轮数后按配置间隔算出还要等多久
         """
         if self.run_record.current_round > self.run_record.total_rounds:
-            log.info(f'锄大地当日已完成 {self.run_record.completed_rounds}/{self.run_record.total_rounds} 轮，无需再跑')
+            log.info(*log_pt("Today's clearing completed %(p0)s/%(p1)s rounds, no need to run more", self.run_record.completed_rounds, self.run_record.total_rounds))
             return self.round_success(status=Lng.STATUS_K_7EDA596A82)
 
         # ，
         self.run_record.inc_completed_rounds()
 
         if self.run_record.current_round >= self.run_record.total_rounds:
-            log.info(f'锄大地全部循环已完成 共 {self.run_record.total_rounds} 轮')
+            log.info(*log_pt('All clearing cycles completed, total %(p0)s rounds', self.run_record.total_rounds))
             return self.round_success(status=Lng.STATUS_K_7EDA596A82)
 
         loop_interval_seconds = self.config.loop_interval_seconds
@@ -234,10 +232,7 @@ class WorldPatrolApp(ZApplication):
         self.run_record.round_wait_seconds = max(0.0, loop_interval_seconds - round_duration)
 
         if self.run_record.round_wait_seconds > 0:
-            log.info(
-                f'第 {self.run_record.current_round}/{self.run_record.total_rounds} 轮耗时 {round_duration:.0f}s '
-                f'最少占用 {loop_interval_seconds}s 将等待 {self.run_record.round_wait_seconds:.0f}s'
-            )
+            log.info(*log_pt('Round %(p0)s/%(p1)s took %(p2)ss, minimum occupancy %(p3)ss, will wait %(p4)ss', self.run_record.current_round, self.run_record.total_rounds, round_duration, loop_interval_seconds, self.run_record.round_wait_seconds))
         return self.round_success(status=Lng.STATUS_K_253A52CB5A)
 
     @node_from(from_name=Lng.OP_K_EA6A6C6422, status=Lng.STATUS_K_253A52CB5A)

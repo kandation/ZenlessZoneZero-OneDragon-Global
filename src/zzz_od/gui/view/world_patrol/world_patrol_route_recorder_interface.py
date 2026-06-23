@@ -10,6 +10,7 @@ from one_dragon.base.matcher.match_result import MatchResult
 from one_dragon.base.operation.context_event_bus import ContextEventItem
 from one_dragon.base.operation.one_dragon_context import ContextKeyboardEventEnum, OneDragonContext
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.click_image_label import ClickImageLabel
 from one_dragon_qt.widgets.editable_combo_box import EditableComboBox
@@ -46,7 +47,7 @@ class DebugRouteRunner(QThread):
             self.ctx.run_context.start_running()
             self.op.execute()
         except Exception as e:
-            log.error('调试异常', exc_info=True)
+            log.error(*log_nt('Debug exception'), exc_info=True)
         finally:
             self.ctx.run_context.stop_running()
 
@@ -288,14 +289,14 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
 
         if self.chosen_large_map.road_mask is None:
             self.large_map = None
-            log.info('未有地图数据')
+            log.info(*log_nt('No map data'))
         else:
             # ，
             self.large_map = LargeMapSnapshot(
                 world_patrol_large_map=self.chosen_large_map,
                 pos_after_merge=Point(self.chosen_large_map.road_mask.shape[1] // 2, self.chosen_large_map.road_mask.shape[0] // 2)
             )
-            log.info(f'自动加载地图成功: {self.chosen_area.full_name}')
+            log.info(*log_pt('Auto-loaded map: %(p0)s', self.chosen_area.full_name))
 
         # See code.
         self._update_tp_list()
@@ -345,18 +346,18 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
                     self.chosen_tp_icon = tp_icon
                     break
             self.current_pos = self.world_patrol_service.get_route_last_pos(self.chosen_route)
-            log.info(f'加载路线: {selected_route.tp_name} ({len(selected_route.op_list)}步)')
+            log.info(*log_pt('Load route: %(p0)s (%(p1)s steps)', selected_route.tp_name, len(selected_route.op_list)))
             self._update_large_map_display()
         self._update_btn_display()
 
     def on_new_route_btn_clicked(self) -> None:
         """新增路线按钮点击"""
         if self.chosen_area is None:
-            log.error('请先选择区域')
+            log.error(*log_nt('Please select an area first'))
             return
 
         if self.chosen_tp_icon is None:
-            log.error('请先选择传送点')
+            log.error(*log_nt('Please select a teleport point first'))
             return
 
         # idx
@@ -369,7 +370,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
             tp_name=tp_name,
             idx=next_idx,
         )
-        log.info(f'新建路线: {self.chosen_area.full_name} - 传送点: {tp_name} (idx: {next_idx})')
+        log.info(*log_pt('New route: %(p0)s - teleport: %(p1)s (idx: %(p2)s)', self.chosen_area.full_name, tp_name, next_idx))
 
         # See code.
         self.route_combo_box.setCurrentIndex(0)
@@ -379,25 +380,25 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
     def on_save_route_btn_clicked(self) -> None:
         """保存路线按钮点击"""
         if self.chosen_route is None:
-            log.error('没有可保存的路线')
+            log.error(*log_nt('No route to save'))
             return
 
         success = self.world_patrol_service.save_world_patrol_route(self.chosen_route)
         if success:
-            log.info(f'路线保存成功: {self.chosen_route.tp_name}')
+            log.info(*log_pt('Route saved successfully: %(p0)s', self.chosen_route.tp_name))
             # See code.
             self._update_route_list()
         else:
-            log.error('路线保存失败')
+            log.error(*log_nt('Route save failed'))
 
     def on_delete_route_btn_clicked(self) -> None:
         """删除路线按钮点击"""
         if self.chosen_route is None:
-            log.error('没有可删除的路线')
+            log.error(*log_nt('No route to delete'))
             return
 
         if self.chosen_route.idx == 0:
-            log.error('无法删除未保存的路线')
+            log.error(*log_nt('Cannot delete unsaved route'))
             return
 
         success = self.world_patrol_service.delete_world_patrol_route(self.chosen_route)
@@ -416,10 +417,10 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
     def on_cancel_route_btn_clicked(self) -> None:
         """取消路线编辑按钮点击"""
         if self.chosen_route is None:
-            log.info('没有正在编辑的路线')
+            log.info(*log_nt('No route being edited'))
             return
 
-        log.info(f'取消编辑路线: {self.chosen_route.tp_name}')
+        log.info(*log_pt('Cancel edit route: %(p0)s', self.chosen_route.tp_name))
 
         # See code.
         self.chosen_route = None
@@ -437,20 +438,20 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
     def on_undo_move_btn_clicked(self) -> None:
         """回退移动操作按钮点击"""
         if self.chosen_route is None:
-            log.error('没有正在编辑的路线')
+            log.error(*log_nt('No route being edited'))
             return
 
         if not self.chosen_route.op_list:
-            log.info('路线中没有可回退的操作')
+            log.info(*log_nt('No backwardable operation in route'))
             return
 
         # See code.
         removed_op = self.chosen_route.op_list.pop()
 
         if removed_op.op_type == 'move' and len(removed_op.data) >= 2:
-            log.info(f'回退移动操作: ({removed_op.data[0]}, {removed_op.data[1]}), 剩余操作数: {len(self.chosen_route.op_list)}')
+            log.info(*log_pt('Undo move operation: (%(p0)s, %(p1)s), remaining operations: %(p2)s', removed_op.data[0], removed_op.data[1], len(self.chosen_route.op_list)))
         else:
-            log.info(f'回退操作: {removed_op.op_type}, 剩余操作数: {len(self.chosen_route.op_list)}')
+            log.info(*log_pt('Undo operation: %(p0)s, remaining operations: %(p1)s', removed_op.op_type, len(self.chosen_route.op_list)))
 
         # See code.
         self._update_large_map_display()
@@ -541,16 +542,16 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         if self.chosen_route is None:
             return
         if self.large_map is None:
-            log.error('[截图] 请先选择区域加载地图')
+            log.error(*log_nt('[Screenshot] Please select area to load map first'))
             return
 
-        log.info('[截图] 开始')
+        log.info(*log_nt('[Screenshot] Start'))
         _, screen = self.ctx.controller.screenshot()
         mini_map_wrapper = self.ctx.world_patrol_service.cut_mini_map(screen)
         self.mini_map = large_map_recorder_utils.create_mini_map_snapshot(self.ctx, mini_map_wrapper, 0.7)
 
         self._update_mini_map_display()
-        log.info('[截图] 完成')
+        log.info(*log_nt('[Screenshot] Done'))
 
         self.mini_map_pos_mr = large_map_recorder_utils.cal_pos(
             self.ctx,
@@ -560,11 +561,11 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
             use_icon=True
         )
         if self.mini_map_pos_mr is not None:
-            log.info(f'[计算坐标] 当前坐标: {self.mini_map_pos_mr.center}')
+            log.info(*log_pt('[Calc Coord] Current coord: %(p0)s', self.mini_map_pos_mr.center))
             self.chosen_route.add_move_operation(self.mini_map_pos_mr.center)
             self._update_large_map_display()
         else:
-            log.info(f'[计算坐标] 当前计算坐标失败')
+            log.info(*log_nt('[Calc Coord] Current coord calculation failed'))
 
         self._update_btn_display()
 
@@ -577,14 +578,14 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         if self.chosen_large_map is None:
             return
 
-        log.info('[重叠] 更改重叠显示方式')
+        log.info(*log_nt('[Overlap] Change overlap display mode'))
         self.overlap_mode = (self.overlap_mode + 1) % 2
         self._update_large_map_display()
 
     def on_add_move_btn_clicked(self) -> None:
         """添加移动操作到路线"""
         if self.chosen_route is None:
-            log.error('请先新建路线')
+            log.error(*log_nt('Please create a new route first'))
             return
 
         if self.mini_map_pos_mr is not None:
@@ -593,7 +594,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
             pos = self.current_pos
         self.chosen_route.add_move_operation(pos)
 
-        log.info(f'[添加移动] 坐标: ({pos.x}, {pos.y}), 当前路线操作数: {len(self.chosen_route.op_list)}')
+        log.info(*log_pt('[Add move] Coordinates: (%(p0)s, %(p1)s), current route operations: %(p2)s', pos.x, pos.y, len(self.chosen_route.op_list)))
 
         # ，
         self.mini_map_pos_mr = None
@@ -617,7 +618,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self.mini_map_pos_mr = None
         if self.auto_add_click_pos_opt.btn.checked:
             self.on_add_move_btn_clicked()
-        log.info('[位置] 更新为点击位置')
+        log.info(*log_nt('[Position] Updated to click position'))
         self._update_large_map_display()
 
     def _load_chosen_large_map(self) -> None:
@@ -656,7 +657,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
     def on_edit_operations_btn_clicked(self) -> None:
         """编辑操作按钮点击"""
         if self.chosen_route is None:
-            log.error('请先选择路线')
+            log.error(*log_nt('Please select a route first'))
             return
 
         # See code.
@@ -678,4 +679,4 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         # See code.
         self._update_btn_display()
 
-        log.info(f'路线操作已更新，当前操作数: {len(self.chosen_route.op_list)}')
+        log.info(*log_pt('Route operations updated, current operation count: %(p0)s', len(self.chosen_route.op_list)))

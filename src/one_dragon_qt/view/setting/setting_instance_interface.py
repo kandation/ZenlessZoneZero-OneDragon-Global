@@ -25,6 +25,7 @@ from one_dragon.base.config.one_dragon_config import (
 )
 from one_dragon.base.operation.one_dragon_context import OneDragonContext
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.column import Column
 from one_dragon_qt.widgets.combo_box import ComboBox
@@ -386,7 +387,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
             self.init_game_account_config()
 
     def _on_instance_login(self, idx: int) -> None:
-        log.error("未配置登录操作")
+        log.error(*log_nt('Login operation not configured'))
 
     def _on_instance_delete(self, idx: int) -> None:
         if len(self.ctx.one_dragon_config.instance_list) <= 1:
@@ -400,7 +401,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
             self, f"{gt(Lng.UI_K_D86870F6D5)} ZenlessZoneZero.exe", filter="Exe (*.exe)"
         )
         if file_path is not None and file_path.endswith(".exe"):
-            log.info(f"{gt(Lng.UI_K_E3CF912FB3)} {file_path}")
+            log.info(*log_pt('%(p0)s %(p1)s', gt(Lng.UI_K_E3CF912FB3), file_path))
             self._on_game_path_chosen(os.path.normpath(file_path))
 
     def _on_game_path_chosen(self, file_path) -> None:

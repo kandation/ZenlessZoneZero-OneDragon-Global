@@ -4,6 +4,7 @@ from typing import List, Optional, Tuple
 
 from one_dragon.utils import os_utils, yaml_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.hollow_zero.game_data.hollow_zero_event import HallowZeroEvent, HollowZeroEntry
 from zzz_od.hollow_zero.game_data.hollow_zero_resonium import Resonium
@@ -44,7 +45,7 @@ class HallowZeroDataService:
                         e.on_the_right = True
                     self.normal_events = self.normal_events + events
             except Exception:
-                log.error(f'文件读取失败 {file_path}', exc_info=True)
+                log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def get_normal_event_by_name(self, event_name: str) -> Optional[HallowZeroEvent]:
         """
@@ -70,7 +71,7 @@ class HallowZeroDataService:
                     self.entry_list.append(entry)
                     self.name_2_entry[entry.entry_name] = entry
         except Exception:
-            log.error(f'文件读取失败 {file_path}', exc_info=True)
+            log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def get_entry_by_name(self, entry_name: str) -> Optional[HollowZeroEntry]:
         return self.name_2_entry.get(entry_name, None)
@@ -96,15 +97,15 @@ class HallowZeroDataService:
                     else:
                         self.cate_2_resonium[item.category].append(item)
         except Exception:
-            log.error(f'文件读取失败 {file_path}', exc_info=True)
+            log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def match_resonium_by_ocr(self, cate_ocr: str, name_ocr: str) -> Optional[Resonium]:
-        log.info('当前识别 %s %s', cate_ocr, name_ocr)
+        log.info(*log_nt('Current recognition %(p0)s %(p1)s', p0=cate_ocr, p1=name_ocr))
         category_list = [gt(i, 'game') for i in self.resonium_cate_list]
         results = difflib.get_close_matches(cate_ocr, category_list, n=2, cutoff=0.5)
 
         if results is None or len(results) == 0:
-            log.info('匹配结果 无')
+            log.info(*log_nt('Match result: none'))
             return None
 
         # x
@@ -130,12 +131,12 @@ class HallowZeroDataService:
         results = difflib.get_close_matches(name_ocr, resonium_name_list, n=1)
 
         if results is None or len(results) == 0:
-            log.info('匹配结果 无')
+            log.info(*log_nt('Match result: none'))
             return None
 
         resonium_idx = resonium_name_list.index(results[0])
         r = resonium_list[resonium_idx]
-        log.info('匹配结果 %s %s', r.category, r.name)
+        log.info(*log_nt('Match result %(p0)s %(p1)s', p0=r.category, p1=r.name))
         return r
 
     def match_resonium_by_ocr_full(self, name_full_str: str) -> Optional[Resonium]:

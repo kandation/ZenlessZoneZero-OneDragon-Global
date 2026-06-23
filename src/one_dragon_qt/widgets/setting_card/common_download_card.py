@@ -9,6 +9,7 @@ from one_dragon.base.operation.one_dragon_context import OneDragonContext
 from one_dragon.base.web.common_downloader import CommonDownloaderParam, CommonDownloader
 from one_dragon.base.web.zip_downloader import ZipDownloader
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.combo_box import ComboBox
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import MultiPushSettingCard
@@ -223,10 +224,10 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
         处理下载按钮点击事件
         """
         if self.download_runner is None:
-            log.warning('未选择资源')
+            log.warning(*log_nt('No resource selected'))
             return
         if self.download_runner.isRunning():
-            log.warning('我知道你很急 但你先别急 正在运行了')
+            log.warning(*log_nt("I know you're anxious but hold on, running now"))
             return
 
         # See code.
@@ -241,15 +242,15 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
         处理取消按钮点击事件
         """
         if self.download_runner is None:
-            log.warning('未选择资源')
+            log.warning(*log_nt('No resource selected'))
             return
         if not self.download_runner.isRunning():
-            log.warning('当前没有下载任务在运行')
+            log.warning(*log_nt('No download tasks currently running'))
             return
 
         # See code.
         self.download_runner.cancel()
-        log.info('正在取消下载...')
+        log.info(*log_nt('Cancelling download...'))
 
         # UI：，
         self.download_btn.setText(gt(Lng.UI_K_93A422508A))

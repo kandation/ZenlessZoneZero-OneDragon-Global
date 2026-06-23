@@ -26,6 +26,7 @@ from qfluentwidgets import (
 from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 from one_dragon.utils import app_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.utils.image_utils import scale_pixmap_for_high_dpi
 from one_dragon_qt.widgets.install_card.all_install_card import AllInstallCard
@@ -37,6 +38,44 @@ from one_dragon_qt.widgets.install_card.venv_install_card import VenvInstallCard
 from one_dragon_qt.widgets.log_display_card import LogReceiver
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from one_dragon.i18n import Lng
+
+# English msgids — match via gt() so all UI locales work (not raw Chinese substrings).
+_INSTALL_READY_MSGIDS: tuple[str, ...] = (
+    'Installed',
+    'Synced',
+    'Configured',
+    '已安装',
+    '已同步',
+    '已配置',
+)
+_INSTALL_PENDING_MSGIDS: tuple[str, ...] = (
+    'Not installed',
+    'Not synced',
+    'Not configured',
+    'Update required',
+    '未安装',
+    '未同步',
+    '未配置',
+    '需更新',
+)
+
+
+def _install_message_matches(message: str, msgids: tuple[str, ...]) -> bool:
+    for msgid in msgids:
+        translated = gt(msgid)
+        if translated and translated in message:
+            return True
+        if msgid in message:
+            return True
+    return False
+
+
+def _install_message_indicates_ready(message: str) -> bool:
+    return _install_message_matches(message, _INSTALL_READY_MSGIDS)
+
+
+def _install_message_indicates_pending(message: str) -> bool:
+    return _install_message_matches(message, _INSTALL_PENDING_MSGIDS)
 
 
 class ClickableStepCircle(QLabel):
@@ -259,9 +298,9 @@ class InstallStepWidget(QWidget):
                 continue
 
             message = card.contentLabel.text()
-            if any(keyword in message for keyword in ["已安装", "已同步", "已配置"]):
+            if _install_message_indicates_ready(message):
                 continue
-            elif any(keyword in message for keyword in ["未安装", "未同步", "未配置", "需更新"]):
+            elif _install_message_indicates_pending(message):
                 all_completed = False
                 has_pending = True
             else:
@@ -320,8 +359,8 @@ class InstallStepWidget(QWidget):
             if ctx and hasattr(ctx, 'project_config'):
                 webbrowser.open(ctx.project_config.doc_link)
             else:
-                log.warning("未找到可用的 ctx，无法打开帮助文档")
-            log.info("步骤安装失败，已自动打开帮助文档")
+                log.warning(*log_nt('No available context found, cannot open help document'))
+            log.info(*log_nt('Step installation failed, help document opened automatically'))
 
             self.step_completed.emit(False)
         else:
@@ -650,7 +689,7 @@ class InstallerInterface(VerticalScrollInterface):
         else:
             # See code.
             webbrowser.open(self.ctx.project_config.doc_link)
-            log.info("安装失败，已自动打开帮助文档")
+            log.info(*log_nt('Installation failed, help document opened automatically'))
             # See code.
             self.progress_label.setText(gt(Lng.UI_K_7090BE1689))
             self.progress_label.setStyleSheet("color: #d13438;")

@@ -7,6 +7,7 @@ from urllib.parse import urlencode
 
 import requests
 
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 
@@ -24,10 +25,10 @@ class AliyunWebTrackingClient:
             payload = self._build_payload(event_name, properties)
             response = requests.get(self.endpoint, params=payload, timeout=3)
             if response.status_code != 200:
-                log.debug(f"Aliyun WebTracking returned {response.status_code}: {response.text}")
+                log.debug(*log_pt('Aliyun WebTracking returned %(p0)s: %(p1)s', response.status_code, response.text))
         except Exception as exc:
             # ，
-            log.debug(f"Failed to send event to Aliyun WebTracking: {exc}")
+            log.debug(*log_pt('Failed to send event to Aliyun WebTracking: %(p0)s', exc))
 
     def _build_payload(self, event_name: str, properties: Dict[str, Any]) -> Dict[str, str]:
         """将属性打平并转换成字符串"""

@@ -11,6 +11,7 @@ from cv2.typing import MatLike
 from PIL import Image
 
 from one_dragon.utils import cv2_utils, os_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -44,12 +45,12 @@ def copy_image_to_clipboard(image) -> bool:
         try:
             win32clipboard.EmptyClipboard()
             win32clipboard.SetClipboardData(win32con.CF_DIB, data)
-            log.debug('图片已复制到剪贴板')
+            log.debug(*log_nt('Image copied to clipboard'))
             return True
         finally:
             win32clipboard.CloseClipboard()
     except Exception as e:
-        log.error('无法将图片复制到剪贴板: %s', e)
+        log.error(*log_nt('Cannot copy image to clipboard: %(p0)s', p0=e))
         return False
 
 
@@ -58,7 +59,7 @@ def save_debug_image(image, file_name: Optional[str] = None, prefix: str = '', c
     if file_name is None:
         file_name = '%s_%d' % (prefix, round(time.time() * 1000))
     path = get_debug_image_path(file_name)
-    log.debug('临时图片保存 %s', path)
+    log.debug(*log_nt('Temporary image saved %(p0)s', p0=path))
 
     bgr_image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
     cv2.imwrite(path, bgr_image)

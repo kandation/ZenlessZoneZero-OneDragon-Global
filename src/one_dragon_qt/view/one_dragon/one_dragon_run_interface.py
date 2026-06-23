@@ -23,6 +23,7 @@ from one_dragon.base.operation.one_dragon_context import (
 )
 from one_dragon.utils import cmd_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.view.app_run_interface import SplitAppRunInterface
 from one_dragon_qt.view.context_event_signal import ContextEventSignal
@@ -161,12 +162,12 @@ class OneDragonRunInterface(SplitAppRunInterface):
         """
         self.ctx.one_dragon_config.after_done = value
         if value != AfterDoneOpEnum.SHUTDOWN.value.value:
-            log.info('已取消关机计划')
+            log.info(*log_nt('Cancelled shutdown plan'))
             cmd_utils.cancel_shutdown_sys()
 
     def run_app_by_item(self, app: ApplicationGroupConfigItem) -> None:
         if self.app_runner.isRunning():
-            log.error('已有应用在运行中')
+            log.error(*log_nt('Another application is already running'))
             return
         self.app_runner.app_id = app.app_id
         self.app_runner.start()

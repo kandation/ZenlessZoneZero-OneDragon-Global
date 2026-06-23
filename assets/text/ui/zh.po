@@ -5215,3 +5215,96 @@ msgstr '窗口尺寸'
 msgid 'lng_ui_wrong_password'
 msgstr '密码不对哦~'
 
+msgid "SMTP邮件"
+msgstr "SMTP邮件"
+
+msgid "通用Webhook"
+msgstr "通用Webhook"
+
+msgid "钉钉机器人"
+msgstr "钉钉机器人"
+
+msgid "飞书/Lark 机器人"
+msgstr "飞书/Lark 机器人"
+
+msgid "企业微信机器人"
+msgstr "企业微信机器人"
+
+msgid "企业微信应用"
+msgstr "企业微信应用"
+
+msgid "下面的方法无人维护，遇到问题请自行解决"
+msgstr "下面的方法无人维护，遇到问题请自行解决"
+
+msgid "Discord 机器人"
+msgstr "Discord 机器人"
+
+msgid "智能微秘书"
+msgstr "智能微秘书"
+
+msgid "微加机器人"
+msgstr "微加机器人"
+
+msgid "Qmsg 酱"
+msgstr "Qmsg 酱"
+
+msgid "Server酱"
+msgstr "Server酱"
+
+msgid "Bark"
+msgstr "Bark"
+
+msgid "OneBot"
+msgstr "OneBot"
+
+msgid "PushPlus"
+msgstr "PushPlus"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "ntfy"
+msgstr "ntfy"
+
+msgid "GOTIFY"
+msgstr "GOTIFY"
+
+msgid "WxPusher"
+msgstr "WxPusher"
+
+msgid "PushMe"
+msgstr "PushMe"
+
+msgid "Chronocat"
+msgstr "Chronocat"
+
+msgid "iGot"
+msgstr "iGot"
+
+msgid "PushDeer"
+msgstr "PushDeer"
+
+msgid "Synology Chat"
+msgstr "Synology Chat"
+
+msgid "闪避"
+msgstr "闪避"
+
+msgid "切换角色-下一个"
+msgstr "切换角色-下一个"
+
+msgid "切换角色-强攻"
+msgstr "切换角色-强攻"
+
+msgid "智能格挡"
+msgstr "智能格挡"
+
+msgid "本-格挡"
+msgstr "本-格挡"
+
+msgid "闪A切下一个"
+msgstr "闪A切下一个"
+
+msgid "闪A切强攻"
+msgstr "闪A切强攻"
+

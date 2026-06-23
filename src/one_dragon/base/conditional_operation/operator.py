@@ -17,6 +17,7 @@ from one_dragon.base.conditional_operation.state_record_service import StateReco
 from one_dragon.base.conditional_operation.state_recorder import StateRecord
 from one_dragon.thread.atomic_int import AtomicInt
 from one_dragon.utils import thread_utils
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -112,7 +113,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
         :return:
         """
         if not self._inited:
-            log.error('未完成初始化 无法运行')
+            log.error(*log_nt('Initialization incomplete, cannot run'))
             return False
         if self.is_running:
             return False
@@ -155,7 +156,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
                 else:
                     new_execution_info = self.normal_scene.match_execution(trigger_time)
                     if new_execution_info is not None:
-                        log.debug(f'当前场景 主循环 当前条件 {new_execution_info.expr_display}')
+                        log.debug(*log_pt('Current scene main loop, current condition %(p0)s', new_execution_info.expr_display))
                         new_execution_info.priority = self.normal_scene.priority
                         self._emit_overlay_decision(
                             trigger="主循环",
@@ -227,7 +228,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
             # See code.
             self._stop_running_task()
 
-            log.debug(f'当前场景 {state_name} 当前条件 {new_execution_info.expr_display}')
+            log.debug(*log_pt('Current scene %(p0)s, current condition %(p1)s', state_name, new_execution_info.expr_display))
             self._emit_overlay_decision(
                 trigger=state_name,
                 expression=new_execution_info.expr_display,
@@ -350,7 +351,7 @@ class ConditionalOperator(ConditionalOperatorLoader):
                     now = time.time()
                     if self.current_execution_info.interrupt_cal_tree.in_time_range(now):
                         interrupt = True
-                        log.debug('复合中断条件满足，执行中断')
+                        log.debug(*log_nt('Compound interrupt condition met, executing interrupt'))
                 if interrupt:
                     self._stop_running_task()
                     self._emit_overlay_timeline(

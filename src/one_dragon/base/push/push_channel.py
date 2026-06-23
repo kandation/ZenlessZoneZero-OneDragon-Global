@@ -17,9 +17,16 @@ class PushChannel(ABC):
         channel_name: str,
         config_schema: list[PushChannelConfigField]
     ):
-        self.channel_id: str = channel_id  # See code.
-        self.channel_name: str = channel_name  # See code.
-        self.config_schema: list[PushChannelConfigField] = config_schema  # See code.
+        self.channel_id: str = channel_id
+        self._channel_name_msgid: str = channel_name
+        self.config_schema: list[PushChannelConfigField] = config_schema
+
+    @property
+    def channel_name(self) -> str:
+        """Localized display name for the push channel."""
+        from one_dragon.utils.i18_utils import gt
+
+        return gt(self._channel_name_msgid)
 
     @abstractmethod
     def push(

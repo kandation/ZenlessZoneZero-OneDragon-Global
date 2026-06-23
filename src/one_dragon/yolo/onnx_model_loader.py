@@ -7,6 +7,7 @@ import onnxruntime as ort
 
 from one_dragon.utils import gpu_executor
 from one_dragon.yolo.log_utils import log
+from one_dragon.utils.log_i18n import log_nt, log_pt
 
 _GH_PROXY_URL = 'https://ghfast.top'
 
@@ -41,8 +42,8 @@ class OnnxModelLoader:
         self.output_names: list[str] = []
 
         if not self.check_and_download_model():  # ok
-            log.error(f'模型 {self.model_name} 未下载成功 请尝试更换代理下载')
-            log.info(f'尝试使用备用模型 {self.backup_model_name}')
+            log.error(*log_pt('Model %(p0)s download failed, try changing proxy to download', self.model_name))
+            log.info(*log_pt('Attempting to use alternative model %(p0)s', self.backup_model_name))
             self.model_name = self.backup_model_name
             self.model_dir_path = os.path.join(self.model_parent_dir_path, self.model_name)
 
@@ -82,7 +83,7 @@ class OnnxModelLoader:
             os.environ['https_proxy'] = self.personal_proxy
         elif self.gh_proxy:
             download_url = f'{self.gh_proxy_url}/{self.model_download_url}/{self.model_name}.zip'
-        log.info('开始下载 %s %s', self.model_name, download_url)
+        log.info(*log_nt('Start downloading %(p0)s %(p1)s', p0=self.model_name, p1=download_url))
         zip_file_path = os.path.join(self.model_dir_path, f'{self.model_name}.zip')
         last_log_time = time.time()
 
@@ -94,15 +95,15 @@ class OnnxModelLoader:
             downloaded = block_num * block_size / 1024.0 / 1024.0
             total_size_mb = total_size / 1024.0 / 1024.0
             progress = downloaded / total_size_mb * 100
-            log.info(f"正在下载 {self.model_name}: {downloaded:.2f}/{total_size_mb:.2f} MB ({progress:.2f}%)")
+            log.info(*log_pt('Downloading %(p0)s: %(p1)s/%(p2)s MB (%(p3)s%)', self.model_name, downloaded, total_size_mb, progress))
 
         try:
             _, _ = urllib.request.urlretrieve(download_url, zip_file_path, log_download_progress)
-            log.info('下载完成 %s', self.model_name)
+            log.info(*log_nt('Download completed %(p0)s', p0=self.model_name))
             self.unzip_model(zip_file_path)
             return True
         except Exception:
-            log.error('下载失败模型失败', exc_info=True)
+            log.error(*log_nt('Failed to download model (download failure)'), exc_info=True)
             return False
 
     def unzip_model(self, zip_file_path: str):
@@ -111,7 +112,7 @@ class OnnxModelLoader:
         :param zip_file_path: 压缩文件路径
         :return:
         """
-        log.info('开始解压文件 %s', zip_file_path)
+        log.info(*log_nt('Start unzipping file %(p0)s', p0=zip_file_path))
 
         if not os.path.exists(self.model_dir_path):
             os.mkdir(self.model_dir_path)
@@ -119,7 +120,7 @@ class OnnxModelLoader:
         with zipfile.ZipFile(zip_file_path, 'r') as zip_ref:
             zip_ref.extractall(self.model_dir_path)
 
-        log.info('解压完成 %s', zip_file_path)
+        log.info(*log_nt('Extracted %(p0)s', p0=zip_file_path))
 
     def load_model(self) -> None:
         """
@@ -135,19 +136,19 @@ class OnnxModelLoader:
                 providers = ['DmlExecutionProvider']
             else:
                 providers = ['CPUExecutionProvider']
-                log.warning('未找到GPU执行提供程序，回退到CPU')
+                log.warning(*log_nt('GPU execution provider not found, falling back to CPU'))
         else:
             providers = ['CPUExecutionProvider']
 
         onnx_path = os.path.join(self.model_dir_path, 'model.onnx')
-        log.info('加载模型 %s', onnx_path)
+        log.info(*log_nt('Load model %(p0)s', p0=onnx_path))
 
         session_options = ort.SessionOptions()
         if "DmlExecutionProvider" in providers:
             session_options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
             session_options.enable_mem_pattern = False
 
-        log.info('开始创建ONNX Runtime会话 %s providers=%s', onnx_path, providers)
+        log.info(*log_nt('Creating ONNX Runtime session %(p0)s providers=%(p1)s', p0=onnx_path, p1=providers))
         self.session = gpu_executor.create_onnx_session(
             lambda: ort.InferenceSession(
                 onnx_path,
@@ -156,7 +157,7 @@ class OnnxModelLoader:
             ),
             providers=providers,
         )
-        log.info('创建ONNX Runtime会话完成 providers=%s', self.session.get_providers())
+        log.info(*log_nt('Create ONNX Runtime session completed providers=%(p0)s', p0=self.session.get_providers()))
         self.get_input_details()
         self.get_output_details()
 

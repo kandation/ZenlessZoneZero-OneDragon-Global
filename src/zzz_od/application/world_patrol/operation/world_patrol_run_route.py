@@ -9,6 +9,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cal_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.world_patrol import world_patrol_const
 from zzz_od.application.world_patrol.mini_map_wrapper import MiniMapWrapper
@@ -128,7 +129,7 @@ class WorldPatrolRunRoute(ZOperation):
         start_pos = self.ctx.world_patrol_service.get_route_pos_before_op_idx(self.route, self.current_idx)
         if start_pos is None:
             # ，
-            log.error('未找到初始坐标，请检查路线配置')
+            log.error(*log_nt('Initial coordinates not found, please check route configuration'))
             return self.round_fail(status=Lng.STATUS_K_5C45C72102)
         # ，，
         self.ctx.controller.stop_moving_forward()
@@ -199,7 +200,7 @@ class WorldPatrolRunRoute(ZOperation):
                 self.ctx.controller.start_moving_forward()
             # ，
             if self.pos_stuck_attempts > 0:
-                log.info('已到达目标点，重置脱困计数')
+                log.info(*log_nt('Reached target point, reset escape count'))
                 self.pos_stuck_attempts = 0
             return self.round_wait(status=f'已到达目标点 {target_pos}')
 
@@ -214,7 +215,7 @@ class WorldPatrolRunRoute(ZOperation):
         :return: 成功则返回新的坐标点，失败则返回 OperationRoundResult
         """
         if self.current_large_map is None:
-            log.error('缺少大地图数据，无法计算坐标')
+            log.error(*log_nt('Missing map data, cannot compute coordinates'))
             raise RuntimeError('缺少大地图数据，路线配置错误')
         # ，，
         if self.no_pos_start_time == 0:
@@ -284,10 +285,10 @@ class WorldPatrolRunRoute(ZOperation):
         """
         pos_distance = cal_utils.distance_between(self.current_pos, next_pos)
         if pos_distance > move_distance:
-            log.info(f'坐标跳变过大 舍弃 {next_pos} 距离 {pos_distance:.1f} 允许 {move_distance:.1f}')
+            log.info(*log_pt('Coordinate jump too large, discarded %(p0)s distance %(p1)s allowed %(p2)s', next_pos, pos_distance, move_distance))
             return False
         if not self._is_next_pos_in_angle_range(next_pos):
-            log.info(f'坐标方向偏离 舍弃 {next_pos}')
+            log.info(*log_pt('Coordinate deviation discarded %(p0)s', next_pos))
             return False
         return True
 
@@ -351,7 +352,7 @@ class WorldPatrolRunRoute(ZOperation):
                 self.ctx.controller.stop_moving_forward()
                 # ，
                 if self.is_restarted:
-                    log.error('[with-pos]再次卡住，跳过当前路线')
+                    log.error(*log_nt('[with-pos] Stuck again, skip current route'))
                     return True
                 # See code.
                 status = self._backtrack_step(next_pos, emit_log=True)
@@ -360,7 +361,7 @@ class WorldPatrolRunRoute(ZOperation):
                     self._do_unstuck_move('with-pos')
                     self.pos_stuck_attempts += 1
                     if self.pos_stuck_attempts >= 6:  # See code.
-                        log.info('[with-pos]卡住，重启当前路线')
+                        log.info(*log_nt('[with-pos] Stuck, restart current route'))
                         self.pos_stuck_attempts = 0
                         return True
                 elif status == 'started':
@@ -435,11 +436,11 @@ class WorldPatrolRunRoute(ZOperation):
             )
             if prev_pos is None or same_as_last:
                 if emit_log and same_as_last:
-                    log.info('回溯跳过，回溯点与上次相同')
+                    log.info(*log_nt('Backtrack skipped, point same as last'))
                 return 'unavailable'
 
             if emit_log:
-                log.info(f'尝试回溯到上一个目标点 {prev_pos}')
+                log.info(*log_pt('Attempting to backtrack to previous target %(p0)s', prev_pos))
             self.backtrack_active = True
             self.backtrack_target = prev_pos
             self.backtrack_deadline = now + 15.0
@@ -452,15 +453,15 @@ class WorldPatrolRunRoute(ZOperation):
         expired = now >= self.backtrack_deadline
         if not reached and not expired:
             if emit_log:
-                log.debug(f'回溯进行中，当前距离目标 {distance:.2f}，剩余时间 {self.backtrack_deadline - now:.1f}秒')
+                log.debug(*log_pt('Backtracking, distance to target %(p0)s, remaining %(p1)s seconds', distance, self.backtrack_deadline - now))
             return 'ongoing'
         target = self.backtrack_target
         if reached:
             self.ctx.controller.stop_moving_forward()
             if emit_log:
-                log.info(f'回溯成功，已到达 {target}')
+                log.info(*log_pt('Backtrack succeeded, reached %(p0)s', target))
         elif emit_log:
-            log.info('回溯超时')
+            log.info(*log_nt('Backtrack timeout'))
         # See code.
         self.last_backtrack_target = self.backtrack_target
         self.backtrack_active = False
@@ -476,9 +477,9 @@ class WorldPatrolRunRoute(ZOperation):
         # ，（/）
         self.ctx.auto_battle_context.switch_next()
         if tag == 'with-pos':
-            log.info(f'[{tag}] 脱困尝试 {self.pos_stuck_attempts + 1}/6，方向 {self.stuck_move_direction}')
+            log.info(*log_pt('[%(p0)s] Escape attempt %(p1)s/6, direction %(p2)s', tag, self.pos_stuck_attempts + 1, self.stuck_move_direction))
         else:
-            log.info(f'[{tag}] 本次脱困方向 {self.stuck_move_direction}')
+            log.info(*log_pt('[%(p0)s] Current escape direction %(p1)s', tag, self.stuck_move_direction))
         if self.stuck_move_direction == 0:  # See code.
             self.ctx.controller.move_a(press=True, press_time=1, release=True)
         elif self.stuck_move_direction == 1:  # See code.
@@ -613,7 +614,7 @@ def __debug(area_full_id: str, route_idx: int):
                 break
 
     if target_route is None:
-        log.error('未找到指定路线')
+        log.error(*log_nt('Specified route not found'))
         return
 
     op = WorldPatrolRunRoute(ctx, target_route)

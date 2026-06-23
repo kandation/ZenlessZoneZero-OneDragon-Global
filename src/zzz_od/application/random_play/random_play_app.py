@@ -14,6 +14,7 @@ from one_dragon.base.operation.operation_notify import NotifyTiming, node_notify
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cv2_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.random_play import random_play_const
 from zzz_od.application.random_play.random_play_config import (
@@ -178,16 +179,16 @@ class RandomPlayApp(ZApplication):
             if self._try_select_agent(agent_name, area):
                 return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '确认',
                                                          retry_wait=1)
-            log.info(f'代理人匹配失败: {agent_name}')
+            log.info(*log_pt('Agent matching failed: %(p0)s', agent_name))
 
         if self.node_retry_times >= 2:
             # ,
-            log.info('滚动多次仍未找到, 选择默认位置')
+            log.info(*log_nt('Not found after multiple scrolls, selecting default position'))
             self.round_by_click_area('影像店营业', '宣传员-1')
             return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '确认',
                                                      retry_wait=1)
         # See code.
-        log.info('所有候选代理人匹配失败, 向下滚动重试')
+        log.info(*log_nt('All candidate agents match failed, scroll down to retry'))
         self.scroll_area('影像店营业', '宣传员列表')
         return self.round_retry(wait=0.5)
 
@@ -264,7 +265,7 @@ class RandomPlayApp(ZApplication):
                 continue
             self._need_video_themes.append(theme)
 
-        log.info(f'所需主题 {self._need_video_themes}')
+        log.info(*log_pt('Required theme %(p0)s', self._need_video_themes))
         return self.round_success()
 
     @node_from(from_name=Lng.OP_K_4AD5271202)

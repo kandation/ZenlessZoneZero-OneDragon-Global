@@ -237,7 +237,7 @@ msgid "lng_op_k_2e5e8bb0cb"
 msgstr "初始化传送点搜索"
 
 msgid "lng_op_k_2ea890d436"
-msgstr "恶名狩猎"
+msgstr "Notorious Hunt"
 
 msgid "lng_op_k_2f188614ea"
 msgstr "点击空白处继续"
@@ -1149,7 +1149,7 @@ msgid "lng_op_k_d592b49db6"
 msgstr "区域巡防"
 
 msgid "lng_op_k_d5a27d4963"
-msgstr ""
+msgstr "พบแอปกลุ่มไม่ใช่ค่าเริ่มต้น %s รายการ กลุ่มค่าเริ่มต้น %s รายการ ล้มเหลว %s รายการ"
 
 msgid "lng_op_k_d679aea3aa"
 msgstr "กำลังรัน"
@@ -2070,7 +2070,7 @@ msgid "lng_status_k_d5dc341adc"
 msgstr "未识别有效按钮"
 
 msgid "lng_status_k_d77d2990f3"
-msgstr "刮刮卡"
+msgstr "บัตรขูด"
 
 msgid "lng_status_k_d7830eb429"
 msgstr "处于交互中"
@@ -3525,7 +3525,7 @@ msgid "lng_ui_k_6c5aacbb1b"
 msgstr "ร้านค้า-ซื้อด้วยเลือด"
 
 msgid "lng_ui_k_6d9083c9e9"
-msgstr ""
+msgstr "ยังไม่ได้ดาวน์โหลดโมเดลตรวจจับแฟลช — กรุณาดาวน์โหลดใน「ตั้งค่า → ดาวน์โหลดทรัพยากร」"
 
 msgid "lng_ui_k_6db60f70cc"
 msgstr "สนับสนุน"
@@ -3726,7 +3726,7 @@ msgid "lng_ui_k_82527044d4"
 msgstr "ตรวจสอบสถานะโค้ดปัจจุบันล้มเหลว"
 
 msgid "lng_ui_k_82b16c952f"
-msgstr ""
+msgstr "ยังไม่ได้ตั้งค่าเส้นทางเกม — กรุณาตั้งค่าใน「จัดการบัญชี → จัดการหลายบัญชี → ตั้งค่าบัญชีปัจจุบัน」"
 
 msgid "lng_ui_k_82cc843bff"
 msgstr "เปิดเกมใหม่และข้ามเส้นทาง"
@@ -3862,7 +3862,7 @@ msgid "lng_ui_k_924f67de61"
 msgstr "ประเภทบริการ"
 
 msgid "lng_ui_k_92bd9f8e45"
-msgstr "驱动盘拆解"
+msgstr "แยก Drive Disc"
 
 msgid "lng_ui_k_93a3735916"
 msgstr "Tinman\\'s Blend"
@@ -3943,7 +3943,7 @@ msgid "lng_ui_k_9bcbd65034"
 msgstr "ติดตั้งแบบกำหนดเอง"
 
 msgid "lng_ui_k_9bff7a874c"
-msgstr "兑换码"
+msgstr "รหัสแลก"
 
 msgid "lng_ui_k_9c094318bb"
 msgstr "เลือกเวลาออกเมื่อฟาร์มเพิ่ม"
@@ -4651,7 +4651,7 @@ msgid "lng_ui_k_e1fa469c62"
 msgstr "รับโค้ดระยะไกลล้มเหลว"
 
 msgid "lng_ui_k_e2eaf029b8"
-msgstr "Auto Dodge"
+msgstr "หลบอัตโนมัติ"
 
 msgid "lng_ui_k_e2fb29cf31"
 msgstr "เปิดรูปภาพ"
@@ -4741,7 +4741,7 @@ msgid "lng_ui_k_e9be1e5ee6"
 msgstr "สภาพแวดล้อมรันไทม์ของเวอร์ชันเป้าหมายไม่เข้ากันกับปัจจุบัน"
 
 msgid "lng_ui_k_e9e8054f8b"
-msgstr "邮件"
+msgstr "จดหมาย"
 
 msgid "lng_ui_k_e9eb4ed196"
 msgstr "รับที่อยู่พร็อกซีฟรีอัตโนมัติ"
@@ -5478,3 +5478,210 @@ msgstr "ห้องจำลองต่อสู้"
 
 msgid "代码已是最新版本"
 msgstr "โค้ดเป็นเวอร์ชันล่าสุดแล้ว"
+
+msgid "开"
+msgstr "เปิด"
+
+msgid "关"
+msgstr "ปิด"
+
+msgid "关闭"
+msgstr "ปิด"
+
+msgid "仅结束"
+msgstr "เมื่อจบเท่านั้น"
+
+msgid "开始和结束"
+msgstr "เริ่มและจบ"
+
+msgid "不发送开始和结束通知"
+msgstr "ไม่ส่งแจ้งเตือนตอนเริ่มและจบ"
+
+msgid "应用完成后发送通知"
+msgstr "ส่งแจ้งเตือนเมื่อแอปทำงานเสร็จ"
+
+msgid "应用开始和完成时发送通知"
+msgstr "ส่งแจ้งเตือนเมื่อแอปเริ่มและเสร็จ"
+
+msgid "仅失败"
+msgstr "เมื่อล้มเหลวเท่านั้น"
+
+msgid "逐条"
+msgstr "ทีละรายการ"
+
+msgid "合并"
+msgstr "รวมข้อความ"
+
+msgid "不发送节点细节通知"
+msgstr "ไม่ส่งรายละเอียดของแต่ละขั้นตอน"
+
+msgid "只在节点失败时立即通知"
+msgstr "แจ้งเตือนทันทีเมื่อขั้นตอนล้มเหลวเท่านั้น"
+
+msgid "每个标记节点完成后立即通知"
+msgstr "แจ้งเตือนทันทีเมื่อแต่ละขั้นตอนที่กำหนดเสร็จ"
+
+msgid "应用结束时合并发送节点细节"
+msgstr "รวมรายละเอียดขั้นตอนส่งครั้งเดียวเมื่อแอปจบ"
+
+msgid "SMTP邮件"
+msgstr "SMTP อีเมล"
+
+msgid "选择后自动填充相关配置"
+msgstr "เลือกแล้วเติมค่าที่เกี่ยวข้องอัตโนมัติ"
+
+msgid "将由自己发给自己"
+msgstr "ส่งถึงตัวเอง (อีเมลเดียวกัน)"
+
+msgid "SMTP 登录密码，也可能为特殊口令"
+msgstr "รหัสผ่าน SMTP หรือรหัสพิเศษ"
+
+msgid "可随意填写"
+msgstr "กรอกชื่อผู้ส่งได้ตามต้องการ"
+
+msgid "PowerShell 风格"
+msgstr "สไตล์ PowerShell"
+
+msgid "Unix 风格"
+msgstr "สไตล์ Unix"
+
+msgid "已向当前通知方式发送测试消息"
+msgstr "ส่งข้อความทดสอบไปยังช่องทางปัจจุบันแล้ว"
+
+msgid "正在向所有已配置的通知方式发送测试消息..."
+msgstr "กำลังส่งข้อความทดสอบไปยังช่องทางที่ตั้งค่าไว้ทั้งหมด..."
+
+msgid "已向所有已配置的通知方式发送测试消息"
+msgstr "ส่งข้อความทดสอบไปยังช่องทางที่ตั้งค่าไว้ทั้งหมดแล้ว"
+
+msgid "测试推送失败: %s"
+msgstr "ทดสอบการแจ้งเตือนล้มเหลว: %s"
+
+msgid "通用Webhook"
+msgstr "Webhook ทั่วไป"
+
+msgid "钉钉机器人"
+msgstr "บอท DingTalk"
+
+msgid "飞书/Lark 机器人"
+msgstr "บอท Feishu/Lark"
+
+msgid "企业微信机器人"
+msgstr "บอท WeCom"
+
+msgid "企业微信应用"
+msgstr "แอป WeCom"
+
+msgid "下面的方法无人维护，遇到问题请自行解决"
+msgstr "วิธีด้านล่างไม่มีการดูแลแล้ว หากพบปัญหากรุณาแก้ไขเอง"
+
+msgid "Discord 机器人"
+msgstr "บอท Discord"
+
+msgid "智能微秘书"
+msgstr "บอท AI Secretary"
+
+msgid "微加机器人"
+msgstr "บอท WePlus"
+
+msgid "Qmsg 酱"
+msgstr "Qmsg"
+
+msgid "Server酱"
+msgstr "ServerChan"
+
+msgid "Bark"
+msgstr "Bark"
+
+msgid "OneBot"
+msgstr "OneBot"
+
+msgid "PushPlus"
+msgstr "PushPlus"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "ntfy"
+msgstr "ntfy"
+
+msgid "GOTIFY"
+msgstr "GOTIFY"
+
+msgid "WxPusher"
+msgstr "WxPusher"
+
+msgid "PushMe"
+msgstr "PushMe"
+
+msgid "Chronocat"
+msgstr "Chronocat"
+
+msgid "iGot"
+msgstr "iGot"
+
+msgid "PushDeer"
+msgstr "PushDeer"
+
+msgid "Synology Chat"
+msgstr "Synology Chat"
+
+msgid "闪避"
+msgstr "หลบพื้นฐาน"
+
+msgid "切换角色-下一个"
+msgstr "สลับตัวละคร-ถัดไป"
+
+msgid "切换角色-强攻"
+msgstr "สลับตัวละคร-โจมตี"
+
+msgid "智能格挡"
+msgstr "กันชิงอัจฉริยะ"
+
+msgid "本-格挡"
+msgstr "เบน-กันชิง"
+
+msgid "闪A切下一个"
+msgstr "หลบ-A สลับถัดไป"
+
+msgid "闪A切强攻"
+msgstr "หลบ-A สลับโจมตี"
+
+msgid "Application launcher"
+msgstr "ตัวเปิดแอปพลิเคชัน"
+
+msgid "Show help message"
+msgstr "แสดงข้อความช่วยเหลือ"
+
+msgid "Close the game after the run completes"
+msgstr "ปิดเกมหลังรันเสร็จ"
+
+msgid "Shut down PC after run; optional delay in seconds (default 60)"
+msgstr "ปิดเครื่องหลังรันเสร็จ ระบุวินาทีรอได้ (ค่าเริ่มต้น 60)"
+
+msgid "Account instance indices to run, comma-separated (e.g. 1,2)"
+msgstr "รันบัญชีอินสแตนซ์ใด คั่นด้วยจุลภาค (เช่น 1,2)"
+
+msgid "OneDragon application launcher"
+msgstr "ตัวเปิดแอป OneDragon"
+
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+msgid "Synced"
+msgstr "ซิงค์แล้ว"
+
+msgid "Configured"
+msgstr "ตั้งค่าแล้ว"
+
+msgid "Not installed"
+msgstr "ยังไม่ได้ติดตั้ง"
+
+msgid "Not synced"
+msgstr "ยังไม่ได้ซิงค์"
+
+msgid "Not configured"
+msgstr "ยังไม่ได้ตั้งค่า"
+
+msgid "Update required"
+msgstr "ต้องอัปเดต"

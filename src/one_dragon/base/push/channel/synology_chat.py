@@ -11,6 +11,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -92,7 +93,7 @@ class SynologyChat(PushChannel):
                 return False, f"推送失败，状态码：{response.status_code}"
 
         except Exception as e:
-            log.error("Synology Chat 推送异常", exc_info=True)
+            log.error(*log_nt('Synology Chat push error'), exc_info=True)
             return False, f"Synology Chat 推送异常: {str(e)}"
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:

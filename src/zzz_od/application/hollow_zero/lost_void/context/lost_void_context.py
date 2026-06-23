@@ -10,6 +10,7 @@ from one_dragon.base.screen import screen_utils
 from one_dragon.base.screen.screen_utils import FindAreaResultEnum
 from one_dragon.utils import cv2_utils, os_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.yolo.detect_utils import DetectFrameResult
 from zzz_od.application.hollow_zero.lost_void import lost_void_const
@@ -431,7 +432,7 @@ class LostVoidContext:
         display_text = ', '.join([i.artifact.display_name for i in artifact_pos_list]) if len(artifact_pos_list) > 0 else '无'
         primary_cnt = len([i for i in artifact_pos_list if i.is_primary_name])
         secondary_cnt = len(artifact_pos_list) - primary_cnt
-        log.info(f'当前识别藏品 主选={primary_cnt} 次选={secondary_cnt} {display_text}')
+        log.info(*log_pt('Current collection: primary=%(p0)s secondary=%(p1)s %(p2)s', primary_cnt, secondary_cnt, display_text))
 
         return artifact_pos_list
 
@@ -449,7 +450,7 @@ class LostVoidContext:
         try:
             area = self.ctx.screen_loader.get_area(screen_name, '区域-藏品名称')
         except Exception as e:
-            log.warning(f'获取区域失败 screen={screen_name} area=区域-藏品名称 err={e}')
+            log.warning(*log_pt('Failed to get area: screen=%(p0)s area=area-collection err=%(p1)s', screen_name, e))
             return []
 
         ocr_result_map = self.ctx.ocr_service.get_ocr_result_map(
@@ -663,14 +664,14 @@ class LostVoidContext:
 
         raw_artifact_list = list(artifact_list)
         raw_text = '; '.join([fmt_artifact(pos, idx) for idx, pos in enumerate(raw_artifact_list)]) if len(raw_artifact_list) > 0 else '无'
-        log.debug(f'优先级输入候选(去重前) 共{len(raw_artifact_list)}个: {raw_text}')
+        log.debug(*log_pt('Priority input candidates (before dedup) count=%(p0)s: %(p1)s', len(raw_artifact_list), raw_text))
 
         artifact_list = self.remove_overlapping_artifacts(artifact_list)
         artifact_list = sorted(artifact_list, key=lambda i: (i.rect.center.x, i.rect.center.y))
 
-        log.debug(f'当前考虑优先级 数量={choose_num} NEW!={consider_priority_new} 第一优先级={consider_priority_1} 第二优先级={consider_priority_2} 其他={consider_not_in_priority}')
+        log.debug(*log_pt('Currently considering priorities count=%(p0)s NEW!=%(p1)s first priority=%(p2)s second priority=%(p3)s others=%(p4)s', choose_num, consider_priority_new, consider_priority_1, consider_priority_2, consider_not_in_priority))
         dedup_text = '; '.join([fmt_artifact(pos, idx) for idx, pos in enumerate(artifact_list)]) if len(artifact_list) > 0 else '无'
-        log.debug(f'优先级输入候选(去重后) 共{len(artifact_list)}个: {dedup_text}')
+        log.debug(*log_pt('Priority input candidates (after dedup) count=%(p0)s: %(p1)s', len(artifact_list), dedup_text))
 
         # See code.
         priority_list_to_consider = []
@@ -688,8 +689,8 @@ class LostVoidContext:
 
         p1_text = ', '.join(final_priority_list_1) if len(final_priority_list_1) > 0 else '空'
         p2_text = ', '.join(self.challenge_config.artifact_priority_2) if consider_priority_2 and len(self.challenge_config.artifact_priority_2) > 0 else '空'
-        log.debug(f'优先级规则 第一优先级={p1_text}')
-        log.debug(f'优先级规则 第二优先级={p2_text}')
+        log.debug(*log_pt('Priority rule first=%(p0)s', p1_text))
+        log.debug(*log_pt('Priority rule second=%(p0)s', p2_text))
 
         priority_idx_list: list[int] = []  # See code.
         choose_reason_map: dict[int, str] = {}
@@ -698,14 +699,14 @@ class LostVoidContext:
         primary_idx_list = [i for i in all_idx_list if artifact_list[i].is_primary_name]
         secondary_idx_list = [i for i in all_idx_list if not artifact_list[i].is_primary_name]
         ignored_text = ', '.join([str(i) for i in sorted(list(ignored_idx_set))]) if len(ignored_idx_set) > 0 else '无'
-        log.debug(f'优先级分组 忽略下标={ignored_text} 主选下标={primary_idx_list} 次选下标={secondary_idx_list}')
+        log.debug(*log_pt('Priority group ignore=%(p0)s primary=%(p1)s secondary=%(p2)s', ignored_text, primary_idx_list, secondary_idx_list))
 
         def add_idx_if_absent(target_idx: int, reason: str) -> None:
             if target_idx in priority_idx_list:
                 return
             priority_idx_list.append(target_idx)
             choose_reason_map[target_idx] = reason
-            log.debug(f'候选入队 {fmt_artifact(artifact_list[target_idx], target_idx)} 原因={reason}')
+            log.debug(*log_pt('Candidate enqueue %(p0)s reason=%(p1)s', fmt_artifact(artifact_list[target_idx], target_idx), reason))
 
         # ：，
         for group_name, group_idx_list in [('主选', primary_idx_list), ('次选', secondary_idx_list)]:
@@ -737,9 +738,9 @@ class LostVoidContext:
                             add_idx_if_absent(idx, f'{group_name}-{list_name} 命中规则="{priority_rule}"')
                     if len(matched_idx_list) > 0:
                         hit_text = ', '.join([fmt_artifact(artifact_list[idx], idx) for idx in matched_idx_list])
-                        log.debug(f'规则命中 {group_name}-{list_name} 规则="{priority_rule}" 命中={hit_text}')
+                        log.debug(*log_pt('Rule hit %(p0)s-%(p1)s rule="%(p2)s" hit=%(p3)s', group_name, list_name, priority_rule, hit_text))
                     else:
-                        log.debug(f'规则未命中 {group_name}-{list_name} 规则="{priority_rule}"')
+                        log.debug(*log_pt('Rule not hit %(p0)s-%(p1)s rule="%(p2)s"', group_name, list_name, priority_rule))
 
             # 3)
             if consider_not_in_priority:
@@ -762,9 +763,9 @@ class LostVoidContext:
             selected_detail.append(f'{fmt_artifact(pos, idx)} 原因={reason}')
         selected_text = '; '.join(selected_detail) if len(selected_detail) > 0 else '无'
         queue_text = ', '.join([str(i) for i in priority_idx_list]) if len(priority_idx_list) > 0 else '空'
-        log.debug(f'优先级入队顺序 下标={queue_text}')
-        log.debug(f'当前符合优先级列表 {display_text}')
-        log.debug(f'最终选择明细 {selected_text}')
+        log.debug(*log_pt('Priority enqueue order index=%(p0)s', queue_text))
+        log.debug(*log_pt('Currently matching priority list %(p0)s', display_text))
+        log.debug(*log_pt('Final selection details %(p0)s', selected_text))
 
         return result_list
 
@@ -795,7 +796,7 @@ class LostVoidContext:
 
                 if x_distance < 100:  # See code.
                     overlapping_arts.append(next_art)
-                    log.debug(f'发现重叠藏品: {current_art.artifact.display_name} 和 {next_art.artifact.display_name}, 距离: {x_distance}')
+                    log.debug(*log_pt('Found overlapping collectibles: %(p0)s and %(p1)s, distance: %(p2)s', current_art.artifact.display_name, next_art.artifact.display_name, x_distance))
                     j += 1
                 else:
                     break  # ，
@@ -806,7 +807,7 @@ class LostVoidContext:
 
             if len(overlapping_arts) > 1:
                 removed_arts = [art.artifact.display_name for art in overlapping_arts if art != best_art]
-                log.debug(f'保留 {best_art.artifact.display_name}，移除 {", ".join(removed_arts)}')
+                log.debug(*log_pt('Keep %(p0)s, remove %(p1)s', best_art.artifact.display_name, ", ".join(removed_arts)))
 
             # See code.
             i = j

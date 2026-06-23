@@ -10,6 +10,7 @@ from one_dragon.base.operation.operation_notify import NotifyTiming, node_notify
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.charge_plan import charge_plan_const
 from zzz_od.application.charge_plan.charge_plan_config import (
@@ -135,7 +136,7 @@ class CombatSimulation(ZOperation):
 
             if click_pos:
                 target_point = Point(click_pos[0], click_pos[1])
-                log.info(f'找到代理人目标，点击位置: {target_point}')
+                log.info(*log_pt('Found agent target, click position: %(p0)s', target_point))
 
             if target_point is None:
                 start = area.center + Point(-100, 0)
@@ -194,11 +195,11 @@ class CombatSimulation(ZOperation):
             return self.round_retry(result.status, wait=1)
 
         for i in range(1, 6):
-            log.info('开始取消已选择数量 %d', i)
+            log.info(*log_nt('Start canceling selected quantity %(p0)d', p0=i))
             self.round_by_click_area('实战模拟室', '内层-已选择卡片1')
             time.sleep(0.5)
         for i in range(1, int(self.plan.card_num) + 1):
-            log.info('开始选择数量 %d', i)
+            log.info(*log_nt('Start selecting quantity %(p0)d', p0=i))
             self.round_by_click_area('实战模拟室', '内层-卡片1')
             time.sleep(0.5)
 

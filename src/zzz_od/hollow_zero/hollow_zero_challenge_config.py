@@ -5,6 +5,7 @@ from typing import List
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.utils import os_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 
@@ -187,7 +188,7 @@ def get_all_hollow_zero_challenge_config(with_sample: bool = True) -> List[Hollo
             config = HollowZeroChallengeConfig(module_name)
             config_list.append(config)
         except Exception:
-            log.error('配置文件读取错误 跳过 %s', config_name)
+            log.error(*log_nt('Config file read error, skip %(p0)s', p0=config_name))
     return config_list
 
 

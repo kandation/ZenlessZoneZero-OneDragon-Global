@@ -3,6 +3,7 @@ import re
 import requests
 
 from one_dragon.envs.env_config import EnvConfig
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -26,24 +27,24 @@ class GhProxyService:
             response.raise_for_status()
             js_content = response.text
         except Exception:
-            log.error('自动获取免费代理地址失败', exc_info=True)
+            log.error(*log_nt('Failed to get free proxy address'), exc_info=True)
             return
 
         url_prefix = '<a href=\\\\\\"'
         url_prefix_idx = js_content.find(url_prefix)
         if url_prefix_idx == -1:
-            log.error('自动获取免费代理地址失败')
+            log.error(*log_nt('Failed to get free proxy address'))
             return
 
         url_suffix = '\\\\\\" target='
         url_suffix_idx = js_content.find(url_suffix)
         if url_suffix_idx == -1:
-            log.error('自动获取免费代理地址失败')
+            log.error(*log_nt('Failed to get free proxy address'))
             return
 
         another_url_prefix_idx = js_content.find(url_prefix, url_suffix_idx)  # <a href>
         if another_url_prefix_idx != -1:
-            log.error('自动获取免费代理地址失败 有多个 <a href> 标签')
+            log.error(*log_nt('Failed to get free proxy address: multiple <a href> tags'))
             return
 
         proxy_url = js_content[url_prefix_idx + len(url_prefix):url_suffix_idx]
@@ -52,10 +53,10 @@ class GhProxyService:
 
         # See code.
         if not re.match(pattern, proxy_url):
-            log.error('自动获取免费代理地址失败 提取域名不合法 %s', proxy_url)
+            log.error(*log_nt('Failed to get free proxy address: invalid domain %(p0)s', p0=proxy_url))
             return
 
-        log.info('自动获取免费代理地址成功 %s', proxy_url)
+        log.info(*log_nt('Got free proxy address: %(p0)s', p0=proxy_url))
         self.env_config.gh_proxy_url = proxy_url
 
 

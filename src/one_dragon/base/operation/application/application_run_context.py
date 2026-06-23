@@ -9,6 +9,7 @@ from one_dragon.base.operation.context_event_bus import ContextEventBus
 from one_dragon.base.operation.notify_pool import NotifyPool
 from one_dragon.utils import thread_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 
@@ -313,10 +314,10 @@ class ApplicationRunContext:
             bool: 是否成功开始运行
         """
         if not self.is_context_stop:
-            log.error("请先结束其他运行中的功能 再启动")
+            log.error(*log_nt('Please stop other running functions first before starting'))
             return False
         if self.ctx.controller is None:
-            log.error("未初始化控制器")
+            log.error(*log_nt('Controller not initialized'))
             return False
 
         if self.ctx.controller.init_before_context_run():
@@ -339,7 +340,7 @@ class ApplicationRunContext:
         if self.is_context_running:  # See code.
             self.switch_context_pause_and_run()
         self._run_state = ApplicationRunContextStateEnum.STOP
-        log.info("停止运行")
+        log.info(*log_nt('Stop running'))
         self.event_bus.dispatch_event(
             ApplicationRunContextStateEventEnum.STOP, self._run_state
         )
@@ -351,13 +352,13 @@ class ApplicationRunContext:
         根据当前状态在暂停和运行之间切换，并发送相应的事件。
         """
         if self._run_state == ApplicationRunContextStateEnum.RUNNING:
-            log.info("暂停运行")
+            log.info(*log_nt('Paused running'))
             self._run_state = ApplicationRunContextStateEnum.PAUSE
             self.event_bus.dispatch_event(
                 ApplicationRunContextStateEventEnum.PAUSE, self._run_state
             )
         elif self._run_state == ApplicationRunContextStateEnum.PAUSE:
-            log.info("恢复运行")
+            log.info(*log_nt('Resume operation'))
             self._run_state = ApplicationRunContextStateEnum.RUNNING
             self.event_bus.dispatch_event(
                 ApplicationRunContextStateEventEnum.RESUME, self._run_state
@@ -399,13 +400,13 @@ class ApplicationRunContext:
         while not self.ctx.ready_for_application:
             now = time.time()
             if now - start_time >= init_timeout:
-                log.error("等待应用 {} 初始化超时", app_id)
+                log.error(*log_pt('Waiting for app %(p0)s initialization timeout', app_id))
                 return False
 
             time.sleep(1)
 
         if not self.is_app_registered(app_id):
-            log.error("应用 {} 未注册", app_id)
+            log.error(*log_nt('Application %(p0)s not registered', p0=app_id))
             return False
 
         if not self.start_running():
@@ -413,7 +414,7 @@ class ApplicationRunContext:
 
         app = self.get_application(app_id, instance_idx, group_id)
         if app is None:
-            log.error("应用 {} 未注册", app_id)
+            log.error(*log_nt('Application %(p0)s not registered', p0=app_id))
             return False
 
         try:
@@ -424,7 +425,7 @@ class ApplicationRunContext:
 
             op_result = app.execute()
         except Exception:
-            log.error("运行应用 {} 失败", app_id)
+            log.error(*log_pt('Failed to run app %(p0)s', app_id))
         finally:
             self.stop_running()
             self.current_app_id = None

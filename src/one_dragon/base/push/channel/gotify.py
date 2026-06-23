@@ -6,6 +6,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -80,7 +81,7 @@ class Gotify(PushChannel):
 
             # Gotify ，
             if image is not None:
-                log.info("Gotify 暂不支持图片推送，仅发送文本消息")
+                log.info(*log_nt('Gotify does not support image push yet, only sending text message'))
 
             # See code.
             data = {
@@ -98,7 +99,7 @@ class Gotify(PushChannel):
                 result = response.json()
 
                 if result.get("id"):
-                    log.info("gotify 推送成功！")
+                    log.info(*log_nt('Gotify push succeeded!'))
                     return True, "推送成功"
                 else:
                     error_msg = f"gotify 推送失败！"

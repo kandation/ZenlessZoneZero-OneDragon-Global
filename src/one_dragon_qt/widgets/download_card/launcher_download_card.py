@@ -13,6 +13,7 @@ from one_dragon.base.web.common_downloader import CommonDownloaderParam
 from one_dragon.envs.env_config import DEFAULT_ENV_PATH
 from one_dragon.utils import app_utils, os_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.setting_card.common_download_card import (
     ZipDownloaderSettingCard,
@@ -316,9 +317,9 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
                 if backup and dst.exists():
                     dst.unlink()
                 src.replace(dst)
-                log.info(f'{action}文件: {src.name} -> {dst.name}')
+                log.info(*log_pt('%(p0)s file: %(p1)s -> %(p2)s', action, src.name, dst.name))
             except Exception as e:
-                log.error(f'{action}文件失败 {src.name}: {e}')
+                log.error(*log_pt('%(p0)s file failed %(p1)s: %(p2)s', action, src.name, e))
 
         # .runtime
         if self._is_runtime:
@@ -330,9 +331,9 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
                     if dst_d.exists():
                         shutil.rmtree(dst_d)
                     src_d.rename(dst_d)
-                    log.info(f'{action}目录: {src_d.name} -> {dst_d.name}')
+                    log.info(*log_pt('%(p0)s directory: %(p1)s -> %(p2)s', action, src_d.name, dst_d.name))
                 except Exception as e:
-                    log.error(f'{action}目录失败 {src_d.name}: {e}')
+                    log.error(*log_pt('%(p0)s directory failed %(p1)s: %(p2)s', action, src_d.name, e))
 
     def _delete_legacy_files(self) -> None:
         """
@@ -351,9 +352,9 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
             if legacy_path.exists():
                 try:
                     legacy_path.unlink()
-                    log.info(f'删除旧版本遗留文件: {legacy_file}')
+                    log.info(*log_pt('Delete old version residual file: %(p0)s', legacy_file))
                 except Exception as e:
-                    log.error(f'删除旧版本遗留文件失败 {legacy_file}: {e}')
+                    log.error(*log_pt('Delete old version residual file failed %(p0)s: %(p1)s', legacy_file, e))
 
     def _cleanup_backup(self) -> None:
         """删除备份的启动器文件（以及集成启动器的 .runtime.bak 目录）。"""
@@ -363,18 +364,18 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
         if bak_path.exists():
             try:
                 bak_path.unlink()
-                log.info(f'删除备份文件: {self._backup_name}')
+                log.info(*log_pt('Delete backup file: %(p0)s', self._backup_name))
             except Exception as e:
-                log.error(f'删除备份文件失败 {self._backup_name}: {e}')
+                log.error(*log_pt('Delete backup file failed %(p0)s: %(p1)s', self._backup_name, e))
 
         if self._is_runtime:
             rt_bak = work_dir / RUNTIME_DIR_BACKUP
             if rt_bak.exists():
                 try:
                     shutil.rmtree(rt_bak)
-                    log.info(f'删除备份目录: {RUNTIME_DIR_BACKUP}')
+                    log.info(*log_pt('Delete backup directory: %(p0)s', RUNTIME_DIR_BACKUP))
                 except Exception as e:
-                    log.error(f'删除备份目录失败 {RUNTIME_DIR_BACKUP}: {e}')
+                    log.error(*log_pt('Delete backup directory failed %(p0)s: %(p1)s', RUNTIME_DIR_BACKUP, e))
 
     def _on_download_finish(self, success: bool, message: str) -> None:
         """下载完成后处理备份：成功则删除备份，失败则回滚。"""

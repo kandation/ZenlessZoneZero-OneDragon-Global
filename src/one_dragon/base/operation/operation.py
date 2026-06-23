@@ -29,6 +29,7 @@ from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.base.screen.screen_utils import FindAreaResultEnum, OcrClickResultEnum
 from one_dragon.utils import debug_utils, str_utils
 from one_dragon.utils.i18_utils import coalesce_gt, gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 
@@ -393,7 +394,7 @@ class Operation(OperationBase):
         try:
             self._init_before_execute()
         except Exception:
-            log.error('初始化失败', exc_info=True)
+            log.error(*log_nt('Initialization failed'), exc_info=True)
             return self.op_fail('初始化失败')
 
         op_result: OperationResult | None = None
@@ -423,7 +424,7 @@ class Operation(OperationBase):
                         pass
                     else:
                         arrow = f"{from_node_name} -> {node_name}" if self._previous_node is not None else node_name
-                        log.info('%s 节点 %s 返回状态 %s', self.display_name, arrow, round_result_status)
+                        log.info(*log_nt('%(p0)s node %(p1)s returned status %(p2)s', p0=self.display_name, p1=arrow, p2=round_result_status))
                     self._emit_overlay_round_trace(
                         from_node_name=from_node_name,
                         node_name=node_name,
@@ -435,9 +436,9 @@ class Operation(OperationBase):
                 round_result: OperationRoundResult = self.round_retry('异常')
                 if self.last_screenshot is not None:
                     file_name = self.save_screenshot()
-                    log.error('%s 执行出错 相关截图保存至 %s', self.display_name, file_name, exc_info=True)
+                    log.error(*log_nt('%(p0)s execution error, related screenshot saved to %(p1)s', p0=self.display_name, p1=file_name), exc_info=True)
                 else:
-                    log.error('%s 执行出错', self.display_name, exc_info=True)
+                    log.error(*log_nt('%(p0)s execution error', p0=self.display_name), exc_info=True)
                 self._emit_overlay_timeline(
                     category="node",
                     title=self.display_name,
@@ -474,7 +475,7 @@ class Operation(OperationBase):
                     op_result = self.op_fail(round_result.status, round_result.data)
                     break
                 else:
-                    log.error('%s 执行返回结果错误 %s', self.display_name, op_result)
+                    log.error(*log_nt('%(p0)s execution result error %(p1)s', p0=self.display_name, p1=op_result))
                     op_result = self.op_fail(round_result.status)
                     break
             else:  # See code.
@@ -669,9 +670,9 @@ class Operation(OperationBase):
         """
         self.ctx.unlisten_all_event(self)
         if result.success:
-            log.info('%s 执行成功 返回状态 %s', self.display_name, coalesce_gt(result.status, '成功', model='ui'))
+            log.info(*log_nt('%(p0)s execution succeeded, returned status %(p1)s', p0=self.display_name, p1=coalesce_gt(result.status, '成功', model='ui')))
         else:
-            log.error('%s 执行失败 返回状态 %s', self.display_name, coalesce_gt(result.status, '失败', model='ui'))
+            log.error(*log_nt('%(p0)s execution failed, returned status %(p1)s', p0=self.display_name, p1=coalesce_gt(result.status, '失败', model='ui')))
         self._emit_overlay_timeline(
             category="operation",
             title=self.display_name,
@@ -1410,7 +1411,7 @@ class Operation(OperationBase):
         self.ctx.screen_loader.update_current_screen_name(current_screen_name)
         if current_screen_name is None:
             return self.round_retry(Operation.STATUS_SCREEN_UNKNOWN, wait=retry_wait, wait_round_time=retry_wait_round)
-        log.debug(f'当前识别画面 {current_screen_name}')
+        log.debug(*log_pt('Current screen %(p0)s', current_screen_name))
         if current_screen_name == screen_name:
             return self.round_success(current_screen_name, wait=success_wait, wait_round_time=success_wait_round)
 

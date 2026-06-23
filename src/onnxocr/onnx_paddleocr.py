@@ -1,38 +1,32 @@
 import argparse
+import logging
 import time
 
 from onnxocr.predict_system import TextSystem
 from onnxocr.utils import draw_ocr
 from onnxocr.utils import infer_args as init_args
 
+log = logging.getLogger(__name__)
+
 
 class ONNXPaddleOcr(TextSystem):
-    """
-    onnxruntime支持的opset
-    https://onnxruntime.ai/docs/reference/compatibility.html
-    """
+    """ONNX Runtime PaddleOCR wrapper."""
 
     def __init__(self, **kwargs):
-        # See code.
         parser = init_args()
         inference_args_dict = {}
         for action in parser._actions:
             inference_args_dict[action.dest] = action.default
         params = argparse.Namespace(**inference_args_dict)
 
-        # params.rec_image_shape = "3, 32, 320"
         params.rec_image_shape = "3, 48, 320"
-
-        # See code.
         params.__dict__.update(**kwargs)
-
-        # See code.
         super().__init__(params)
 
     def ocr(self, img, det=True, rec=True, cls=True) -> list:
-        if cls == True and self.use_angle_cls == False:
-            print(
-                "Since the angle classifier is not initialized, the angle classifier will not be uesd during the forward process"
+        if cls and not self.use_angle_cls:
+            log.warning(
+                'Angle classifier not initialized; skipping classification during forward pass'
             )
 
         try:
@@ -42,47 +36,43 @@ class ONNXPaddleOcr(TextSystem):
                 tmp_res = [[box.tolist(), res] for box, res in zip(dt_boxes, rec_res)]
                 ocr_res.append(tmp_res)
                 return ocr_res
-            elif det and not rec:
+            if det and not rec:
                 ocr_res = []
                 dt_boxes = self.text_detector(img)
                 tmp_res = [box.tolist() for box in dt_boxes]
                 ocr_res.append(tmp_res)
                 return ocr_res
-            else:
-                ocr_res = []
-                cls_res = []
 
-                if not isinstance(img, list):
-                    img = [img]
-                if self.use_angle_cls and cls:
-                    img, cls_res_tmp = self.text_classifier(img)
-                    if not rec:
-                        cls_res.append(cls_res_tmp)
-                rec_res = self.text_recognizer(img)
-                ocr_res.append(rec_res)
+            ocr_res = []
+            cls_res = []
 
+            if not isinstance(img, list):
+                img = [img]
+            if self.use_angle_cls and cls:
+                img, cls_res_tmp = self.text_classifier(img)
                 if not rec:
-                    return cls_res
-                return ocr_res
+                    cls_res.append(cls_res_tmp)
+            rec_res = self.text_recognizer(img)
+            ocr_res.append(rec_res)
+
+            if not rec:
+                return cls_res
+            return ocr_res
         except Exception:
-            from one_dragon.utils.log_utils import log
-            log.error('OCR推理出错', exc_info=True)
+            log.error('OCR inference error', exc_info=True)
             try:
                 from one_dragon.utils import debug_utils
                 debug_image = img[0] if isinstance(img, list) else img
                 debug_utils.save_debug_image(image=debug_image, prefix='ocr_error')
             except Exception:
-                log.warning('保存OCR错误调试图片失败', exc_info=True)
+                log.warning('Failed to save OCR error debug image', exc_info=True)
             raise
 
 
 def sav2Img(org_img, result, name="draw_ocr.jpg"):
-    # See code.
     from PIL import Image
 
     result = result[0]
-    # image = Image.open(img_path).convert('RGB')
-    # BGR2RGB
     image = org_img[:, :, ::-1]
     boxes = [line[0] for line in result]
     txts = [line[1][0] for line in result]
@@ -99,13 +89,14 @@ def __debug():
     models_dir = os_utils.get_path_under_work_dir('assets', 'models', 'onnx_ocr', 'ppocrv5')
 
     model = ONNXPaddleOcr(
-                    use_angle_cls=False, use_gpu=False,
-                    det_model_dir=os.path.join(models_dir, 'det.onnx'),
-                    rec_model_dir=os.path.join(models_dir, 'rec.onnx'),
-                    cls_model_dir=os.path.join(models_dir, 'cls.onnx'),
-                    rec_char_dict_path=os.path.join(models_dir, 'ppocrv5_dict.txt'),
-                    vis_font_path=os.path.join(models_dir, 'simfang.ttf'),
-                )
+        use_angle_cls=False,
+        use_gpu=False,
+        det_model_dir=os.path.join(models_dir, 'det.onnx'),
+        rec_model_dir=os.path.join(models_dir, 'rec.onnx'),
+        cls_model_dir=os.path.join(models_dir, 'cls.onnx'),
+        rec_char_dict_path=os.path.join(models_dir, 'ppocrv5_dict.txt'),
+        vis_font_path=os.path.join(models_dir, 'simfang.ttf'),
+    )
 
     img = debug_utils.get_debug_image('1')
     s = time.time()

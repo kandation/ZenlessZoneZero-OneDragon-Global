@@ -37,6 +37,7 @@ from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField
 from one_dragon.base.push.push_config import PushConfig, PushProxy
 from one_dragon.utils import thread_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 if TYPE_CHECKING:
@@ -165,12 +166,12 @@ class PushService:
                     proxy_url=self.get_proxy(),
                 )
                 if not ok:
-                    log.error(f'推送失败: {channel_id} {msg}')
+                    log.error(*log_pt('Push failed: %(p0)s %(p1)s', channel_id, msg))
                     err_msg += f'{channel_id} {msg}\n'
                     continue
 
                 any_ok = True
-                log.info(f'推送成功: {channel_id}')
+                log.info(*log_pt('Push succeeded: %(p0)s', channel_id))
 
             if not any_push:
                 return False, '没有可用的推送渠道'
@@ -283,12 +284,12 @@ class PushService:
                     proxy_url=self.get_proxy(),
                 )
                 if not ok:
-                    log.error(f'合并推送失败: {cid} {msg}')
+                    log.error(*log_pt('Merge push failed: %(p0)s %(p1)s', cid, msg))
                     err_msg += f'{cid} {msg}\n'
                     continue
 
                 any_ok = True
-                log.info(f'合并推送成功: {cid}')
+                log.info(*log_pt('Merge push succeeded: %(p0)s', cid))
 
             if not any_push:
                 return False, '没有可用的推送渠道'

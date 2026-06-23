@@ -12,6 +12,7 @@ from one_dragon.base.operation.operation_base import OperationResult
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 
@@ -94,7 +95,7 @@ class OneDragonApp(Application):
         if self._instance_idx >= len(self._instance_list):
             self._instance_idx = 0
         self.ctx.switch_instance(self._instance_list[self._instance_idx].idx)
-        log.info('下一个实例 %s', self.ctx.one_dragon_config.current_active_instance.name)
+        log.info(*log_nt('Next instance %(p0)s', p0=self.ctx.one_dragon_config.current_active_instance.name))
 
         if (self._last_account_config is not None
             and self._last_account_config.game_path != self.ctx.game_account_config.game_path
@@ -116,7 +117,7 @@ class OneDragonApp(Application):
             return self.round_retry('检查是否关闭成功', wait=3)
 
         # , ,
-        log.info('等待游戏占用文件释放(10s)...')
+        log.info(*log_nt('Waiting for game to release file lock (10s)...'))
         return self.round_success(wait=10)
 
     @node_from(from_name=Lng.OP_K_C794CE99DE)

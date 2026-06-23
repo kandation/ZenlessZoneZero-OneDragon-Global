@@ -13,6 +13,7 @@ from one_dragon.base.controller.pc_screenshot.print_window_screencapper import (
 from one_dragon.base.controller.pc_screenshot.screencapper_base import ScreencapperBase
 from one_dragon.base.geometry.rectangle import Rect
 from one_dragon.envs.env_config import ScreenshotMethodEnum
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -48,7 +49,7 @@ class PcScreenshotController:
             截图数组，失败返回 None
         """
         if not self.active_strategy_name and not independent:
-            log.error("截图方法尚未初始化，请先调用 init_screenshot()")
+            log.error(*log_nt('Screenshot method not initialized, call init_screenshot() first'))
             return None
 
         rect: Rect = self.game_win.win_rect

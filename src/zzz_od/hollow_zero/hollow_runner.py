@@ -11,6 +11,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cal_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.hollow_zero.withered_domain import withered_domain_const
 from zzz_od.application.hollow_zero.withered_domain.withered_domain_config import (
@@ -160,7 +161,7 @@ class HollowRunner(ZOperation):
         any_match = False
         if normal_event is not None:
             any_match = True
-            log.info('匹配普通事件 [%s]', event_name)
+            log.info(*log_nt('Match normal event [%(p0)s]', p0=event_name))
             if normal_event.is_entry_opt:
                 self._handled_events.add(event_name)
             op = NormalEventHandler(self.ctx, normal_event)
@@ -170,7 +171,7 @@ class HollowRunner(ZOperation):
 
         if event_name in self._special_event_handlers:
             any_match = True
-            log.info('匹配特殊事件 [%s]', event_name)
+            log.info(*log_nt('Match special event [%(p0)s]', p0=event_name))
             special_event = hollow_event_utils.get_special_event_by_name(event_name)
             if special_event.is_entry_opt:
                 self._handled_events.add(event_name)
@@ -203,7 +204,7 @@ class HollowRunner(ZOperation):
         # if target_node.entry.entry_name == '':  #
         # return self.round_fail('')
         next_to_move = target_node.next_node_to_move
-        log.info(f"前往目标: [{target_node.entry.entry_name}] 当前移动: [{next_to_move.entry.entry_name}]")
+        log.info(*log_pt('Go to target: [%(p0)s] current move: [%(p1)s]', target_node.entry.entry_name, next_to_move.entry.entry_name))
 
         # 999
         pathfinding_success = next_to_move is not None and next_to_move.path_step_cnt != 999

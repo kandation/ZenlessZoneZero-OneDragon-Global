@@ -15,6 +15,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -107,12 +108,12 @@ class WorkWeixinApp(PushChannel):
                     access_token = data["access_token"]
                     expires_in = data["expires_in"]  # 7200
                     self._last_access_token_info = (access_token, time.time() + expires_in)
-                    log.info("企业微信应用 Access Token 获取成功")
+                    log.info(*log_nt('WeCom (Work WeChat) app Access Token obtained successfully'))
                     return access_token, ""
                 else:
                     return "", f"获取 Access Token 失败: {data.get('errmsg', '未知错误')}"
             except Exception as e:
-                log.error("获取企业微信应用 Access Token 请求异常", exc_info=True)
+                log.error(*log_nt('Failed to get WeCom app Access Token'), exc_info=True)
                 return "", f"获取 Access Token 异常: {str(e)}"
 
     def _upload_image_media(
@@ -145,12 +146,12 @@ class WorkWeixinApp(PushChannel):
             data = response.json()
 
             if data.get("errcode") == 0:
-                log.info(f"企业微信应用临时图片素材上传成功，media_id: {data.get('media_id')}")
+                log.info(*log_pt('WeCom app temporary image material uploaded successfully, media_id: %(p0)s', data.get('media_id')))
                 return data["media_id"], ""
             else:
                 return "", f"临时图片素材上传失败: {data.get('errmsg', '未知错误')}"
         except Exception as e:
-            log.error("企业微信应用临时图片素材上传请求异常", exc_info=True)
+            log.error(*log_nt('WeCom app temporary image material upload request exception'), exc_info=True)
             return "", f"临时图片素材上传异常: {str(e)}"
 
     def _upload_image_permanent(
@@ -184,12 +185,12 @@ class WorkWeixinApp(PushChannel):
 
             if data.get("errcode") == 0:
                 permanent_url = data["url"]
-                log.info(f"企业微信应用图片上传成功，获取永久URL: {permanent_url}")
+                log.info(*log_pt('WeCom app image uploaded successfully, permanent URL obtained: %(p0)s', permanent_url))
                 return permanent_url, ""
             else:
                 return "", f"图片上传失败: {data.get('errmsg', '未知错误')}"
         except Exception as e:
-            log.error("企业微信应用图片上传请求异常", exc_info=True)
+            log.error(*log_nt('WeCom app image upload request exception'), exc_info=True)
             return "", f"图片上传异常: {str(e)}"
 
     def _send_message_api(
@@ -218,7 +219,7 @@ class WorkWeixinApp(PushChannel):
             else:
                 return False, f"推送失败: {result.get('errmsg', '未知错误')}"
         except Exception as e:
-            log.error("企业微信应用消息发送请求异常", exc_info=True)
+            log.error(*log_nt('WeCom app message send request exception'), exc_info=True)
             return False, f"消息发送异常: {str(e)}"
 
     def push(
@@ -244,7 +245,7 @@ class WorkWeixinApp(PushChannel):
         """
         ok, msg = self.validate_config(config)
         if not ok:
-            log.error(f"企业微信应用校验失败：{msg}")
+            log.error(*log_pt('WeCom app validation failed: %(p0)s', msg))
             return False, msg
 
         corpid = config.get('CORP_ID', '')
@@ -257,7 +258,7 @@ class WorkWeixinApp(PushChannel):
         # 1.  Access Token
         access_token, token_err = self._get_access_token(corpid, corpsecret, proxies)
         if not access_token:
-            log.error(f"企业微信应用推送失败：{token_err}")
+            log.error(*log_pt('WeCom app push failed: %(p0)s', token_err))
             return False, f"企业微信应用推送失败：{token_err}"
 
         # 2. ：，URLmedia_id
@@ -271,14 +272,14 @@ class WorkWeixinApp(PushChannel):
             if temp_permanent_image_url:
                 permanent_image_url = temp_permanent_image_url
             else:
-                log.warning(f"企业微信应用图片上传获取永久URL失败，无法在消息体中插入图片。错误: {permanent_upload_err}")
+                log.warning(*log_pt('WeCom app image upload failed to get permanent URL, cannot insert image in message body. Error: %(p0)s', permanent_upload_err))
 
             # media_id，mpnews
             temp_uploaded_media_id, upload_media_err = self._upload_image_media(access_token, image, proxies)
             if temp_uploaded_media_id:
                 effective_thumb_media_id = temp_uploaded_media_id
             else:
-                log.warning(f"企业微信应用图片上传获取临时media_id失败，无法作为封面图。错误: {upload_media_err}")
+                log.warning(*log_pt('WeCom app image upload failed to get temporary media_id, cannot use as cover image. Error: %(p0)s', upload_media_err))
 
         # URL，content
         if permanent_image_url:
@@ -322,7 +323,7 @@ class WorkWeixinApp(PushChannel):
 
         # ，（）
         if not send_ok and effective_thumb_media_id:
-            log.warning(f"企业微信应用图文消息发送失败：{send_msg}，尝试发送纯文本消息。")
+            log.warning(*log_pt('WeCom app news message sending failed: %(p0)s, trying to send plain text message.', send_msg))
             text_fallback_payload = {
                 "touser": touser,
                 "msgtype": "text",
@@ -334,10 +335,10 @@ class WorkWeixinApp(PushChannel):
                 access_token, text_fallback_payload, proxies
             )
             if text_fallback_ok:
-                log.info("企业微信应用图文消息失败，已回退至文本消息推送成功")
+                log.info(*log_nt('WeCom app news message failed, fell back to text message successfully'))
                 return True, "图文消息失败，已回退至文本消息推送成功"
             else:
-                log.error(f"企业微信应用图文消息和文本消息均失败: {send_msg}; 文本回退失败: {text_fallback_msg}")
+                log.error(*log_pt('WeCom app both news and text messages failed: %(p0)s; text fallback failed: %(p1)s', send_msg, text_fallback_msg))
                 return False, f"图文消息和文本消息均失败: {send_msg}; 文本回退失败: {text_fallback_msg}"
 
         return send_ok, send_msg

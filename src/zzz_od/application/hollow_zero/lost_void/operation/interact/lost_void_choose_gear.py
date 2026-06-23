@@ -12,6 +12,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cv2_utils, cal_utils
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.hollow_zero.lost_void.context.lost_void_artifact import LostVoidArtifact
 from zzz_od.application.hollow_zero.lost_void.operation.interact.lost_void_artifact_pos import LostVoidArtifactPos
@@ -69,12 +70,12 @@ class LostVoidChooseGear(ZOperation):
                 # See code.
                 text = target.artifact.category
                 self.ctx.lost_void.challenge_config.artifact_priority_in_battle.append(text)
-                log.info('【武备追新】添加开局选择的武备属性至第一优先级: [' + text + ']')
+                log.info(*log_nt('[Gear chase] Added opening gear to top priority: [%(p0)s]', p0=text))
 
                 choose_new = True
-                log.info(f'【武备追新】当前可选未获取武备 {",".join([i.artifact.display_name for i in unlocked_gears])}')
+                log.info(*log_pt('[Weapon Chase] Current selectable unobtained weapons: %(p0)s', ",".join([i.artifact.display_name for i in unlocked_gears])))
             else:
-                log.info('【武备追新】所有武备都已获取，回退至优先级')
+                log.info(*log_nt('[Weapon Chase] All weapons obtained, fall back to priority'))
 
         if not choose_new:
             priority_list: list[LostVoidArtifactPos] = self.ctx.lost_void.get_artifact_by_priority(gear_list, 1)
@@ -133,8 +134,7 @@ class LostVoidChooseGear(ZOperation):
                                       gear_y2 < level_y1 or level_y2 < gear_y1)
 
                 if is_overlapping:
-                    log.debug(f"  !!! 发现重叠: 武备[{i}] ({gear_x1},{gear_y1},{gear_x2},{gear_y2}) "
-                              f"与 等级[{j}] ({level_x1},{level_y1},{level_x2},{level_y2}) 匹配成功 !!!")
+                    log.debug(*log_pt('Overlap found: Equipment[%(p0)s] (%(p1)s,%(p2)s,%(p3)s,%(p4)s) matches Level[%(p5)s] (%(p6)s,%(p7)s,%(p8)s,%(p9)s) !!!', i, gear_x1, gear_y1, gear_x2, gear_y2, j, level_x1, level_y1, level_x2, level_y2))
                     has_level = True
                     remaining_levels.pop(j)  # See code.
                     break
@@ -210,7 +210,7 @@ class LostVoidChooseGear(ZOperation):
             )
 
         display_text = ','.join([i.artifact.display_name for i in result_list]) if len(result_list) > 0 else '无'
-        log.info(f'当前识别武备 {display_text}')
+        log.info(*log_pt('Current weapon %(p0)s', display_text))
         return result_list, has_level_list
 
     def _extract_names_from_stitched_ocr(
@@ -263,7 +263,7 @@ class LostVoidChooseGear(ZOperation):
                                                    success_wait=1, retry_wait=1)
         if result.is_success:
             self.ctx.lost_void.priority_updated = False
-            log.info("武备选择成功，已设置优先级更新标志")
+            log.info(*log_nt('Equipment selection succeeded, priority update flag set'))
         return result
 
     @node_from(from_name=Lng.OP_K_630483D214, success=False)

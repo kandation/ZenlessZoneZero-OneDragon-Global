@@ -37,6 +37,7 @@ from one_dragon.base.push.push_service import PushService
 from one_dragon.base.screen.screen_loader import ScreenContext
 from one_dragon.base.screen.template_loader import TemplateLoader
 from one_dragon.utils import debug_utils, file_utils, i18_utils, log_utils, thread_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -222,7 +223,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         重新扫描插件目录，刷新所有应用的注册。
         可在运行时调用以加载新的应用或更新已有应用。
         """
-        log.info("开始刷新应用注册...")
+        log.info(*log_nt('Refreshing application registration...'))
 
         # See code.
         self.run_context.clear_applications()
@@ -250,7 +251,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         if 'notify_config' in self.__dict__:
             del self.__dict__['notify_config']
 
-        log.info("应用注册刷新完成")
+        log.info(*log_nt('Application registration refresh complete'))
 
     # -------------------   -------------------#
 
@@ -298,7 +299,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
             self.init_others()
         except Exception:
-            log.error('初始化出错', exc_info=True)
+            log.error(*log_nt('Initialization error'), exc_info=True)
         finally:
             self._init_lock.release()
 
@@ -468,7 +469,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         注意如果有缓存需要清理缓存
         子类需要继承加载更多的配置
         """
-        log.info('开始加载实例配置 %d' % self.current_instance_idx)
+        log.info(*log_nt('Loading instance config %(instance)d', instance=self.current_instance_idx))
 
         to_clear_props = [
             'game_account_config',

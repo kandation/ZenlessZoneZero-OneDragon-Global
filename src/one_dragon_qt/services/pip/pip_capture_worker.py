@@ -6,6 +6,7 @@ import numpy as np
 from cv2.typing import MatLike
 from PySide6.QtCore import QThread, Signal
 
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -38,7 +39,7 @@ class PipCaptureWorker(QThread):
             try:
                 frame = self._capture_fn()
             except Exception:
-                log.debug('画中画截图失败', exc_info=True)
+                log.debug(*log_nt('Picture-in-picture screenshot failed'), exc_info=True)
                 frame = None
 
             if frame is not None:

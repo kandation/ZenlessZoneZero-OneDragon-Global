@@ -9,6 +9,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.hollow_zero.withered_domain import withered_domain_const
 from zzz_od.application.hollow_zero.withered_domain.withered_domain_run_record import WitheredDomainRunRecord
@@ -109,10 +110,10 @@ class HollowBattle(ZOperation):
 
         current_distance = self.ctx.auto_battle_context.last_check_distance
         if self.last_distance is not None and abs(self.last_distance - current_distance) < 0.5:
-            log.info('上次移动后距离没有发生变化 尝试脱困')
+            log.info(*log_nt('Distance unchanged since last move, trying to escape'))
             if self.last_stuck_distance is not None and abs(self.last_stuck_distance - current_distance) < 0.5:
                 # See code.
-                log.info('上次脱困后距离没有发生变化 更换脱困方向')
+                log.info(*log_nt('Distance unchanged since last escape, change escape direction'))
                 self.stuck_move_direction += 1
                 if self.stuck_move_direction >= 6:
                     self.stuck_move_direction = 0
@@ -142,7 +143,7 @@ class HollowBattle(ZOperation):
             return self.round_wait(wait=0.5)
 
     def _get_rid_of_stuck(self):
-        log.info('本次脱困方向 %s' % self.stuck_move_direction)
+        log.info(*log_nt('This escape direction %(p0)s', p0=self.stuck_move_direction))
         if self.stuck_move_direction == 0:  # See code.
             self.ctx.controller.move_a(press=True, press_time=1, release=True)
         elif self.stuck_move_direction == 1:  # See code.

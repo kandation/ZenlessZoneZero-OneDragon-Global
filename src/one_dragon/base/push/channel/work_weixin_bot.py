@@ -7,6 +7,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -97,7 +98,7 @@ class WorkWeixinBot(PushChannel):
 
                 if resp and resp.get("errcode") == 0:
                     text_success = True
-                    log.info("企业微信机器人文字推送成功！")
+                    log.info(*log_nt('WeCom robot text push successful!'))
                 else:
                     errcode = resp.get("errcode") if resp else None
                     errmsg = resp.get("errmsg") if resp else None
@@ -169,7 +170,7 @@ class WorkWeixinBot(PushChannel):
             return False
 
         if resp and resp.get("errcode") == 0:
-            log.info("企业微信机器人图片推送成功！")
+            log.info(*log_nt('WeCom robot image push successful!'))
             return True
         else:
             errcode = resp.get("errcode") if resp else None

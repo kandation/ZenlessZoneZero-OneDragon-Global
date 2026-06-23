@@ -10,6 +10,7 @@ from one_dragon.base.operation.operation_round_result import (
 )
 from one_dragon.utils import str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.yolo.detect_utils import DetectFrameResult
 from zzz_od.context.zzz_context import ZContext
@@ -92,7 +93,7 @@ class NotoriousHuntMove(ZOperation):
         if self._turn_to_target(distance_pos):
             return self.round_wait(wait=0.5)
         else:
-            log.info(f'识别距离: {current_distance}')
+            log.info(*log_pt('Recognize distance: %(p0)s', current_distance))
             press_time = current_distance / 7.2
             press_time = min(press_time, 5)
             if press_time > 0:
@@ -151,7 +152,7 @@ class NotoriousHuntMove(ZOperation):
                 for mr in mrl:
                     choose_mr_list.append(mr)
 
-        log.info('当前识别鸣徽选项数量 %d', len(choose_mr_list))
+        log.info(*log_nt('Current badge options count %(p0)d', p0=len(choose_mr_list)))
 
         if len(choose_mr_list) == 0:
             return self.round_retry('未识别到鸣徽选择', wait=1)

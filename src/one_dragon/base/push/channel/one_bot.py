@@ -10,6 +10,7 @@ from one_dragon.base.push.push_channel_config import (
     FieldTypeEnum,
     PushChannelConfigField,
 )
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -120,7 +121,7 @@ class OneBot(PushChannel):
 
                     if result_private.get("status") == "ok":
                         success_count += 1
-                        log.info("OneBot 私聊推送成功！")
+                        log.info(*log_nt('OneBot private chat push succeeded!'))
                     else:
                         error_msg = f"OneBot 私聊推送失败: {result_private}"
                         error_messages.append(error_msg)
@@ -141,7 +142,7 @@ class OneBot(PushChannel):
 
                     if result_group.get("status") == "ok":
                         success_count += 1
-                        log.info("OneBot 群聊推送成功！")
+                        log.info(*log_nt('OneBot group chat push succeeded!'))
                     else:
                         error_msg = f"OneBot 群聊推送失败: {result_group}"
                         error_messages.append(error_msg)
@@ -222,7 +223,7 @@ class OneBot(PushChannel):
             resp.raise_for_status()
             result = resp.json()
             if result.get('status') == 'ok':
-                log.info(f'OneBot {label}成功！')
+                log.info(*log_pt('OneBot %(p0)s succeeded!', label))
                 return True, ''
             msg = f'OneBot {label}失败: {result}'
             log.error(msg)

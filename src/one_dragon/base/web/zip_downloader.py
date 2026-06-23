@@ -6,6 +6,7 @@ from one_dragon.base.web.common_downloader import (
     CommonDownloaderParam,
 )
 from one_dragon.utils import file_utils
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 
 
@@ -57,7 +58,7 @@ class ZipDownloader(CommonDownloader):
             if unzip_result:
                 break
             else:  # See code.
-                log.warning('疑似压缩包损毁 重新下载')
+                log.warning(*log_nt('Suspected archive corruption, re-downloading'))
                 continue
 
         # See code.
@@ -80,7 +81,7 @@ class ZipDownloader(CommonDownloader):
         unzip_dir = self.param.unzip_dir_path or self.param.save_file_path
         os.makedirs(unzip_dir, exist_ok=True)
         file_utils.unzip_file(zip_file_path=zip_file_path, unzip_dir_path=unzip_dir)
-        log.info(f"解压完成 {zip_file_path} 到 {unzip_dir}")
+        log.info(*log_pt('Extracted %(p0)s to %(p1)s', zip_file_path, unzip_dir))
 
         # See code.
         return CommonDownloader.is_file_existed(self)

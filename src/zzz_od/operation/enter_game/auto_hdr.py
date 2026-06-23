@@ -4,6 +4,7 @@ from one_dragon.base.operation.operation import Operation
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from one_dragon.i18n import Lng
@@ -33,19 +34,19 @@ class DisableAutoHDR(Operation):
                 with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path, 0, winreg.KEY_READ) as key:
                     value, _ = winreg.QueryValueEx(key, game_path)
                     self.ctx.game_config.original_hdr_value = value
-                    log.info('已保存原始HDR设置: %s', value)
+                    log.info(*log_nt('Saved original HDR settings: %(p0)s', p0=value))
             except WindowsError:
                 self.ctx.game_config.original_hdr_value = None
-                log.info('没有找到原始HDR设置')
+                log.info(*log_nt('Original HDR settings not found'))
 
             # HDR
             with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, key_path, 0, winreg.KEY_WRITE) as key:
                 winreg.SetValueEx(key, game_path, 0, winreg.REG_SZ, "AutoHDREnable=2096;")
-                log.info('已设置注册表键值: %s -> AutoHDREnable=2096', game_path)
+                log.info(*log_nt('Registry key set: %(p0)s -> AutoHDREnable=2096', p0=game_path))
 
             return self.round_success('已禁用HDR', wait=0.5)
         except WindowsError as e:
-            log.error('设置注册表失败: %s', str(e))
+            log.error(*log_nt('Failed to set registry: %(p0)s', p0=str(e)))
             return self.round_fail('设置注册表失败')
 
 class EnableAutoHDR(Operation):
@@ -71,13 +72,13 @@ class EnableAutoHDR(Operation):
                 if self.ctx.game_config.original_hdr_value:
                     # ，
                     winreg.SetValueEx(key, game_path, 0, winreg.REG_SZ, self.ctx.game_config.original_hdr_value)
-                    log.info('已恢复原始HDR设置: %s', self.ctx.game_config.original_hdr_value)
+                    log.info(*log_nt('Restored original HDR settings: %(p0)s', p0=self.ctx.game_config.original_hdr_value))
                 else:
                     # ，
                     winreg.DeleteValue(key, game_path)
-                    log.info('已删除HDR设置键值')
+                    log.info(*log_nt('Deleted HDR setting key value'))
 
             return self.round_success('已启用HDR', wait=0.5)
         except WindowsError as e:
-            log.error('修改注册表失败: %s', str(e))
+            log.error(*log_nt('Modify registry failed: %(p0)s', p0=str(e)))
             return self.round_fail('修改注册表失败')

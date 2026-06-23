@@ -13,6 +13,7 @@ from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.base.screen.screen_utils import FindAreaResultEnum
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.event.event_ocr_result_handler import EventOcrResultHandler
@@ -193,10 +194,10 @@ def check_event_text_and_run(op: ZOperation, screen: MatLike, handlers: List[Eve
         bottom_opt_pos = None
 
     if target_handler is not None:
-        log.debug('识别事件选项 %s' % target_handler.target_cn)
+        log.debug(*log_nt('Recognize event option %(p0)s', p0=target_handler.target_cn))
         return run_event_handler(op, target_handler, target_mrl.max)
     elif event_mark_handler is not None:
-        log.debug('识别事件无选项 %s' % event_mark_handler.target_cn)
+        log.debug(*log_nt('Recognize event no option %(p0)s', p0=event_mark_handler.target_cn))
         return click_empty(op, bottom_opt_pos)
     else:
         click_empty(op, bottom_opt_pos)  # See code.

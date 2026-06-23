@@ -9,6 +9,7 @@ from PySide6.QtGui import QGuiApplication
 
 from one_dragon.base.operation.context_event_bus import ContextEventItem
 from one_dragon.base.geometry.rectangle import Rect
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.overlay.overlay_config import OverlayConfig
 from one_dragon_qt.overlay.overlay_events import OverlayEventEnum, OverlayLogEvent
@@ -167,7 +168,7 @@ class OverlayManager(QObject):
         try:
             return self._overlay_window.capture_overlay_rgba()
         except Exception:
-            log.error("捕获 Overlay 图像失败", exc_info=True)
+            log.error(*log_nt('Capture Overlay image failed'), exc_info=True)
             return None
 
     def _apply_timer_intervals(self) -> None:
@@ -367,7 +368,7 @@ class OverlayManager(QObject):
                     geometry = self._clamp_geometry_dict_to_game_rect(geometry, qt_rect)
             self.config.set_panel_geometry(panel_name, geometry)
         except Exception:
-            log.error("保存 Overlay 面板位置失败", exc_info=True)
+            log.error(*log_nt('Save Overlay panel position failed'), exc_info=True)
 
     def _on_panel_appearance_changed(
         self, panel_name: str, font_size: int, panel_opacity: int
@@ -375,27 +376,27 @@ class OverlayManager(QObject):
         try:
             self.config.set_panel_appearance(panel_name, font_size=font_size, opacity=panel_opacity)
         except Exception:
-            log.error(f"保存 Overlay {panel_name} 样式失败", exc_info=True)
+            log.error(*log_pt('Save Overlay %(p0)s style failed', panel_name), exc_info=True)
 
     def _on_panel_edit_mode_changed(self, enabled: bool) -> None:
         try:
             self.config.panel_edit_mode = bool(enabled)
             self._safe_follow_window()
         except Exception:
-            log.error("保存 Overlay 编辑模式失败", exc_info=True)
+            log.error(*log_nt('Save Overlay edit mode failed'), exc_info=True)
 
     def _on_panel_free_mode_changed(self, panel_name: str, enabled: bool) -> None:
         try:
             self.config.set_panel_free_mode(panel_name, bool(enabled))
             self._safe_follow_window()
         except Exception:
-            log.error(f"保存 Overlay {panel_name} 窗口模式失败", exc_info=True)
+            log.error(*log_pt('Save Overlay %(p0)s window mode failed', panel_name), exc_info=True)
 
     def _safe_follow_window(self) -> None:
         try:
             self._follow_window()
         except Exception:
-            log.error("更新 Overlay 窗口失败", exc_info=True)
+            log.error(*log_nt('Failed to update Overlay window'), exc_info=True)
 
     def _follow_window(self) -> None:
         if not self.config.enabled:
@@ -404,7 +405,7 @@ class OverlayManager(QObject):
         if not self._supported:
             self._hide_overlay()
             if not self._warned_unsupported:
-                log.warning("Overlay 已禁用：系统版本低于 Windows 10 2004（build 19041）")
+                log.warning(*log_nt('Overlay disabled: system version below Windows 10 2004 (build 19041)'))
                 self._warned_unsupported = True
             return
 
@@ -412,7 +413,7 @@ class OverlayManager(QObject):
         if game_rect is None:
             self._hide_overlay()
             if not self._warned_waiting_game_window:
-                log.info("Overlay 已启用，等待游戏窗口可用后显示")
+                log.info(*log_nt('Overlay enabled, will show when game window is available'))
                 self._warned_waiting_game_window = True
             return
         self._warned_waiting_game_window = False
@@ -567,7 +568,7 @@ class OverlayManager(QObject):
         try:
             self._poll_input_mode()
         except Exception:
-            log.error("更新 Overlay 交互模式失败", exc_info=True)
+            log.error(*log_nt('Failed to update Overlay interaction mode'), exc_info=True)
 
     def _poll_input_mode(self) -> None:
         toggle_combo_now = win32_utils.is_hotkey_combo_pressed(self.config.toggle_hotkey)
@@ -591,7 +592,7 @@ class OverlayManager(QObject):
         try:
             self._refresh_state_panel()
         except Exception:
-            log.error("刷新 Overlay 状态面板失败", exc_info=True)
+            log.error(*log_nt('Refresh Overlay status panel failed'), exc_info=True)
         finally:
             self._emit_overlay_refresh_perf(start)
 

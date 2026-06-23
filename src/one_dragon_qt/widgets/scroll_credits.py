@@ -3,6 +3,7 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QScrollArea, QFrame
 from qfluentwidgets import qconfig, Theme, isDarkTheme
 from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.utils import os_utils, yaml_utils
 import os
@@ -263,7 +264,7 @@ class ScrollCreditsWidget(QWidget):
                 self.credits_layout.addWidget(no_data_label)
 
         except Exception as e:
-            log.error(f"加载贡献者数据失败: {e}")
+            log.error(*log_pt('Load contributor data failed: %(p0)s', e))
             # See code.
             error_label = QLabel(f"加载贡献者信息失败: {str(e)}")
             error_label.setAlignment(Qt.AlignmentFlag.AlignCenter)

@@ -38,7 +38,7 @@ msgid 'lng_game_k_3eab44ee9a'
 msgstr '点击按键抛竿'
 
 msgid 'lng_game_k_4ff67d888a'
-msgstr '随便观'
+msgstr 'Suibian Temple'
 
 msgid 'lng_game_k_516b6b4606'
 msgstr '随便观-游历派遣'
@@ -95,5 +95,5 @@ msgid 'lng_game_k_f98dca8909'
 msgstr '空洞操作器'
 
 msgid 'lng_game_shiyu_defense'
-msgstr '式舆防卫战'
+msgstr 'Shiyu Defense'
 

@@ -13,6 +13,7 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.base.screen import screen_utils
 from one_dragon.utils import cv2_utils, gpu_executor, str_utils, log_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.yolo.detect_utils import DetectFrameResult
 from zzz_od.application.hollow_zero.lost_void import lost_void_const
@@ -627,7 +628,7 @@ class LostVoidRunLevel(ZOperation):
         @return:
         """
         if self.interact_target is not None:
-            log.info('交互后处理 上次交互对象为 %s %s', self.interact_target.icon, self.interact_target.name)
+            log.info(*log_nt('Post-interaction processing, last interaction target: %(p0)s %(p1)s', p0=self.interact_target.icon, p1=self.interact_target.name))
 
         if self.ctx.lost_void.in_normal_world(self.last_screenshot):
             if not (self.boss_pre_battle
@@ -742,7 +743,7 @@ class LostVoidRunLevel(ZOperation):
                             no_in_battle = True
                     except Exception as e:
                         # onnx
-                        log.error('战斗中识别交互出现异常', exc_info=e)
+                        log.error(*log_nt('Recognition interaction anomaly in combat'), exc_info=e)
                         return self.round_wait()
 
                 if not no_in_battle:
@@ -833,7 +834,7 @@ class LostVoidRunLevel(ZOperation):
                         return self.round_success(screen_name)
                     else:
                         self.interact_target = LostVoidInteractTarget(name='战斗后', icon='战斗后', after_battle=True)
-                        log.info('识别正在交互')
+                        log.info(*log_nt('Recognize interacting'))
                         return self.round_success('识别正在交互')
 
                 return self.round_wait(wait_round_time=self.ctx.battle_assistant_config.screenshot_interval)
@@ -887,7 +888,7 @@ class LostVoidRunLevel(ZOperation):
     def handle_find_target_fail(self) -> OperationRoundResult:
         if self.find_target_fail_count < 3:
             self.find_target_fail_count += 1
-            log.info(f'寻路失败，开始第 {self.find_target_fail_count} 次重试')
+            log.info(*log_pt('Pathfinding failed, starting retry %(p0)s', self.find_target_fail_count))
             op = RestartInBattle(self.ctx)
             op_result = op.execute()
             if op_result.success:
@@ -896,7 +897,7 @@ class LostVoidRunLevel(ZOperation):
             else:
                 return self.round_fail(op_result.status)
         else:
-            log.info('重试次数已达上限，准备退出挑战')
+            log.info(*log_nt('Retry limit reached, preparing to exit challenge'))
             return self.round_success('准备最终退出')
 
     @node_from(from_name=Lng.OP_K_A784B0E6EE, success=False, status=Operation.STATUS_TIMEOUT)

@@ -14,6 +14,7 @@ from one_dragon.base.web.common_downloader import CommonDownloaderParam
 from one_dragon.base.web.zip_downloader import ZipDownloader
 from one_dragon.utils import os_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 
 DEFAULT_OCR_MODEL_NAME: str = 'ppocrv5'
@@ -181,10 +182,10 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             progress_callback: Callable[[float, str], None] | None = None
             ) -> bool:
         with self._init_lock:
-            log.info('正在加载OCR模型')
+            log.info(*log_nt('Loading OCR model'))
 
             if self._model is not None:
-                log.info('加载OCR模型完毕')
+                log.info(*log_nt('OCR model loaded'))
                 return True
 
             # See code.
@@ -198,7 +199,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
                 progress_callback=progress_callback
             )
             if not done:
-                log.error('下载OCR模型失败')
+                log.error(*log_nt('Failed to download OCR model'))
                 return False
 
             # See code.
@@ -207,10 +208,10 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             try:
                 args = self._ocr_param.to_dict()
                 self._model = ONNXPaddleOcr(**args)
-                log.info('加载OCR模型完毕')
+                log.info(*log_nt('OCR model loaded'))
                 return True
             except Exception:
-                log.error('OCR模型加载出错', exc_info=True)
+                log.error(*log_nt('OCR model loading error'), exc_info=True)
                 return False
 
     def update_use_gpu(self, use_gpu: bool) -> None:
@@ -256,7 +257,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         :return: {key_word: []}
         """
         if image is None:
-            log.warning('OCR输入的图片为None')
+            log.warning(*log_nt('OCR input image is None'))
             return {}
         if self._model is None and not self.init_model():
             return {}
@@ -270,7 +271,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         )
         if len(scan_result_list) == 0:
             if log.isEnabledFor(DEBUG):
-                log.debug('OCR结果 %s 耗时 %.2f', result_map.keys(), time.time() - start_time)
+                log.debug(*log_pt('OCR result %s took %.2f seconds', result_map.keys(), time.time() - start_time))
             return result_map
 
         scan_result = scan_result_list[0]
@@ -305,7 +306,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         self._emit_overlay_perf_and_timeline(elapsed_ms, len(result_map))
 
         if log.isEnabledFor(DEBUG):
-            log.debug('OCR结果 %s 耗时 %.2f', result_map.keys(), time.time() - start_time)
+            log.debug(*log_pt('OCR result %s took %.2f seconds', result_map.keys(), time.time() - start_time))
         return result_map
 
     def _run_ocr_without_det(self, image: MatLike, threshold: float = 0) -> str:
@@ -327,13 +328,13 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         )
         img_result = scan_result[0]  # See code.
         if len(img_result) > 1:
-            log.debug("禁检测的OCR模型返回多个识别结果")  # See code.
+            log.debug(*log_nt('Disabled OCR model returned multiple recognition results'))  # See code.
 
         if img_result[0][1] < threshold:
-            log.debug("OCR模型返回的识别结果置信度低于阈值")
+            log.debug(*log_nt('OCR model recognition confidence below threshold'))
             return ""
         if log.isEnabledFor(DEBUG):
-            log.debug('OCR结果 %s 耗时 %.2f', scan_result, time.time() - start_time)
+            log.debug(*log_pt('OCR result %s took %.2f seconds', scan_result, time.time() - start_time))
         return img_result[0][0]
 
     def match_words(
@@ -402,7 +403,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         scan_result_list: list = self._model.ocr(image, cls=False)
         if len(scan_result_list) == 0:
             if log.isEnabledFor(DEBUG):
-                log.debug('OCR结果 [] 耗时 %.2f', time.time() - start_time)
+                log.debug(*log_pt('OCR result [] took %.2f seconds', time.time() - start_time))
             return ocr_result_list
 
         scan_result = scan_result_list[0]  # See code.
@@ -433,7 +434,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         self._emit_overlay_perf_and_timeline(elapsed_ms, len(ocr_result_list))
 
         if log.isEnabledFor(DEBUG):
-            log.debug('OCR结果 %s 耗时 %.2f', [i.data for i in ocr_result_list], time.time() - start_time)
+            log.debug(*log_pt('OCR result %s took %.2f seconds', [i.data for i in ocr_result_list], time.time() - start_time))
 
         return ocr_result_list
 

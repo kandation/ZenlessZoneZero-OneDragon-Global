@@ -9,6 +9,7 @@ from one_dragon.base.screen import screen_utils
 from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.world_patrol.world_patrol_area import (
     WorldPatrolArea,
@@ -178,7 +179,7 @@ class TransportBy3dMap(ZOperation):
                 target_icon = i
 
         if target_icon is None:
-            log.error(f'未找到目标传送点配置 {self.target_tp_name}')
+            log.error(*log_pt('Target teleport point configuration not found %(p0)s', self.target_tp_name))
             return self.round_fail(f'未找到目标传送点配置 {self.target_tp_name}')
 
         # See code.
@@ -187,7 +188,7 @@ class TransportBy3dMap(ZOperation):
         self.target_icon = target_icon
         self.map_area = self.ctx.screen_loader.get_area('3D地图', '区域-地图')
 
-        log.info(f'初始化传送点搜索完成，目标：{self.target_tp_name}')
+        log.info(*log_pt('Initialization teleport search completed, target: %(p0)s', self.target_tp_name))
         return self.round_success()
 
     @node_from(from_name=Lng.OP_K_2E5E8BB0CB)
@@ -218,17 +219,17 @@ class TransportBy3dMap(ZOperation):
         # 2:  -
         if len(all_mrl) == 0:
             # A： -
-            log.debug('画面内无传送点图标，执行随机拖动')
+            log.debug(*log_nt('No teleport icon in image, performing random drag'))
             self._perform_random_drag(self.map_area)
             return self.round_retry(wait=0.5)  # See code.
 
         # B： -
-        log.debug(f'画面内发现 {len(all_mrl)} 个传送点图标，开始逐个检查')
+        log.debug(*log_pt('Found %(p0)s teleport icons in image, checking one by one', len(all_mrl)))
 
         # ，
         navigation_reference = None  # See code.
         for idx, selected_icon in enumerate(all_mrl):
-            log.debug(f'检查第 {idx + 1}/{len(all_mrl)} 个图标')
+            log.debug(*log_pt('Checking icon %(p0)s/%(p1)s', idx + 1, len(all_mrl)))
 
             # 3:  -
             # See code.
@@ -245,7 +246,7 @@ class TransportBy3dMap(ZOperation):
             )
 
             if found_go.is_fail:
-                log.warning('点击图标后未找到前往按钮')
+                log.warning(*log_nt('Go button not found after clicking icon'))
                 continue  # See code.
 
             # OCR
@@ -256,38 +257,38 @@ class TransportBy3dMap(ZOperation):
             )
 
             if len(ocr_result_list) == 0:
-                log.warning('未能OCR识别到传送点名称')
+                log.warning(*log_nt('OCR failed to recognize teleport point name'))
                 continue  # See code.
 
             recognized_name = ocr_result_list[0].data
-            log.debug(f'OCR识别到传送点名称：{recognized_name}')
+            log.debug(*log_pt('OCR recognized teleport point name: %(p0)s', recognized_name))
 
             # See code.
             icon_idx = str_utils.find_best_match_by_difflib(gt(recognized_name, 'game'), self.icon_word_list)
             if icon_idx is None or icon_idx < 0:
-                log.warning(f'无法匹配传送点名称：{recognized_name}')
+                log.warning(*log_pt('Cannot match teleport point name: %(p0)s', recognized_name))
                 continue  # See code.
 
             matched_icon = self.large_map.icon_list[icon_idx]
-            log.debug(f'成功匹配到传送点：{matched_icon.icon_name}')
+            log.debug(*log_pt('Successfully matched waypoint: %(p0)s', matched_icon.icon_name))
             current_icon_name = matched_icon.icon_name
 
             # 4:
             if current_icon_name == self.target_tp_name:
                 # ！
-                log.info(f'找到目标传送点：{self.target_tp_name}')
+                log.info(*log_pt('Found target teleport: %(p0)s', self.target_tp_name))
                 return self.round_success()
 
             # See code.
             if navigation_reference is None:
                 navigation_reference = matched_icon
-                log.debug(f'记录导航参考点：{matched_icon.icon_name}({matched_icon.lm_pos.x}, {matched_icon.lm_pos.y})')
+                log.debug(*log_pt('Record navigation reference point: %(p0)s (%(p1)s, %(p2)s)', matched_icon.icon_name, matched_icon.lm_pos.x, matched_icon.lm_pos.y))
 
         # ，，
         if navigation_reference is not None:
             # 5:
-            log.debug(f'当前参考位置：{navigation_reference.icon_name}({navigation_reference.lm_pos.x}, {navigation_reference.lm_pos.y})')
-            log.debug(f'目标位置：{self.target_tp_name}({self.target_icon.lm_pos.x}, {self.target_icon.lm_pos.y})')
+            log.debug(*log_pt('Current reference position: %(p0)s(%(p1)s, %(p2)s)', navigation_reference.icon_name, navigation_reference.lm_pos.x, navigation_reference.lm_pos.y))
+            log.debug(*log_pt('Target position: %(p0)s(%(p1)s, %(p2)s)', self.target_tp_name, self.target_icon.lm_pos.x, self.target_icon.lm_pos.y))
 
             # See code.
             dx = self.target_icon.lm_pos.x - navigation_reference.lm_pos.x
@@ -309,14 +310,12 @@ class TransportBy3dMap(ZOperation):
             start_point = self.map_area.center
             end_point = start_point + Point(drag_x, drag_y)
 
-            log.debug(f'执行精确拖动：从 {navigation_reference.icon_name}({navigation_reference.lm_pos.x}, {navigation_reference.lm_pos.y}) '
-                      f'向 {self.target_icon.icon_name}({self.target_icon.lm_pos.x}, {self.target_icon.lm_pos.y}) '
-                      f'坐标差({dx}, {dy}) -> 拖动方向({drag_x}, {drag_y})')
+            log.debug(*log_pt('Exact drag: from %(p0)s(%(p1)s, %(p2)s) to %(p3)s(%(p4)s, %(p5)s) offset(%(p6)s, %(p7)s) -> direction(%(p8)s, %(p9)s)', navigation_reference.icon_name, navigation_reference.lm_pos.x, navigation_reference.lm_pos.y, self.target_icon.icon_name, self.target_icon.lm_pos.x, self.target_icon.lm_pos.y, dx, dy, drag_x, drag_y))
 
             self.ctx.controller.drag_to(start=start_point, end=end_point)
         else:
             # ，
-            log.debug('所有图标识别失败，执行随机拖动')
+            log.debug(*log_nt('All icon recognition failed, performing random drag'))
             self._perform_random_drag(self.map_area)
 
         # See code.
@@ -340,7 +339,7 @@ class TransportBy3dMap(ZOperation):
         start_point = map_area.center
         end_point = start_point + direction
 
-        log.debug(f'执行随机拖动：{direction}')
+        log.debug(*log_pt('Random drag: %(p0)s', direction))
         self.ctx.controller.drag_to(start=start_point, end=end_point)
 
     @node_from(from_name=Lng.OP_K_DB2CEE37EA, success=False)  # See code.

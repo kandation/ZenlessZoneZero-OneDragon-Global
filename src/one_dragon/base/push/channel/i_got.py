@@ -9,6 +9,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
@@ -83,7 +84,7 @@ class IGot(PushChannel):
                 return False, f"推送失败：{error_msg}"
 
         except Exception as e:
-            log.error("iGot 推送异常", exc_info=True)
+            log.error(*log_nt('iGot push exception'), exc_info=True)
             return False, f"iGot 推送异常: {str(e)}"
 
     def validate_config(self, config: dict[str, str]) -> tuple[bool, str]:

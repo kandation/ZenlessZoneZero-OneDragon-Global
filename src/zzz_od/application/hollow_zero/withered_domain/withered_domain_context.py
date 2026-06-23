@@ -10,6 +10,7 @@ from one_dragon.base.geometry.point import Point
 from one_dragon.base.geometry.rectangle import Rect
 from one_dragon.base.operation.application import application_const
 from one_dragon.utils import cv2_utils, str_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.hollow_zero.withered_domain import withered_domain_const
 from zzz_od.application.hollow_zero.withered_domain.withered_domain_config import (
@@ -108,7 +109,7 @@ class WitheredDomainContext:
                         node.path_first_need_step_node = node
                         node.path_step_cnt = 999
                         node.path_node_cnt = 1
-                        log.info(f"优先级 [空白已通行]")
+                        log.info(*log_nt('Priority [Blank passed]'))
                         self.invalid_map_times = 0
                         return node
             # []
@@ -123,7 +124,7 @@ class WitheredDomainContext:
                                                        target_entry_list=self._get_go_in_1_step())
         target = self.try_target_node(current_map, target)
         if target is not None:
-            log.info(f"优先级 [一步]")
+            log.info(*log_nt('Priority [One-step]'))
             return target
 
         go_priority_list = self._get_waypoint()
@@ -133,7 +134,7 @@ class WitheredDomainContext:
             target = self.try_target_node(current_map, target)
             if target is None:
                 continue
-            log.info(f"优先级 [途经]")
+            log.info(*log_nt('Priority [Waypoint]'))
             return target
 
         # See code.
@@ -147,14 +148,14 @@ class WitheredDomainContext:
             target = hollow_pathfinding.get_route_by_entry(current_map, to_go, self._visited_nodes)
             target = self.try_target_node(current_map, target)
             if target is not None:
-                log.info(f"优先级 [终点]")
+                log.info(*log_nt('Priority [Destination]'))
                 return target
 
             # ，
             target = hollow_pathfinding.get_route_by_entry(current_map, to_go, [])
             target = self.try_target_node(current_map, target)
             if target is not None:
-                log.info(f"优先级 [终点]")
+                log.info(*log_nt('Priority [Destination]'))
                 target.path_go_way = 0
                 return target
 
@@ -163,7 +164,7 @@ class WitheredDomainContext:
                                                         target_entry_list=self.data_service.get_no_battle_list())
         target = self.try_target_node(current_map, target)
         if target is not None:
-            log.info(f"优先级 [随机一步]")
+            log.info(*log_nt('Priority [Random Step]'))
             return target
 
         # See code.
@@ -178,14 +179,14 @@ class WitheredDomainContext:
         target = hollow_pathfinding.get_route_by_direction(current_map, direction)
         target = self.try_target_node(current_map, target)
         if target is not None:
-            log.info(f"优先级 [方向]")
+            log.info(*log_nt('Priority [Direction]'))
             return target
 
         # See code.
         target = hollow_pathfinding.get_route_in_1_step(current_map, self._visited_nodes)
         target = self.try_target_node(current_map, target)
         if target is not None:
-            log.info(f"优先级 [兜底]")
+            log.info(*log_nt('Priority [Fallback]'))
             return target
 
         # []
@@ -215,7 +216,7 @@ class WitheredDomainContext:
             fake_node.path_first_need_step_node = fake_node
             fake_node.path_step_cnt = 999
             fake_node.path_node_cnt = 1
-            log.info(f"优先级 [随机相邻]")
+            log.info(*log_nt('Priority [Random Adjacent]'))
             return fake_node
 
     def try_target_node(self, current_map: HollowZeroMap, target: HollowZeroMapNode) -> Optional[HollowZeroMapNode]:
@@ -500,7 +501,7 @@ class WitheredDomainContext:
                 if result is not None:
                     any_not_none = True
             except Exception:
-                log.error('识别角色头像失败', exc_info=True)
+                log.error(*log_nt('Recognize character avatar failed'), exc_info=True)
                 result_agent_list.append(None)
 
         if any_not_none:  # ok

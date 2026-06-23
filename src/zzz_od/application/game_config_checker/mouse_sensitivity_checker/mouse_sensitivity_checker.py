@@ -5,6 +5,7 @@ import numpy as np
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.game_config_checker.mouse_sensitivity_checker import (
     mouse_sensitivity_checker_const,
@@ -58,13 +59,13 @@ class MouseSensitivityChecker(ZApplication):
 
         if angle is None:
             return self.round_fail(status=Lng.STATUS_K_242CFC5F9E)
-        log.info(f'当前识别朝向 {angle:.2f}')
+        log.info(*log_pt('Current direction %(p0)s', angle))
 
         if self.angle_check_times > 0:
             angle_diff = angle - self.last_angle
             if angle_diff > 180:
                 angle_diff -= 360
-            log.info(f'本次角度偏移 {angle_diff:.2f}')
+            log.info(*log_pt('This angle offset %(p0)s', angle_diff))
             self.angle_diff_list.append(angle_diff)
 
         self.angle_check_times += 1
@@ -103,13 +104,12 @@ class MouseSensitivityChecker(ZApplication):
             speed = abs(turn_dx * mean_diff) / self.gamepad_test_duration
             self.ctx.game_config.gamepad_turn_speed = speed
             self.ctx.controller.gamepad_turn_speed = speed
-            log.info(f'手柄转速 gamepad_turn_speed={speed:.2f} (turn_dx={turn_dx:.4f}, '
-                     f'平均角度差={mean_diff:.2f}°, 测试时长={self.gamepad_test_duration}s)')
+            log.info(*log_pt('Gamepad turn speed=%(p0)s (turn_dx=%(p1)s, avg angle diff=%(p2)s°, test duration=%(p3)ss)', speed, turn_dx, mean_diff, self.gamepad_test_duration))
         else:
             dx = self.turn_distance / mean_diff
             self.ctx.game_config.turn_dx = dx
             self.ctx.controller.turn_dx = dx
-            log.info(f'转向系数 turn_dx={dx:.6f}')
+            log.info(*log_pt('Steering coefficient turn_dx=%(p0)s', dx))
 
         return self.round_success('完成检测')
 

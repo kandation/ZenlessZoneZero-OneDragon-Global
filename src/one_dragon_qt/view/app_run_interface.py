@@ -20,6 +20,7 @@ from one_dragon.base.operation.one_dragon_context import (
     OneDragonContext,
 )
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.log_display_card import LogDisplayCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
@@ -159,7 +160,7 @@ class AppRunInterface(VerticalScrollInterface):
         运行应用
         """
         if self.app_runner.isRunning():
-            log.error('已有应用在运行中')
+            log.error(*log_nt('Another application is already running'))
             return
         self.app_runner.app_id = self.app_id
         self.app_runner.start()

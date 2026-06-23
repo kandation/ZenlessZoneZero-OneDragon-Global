@@ -10,6 +10,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.hollow_zero.lost_void.context.lost_void_artifact import LostVoidArtifact
 from zzz_od.application.hollow_zero.lost_void.operation.interact.lost_void_artifact_pos import LostVoidArtifactPos
@@ -169,7 +170,7 @@ class LostVoidBangbooStore(ZOperation):
 
         can_buy_list = [i for i in artifact_pos_list if i.store_buy_rect is not None]
         display_text = ', '.join([i.artifact.display_name for i in can_buy_list]) if len(can_buy_list) > 0 else '无'
-        log.info(f'当前可购买藏品 {display_text}')
+        log.info(*log_pt('Currently purchasable collection %(p0)s', display_text))
 
         return can_buy_list
 

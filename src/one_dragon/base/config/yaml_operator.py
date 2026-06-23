@@ -4,6 +4,7 @@ import os
 import yaml
 
 from one_dragon.utils import yaml_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 cached_yaml_data: dict[str, tuple[float, dict | list]] = {}
@@ -16,7 +17,7 @@ def read_cache_or_load(file_path: str) -> dict | list:
         return copy.deepcopy(cached[1])
 
     with open(file_path, encoding="utf-8") as file:
-        log.debug(f"加载yaml: {file_path}")
+        log.debug(*log_pt('Load yaml: %(p0)s', file_path))
         data = yaml_utils.safe_load(file)
         if data is None:
             data = {}
@@ -61,7 +62,7 @@ class YamlOperator:
         try:
             self.data = read_cache_or_load(self.file_path)
         except Exception:
-            log.error(f'文件读取失败 将使用默认值 {self.file_path}', exc_info=True)
+            log.error(*log_pt('File read failed, using default %(p0)s', self.file_path), exc_info=True)
             return
 
     def save(self):

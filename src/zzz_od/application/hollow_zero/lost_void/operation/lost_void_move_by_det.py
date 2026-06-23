@@ -9,6 +9,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cal_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.yolo.detect_utils import DetectFrameResult, DetectObjectResult
 from zzz_od.application.hollow_zero.lost_void.context.lost_void_detector import LostVoidDetector
@@ -346,7 +347,7 @@ class LostVoidMoveByDet(ZOperation):
 
         # ---  ---
         if self.ctx.env_config.is_debug:
-            log.debug(f'转向指令: X={turn_distance_x}, Y={turn_distance_y}, 当前X比例: {self.estimated_turn_ratio:.4f}, 移动中: {is_moving}, 校准轴: {calibration_axis}')
+            log.debug(*log_pt('Steering command: X=%(p0)s, Y=%(p1)s, current X ratio: %(p2)s, moving: %(p3)s, calibration axis: %(p4)s', turn_distance_x, turn_distance_y, self.estimated_turn_ratio, is_moving, calibration_axis))
 
         # See code.
         self.ctx.controller.move_mouse_relative(turn_distance_x, turn_distance_y)

@@ -5,6 +5,7 @@ from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 from one_dragon_qt.widgets.install_card.base_install_card import BaseInstallCard
 from one_dragon.utils import app_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
 
@@ -41,7 +42,7 @@ class AllInstallCard(BaseInstallCard):
         按顺序进行安装
         :return:
         """
-        log.info('一键安装 开始')
+        log.info(*log_nt('One-click install start'))
         self.update_display(None, gt(Lng.UI_K_231FD676EA))
         self.installing_idx = 0
         self._progress_callback = progress_callback  # See code.
@@ -73,7 +74,7 @@ class AllInstallCard(BaseInstallCard):
             self._progress_callback = None
             self.finished.emit(False)
         else:
-            log.info('一键安装 开始下一个')
+            log.info(*log_nt('One-click install next'))
             self.installing_idx += 1
             # See code.
             if hasattr(self, '_progress_callback') and self._progress_callback is not None:
@@ -91,5 +92,5 @@ class AllInstallCard(BaseInstallCard):
         启动一条龙脚本
         :return:
         """
-        log.info('启动中...大约需要10+秒')
+        log.info(*log_nt('Starting... about 10+ seconds'))
         app_utils.start_one_dragon(restart=True)

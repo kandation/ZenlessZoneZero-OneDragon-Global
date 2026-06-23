@@ -5,6 +5,7 @@ from qfluentwidgets import FluentIcon, PushButton, BodyLabel
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.combo_box import ComboBox
 from one_dragon_qt.widgets.editable_combo_box import EditableComboBox
@@ -291,7 +292,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
                     break
             self._update_route_list_display()
             self._update_btn_display()
-            log.info(f'新建路线列表: {name}')
+            log.info(*log_pt('New route list: %(p0)s', name))
 
     def on_save_list_clicked(self):
         """保存列表按钮点击"""
@@ -301,7 +302,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         success = self.world_patrol_service.save_world_patrol_route_list(self.current_route_list)
         if success:
             self._update_route_list_combo()
-            log.info(f'保存路线列表成功: {self.current_route_list.name}')
+            log.info(*log_pt('Save route list succeeded: %(p0)s', self.current_route_list.name))
         else:
             QMessageBox.warning(self, '错误', '保存路线列表失败')
 
@@ -316,7 +317,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             self._update_route_list_combo()
             self._update_route_list_display()
             self._update_btn_display()
-            log.info('删除路线列表成功')
+            log.info(*log_nt('Delete route list success'))
         else:
             QMessageBox.warning(self, '错误', '删除路线列表失败')
 
@@ -340,7 +341,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         selected_route = self.source_route_list_widget.currentItem().data(Qt.ItemDataRole.UserRole)
         self.current_route_list.add_route(selected_route.full_id)
         self._update_route_list_display()
-        log.info(f'添加路线: {selected_route.full_id}')
+        log.info(*log_pt('Add route: %(p0)s', selected_route.full_id))
 
     def on_add_area_clicked(self):
         """添加整个区域按钮点击"""
@@ -355,7 +356,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         for route in self.available_routes:
             self.current_route_list.add_route(route.full_id)
         self._update_route_list_display()
-        log.info(f'添加整个区域: {self.chosen_area.full_name} ({len(route_indices)}条路线)')
+        log.info(*log_pt('Add entire area: %(p0)s (%(p1)s routes)', self.chosen_area.full_name, len(route_indices)))
 
     def on_move_up_clicked(self):
         """上移按钮点击"""
@@ -388,7 +389,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         if 0 <= current_row < len(self.current_route_list.route_items):
             removed_item = self.current_route_list.route_items.pop(current_row)
             self._update_route_list_display()
-            log.info(f'移除路线: {removed_item}')
+            log.info(*log_pt('Remove route: %(p0)s', removed_item))
 
     def on_selection_changed(self):
         """选择变化"""

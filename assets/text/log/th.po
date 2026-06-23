@@ -2061,3 +2061,1883 @@ msgstr "ข้อยกเว้นการอัปโหลดรูปภา
 
 msgid "首次运行，正在同步代码仓库..."
 msgstr "รันครั้งแรก กำลังซิงค์ที่เก็บโค้ด..."
+
+msgid "Refreshing application registration..."
+msgstr "กำลังรีเฟรชการลงทะเบียนแอป..."
+
+msgid "Application registration refresh complete"
+msgstr "รีเฟรชการลงทะเบียนแอปเสร็จสมบูรณ์"
+
+msgid "Loading instance config %(instance)d"
+msgstr "กำลังโหลดการกำหนดค่าอินสแตนซ์ %(instance)d"
+
+msgid "%(p0)s %(p1)s"
+msgstr "%(p0)s %(p1)s"
+
+msgid "%(p0)s: %(p1)s"
+msgstr "%(p0)s: %(p1)s"
+
+msgid "%(p0)s: %(p1)s -> %(p2)s"
+msgstr "%(p0)s: %(p1)s -> %(p2)s"
+
+msgid "Aliyun WebTracking returned %(p0)s: %(p1)s"
+msgstr "Aliyun WebTracking returned %(p0)s: %(p1)s"
+
+msgid "Check runner failed: %(p0)s"
+msgstr "Check runner failed: %(p0)s"
+
+msgid "Failed to send event to Aliyun WebTracking: %(p0)s"
+msgstr "Failed to send event to Aliyun WebTracking: %(p0)s"
+
+msgid "Telemetry init failed: %(p0)s"
+msgstr "Telemetry init failed: %(p0)s"
+
+msgid "Telemetry shutdown failed: %(p0)s"
+msgstr "Telemetry shutdown failed: %(p0)s"
+
+msgid ""
+"Overlap found: Equipment[%(p0)s] (%(p1)s,%(p2)s,%(p3)s,%(p4)s) matches "
+"Level[%(p5)s] (%(p6)s,%(p7)s,%(p8)s,%(p9)s) !!!"
+msgstr ""
+"Overlap found: Equipment[%(p0)s] (%(p1)s,%(p2)s,%(p3)s,%(p4)s) matches "
+"Level[%(p5)s] (%(p6)s,%(p7)s,%(p8)s,%(p9)s) !!!"
+
+msgid "%(p0)s exchange quantity %(p1)s"
+msgstr "%(p0)s exchange quantity %(p1)s"
+
+msgid "%(p0)s page %(p1)s"
+msgstr "%(p0)s page %(p1)s"
+
+msgid "%(p0)s file: %(p1)s -> %(p2)s"
+msgstr "%(p0)s file: %(p1)s -> %(p2)s"
+
+msgid "%(p0)s file failed %(p1)s: %(p2)s"
+msgstr "%(p0)s file failed %(p1)s: %(p2)s"
+
+msgid "%(p0)s directory: %(p1)s -> %(p2)s"
+msgstr "%(p0)s directory: %(p1)s -> %(p2)s"
+
+msgid "%(p0)s directory failed %(p1)s: %(p2)s"
+msgstr "%(p0)s directory failed %(p1)s: %(p2)s"
+
+msgid "%s matches badge %s"
+msgstr "%s ตรงกับตราสัญลักษณ์ %s"
+
+msgid "%s Weakness:%s Resistance:%s Team:%s"
+msgstr "%s จุดอ่อน:%s ความต้านทาน:%s ทีม:%s"
+
+msgid "%s execution error"
+msgstr "%s เกิดข้อผิดพลาดในการดำเนินการ"
+
+msgid "%s execution error, related screenshot saved to %s"
+msgstr "%s เกิดข้อผิดพลาดในการดำเนินการ ภาพหน้าจอที่เกี่ยวข้องบันทึกไว้ที่ %s"
+
+msgid "%s execution failed, returned status %s"
+msgstr "%s ดำเนินการล้มเหลว สถานะส่งคืน %s"
+
+msgid "%s execution succeeded, returned status %s"
+msgstr "%s ดำเนินการสำเร็จ สถานะส่งคืน %s"
+
+msgid "%s execution result error %s"
+msgstr "%s ผลลัพธ์การดำเนินการส่งคืนผิดพลาด %s"
+
+msgid "%s node %s returned status %s"
+msgstr "%s โหนด %s สถานะส่งคืน %s"
+
+msgid "Chronocat QQ private message: %(p0)s push failed"
+msgstr "Chronocat QQ private message: %(p0)s push failed"
+
+msgid "Chronocat QQ private message: %(p0)s push succeeded"
+msgstr "Chronocat QQ private message: %(p0)s push succeeded"
+
+msgid "Chronocat QQ group message: %(p0)s push failed"
+msgstr "Chronocat QQ group message: %(p0)s push failed"
+
+msgid "Chronocat QQ group message: %(p0)s push succeeded"
+msgstr "Chronocat QQ group message: %(p0)s push succeeded"
+
+msgid "Chronocat push exception"
+msgstr "Chronocat ส่งผิดปกติ"
+
+msgid "Discord push exception"
+msgstr "Discord ส่งผิดปกติ"
+
+msgid "Gotify does not support image push yet, only sending text message"
+msgstr "Gotify ไม่รองรับการส่งรูปภาพ ส่งเฉพาะข้อความเท่านั้น"
+
+msgid "JSON cache saved: %(p0)s"
+msgstr "JSON cache saved: %(p0)s"
+
+msgid "OCR inference error"
+msgstr "OCR อนุมานผิดพลาด"
+
+msgid "OCR model loading error"
+msgstr "โหลดโมเดล OCR ผิดพลาด"
+
+msgid "OCR model recognition confidence below threshold"
+msgstr "ความเชื่อมั่นของผลลัพธ์การรู้จำที่ส่งคืนโดยโมเดล OCR ต่ำกว่าเกณฑ์"
+
+msgid "OCR result %s took %.2f seconds"
+msgstr "ผลลัพธ์ OCR %s ใช้เวลา %.2f"
+
+msgid "OCR result [] took %.2f seconds"
+msgstr "ผลลัพธ์ OCR [] ใช้เวลา %.2f"
+
+msgid "OCR cache cleared"
+msgstr "ล้างแคช OCR แล้ว"
+
+msgid "OCR recognized teleport point name: %(p0)s"
+msgstr "OCR recognized teleport point name: %(p0)s"
+
+msgid "OCR input image is None"
+msgstr "รูปภาพที่ป้อนเข้า OCR เป็น None"
+
+msgid "OneBot %(p0)s succeeded!"
+msgstr "OneBot %(p0)s succeeded!"
+
+msgid "OneBot private chat push succeeded!"
+msgstr "OneBot ส่งข้อความส่วนตัวสำเร็จ!"
+
+msgid "OneBot group chat push succeeded!"
+msgstr "OneBot ส่งข้อความกลุ่มสำเร็จ!"
+
+msgid "Overlay enabled, will show when game window is available"
+msgstr "เปิดใช้ Overlay แล้ว รอให้หน้าต่างเกมพร้อมใช้งานจึงจะแสดง"
+
+msgid "Overlay disabled: system version below Windows 10 2004 (build 19041)"
+msgstr "ปิดใช้ Overlay: เวอร์ชันระบบต่ำกว่า Windows 10 2004 (build 19041)"
+
+msgid "PushDeer push error"
+msgstr "PushDeer ส่งผิดปกติ"
+
+msgid "PushMe push error"
+msgstr "PushMe ส่งผิดปกติ"
+
+msgid "Qmsg push error"
+msgstr "Qmsg酱 ส่งผิดปกติ"
+
+msgid "ReleaseDC failed"
+msgstr "ReleaseDC ล้มเหลว"
+
+msgid "SMTP email merge push error"
+msgstr "SMTP อีเมลรวมส่งผิดปกติ"
+
+msgid "SMTP email push error"
+msgstr "SMTP อีเมลส่งผิดปกติ"
+
+msgid "Synology Chat push error"
+msgstr "Synology Chat ส่งผิดปกติ"
+
+msgid "Webhook push error"
+msgstr "Webhook ส่งผิดปกติ"
+
+msgid "[%(p0)s] Current escape direction %(p1)s"
+msgstr "[%(p0)s] Current escape direction %(p1)s"
+
+msgid "[%(p0)s] Escape attempt %(p1)s/6, direction %(p2)s"
+msgstr "[%(p0)s] Escape attempt %(p1)s/6, direction %(p2)s"
+
+msgid "[with-pos] Stuck again, skip current route"
+msgstr "[with-pos] ติดอีกแล้ว ข้ามเส้นทางปัจจุบัน"
+
+msgid "[with-pos] Stuck, restart current route"
+msgstr "[with-pos] ติด เริ่มเส้นทางปัจจุบันใหม่"
+
+msgid "[Position] Updated to click position"
+msgstr "[ตำแหน่ง] อัปเดตเป็นตำแหน่งคลิก"
+
+msgid "[Merge to big map] Done"
+msgstr "[รวมไปยังแผนที่ใหญ่] เสร็จสิ้น"
+
+msgid "[Merge to big map] Start"
+msgstr "[รวมไปยังแผนที่ใหญ่] เริ่มต้น"
+
+msgid "[Undo] Restore previous big map, can only restore once"
+msgstr "[ย้อนกลับ] กู้คืนแผนที่ใหญ่ขั้นก่อนหน้า กู้คืนได้ครั้งเดียว"
+
+msgid "[Icon] Selected icon %(p0)s position (%(p1)s, %(p2)s)"
+msgstr "[Icon] Selected icon %(p0)s position (%(p1)s, %(p2)s)"
+
+msgid ""
+"[Minimap] Dynamic matching minimap coordinates: (%(p0)s, %(p1)s) - (%(p2)s, "
+"%(p3)s)"
+msgstr ""
+"[Minimap] Dynamic matching minimap coordinates: (%(p0)s, %(p1)s) - (%(p2)s, "
+"%(p3)s)"
+
+msgid "[Screenshot] Done"
+msgstr "[ภาพหน้าจอ] เสร็จสิ้น"
+
+msgid "[Screenshot] Start"
+msgstr "[ภาพหน้าจอ] เริ่มต้น"
+
+msgid "[Screenshot] Calculate minimap roads Done"
+msgstr "[ภาพหน้าจอ] คำนวณเส้นทางมินิแมป เสร็จสิ้น"
+
+msgid "[Screenshot] Calculate minimap roads Start"
+msgstr "[ภาพหน้าจอ] คำนวณเส้นทางมินิแมป เริ่มต้น"
+
+msgid "[Screenshot] Please select area to load map first"
+msgstr "[ภาพหน้าจอ] โปรดเลือกพื้นที่เพื่อโหลดแผนที่"
+
+msgid ""
+"[Add move] Coordinates: (%(p0)s, %(p1)s), current route operations: %(p2)s"
+msgstr ""
+"[Add move] Coordinates: (%(p0)s, %(p1)s), current route operations: %(p2)s"
+
+msgid "[Calc Coord] Done Current coord: %(p0)s"
+msgstr "[Calc Coord] Done Current coord: %(p0)s"
+
+msgid "[Calc Coord] Start"
+msgstr "[คำนวณพิกัด] เริ่มต้น"
+
+msgid "[Calc Coord] Current coord: %(p0)s"
+msgstr "[Calc Coord] Current coord: %(p0)s"
+
+msgid "[Calc Coord] No map currently, skip"
+msgstr "[คำนวณพิกัด] ไม่มีแผนที่ปัจจุบัน ข้าม"
+
+msgid "[Calc Coord] Current coord calculation failed"
+msgstr "[คำนวณพิกัด] การคำนวณพิกัดปัจจุบันล้มเหลว"
+
+msgid "[Calc Coord] No previous coord, please click to select one"
+msgstr "[คำนวณพิกัด] ไม่มีพิกัดก่อนหน้า โปรดคลิกเลือกพิกัด"
+
+msgid "[Overlap] Change overlap display mode"
+msgstr "[ซ้อนทับ] เปลี่ยนรูปแบบการแสดงซ้อนทับ"
+
+msgid "Banner image cached: %(p0)s"
+msgstr "Banner image cached: %(p0)s"
+
+msgid "Gotify push succeeded!"
+msgstr "พุช gotify สำเร็จ!"
+
+msgid "iGot push exception"
+msgstr "พุช iGot ผิดปกติ"
+
+msgid "win.restore failed, trying ShowWindow fallback"
+msgstr "win.restore ล้มเหลว ลองใช้ ShowWindow สำรอง"
+
+msgid ""
+"[Decision Check] Chase mode: %(p0)s, current challenge config: %(p1)s, "
+"preset survey strategy: %(p2)s"
+msgstr ""
+"[Decision Check] Chase mode: %(p0)s, current challenge config: %(p1)s, "
+"preset survey strategy: %(p2)s"
+
+msgid "[Weapon Chase] Current selectable unobtained weapons: %(p0)s"
+msgstr "[Weapon Chase] Current selectable unobtained weapons: %(p0)s"
+
+msgid "[Weapon Chase] All weapons obtained, fall back to priority"
+msgstr "【ไล่ล่าอาวุธใหม่】ได้รับอาวุธทั้งหมดแล้ว กลับไปใช้ลำดับความสำคัญ"
+
+msgid ""
+"[Chase Mode-Fallback] Click target coord: %(p0)s (relative: (%(p1)s, "
+"%(p2)s), offset: %(p3)s)"
+msgstr ""
+"[Chase Mode-Fallback] Click target coord: %(p0)s (relative: (%(p1)s, "
+"%(p2)s), offset: %(p3)s)"
+
+msgid "[Chase Mode] Starting CV pipeline analysis..."
+msgstr "【โหมดไล่ล่าใหม่】 เริ่มดำเนินการวิเคราะห์ไปป์ไลน์ CV..."
+
+msgid "[Chase Mode] Starting level-less circle pipeline analysis..."
+msgstr "【โหมดไล่ล่าใหม่】 เริ่มดำเนินการวิเคราะห์ไปป์ไลน์วงกลมไม่มีระดับ..."
+
+msgid "[Chase Mode] No selectable target on screen, performing swipe..."
+msgstr ""
+"【โหมดไล่ล่าใหม่】 ไม่มีเป้าหมายที่เลือกได้บนหน้าจอปัจจุบัน ดำเนินการเลื่อน..."
+
+msgid ""
+"[Chase Mode] Found %(p0)s strategy frames, %(p1)s level numbers. Starting "
+"matching..."
+msgstr ""
+"[Chase Mode] Found %(p0)s strategy frames, %(p1)s level numbers. Starting "
+"matching..."
+
+msgid "[Chase Mode] Found a non-max level/level-less target, ready to click."
+msgstr "【โหมดไล่ล่าใหม่】 พบเป้าหมายที่ยังไม่เต็มระดับ/ไม่มีระดับ พร้อมคลิก"
+
+msgid ""
+"[Chase Mode] Found level-less strategy, click coord: %(p0)s (relative: "
+"(%(p1)s, %(p2)s), offset: %(p3)s)"
+msgstr ""
+"[Chase Mode] Found level-less strategy, click coord: %(p0)s (relative: "
+"(%(p1)s, %(p2)s), offset: %(p3)s)"
+
+msgid "[Chase Mode] No strategy frames found, performing swipe..."
+msgstr "【โหมดไล่ล่าใหม่】 ไม่พบกรอบกลยุทธ์ใดๆ ดำเนินการเลื่อน..."
+
+msgid "[Chase Mode] No level-less strategy found, using original logic..."
+msgstr "【โหมดไล่ล่าใหม่】 ไม่พบกลยุทธ์ไร้ระดับ ใช้ตรรกะเดิม..."
+
+msgid ""
+"[Chase Mode] Click target coord: %(p0)s (relative: (%(p1)s, %(p2)s), offset:"
+" %(p3)s)"
+msgstr ""
+"[Chase Mode] Click target coord: %(p0)s (relative: (%(p1)s, %(p2)s), offset:"
+" %(p3)s)"
+
+msgid "[Chase Mode] Contour area is zero, skip level-less strategy detection"
+msgstr ""
+"【โหมดไล่ล่าใหม่】 พื้นที่โครงร่างเป็นศูนย์ ข้ามการตรวจจับกลยุทธ์ไร้ระดับ"
+
+msgid "One-click install start"
+msgstr "ติดตั้งคลิกเดียว เริ่ม"
+
+msgid "One-click install next"
+msgstr "ติดตั้งคลิกเดียว เริ่มถัดไป"
+
+msgid "Distance unchanged since last move, trying to escape"
+msgstr "ระยะทางไม่เปลี่ยนแปลงหลังการเคลื่อนที่ครั้งล่าสุด พยายามหลุด"
+
+msgid "Distance unchanged since last escape, change escape direction"
+msgstr "ระยะทางไม่เปลี่ยนแปลงหลังการหลุดครั้งล่าสุด เปลี่ยนทิศทางหลุด"
+
+msgid "Next instance %s"
+msgstr "อินสแตนซ์ถัดไป %s"
+
+msgid "Failed to download OCR model"
+msgstr "ดาวน์โหลดโมเดล OCR ล้มเหลว"
+
+msgid "Failed to download model (download failure)"
+msgstr "ดาวน์โหลดโมเดลที่ล้มเหลว ล้มเหลว"
+
+msgid "Download completed %s"
+msgstr "ดาวน์โหลดเสร็จ %s"
+
+msgid "Failed to download related file: %(p0)s"
+msgstr "Failed to download related file: %(p0)s"
+
+msgid "Temporary image saved %s"
+msgstr "บันทึกรูปภาพชั่วคราว %s"
+
+msgid "Post-interaction processing, last interaction target: %s %s"
+msgstr "หลังการโต้ตอบ วัตถุโต้ตอบล่าสุดคือ %s %s"
+
+msgid "Failed to build screenshot from bitmap"
+msgstr "สร้างภาพหน้าจอจากบิตแมปล้มเหลว"
+
+msgid "Loaded banner image from cache: %(p0)s"
+msgstr "Loaded banner image from cache: %(p0)s"
+
+msgid "Failed to load image from cache: %(p0)s"
+msgstr "Failed to load image from cache: %(p0)s"
+
+msgid "Created local branch from remote branch: %(p0)s"
+msgstr "Created local branch from remote branch: %(p0)s"
+
+msgid "Agent matching failed: %(p0)s"
+msgstr "Agent matching failed: %(p0)s"
+
+msgid "WeCom (Work WeChat) app Access Token obtained successfully"
+msgstr "รับ Access Token ของแอป WeCom สำเร็จ"
+
+msgid ""
+"WeCom app temporary image material uploaded successfully, media_id: %(p0)s"
+msgstr ""
+"WeCom app temporary image material uploaded successfully, media_id: %(p0)s"
+
+msgid "WeCom app temporary image material upload request exception"
+msgstr "คำขออัปโหลดสื่อรูปภาพชั่วคราวของแอป WeCom ผิดปกติ"
+
+msgid ""
+"WeCom app news message sending failed: %(p0)s, trying to send plain text "
+"message."
+msgstr ""
+"WeCom app news message sending failed: %(p0)s, trying to send plain text "
+"message."
+
+msgid ""
+"WeCom app both news and text messages failed: %(p0)s; text fallback failed: "
+"%(p1)s"
+msgstr ""
+"WeCom app both news and text messages failed: %(p0)s; text fallback failed: "
+"%(p1)s"
+
+msgid "WeCom app news message failed, fell back to text message successfully"
+msgstr "ข้อความ图文ของแอป WeCom ล้มเหลว สำรองเป็นข้อความข้อความธรรมดาสำเร็จ"
+
+msgid "WeCom app image uploaded successfully, permanent URL obtained: %(p0)s"
+msgstr "WeCom app image uploaded successfully, permanent URL obtained: %(p0)s"
+
+msgid ""
+"WeCom app image upload failed to get temporary media_id, cannot use as cover"
+" image. Error: %(p0)s"
+msgstr ""
+"WeCom app image upload failed to get temporary media_id, cannot use as cover"
+" image. Error: %(p0)s"
+
+msgid ""
+"WeCom app image upload failed to get permanent URL, cannot insert image in "
+"message body. Error: %(p0)s"
+msgstr ""
+"WeCom app image upload failed to get permanent URL, cannot insert image in "
+"message body. Error: %(p0)s"
+
+msgid "WeCom app image upload request exception"
+msgstr "คำขออัปโหลดรูปภาพของแอป WeCom ผิดปกติ"
+
+msgid "WeCom app push failed: %(p0)s"
+msgstr "WeCom app push failed: %(p0)s"
+
+msgid "WeCom app validation failed: %(p0)s"
+msgstr "WeCom app validation failed: %(p0)s"
+
+msgid "WeCom app message send request exception"
+msgstr "คำขอส่งข้อความของแอป WeCom ผิดปกติ"
+
+msgid "WeCom robot image push successful!"
+msgstr "การส่งรูปภาพของบอท WeCom สำเร็จ!"
+
+msgid "WeCom robot text push successful!"
+msgstr "การส่งข้อความของบอท WeCom สำเร็จ!"
+
+msgid "Priority [One-step]"
+msgstr "ลำดับความสำคัญ [ขั้นตอนเดียว]"
+
+msgid "Priority [Fallback]"
+msgstr "ลำดับความสำคัญ [สำรอง]"
+
+msgid "Priority [Direction]"
+msgstr "ลำดับความสำคัญ [ทิศทาง]"
+
+msgid "Priority [Blank passed]"
+msgstr "ลำดับความสำคัญ [ว่างผ่านแล้ว]"
+
+msgid "Priority [Destination]"
+msgstr "ลำดับความสำคัญ [จุดสิ้นสุด]"
+
+msgid "Priority [Waypoint]"
+msgstr "ลำดับความสำคัญ [ผ่าน]"
+
+msgid "Priority [Random Step]"
+msgstr "ลำดับความสำคัญ [สุ่มขั้นตอนเดียว]"
+
+msgid "Priority [Random Adjacent]"
+msgstr "ลำดับความสำคัญ [สุ่มติดกัน]"
+
+msgid "Priority enqueue order index=%(p0)s"
+msgstr "Priority enqueue order index=%(p0)s"
+
+msgid "Priority group ignore=%(p0)s primary=%(p1)s secondary=%(p2)s"
+msgstr "Priority group ignore=%(p0)s primary=%(p1)s secondary=%(p2)s"
+
+msgid "Priority rule first=%(p0)s"
+msgstr "Priority rule first=%(p0)s"
+
+msgid "Priority rule second=%(p0)s"
+msgstr "Priority rule second=%(p0)s"
+
+msgid "Priority input candidates (before dedup) count=%(p0)s: %(p1)s"
+msgstr "Priority input candidates (before dedup) count=%(p0)s: %(p1)s"
+
+msgid "Priority input candidates (after dedup) count=%(p0)s: %(p1)s"
+msgstr "Priority input candidates (after dedup) count=%(p0)s: %(p1)s"
+
+msgid "Used illegal state %(p0)s"
+msgstr "Used illegal state %(p0)s"
+
+msgid "Save Overlay %(p0)s style failed"
+msgstr "Save Overlay %(p0)s style failed"
+
+msgid "Save Overlay %(p0)s window mode failed"
+msgstr "Save Overlay %(p0)s window mode failed"
+
+msgid "Save Overlay edit mode failed"
+msgstr "บันทึกโหมดแก้ไข Overlay ล้มเหลว"
+
+msgid "Save Overlay panel position failed"
+msgstr "บันทึกตำแหน่งแผง Overlay ล้มเหลว"
+
+msgid "Save JSON cache failed: %(p0)s"
+msgstr "Save JSON cache failed: %(p0)s"
+
+msgid "Save OCR error debug image failed"
+msgstr "บันทึกภาพดีบักข้อผิดพลาด OCR ล้มเหลว"
+
+msgid "Save banner image to cache failed: %(p0)s"
+msgstr "Save banner image to cache failed: %(p0)s"
+
+msgid "Save area map succeeded: %(p0)s"
+msgstr "Save area map succeeded: %(p0)s"
+
+msgid "Save related files failed: %(p0)s"
+msgstr "Save related files failed: %(p0)s"
+
+msgid "Save route list failed: %(p0)s"
+msgstr "Save route list failed: %(p0)s"
+
+msgid "Save route list succeeded: %(p0)s"
+msgstr "Save route list succeeded: %(p0)s"
+
+msgid "Save route list succeeded: %(p0)s (%(p1)s)"
+msgstr "Save route list succeeded: %(p0)s (%(p1)s)"
+
+msgid "Save route failed: %(p0)s"
+msgstr "Save route failed: %(p0)s"
+
+msgid "Save route succeeded: %(p0)s - %(p1)s (%(p2)s)"
+msgstr "Save route succeeded: %(p0)s - %(p1)s (%(p2)s)"
+
+msgid "Keep %(p0)s, remove %(p1)s"
+msgstr "Keep %(p0)s, remove %(p1)s"
+
+msgid "Modify registry failed: %s"
+msgstr "แก้ไขรีจิสทรีล้มเหลว: %s"
+
+msgid "Candidate enqueue %(p0)s reason=%(p1)s"
+msgstr "Candidate enqueue %(p0)s reason=%(p1)s"
+
+msgid "Stop recognizing new characters"
+msgstr "หยุดระบุตัวละครใหม่"
+
+msgid "Stop running"
+msgstr "หยุดการทำงาน"
+
+msgid ""
+"Fallback click collection success, reached target count after can_choose "
+"ends"
+msgstr "คลิกไอเท็มสำเร็จ ถึงจำนวนเป้าหมายหลัง can_choose สิ้นสุด"
+
+msgid ""
+"Fallback click collection success, first round hit same school weapon, "
+"%(p0)s/%(p1)s"
+msgstr ""
+"Fallback click collection success, first round hit same school weapon, "
+"%(p0)s/%(p1)s"
+
+msgid ""
+"Fallback click collection success, second round hit selected, %(p0)s/%(p1)s"
+msgstr ""
+"Fallback click collection success, second round hit selected, %(p0)s/%(p1)s"
+
+msgid ""
+"Fallback click collection success, detected selected after second round ends"
+msgstr "คลิกไอเท็มสำเร็จ ตรวจพบที่เลือกแล้วหลังรอบสองสิ้นสุด"
+
+msgid "Fallback click collection success, reached target count via can_choose"
+msgstr "คลิกไอเท็มสำเร็จ ถึงจำนวนเป้าหมายผ่าน can_choose"
+
+msgid ""
+"Fallback click collection end, can_choose candidates exhausted without "
+"reaching target count"
+msgstr "คลิกไอเท็มสิ้นสุด can_choose หมดแต่ยังไม่ถึงจำนวนเป้าหมาย"
+
+msgid "Close game failed"
+msgstr "ปิดเกมล้มเหลว"
+
+msgid "Close game succeeded"
+msgstr "ปิดเกมสำเร็จ"
+
+msgid "Switch to branch %(p0)s failed"
+msgstr "Switch to branch %(p0)s failed"
+
+msgid "Switch to game window failed"
+msgstr "สลับไปหน้าต่างเกมล้มเหลว"
+
+msgid "Create OCR ONNX Runtime session completed providers=%s"
+msgstr "สร้างเซสชัน OCR ONNX Runtime เสร็จ providers=%s"
+
+msgid "Create ONNX Runtime session completed providers=%s"
+msgstr "สร้างเซสชัน ONNX Runtime เสร็จ providers=%s"
+
+msgid "Create bitmap resource failed: %s"
+msgstr "สร้างทรัพยากรบิตแมปล้มเหลว: %s"
+
+msgid "Create local branch %(p0)s failed"
+msgstr "Create local branch %(p0)s failed"
+
+msgid "Create cache directory failed: %(p0)s"
+msgstr "Create cache directory failed: %(p0)s"
+
+msgid "Create remote repository: %(p0)s -> %(p1)s"
+msgstr "Create remote repository: %(p0)s -> %(p1)s"
+
+msgid "Initialize %(p0)s failed"
+msgstr "Initialize %(p0)s failed"
+
+msgid "Initialization teleport search completed, target: %(p0)s"
+msgstr "Initialization teleport search completed, target: %(p0)s"
+
+msgid "Initialization error"
+msgstr "เกิดข้อผิดพลาดในการเริ่มต้น"
+
+msgid "Initialization failed"
+msgstr "เริ่มต้นล้มเหลว"
+
+msgid "Delete mfcDC failed"
+msgstr "ลบ mfcDC ล้มเหลว"
+
+msgid "Delete saveBitMap failed"
+msgstr "ลบ saveBitMap ล้มเหลว"
+
+msgid "Delete backup file: %(p0)s"
+msgstr "Delete backup file: %(p0)s"
+
+msgid "Delete backup file failed %(p0)s: %(p1)s"
+msgstr "Delete backup file failed %(p0)s: %(p1)s"
+
+msgid "Delete backup directory: %(p0)s"
+msgstr "Delete backup directory: %(p0)s"
+
+msgid "Delete backup directory failed %(p0)s: %(p1)s"
+msgstr "Delete backup directory failed %(p0)s: %(p1)s"
+
+msgid "Delete old saveBitMap failed"
+msgstr "ลบ saveBitMap เก่าล้มเหลว"
+
+msgid "Delete old version residual file: %(p0)s"
+msgstr "Delete old version residual file: %(p0)s"
+
+msgid "Delete old version residual file failed %(p0)s: %(p1)s"
+msgstr "Delete old version residual file failed %(p0)s: %(p1)s"
+
+msgid "Delete route list failed: %(p0)s"
+msgstr "Delete route list failed: %(p0)s"
+
+msgid "Delete route list success"
+msgstr "ลบรายการเส้นทางสำเร็จ"
+
+msgid "Delete route list success: %(p0)s"
+msgstr "Delete route list success: %(p0)s"
+
+msgid "Delete route failed: %(p0)s"
+msgstr "Delete route failed: %(p0)s"
+
+msgid "Delete route success: %(p0)s - %(p1)s (%(p2)s)"
+msgstr "Delete route success: %(p0)s - %(p1)s (%(p2)s)"
+
+msgid "Refresh Overlay status panel failed"
+msgstr "รีเฟรชแผงสถานะ Overlay ล้มเหลว"
+
+msgid "Error refreshing background: %(p0)s"
+msgstr "Error refreshing background: %(p0)s"
+
+msgid "Front character %(p0)s in chain skill, switch to %(p1)s"
+msgstr "Front character %(p0)s in chain skill, switch to %(p1)s"
+
+msgid "Go to target: [%(p0)s] current move: [%(p1)s]"
+msgstr "Go to target: [%(p0)s] current move: [%(p1)s]"
+
+msgid "OCR model loaded"
+msgstr "โหลดโมเดล OCR เสร็จสิ้น"
+
+msgid "Load banner image failed: %(p0)s"
+msgstr "Load banner image failed: %(p0)s"
+
+msgid "Load yaml: %(p0)s"
+msgstr "Load yaml: %(p0)s"
+
+msgid "Loading sound template"
+msgstr "กำลังโหลดเทมเพลตเสียง"
+
+msgid "Sound template loaded"
+msgstr "โหลดเทมเพลตเสียงเสร็จสิ้น"
+
+msgid "Load factory: %(p0)s (default_group=%(p1)s)"
+msgstr "Load factory: %(p0)s (default_group=%(p1)s)"
+
+msgid "Load factory file %(p0)s failed: %(p1)s"
+msgstr "Load factory file %(p0)s failed: %(p1)s"
+
+msgid "Load app settings file failed: %(p0)s"
+msgstr "Load app settings file failed: %(p0)s"
+
+msgid "Load base map success: %(p0)s, shape: %(p1)s"
+msgstr "Load base map success: %(p0)s, shape: %(p1)s"
+
+msgid "Load success"
+msgstr "โหลดสำเร็จ"
+
+msgid "Load plugin screen: %(p0)s"
+msgstr "Load plugin screen: %(p0)s"
+
+msgid "Load model %s"
+msgstr "กำลังโหลดโมเดล %s"
+
+msgid "Load second image success: %(p0)s, shape: %(p1)s"
+msgstr "Load second image success: %(p0)s, shape: %(p1)s"
+
+msgid "Load contributor data failed: %(p0)s"
+msgstr "Load contributor data failed: %(p0)s"
+
+msgid "Load route: %(p0)s (%(p1)s steps)"
+msgstr "Load route: %(p0)s (%(p1)s steps)"
+
+msgid "Load route list failed: %(p0)s, error: %(p1)s"
+msgstr "Load route list failed: %(p0)s, error: %(p1)s"
+
+msgid "Load route file failed: %(p0)s, error: %(p1)s"
+msgstr "Load route file failed: %(p0)s, error: %(p1)s"
+
+msgid "Load config item failed"
+msgstr "โหลดรายการกำหนดค่าล้มเหลว"
+
+msgid "Dynamic priority list updated: %(p0)s"
+msgstr "Dynamic priority list updated: %(p0)s"
+
+msgid "Match success, match rate: %(p0)s"
+msgstr "Match success, match rate: %(p0)s"
+
+msgid "Match normal event [%s]"
+msgstr "จับคู่เหตุการณ์ปกติ [%s]"
+
+msgid "Match special event [%s]"
+msgstr "จับคู่เหตุการณ์พิเศษ [%s]"
+
+msgid "Match result %s %s"
+msgstr "ผลการจับคู่ %s %s"
+
+msgid "Match result: none"
+msgstr "ผลการจับคู่ ไม่มี"
+
+msgid "Uninstall plugin module: %(p0)s"
+msgstr "Uninstall plugin module: %(p0)s"
+
+msgid "Found %(p0)s app settings providers"
+msgstr "Found %(p0)s app settings providers"
+
+msgid "Found low-level weapon: %(p0)s, add priority: %(p1)s"
+msgstr "Found low-level weapon: %(p0)s, add priority: %(p1)s"
+
+msgid "Found low-level non-weapon collectible: %(p0)s, ignored"
+msgstr "Found low-level non-weapon collectible: %(p0)s, ignored"
+
+msgid "Found node [%(p0)s]"
+msgstr "Found node [%(p0)s]"
+
+msgid "Found overlapping collectibles: %(p0)s and %(p1)s, distance: %(p2)s"
+msgstr "Found overlapping collectibles: %(p0)s and %(p1)s, distance: %(p2)s"
+
+msgid "Failed to send WM_ACTIVATE"
+msgstr "ส่ง WM_ACTIVATE ล้มเหลว"
+
+msgid "Cancel edit route: %(p0)s"
+msgstr "Cancel edit route: %(p0)s"
+
+msgid "Purchasable item list: %s"
+msgstr "รายการสินค้าที่ซื้อได้: %s"
+
+msgid "Merge push failed: %(p0)s %(p1)s"
+msgstr "Merge push failed: %(p0)s %(p1)s"
+
+msgid "Merge push succeeded: %(p0)s"
+msgstr "Merge push succeeded: %(p0)s"
+
+msgid "Non-dict entry in merged screen config, skipped: %(p0)s"
+msgstr "Non-dict entry in merged screen config, skipped: %(p0)s"
+
+msgid "Merge screen config file not found, loading empty config: %(p0)s"
+msgstr "Merge screen config file not found, loading empty config: %(p0)s"
+
+msgid "Merge screen config format error, ignored: %(p0)s"
+msgstr "Merge screen config format error, ignored: %(p0)s"
+
+msgid "Background drag failed"
+msgstr "ลากพื้นหลังล้มเหลว"
+
+msgid ""
+"Background mode: action %(p0)s contains unregistered controller key %(p1)s"
+msgstr ""
+"Background mode: action %(p0)s contains unregistered controller key %(p1)s"
+
+msgid "Background mode: no controller key mapping found for action %(p0)s"
+msgstr "Background mode: no controller key mapping found for action %(p0)s"
+
+msgid "Background click failed"
+msgstr "คลิกพื้นหลังล้มเหลว"
+
+msgid "Starting... about 10+ seconds"
+msgstr "กำลังเริ่มต้น... ใช้เวลาประมาณ 10+ วินาที"
+
+msgid "Failed to enable background mode: vgamepad/ViGEmBus not detected"
+msgstr "เปิดใช้งานโหมดพื้นหลังล้มเหลว: ไม่พบ vgamepad/ViGEmBus"
+
+msgid "Command line instruction %s"
+msgstr "คำสั่งบรรทัดคำสั่ง %s"
+
+msgid "Backtrack succeeded, reached %(p0)s"
+msgstr "Backtrack succeeded, reached %(p0)s"
+
+msgid "Backtrack timeout"
+msgstr "ย้อนกลับหมดเวลา"
+
+msgid "Backtrack skipped, point same as last"
+msgstr "ข้ามการย้อนกลับ จุดย้อนกลับเหมือนกับครั้งก่อน"
+
+msgid "Backtracking, distance to target %(p0)s, remaining %(p1)s seconds"
+msgstr "Backtracking, distance to target %(p0)s, remaining %(p1)s seconds"
+
+msgid "Undo operation: %(p0)s, remaining operations: %(p1)s"
+msgstr "Undo operation: %(p0)s, remaining operations: %(p1)s"
+
+msgid "Undo move operation: (%(p0)s, %(p1)s), remaining operations: %(p2)s"
+msgstr "Undo move operation: (%(p0)s, %(p1)s), remaining operations: %(p2)s"
+
+msgid "Image saved successfully: %(p0)s"
+msgstr "Image saved successfully: %(p0)s"
+
+msgid "Image merge failed: %(p0)s"
+msgstr "Image merge failed: %(p0)s"
+
+msgid "Image merge completed"
+msgstr "รวมรูปภาพเสร็จสมบูรณ์"
+
+msgid "Icon list updated"
+msgstr "อัปเดตรายการไอคอนแล้ว"
+
+msgid "Icon match threshold updated to: %(p0)s"
+msgstr "Icon match threshold updated to: %(p0)s"
+
+msgid "Image processing failed: %(p0)s"
+msgstr "Image processing failed: %(p0)s"
+
+msgid "Image copied to clipboard"
+msgstr "คัดลอกรูปภาพไปยังคลิปบอร์ดแล้ว"
+
+msgid "Coordinate deviation discarded %(p0)s"
+msgstr "Coordinate deviation discarded %(p0)s"
+
+msgid ""
+"Coordinate jump too large, discarded %(p0)s distance %(p1)s allowed %(p2)s"
+msgstr ""
+"Coordinate jump too large, discarded %(p0)s distance %(p1)s allowed %(p2)s"
+
+msgid "Incremental pull failed (%(p0)s), retrying with depth=1"
+msgstr "Incremental pull failed (%(p0)s), retrying with depth=1"
+
+msgid "Copy text to clipboard: %(p0)s"
+msgstr "Copy text to clipboard: %(p0)s"
+
+msgid "Copy text to clipboard succeeded"
+msgstr "คัดลอกข้อความไปยังคลิปบอร์ดสำเร็จ"
+
+msgid "Compound interrupt condition met, executing interrupt"
+msgstr "เงื่อนไขการขัดจังหวะแบบผสมเป็นจริง ดำเนินการขัดจังหวะ"
+
+msgid "Installation failed, help document opened automatically"
+msgstr "ติดตั้งล้มเหลว เปิดเอกสารช่วยเหลืออัตโนมัติ"
+
+msgid "Housekeeping vouchers count: %d"
+msgstr "จำนวนคูปองแม่บ้าน %d"
+
+msgid "Housekeeping vouchers count is 0"
+msgstr "จำนวนคูปองแม่บ้านเป็น 0"
+
+msgid "Pathfinding failed, starting retry %(p0)s"
+msgstr "Pathfinding failed, starting retry %(p0)s"
+
+msgid "Attempting to use alternative model %(p0)s"
+msgstr "Attempting to use alternative model %(p0)s"
+
+msgid "Attempting to backtrack to previous target %(p0)s"
+msgstr "Attempting to backtrack to previous target %(p0)s"
+
+msgid "Attempting to click refresh area (attempt %(p0)s)"
+msgstr "Attempting to click refresh area (attempt %(p0)s)"
+
+msgid "Attempting to auto-start game, path: %s"
+msgstr "ลองเริ่มเกมอัตโนมัติ เส้นทาง %s"
+
+msgid "Loaded from config [Abnormal State] detection interval: %(p0)ss"
+msgstr "Loaded from config [Abnormal State] detection interval: %(p0)ss"
+
+msgid "Loaded from config [Target Lock] detection interval: %(p0)ss"
+msgstr "Loaded from config [Target Lock] detection interval: %(p0)ss"
+
+msgid "Saved original HDR settings: %s"
+msgstr "บันทึกการตั้งค่า HDR ดั้งเดิม: %s"
+
+msgid "Deleted HDR setting key value"
+msgstr "ลบค่าการตั้งค่า HDR แล้ว"
+
+msgid "Reached target point, reset escape count"
+msgstr "ถึงจุดเป้าหมายแล้ว รีเซ็ตนับการติดค้าง"
+
+msgid "Cancelled shutdown plan"
+msgstr "ยกเลิกแผนปิดเครื่องแล้ว"
+
+msgid "Enabled foreground mode: pyautogui click + keyboard"
+msgstr "เปิดใช้งานโหมดเบื้องหน้า: pyautogui คลิก + คีย์บอร์ด"
+
+msgid "Enabled background mode: PostMessage click + DS4 controller"
+msgstr "เปิดใช้งานโหมดพื้นหลัง: PostMessage คลิก + DS4 เกมแพด"
+
+msgid "Enabled background mode: PostMessage click + Xbox controller"
+msgstr "เปิดใช้งานโหมดพื้นหลัง: PostMessage คลิก + Xbox เกมแพด"
+
+msgid "Restored original HDR settings: %s"
+msgstr "กู้คืนการตั้งค่า HDR ดั้งเดิม: %s"
+
+msgid "Stamina plan runs reset by game refresh day: %s"
+msgstr "รีเซ็ตจำนวนครั้งที่รันแผนพลังตามวันรีเฟรชเกม %s"
+
+msgid "Another application is already running"
+msgstr "มีแอปพลิเคชันกำลังทำงานอยู่"
+
+msgid "All images cleared"
+msgstr "ล้างรูปภาพทั้งหมดแล้ว"
+
+msgid "Registry key set: %s -> AutoHDREnable=2096"
+msgstr "ตั้งค่ารีจิสทรีคีย์: %s -> AutoHDREnable=2096"
+
+msgid "Records reset"
+msgstr "รีเซ็ตบันทึกแล้ว"
+
+msgid "Application %s not registered"
+msgstr "แอปพลิเคชัน {} ไม่ได้ลงทะเบียน"
+
+msgid "App X offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+msgstr "App X offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+
+msgid "App Y offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+msgstr "App Y offset: Δ%(p0)s, new position: (%(p1)s, %(p2)s)"
+
+msgid "Start downloading %s %s"
+msgstr "เริ่มดาวน์โหลด %s %s"
+
+msgid "Creating OCR ONNX Runtime session %s providers=%s"
+msgstr "เริ่มสร้างเซสชัน OCR ONNX Runtime %s providers=%s"
+
+msgid "Creating ONNX Runtime session %s providers=%s"
+msgstr "เริ่มสร้างเซสชัน ONNX Runtime %s providers=%s"
+
+msgid "Start canceling selected quantity %d"
+msgstr "เริ่มยกเลิกจำนวนที่เลือก %d"
+
+msgid "Starting CV pipeline [Lost Land - Collection Type Recognition]..."
+msgstr "เริ่มไปป์ไลน์ CV [Lost Void - การระบุประเภทคอลเลกชัน]..."
+
+msgid "Starting round %(p0)s/%(p1)s of grinding"
+msgstr "Starting round %(p0)s/%(p1)s of grinding"
+
+msgid "Start unzipping file %s"
+msgstr "เริ่มแตกไฟล์ %s"
+
+msgid "Start selecting quantity %d"
+msgstr "เริ่มเลือกจำนวน %d"
+
+msgid "Async execution failed"
+msgstr "การดำเนินการแบบอะซิงโครนัสล้มเหลว"
+
+msgid "Async detection task failed [task_id=%(p0)s]"
+msgstr "Async detection task failed [task_id=%(p0)s]"
+
+msgid "Weakness: %s"
+msgstr "จุดอ่อน: %s"
+
+msgid "Force update succeeded: %(p0)s -> %(p1)s"
+msgstr "Force update succeeded: %(p0)s -> %(p1)s"
+
+msgid "Current reference position: %(p0)s(%(p1)s, %(p2)s)"
+msgstr "Current reference position: %(p0)s(%(p1)s, %(p2)s)"
+
+msgid "Currently purchasable collection %(p0)s"
+msgstr "Currently purchasable collection %(p0)s"
+
+msgid "Currently selectable collections count=%(p0)s %(p1)s"
+msgstr "Currently selectable collections count=%(p0)s %(p1)s"
+
+msgid "Current scene %(p0)s, current condition %(p1)s"
+msgstr "Current scene %(p0)s, current condition %(p1)s"
+
+msgid "Current scene main loop, current condition %(p0)s"
+msgstr "Current scene main loop, current condition %(p0)s"
+
+msgid "Currently selected collections count=%(p0)s %(p1)s"
+msgstr "Currently selected collections count=%(p0)s %(p1)s"
+
+msgid "No download tasks currently running"
+msgstr "ไม่มีงานดาวน์โหลดที่กำลังทำงานอยู่"
+
+msgid "Currently matching priority list %(p0)s"
+msgstr "Currently matching priority list %(p0)s"
+
+msgid ""
+"Currently considering priorities count=%(p0)s NEW!=%(p1)s first "
+"priority=%(p2)s second priority=%(p3)s others=%(p4)s"
+msgstr ""
+"Currently considering priorities count=%(p0)s NEW!=%(p1)s first "
+"priority=%(p2)s second priority=%(p3)s others=%(p4)s"
+
+msgid "Current node %d"
+msgstr "โหนดปัจจุบัน %d"
+
+msgid "Current angle %(p0)s"
+msgstr "Current angle %(p0)s"
+
+msgid "Current recognition %s %s"
+msgstr "การระบุปัจจุบัน %s %s"
+
+msgid "Current agent list: [%(p0)s]"
+msgstr "Current agent list: [%(p0)s]"
+
+msgid "Current item %s"
+msgstr "สินค้าที่ระบุปัจจุบัน %s"
+
+msgid "Current direction %(p0)s"
+msgstr "Current direction %(p0)s"
+
+msgid "Current weapon %(p0)s"
+msgstr "Current weapon %(p0)s"
+
+msgid "Current screen %(p0)s"
+msgstr "Current screen %(p0)s"
+
+msgid "Current screen: %(p0)s"
+msgstr "Current screen: %(p0)s"
+
+msgid "Current collection: primary=%(p0)s secondary=%(p1)s %(p2)s"
+msgstr "Current collection: primary=%(p0)s secondary=%(p1)s %(p2)s"
+
+msgid "Current badge options count %d"
+msgstr "จำนวนตัวเลือกเหรียญที่ระบุปัจจุบัน %d"
+
+msgid "WeiJia robot push anomaly"
+msgstr "บอท WeChat Push ข้อยกเว้น"
+
+msgid "Fast forward update success: %(p0)s -> %(p1)s"
+msgstr "Fast forward update success: %(p0)s -> %(p1)s"
+
+msgid "Failed to restore original DC object"
+msgstr "กู้คืนออบเจ็กต์ DC ดั้งเดิมล้มเหลว"
+
+msgid "Restore zoom state: %(p0)s% (current: %(p1)s%)"
+msgstr "Restore zoom state: %(p0)s% (current: %(p1)s%)"
+
+msgid "Resume operation"
+msgstr "ดำเนินการต่อ"
+
+msgid "Notorious hunt remaining rewards %s"
+msgstr "จำนวนรางวัลที่เหลือสำหรับ Notorious Hunt %s"
+
+msgid "Successfully switched to branch %(p0)s"
+msgstr "Successfully switched to branch %(p0)s"
+
+msgid "Successfully matched waypoint: %(p0)s"
+msgstr "Successfully matched waypoint: %(p0)s"
+
+msgid "Successfully purchased S-rank bangboo #%(p0)s"
+msgstr "Successfully purchased S-rank bangboo #%(p0)s"
+
+msgid "Successfully purchased item #%(p0)s"
+msgstr "Successfully purchased item #%(p0)s"
+
+msgid "I know you're anxious but hold on, running now"
+msgstr "ฉันรู้ว่าคุณรีบ แต่ใจเย็นๆ กำลังทำงานอยู่"
+
+msgid "Recognition interaction anomaly in combat"
+msgstr "เกิดข้อผิดพลาดในการระบุระหว่างการต่อสู้"
+
+msgid "Screenshot method not initialized, call init_screenshot() first"
+msgstr "ยังไม่ได้เริ่มต้นเมธอด截图 เรียก init_screenshot() ก่อน"
+
+msgid "All candidate agents match failed, scroll down to retry"
+msgstr "ตัวแทนทั้งหมดจับคู่ล้มเหลว เลื่อนลงลองใหม่"
+
+msgid "All icon recognition failed, performing random drag"
+msgstr "ไอคอนทั้งหมดจดจำล้มเหลว ลากสุ่ม"
+
+msgid "All states reset to initial values."
+msgstr "รีเซ็ตสถานะทั้งหมดเป็นค่าเริ่มต้นแล้ว"
+
+msgid "Required theme %(p0)s"
+msgstr "Required theme %(p0)s"
+
+msgid ""
+"Gamepad turn speed=%(p0)s (turn_dx=%(p1)s, avg angle diff=%(p2)s°, test "
+"duration=%(p3)ss)"
+msgstr ""
+"Gamepad turn speed=%(p0)s (turn_dx=%(p1)s, avg angle diff=%(p2)s°, test "
+"duration=%(p3)ss)"
+
+msgid "Failed to open external editor: %s"
+msgstr "เปิดตัวแก้ไขภายนอกล้มเหลว: %s"
+
+msgid "Failed to open local repository"
+msgstr "เปิด repository ท้องถิ่นล้มเหลว"
+
+msgid "Command execution failed"
+msgstr "เรียกใช้คำสั่งล้มเหลว"
+
+msgid ""
+"Exact drag: from %(p0)s(%(p1)s, %(p2)s) to %(p3)s(%(p4)s, %(p5)s) "
+"offset(%(p6)s, %(p7)s) -> direction(%(p8)s, %(p9)s)"
+msgstr ""
+"Exact drag: from %(p0)s(%(p1)s, %(p2)s) to %(p3)s(%(p4)s, %(p5)s) "
+"offset(%(p6)s, %(p7)s) -> direction(%(p8)s, %(p9)s)"
+
+msgid "Random drag: %(p0)s"
+msgstr "Random drag: %(p0)s"
+
+msgid "Found S-rank Bangboo, price: %(p0)s"
+msgstr "Found S-rank Bangboo, price: %(p0)s"
+
+msgid "Found agent target, final point: %(p0)s"
+msgstr "Found agent target, final point: %(p0)s"
+
+msgid "Found agent target, click position: %(p0)s"
+msgstr "Found agent target, click position: %(p0)s"
+
+msgid "Found target teleport: %(p0)s"
+msgstr "Found target teleport: %(p0)s"
+
+msgid "Resistance: %s"
+msgstr "ความต้านทาน: %s"
+
+msgid "Drag end not in game window (%s)"
+msgstr "จุดสิ้นสุดการลากไม่อยู่ในพื้นที่หน้าต่างเกม (%s)"
+
+msgid "Drag start not in game window (%s)"
+msgstr "จุดเริ่มต้นการลากไม่อยู่ในพื้นที่หน้าต่างเกม (%s)"
+
+msgid "Splice direction set to: %(p0)s"
+msgstr "Splice direction set to: %(p0)s"
+
+msgid "Command execution error"
+msgstr "คำสั่งทำงานผิดพลาด"
+
+msgid "Command template load failed"
+msgstr "โหลดเทมเพลตคำสั่งล้มเหลว"
+
+msgid "Specified run instance: %(p0)s"
+msgstr "Specified run instance: %(p0)s"
+
+msgid "Button count hit: selected=%(p0)s, target=%(p1)s"
+msgstr "Button count hit: selected=%(p0)s, target=%(p1)s"
+
+msgid "Button count ignore: text=%(p0)s, parsed=%(p1)s/%(p2)s, target=%(p3)s"
+msgstr "Button count ignore: text=%(p0)s, parsed=%(p1)s/%(p2)s, target=%(p3)s"
+
+msgid "Button count miss, fallback click count=%(p0)s"
+msgstr "Button count miss, fallback click count=%(p0)s"
+
+msgid "Capture Overlay image failed"
+msgstr "จับภาพ Overlay ล้มเหลว"
+
+msgid "Inferred floor type %(p0)s"
+msgstr "Inferred floor type %(p0)s"
+
+msgid "Push failed: %(p0)s %(p1)s"
+msgstr "Push failed: %(p0)s %(p1)s"
+
+msgid "Push succeeded: %(p0)s"
+msgstr "Push succeeded: %(p0)s"
+
+msgid "Plugin screen ID conflict, skipped: %(p0)s"
+msgstr "Plugin screen ID conflict, skipped: %(p0)s"
+
+msgid "Plugin screen name conflict, skipped: %(p0)s"
+msgstr "Plugin screen name conflict, skipped: %(p0)s"
+
+msgid "Plugin screen config format error, skipped: %(p0)s"
+msgstr "Plugin screen config format error, skipped: %(p0)s"
+
+msgid "File read failed %(p0)s"
+msgstr "File read failed %(p0)s"
+
+msgid "File read failed, using default %(p0)s"
+msgstr "File read failed, using default %(p0)s"
+
+msgid "After new refresh, go to 'Shiyu Defense' to reset run records"
+msgstr "หลังรีเฟรชรอบใหม่ ไปที่ \"Shiyu Defense\" เพื่อรีเซ็ตบันทึกการทำงาน"
+
+msgid "New route: %(p0)s - teleport: %(p1)s (idx: %(p2)s)"
+msgstr "New route: %(p0)s - teleport: %(p1)s (idx: %(p2)s)"
+
+msgid "New route list: %(p0)s"
+msgstr "New route list: %(p0)s"
+
+msgid "Invalid parameter value: %(p0)s"
+msgstr "Invalid parameter value: %(p0)s"
+
+msgid "Invalid window handle, attempting to reset window"
+msgstr "แฮนเดิลหน้าต่างไม่ถูกต้อง ลองรีเซ็ตหน้าต่าง"
+
+msgid "Cannot switch to keyboard-mouse mode, background drag failed"
+msgstr "ไม่สามารถเปลี่ยนเป็นโหมดคีย์บอร์ดเมาส์ ลากพื้นหลังล้มเหลว"
+
+msgid "Cannot switch to keyboard-mouse mode, background click failed"
+msgstr "ไม่สามารถเปลี่ยนเป็นโหมดคีย์บอร์ดเมาส์ คลิกพื้นหลังล้มเหลว"
+
+msgid "Cannot delete unsaved route"
+msgstr "ไม่สามารถลบเส้นทางที่ยังไม่ได้บันทึก"
+
+msgid "Cannot match teleport point name: %(p0)s"
+msgstr "Cannot match teleport point name: %(p0)s"
+
+msgid "Cannot copy image to clipboard: %s"
+msgstr "ไม่สามารถคัดลอกรูปภาพไปยังคลิปบอร์ด: %s"
+
+msgid "Cannot get screen DC"
+msgstr "ไม่สามารถรับ DC หน้าจอ"
+
+msgid "Cannot parse module path: %(p0)s"
+msgstr "Cannot parse module path: %(p0)s"
+
+msgid "Cannot identify current reinforcement character"
+msgstr "ไม่สามารถระบุตัวละครเสริมปัจจุบัน"
+
+msgid ""
+"Cannot identify collection item, two rounds of fallback ended without "
+"detecting target marker"
+msgstr "ไม่สามารถระบุของสะสม ครบสองรอบสำรองแล้วยังไม่พบเป้าหมาย"
+
+msgid ""
+"Cannot identify collection item, fallback click did not recognize collection"
+" name text block"
+msgstr "ไม่สามารถระบุของสะสม คลิกสำรองไม่พบข้อความชื่อของสะสม"
+
+msgid ""
+"Cannot identify collection item, fallback first round, text blocks "
+"count=%(p0)s"
+msgstr ""
+"Cannot identify collection item, fallback first round, text blocks "
+"count=%(p0)s"
+
+msgid ""
+"Cannot identify collection item, fallback second round, text blocks "
+"count=%(p0)s"
+msgstr ""
+"Cannot identify collection item, fallback second round, text blocks "
+"count=%(p0)s"
+
+msgid "Paused running"
+msgstr "หยุดการทำงาน"
+
+msgid "Failed to update Overlay interaction mode"
+msgstr "อัปเดตโหมดโต้ตอบ Overlay ล้มเหลว"
+
+msgid "Failed to update Overlay window"
+msgstr "อัปเดตหน้าต่าง Overlay ล้มเหลว"
+
+msgid "Update remote repository URL: %(p0)s -> %(p1)s"
+msgstr "Update remote repository URL: %(p0)s -> %(p1)s"
+
+msgid "Failed to update remote repository URL"
+msgstr "อัปเดตที่อยู่รีโมทล้มเหลว"
+
+msgid "Final selection details %(p0)s"
+msgstr "Final selection details %(p0)s"
+
+msgid "Controller not initialized"
+msgstr "ไม่ได้เริ่มต้นคอนโทรลเลอร์"
+
+msgid "Template not loaded %(p0)s"
+msgstr "Template not loaded %(p0)s"
+
+msgid "Initialization incomplete, cannot run"
+msgstr "ยังไม่ได้เริ่มต้น ไม่สามารถทำงานได้"
+
+msgid "GPU execution provider not found, falling back to CPU"
+msgstr "ไม่พบ GPU execution provider เปลี่ยนไปใช้ CPU"
+
+msgid "Initial coordinates not found, please check route configuration"
+msgstr "ไม่พบพิกัดเริ่มต้น โปรดตรวจสอบการกำหนดค่าเส้นทาง"
+
+msgid "No available context found, cannot open help document"
+msgstr "ไม่พบ ctx ที่ใช้งานได้ ไม่สามารถเปิดเอกสารช่วยเหลือ"
+
+msgid "Specified route not found"
+msgstr "ไม่พบเส้นทางที่ระบุ"
+
+msgid "No valid agent avatar found, performing swipe operation"
+msgstr "ไม่พบรูปตัวแทนที่ถูกต้อง ดำเนินการเลื่อน"
+
+msgid "No valid instance found"
+msgstr "ไม่พบอินสแตนซ์ที่ถูกต้อง"
+
+msgid "Target teleport point configuration not found %(p0)s"
+msgstr "Target teleport point configuration not found %(p0)s"
+
+msgid "No map data"
+msgstr "ไม่มีข้อมูลแผนที่"
+
+msgid "No map data, create new"
+msgstr "ไม่มีข้อมูลแผนที่ สร้างใหม่"
+
+msgid "Unknown TargetCheckWay: %(p0)s for state %(p1)s"
+msgstr "Unknown TargetCheckWay: %(p0)s for state %(p1)s"
+
+msgid "OCR failed to recognize teleport point name"
+msgstr "OCR ไม่สามารถระบุชื่อจุดเทเลพอร์ต"
+
+msgid "No level 1 or level 2 collection items recognized"
+msgstr "ไม่พบคอลเลกชันระดับ 1 หรือระดับ 2"
+
+msgid "Failed to recognize household coupon count"
+msgstr "ไม่พบจำนวนคูปองแม่บ้าน"
+
+msgid "No resource selected"
+msgstr "ไม่ได้เลือกทรัพยากร"
+
+msgid "Login operation not configured"
+msgstr "ไม่ได้กำหนดค่าการดำเนินการเข้าสู่ระบบ"
+
+msgid "Local code is up to date: %(p0)s"
+msgstr "Local code is up to date: %(p0)s"
+
+msgid "Branch %(p0)s does not exist locally or remotely"
+msgstr "Branch %(p0)s does not exist locally or remotely"
+
+msgid "This escape direction %s"
+msgstr "ทิศทางการหลบหนีครั้งนี้ %s"
+
+msgid "This angle offset %(p0)s"
+msgstr "This angle offset %(p0)s"
+
+msgid "Release all keys"
+msgstr "ปล่อยปุ่มทั้งหมด"
+
+msgid ""
+"Title judgment OCR=%(p0)s rule=%(p1)s need select count=%(p2)s select "
+"collection=%(p3)s select equipment=%(p4)s equipment branch=%(p5)s"
+msgstr ""
+"Title judgment OCR=%(p0)s rule=%(p1)s need select count=%(p2)s select "
+"collection=%(p3)s select equipment=%(p4)s equipment branch=%(p5)s"
+
+msgid "Failed to format JSON"
+msgstr "จัดรูปแบบ JSON ล้มเหลว"
+
+msgid "Error checking module list, skip check"
+msgstr "เกิดข้อผิดพลาดขณะตรวจสอบรายการโมดูล ข้ามการตรวจสอบ"
+
+msgid "Checking icon %(p0)s/%(p1)s"
+msgstr "Checking icon %(p0)s/%(p1)s"
+
+msgid "Failed to check cache file time: %(p0)s"
+msgstr "Failed to check cache file time: %(p0)s"
+
+msgid ""
+"Detected front character %(p0)s ultimate available, add state [Custom-"
+"Ultimate forced release]"
+msgstr ""
+"Detected front character %(p0)s ultimate available, add state [Custom-"
+"Ultimate forced release]"
+
+msgid "Detected invalid window handle, reset cache and retry"
+msgstr "ตรวจพบแฮนเดิลหน้าต่างที่ใช้งานไม่ได้ รีเซ็ตแคชแล้วลองอีกครั้ง"
+
+msgid "Detected that the defense battle is completed"
+msgstr "ตรวจพบว่าการป้องกัน Shiyu เสร็จสมบูรณ์"
+
+msgid "Failed to detect if current code has changes"
+msgstr "ตรวจสอบว่าโค้ดปัจจุบันมีการแก้ไขล้มเหลว"
+
+msgid "Failed to detect chain bar outline"
+msgstr "ตรวจจับโครงร่างแถบเชื่อมต่อล้มเหลว"
+
+msgid ""
+"Found multiple AppSettingProvider in module %(p0)s: %(p1)s, using first only"
+msgstr ""
+"Found multiple AppSettingProvider in module %(p0)s: %(p1)s, using first only"
+
+msgid "Module list changed, blocking code update. Target: %(p0)s"
+msgstr "Module list changed, blocking code update. Target: %(p0)s"
+
+msgid "Model %(p0)s download failed, try changing proxy to download"
+msgstr "Model %(p0)s download failed, try changing proxy to download"
+
+msgid "Model loading failed"
+msgstr "โหลดโมเดลล้มเหลว"
+
+msgid "Downloading %(p0)s: %(p1)s/%(p2)s MB (%(p3)s%)"
+msgstr "Downloading %(p0)s: %(p1)s/%(p2)s MB (%(p3)s%)"
+
+msgid "Loading OCR model"
+msgstr "กำลังโหลดโมเดล OCR"
+
+msgid "Cancelling download..."
+msgstr "กำลังยกเลิกการดาวน์โหลด..."
+
+msgid "Clearing %(p0)s states..."
+msgstr "Clearing %(p0)s states..."
+
+msgid "Step installation failed, help document opened automatically"
+msgstr "การติดตั้งขั้นตอนล้มเหลว เปิดเอกสารช่วยเหลือโดยอัตโนมัติ"
+
+msgid "Equipment selection succeeded, priority update flag set"
+msgstr "เลือกอาวุธสำเร็จ ตั้งค่าสถานะอัปเดตลำดับความสำคัญ"
+
+msgid "No route to save"
+msgstr "ไม่มีเส้นทางที่บันทึกได้"
+
+msgid "No route to delete"
+msgstr "ไม่มีเส้นทางที่ลบได้"
+
+msgid "No icon to edit"
+msgstr "ไม่มีไอคอนที่แก้ไขได้"
+
+msgid "Original HDR settings not found"
+msgstr "ไม่พบการตั้งค่า HDR ดั้งเดิม"
+
+msgid "Download method or URL not specified"
+msgstr "ไม่ได้ระบุวิธีการดาวน์โหลดหรือที่อยู่ดาวน์โหลดที่เกี่ยวข้อง"
+
+msgid "No route being edited"
+msgstr "ไม่มีเส้นทางที่กำลังแก้ไข"
+
+msgid "Max Bangboo count reached, stop Bangnest purchase"
+msgstr "จำนวนบังบูที่ประจำการถึงขีดจำกัดแล้ว หยุดซื้อจากรังบังบู"
+
+msgid "No collectibles detected in pipeline, dynamic priority cleared"
+msgstr "ไปป์ไลน์ไม่พบสิ่งของใด ๆ ลำดับความสำคัญแบบไดนามิกถูกตั้งเป็นว่าง"
+
+msgid "Add entire area: %(p0)s (%(p1)s routes)"
+msgstr "Add entire area: %(p0)s (%(p1)s routes)"
+
+msgid "Add route: %(p0)s"
+msgstr "Add route: %(p0)s"
+
+msgid "Clean temporary files failed: %(p0)s"
+msgstr "Clean temporary files failed: %(p0)s"
+
+msgid "Game window not ready, cannot send WM_ACTIVATE"
+msgstr "หน้าต่างเกมยังไม่พร้อม ไม่สามารถส่ง WM_ACTIVATE"
+
+msgid "Game window not ready, cannot drag in background"
+msgstr "หน้าต่างเกมยังไม่พร้อม ไม่สามารถลากพื้นหลัง"
+
+msgid "Game window not ready, cannot click in background"
+msgstr "หน้าต่างเกมยังไม่พร้อม ไม่สามารถคลิกพื้นหลัง"
+
+msgid "Scroll position not in game window area (%s)"
+msgstr "ตำแหน่งเลื่อนไม่อยู่ในพื้นที่หน้าต่างเกม (%s)"
+
+msgid "Not found after multiple scrolls, selecting default position"
+msgstr "เลื่อนหลายครั้งแล้วยังไม่พบ เลือกตำแหน่งเริ่มต้น"
+
+msgid "Activate window failed"
+msgstr "เปิดใช้งานหน้าต่างล้มเหลว"
+
+msgid "Gray mask image confidence [%2f]"
+msgstr "ความเชื่อมั่นของภาพซ้อนทับสีเทา [%2f]"
+
+msgid "Go button not found after clicking icon"
+msgstr "คลิกไอคอนแล้วไม่พบปุ่มไป"
+
+msgid "Clicked non-game window area (%s)"
+msgstr "คลิกพื้นที่ที่ไม่ใช่หน้าต่างเกม (%s)"
+
+msgid ""
+"Status %(p0)s: OCR text='%(p1)s', candidates='%(p2)s', best match='%(p3)s', "
+"score=%(p4)s (threshold %(p5)s)"
+msgstr ""
+"Status %(p0)s: OCR text='%(p1)s', candidates='%(p2)s', best match='%(p3)s', "
+"score=%(p4)s (threshold %(p5)s)"
+
+msgid "Status %(p0)s: Contour not found"
+msgstr "Status %(p0)s: Contour not found"
+
+msgid ""
+"Status %(p0)s: Contour index %(p1)s out of bounds (total %(p2)s contours)"
+msgstr ""
+"Status %(p0)s: Contour index %(p1)s out of bounds (total %(p2)s contours)"
+
+msgid "Status %(p0)s: Mask width is 0"
+msgstr "Status %(p0)s: Mask width is 0"
+
+msgid "Standalone mode screenshot failed"
+msgstr "จับภาพหน้าจอโหมดอิสระล้มเหลว"
+
+msgid "Standalone mode resource release failed"
+msgstr "ปล่อยทรัพยากรโหมดอิสระล้มเหลว"
+
+msgid "Picture-in-picture screenshotter initialization failed"
+msgstr "เริ่มต้นตัวจับภาพหน้าจอแบบภาพซ้อนภาพล้มเหลว"
+
+msgid "Picture-in-picture screenshot failed"
+msgstr "จับภาพหน้าจอแบบภาพซ้อนภาพล้มเหลว"
+
+msgid "Picture-in-picture polling exception"
+msgstr "การสอบถามแบบภาพซ้อนภาพผิดปกติ"
+
+msgid "Image ID conflict, skipped: %(p0)s"
+msgstr "Image ID conflict, skipped: %(p0)s"
+
+msgid "Found %(p0)s teleport icons in image, checking one by one"
+msgstr "Found %(p0)s teleport icons in image, checking one by one"
+
+msgid "No teleport icon in image, performing random drag"
+msgstr "ไม่มีไอคอนจุดเทเลพอร์ตในหน้าจอ ดำเนินการลากแบบสุ่ม"
+
+msgid "Image name conflict, skipped: %(p0)s"
+msgstr "Image name conflict, skipped: %(p0)s"
+
+msgid "Image path %s -> %s cannot find target image"
+msgstr "เส้นทางหน้าจอ %s -> %s ไม่พบหน้าจอเป้าหมาย"
+
+msgid "Image path not initialized %s"
+msgstr "เส้นทางหน้าจอไม่ได้เริ่มต้น %s"
+
+msgid "Image config format error, skipped: %(p0)s"
+msgstr "Image config format error, skipped: %(p0)s"
+
+msgid "Suspected archive corruption, re-downloading"
+msgstr "สงสัยว่าไฟล์บีบอัดเสียหาย ดาวน์โหลดใหม่"
+
+msgid "Multiple %(p1)s files found in directory %(p0)s, skipped: %(p2)s"
+msgstr "Multiple %(p1)s files found in directory %(p0)s, skipped: %(p2)s"
+
+msgid "Target position: %(p0)s(%(p1)s, %(p2)s)"
+msgstr "Target position: %(p0)s(%(p1)s, %(p2)s)"
+
+msgid "Related files downloaded: %(p0)s"
+msgstr "Related files downloaded: %(p0)s"
+
+msgid "Disabled OCR model returned multiple recognition results"
+msgstr "โมเดล OCR ที่ปิดการตรวจจับส่งคืนผลลัพธ์การรู้จำหลายรายการ"
+
+msgid "Remove route: %(p0)s"
+msgstr "Remove route: %(p0)s"
+
+msgid "Hollow map recognition took %.2f seconds"
+msgstr "การรู้จำแผนที่โพรง ใช้เวลา %.2f วินาที"
+
+msgid ""
+"Round %(p0)s/%(p1)s task terminated due to silent failure from interface "
+"disappearance, route %(p2)s"
+msgstr ""
+"Round %(p0)s/%(p1)s task terminated due to silent failure from interface "
+"disappearance, route %(p2)s"
+
+msgid ""
+"Round %(p0)s/%(p1)s took %(p2)ss, minimum occupancy %(p3)ss, will wait "
+"%(p4)ss"
+msgstr ""
+"Round %(p0)s/%(p1)s took %(p2)ss, minimum occupancy %(p3)ss, will wait "
+"%(p4)ss"
+
+msgid "New position of second image: (%(p0)s, %(p1)s)"
+msgstr "New position of second image: (%(p0)s, %(p1)s)"
+
+msgid "Waiting for app %(p0)s initialization timeout"
+msgstr "รอการเริ่มต้นแอปพลิเคชัน {} หมดเวลา"
+
+msgid "Waiting for game to release file lock (10s)..."
+msgstr "รอให้เกมปล่อยไฟล์ที่ถูกครอบครอง (10 วินาที)..."
+
+msgid "Paste text, press Ctrl"
+msgstr "วางข้อความ กด Ctrl"
+
+msgid "Paste text, press Ctrl+V"
+msgstr "วางข้อความ กด Ctrl+V"
+
+msgid "Paste text, press V"
+msgstr "วางข้อความ กด V"
+
+msgid "Paste text, find clipboard"
+msgstr "วางข้อความ ค้นหาคลิปบอร์ด"
+
+msgid "Paste text, obtained: %(p0)s"
+msgstr "Paste text, obtained: %(p0)s"
+
+msgid "Paste text, release V"
+msgstr "วางข้อความ ปล่อย V"
+
+msgid "JSON minification failed"
+msgstr "บีบอัด JSON ล้มเหลว"
+
+msgid ""
+"Combination select: no clickable candidate in priority layer, need=%(p0)s "
+"selected=%(p1)s available=%(p2)s, will fallback"
+msgstr ""
+"Combination select: no clickable candidate in priority layer, need=%(p0)s "
+"selected=%(p1)s available=%(p2)s, will fallback"
+
+msgid "Combination select: this round click %(p0)s @(%(p1)s,%(p2)s)"
+msgstr "Combination select: this round click %(p0)s @(%(p1)s,%(p2)s)"
+
+msgid ""
+"Combination select: need=%(p0)s selected=%(p1)s still need=%(p2)s "
+"available=%(p3)s new=%(p4)s priority=%(p5)s merged=%(p6)s"
+msgstr ""
+"Combination select: need=%(p0)s selected=%(p1)s still need=%(p2)s "
+"available=%(p3)s new=%(p4)s priority=%(p5)s merged=%(p6)s"
+
+msgid "Cache directory ensured: %(p0)s"
+msgstr "Cache directory ensured: %(p0)s"
+
+msgid "Formation: %(p0)s Agent: %(p1)s"
+msgstr "Formation: %(p0)s Agent: %(p1)s"
+
+msgid "Missing map data, cannot compute coordinates"
+msgstr "ขาดข้อมูลแผนที่ใหญ่ ไม่สามารถคำนวณพิกัดได้"
+
+msgid "Network request error"
+msgstr "คำขอเครือข่ายผิดปกติ"
+
+msgid "Auto-loaded map: %(p0)s"
+msgstr "Auto-loaded map: %(p0)s"
+
+msgid "Auto-match failed: %(p0)s"
+msgstr "Auto-match failed: %(p0)s"
+
+msgid "Auto-match done, offset: (%(p0)s, %(p1)s)"
+msgstr "Auto-match done, offset: (%(p0)s, %(p1)s)"
+
+msgid "Auto combat: %s"
+msgstr "ต่อสู้อัตโนมัติ: %s"
+
+msgid "Auto combat init failed; if shared formation, notify author"
+msgstr ""
+"เริ่มต้นการต่อสู้อัตโนมัติล้มเหลว หากเป็นไฟล์ทีมที่แชร์ "
+"โปรดแจ้งผู้เขียนในกลุ่ม"
+
+msgid "Auto combat config %(p0)s not found, fallback to %(p1)s"
+msgstr "Auto combat config %(p0)s not found, fallback to %(p1)s"
+
+msgid "Auto combat config loaded: %(p0)s"
+msgstr "Auto combat config loaded: %(p0)s"
+
+msgid "Auto stitch position: (%(p0)s, %(p1)s)"
+msgstr "Auto stitch position: (%(p0)s, %(p1)s)"
+
+msgid "Failed to get free proxy address"
+msgstr "รับที่อยู่พร็อกซีฟรีอัตโนมัติล้มเหลว"
+
+msgid "Failed to get free proxy address: invalid domain %s"
+msgstr "รับที่อยู่พร็อกซีฟรีอัตโนมัติล้มเหลว ชื่อโดเมนไม่ถูกต้อง %s"
+
+msgid "Failed to get free proxy address: multiple <a href> tags"
+msgstr "รับที่อยู่พร็อกซีฟรีอัตโนมัติล้มเหลว มีแท็ก <a href> หลายแท็ก"
+
+msgid "Got free proxy address: %s"
+msgstr "รับที่อยู่พร็อกซีฟรีอัตโนมัติสำเร็จ %s"
+
+msgid "Node: Delegation -> Story mode: returned state, click skip"
+msgstr "โหนด ผู้ช่วยภารกิจ -> โหมดเนื้อเรื่อง สถานะส่งคืนคลิกปุ่มข้าม"
+
+msgid "Failed to get ONNX Runtime execution provider, fallback to serial"
+msgstr ""
+"รับผู้ให้บริการรันไทม์ ONNX ล้มเหลว จะดำเนินการแบบอนุกรมอย่างระมัดระวัง"
+
+msgid "Failed to get commit iterator"
+msgstr "รับตัววนซ้ำคอมมิตล้มเหลว"
+
+msgid "Failed to get WeCom app Access Token"
+msgstr "รับโทเค็นการเข้าถึงแอป WeChat องค์กร คำขอผิดปกติ"
+
+msgid "Failed to get area: screen=%(p0)s area=area-collection err=%(p1)s"
+msgstr "Failed to get area: screen=%(p0)s area=area-collection err=%(p1)s"
+
+msgid "Failed to get current branch"
+msgstr "รับสาขาปัจจุบันล้มเหลว"
+
+msgid "Failed to get latest tag"
+msgstr "รับแท็กล่าสุดล้มเหลว"
+
+msgid "Failed to get remote code"
+msgstr "รับโค้ดระยะไกลล้มเหลว"
+
+msgid "Collection selected, priority update flag set"
+msgstr "เลือกคอลเลกชันสำเร็จ ตั้งค่าแฟล็กอัปเดตลำดับความสำคัญแล้ว"
+
+msgid "Rule hit %(p0)s-%(p1)s rule=\"%(p2)s\" hit=%(p3)s"
+msgstr "Rule hit %(p0)s-%(p1)s rule=\"%(p2)s\" hit=%(p3)s"
+
+msgid "Rule not hit %(p0)s-%(p1)s rule=\"%(p2)s\""
+msgstr "Rule not hit %(p0)s-%(p1)s rule=\"%(p2)s\""
+
+msgid "Extracted %(p0)s to %(p1)s"
+msgstr "Extracted %(p0)s to %(p1)s"
+
+msgid "Extracted %s"
+msgstr "คลายซิปเสร็จ %s"
+
+msgid "Parse failed"
+msgstr "แยกวิเคราะห์ล้มเหลว"
+
+msgid "Failed to parse submission ID: %(p0)s"
+msgstr "Failed to parse submission ID: %(p0)s"
+
+msgid "Error computing contour width to mask width ratio: %(p0)s"
+msgstr "Error computing contour width to mask width ratio: %(p0)s"
+
+msgid "Record navigation reference point: %(p0)s (%(p1)s, %(p2)s)"
+msgstr "Record navigation reference point: %(p0)s (%(p1)s, %(p2)s)"
+
+msgid "Failed to set registry: %s"
+msgstr "ตั้งค่ารีจิสทรีล้มเหลว: %s"
+
+msgid "Recognize event no option %s"
+msgstr "ระบุเหตุการณ์ไม่มีตัวเลือก %s"
+
+msgid "Recognize event option %s"
+msgstr "ระบุเหตุการณ์ตัวเลือก %s"
+
+msgid "Recognize item list: %s"
+msgstr "ระบุรายการสินค้า: %s"
+
+msgid "Recognize quick support failed"
+msgstr "ระบุการสนับสนุนด่วนล้มเหลว"
+
+msgid "Recognize battle end failed"
+msgstr "ระบุสิ้นสุดการต่อสู้ล้มเหลว"
+
+msgid "Recognize interacting"
+msgstr "กำลังระบุการโต้ตอบ"
+
+msgid "Recognize screen character failed"
+msgstr "ระบุตัวละครในภาพล้มเหลว"
+
+msgid "Recognize screen flash failed"
+msgstr "ระบุแสงแฟลชในภาพล้มเหลว"
+
+msgid "Recognize character avatar failed"
+msgstr "ระบุไอคอนตัวละครล้มเหลว"
+
+msgid "Recognize character status failed"
+msgstr "ระบุสถานะตัวละครล้มเหลว"
+
+msgid "Recognize distance: %(p0)s"
+msgstr "Recognize distance: %(p0)s"
+
+msgid "Recognize distance failed"
+msgstr "ระบุระยะทางล้มเหลว"
+
+msgid "Error recognizing chain skill"
+msgstr "ระบุท่าไม้ตายร่วมผิดพลาด"
+
+msgid "Recognize chain skill character avatar failed"
+msgstr "ระบุไอคอนตัวละครท่าไม้ตายร่วมล้มเหลว"
+
+msgid "Please create a new route first"
+msgstr "โปรดสร้างเส้นทางก่อน"
+
+msgid "Please stop other running functions first before starting"
+msgstr "โปรดหยุดฟังก์ชันอื่นที่กำลังทำงานก่อนเริ่ม"
+
+msgid "Please select a teleport point first"
+msgstr "โปรดเลือกจุดเทเลพอร์ตก่อน"
+
+msgid "Please select an area first"
+msgstr "โปรดเลือกพื้นที่ก่อน"
+
+msgid "Please select a route first"
+msgstr "โปรดเลือกเส้นทางก่อน"
+
+msgid "Failed to read local module manifest, skipping check"
+msgstr "อ่านรายการโมดูลภายในเครื่องล้มเหลว ข้ามการตรวจสอบ"
+
+msgid "Failed to read cache file: %(p0)s"
+msgstr "Failed to read cache file: %(p0)s"
+
+msgid "Debug exception"
+msgstr "ข้อยกเว้นการดีบัก"
+
+msgid "No backwardable operation in route"
+msgstr "ไม่มีปฏิบัติการย้อนกลับในเส้นทาง"
+
+msgid "Route save failed"
+msgstr "บันทึกเส้นทางล้มเหลว"
+
+msgid "Route saved successfully: %(p0)s"
+msgstr "Route saved successfully: %(p0)s"
+
+msgid "Route list file does not exist: %(p0)s"
+msgstr "Route list file does not exist: %(p0)s"
+
+msgid "Route operations updated, current operation count: %(p0)s"
+msgstr "Route operations updated, current operation count: %(p0)s"
+
+msgid "Route file does not exist: %(p0)s"
+msgstr "Route file does not exist: %(p0)s"
+
+msgid ""
+"Steering command: X=%(p0)s, Y=%(p1)s, current X ratio: %(p2)s, moving: "
+"%(p3)s, calibration axis: %(p4)s"
+msgstr ""
+"Steering command: X=%(p0)s, Y=%(p1)s, current X ratio: %(p2)s, moving: "
+"%(p3)s, calibration axis: %(p4)s"
+
+msgid "Steering coefficient turn_dx=%(p0)s"
+msgstr "Steering coefficient turn_dx=%(p0)s"
+
+msgid ""
+"Reached max refresh limit (%(p0)s) - purchased Bangboo count: %(p1)s, "
+"refresh count: %(p2)s"
+msgstr ""
+"Reached max refresh limit (%(p0)s) - purchased Bangboo count: %(p1)s, "
+"refresh count: %(p2)s"
+
+msgid "Failed to run app %(p0)s"
+msgstr "เรียกใช้แอป {} ล้มเหลว"
+
+msgid "Run record not initialized"
+msgstr "บันทึกการทำงานไม่ได้เริ่มต้น"
+
+msgid "Select room: %s"
+msgstr "เลือกห้อง: %s"
+
+msgid ""
+"Selection overview: required selected count=%(p0)s, selected count=%(p1)s, "
+"available count=%(p2)s"
+msgstr ""
+"Selection overview: required selected count=%(p0)s, selected count=%(p1)s, "
+"available count=%(p2)s"
+
+msgid "Select path %s"
+msgstr "เลือกเส้นทาง %s"
+
+msgid ""
+"Nest purchase completed - purchased Bangboo count: %(p0)s, refresh count: "
+"%(p1)s"
+msgstr ""
+"Nest purchase completed - purchased Bangboo count: %(p0)s, refresh count: "
+"%(p1)s"
+
+msgid "Config file read error, skip %s"
+msgstr "อ่านไฟล์กำหนดค่าผิดพลาด ข้าม %s"
+
+msgid "Team composition: %s"
+msgstr "จัดทีม: %s"
+
+msgid "Overlap ratio set: width %(p0)s%, height %(p1)s%"
+msgstr "Overlap ratio set: width %(p0)s%, height %(p1)s%"
+
+msgid "Duplicate app setting app_id '%(p0)s', skip: %(p1)s"
+msgstr "Duplicate app setting app_id '%(p0)s', skip: %(p1)s"
+
+msgid "Re-identify new character"
+msgstr "ระบุตัวละครใหม่"
+
+msgid "Reset to commit %(p0)s failed"
+msgstr "Reset to commit %(p0)s failed"
+
+msgid "Reset to remote commit succeeded: %(p0)s"
+msgstr "Reset to remote commit succeeded: %(p0)s"
+
+msgid "Reset succeeded"
+msgstr "รีเซ็ตสำเร็จ"
+
+msgid "Retry limit reached, preparing to exit challenge"
+msgstr "ถึงจำนวนลองสูงสุดแล้ว เตรียมออกจากการท้าทาย"
+
+msgid "All clearing cycles completed, total %(p0)s rounds"
+msgstr "All clearing cycles completed, total %(p0)s rounds"
+
+msgid "Today's clearing completed %(p0)s/%(p1)s rounds, no need to run more"
+msgstr "Today's clearing completed %(p0)s/%(p1)s rounds, no need to run more"
+
+msgid "Stage %d"
+msgstr "ขั้นตอน %d"
+
+msgid "Feishu image upload failed %(p0)s"
+msgstr "Feishu image upload failed %(p0)s"
+
+msgid "Feishu image upload failed status_code=%(p0)s"
+msgstr "Feishu image upload failed status_code=%(p0)s"
+
+msgid "Feishu image upload failed, cannot get image_key %(p0)s"
+msgstr "Feishu image upload failed, cannot get image_key %(p0)s"
+
+msgid "Feishu image upload exception"
+msgstr "ข้อยกเว้นการอัปโหลดรูปภาพ Feishu"
+
+msgid "[Gear chase] Added opening gear to top priority: [%(p0)s]"
+msgstr "[Gear chase] Added opening gear to top priority: [%(p0)s]"
+
+msgid "Added co-op agent gear attribute to top priority: [%(p0)s]"
+msgstr "Added co-op agent gear attribute to top priority: [%(p0)s]"

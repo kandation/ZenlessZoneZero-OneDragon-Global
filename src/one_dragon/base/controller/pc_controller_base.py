@@ -27,6 +27,7 @@ from one_dragon.base.controller.pc_screenshot.pc_screenshot_controller import (
     PcScreenshotController,
 )
 from one_dragon.base.geometry.point import Point
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 
 
@@ -147,9 +148,9 @@ class PcControllerBase(ControllerBase):
             return
         try:
             win.close()
-            log.info('关闭游戏成功')
+            log.info(*log_nt('Close game succeeded'))
         except Exception:
-            log.error('关闭游戏失败', exc_info=True)
+            log.error(*log_nt('Close game failed'), exc_info=True)
 
     def get_screenshot(self, independent: bool = False) -> MatLike | None:
         if self.is_game_window_ready:
@@ -169,7 +170,7 @@ class PcControllerBase(ControllerBase):
         self.background_mode = False
         self._game_input_mode = 'keyboard_mouse'
         self.enable_keyboard()
-        log.info('已启用前台模式: pyautogui 点击 + 键盘')
+        log.info(*log_nt('Enabled foreground mode: pyautogui click + keyboard'))
 
     def enable_background_mode(self, gamepad_type: str = 'xbox') -> None:
         """
@@ -183,7 +184,7 @@ class PcControllerBase(ControllerBase):
             gamepad_type: 'xbox' 或 'ds4'
         """
         if not pc_button_utils.is_vgamepad_installed():
-            log.error('启用后台模式失败: 未检测到 vgamepad/ViGEmBus')
+            log.error(*log_nt('Failed to enable background mode: vgamepad/ViGEmBus not detected'))
             self.background_mode = False
             self._game_input_mode = 'keyboard_mouse'
             self.enable_keyboard()
@@ -192,10 +193,10 @@ class PcControllerBase(ControllerBase):
         self.background_mode = True
         if gamepad_type == 'ds4':
             self.enable_ds4()
-            log.info('已启用后台模式: PostMessage 点击 + DS4 手柄')
+            log.info(*log_nt('Enabled background mode: PostMessage click + DS4 controller'))
         else:
             self.enable_xbox()
-            log.info('已启用后台模式: PostMessage 点击 + Xbox 手柄')
+            log.info(*log_nt('Enabled background mode: PostMessage click + Xbox controller'))
 
     def _ensure_mouse_mode(self) -> bool:
         """确保游戏处于键鼠输入模式。
@@ -255,14 +256,14 @@ class PcControllerBase(ControllerBase):
         """
         hwnd = self.game_win.get_hwnd()
         if hwnd is None:
-            log.error('游戏窗口未就绪，无法发送 WM_ACTIVATE')
+            log.error(*log_nt('Game window not ready, cannot send WM_ACTIVATE'))
             return False
         try:
             win32gui.SendMessage(hwnd, win32con.WM_ACTIVATE, win32con.WA_ACTIVE, 0)
             time.sleep(0.01)
             return True
         except Exception:
-            log.error('发送 WM_ACTIVATE 失败', exc_info=True)
+            log.error(*log_nt('Failed to send WM_ACTIVATE'), exc_info=True)
             return False
 
     def _set_cursor_to(self, hwnd: int, cx: int, cy: int) -> None:
@@ -305,7 +306,7 @@ class PcControllerBase(ControllerBase):
         if pos is not None:
             click_pos: Point = self.game_win.game2win_pos(pos)
             if click_pos is None:
-                log.error('点击非游戏窗口区域 (%s)', pos)
+                log.error(*log_nt('Clicked non-game window area (%(p0)s)', p0=pos))
                 return False
         else:
             click_pos = get_current_mouse_pos()
@@ -336,7 +337,7 @@ class PcControllerBase(ControllerBase):
 
         raw_keys = self.gamepad_action_keys.get(gamepad_key, [])
         if not raw_keys:
-            log.error(f'后台模式: 未找到动作 {gamepad_key} 的手柄键映射')
+            log.error(*log_pt('Background mode: no controller key mapping found for action %(p0)s', gamepad_key))
             return False
 
         self._ensure_gamepad_mode()
@@ -349,7 +350,7 @@ class PcControllerBase(ControllerBase):
                 self.btn_controller.tap_combo(raw_keys)
             return True
         except KeyError:
-            log.error(f'后台模式: 动作 {gamepad_key} 包含未注册手柄键 {raw_keys}', exc_info=True)
+            log.error(*log_pt('Background mode: action %(p0)s contains unregistered controller key %(p1)s', gamepad_key, raw_keys), exc_info=True)
             return False
 
     def _background_click(self, pos: Point | None, press_time: float = 0) -> bool:
@@ -363,18 +364,18 @@ class PcControllerBase(ControllerBase):
             是否成功
         """
         if not self._ensure_mouse_mode():
-            log.error('无法切到键鼠模式，后台点击失败')
+            log.error(*log_nt('Cannot switch to keyboard-mouse mode, background click failed'))
             return False
 
         hwnd = self.game_win.get_hwnd()
         if hwnd is None:
-            log.error('游戏窗口未就绪，无法后台点击')
+            log.error(*log_nt('Game window not ready, cannot click in background'))
             return False
 
         if pos is not None:
             scaled_pos = self.game_win.get_scaled_game_pos(pos)
             if scaled_pos is None:
-                log.error('点击非游戏窗口区域 (%s)', pos)
+                log.error(*log_nt('Clicked non-game window area (%(p0)s)', p0=pos))
                 return False
             self._set_cursor_to(hwnd, int(scaled_pos.x), int(scaled_pos.y))
             time.sleep(0.01)
@@ -392,7 +393,7 @@ class PcControllerBase(ControllerBase):
             win32gui.PostMessage(hwnd, win32con.WM_LBUTTONUP, 0, 0)
             return True
         except Exception:
-            log.error('后台点击失败', exc_info=True)
+            log.error(*log_nt('Background click failed'), exc_info=True)
             return False
 
     def drag_to(self, start: Point, end: Point, duration: float = 0.5) -> None:
@@ -418,12 +419,12 @@ class PcControllerBase(ControllerBase):
         """
         from_pos = self.game_win.game2win_pos(start)
         if from_pos is None:
-            log.error('拖拽起点不在游戏窗口区域 (%s)', start)
+            log.error(*log_nt('Drag start not in game window (%(p0)s)', p0=start))
             return
 
         to_pos = self.game_win.game2win_pos(end)
         if to_pos is None:
-            log.error('拖拽终点不在游戏窗口区域 (%s)', end)
+            log.error(*log_nt('Drag end not in game window (%(p0)s)', p0=end))
             return
         drag_mouse(from_pos, to_pos, duration=duration)
 
@@ -439,25 +440,25 @@ class PcControllerBase(ControllerBase):
             是否成功
         """
         if not self._ensure_mouse_mode():
-            log.error('无法切到键鼠模式，后台拖拽失败')
+            log.error(*log_nt('Cannot switch to keyboard-mouse mode, background drag failed'))
             return
 
         hwnd = self.game_win.get_hwnd()
         if hwnd is None:
-            log.error('游戏窗口未就绪，无法后台拖拽')
+            log.error(*log_nt('Game window not ready, cannot drag in background'))
             return
 
         # See code.
         scaled_start = self.game_win.get_scaled_game_pos(start)
         if scaled_start is None:
-            log.error('拖拽起点不在游戏窗口区域 (%s)', start)
+            log.error(*log_nt('Drag start not in game window (%(p0)s)', p0=start))
             return
         sx, sy = int(scaled_start.x), int(scaled_start.y)
 
         # See code.
         scaled_end = self.game_win.get_scaled_game_pos(end)
         if scaled_end is None:
-            log.error('拖拽终点不在游戏窗口区域 (%s)', end)
+            log.error(*log_nt('Drag end not in game window (%(p0)s)', p0=end))
             return
         ex, ey = int(scaled_end.x), int(scaled_end.y)
 
@@ -483,7 +484,7 @@ class PcControllerBase(ControllerBase):
             # See code.
             win32gui.PostMessage(hwnd, win32con.WM_LBUTTONUP, 0, 0)
         except Exception:
-            log.error('后台拖拽失败', exc_info=True)
+            log.error(*log_nt('Background drag failed'), exc_info=True)
 
     def scroll(self, down: int, pos: Point = None) -> None:
         """向下滚动。
@@ -496,7 +497,7 @@ class PcControllerBase(ControllerBase):
             pos = get_current_mouse_pos()
         win_pos = self.game_win.game2win_pos(pos)
         if win_pos is None:
-            log.error('滚动位置不在游戏窗口区域 (%s)', pos)
+            log.error(*log_nt('Scroll position not in game window area (%(p0)s)', p0=pos))
             return
         win_scroll(down, win_pos)
 

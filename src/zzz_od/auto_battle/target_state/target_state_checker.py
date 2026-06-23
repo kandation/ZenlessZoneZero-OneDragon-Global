@@ -7,6 +7,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.cv_process.cv_pipeline import CvPipelineContext
 from one_dragon.utils import str_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.game_data.target_state import DetectionTask, TargetStateDef, TargetCheckWay
@@ -73,7 +74,7 @@ class TargetStateChecker:
             # start_time
             return handler(cv_result, state_def, cv_result.start_time)
         else:
-            log.debug(f"未知的 TargetCheckWay: {state_def.check_way} for state {state_def.state_name}")
+            log.debug(*log_pt('Unknown TargetCheckWay: %(p0)s for state %(p1)s', state_def.check_way, state_def.state_name))
             return False # check_way
 
     def _check_contour_count(self, cv_result: CvPipelineContext, state_def: TargetStateDef, _start_time: float) -> bool | None:
@@ -185,7 +186,7 @@ class TargetStateChecker:
 
         # 1.
         if not cv_result.contours:
-            log.debug(f"状态 {state_def.state_name}: 未找到轮廓")
+            log.debug(*log_pt('Status %(p0)s: Contour not found', state_def.state_name))
             return None if state_def.clear_on_miss else False
 
         if cv_result.mask_image is None:
@@ -195,7 +196,7 @@ class TargetStateChecker:
         # 2.
         contour_index = state_def.check_params.get('contour_index', 0)
         if len(cv_result.contours) <= contour_index:
-            log.debug(f"状态 {state_def.state_name}: 轮廓索引 {contour_index} 越界 (共 {len(cv_result.contours)} 个轮廓)")
+            log.debug(*log_pt('Status %(p0)s: Contour index %(p1)s out of bounds (total %(p2)s contours)', state_def.state_name, contour_index, len(cv_result.contours)))
             return None if state_def.clear_on_miss else False
 
         # 3.
@@ -204,7 +205,7 @@ class TargetStateChecker:
             mask_width = cv_result.mask_image.shape[1]
 
             if mask_width == 0:
-                log.debug(f"状态 {state_def.state_name}: 遮罩宽度为0")
+                log.debug(*log_pt('Status %(p0)s: Mask width is 0', state_def.state_name))
                 return None if state_def.clear_on_miss else False
 
             # 【】: ，
@@ -218,7 +219,7 @@ class TargetStateChecker:
             return True, result_percent
 
         except (ValueError, TypeError, AttributeError) as e:
-            log.exception(f"计算轮廓宽度与遮罩宽度比率时出错: {e}")
+            log.exception(*log_pt('Error computing contour width to mask width ratio: %(p0)s', e))
             return None if state_def.clear_on_miss else False
 
     def _check_ocr_text_similarity(self, cv_result: CvPipelineContext, state_def: TargetStateDef, _start_time: float) -> bool | None:
@@ -247,8 +248,7 @@ class TargetStateChecker:
             # ，OCR，OCR
             # See code.
             best_match, score = str_utils.find_best_match_by_similarity(ocr_text, expected_texts, threshold)
-            log.debug(f"状态 {state_def.state_name}: OCR文本='{ocr_text}', 候选='{expected_texts}', "
-                      f"最佳匹配='{best_match}', 分数={score:.2f} (阈值 {threshold})")
+            log.debug(*log_pt("Status %(p0)s: OCR text='%(p1)s', candidates='%(p2)s', best match='%(p3)s', score=%(p4)s (threshold %(p5)s)", state_def.state_name, ocr_text, expected_texts, best_match, score, threshold))
 
             if best_match is not None:
                 return True

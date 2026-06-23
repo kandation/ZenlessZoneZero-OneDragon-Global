@@ -5,6 +5,7 @@ from threading import Lock
 
 from one_dragon.base.conditional_operation.atomic_op import AtomicOp
 from one_dragon.utils import thread_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 # 1 1 2
@@ -64,7 +65,7 @@ class OperationExecutor:
                 except TimeoutError:
                     continue
                 except Exception:
-                    log.error('指令执行出错', exc_info=True)
+                    log.error(*log_nt('Command execution error'), exc_info=True)
                     break
 
             with self._op_lock:

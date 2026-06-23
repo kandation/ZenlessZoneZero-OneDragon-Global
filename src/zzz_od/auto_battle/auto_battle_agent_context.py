@@ -9,6 +9,7 @@ from cv2.typing import MatLike
 from one_dragon.base.conditional_operation.state_recorder import StateRecord, StateRecorder
 from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.utils import cv2_utils, cal_utils
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.auto_battle.agent_state import agent_state_checker
 from zzz_od.auto_battle.auto_battle_state import BattleStateEnum
@@ -87,7 +88,7 @@ class TeamInfo:
 
                     if self.check_agent_same_times >= 5:  # 5
                         self.should_check_all_agents = False
-                        log.debug("停止识别新角色")
+                        log.debug(*log_nt('Stop recognizing new characters'))
                 else:
                     self.check_agent_diff_times += 1
                     self.check_agent_same_times = 0
@@ -98,7 +99,7 @@ class TeamInfo:
 
                     if self.check_agent_diff_times >= 250:  # 0.021 5s
                         self.should_check_all_agents = True
-                        log.debug("重新识别新角色")
+                        log.debug(*log_nt('Re-identify new character'))
                 else:
                     self.check_agent_diff_times = 0
                     self.check_agent_same_times += 0
@@ -378,7 +379,7 @@ class AutoBattleAgentContext:
 
             self.ctx.auto_battle_context.state_record_service.batch_update_states(update_state_record_list)
         except Exception:
-            log.error('识别画面角色失败', exc_info=True)
+            log.error(*log_nt('Recognize screen character failed'), exc_info=True)
         finally:
             self._check_agent_lock.release()
 
@@ -425,7 +426,7 @@ class AutoBattleAgentContext:
                 result_agent, result_template_id = future.result()
                 result_agent_list.append((result_agent, result_template_id))
             except Exception:
-                log.error('识别角色头像失败', exc_info=True)
+                log.error(*log_nt('Recognize character avatar failed'), exc_info=True)
                 result_agent_list.append((None, None))
 
         if result_agent_list[1][0] is not None and result_agent_list[2][0] is not None:  # 3
@@ -508,7 +509,7 @@ class AutoBattleAgentContext:
                 if record is not None:
                     result_list.append(record)
             except Exception:
-                log.error('识别角色状态失败', exc_info=True)
+                log.error(*log_nt('Recognize character status failed'), exc_info=True)
 
         return result_list
 
@@ -876,7 +877,7 @@ class AutoBattleAgentContext:
                     self.ctx.auto_battle_context.auto_op.is_running):
                     # ，，
                     if update_time - self._last_ultimate_time > 2.0:  # 2，
-                        log.info(f'检测到前台角色 {agent.agent_name} 终结技可用，增加状态[自定义-终结技被强制释放]')
+                        log.info(*log_pt('Detected front character %(p0)s ultimate available, add state [Custom-Ultimate forced release]', agent.agent_name))
                         state_records.append(StateRecord('自定义-终结技被强制释放', update_time, is_clear=False))
                         self._last_ultimate_time = update_time
 

@@ -9,6 +9,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.geometry.rectangle import Rect
 from one_dragon.base.matcher.match_result import MatchResultList, MatchResult
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 feature_detector = cv2.SIFT_create()
@@ -1282,7 +1283,7 @@ def is_in_gray_mask(img: MatLike, rect: Rect | None = None, threshold: int = 55,
     count = (cond1 | cond2).sum()
     # save_image(img, 'y:\\debug.png')
     percent = count / total
-    log.debug('灰遮罩图片置信度 [%2f]', percent)
+    log.debug(*log_pt('Gray mask image confidence [%2f]', percent))
     # is_colorful(img)
 
     return percent > percent_rate

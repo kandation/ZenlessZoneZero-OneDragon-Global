@@ -12,6 +12,7 @@ from one_dragon.base.operation.context_event_bus import ContextEventItem
 from one_dragon.base.operation.one_dragon_context import ContextKeyboardEventEnum
 from one_dragon.utils import cv2_utils, cal_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.click_image_label import ClickImageLabel
 from one_dragon_qt.widgets.editable_combo_box import EditableComboBox
@@ -306,13 +307,13 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
 
         if self.chosen_large_map.road_mask is None:
             self.large_map = None
-            log.info('未有地图数据 新建')
+            log.info(*log_nt('No map data, create new'))
         else:
             self.large_map = LargeMapSnapshot(
                 world_patrol_large_map=self.chosen_large_map,
                 pos_after_merge=Point(self.chosen_large_map.road_mask.shape[1] // 2, self.chosen_large_map.road_mask.shape[0] // 2)
             )
-            log.info('加载成功')
+            log.info(*log_nt('Load success'))
             self.current_pos = self.large_map.pos_after_merge
 
         self._update_large_map_display()
@@ -382,7 +383,7 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         if self.chosen_large_map is None:
             return
 
-        log.info('[截图] 计算小地图道路 开始')
+        log.info(*log_nt('[Screenshot] Calculate minimap roads Start'))
         _, screen = self.ctx.controller.screenshot()
         self.mini_map_1 = self.ctx.world_patrol_service.cut_mini_map(screen)
         snapshot_1 = large_map_recorder_utils.create_mini_map_snapshot(self.ctx, self.mini_map_1, self.current_icon_threshold)
@@ -396,7 +397,7 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         self.mini_map = large_map_recorder_utils.merge_mini_map(snapshot_1, snapshot_2)
 
         self._update_mini_map_display()
-        log.info('[截图] 计算小地图道路 完成')
+        log.info(*log_nt('[Screenshot] Calculate minimap roads Done'))
 
     def _update_mini_map_display(self) -> None:
         self.mm_viewer_1.set_image(self.mini_map_1.rgb)
@@ -408,13 +409,13 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
             return
 
         if self.large_map is None or self.mini_map is None:
-            log.info('[计算坐标] 当前未有地图 跳过')
+            log.info(*log_nt('[Calc Coord] No map currently, skip'))
             return
 
-        log.info('[计算坐标] 开始')
+        log.info(*log_nt('[Calc Coord] Start'))
 
         if self.current_pos is None:
-            log.error('[计算坐标] 未有上次坐标 请选点击选择一个坐标')
+            log.error(*log_nt('[Calc Coord] No previous coord, please click to select one'))
             return
 
         self.mini_map_pos_mr = large_map_recorder_utils.cal_pos(
@@ -426,13 +427,13 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         )
         self._update_large_map_display()
 
-        log.info(f'[计算坐标] 完成 当前坐标: {self.mini_map_pos_mr.center}')
+        log.info(*log_pt('[Calc Coord] Done Current coord: %(p0)s', self.mini_map_pos_mr.center))
 
     def on_overlap_btn_clicked(self) -> None:
         if self.chosen_large_map is None:
             return
 
-        log.info('[重叠] 更改重叠显示方式')
+        log.info(*log_nt('[Overlap] Change overlap display mode'))
         self.overlap_mode = (self.overlap_mode + 1) % 2
         self._update_large_map_display()
 
@@ -443,7 +444,7 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         if self.mini_map is None:
             return
 
-        log.info('[合并到大地图] 开始')
+        log.info(*log_nt('[Merge to big map] Start'))
 
         self.last_large_map = self.large_map
         self.large_map = large_map_recorder_utils.merge_large_map(
@@ -457,13 +458,13 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         self.mini_map_pos_mr = None
         self._update_large_map_display()
         self._update_pos_display()
-        log.info('[合并到大地图] 完成')
+        log.info(*log_nt('[Merge to big map] Done'))
 
     def on_back_btn_clicked(self) -> None:
         if self.chosen_large_map is None:
             return
 
-        log.info('[回退] 恢复上一步大地图 只能恢复一次')
+        log.info(*log_nt('[Undo] Restore previous big map, can only restore once'))
         self.large_map = self.last_large_map
         self.current_pos = self.last_pos
         self._update_large_map_display()
@@ -472,7 +473,7 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
     def on_edit_icons_btn_clicked(self) -> None:
         """打开图标编辑器"""
         if self.large_map is None or not self.large_map.icon_list:
-            log.info('没有可编辑的图标')
+            log.info(*log_nt('No icon to edit'))
             return
 
         # ，
@@ -499,7 +500,7 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
         if self.large_map is not None:
             self.large_map.icon_list = icon_list
             self._update_large_map_display()
-            log.info('图标列表已更新')
+            log.info(*log_nt('Icon list updated'))
 
     def _on_icon_editor_closed(self):
         """处理图标编辑器关闭事件"""
@@ -559,14 +560,14 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
                     if self.icon_editor_dialog is not None:
                         self.icon_editor_dialog.highlight_icon(i)
                     self._update_large_map_display()
-                    log.info(f'[图标] 选中图标 {icon.template_id} 位置 ({icon.lm_pos.x}, {icon.lm_pos.y})')
+                    log.info(*log_pt('[Icon] Selected icon %(p0)s position (%(p1)s, %(p2)s)', icon.template_id, icon.lm_pos.x, icon.lm_pos.y))
                     return
 
         # ，
         self.current_pos = clicked_point
         self.mini_map_pos_mr = None
         self.highlighted_icon_index = -1  # See code.
-        log.info('[位置] 更新为点击位置')
+        log.info(*log_nt('[Position] Updated to click position'))
         self._update_large_map_display()
         self._update_pos_display()
 
@@ -638,4 +639,4 @@ class LargeMapRecorderInterface(VerticalScrollInterface):
     def _on_icon_threshold_save_clicked(self):
         """保存图标匹配阈值"""
         self.current_icon_threshold = self.icon_threshold_input.value()
-        log.info(f'图标匹配阈值已更新为: {self.current_icon_threshold}')
+        log.info(*log_pt('Icon match threshold updated to: %(p0)s', self.current_icon_threshold))

@@ -11,6 +11,7 @@ from one_dragon.base.matcher.ocr.ocr_match_result import OcrMatchResult
 from one_dragon.base.matcher.ocr.ocr_matcher import OcrMatcher
 from one_dragon.utils import cal_utils, cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -306,4 +307,4 @@ class OcrService:
     def clear_cache(self) -> None:
         """清空所有缓存"""
         self._cache.clear()
-        log.debug("OCR缓存已清空")
+        log.debug(*log_nt('OCR cache cleared'))

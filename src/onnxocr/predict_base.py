@@ -1,6 +1,7 @@
 import onnxruntime
 
 from one_dragon.utils import gpu_executor
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -25,7 +26,7 @@ class PredictBase(object):
             session_options.execution_mode = onnxruntime.ExecutionMode.ORT_SEQUENTIAL
             session_options.enable_mem_pattern = False
 
-        log.info('开始创建OCR ONNX Runtime会话 %s providers=%s', model_dir, providers)
+        log.info(*log_nt('Creating OCR ONNX Runtime session %(p0)s providers=%(p1)s', p0=model_dir, p1=providers))
         onnx_session = gpu_executor.create_onnx_session(
             lambda: onnxruntime.InferenceSession(
                 model_dir,
@@ -34,7 +35,7 @@ class PredictBase(object):
             ),
             providers=providers,
         )
-        log.info('创建OCR ONNX Runtime会话完成 providers=%s', onnx_session.get_providers())
+        log.info(*log_nt('Create OCR ONNX Runtime session completed providers=%(p0)s', p0=onnx_session.get_providers()))
 
         # print("providers:", onnxruntime.get_device())
         return onnx_session

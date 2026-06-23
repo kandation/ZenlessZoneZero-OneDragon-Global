@@ -6,6 +6,7 @@ from typing import List, Optional
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.utils import os_utils, yaml_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 
@@ -62,7 +63,7 @@ class MapAreaService:
                     self.area_list.append(area)
                     self.area_name_map[area.area_name] = area
         except Exception:
-            log.error(f'文件读取失败 {file_path}', exc_info=True)
+            log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def get_best_match_area(self, ocr_result: str) -> Optional[MapArea]:
         """

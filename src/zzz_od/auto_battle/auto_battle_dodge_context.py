@@ -14,6 +14,7 @@ from sklearn.preprocessing import scale
 
 from one_dragon.base.conditional_operation.state_recorder import StateRecord
 from one_dragon.utils import cal_utils, os_utils, thread_utils, yolo_config_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.yolo.flash_classifier import FlashClassifier
@@ -189,7 +190,7 @@ class AutoBattleDodgeContext:
         """
         if self._audio_template is not None:
             return
-        log.info('加载声音模板中')
+        log.info(*log_nt('Loading sound template'))
         self._audio_template, _ = librosa.load(os.path.join(
             os_utils.get_path_under_work_dir('assets', 'template', 'dodge_audio'),
             'template_1.wav'
@@ -197,7 +198,7 @@ class AutoBattleDodgeContext:
 
         self._audio_template = self._get_filter_wave(self._audio_template)  # See code.
 
-        log.info('加载声音模板完成')
+        log.info(*log_nt('Sound template loaded'))
 
     def check_dodge_flash(self, screen: MatLike, screenshot_time: float, audio_future: Future[bool] | None = None) -> bool:
         """
@@ -234,7 +235,7 @@ class AutoBattleDodgeContext:
 
             return should_dodge
         except Exception:
-            log.error('识别画面闪光失败', exc_info=True)
+            log.error(*log_nt('Recognize screen flash failed'), exc_info=True)
             return False
         finally:
             self._check_dodge_flash_lock.release()
@@ -270,7 +271,7 @@ class AutoBattleDodgeContext:
 
             return False
         except Exception:
-            log.error('识别画面闪光失败', exc_info=True)
+            log.error(*log_nt('Recognize screen flash failed'), exc_info=True)
             return False
         finally:
             self._check_audio_lock.release()

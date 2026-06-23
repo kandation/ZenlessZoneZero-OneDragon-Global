@@ -21,6 +21,7 @@ from one_dragon.base.operation.application.plugin_info import (
     PluginSource,
 )
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.utils.plugin_module_loader import (
     ensure_sys_path,
@@ -157,7 +158,7 @@ class ApplicationFactoryManager:
                     error_msg = f"同一目录下存在多个{label}文件: {names}"
                     for f in grouped:
                         self._scan_failures.append((f, error_msg))
-                    log.warning(f"目录 {parent_dir} 中发现多个{label}文件，已跳过: {names}")
+                    log.warning(*log_pt('Multiple %(p1)s files found in directory %(p0)s, skipped: %(p2)s', parent_dir, label, names))
 
         for factory_file in factory_files:
             if factory_file.parent in conflict_dirs:
@@ -176,7 +177,7 @@ class ApplicationFactoryManager:
             except Exception as e:
                 error_msg = f"{type(e).__name__}: {str(e)}"
                 self._scan_failures.append((factory_file, error_msg))
-                log.warning(f"加载工厂文件 {factory_file} 失败: {error_msg}")
+                log.warning(*log_pt('Load factory file %(p0)s failed: %(p1)s', factory_file, error_msg))
 
         return non_default_factories, default_factories
 
@@ -290,7 +291,7 @@ class ApplicationFactoryManager:
         ]
         for name in modules_to_remove:
             del sys.modules[name]
-        log.debug(f"卸载插件模块: {modules_to_remove}")
+        log.debug(*log_pt('Uninstall plugin module: %(p0)s', modules_to_remove))
 
     def _find_factory_in_module(
         self,
@@ -330,7 +331,7 @@ class ApplicationFactoryManager:
                 self._register_plugin_metadata(
                     factory, factory_file, module_name, source
                 )
-                log.debug(f"加载工厂: {attr_name} (default_group={is_default})")
+                log.debug(*log_pt('Load factory: %(p0)s (default_group=%(p1)s)', attr_name, is_default))
                 return factory, is_default
 
         return None

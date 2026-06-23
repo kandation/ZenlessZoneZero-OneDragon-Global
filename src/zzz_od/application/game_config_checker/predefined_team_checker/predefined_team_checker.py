@@ -7,6 +7,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cal_utils, str_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.game_config_checker.predefined_team_checker import (
     predefined_team_checker_const,
@@ -122,7 +123,7 @@ class PredefinedTeamChecker(ZApplication):
                 if curr_mr.confidence > prev_mr.confidence:
                     filter_agent_mr_list[-1] = curr_mr
 
-            log.info(f'编队名称: {team_name} 识别代理人: {[i.data.agent_name for i in filter_agent_mr_list]}')
+            log.info(*log_pt('Formation: %(p0)s Agent: %(p1)s', team_name, [i.data.agent_name for i in filter_agent_mr_list]))
 
             self.ctx.team_config.update_team_members(team_name, [i.data for i in filter_agent_mr_list])
 
