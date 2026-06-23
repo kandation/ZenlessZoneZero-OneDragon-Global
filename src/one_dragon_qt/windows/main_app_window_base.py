@@ -43,10 +43,10 @@ class MainAppWindowBase(AppWindowBase):
         )
 
     def create_sub_interface(self) -> None:
-        # 导航栏返回按钮（最上方，在子界面之前添加）
+        # （，）
         self._back_nav_btn = BackNavigationButton(on_click=self._on_back_nav_clicked, parent=self)
         self.add_nav_widget(self._back_nav_btn)
-        # 子类应 super().create_sub_interface() 后添加各自的界面
+        # super().create_sub_interface()
 
     def init_interface_on_shown(self, index: int) -> None:
         super().init_interface_on_shown(index)

@@ -19,4 +19,3 @@ class OverlayLogEvent:
     message: str
     filename: str
     lineno: int
-

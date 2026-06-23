@@ -6,6 +6,7 @@ from zzz_od.application.email_app import email_app_const
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
+from one_dragon.i18n import Lng
 
 
 class EmailApp(ZApplication):
@@ -28,13 +29,13 @@ class EmailApp(ZApplication):
         """
         pass
 
-    @operation_node(name='打开邮件', is_start_node=True)
+    @operation_node(Lng.OP_K_E7824959E7, is_start_node=True)
     def goto_email(self) -> OperationRoundResult:
         return self.round_by_goto_screen(screen_name='邮件')
 
-    @node_from(from_name='打开邮件')
+    @node_from(from_name=Lng.OP_K_E7824959E7)
     @node_notify(when=NotifyTiming.CURRENT_SUCCESS)
-    @operation_node(name='全部领取')
+    @operation_node(Lng.OP_K_3C44AAEC7B)
     def click_get_all(self) -> OperationRoundResult:
         """
         邮件画面 点击全部领取
@@ -43,16 +44,16 @@ class EmailApp(ZApplication):
         """
         return self.round_by_find_and_click_area(self.last_screenshot, '邮件', '全部领取', success_wait=1, retry_wait=1)
 
-    @node_from(from_name='全部领取')
-    @operation_node(name='确认')
+    @node_from(from_name=Lng.OP_K_3C44AAEC7B)
+    @operation_node(Lng.OP_CONFIRM)
     def click_confirm(self) -> OperationRoundResult:
         """
         邮件画面 领取后点击确认
         :return:
         """
         target_word_list = [
-            '确认',  # 正常领取的情况
-            '确定',  # 某种物品爆满了
+            '确认',  # See code.
+            '确定',  # See code.
         ]
         return self.round_by_ocr_and_click_by_priority(
             target_cn_list=target_word_list,
@@ -60,10 +61,10 @@ class EmailApp(ZApplication):
             retry_wait=1,
         )
 
-    @node_from(from_name='确认')  # 确认之后返回
-    @node_from(from_name='确认', success=False)  # 没有确认 其实就是没有东西能领取 也返回
-    @node_from(from_name='全部领取', success=False)  # 没找到全部领取的话 也返回
-    @operation_node(name='返回菜单')
+    @node_from(from_name=Lng.OP_CONFIRM)  # See code.
+    @node_from(from_name=Lng.OP_CONFIRM, success=False)  # See code.
+    @node_from(from_name=Lng.OP_K_3C44AAEC7B, success=False)  # See code.
+    @operation_node(Lng.OP_K_FF190AD89E)
     def back_to_menu(self) -> OperationRoundResult:
         """
         返回菜单
@@ -72,9 +73,9 @@ class EmailApp(ZApplication):
         """
         return self.round_by_find_and_click_area(self.last_screenshot, '菜单', '返回', success_wait=1, retry_wait=1)
 
-    @node_from(from_name='返回菜单')
-    @node_from(from_name='返回菜单', success=False)
-    @operation_node(name='返回大世界')
+    @node_from(from_name=Lng.OP_K_FF190AD89E)
+    @node_from(from_name=Lng.OP_K_FF190AD89E, success=False)
+    @operation_node(Lng.OP_RETURN_TO_WORLD)
     def back_to_world(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())

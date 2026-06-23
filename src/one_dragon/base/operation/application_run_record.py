@@ -30,8 +30,8 @@ class AppRunRecord(YamlConfig):
         self.dt: str = ''
         self.run_time: str = ''
         self.run_time_float: float = 0
-        self.run_status: int = AppRunRecord.STATUS_WAIT  # 0=未运行 1=成功 2=失败 3=运行中
-        self.game_refresh_hour_offset: int = game_refresh_hour_offset  # 游戏内每天刷新的偏移小时数 以凌晨12点为界限
+        self.run_status: int = AppRunRecord.STATUS_WAIT  # 0= 1= 2= 3=
+        self.game_refresh_hour_offset: int = game_refresh_hour_offset  # 12
         self.record_period: AppRunRecordPeriod = record_period
         super().__init__(app_id, instance_idx=instance_idx, sub_dir=['app_run_record'], sample=False)
 

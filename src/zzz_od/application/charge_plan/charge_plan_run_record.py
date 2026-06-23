@@ -14,7 +14,7 @@ class ChargePlanRunRecord(AppRunRecord):
             game_refresh_hour_offset=game_refresh_hour_offset
         )
 
-    def check_and_update_status(self) -> None:  # 每次都运行
+    def check_and_update_status(self) -> None:  # See code.
         self.reset_record()
 
     def reset_record(self) -> None:
@@ -40,7 +40,7 @@ class ChargePlanRunRecord(AppRunRecord):
 
         current_time = int(time.time())
         elapsed_seconds = max(0, current_time - record_time)
-        recovered = int(elapsed_seconds // 360)  # 每6分钟恢复1点体力
+        recovered = int(elapsed_seconds // 360)  # 61
 
         return min(
             charge_power + recovered,

@@ -15,24 +15,24 @@ class CvPipelineContext:
     一个图像处理流水线的上下文
     """
     def __init__(self, source_image: np.ndarray, service: 'CvService | None' = None, debug_mode: bool = True, start_time: float | None = None, timeout: float | None = None):
-        self.source_image: np.ndarray = source_image  # 原始输入图像 (只读)
+        self.source_image: np.ndarray = source_image  # ()
         self.service: 'CvService' = service
-        self.debug_mode: bool = debug_mode  # 是否为调试模式
-        self.display_image: np.ndarray = source_image.copy()  # 用于UI显示的主图像，可被修改
-        self.crop_offset: tuple[int, int] = (0, 0)  # display_image 左上角相对于 source_image 的坐标偏移
-        self.mask_image: np.ndarray = None  # 二值掩码图像
-        self.contours: List[np.ndarray] = []  # 检测到的轮廓列表
-        self.analysis_results: List[str] = []  # 存储分析结果的字符串列表
+        self.debug_mode: bool = debug_mode  # See code.
+        self.display_image: np.ndarray = source_image.copy()  # UI，
+        self.crop_offset: tuple[int, int] = (0, 0)  # display_image  source_image
+        self.mask_image: np.ndarray = None  # See code.
+        self.contours: List[np.ndarray] = []  # See code.
+        self.analysis_results: List[str] = []  # See code.
         self.match_result: MatchResult = None
         self.ocr_result = None  # OcrResult from ocr step
         self.step_execution_times: list[tuple[str, float]] = []
         self.total_execution_time: float = 0.0
-        self.error_str: str = None  # 致命错误信息
-        self.success: bool = True  # 流水线逻辑是否成功
+        self.error_str: str = None  # See code.
+        self.success: bool = True  # See code.
 
-        # 超时控制相关
+        # See code.
         self.start_time: float = start_time if start_time is not None else time.time()
-        self.timeout: float = timeout  # 允许的执行时间（秒），None表示无限制
+        self.timeout: float = timeout  # （），None
 
     @property
     def is_success(self) -> bool:
@@ -76,7 +76,7 @@ class CvPipelineContext:
         rects = []
         for contour in self.contours:
             x, y, w, h = cv2.boundingRect(contour)
-            # 转换为绝对坐标
+            # See code.
             x1 = x + self.crop_offset[0]
             y1 = y + self.crop_offset[1]
             x2 = x1 + w
@@ -93,7 +93,7 @@ class CvPipelineContext:
         pairs = []
         for contour in self.contours:
             x, y, w, h = cv2.boundingRect(contour)
-            # 转换为绝对坐标
+            # See code.
             x1 = x + self.crop_offset[0]
             y1 = y + self.crop_offset[1]
             x2 = x1 + w
@@ -165,7 +165,7 @@ class CvStep:
         """
         将步骤转换为可序列化的字典
         """
-        # 创建 params 的一个副本，并将元组转换为列表
+        # params ，
         params_copy = {}
         for key, value in self.params.items():
             if isinstance(value, tuple):
@@ -186,7 +186,7 @@ class CvStep:
         params_data = data.get('params', {})
         for param_name, value in params_data.items():
             if param_name in param_defs:
-                # 如果定义的类型是元组，而加载的是列表，则进行转换
+                # ，，
                 if param_defs[param_name].get('type') == 'tuple_int' and isinstance(value, list):
                     self.params[param_name] = tuple(value)
                 else:
@@ -204,7 +204,7 @@ class CvStep:
         执行处理步骤
         :param context: 流水线上下文
         """
-        # 合并运行时参数和实例参数，运行时参数优先
+        # ，
         run_params = {**self.params, **kwargs}
         self._execute(context, **run_params)
 
@@ -228,7 +228,7 @@ class CvStep:
 
         context.display_image = cv2_utils.crop_image_only(context.display_image, rect)
 
-        # 累加偏移量
+        # See code.
         context.crop_offset = (context.crop_offset[0] + rect.x1, context.crop_offset[1] + rect.y1)
 
         context.analysis_results.append(f"已执行 {operation_name}，区域: {rect}，当前总偏移: {context.crop_offset}")

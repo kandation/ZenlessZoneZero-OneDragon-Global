@@ -23,9 +23,10 @@ from qfluentwidgets.components.widgets.frameless_window import FramelessWindow
 from qfluentwidgets.window.stacked_widget import StackedWidget
 
 from one_dragon_qt.utils.layout_utils import apply_shadow
+from one_dragon.i18n import Lng
 
 
-# 伪装父类 (替换 FluentWindowBase 初始化)
+# ( FluentWindowBase )
 class PhosFluentWindowBase(BackgroundAnimationWidget, FramelessWindow):
     """Fluent window base class"""
 
@@ -33,21 +34,21 @@ class PhosFluentWindowBase(BackgroundAnimationWidget, FramelessWindow):
         super().__init__(parent=parent)
 
 
-# 主窗口类 (继承自 MSFluentWindow )
+# ( MSFluentWindow )
 class PhosWindow(MSFluentWindow, PhosFluentWindowBase):
 
     def __init__(self, parent=None):
 
-        # 预配置
+        # See code.
         self._isMicaEnabled = False
 
         self._lightBackgroundColor = QColor(248, 249, 252)
         self._darkBackgroundColor = QColor(39, 39, 39)
 
-        # 父类初始化
+        # See code.
         PhosFluentWindowBase.__init__(self, parent=parent)
 
-        # 变量
+        # See code.
         self.hBoxLayout = QHBoxLayout(self)
         self.stackedWidget = PhosStackedWidget(self)
         self.navigationInterface = NavigationBar(self)
@@ -55,13 +56,13 @@ class PhosWindow(MSFluentWindow, PhosFluentWindowBase):
         self.areaWidget.setObjectName("areaWidget")
         self.areaLayout = QHBoxLayout(self.areaWidget)
 
-        # 关系
+        # See code.
         self.hBoxLayout.addWidget(self.navigationInterface)
         self.hBoxLayout.addWidget(self.areaWidget)
         self.areaLayout.addWidget(self.stackedWidget)
         self.setTitleBar(PhosTitleBar(self))
 
-        # 配置
+        # See code.
         self.hBoxLayout.setSpacing(0)
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
         self.hBoxLayout.setStretchFactor(self.areaWidget, 1)
@@ -69,20 +70,20 @@ class PhosWindow(MSFluentWindow, PhosFluentWindowBase):
         self.titleBar.raise_()
         self.titleBar.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
 
-        # 样式
+        # See code.
         FluentStyleSheet.FLUENT_WINDOW.apply(self.stackedWidget)
 
-        # 函数
+        # See code.
         qconfig.themeChangedFinished.connect(self._onThemeChangedFinished)
 
-    # 根据主题获取对应的背景色
+    # See code.
     def _normalBackgroundColor(self):
         if isDarkTheme():
             return self._darkBackgroundColor
         else:
             return self._lightBackgroundColor
 
-    # 调整标题栏位置
+    # See code.
     def resizeEvent(self, e):
         self.titleBar.move(88, 0)
         self.titleBar.resize(self.width() - 88, self.titleBar.height())
@@ -96,13 +97,13 @@ class PhosTitleBar(SplitTitleBar):
     """
 
     def __init__(self, parent=None):
-        # 跳过 SplitTitleBar.__init__，直接调用 TitleBar.__init__
+        # SplitTitleBar.__init__， TitleBar.__init__
         super(SplitTitleBar, self).__init__(parent)
 
-        # 设置标题栏的固定高度
+        # See code.
         self.setFixedHeight(32)
 
-        # 窗口图标
+        # See code.
         self.iconLabel = QLabel(self)
         self.iconLabel.setFixedSize(18, 18)
         self.hBoxLayout.insertSpacing(0, 0)
@@ -111,7 +112,7 @@ class PhosTitleBar(SplitTitleBar):
         )
         self.window().windowIconChanged.connect(self.setIcon)
 
-        # 窗口标题
+        # See code.
         self.titleLabel = QLabel(self)
         self.titleLabel.setObjectName("titleLabel")
         self.hBoxLayout.insertWidget(
@@ -119,7 +120,7 @@ class PhosTitleBar(SplitTitleBar):
         )
         self.window().windowTitleChanged.connect(self.setTitle)
 
-        # 版本号与问题反馈按钮
+        # See code.
         btn_layout = QHBoxLayout()
         btn_layout.setContentsMargins(0, 0, 0, 0)
 
@@ -158,7 +159,7 @@ class PhosTitleBar(SplitTitleBar):
         self.launcher_version: str = ""
         self.code_version: str = ""
 
-        # 首页模式下需要添加阴影的控件列表
+        # See code.
         self._home_shadow_targets: list[QWidget] = [
             self.titleLabel,
             self.launcherVersionButton,
@@ -248,7 +249,7 @@ class PhosTitleBar(SplitTitleBar):
         for widget in self._home_shadow_targets:
             widget.setGraphicsEffect(None)
 
-    # 定义打开GitHub网页的函数
+    # GitHub
     def open_github(self):
         url = QUrl(self.issue_url)
         QDesktopServices.openUrl(url)
@@ -261,7 +262,7 @@ class PhosTitleBar(SplitTitleBar):
         clipboard = QApplication.clipboard()
         clipboard.setText(text)
         InfoBar.success(
-            title="已复制版本号",
+            title=gt(Lng.UI_K_394E264409),
             content="",
             orient=Qt.Orientation.Horizontal,
             isClosable=True,

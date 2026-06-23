@@ -22,27 +22,27 @@ class AppWindowBase(PhosWindow):
         self.project_config: ProjectConfig = project_config
         self._last_stack_idx: int = 0
 
-        # 设置窗口标题
+        # See code.
         self.setWindowTitle(win_title)
         if app_icon is not None:
             app_icon_path = os_utils.get_resource_path('assets', 'ui', app_icon)
             self.setWindowIcon(QIcon(app_icon_path))
 
-        # 创建启动页面
+        # See code.
         self.splashScreen = SplashScreen(self.windowIcon(), self)
         self.splashScreen.setIconSize(QSize(144, 144))
 
-        # 初始化窗口
+        # See code.
         self.init_window()
 
-        # 在创建其他子页面前先显示主界面
+        # See code.
         self.show()
 
         self.stackedWidget.beforeCurrentChanged.connect(self._on_before_interface_changed)
         self.stackedWidget.currentChanged.connect(self.init_interface_on_shown)
         self.create_sub_interface()
 
-        # 隐藏启动页面
+        # See code.
         self.splashScreen.finish()
 
         self.titleBar.issue_url = f"{project_config.github_homepage}/issues"

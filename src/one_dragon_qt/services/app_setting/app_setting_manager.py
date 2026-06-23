@@ -55,7 +55,7 @@ class AppSettingManager(QObject):
         self._notify_interface_cache: dict[int, NotifySettingInterface] = {}
         self._app_setting_map: dict[str, Callable[..., None]] = {}
 
-    # ─── 公共 API ─────────────────────────────────────────
+    # ───  API ─────────────────────────────────────────
 
     def discover(self) -> None:
         """执行设置提供者扫描并发出 ready 信号。"""
@@ -112,7 +112,7 @@ class AppSettingManager(QObject):
             parent=parent,
         )
 
-    # ─── 扫描与注册 ──────────────────────────────────────
+    # ───  ──────────────────────────────────────
 
     def _discover_providers(self) -> None:
         """扫描 factory_manager.plugin_infos 中的 *_app_setting.py 并注册。"""
@@ -200,7 +200,7 @@ class AppSettingManager(QObject):
             log.warning(f"模块 {module_name} 中发现多个 AppSettingProvider: {names}，仅使用第一个")
         return found[0]()
 
-    # ─── UI 分发 ──────────────────────────────────────────
+    # ─── UI  ──────────────────────────────────────────
 
     def _make_interface_handler(self, get_cls: Callable[[], type]) -> Callable[..., None]:
         """创建 INTERFACE 模式的设置回调（推入二级界面）。"""

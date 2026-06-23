@@ -1,5 +1,6 @@
 from one_dragon_qt.widgets.segmented_setting_interface import SegmentedSettingInterface
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class LostVoidCombinedSettingInterface(SegmentedSettingInterface):
@@ -15,7 +16,7 @@ class LostVoidCombinedSettingInterface(SegmentedSettingInterface):
         SegmentedSettingInterface.__init__(
             self,
             object_name='lost_void_combined_setting',
-            nav_text_cn='迷失之地配置',
+            nav_text_cn=Lng.UI_K_39E2224036,
             sub_interfaces=[
                 LostVoidSettingInterface(ctx),
                 LostVoidChallengeConfigInterface(ctx),

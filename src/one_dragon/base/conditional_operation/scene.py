@@ -15,15 +15,15 @@ class Scene:
         data: dict[str, Any]
     ):
         self.original_data: dict[str, Any] = data
-        self.priority: int | None = data.get("priority")  # 优先级 只能被高等级的打断；为None时可以被随意打断
-        self.triggers: list[str] = data.get("triggers", [])  # 可以被哪些状态触发
-        self.interval_seconds: float = data.get("interval", 0.5)  # 触发间隔(秒)
+        self.priority: int | None = data.get("priority")  # ；None
+        self.triggers: list[str] = data.get("triggers", [])  # See code.
+        self.interval_seconds: float = data.get("interval", 0.5)  # ()
         self.handlers: list[StateHandler] = [
             StateHandler(i)
             for i in data.get("handlers", [])
         ]
 
-        # TODO 调试代码 后续删除
+        # TODO
         for k in data.keys():
             if k not in ["priority", 'triggers', 'interval', 'handlers']:
                 raise ValueError(f'未知字段 {k}')

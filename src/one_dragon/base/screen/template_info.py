@@ -31,7 +31,7 @@ class TemplateShapeEnum(Enum):
 class TemplateInfo(YamlOperator):
 
     def __init__(self, sub_dir: str, template_id: str):
-        # 旧的模板ID 在开发工具中使用 方便更改后迁移文件
+        # ID
         self.old_sub_dir: str = sub_dir
         self.old_template_id: str = template_id
 
@@ -50,15 +50,15 @@ class TemplateInfo(YamlOperator):
             point_arr = point_str.split(',')
             self.point_list.append(Point(int(point_arr[0]), int(point_arr[1])))
         self.auto_mask: bool = self.get('auto_mask', True)
-        self.point_updated: bool = False  # 点位是否更改过 开发工具中用
+        self.point_updated: bool = False  # See code.
 
-        self.raw: MatLike = cv2_utils.read_image(get_template_raw_path(self.sub_dir, self.template_id))  # 原图
-        self.mask: MatLike = cv2_utils.read_image(get_template_mask_path(self.sub_dir, self.template_id))  # 掩码
+        self.raw: MatLike = cv2_utils.read_image(get_template_raw_path(self.sub_dir, self.template_id))  # See code.
+        self.mask: MatLike = cv2_utils.read_image(get_template_mask_path(self.sub_dir, self.template_id))  # See code.
 
-        # 运算后保存在内存的
-        self._gray: MatLike = None  # 灰度图
-        self._kps: List[cv2.KeyPoint] = None  # 关键点
-        self._desc: MatLike = None  # 描述
+        # See code.
+        self._gray: MatLike = None  # See code.
+        self._kps: List[cv2.KeyPoint] = None  # See code.
+        self._desc: MatLike = None  # See code.
 
     def get_yml_file_path(self) -> str:
         return get_template_config_path(self.sub_dir, self.template_id)
@@ -179,7 +179,7 @@ class TemplateInfo(YamlOperator):
         data['auto_mask'] = self.auto_mask
         data['point_list'] = [f'{p.x}, {p.y}' for p in self.point_list]
 
-        self.file_path = self.get_yml_file_path()  # 更新路径
+        self.file_path = self.get_yml_file_path()  # See code.
         self.data = data
         YamlOperator.save(self)
 
@@ -355,7 +355,7 @@ class TemplateInfo(YamlOperator):
             left_top = self.point_list[0]
             right_bottom = self.point_list[1]
 
-            # 将框绘制在区域外侧，避免遮挡内容
+            # ，
             thickness = 2
             half_thickness = thickness // 2
             outer_x1 = left_top.x - half_thickness
@@ -363,7 +363,7 @@ class TemplateInfo(YamlOperator):
             outer_x2 = right_bottom.x + half_thickness
             outer_y2 = right_bottom.y + half_thickness
 
-            # 确保调整后的坐标在图像范围内
+            # See code.
             img_height, img_width = image_to_show.shape[:2]
             outer_x1 = max(0, outer_x1)
             outer_y1 = max(0, outer_y1)
@@ -395,7 +395,7 @@ class TemplateInfo(YamlOperator):
                 left_top = self.point_list[i]
                 right_bottom = self.point_list[i + 1]
 
-                # 将框绘制在区域外侧，避免遮挡内容
+                # ，
                 thickness = 2
                 half_thickness = thickness // 2
                 outer_x1 = left_top.x - half_thickness
@@ -403,7 +403,7 @@ class TemplateInfo(YamlOperator):
                 outer_x2 = right_bottom.x + half_thickness
                 outer_y2 = right_bottom.y + half_thickness
 
-                # 确保调整后的坐标在图像范围内
+                # See code.
                 img_height, img_width = image_to_show.shape[:2]
                 outer_x1 = max(0, outer_x1)
                 outer_y1 = max(0, outer_y1)
@@ -427,24 +427,24 @@ class TemplateInfo(YamlOperator):
         if new_value == self.template_shape:
             return
 
-        if new_value == TemplateShapeEnum.RECTANGLE.value.value:  # 矩形
-            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # 圆形 -> 矩形
+        if new_value == TemplateShapeEnum.RECTANGLE.value.value:  # See code.
+            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # ->
                 self._update_points_circle_2_rect()
-            else:  # 其它 -> 矩形
+            else:  # ->
                 self._update_points_polygon_2_rect()
-        elif new_value == TemplateShapeEnum.QUADRILATERAL.value.value:  # 四边形
-            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # 圆形 -> 四边形
-                self._update_points_circle_2_rect()  # 先转矩形
-                self._update_points_rect_2_polygon()  # 再转多边形
-            elif self.template_shape == TemplateShapeEnum.RECTANGLE.value.value:  # 矩形 -> 四边形
+        elif new_value == TemplateShapeEnum.QUADRILATERAL.value.value:  # See code.
+            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # ->
+                self._update_points_circle_2_rect()  # See code.
+                self._update_points_rect_2_polygon()  # See code.
+            elif self.template_shape == TemplateShapeEnum.RECTANGLE.value.value:  # ->
                 self._update_points_rect_2_polygon()
-        elif new_value == TemplateShapeEnum.CIRCLE.value.value:  # 圆形
+        elif new_value == TemplateShapeEnum.CIRCLE.value.value:  # See code.
             self._update_points_polygon_2_circle()
-        elif new_value == TemplateShapeEnum.POLYGON.value.value:  # 多边形
-            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # 圆形 -> 多边形
-                self._update_points_circle_2_rect()  # 先转矩形
-                self._update_points_rect_2_polygon()  # 再转多边形
-            elif self.template_shape == TemplateShapeEnum.RECTANGLE.value.value:  # 矩形 -> 多边形
+        elif new_value == TemplateShapeEnum.POLYGON.value.value:  # See code.
+            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # ->
+                self._update_points_circle_2_rect()  # See code.
+                self._update_points_rect_2_polygon()  # See code.
+            elif self.template_shape == TemplateShapeEnum.RECTANGLE.value.value:  # ->
                 self._update_points_rect_2_polygon()
 
         self.template_shape = new_value
@@ -455,12 +455,12 @@ class TemplateInfo(YamlOperator):
         :return:
         """
         if len(self.point_list) >= 2:
-            # 圆心
+            # See code.
             avg_x = int(sum([p.x for p in self.point_list]) * 1.0 / len(self.point_list))
             avg_y = int(sum([p.y for p in self.point_list]) * 1.0 / len(self.point_list))
             center = Point(avg_x, avg_y)
 
-            # 最远的点
+            # See code.
             farthest = None
             for p in self.point_list:
                 if (farthest is None or
@@ -532,7 +532,7 @@ class TemplateInfo(YamlOperator):
         """
         self.template_id = self.template_id + '_copy'
 
-        self.old_sub_dir = self.sub_dir  # 无需删除
+        self.old_sub_dir = self.sub_dir  # See code.
         self.old_template_id = self.template_id
 
         self.file_path = self.get_yml_file_path()

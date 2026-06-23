@@ -12,6 +12,7 @@ from zzz_od.hollow_zero.event.event_ocr_result_handler import EventOcrResultHand
 from zzz_od.hollow_zero.game_data.hollow_zero_event import HollowZeroSpecialEvent
 from zzz_od.hollow_zero.hollow_battle import HollowBattle
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class CriticalStage(ZOperation):
@@ -23,7 +24,7 @@ class CriticalStage(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt('关键进展', 'game')
+            op_name=gt(Lng.GAME_K_C4590777F8, 'game')
         )
 
         self.run_record: Optional[WitheredDomainRunRecord] = self.ctx.run_context.get_run_record(
@@ -36,19 +37,19 @@ class CriticalStage(ZOperation):
             EventOcrResultHandler(HollowZeroSpecialEvent.CRITICAL_STAGE_ENTRY_2.value.event_name),
         ]
 
-    @operation_node(name='画面识别', is_start_node=True)
+    @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True)
     def check_screen(self) -> OperationRoundResult:
         return hollow_event_utils.check_event_text_and_run(self, self.last_screenshot, self._handlers)
 
-    @node_from(from_name='画面识别', status=HollowZeroSpecialEvent.CRITICAL_STAGE_ENTRY.value.event_name)
-    @node_from(from_name='画面识别', status=HollowZeroSpecialEvent.CRITICAL_STAGE_ENTRY_2.value.event_name)
-    @operation_node(name='自动战斗')
+    @node_from(from_name=Lng.OP_K_0508FF47CA, status=HollowZeroSpecialEvent.CRITICAL_STAGE_ENTRY.value.event_name)
+    @node_from(from_name=Lng.OP_K_0508FF47CA, status=HollowZeroSpecialEvent.CRITICAL_STAGE_ENTRY_2.value.event_name)
+    @operation_node(Lng.UI_AUTO_BATTLE)
     def load_auto_op(self) -> OperationRoundResult:
         op = HollowBattle(self.ctx, is_critical_stage=True)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='自动战斗', status='普通战斗-完成')
-    @operation_node(name='通关次数')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, status=Lng.STATUS_K_03D54467D2)
+    @operation_node(Lng.OP_K_A1BA1C72CB)
     def add_times(self) -> OperationRoundResult:
         self.run_record.add_times()
         return self.round_success()

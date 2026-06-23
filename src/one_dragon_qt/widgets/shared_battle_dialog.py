@@ -18,6 +18,7 @@ from qframelesswindow import FramelessDialog
 
 from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.services.styles_manager import OdQtStyleSheet
+from one_dragon.i18n import Lng
 
 BASE_URL = "http://116.205.232.21"
 COLUMN_HEADERS = ["配置名称", "上传者", "上传时间"]
@@ -40,12 +41,12 @@ class SharedConfigDialog(FramelessDialog):
         @param parent:
         """
         FramelessDialog.__init__(self, parent)
-        self.setWindowTitle(gt('共享配置'))
+        self.setWindowTitle(gt(Lng.UI_K_B902B1BF85))
         self.resize(800, 600)
 
         self.init_ui()
-        QTimer.singleShot(0, self.load_data_from_api)  # 延迟加载网络数据
-        self.load_local_configs()  # 加载本地配置文件
+        QTimer.singleShot(0, self.load_data_from_api)  # See code.
+        self.load_local_configs()  # See code.
 
     def init_ui(self):
         self.widget = SimpleCardWidget()
@@ -53,19 +54,19 @@ class SharedConfigDialog(FramelessDialog):
 
         self.setLayout(layout)
 
-        # 搜索栏布局
+        # See code.
         search_layout = QHBoxLayout()
         self.search_bar = LineEdit()
-        self.search_bar.setPlaceholderText(gt('输入关键字进行搜索...'))
+        self.search_bar.setPlaceholderText(gt(Lng.UI_K_65F471319A))
         self.search_bar.textChanged.connect(self.filter_table)
-        search_layout.addWidget(QLabel(f"{gt('搜索')}: "))
+        search_layout.addWidget(QLabel(f"{gt(Lng.UI_K_E5F71FC31E)}: "))
         search_layout.addWidget(self.search_bar)
         search_layout.addItem(
             QSpacerItem(40, 5, QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
         )
         layout.addLayout(search_layout)
 
-        # 在线配置表格视图
+        # See code.
         self.online_table_widget = TableWidget(self)
         self.online_table_widget.setColumnCount(3)
         self.online_table_widget.setHorizontalHeaderLabels(COLUMN_HEADERS)
@@ -74,14 +75,14 @@ class SharedConfigDialog(FramelessDialog):
             QHeaderView.ResizeMode.Stretch
         )
 
-        # 添加在线配置标签
-        layout.addWidget(QLabel(gt('在线配置')))
+        # See code.
+        layout.addWidget(QLabel(gt(Lng.UI_K_127A84E4D1)))
         layout.addWidget(self.online_table_widget)
 
-        # 本地配置表格视图
+        # See code.
         self.local_table_widget = TableWidget(self)
         self.local_table_widget.setColumnCount(2)
-        self.local_table_widget.setHorizontalHeaderLabels([gt('配置名称'), gt('操作')])
+        self.local_table_widget.setHorizontalHeaderLabels([gt(Lng.UI_CONFIGURATION_NAME), gt(Lng.UI_K_2B6BC0F293)])
         self.local_table_widget.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.local_table_widget.horizontalHeader().setSectionResizeMode(
             0, QHeaderView.ResizeMode.Stretch
@@ -90,18 +91,18 @@ class SharedConfigDialog(FramelessDialog):
             1, QHeaderView.ResizeMode.Fixed
         )
 
-        # 设置第二列宽度
+        # See code.
         self.local_table_widget.setColumnWidth(1, 80)
 
-        # 添加本地配置标签
-        layout.addWidget(QLabel(gt('本地配置')))
+        # See code.
+        layout.addWidget(QLabel(gt(Lng.UI_K_A9F5CDD203)))
         layout.addWidget(self.local_table_widget)
 
-        # 底部按钮布局
+        # See code.
         button_layout = QHBoxLayout()
-        self.download_button = PushButton(text=gt('下载'))
+        self.download_button = PushButton(text=gt(Lng.UI_K_F26EF91424))
         self.download_button.clicked.connect(self.on_download_clicked)
-        self.cancel_button = PushButton(text=gt('取消'))
+        self.cancel_button = PushButton(text=gt(Lng.UI_CANCEL))
         self.cancel_button.clicked.connect(self.reject)
         button_layout.addWidget(self.download_button)
         button_layout.addWidget(self.cancel_button)
@@ -125,8 +126,8 @@ class SharedConfigDialog(FramelessDialog):
 
         if os.path.exists(file_path):
             w = Dialog(
-                title=gt('文件已存在'),
-                content=f"{file_name} {gt('已存在，是否覆盖？')}",
+                title=gt(Lng.UI_K_DE88D67AFA),
+                content=f"{file_name} {gt(Lng.UI_K_8A946DE047)}",
                 parent=self,
             )
             if w.exec():
@@ -147,7 +148,7 @@ class SharedConfigDialog(FramelessDialog):
             json_data = response.json()
 
             if not json_data.get("data"):
-                self.show_error(gt('数据错误'), gt('服务器返回的数据格式不正确'))
+                self.show_error(gt(Lng.UI_K_1050991FEF), gt(Lng.UI_K_C031965E90))
                 return
 
             data = [
@@ -163,22 +164,22 @@ class SharedConfigDialog(FramelessDialog):
 
             self.populate_online_table(data)
         except requests.RequestException as e:
-            self.show_error(gt('服务异常'), f"{gt('无法连接服务器')}: {str(e)}")
+            self.show_error(gt(Lng.UI_K_FBECD9E3D4), f"{gt(Lng.UI_K_5BFFF9A428)}: {str(e)}")
         except Exception as e:
-            self.show_error(gt('未知错误'), f"{gt('发生了一个未知错误')}: {str(e)}")
+            self.show_error(gt(Lng.UI_K_974E748456), f"{gt(Lng.UI_K_CD9664D732)}: {str(e)}")
 
     def populate_online_table(self, data: list[BattleInfo]):
-        self.online_table_widget.setRowCount(0)  # 清空当前行
+        self.online_table_widget.setRowCount(0)  # See code.
 
         for item in data:
             row_position = self.online_table_widget.rowCount()
             self.online_table_widget.insertRow(row_position)
 
-            # 创建新的 QTableWidgetItem，并设置 ID
+            # QTableWidgetItem， ID
             widget = QTableWidgetItem(item.battle_name)
             widget.setData(Qt.ItemDataRole.UserRole, item.id)
 
-            # 设置战斗信息
+            # See code.
             self.online_table_widget.setItem(row_position, 0, widget)
             self.online_table_widget.setItem(
                 row_position, 1, QTableWidgetItem(item.creation_name)
@@ -190,7 +191,7 @@ class SharedConfigDialog(FramelessDialog):
     def on_download_clicked(self):
         indexes = self.online_table_widget.selectedIndexes()
         if not indexes:
-            w = Dialog(title=gt('未选择'), content=gt('请选择一条配置进行下载。'), parent=self)
+            w = Dialog(title=gt(Lng.UI_NOT_SELECTED), content=gt(Lng.UI_PLEASE_SELECT_A_CONFIGURATION_TO_DOWNLOAD), parent=self)
             w.cancelButton.hide()
             w.buttonLayout.insertStretch(1)
             w.exec()
@@ -203,7 +204,7 @@ class SharedConfigDialog(FramelessDialog):
         battle_name = self.online_table_widget.item(selected_row, 0).text()
 
         if battle_id is None:
-            self.show_error(gt('错误'), gt('下载链接无法构建，战斗 ID 为 None'))
+            self.show_error(gt(Lng.UI_ERROR), gt(Lng.UI_DOWNLOAD_LINK_CANNOT_BE_CONSTRUCTED_BATTLE_ID_IS))
             return
 
         battle_url = f"{BASE_URL}/downloadBattleInfo/{battle_id}"
@@ -219,14 +220,14 @@ class SharedConfigDialog(FramelessDialog):
 
             if file_path:
                 w = Dialog(
-                    title=gt('成功'), content=f"{gt('文件已下载并保存到')} {file_path}", parent=self
+                    title=gt(Lng.OP_SUCCESS), content=f"{gt(Lng.UI_FILE_HAS_BEEN_DOWNLOADED_AND_SAVED_TO)} {file_path}", parent=self
                 )
                 w.cancelButton.hide()
                 w.buttonLayout.insertStretch(1)
                 w.exec()
                 self.load_local_configs()
         except requests.RequestException as e:
-            self.show_error(gt('下载失败'), f"{gt('下载过程中出错')}: {str(e)}")
+            self.show_error(gt(Lng.UI_DOWNLOAD_FAILED), f"{gt(Lng.UI_ERROR_OCCURRED_DURING_DOWNLOAD)}: {str(e)}")
 
     def load_local_configs(self):
         project_root = self.find_project_root(__file__)
@@ -234,7 +235,7 @@ class SharedConfigDialog(FramelessDialog):
         os.makedirs(config_path, exist_ok=True)
 
         local_files = glob.glob(os.path.join(config_path, "*.yml"))
-        self.local_table_widget.setRowCount(0)  # 清空当前行
+        self.local_table_widget.setRowCount(0)  # See code.
 
         for file_path in local_files:
             file_name = os.path.basename(file_path)
@@ -244,28 +245,28 @@ class SharedConfigDialog(FramelessDialog):
                 row_position = self.local_table_widget.rowCount()
                 self.local_table_widget.insertRow(row_position)
 
-                # 设置文件名
+                # See code.
                 self.local_table_widget.setItem(
                     row_position, 0, QTableWidgetItem(file_name)
                 )
 
-                # 创建删除按钮
+                # See code.
                 delete_button = ToolButton(FluentIcon.DELETE)
                 delete_button.setFixedSize(60, 30)
                 delete_button.clicked.connect(
                     lambda checked, path=file_path: self.delete_local_config(path)
                 )
 
-                # 将按钮放入表格
+                # See code.
                 self.local_table_widget.setCellWidget(row_position, 1, delete_button)
 
     def delete_local_config(self, file_path):
         if os.path.exists(file_path):
             os.remove(file_path)
-            self.load_local_configs()  # 重新加载本地配置列表
-            self.show_error(gt('成功'), gt('文件已成功删除'))
+            self.load_local_configs()  # See code.
+            self.show_error(gt(Lng.OP_SUCCESS), gt(Lng.UI_K_4A46129391))
         else:
-            self.show_error(gt('错误'), gt('文件不存在'))
+            self.show_error(gt(Lng.UI_ERROR), gt(Lng.UI_K_D9523E347C))
 
     def filter_table(self, text: str):
         for i in range(self.online_table_widget.rowCount()):

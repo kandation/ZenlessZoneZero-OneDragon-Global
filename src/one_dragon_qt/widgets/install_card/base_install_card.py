@@ -8,6 +8,7 @@ from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import MultiPushSettingCard
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class InstallRunner(QThread):
@@ -149,7 +150,7 @@ class BaseInstallCard(MultiPushSettingCard):
         if self.display_checker.isRunning():
             log.warning('我知道你很急 但你先别急 正在运行了')
             return
-        self.setContent(gt('检查中'))
+        self.setContent(gt(Lng.UI_CHECKING))
         self.display_checker.start()
 
     def get_display_content(self) -> Tuple[QIcon, str]:

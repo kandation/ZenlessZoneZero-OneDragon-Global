@@ -53,10 +53,10 @@ class ScreenContext:
         self._extra_screen_file_path_map: dict[str, Path] = {}
         self.screen_route_map: dict[str, dict[str, ScreenRoute]] = {}
 
-        self.last_screen_name: str | None = None  # 上一个画面名字
-        self.current_screen_name: str | None = None  # 当前的画面名字
+        self.last_screen_name: str | None = None  # See code.
+        self.current_screen_name: str | None = None  # See code.
 
-        # 屏幕作用域管理
+        # See code.
         self._global_screen_names: set[str] = set()
         self._local_screen_names: set[str] = set()
         self._scoped: bool = False
@@ -157,7 +157,7 @@ class ScreenContext:
 
         self.init_screen_route()
 
-        # 自动计算全局 screen：没有 app_id 的 screen 为全局
+        # screen： app_id  screen
         self._global_screen_names = {
             s.screen_name for s in self.screen_info_list if not s.app_id
         }
@@ -318,7 +318,7 @@ class ScreenContext:
         """
         all_data = []
 
-        # 保存到单个文件
+        # See code.
         target_screen_id = screen_id
         for current_screen_id, screen_info in self._id_2_screen.items():
             if current_screen_id in self._extra_screen_ids:
@@ -331,7 +331,7 @@ class ScreenContext:
                 with self.get_yml_file_path(target_screen_id).open('w', encoding='utf-8') as file:
                     yaml.safe_dump(data, file, allow_unicode=True, default_flow_style=False, sort_keys=False)
 
-        # 保存到合并文件
+        # See code.
         with self.merge_yml_file_path.open('w', encoding='utf-8') as file:
             yaml.safe_dump(all_data, file, allow_unicode=True, default_flow_style=False, sort_keys=False)
 
@@ -345,7 +345,7 @@ class ScreenContext:
         """
         self.screen_route_map.clear()
 
-        # 先对任意两个画面之间做初始化
+        # See code.
         for screen_1 in self.screen_info_list:
             self.screen_route_map[screen_1.screen_name] = {}
             for screen_2 in self.screen_info_list:
@@ -354,7 +354,7 @@ class ScreenContext:
                     to_screen=screen_2.screen_name
                 )
 
-        # 根据画面的goto_list来初始化边
+        # goto_list
         for screen_info in self.screen_info_list:
             for area in screen_info.area_list:
                 if area.goto_list is None or len(area.goto_list) == 0:
@@ -375,7 +375,7 @@ class ScreenContext:
                         )
                     )
 
-        # Floyd算出任意两个画面之间的路径
+        # Floyd
         screen_len = len(self.screen_info_list)
         for k in range(screen_len):
             screen_k = self.screen_info_list[k]
@@ -385,7 +385,7 @@ class ScreenContext:
                 screen_i = self.screen_info_list[i]
 
                 route_ik: ScreenRoute = self.screen_route_map[screen_i.screen_name][screen_k.screen_name]
-                if not route_ik.can_go:  # 无法从 i 到 k
+                if not route_ik.can_go:  # i  k
                     continue
 
                 for j in range(screen_len):
@@ -394,13 +394,13 @@ class ScreenContext:
                     screen_j = self.screen_info_list[j]
 
                     route_kj: ScreenRoute = self.screen_route_map[screen_k.screen_name][screen_j.screen_name]
-                    if not route_kj.can_go:  # 无法从 k 到 j
+                    if not route_kj.can_go:  # k  j
                         continue
 
                     route_ij: ScreenRoute = self.screen_route_map[screen_i.screen_name][screen_j.screen_name]
 
-                    if (not route_ij.can_go  # 当前无法从 i 到 j
-                        or len(route_ik.node_list) + len(route_kj.node_list) < len(route_ij.node_list)  # 新的更短
+                    if (not route_ij.can_go  # i  j
+                        or len(route_ik.node_list) + len(route_kj.node_list) < len(route_ij.node_list)  # See code.
                     ):
                         route_ij.node_list = []
                         for node_ik in route_ik.node_list:
@@ -427,11 +427,11 @@ class ScreenContext:
         self.last_screen_name = self.current_screen_name
         self.current_screen_name = screen_name
 
-    # ---- Screen Scope 管理 ----
-    # 通过 ScreenInfo.app_id 自动区分全局/局部 screen：
-    #   - app_id 为空 → 全局 screen，始终参与匹配
-    #   - app_id 非空 → 局部 screen，仅在对应应用 scope 内参与匹配
-    # reload() 后自动计算全局集合，Application 启动/停止时自动 enter/exit scope
+    # ---- Screen Scope  ----
+    # ScreenInfo.app_id / screen：
+    # - app_id  →  screen，
+    # - app_id  →  screen， scope
+    # reload() ，Application / enter/exit scope
 
     def enter_scope(self, app_id: str) -> None:
         """进入应用 scope，活跃范围 = 全局 screen + 该 app_id 的局部 screen
@@ -444,11 +444,11 @@ class ScreenContext:
         self.exit_scope()
 
         if not self._global_screen_names:
-            return  # 所有 screen 都没有 app_id，不启用 scope
+            return  # screen  app_id， scope
 
         local_names = {s.screen_name for s in self.screen_info_list if s.app_id == app_id}
         if not local_names:
-            return  # 该应用没有专属 screen，不启用 scope
+            return  # screen， scope
 
         self._local_screen_names = local_names
         self._scoped = True

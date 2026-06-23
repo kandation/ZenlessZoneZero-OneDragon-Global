@@ -36,6 +36,7 @@ from one_dragon_qt.widgets.install_card.uv_install_card import UVInstallCard
 from one_dragon_qt.widgets.install_card.venv_install_card import VenvInstallCard
 from one_dragon_qt.widgets.log_display_card import LogReceiver
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class ClickableStepCircle(QLabel):
@@ -76,14 +77,14 @@ class StepIndicator(QWidget):
         self.step_widgets = []
 
         for i, step_name in enumerate(self.steps):
-            # 创建步骤容器
+            # See code.
             step_container = QWidget()
             step_layout = QVBoxLayout(step_container)
             step_layout.setContentsMargins(0, 0, 0, 0)
             step_layout.setSpacing(5)
             step_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-            # 步骤圆圈
+            # See code.
             circle = ClickableStepCircle(i)
             circle.setStyleSheet("""
                 QLabel {
@@ -97,7 +98,7 @@ class StepIndicator(QWidget):
             circle.setText(str(i + 1))
             circle.clicked.connect(self.on_step_clicked)
 
-            # 步骤名称
+            # See code.
             name_label = BodyLabel(gt(step_name))
             name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             name_label.setStyleSheet("color: #666;")
@@ -108,7 +109,7 @@ class StepIndicator(QWidget):
             self.step_widgets.append((circle, name_label))
             layout.addWidget(step_container)
 
-            # 添加连接线
+            # See code.
             if i < len(self.steps) - 1:
                 line = QFrame()
                 line.setFrameShape(QFrame.Shape.HLine)
@@ -193,7 +194,7 @@ class InstallStepWidget(QWidget):
         self.description = gt(description)
         self.is_optional = is_optional
 
-        # 支持单个安装卡或安装卡列表
+        # See code.
         if install_cards is None:
             self.install_cards = []
         elif isinstance(install_cards, list):
@@ -204,10 +205,10 @@ class InstallStepWidget(QWidget):
         self.is_completed = False
         self.is_skipped = False
         self.completed_cards = 0
-        self.installing_idx = -1  # 正在进行安装的下标
+        self.installing_idx = -1  # See code.
         self.setup_ui()
 
-        # 连接所有安装卡的完成信号
+        # See code.
         for card in self.install_cards:
             if card:
                 card.finished.connect(self.on_install_finished)
@@ -219,13 +220,13 @@ class InstallStepWidget(QWidget):
         layout.setSpacing(20)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        # 描述
+        # See code.
         desc_label = BodyLabel(self.description)
         desc_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         desc_label.setWordWrap(True)
         layout.addWidget(desc_label)
 
-        # 安装卡片容器
+        # See code.
         if self.install_cards:
             cards_widget = QWidget()
             cards_layout = QVBoxLayout(cards_widget)
@@ -237,7 +238,7 @@ class InstallStepWidget(QWidget):
 
             layout.addWidget(cards_widget)
 
-        # 状态标签
+        # See code.
         self.status_label = BodyLabel("")
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(self.status_label)
@@ -268,47 +269,47 @@ class InstallStepWidget(QWidget):
 
         if all_completed:
             self.is_completed = True
-            self.status_label.setText(gt('✓ 已满足所有条件'))
+            self.status_label.setText(gt(Lng.UI_K_5718B52B08))
             self.status_label.setStyleSheet("color: #00a86b; font-weight: bold;")
         elif has_pending:
             self.is_completed = False
             if self.is_optional:
-                self.status_label.setText(gt('可选安装或配置'))
+                self.status_label.setText(gt(Lng.UI_K_E712878AC6))
             else:
-                self.status_label.setText(gt('需要安装或配置'))
+                self.status_label.setText(gt(Lng.UI_K_E86A50A9C9))
             self.status_label.setStyleSheet("color: #666;")
         else:
             self.is_completed = False
-            self.status_label.setText(gt('状态检查中...'))
+            self.status_label.setText(gt(Lng.UI_CHECKING_STATUS))
             self.status_label.setStyleSheet("color: #666;")
 
     def start_install(self):
         if self.install_cards and not self.is_completed and not self.is_skipped:
-            self.status_label.setText(gt('正在安装...'))
+            self.status_label.setText(gt(Lng.UI_K_1EE1990AD1))
             self.status_label.setStyleSheet("color: #0078d4;")
             self.completed_cards = 0
             self.installing_idx = 0
 
-            # 按顺序启动第一个安装卡的安装进程
+            # See code.
             if self.install_cards[self.installing_idx]:
                 self.install_cards[self.installing_idx].start_progress()
 
     def skip_step(self):
         self.is_skipped = True
-        self.status_label.setText(gt('⚠ 已跳过此步骤'))
+        self.status_label.setText(gt(Lng.UI_K_FE8B1F4F99))
         self.status_label.setStyleSheet("color: #ff8c00; font-weight: bold;")
         self.step_skipped.emit()
 
     def on_install_finished(self, success: bool):
-        if self.installing_idx == -1:  # 并非从这里开始的顺序安装
+        if self.installing_idx == -1:  # See code.
             return
-        if not success:  # 失败了 重置进度
-            self.status_label.setText(gt('✗ 安装失败'))
+        if not success:  # See code.
+            self.status_label.setText(gt(Lng.UI_K_D06407E071))
             self.status_label.setStyleSheet("color: #d13438; font-weight: bold;")
             self.installing_idx = -1
 
-            # 安装失败时自动打开帮助文档
-            # 通过父级的ctx获取配置
+            # See code.
+            # ctx
             ctx = None
             if hasattr(self, 'install_cards') and self.install_cards:
                 for card in self.install_cards:
@@ -326,13 +327,13 @@ class InstallStepWidget(QWidget):
         else:
             self.installing_idx += 1
             if self.installing_idx < len(self.install_cards):
-                # 继续安装下一个
+                # See code.
                 if self.install_cards[self.installing_idx]:
                     self.install_cards[self.installing_idx].start_progress()
             else:
-                # 所有安装完成
+                # See code.
                 self.is_completed = True
-                self.status_label.setText(gt('✓ 安装完成'))
+                self.status_label.setText(gt(Lng.UI_K_3931D2C647))
                 self.status_label.setStyleSheet("color: #00a86b; font-weight: bold;")
                 self.installing_idx = -1
                 self.step_completed.emit(True)
@@ -343,14 +344,14 @@ class InstallerInterface(VerticalScrollInterface):
     def __init__(self, ctx: OneDragonEnvContext, extra_install_cards: list | None = None, parent=None):
         VerticalScrollInterface.__init__(self, object_name='install_interface',
                                          parent=parent, content_widget=None,
-                                         nav_text_cn='一键安装', nav_icon=FluentIcon.DOWNLOAD)
+                                         nav_text_cn=Lng.UI_K_04A0913E60, nav_icon=FluentIcon.DOWNLOAD)
         self.ctx: OneDragonEnvContext = ctx
         self.extra_install_cards: list | None = extra_install_cards
         self._progress_value = 0
         self._progress_message = ''
         self._installing = False
 
-        # 高级安装模式相关属性
+        # See code.
         self.current_step = 0
         self.install_steps = []
         self.is_all_completed = False
@@ -359,18 +360,18 @@ class InstallerInterface(VerticalScrollInterface):
     def get_content_widget(self) -> QWidget:
         content_widget = QWidget()
 
-        # 使用QStackedWidget来切换两种布局
+        # QStackedWidget
         self.main_stack = QStackedWidget(content_widget)
 
-        # 创建基础界面
+        # See code.
         self.basic_widget = self.create_basic_widget()
         self.main_stack.addWidget(self.basic_widget)
 
-        # 创建高级界面
+        # See code.
         self.advanced_widget = self.create_advanced_widget()
         self.main_stack.addWidget(self.advanced_widget)
 
-        # 设置布局
+        # See code.
         main_layout = QVBoxLayout(content_widget)
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.addWidget(self.main_stack)
@@ -387,7 +388,7 @@ class InstallerInterface(VerticalScrollInterface):
         center_hlayout.setContentsMargins(0, 0, 0, 0)
         center_hlayout.setSpacing(0)
 
-        # 左logo区
+        # logo
         logo_widget = QWidget()
         logo_vlayout = QVBoxLayout(logo_widget)
         logo_vlayout.setContentsMargins(0, 0, 0, 0)
@@ -409,15 +410,15 @@ class InstallerInterface(VerticalScrollInterface):
         logo_vlayout.addStretch(1)
         center_hlayout.addWidget(logo_widget, stretch=1)
 
-        # 右按钮区
+        # See code.
         button_widget = QWidget()
         button_vlayout = QVBoxLayout(button_widget)
         button_vlayout.setContentsMargins(0, 0, 0, 0)
         button_vlayout.setSpacing(24)
         button_vlayout.addStretch(1)
 
-        # 一键安装按钮
-        self.install_btn = PrimaryPushButton(gt('一键安装'))
+        # See code.
+        self.install_btn = PrimaryPushButton(gt(Lng.UI_K_04A0913E60))
         self.install_btn.setFixedWidth(320)
         self.install_btn.setFixedHeight(60)
         font = self.install_btn.font()
@@ -426,34 +427,34 @@ class InstallerInterface(VerticalScrollInterface):
         self.install_btn.setVisible(False)
         button_vlayout.addWidget(self.install_btn, alignment=Qt.AlignmentFlag.AlignHCenter)
 
-        # 自定义安装按钮
-        self.advanced_btn = HyperlinkButton('', gt('自定义安装'))
+        # See code.
+        self.advanced_btn = HyperlinkButton('', gt(Lng.UI_K_9BCBD65034))
         self.advanced_btn.clicked.connect(self.show_advanced)
         self.advanced_btn.setVisible(False)
         button_vlayout.addWidget(self.advanced_btn, alignment=Qt.AlignmentFlag.AlignHCenter)
 
-        # 进度环
+        # See code.
         self.progress_ring = ProgressRing()
         self.progress_ring.setFixedSize(64, 64)
         self.progress_ring.setVisible(False)
         button_vlayout.addWidget(self.progress_ring, alignment=Qt.AlignmentFlag.AlignHCenter)
 
-        # 进度状态显示标签
+        # See code.
         self.progress_label = SubtitleLabel('')
         self.progress_label.setVisible(False)
         button_vlayout.addWidget(self.progress_label, alignment=Qt.AlignmentFlag.AlignHCenter)
 
-        # 日志显示组件
+        # See code.
         self.log_receiver = LogReceiver()
         log.addHandler(self.log_receiver)
         self.log_display_label = BodyLabel('')
         self.log_display_label.setVisible(False)
         button_vlayout.addWidget(self.log_display_label, alignment=Qt.AlignmentFlag.AlignHCenter)
 
-        # 日志更新定时器
+        # See code.
         self.log_update_timer = QTimer()
         self.log_update_timer.timeout.connect(self.update_log_display)
-        self.log_update_timer.setInterval(500)  # 每500ms更新一次
+        self.log_update_timer.setInterval(500)  # 500ms
 
         button_vlayout.addStretch(1)
         center_hlayout.addWidget(button_widget, stretch=2)
@@ -463,26 +464,26 @@ class InstallerInterface(VerticalScrollInterface):
         main_vlayout.addStretch(1)
         main_vlayout.addSpacing(40)
 
-        # 高级安装卡片组
+        # See code.
         self.code_opt = CodeInstallCard(self.ctx)
         self.uv_opt = UVInstallCard(self.ctx)
         self.python_opt = PythonInstallCard(self.ctx)
         self.venv_opt = VenvInstallCard(self.ctx)
         self.launcher_opt = LauncherInstallCard(self.ctx)
 
-        # 基础安装组件
+        # See code.
         base_install_cards = [self.code_opt, self.uv_opt, self.python_opt, self.venv_opt, self.launcher_opt]
 
-        # 所有安装组件
+        # See code.
         self.all_install_cards = base_install_cards.copy()
         if self.extra_install_cards is not None:
             self.all_install_cards.extend(self.extra_install_cards)
 
-        # 一键安装使用基础组件
+        # See code.
         self.all_opt = AllInstallCard(self.ctx, base_install_cards)
         self.all_opt.finished.connect(self.on_install_done)
 
-        # 事件绑定
+        # See code.
         self.install_btn.clicked.connect(self.on_install_clicked)
 
         return content_widget
@@ -493,12 +494,12 @@ class InstallerInterface(VerticalScrollInterface):
         main_layout.setContentsMargins(20, 20, 20, 0)
         main_layout.setSpacing(20)
 
-        # 主标题
-        title_label = TitleLabel(gt('一条龙安装向导'))
+        # See code.
+        title_label = TitleLabel(gt(Lng.UI_K_B37E836556))
         title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         main_layout.addWidget(title_label, stretch=1)
 
-        # 步骤指示器
+        # See code.
         step_names = ["代码同步", "环境配置", "安装启动器"]
         if self.extra_install_cards:
             step_names.append("扩展安装")
@@ -507,7 +508,7 @@ class InstallerInterface(VerticalScrollInterface):
         main_layout.addWidget(self.step_indicator, stretch=1)
         main_layout.addSpacing(-20)
 
-        # 创建安装步骤
+        # See code.
         self.install_steps = [
             InstallStepWidget(
             "从 GitHub 仓库同步最新项目代码，确保使用最新功能和修复。",
@@ -532,67 +533,67 @@ class InstallerInterface(VerticalScrollInterface):
                 )
             )
 
-        # 连接步骤完成信号
+        # See code.
         for step in self.install_steps:
             step.step_completed.connect(self.on_step_completed)
             step.step_skipped.connect(self.on_step_skipped)
             step.status_updated.connect(self.on_step_updated)
 
-        # 步骤内容区域
+        # See code.
         self.step_stack = QStackedWidget()
         for step in self.install_steps:
             self.step_stack.addWidget(step)
         main_layout.addWidget(self.step_stack, stretch=1)
 
-        # 底部按钮区域
+        # See code.
         button_widget = QWidget()
         button_layout = QHBoxLayout(button_widget)
         button_layout.setContentsMargins(0, 0, 0, 0)
 
-        # 返回按钮
-        self.back_btn = PushButton(gt('返回'))
+        # See code.
+        self.back_btn = PushButton(gt(Lng.UI_K_5F411223CA))
         self.back_btn.setFixedSize(120, 40)
         self.back_btn.clicked.connect(self.show_quick)
         button_layout.addWidget(self.back_btn)
 
-        # 源配置按钮
-        self.source_config_btn = PushButton(gt('源配置'))
+        # See code.
+        self.source_config_btn = PushButton(gt(Lng.UI_SOURCE_CONFIGURATION))
         self.source_config_btn.setFixedSize(120, 40)
         self.source_config_btn.clicked.connect(lambda: self.window().stackedWidget.setCurrentIndex(0))
         button_layout.addWidget(self.source_config_btn)
 
-        # 将后续按钮推向右侧
+        # See code.
         button_layout.addStretch()
 
-        # 上一步按钮
-        self.prev_btn = PushButton(gt('上一步'))
+        # See code.
+        self.prev_btn = PushButton(gt(Lng.UI_K_EEB6908870))
         self.prev_btn.setFixedSize(120, 40)
         self.prev_btn.clicked.connect(self.go_previous_step)
         self.prev_btn.setVisible(False)
 
         button_layout.addWidget(self.prev_btn)
 
-        # 开始安装按钮
-        self.install_step_btn = PrimaryPushButton(gt('开始安装'))
+        # See code.
+        self.install_step_btn = PrimaryPushButton(gt(Lng.UI_K_BB5EA0F3CF))
         self.install_step_btn.setFixedSize(120, 40)
         self.install_step_btn.clicked.connect(self.start_current_install)
         button_layout.addWidget(self.install_step_btn)
 
-        # 跳过当前步骤按钮
-        self.skip_current_btn = PushButton(gt('跳过此步骤'))
+        # See code.
+        self.skip_current_btn = PushButton(gt(Lng.UI_K_805CF39073))
         self.skip_current_btn.setFixedSize(120, 40)
         self.skip_current_btn.clicked.connect(self.skip_current_step)
         button_layout.addWidget(self.skip_current_btn)
 
-        # 下一步按钮
-        self.next_btn = PushButton(gt('下一步'))
+        # See code.
+        self.next_btn = PushButton(gt(Lng.UI_K_38CE27D846))
         self.next_btn.setFixedSize(120, 40)
         self.next_btn.clicked.connect(self.go_next_step)
         button_layout.addWidget(self.next_btn)
 
         main_layout.addWidget(button_widget)
 
-        # 进度条
+        # See code.
         self.progress_bar = ProgressBar()
         self.progress_bar.setRange(0, 1)
         self.progress_bar.setVisible(False)
@@ -602,7 +603,7 @@ class InstallerInterface(VerticalScrollInterface):
         self.progress_bar_2.setVisible(False)
         main_layout.addWidget(self.progress_bar_2)
 
-        # 连接进度信号
+        # See code.
         for card in self.all_install_cards:
             card.progress_changed.connect(self.update_progress)
 
@@ -618,12 +619,12 @@ class InstallerInterface(VerticalScrollInterface):
         self.log_receiver.update = True
         self.log_update_timer.start()
         self.progress_ring.setValue(self._progress_value)
-        self.progress_label.setText(gt('安装中'))
+        self.progress_label.setText(gt(Lng.UI_K_231FD676EA))
         self.all_opt.install_all(self.update_progress_ring)
 
     def update_progress_ring(self, progress: float, message: str):
         self._progress_value = int(progress * 100)
-        self._progress_message = message or f"{gt('安装进度')}: {self._progress_value}%"
+        self._progress_message = message or f"{gt(Lng.UI_K_D8CFE0855A)}: {self._progress_value}%"
         self.progress_ring.setVisible(True)
         self.progress_label.setVisible(True)
         self.progress_ring.setValue(self._progress_value)
@@ -634,7 +635,7 @@ class InstallerInterface(VerticalScrollInterface):
         安装结束后 更新显示
         """
         self.is_all_completed = success
-        self.progress_label.setText(gt('安装完成！') if success else gt('安装失败！'))
+        self.progress_label.setText(gt(Lng.UI_K_176E15D2FC) if success else gt(Lng.UI_K_BFE68CA8A4))
         self._installing = False
         self.log_update_timer.stop()
         self.log_receiver.update = False
@@ -647,11 +648,11 @@ class InstallerInterface(VerticalScrollInterface):
             else:
                 self.show_completion_message()
         else:
-            # 安装失败时自动打开帮助文档
+            # See code.
             webbrowser.open(self.ctx.project_config.doc_link)
             log.info("安装失败，已自动打开帮助文档")
-            # 更新进度标签显示文档已打开的信息
-            self.progress_label.setText(gt('安装失败！已自动打开排障文档'))
+            # See code.
+            self.progress_label.setText(gt(Lng.UI_K_7090BE1689))
             self.progress_label.setStyleSheet("color: #d13438;")
 
             self.progress_label.setVisible(True)
@@ -678,7 +679,7 @@ class InstallerInterface(VerticalScrollInterface):
         self.update_step_indicator()
         self.step_stack.setCurrentIndex(self.current_step)
 
-        # 更新按钮状态
+        # See code.
         if getattr(self, '_from_one_click_install', False):
             self.prev_btn.setVisible(False)
             self.back_btn.setVisible(False)
@@ -687,7 +688,7 @@ class InstallerInterface(VerticalScrollInterface):
             self.prev_btn.setVisible(self.current_step > 0)
             self.back_btn.setVisible(self.current_step == 0)
 
-        # 获取当前步骤
+        # See code.
         current_step_widget = self.install_steps[self.current_step]
 
         if not current_step_widget.is_completed and not current_step_widget.is_skipped:
@@ -698,16 +699,16 @@ class InstallerInterface(VerticalScrollInterface):
             self.next_btn.clicked.connect(self.go_next_step)
             self.is_all_completed = False
 
-        # 根据当前步骤状态更新按钮
+        # See code.
         if current_step_widget.is_completed or current_step_widget.is_skipped:
             self.install_step_btn.setVisible(False)
             self.skip_current_btn.setVisible(False)
             self.next_btn.setVisible(True)
             self.next_btn.setEnabled(True)
             if self.current_step == len(self.install_steps) - 1:
-                self.next_btn.setText(gt('完成'))
+                self.next_btn.setText(gt(Lng.UI_K_769D88E425))
             else:
-                self.next_btn.setText(gt('下一步'))
+                self.next_btn.setText(gt(Lng.UI_K_38CE27D846))
         else:
             self.install_step_btn.setVisible(True)
             if current_step_widget.is_optional:
@@ -715,7 +716,7 @@ class InstallerInterface(VerticalScrollInterface):
                 self.next_btn.setVisible(True)
                 self.next_btn.setEnabled(True)
                 if self.current_step == len(self.install_steps) - 1:
-                    self.next_btn.setText(gt('完成'))
+                    self.next_btn.setText(gt(Lng.UI_K_769D88E425))
             else:
                 self.skip_current_btn.setVisible(True)
                 self.next_btn.setVisible(False)
@@ -748,7 +749,7 @@ class InstallerInterface(VerticalScrollInterface):
         """下一步"""
         current_step_widget = self.install_steps[self.current_step]
 
-        # 如果是可选步骤且未完成，可以直接跳过
+        # ，
         if current_step_widget.is_optional and not current_step_widget.is_completed:
             current_step_widget.skip_step()
 
@@ -791,17 +792,17 @@ class InstallerInterface(VerticalScrollInterface):
 
     def show_completion_message(self):
         """显示完成消息"""
-        # 切换回一键安装界面
+        # See code.
         self.is_advanced_mode = False
         self.main_stack.setCurrentIndex(0)
 
-        # 将一键安装按钮改为启动程序
-        self.install_btn.setText(gt('启动程序'))
+        # See code.
+        self.install_btn.setText(gt(Lng.UI_K_BBB46F4905))
         self.install_btn.setVisible(True)
         self.install_btn.clicked.disconnect()
         self.install_btn.clicked.connect(self.launch_application)
 
-        # 隐藏进度环和自定义安装按钮
+        # See code.
         self.progress_ring.setVisible(False)
         self.advanced_btn.setVisible(False)
 
@@ -855,18 +856,18 @@ class InstallerInterface(VerticalScrollInterface):
         new_logs = self.log_receiver.get_new_logs()
         if new_logs:
             latest_log = new_logs[-1]
-            # 找到最新一行包含中文字符的日志
+            # See code.
             latest_chinese_log = ''
             for log_line in reversed(new_logs):
                 if any('\u4e00' <= char <= '\u9fff' for char in log_line):
                     latest_chinese_log = log_line
                     break
 
-            # 对日志进行换行处理的函数
+            # See code.
             def format_log_with_line_breaks(log_text):
                 if len(log_text) > 50:
                     mid_point = len(log_text) // 2
-                    # 找到中间点附近的空格或标点符号作为换行位置
+                    # See code.
                     break_point = mid_point
                     for i in range(mid_point - 10, mid_point + 10):
                         if i < len(log_text) and log_text[i] in [' ', '/', '-', '.', ',']:
@@ -876,19 +877,19 @@ class InstallerInterface(VerticalScrollInterface):
                 return log_text
 
             if latest_chinese_log:
-                # 格式化中文日志
+                # See code.
                 formatted_chinese_log = format_log_with_line_breaks(latest_chinese_log)
 
                 if latest_chinese_log == latest_log:
-                    # 如果中文日志就是最新日志，只显示格式化后的中文日志
+                    # ，
                     formatted_log = formatted_chinese_log
                 else:
-                    # 格式化最新日志并组合显示
+                    # See code.
                     formatted_latest_log = format_log_with_line_breaks(latest_log)
                     formatted_log = formatted_chinese_log + '\n\n' + formatted_latest_log
                 self.log_display_label.setText(formatted_log)
             elif latest_log:
-                # 如果没有中文日志，对最新日志进行换行处理后显示
+                # ，
                 formatted_latest_log = format_log_with_line_breaks(latest_log)
                 self.log_display_label.setText(formatted_latest_log)
 
@@ -910,10 +911,10 @@ class InstallerInterface(VerticalScrollInterface):
 
         self.show_install_options()
 
-        # 更新所有安装卡的状态
+        # See code.
         self.update_all_install_cards()
 
-        # 如果是高级模式，检查所有步骤的状态
+        # ，
         if self.is_advanced_mode:
             for step in self.install_steps:
                 step.check_status()

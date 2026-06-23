@@ -19,7 +19,7 @@ class ApplicationFactory(ABC):
         - const 文件中可定义 `DEFAULT_GROUP = False` 表示不属于默认组
     """
 
-    # app_const 模块必须定义的字段
+    # app_const
     REQUIRED_CONST_FIELDS: tuple[str, ...] = (
         'APP_ID',
         'APP_NAME',
@@ -27,7 +27,7 @@ class ApplicationFactory(ABC):
         'NEED_NOTIFY',
     )
 
-    # 可选的插件元数据字段（仅插件需要）
+    # （）
     OPTIONAL_PLUGIN_FIELDS: tuple[str, ...] = (
         'PLUGIN_AUTHOR',
         'PLUGIN_HOMEPAGE',

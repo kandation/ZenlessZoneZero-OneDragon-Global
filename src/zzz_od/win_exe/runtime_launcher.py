@@ -5,7 +5,7 @@ from pathlib import Path
 from one_dragon.launcher.runtime_launcher import RuntimeLauncher
 from one_dragon.version import __version__
 
-# src/ 目录检查
+# src/
 _SRC_DIR = Path(sys.executable).parent / "src"
 if not _SRC_DIR.is_dir():
     ctypes.windll.user32.MessageBoxW(

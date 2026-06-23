@@ -139,7 +139,7 @@ class PcGameWindow:
                 return False
 
             try:
-                # 直接 activate 偶发失败，最小化再恢复可提高成功率
+                # activate ，
                 win.minimize()
                 win.restore()
                 win.activate()
@@ -166,7 +166,7 @@ class PcGameWindow:
 
         got_rect, client_rect = self._try_get_client_rect(hwnd)
 
-        # 句柄失效时重置缓存并重试一次，避免永久复用坏句柄
+        # ，
         if not got_rect and ctypes.windll.user32.IsWindow(hwnd) == 0:
             log.warning('检测到失效窗口句柄，重置缓存后重试')
             self._reset_cached_window()
@@ -177,7 +177,7 @@ class PcGameWindow:
             got_rect, client_rect = self._try_get_client_rect(hwnd)
 
         if not self._is_valid_client_rect(got_rect, client_rect) and ctypes.windll.user32.IsIconic(hwnd):
-            # 最小化窗口时客户区可能为 0
+            # 0
             try:
                 win.restore()
             except Exception:
@@ -228,5 +228,5 @@ class PcGameWindow:
         if rect is None:
             return None
         gp: Point | None = self.get_scaled_game_pos(game_pos)
-        # 缺少一个屏幕边界判断 游戏窗口拖动后可能会超出整个屏幕
+        # See code.
         return rect.left_top + gp if gp is not None else None

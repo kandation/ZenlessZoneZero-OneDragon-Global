@@ -54,10 +54,10 @@ def longest_common_subsequence_length(str1: str, str2: str) -> int:
     m = len(str1)
     n = len(str2)
 
-    # 创建一个二维数组用于存储中间结果
+    # See code.
     dp = [[0] * (n + 1) for _ in range(m + 1)]
 
-    # 动态规划求解
+    # See code.
     for i in range(1, m + 1):
         for j in range(1, n + 1):
             if str1[i - 1] == str2[j - 1]:
@@ -118,7 +118,7 @@ def find_best_match_by_lcs(word: str, target_word_list: List[str],
 
     for idx, target_word in enumerate(target_word_list):
         lcs = longest_common_subsequence_length(word, target_word)
-        if lcs == 0:  # 至少要有一个匹配
+        if lcs == 0:  # See code.
             continue
         lcs_percent = lcs * 1.0 / len(target_word)
         if lcs_percent_threshold is not None and lcs_percent < lcs_percent_threshold:
@@ -148,10 +148,10 @@ def find_in_list_with_fuzzy(target: str, word_list: list[str], cutoff: float = 0
     """
     精确匹配优先 + 兜底模糊匹配，返回目标在列表中的索引
     """
-    # 精确匹配
+    # See code.
     if target in word_list:
         return word_list.index(target)
-    # 模糊匹配
+    # See code.
     return find_best_match_by_difflib(target, word_list, cutoff=cutoff)
 
 
@@ -268,8 +268,8 @@ def is_target_after_ocr_list(
     Returns:
         bool: 目标字符串是否在当前识别的文本列表后方出现
     """
-    found_target: bool = False  # 遍历是否已经发现目标
-    found_before_target: bool = False  # 遍历是否发现在目标前的内容
+    found_target: bool = False  # See code.
+    found_before_target: bool = False  # See code.
 
     for order_cn in order_cn_list:
         if target_cn == order_cn:
@@ -290,5 +290,5 @@ def remove_whitespace(v: str | None) -> str:
     if v is None:
         return ""
 
-    # 移除空格
+    # See code.
     return re.sub(r'\s', '', v)

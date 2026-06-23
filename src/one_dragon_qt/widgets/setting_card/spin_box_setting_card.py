@@ -31,12 +31,12 @@ class SpinBoxSettingCardBase(SettingCardBase, AdapterInitMixin):
         )
         AdapterInitMixin.__init__(self)
 
-        # 创建输入框控件
+        # See code.
         self.spin_box = self._create_spin_box()
         self.hBoxLayout.addWidget(self.spin_box, 0)
         self.hBoxLayout.addSpacing(16)
 
-        # 绑定输入框内容变化信号
+        # See code.
         self.spin_box.valueChanged.connect(self._on_value_changed)
 
     def _create_spin_box(self) -> Union[SpinBox, DoubleSpinBox]:

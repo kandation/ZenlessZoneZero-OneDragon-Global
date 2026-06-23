@@ -25,7 +25,7 @@ class CvStepCropByTemplate(CvStep):
             context.analysis_results.append("错误: 缺少模板加载器 (TemplateLoader)")
             return
 
-        # 高效获取单个模板
+        # See code.
         try:
             sub_dir, template_id = template_name.split('/')
             template_info = context.template_loader.get_template(sub_dir, template_id)
@@ -46,7 +46,7 @@ class CvStepCropByTemplate(CvStep):
 
         if context.is_success and enable_match:
             match_result = cv2_utils.match_template(
-                source=context.display_image,  # 使用更新后的 display_image
+                source=context.display_image,  # display_image
                 template=template_info.raw,
                 mask=template_info.mask,
                 threshold=match_threshold
@@ -57,7 +57,7 @@ class CvStepCropByTemplate(CvStep):
                 context.analysis_results.append(
                     f"模板匹配成功，置信度: {best_match.confidence:.4f} at {best_match.left_top}"
                 )
-                # 在裁剪后的图上画出匹配位置
+                # See code.
                 cv2.rectangle(context.display_image, (best_match.x, best_match.y), (best_match.x + best_match.w, best_match.y + best_match.h), (0, 255, 255), 2)
             else:
                 context.success = False

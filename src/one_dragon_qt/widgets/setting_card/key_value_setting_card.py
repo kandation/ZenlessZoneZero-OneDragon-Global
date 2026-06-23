@@ -11,6 +11,7 @@ from one_dragon_qt.utils.layout_utils import Margins, IconSize
 from one_dragon_qt.widgets.adapter_init_mixin import AdapterInitMixin
 from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAdapter
+from one_dragon.i18n import Lng
 
 
 class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
@@ -36,16 +37,16 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
         AdapterInitMixin.__init__(self)
         self.vBoxLayout.setSpacing(8)
 
-        # 主布局，包含一个用于显示键值对的垂直布局和一个添加按钮
+        # ，
         self.main_layout = QVBoxLayout()
         self.main_layout.setContentsMargins(0, 0, 0, 0)
         self.main_layout.setSpacing(8)
         self.hBoxLayout.addLayout(self.main_layout)
 
-        self.kv_layout = QVBoxLayout()  # 存放键值对行
+        self.kv_layout = QVBoxLayout()  # See code.
         self.main_layout.addLayout(self.kv_layout)
 
-        self.add_btn = PushButton(FluentIcon.ADD, gt('新增'), self)
+        self.add_btn = PushButton(FluentIcon.ADD, gt(Lng.UI_ADD_NEW), self)
         self.add_btn.clicked.connect(lambda: self._add_row())
 
         btn_layout = QHBoxLayout()
@@ -55,7 +56,7 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
 
         self.main_layout.addLayout(btn_layout)
 
-        # 默认添加一行空白，方便用户输入
+        # ，
         self._add_row(emit_signal=False)
 
     def _add_row(self, key="", value="", emit_signal=True):
@@ -66,13 +67,13 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
         row_layout.setSpacing(8)
 
         key_edit = LineEdit(self)
-        key_edit.setPlaceholderText(gt('键', 'ui'))
+        key_edit.setPlaceholderText(gt(Lng.UI_K_F72C6FFA92))
         key_edit.setText(key)
 
         key_edit.editingFinished.connect(self._on_value_changed)
 
         value_edit = LineEdit(self)
-        value_edit.setPlaceholderText(gt('值', 'ui'))
+        value_edit.setPlaceholderText(gt(Lng.UI_K_FE7509E0ED))
         value_edit.setText(value)
 
         value_edit.editingFinished.connect(self._on_value_changed)
@@ -111,9 +112,9 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
 
     def _update_height(self):
         """根据内容更新卡片高度"""
-        # 计算所需的高度
-        min_height = 100  # 最小高度
-        content_height = self.kv_layout.count() * 40 + 80  # 每行大约40px，加上按钮和间距
+        # See code.
+        min_height = 100  # See code.
+        content_height = self.kv_layout.count() * 40 + 80  # 40px，
         new_height = max(min_height, content_height)
         self.setFixedHeight(new_height)
 
@@ -170,22 +171,22 @@ class KeyValueSettingCard(SettingCardBase, AdapterInitMixin):
                 for key, val in data.items():
                     self._add_row(key, str(val), emit_signal=emit_signal)
 
-                # 如果有数据但没有添加任何行，添加一个空行
+                # ，
                 if self.kv_layout.count() == 0:
                     self._add_row(emit_signal=emit_signal)
             else:
-                # 如果值为空，添加一个空行
+                # ，
                 self._add_row(emit_signal=emit_signal)
         except (json.JSONDecodeError, TypeError):
-            # 如果值无效，则添加一个空行
+            # ，
             self._add_row(emit_signal=emit_signal)
 
-        # 最后更新一次，但不触发值变化事件
+        # ，
         self._update_height()
         self._update_all_remove_buttons()
 
         if not emit_signal:
-            # 重新连接信号
+            # See code.
             self._block_signals(False)
 
     def default_adapter_value(self) -> str:

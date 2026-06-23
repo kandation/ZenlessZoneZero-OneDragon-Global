@@ -1,7 +1,7 @@
 import logging
 import os
 
-_VERBOSE = str(os.getenv("OD_YOLO_VERBOSE", True)).lower() == "true"  # 开启日志
+_VERBOSE = str(os.getenv("OD_YOLO_VERBOSE", True)).lower() == "true"  # See code.
 
 
 def get_logger():

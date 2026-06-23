@@ -43,7 +43,7 @@ class OneDragonAppConfig(YamlConfig):
                 idx = i
                 break
 
-        if idx <= 0:  # 无法交换
+        if idx <= 0:  # See code.
             return
 
         temp = old_app_orders[idx - 1]

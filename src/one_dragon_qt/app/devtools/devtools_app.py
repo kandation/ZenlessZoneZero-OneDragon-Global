@@ -12,6 +12,7 @@ from one_dragon_qt.app.devtools.image_processing_interface import (
 )
 from one_dragon_qt.services.styles_manager import OdQtStyleSheet
 from one_dragon_qt.windows.app_window_base import AppWindowBase
+from one_dragon.i18n import Lng
 
 
 class DevtoolsAppWindow(AppWindowBase):
@@ -22,7 +23,7 @@ class DevtoolsAppWindow(AppWindowBase):
         self.ctx: OneDragonContext = ctx
         AppWindowBase.__init__(
             self,
-            win_title=gt("开发工具"),
+            win_title=gt(Lng.UI_K_2C509530BF),
             project_config=ctx.project_config,
             app_icon="logo.ico",
             parent=parent,
@@ -32,23 +33,23 @@ class DevtoolsAppWindow(AppWindowBase):
         """初始化窗口"""
         self.resize(1200, 800)
 
-        # 初始化位置
+        # See code.
         screen = QApplication.primaryScreen()
         geometry = screen.availableGeometry()
         w, h = geometry.width(), geometry.height()
         self.move(w // 2 - self.width() // 2, h // 2 - self.height() // 2)
 
-        # 设置配置ID
+        # ID
         self.setObjectName("DevtoolsWindow")
         self.navigationInterface.setObjectName("NavigationInterface")
         self.stackedWidget.setObjectName("StackedWidget")
         self.titleBar.setObjectName("TitleBar")
 
-        # 布局样式调整
+        # See code.
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
         self.navigationInterface.setContentsMargins(0, 0, 0, 0)
 
-        # 配置样式
+        # See code.
         OdQtStyleSheet.NAVIGATION_INTERFACE.apply(self.navigationInterface)
         OdQtStyleSheet.STACKED_WIDGET.apply(self.stackedWidget)
         OdQtStyleSheet.AREA_WIDGET.apply(self.areaWidget)
@@ -57,14 +58,14 @@ class DevtoolsAppWindow(AppWindowBase):
     def create_sub_interface(self):
         """创建和添加各个子界面"""
 
-        # 图像处理
+        # See code.
         self.add_sub_interface(ImageProcessingInterface(self.ctx, parent=self))
 
 
 def create_devtools_app(ctx: Optional[OneDragonContext] = None):
     """创建开发工具应用程序"""
     if ctx is None:
-        # 如果没有提供上下文，创建一个基础的上下文
+        # ，
         from one_dragon.base.operation.one_dragon_context import OneDragonContext
         ctx = OneDragonContext()
         ctx.init_by_config()
@@ -79,13 +80,13 @@ def create_devtools_app(ctx: Optional[OneDragonContext] = None):
 
     app.setAttribute(Qt.ApplicationAttribute.AA_DontCreateNativeWidgetSiblings)
 
-    # 设置主题
+    # See code.
     if hasattr(ctx, 'custom_config') and hasattr(ctx.custom_config, 'theme'):
         setTheme(Theme[ctx.custom_config.theme.upper()])
     else:
         setTheme(Theme.AUTO)
 
-    # 创建并显示主窗口
+    # See code.
     window = DevtoolsAppWindow(ctx)
     window.show()
     window.activateWindow()
@@ -96,5 +97,5 @@ def create_devtools_app(ctx: Optional[OneDragonContext] = None):
 if __name__ == "__main__":
     app, window = create_devtools_app()
 
-    # 启动应用程序事件循环
+    # See code.
     sys.exit(app.exec())

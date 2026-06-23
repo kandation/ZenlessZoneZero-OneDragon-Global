@@ -46,13 +46,13 @@ class Application(Operation):
             op_to_enter_game=op_to_enter_game,
         )
 
-        # 应用唯一标识
+        # See code.
         self.app_id: str = app_id
 
-        # 运行记录
+        # See code.
         self.run_record: AppRunRecord | None = run_record
         if run_record is None:
-            # 部分应用没有运行记录 跳过即可
+            # See code.
             with suppress(Exception):
                 self.run_record = ctx.run_context.get_run_record(
                     app_id=self.app_id,
@@ -66,12 +66,12 @@ class Application(Operation):
         Operation.handle_init(self)
 
         if self.run_record is not None:
-            self.run_record.check_and_update_status()  # 先判断是否重置记录
+            self.run_record.check_and_update_status()  # See code.
             self.run_record.update_status(AppRunRecord.STATUS_RUNNING)
 
         if self.ctx.run_context.is_app_need_notify(self.app_id):
             send_application_notify(self, None)
-            # 清空通知池，根据节点细节通知模式设置图片保留数量
+            # ，
             pool = self.ctx.run_context.notify_pool
             pool.clear()
             detail_mode = self.ctx.notify_config.get_app_detail_mode(self.app_id)
@@ -100,7 +100,7 @@ class Application(Operation):
 
         if self.ctx.run_context.is_app_need_notify(self.app_id):
             send_application_notify(self, result.success)
-            # 清空通知池
+            # See code.
             self.ctx.run_context.notify_pool.clear()
 
         self.ctx.dispatch_event(ApplicationEventId.APPLICATION_STOP.value, self.app_id)

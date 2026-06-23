@@ -14,6 +14,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class Chronocat(PushChannel):
@@ -24,7 +25,7 @@ class Chronocat(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="URL",
-                title="服务地址",
+                title=gt(Lng.UI_K_F562F75C64),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="http://127.0.0.1:16530",
@@ -32,7 +33,7 @@ class Chronocat(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="TOKEN",
-                title="访问令牌",
+                title=gt(Lng.UI_K_21017CBA9E),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="填写在CHRONOCAT文件生成的访问密钥",
@@ -40,7 +41,7 @@ class Chronocat(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="QQ",
-                title="QQ 配置",
+                title=gt(Lng.UI_K_D13F3E996D),
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="user_id=xxx;group_id=yyy;group_id=zzz",
@@ -85,14 +86,14 @@ class Chronocat(PushChannel):
             if not ok:
                 return False, msg
 
-            # 解析用户ID和群ID
+            # IDID
             user_ids = self._extract_user_ids(qq_config)
             group_ids = self._extract_group_ids(qq_config)
 
             if not user_ids and not group_ids:
                 return False, "未找到有效的用户ID或群ID配置"
 
-            # 构建请求头
+            # See code.
             headers = {
                 "Content-Type": "application/json",
                 "Authorization": f'Bearer {token}',
@@ -103,7 +104,7 @@ class Chronocat(PushChannel):
             success_count = 0
             total_count = 0
 
-            # 发送个人消息 (chatType=1)
+            # (chatType=1)
             for user_id in user_ids:
                 total_count += 1
                 data = {
@@ -122,7 +123,7 @@ class Chronocat(PushChannel):
                 else:
                     log.error(f"Chronocat QQ个人消息:{user_id} 推送失败")
 
-            # 发送群消息 (chatType=2)
+            # (chatType=2)
             for group_id in group_ids:
                 total_count += 1
                 data = {
@@ -175,7 +176,7 @@ class Chronocat(PushChannel):
         if len(qq_config) == 0:
             return False, "QQ 配置不能为空"
 
-        # 验证 QQ 配置格式
+        # QQ
         user_ids = self._extract_user_ids(qq_config)
         group_ids = self._extract_group_ids(qq_config)
 

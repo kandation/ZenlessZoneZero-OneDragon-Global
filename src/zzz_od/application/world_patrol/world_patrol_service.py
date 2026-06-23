@@ -40,8 +40,8 @@ def route_list_dir():
 
 class WorldPatrolService:
 
-    # 小地图相对于"地图"按钮的偏移量（通过开发工具测量得出）
-    # 小地图坐标 = "地图"坐标 - DELTA
+    # ""（）
+    # = "" - DELTA
     MINI_MAP_DELTA = (169, 151)
 
     def __init__(self, ctx: ZContext):
@@ -52,7 +52,7 @@ class WorldPatrolService:
         self.large_map_list: list[WorldPatrolLargeMap] = []
         self.route_list: list[WorldPatrolRoute] = []
 
-        # 小地图动态裁剪区域缓存；按大世界类型复用。
+        # ；。
         self._mini_map_rect: Rect | None = None
         self._mini_map_screen_name: str | None = None
 
@@ -80,20 +80,20 @@ class WorldPatrolService:
             rgb = cv2_utils.crop_image_only(screen, self._mini_map_rect)
             return MiniMapWrapper(rgb), self._mini_map_rect
 
-        # 获取小地图静态配置，用于动态框尺寸和兜底裁剪。
+        # ，。
         default_area = self.ctx.screen_loader.get_area('大世界', '小地图')
         mini_map_width = default_area.rect.width
         mini_map_height = default_area.rect.height
 
-        # 使用模板匹配定位"地图"；模板区域统一复用"大世界/地图"
+        # ""；"/"
         map_result = find_template_coord_in_area(self.ctx, screen, '大世界', '地图')
 
         if map_result is not None:
-            # 通过匹配坐标 - delta 值计算小地图区域（注意是减法！）
+            # - delta （！）
             mini_map_x = map_result.x - self.MINI_MAP_DELTA[0]
             mini_map_y = map_result.y - self.MINI_MAP_DELTA[1]
 
-            # 生成裁剪区域
+            # See code.
             mini_map_rect = Rect(
                 mini_map_x,
                 mini_map_y,
@@ -101,7 +101,7 @@ class WorldPatrolService:
                 mini_map_y + mini_map_height
             )
 
-            # 使用计算出的区域裁剪，确认确实是小地图后才缓存；静态兜底不缓存
+            # ，；
             rgb = cv2_utils.crop_image_only(screen, mini_map_rect)
             mini_map = MiniMapWrapper(rgb)
             if mini_map.play_mask_found and mini_map_screen_name is not None:
@@ -111,7 +111,7 @@ class WorldPatrolService:
 
             return mini_map, mini_map_rect
         else:
-            # 模板匹配失败，降级使用固定区域（不缓存）
+            # ，（）
             rgb = cv2_utils.crop_image_only(screen, default_area.rect)
             return MiniMapWrapper(rgb), None
 
@@ -257,7 +257,7 @@ class WorldPatrolService:
         if not os.path.exists(route_dir):
             return routes
 
-        # 遍历路线文件夹中的所有yml文件
+        # yml
         for filename in os.listdir(route_dir):
             if filename.endswith('.yml'):
                 try:
@@ -269,7 +269,7 @@ class WorldPatrolService:
                 except Exception as e:
                     log.error(f'加载路线文件失败: {filename}, 错误: {e}')
 
-        # 按idx排序
+        # idx
         routes.sort(key=lambda r: r.idx)
         return routes
 
@@ -493,7 +493,7 @@ class WorldPatrolService:
         y1 = lm_rect.y1
         y2 = lm_rect.y2
 
-        # 找到大地图指定范围有哪些图标
+        # See code.
         lm_icon_set: set[str] = set()
         for large_map_icon in large_map.icon_list:
             if large_map_icon.lm_pos.x < x1 or large_map_icon.lm_pos.x > x2:
@@ -505,7 +505,7 @@ class WorldPatrolService:
         if len(lm_icon_set) == 0:
             return None
 
-        # 找到小地图能匹配哪些图标
+        # See code.
         mm_icon_list: list[tuple[str, Point]] = []
         for icon_template_id in lm_icon_set:
             template = self.ctx.template_loader.get_template('map', icon_template_id)
@@ -521,12 +521,12 @@ class WorldPatrolService:
                 ignore_inf=True
             )
             for mr in mrl:
-                # 计算图标中心点坐标
+                # See code.
                 center_x = mr.left_top.x + template.raw.shape[1] // 2
                 center_y = mr.left_top.y + template.raw.shape[0] // 2
                 mm_icon_list.append((template.template_id, Point(center_x, center_y)))
 
-        # 使用小坐标来匹配
+        # See code.
         match_list: list[MatchResult] = []
         for large_map_icon in large_map.icon_list:
             if large_map_icon.lm_pos.x < x1 or large_map_icon.lm_pos.x > x2:
@@ -557,23 +557,23 @@ class WorldPatrolService:
         if len(match_list) == 0:
             return None
 
-        # 找置信度最高的结果
+        # See code.
         match_list.sort(key=lambda x: x.confidence, reverse=True)
         max_confidence_list = [x for x in match_list if x.confidence == match_list[0].confidence]
         if len(max_confidence_list) == 1:
             return max_confidence_list[0].center
 
-        # 多个候选结果时 比较和原图的相似度
+        # See code.
         for mr in max_confidence_list:
             source_part = large_map.road_mask[
                           mr.left_top.y:mr.left_top.y + mini_map.road_mask.shape[0],
                           mr.left_top.x:mr.left_top.x + mini_map.road_mask.shape[1]
                           ]
-            # 置信度=相同的数量
+            # =
             same = cv2.bitwise_and(source_part, mini_map.road_mask)
             mr.confidence = float(np.sum(np.where(same > 0)))
 
-        # 返回置信度最高的
+        # See code.
         return max(max_confidence_list, key=lambda x: x.confidence).center
 
     def cal_pos_by_road(

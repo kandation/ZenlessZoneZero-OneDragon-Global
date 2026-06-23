@@ -74,18 +74,18 @@ class SynologyChat(PushChannel):
             if not ok:
                 return False, msg
 
-            # 构建完整的请求URL
+            # URL
             full_url = url + token
 
-            # 构建请求数据
+            # See code.
             message_text = f"{title}\n{content}"
             payload_data = {"text": message_text}
             data = "payload=" + json.dumps(payload_data)
 
-            # 发送请求
+            # See code.
             response = requests.post(full_url, data=data, timeout=15)
 
-            # 检查响应状态码
+            # See code.
             if response.status_code == 200:
                 return True, "推送成功"
             else:

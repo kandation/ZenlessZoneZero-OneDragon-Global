@@ -17,6 +17,7 @@ from zzz_od.game_data.agent import Agent
 from zzz_od.operation.agent_template_matcher import match_team_agent_template
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.goto.goto_menu import GotoMenu
+from one_dragon.i18n import Lng
 
 
 class TeamWrapper:
@@ -36,27 +37,27 @@ class PredefinedTeamChecker(ZApplication):
             op_name=predefined_team_checker_const.APP_NAME,
         )
 
-        self.scroll_times: int = 0  # 下滑次数
+        self.scroll_times: int = 0  # See code.
 
-    @operation_node(name='前往菜单画面', is_start_node=True)
+    @operation_node(Lng.OP_K_9B60D86938, is_start_node=True)
     def goto_menu(self) -> OperationRoundResult:
         op = GotoMenu(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='前往菜单画面')
-    @operation_node(name='前往更多功能画面')
+    @node_from(from_name=Lng.OP_K_9B60D86938)
+    @operation_node(Lng.OP_K_74E132842D)
     def goto_menu_more(self) -> OperationRoundResult:
         return self.round_by_goto_screen(screen_name='菜单-更多功能')
 
-    @node_from(from_name='前往更多功能画面')
-    @operation_node(name='点击预备编队')
+    @node_from(from_name=Lng.OP_K_74E132842D)
+    @operation_node(Lng.OP_K_D144A4A65F)
     def click_predefined_team(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(screen_name='菜单-更多功能', area_name='按钮-预备编队',
                                                  until_not_find_all=[('菜单-更多功能', '按钮-兑换码')],
                                                  success_wait=2, retry_wait=1)
 
-    @node_from(from_name='点击预备编队')
-    @operation_node(name='识别编队角色')
+    @node_from(from_name=Lng.OP_K_D144A4A65F)
+    @operation_node(Lng.OP_K_821E0282AA)
     def check_team_members(self) -> OperationRoundResult:
         self.update_team_members(self.last_screenshot)
 
@@ -78,17 +79,17 @@ class PredefinedTeamChecker(ZApplication):
             target_team_name_list.append(ocr_result)
             mr_list.append(mrl.max)
 
-        # 获取配置中的所有队伍名称，用于匹配
+        # ，
         config_team_names = [team.name for team in self.ctx.team_config.team_list]
 
-        # 遍历OCR识别到的队伍名称，而不是配置中的队伍名称
+        # OCR，
         for i, ocr_team_name in enumerate(target_team_name_list):
-            # 用OCR识别到的队伍名称去配置中查找匹配
+            # OCR
             config_idx = str_utils.find_best_match_by_difflib(ocr_team_name, config_team_names)
             if config_idx is None or config_idx < 0:
                 continue
 
-            # 找到匹配的配置队伍
+            # See code.
             matched_team = self.ctx.team_config.team_list[config_idx]
             team_name = matched_team.name
 
@@ -103,11 +104,11 @@ class PredefinedTeamChecker(ZApplication):
             if len(agent_mr_list) == 0:
                 continue
 
-            # agent_mr_list 按横坐标排序
+            # agent_mr_list
             agent_mr_list.sort(key=lambda x: x.left_top.x)
             filter_agent_mr_list = []
 
-            # 有时候同一个位置可能识别到多个角色 进行相似度判断过滤 issue #1487
+            # issue #1487
             for curr_mr in agent_mr_list:
                 if len(filter_agent_mr_list) == 0:
                     filter_agent_mr_list.append(curr_mr)
@@ -125,8 +126,8 @@ class PredefinedTeamChecker(ZApplication):
 
             self.ctx.team_config.update_team_members(team_name, [i.data for i in filter_agent_mr_list])
 
-    @node_from(from_name='识别编队角色')
-    @operation_node(name='成功后返回')
+    @node_from(from_name=Lng.OP_K_821E0282AA)
+    @operation_node(Lng.OP_K_E8C5D7EE4C)
     def back_at_last(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())

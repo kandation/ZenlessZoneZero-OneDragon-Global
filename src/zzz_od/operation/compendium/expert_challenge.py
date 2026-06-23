@@ -24,6 +24,7 @@ from zzz_od.operation.deploy import Deploy
 from zzz_od.operation.restore_charge import RestoreCharge
 from zzz_od.operation.zzz_operation import ZOperation
 from zzz_od.screen_area.screen_normal_world import ScreenNormalWorldEnum
+from one_dragon.i18n import Lng
 
 
 class ExpertChallenge(ZOperation):
@@ -39,7 +40,7 @@ class ExpertChallenge(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=f"{gt('专业挑战室', 'game')} {gt(plan.mission_type_name, 'game')}"
+            op_name=f"{gt(Lng.OP_K_065FC44363, 'game')} {gt(plan.mission_type_name, 'game')}"
         )
         self.config: ChargePlanConfig = self.ctx.run_context.get_config(
             app_id=charge_plan_const.APP_ID,
@@ -49,15 +50,15 @@ class ExpertChallenge(ZOperation):
 
         self.plan: ChargePlanItem = plan
 
-    @operation_node(name='等待入口加载', is_start_node=True, node_max_retry_times=60)
+    @operation_node(Lng.OP_K_B2C8FAD7A3, is_start_node=True, node_max_retry_times=60)
     def wait_entry_load(self) -> OperationRoundResult:
         return self.round_by_find_area(
             self.last_screenshot, '实战模拟室', '挑战等级',
             success_wait=1, retry_wait=1
         )
 
-    @node_from(from_name='等待入口加载')
-    @operation_node(name='关闭燃竭模式')
+    @node_from(from_name=Lng.OP_K_B2C8FAD7A3)
+    @operation_node(Lng.OP_K_79B6CC397E)
     def close_burnout_mode(self):
         result = self.round_by_find_and_click_area(self.last_screenshot, '恶名狩猎', '按钮-深度追猎-确认')
         if result.is_success:
@@ -70,16 +71,16 @@ class ExpertChallenge(ZOperation):
         else:
             return self.round_success()
 
-    @node_from(from_name='关闭燃竭模式')
-    @node_from(from_name='恢复电量', status=RestoreCharge.STATUS_RESTORE_SUCCESS)
-    @operation_node(name='下一步', node_max_retry_times=10)  # 部分机器加载较慢 延长出战的识别时间
+    @node_from(from_name=Lng.OP_K_79B6CC397E)
+    @node_from(from_name=Lng.OP_K_AE21163420, status=RestoreCharge.STATUS_RESTORE_SUCCESS)
+    @operation_node(Lng.UI_K_38CE27D846, node_max_retry_times=10)  # See code.
     def click_next(self) -> OperationRoundResult:
-        # 防止前面电量识别错误
+        # See code.
         result = self.round_by_find_area(self.last_screenshot, '恢复电量', '标题-恢复电量')
         if result.is_success:
             return self.round_success(status=ExpertChallenge.STATUS_CHARGE_NOT_ENOUGH)
 
-        # 点击直到出战按钮出现
+        # See code.
         result = self.round_by_find_area(self.last_screenshot, '实战模拟室', '出战')
         if result.is_success:
             return self.round_success(result.status)
@@ -87,21 +88,21 @@ class ExpertChallenge(ZOperation):
         result = self.round_by_find_and_click_area(self.last_screenshot, '实战模拟室', '下一步')
         if result.is_success:
             time.sleep(0.5)
-            self.ctx.controller.mouse_move(ScreenNormalWorldEnum.UID.value.center)  # 点击后 移开鼠标 防止识别不到出战
+            self.ctx.controller.mouse_move(ScreenNormalWorldEnum.UID.value.center)  # See code.
             return self.round_wait(result.status, wait=0.5)
 
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='下一步', status=STATUS_CHARGE_NOT_ENOUGH)
-    @operation_node(name='恢复电量')
+    @node_from(from_name=Lng.UI_K_38CE27D846, status=STATUS_CHARGE_NOT_ENOUGH)
+    @operation_node(Lng.OP_K_AE21163420)
     def restore_charge(self) -> OperationRoundResult:
         if not self.config.is_restore_charge_enabled:
             return self.round_success(ExpertChallenge.STATUS_CHARGE_NOT_ENOUGH)
         op = RestoreCharge(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='下一步', status='出战')
-    @operation_node(name='选择预备编队')
+    @node_from(from_name=Lng.UI_K_38CE27D846, status=Lng.OP_K_8CBF72FF61)
+    @operation_node(Lng.OP_SELECT_PREDEFINED_TEAM)
     def choose_predefined_team(self) -> OperationRoundResult:
         if self.plan.predefined_team_idx == -1:
             return self.round_success('无需选择预备编队')
@@ -109,15 +110,15 @@ class ExpertChallenge(ZOperation):
             op = ChoosePredefinedTeam(self.ctx, [self.plan.predefined_team_idx])
             return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='选择预备编队')
-    @operation_node(name='出战')
+    @node_from(from_name=Lng.OP_SELECT_PREDEFINED_TEAM)
+    @operation_node(Lng.OP_K_8CBF72FF61)
     def deploy(self) -> OperationRoundResult:
         op = Deploy(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='出战')
-    @node_from(from_name='判断下一次', status='战斗结果-再来一次')
-    @operation_node(name='加载自动战斗指令')
+    @node_from(from_name=Lng.OP_K_8CBF72FF61)
+    @node_from(from_name=Lng.OP_K_457B2AECEC, status=Lng.STATUS_K_38FB26B404)
+    @operation_node(Lng.OP_K_F7FF5E031D)
     def init_auto_battle(self) -> OperationRoundResult:
         if self.plan.predefined_team_idx == -1:
             auto_battle = self.plan.auto_battle_config
@@ -131,20 +132,20 @@ class ExpertChallenge(ZOperation):
         )
         return self.round_success()
 
-    @node_from(from_name='加载自动战斗指令')
-    @operation_node(name='等待战斗画面加载', node_max_retry_times=60)
+    @node_from(from_name=Lng.OP_K_F7FF5E031D)
+    @operation_node(Lng.OP_K_5833503D4F, node_max_retry_times=60)
     def wait_battle_screen(self) -> OperationRoundResult:
         return self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-普通攻击', retry_wait_round=1)
 
-    @node_from(from_name='等待战斗画面加载')
-    @operation_node(name='向前移动准备战斗')
+    @node_from(from_name=Lng.OP_K_5833503D4F)
+    @operation_node(Lng.OP_K_9B813E3119)
     def move_to_battle(self) -> OperationRoundResult:
         self.ctx.controller.move_w(press=True, press_time=1, release=True)
         self.ctx.auto_battle_context.start_auto_battle()
         return self.round_success()
 
-    @node_from(from_name='向前移动准备战斗')
-    @operation_node(name='自动战斗', mute=True, timeout_seconds=600)
+    @node_from(from_name=Lng.OP_K_9B813E3119)
+    @operation_node(Lng.UI_AUTO_BATTLE, mute=True, timeout_seconds=600)
     def auto_battle(self) -> OperationRoundResult:
         if self.ctx.auto_battle_context.last_check_end_result is not None:
             self.ctx.auto_battle_context.stop_auto_battle()
@@ -156,15 +157,15 @@ class ExpertChallenge(ZOperation):
 
         return self.round_wait(wait=self.ctx.battle_assistant_config.screenshot_interval)
 
-    @node_from(from_name='自动战斗')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE)
     @node_notify(when=NotifyTiming.CURRENT_SUCCESS, detail=True)
-    @operation_node(name='战斗结束')
+    @operation_node(Lng.OP_K_9B6370E626)
     def after_battle(self) -> OperationRoundResult:
         self.config.add_plan_run_times(self.plan)
         return self.round_success()
 
-    @node_from(from_name='战斗结束')
-    @operation_node(name='判断下一次')
+    @node_from(from_name=Lng.OP_K_9B6370E626)
+    @operation_node(Lng.OP_K_457B2AECEC)
     def check_next(self) -> OperationRoundResult:
         op = ChooseNextOrFinishAfterBattle(
             self.ctx,
@@ -173,15 +174,15 @@ class ExpertChallenge(ZOperation):
         )
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='自动战斗', success=False, status=Operation.STATUS_TIMEOUT)
-    @operation_node(name='战斗超时')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, success=False, status=Operation.STATUS_TIMEOUT)
+    @operation_node(Lng.OP_K_5701A8C57B)
     def battle_timeout(self) -> OperationRoundResult:
         self.ctx.auto_battle_context.stop_auto_battle()
         op = ExitInBattle(self.ctx, '战斗-挑战结果-失败', '按钮-退出')
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='战斗超时')
-    @operation_node(name='点击挑战结果退出')
+    @node_from(from_name=Lng.OP_K_5701A8C57B)
+    @operation_node(Lng.OP_K_8E72DAD929)
     def click_result_exit(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(screen_name='战斗-挑战结果-失败', area_name='按钮-退出',
                                                    until_not_find_all=[('战斗-挑战结果-失败', '按钮-退出')],
@@ -191,8 +192,8 @@ class ExpertChallenge(ZOperation):
         else:
             return self.round_retry(status=result.status, wait=1)
 
-    @node_from(from_name='自动战斗', status='普通战斗-撤退')
-    @operation_node(name='战斗失败')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, status=Lng.STATUS_K_11F77CC205)
+    @operation_node(Lng.STATUS_K_2EE62EECCC)
     def battle_fail(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '战斗画面', '战斗结果-撤退')
         if result.is_success:

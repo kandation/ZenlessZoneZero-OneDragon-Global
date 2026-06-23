@@ -15,30 +15,30 @@ class InstallerWindowBase(AppWindowBase):
                                project_config=ctx.project_config, app_icon=app_icon,
                                parent=parent)
 
-    # 继承初始化函数
+    # See code.
     def init_window(self):
         self.resize(960, 640)
         self.setMinimumSize(960, 640)
 
-        # 初始化位置
+        # See code.
         self.move(100, 100)
 
-        # 设置配置ID
+        # ID
         self.setObjectName("PhosWindow")
         self.navigationInterface.setObjectName("NavigationInterface")
         self.stackedWidget.setObjectName("StackedWidget")
         self.titleBar.setObjectName("TitleBar")
 
-        # 布局样式调整
+        # See code.
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
         self.stackedWidget.setContentsMargins(0, 28, 0, 0)
         self.navigationInterface.setContentsMargins(0, 28, 0, 0)
 
-        # 配置样式
+        # See code.
         OdQtStyleSheet.NAVIGATION_INTERFACE.apply(self.navigationInterface)
         OdQtStyleSheet.STACKED_WIDGET.apply(self.stackedWidget)
         OdQtStyleSheet.TITLE_BAR.apply(self.titleBar)
 
-        # 设置参数
+        # See code.
         self.titleBar.setInstallerVersion(__version__)
         self.titleBar.issue_url = f"{self.ctx.project_config.github_homepage}/issues"

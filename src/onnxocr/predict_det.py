@@ -36,13 +36,13 @@ class TextDetector(PredictBase):
         postprocess_params["score_mode"] = args.det_db_score_mode
         postprocess_params["box_type"] = args.det_box_type
 
-        # 实例化预处理操作类
+        # See code.
         self.preprocess_op = create_operators(pre_process_list)
         # self.postprocess_op = build_post_process(postprocess_params)
-        # 实例化后处理操作类
+        # See code.
         self.postprocess_op = DBPostProcess(**postprocess_params)
 
-        # 初始化模型
+        # See code.
         self.det_onnx_session = self.get_onnx_session(args.det_model_dir, args.use_gpu)
         self.det_input_name = self.get_input_name(self.det_onnx_session)
         self.det_output_name = self.get_output_name(self.det_onnx_session)

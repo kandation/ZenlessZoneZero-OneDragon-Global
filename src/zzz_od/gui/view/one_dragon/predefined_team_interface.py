@@ -26,6 +26,7 @@ from zzz_od.application.game_config_checker.predefined_team_checker import (
 from zzz_od.config.team_config import PredefinedTeamInfo
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.game_data.agent import AgentEnum
+from one_dragon.i18n import Lng
 
 
 class TeamNameValidator(QValidator):
@@ -54,12 +55,12 @@ class TeamSettingCard(SettingCardBase):
         self.titleLabel.hide()
         self.contentLabel.hide()
 
-        # 两行内容布局
+        # See code.
         v_layout = QVBoxLayout()
         v_layout.setSpacing(8)
         self.hBoxLayout.addLayout(v_layout)
 
-        # 第一行：编队名称 + 战斗策略
+        # ： +
         if only_agents:
             self.name_input = None
             self.auto_battle_btn = None
@@ -75,7 +76,7 @@ class TeamSettingCard(SettingCardBase):
             row1.addWidget(self.name_input)
             row1.addSpacing(13)
 
-            auto_battle_label = CaptionLabel(gt('战斗配置'))
+            auto_battle_label = CaptionLabel(gt(Lng.UI_K_1F64FC6B93))
             row1.addWidget(auto_battle_label)
 
             self.auto_battle_btn = ComboBox()
@@ -84,7 +85,7 @@ class TeamSettingCard(SettingCardBase):
             row1.addSpacing(16)
             v_layout.addLayout(row1)
 
-        # 第二行：三个代理人
+        # ：
         row2 = QHBoxLayout()
         row2.setSpacing(10)
         self.agent_1_btn = EditableComboBox()
@@ -175,7 +176,7 @@ class PredefinedTeamInterface(SplitAppRunInterface):
             ctx=ctx,
             app_id=predefined_team_checker_const.APP_ID,
             object_name='predefined_team_interface',
-            nav_text_cn='预备编队',
+            nav_text_cn=Lng.UI_PREDEFINED_TEAM,
             parent=parent,
             left_stretch=0,
         )
@@ -184,7 +185,7 @@ class PredefinedTeamInterface(SplitAppRunInterface):
         top = Column()
         help_card = PushSettingCard(
             icon=FluentIcon.HELP,
-            title='预备编队识别',
+            title=gt(Lng.UI_K_06DAF1CA5B),
             text='使用说明',
         )
         help_card.clicked.connect(self._on_help_clicked)
@@ -214,9 +215,9 @@ class PredefinedTeamInterface(SplitAppRunInterface):
             '点击「开始」后将自动打开游戏内预备编队页面，\n'
             '通过截图识别各编队中的代理人并填入左侧配置。'
         )
-        w = MessageBox(gt('使用说明'), content, self.window())
+        w = MessageBox(gt(Lng.UI_K_9E1BB02B03), content, self.window())
         w.cancelButton.hide()
-        w.yesButton.setText(gt('确认'))
+        w.yesButton.setText(gt(Lng.OP_CONFIRM))
         w.exec()
 
     def on_interface_shown(self) -> None:

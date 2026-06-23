@@ -83,10 +83,10 @@ def import_module_from_file(
     if not reload and module_name in sys.modules:
         return sys.modules[module_name]
 
-    # 确保所有中间包已加载
+    # See code.
     _ensure_parent_packages(module_name, module_root)
 
-    # 加载目标模块
+    # See code.
     spec = importlib.util.spec_from_file_location(module_name, file_path)
     if spec is None or spec.loader is None:
         raise ImportError(f"无法创建模块 spec: {file_path}")
@@ -125,7 +125,7 @@ def _ensure_parent_packages(module_name: str, module_root: Path) -> None:
                     sys.modules.pop(pkg_name, None)
                     raise
         else:
-            # 无 __init__.py 时创建命名空间包
+            # __init__.py
             ns_pkg = ModuleType(pkg_name)
             ns_pkg.__path__ = [str(pkg_dir)]
             ns_pkg.__package__ = pkg_name

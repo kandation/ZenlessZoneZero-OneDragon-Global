@@ -12,12 +12,12 @@ from zzz_od.hollow_zero.game_data.hollow_zero_resonium import Resonium
 class HallowZeroDataService:
 
     def __init__(self):
-        # 事件
+        # See code.
         self.normal_events: List[HallowZeroEvent] = []
         self.entry_list: List[HollowZeroEntry] = []
         self.name_2_entry: dict[str, HollowZeroEntry] = {}
 
-        # 鸣徽
+        # See code.
         self.resonium_list: List[Resonium] = []
         self.resonium_cate_list: List[str] = []
         self.cate_2_resonium: dict[str, List[Resonium]] = {}
@@ -107,7 +107,7 @@ class HallowZeroDataService:
             log.info('匹配结果 无')
             return None
 
-        # 强x会同时匹配到强袭和顽强 这里用字符顺序顺序额外判断一下
+        # x
         if len(results) == 2:
             if len(cate_ocr) > 1 and cate_ocr[1] == '_':
                 if results[0].startswith(cate_ocr[0]):
@@ -158,14 +158,14 @@ class HallowZeroDataService:
             if len(name_full_str) < 2:
                 return None
 
-            # 没有分隔符的情况 大概率是第二个字识别失败
+            # See code.
             cate_str = name_full_str[:1] + '_'
             name_str = name_full_str[1:]
             result = self.match_resonium_by_ocr(cate_str, name_str)
             if result is not None:
                 return result
 
-            # 尝试看看是不是第一个字识别失败
+            # See code.
             cate_str = '_' + name_full_str[:1]
             name_str = name_full_str[1:]
 
@@ -173,10 +173,10 @@ class HallowZeroDataService:
             if result is not None:
                 return result
 
-            if len(name_full_str) == 2:  # 已经没法匹配到了
+            if len(name_full_str) == 2:  # See code.
                 return None
 
-            # 尝试看前两个字
+            # See code.
             cate_str = name_full_str[:2]
             name_str = name_full_str[2:]
 
@@ -224,7 +224,7 @@ class HallowZeroDataService:
             is_valid: bool = False
 
             for cate in self.resonium_cate_list:
-                if item_name != '':  # 不可能是分类
+                if item_name != '':  # See code.
                     break
                 if cate_name == cate:
                     resonium_list.append(i)

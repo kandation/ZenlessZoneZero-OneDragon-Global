@@ -7,6 +7,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class Telegram(PushChannel):
@@ -23,7 +24,7 @@ class Telegram(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="USER_ID",
-                title="用户 ID",
+                title=gt(Lng.UI_K_E53376FA06),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="1234567890",
@@ -75,10 +76,10 @@ class Telegram(PushChannel):
             if not ok:
                 return False, msg
 
-            # 配置代理
+            # See code.
             proxies = self.get_proxy(proxy_url)
 
-            # 设置 API 地址
+            # API
             if api_host:
                 url = f"{api_host}/bot{bot_token}/sendMessage"
                 photo_url = f"{api_host}/bot{bot_token}/sendPhoto"
@@ -88,7 +89,7 @@ class Telegram(PushChannel):
 
             try:
                 if image is not None:
-                    # 发送图片
+                    # See code.
                     image_bytes = self.image_to_bytes(image)
                     if image_bytes is None:
                         return False, "图片处理失败"
@@ -101,7 +102,7 @@ class Telegram(PushChannel):
                     }
                     response = requests.post(photo_url, files=files, proxies=proxies, timeout=30)
                 else:
-                    # 发送消息
+                    # See code.
                     headers = {"Content-Type": "application/x-www-form-urlencoded"}
                     payload = {
                         "chat_id": str(user_id),

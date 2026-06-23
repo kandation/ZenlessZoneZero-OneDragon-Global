@@ -7,6 +7,7 @@ from pathlib import Path
 
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 def download_file(download_url: str, save_file_path: str,
@@ -43,17 +44,17 @@ def download_file(download_url: str, save_file_path: str,
         if total_size > 0:
             total_size_mb = total_size / 1024.0 / 1024.0
             progress = downloaded_bytes / total_size
-            msg = f"{gt('正在下载')} {downloaded_mb:.2f}/{total_size_mb:.2f} MB ({progress * 100:.2f}%)"
+            msg = f"{gt(Lng.UI_K_E4090EB70C)} {downloaded_mb:.2f}/{total_size_mb:.2f} MB ({progress * 100:.2f}%)"
         else:
             progress = 0
-            msg = f"{gt('正在下载')} {downloaded_mb:.2f} MB"
+            msg = f"{gt(Lng.UI_K_E4090EB70C)} {downloaded_mb:.2f} MB"
 
         log.info(msg)
         if progress_callback is not None:
             progress_callback(progress, msg)
 
     try:
-        msg = f"{gt('开始下载')} {download_url}"
+        msg = f"{gt(Lng.UI_K_D7F0D336E0)} {download_url}"
         log.info(msg)
         if progress_callback is not None:
             progress_callback(0, msg)
@@ -90,7 +91,7 @@ def download_file(download_url: str, save_file_path: str,
             temp_path.replace(save_path)
             temp_path = None
 
-        msg = f"{gt('下载完成')} {save_file_path}"
+        msg = f"{gt(Lng.UI_K_FC227D289B)} {save_file_path}"
         log.info(msg)
         if progress_callback is not None:
             progress_callback(1, msg)
@@ -98,7 +99,7 @@ def download_file(download_url: str, save_file_path: str,
     except DownloadCancelledError:
         if temp_path is not None:
             temp_path.unlink(missing_ok=True)
-        msg = f"{gt('下载已取消')}"
+        msg = f"{gt(Lng.UI_K_4F9C16B32D)}"
         log.info(msg)
         if progress_callback is not None:
             progress_callback(0, msg)
@@ -106,7 +107,7 @@ def download_file(download_url: str, save_file_path: str,
     except Exception as e:
         if temp_path is not None:
             temp_path.unlink(missing_ok=True)
-        msg = f"{gt('下载失败')} {e}"
+        msg = f"{gt(Lng.UI_DOWNLOAD_FAILED)} {e}"
         if progress_callback is not None:
             progress_callback(0, msg)
         log.error(msg, exc_info=True)

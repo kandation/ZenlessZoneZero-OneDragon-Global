@@ -7,6 +7,7 @@ from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.goto.goto_menu import GotoMenu
+from one_dragon.i18n import Lng
 
 
 class CityFundApp(ZApplication):
@@ -22,21 +23,21 @@ class CityFundApp(ZApplication):
             op_name=city_fund_const.APP_NAME,
         )
 
-    @operation_node(name='打开菜单', is_start_node=True)
+    @operation_node(Lng.OP_K_5BF7867E33, is_start_node=True)
     def open_menu(self) -> OperationRoundResult:
         op = GotoMenu(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='打开菜单')
-    @operation_node(name='点击丽都城募')
+    @node_from(from_name=Lng.OP_K_5BF7867E33)
+    @operation_node(Lng.OP_K_28CA5DA865)
     def click_fund(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('菜单', '底部列表')
         return self.round_by_ocr_and_click(self.last_screenshot, '丽都城募', area=area,
                                            success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击丽都城募')
-    @node_from(from_name='点击成长任务', status='按钮-确认')
-    @operation_node(name='点击成长任务')
+    @node_from(from_name=Lng.OP_K_28CA5DA865)
+    @node_from(from_name=Lng.OP_K_6D50E4EF7C, status=Lng.STATUS_K_B32213191C)
+    @operation_node(Lng.OP_K_6D50E4EF7C)
     def click_task(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '丽都城募', '开启丽都城募')
         if result.is_success:
@@ -49,23 +50,23 @@ class CityFundApp(ZApplication):
         return self.round_by_find_and_click_area(self.last_screenshot, '丽都城募', '成长任务',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击成长任务')
-    @operation_node(name='任务全部领取')
+    @node_from(from_name=Lng.OP_K_6D50E4EF7C)
+    @operation_node(Lng.OP_K_C7524D1B3A)
     def click_task_claim(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '丽都城募', '任务-全部领取',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='任务全部领取')
-    @operation_node(name='点击等级回馈')
+    @node_from(from_name=Lng.OP_K_C7524D1B3A)
+    @operation_node(Lng.OP_K_834E7351A5)
     def click_level(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '丽都城募', '等级回馈',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击等级回馈')
+    @node_from(from_name=Lng.OP_K_834E7351A5)
     @node_notify(when=NotifyTiming.CURRENT_SUCCESS)
-    @operation_node(name='等级全部领取')
+    @operation_node(Lng.OP_K_1889AB7A21)
     def click_level_claim(self) -> OperationRoundResult:
-        # 2.6版本更新，等级回馈领取，已领取过全部领取按钮是会消失的
+        # 2.6，，
         for screen_name, area_name in [
             ('丽都城募', '等级-全部领取'),
             ('丽都城募', '按钮-确认'),
@@ -74,11 +75,11 @@ class CityFundApp(ZApplication):
             if result.is_success:
                 return self.round_retry(status=result.status, wait=1)
 
-        return self.round_success()  # 两个按钮都未找到，说明已领取完毕
+        return self.round_success()  # ，
 
-    @node_from(from_name='等级全部领取')
-    @node_from(from_name='等级全部领取', success=False)
-    @operation_node(name='返回大世界')
+    @node_from(from_name=Lng.OP_K_1889AB7A21)
+    @node_from(from_name=Lng.OP_K_1889AB7A21, success=False)
+    @operation_node(Lng.OP_RETURN_TO_WORLD)
     def back_to_world(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())

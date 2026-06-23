@@ -19,6 +19,7 @@ from qfluentwidgets import (
 from one_dragon_qt.widgets.multi_selection_combo_box import MultiSelectionComboBox
 from one_dragon_qt.widgets.setting_card.multi_selection_combo_box_setting_card import MultiSelectionComboBoxSettingCard
 from one_dragon.base.config.config_item import ConfigItem
+from one_dragon.i18n import Lng
 
 
 class ModeEnum(Enum):
@@ -47,7 +48,7 @@ class MultiSelectionComboBoxDemo(FluentWindow):
         self.setWindowTitle("MultiSelectionComboBox - Fluent Design 风格演示")
         self.resize(600, 500)
 
-        # 创建子界面
+        # See code.
         self.demo_interface = QWidget()
         self.demo_interface.setObjectName("demoInterface")
         self.addSubInterface(
@@ -56,31 +57,31 @@ class MultiSelectionComboBoxDemo(FluentWindow):
             "组件演示"
         )
 
-        # 创建布局
+        # See code.
         layout = QVBoxLayout(self.demo_interface)
         layout.setSpacing(20)
         layout.setContentsMargins(30, 30, 30, 30)
 
-        # 创建主题切换按钮
+        # See code.
         self.theme_btn = PushButton("🌙 切换到暗色主题")
         self.theme_btn.clicked.connect(self._toggle_theme)
         layout.addWidget(self.theme_btn)
 
-        # 创建组件演示区域
+        # See code.
         self._create_demo_section(layout)
 
         layout.addStretch()
 
-        # 根据当前主题更新按钮文本
+        # See code.
         self._update_theme_btn()
 
     def _create_demo_section(self, layout: QVBoxLayout) -> None:
         """创建组件演示区域"""
-        # 标题
+        # See code.
         title_label = SubtitleLabel("MultiSelectionComboBox 组件演示")
         layout.addWidget(title_label)
 
-        # 说明
+        # See code.
         info_label = BodyLabel(
             "下方展示了两种使用方式：\n"
             "1. 基础组件：MultiSelectionComboBox\n"
@@ -92,34 +93,34 @@ class MultiSelectionComboBoxDemo(FluentWindow):
         info_label.setWordWrap(True)
         layout.addWidget(info_label)
 
-        # 1. 基础组件（固定宽度）
+        # 1. （）
         basic_title = StrongBodyLabel("1. 基础组件（固定宽度 400px）")
         layout.addWidget(basic_title)
 
         self.combo_box = MultiSelectionComboBox(
-            fixed_width=400  # 固定宽度
+            fixed_width=400  # See code.
         )
         self.combo_box.set_placeholder_text("选择模式...")
 
-        # 从枚举获取所有 ConfigItem
+        # ConfigItem
         items = [mode.value for mode in ModeEnum]
         self.combo_box.add_items(items)
         self.combo_box.selection_changed.connect(self._on_selection_changed)
 
         layout.addWidget(self.combo_box)
 
-        # 显示当前选中的值
+        # See code.
         self.result_label = CaptionLabel("当前选中: 无")
         layout.addWidget(self.result_label)
 
-        # 2. SettingCard（使用 min/max_width，在 setting card 可用宽度内自适应）
+        # 2. SettingCard（ min/max_width， setting card ）
         card_title = StrongBodyLabel("2. 设置卡片 (SettingCard, min=200px, max=自动计算)")
         layout.addWidget(card_title)
 
         self.setting_card = MultiSelectionComboBoxSettingCard(
             icon=FluentIcon.GAME,
-            title="模式选择",
-            content="选择运行模式",
+            title=gt(Lng.UI_K_A0FAA7A934),
+            content=gt(Lng.UI_K_9817E6772A),
             options_enum=ModeEnum
         )
         self.setting_card.value_changed.connect(lambda v: print(f"SettingCard 选中: {v}"))

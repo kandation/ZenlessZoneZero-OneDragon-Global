@@ -13,9 +13,9 @@ class AdapterInitMixin:
     _adapter_load_generation: int
 
     def __init__(self, *args, **kwargs) -> None:
-        # Qt 的 C++ 基类经常使用非协作式初始化，这里不调用 super().__init__，
-        # 以避免 "object.__init__() takes exactly one argument" 的错误。
-        # 仍保留 *args/**kwargs 形参，确保与各调用端签名兼容。
+        # Qt  C++ ， super().__init__，
+        # "object.__init__() takes exactly one argument" 。
+        # *args/**kwargs ，。
         self.adapter = None
         self._adapter_load_generation = 0
 

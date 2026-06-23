@@ -2,7 +2,7 @@ from PySide6.QtGui import QPixmap, QImage
 from PySide6.QtCore import Qt, QSize
 from typing import TypeVar
 
-# 定义泛型类型，支持 QPixmap 和 QImage
+# ， QPixmap  QImage
 ImageType = TypeVar('ImageType', QPixmap, QImage)
 
 
@@ -24,17 +24,17 @@ def _scale_image_object_for_high_dpi(
     if image_obj.isNull():
         return type(image_obj)()
 
-    # 计算目标的物理像素尺寸
+    # See code.
     physical_size = target_size * pixel_ratio
 
-    # 直接使用 scaled 进行高质量缩放
+    # scaled
     scaled_obj = image_obj.scaled(
         physical_size,
         aspect_ratio_mode,
         Qt.TransformationMode.SmoothTransformation
     )
 
-    # 设置正确的设备像素比
+    # See code.
     scaled_obj.setDevicePixelRatio(pixel_ratio)
 
     return scaled_obj

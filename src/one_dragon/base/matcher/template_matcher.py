@@ -108,18 +108,18 @@ class TemplateMatcher:
             log.error(f'未加载模板 {template_id}')
             return MatchResultList()
 
-        # 对原图和模板都进行二值化处理
+        # See code.
         source_binary = cv2_utils.to_binary(source, threshold=binary_threshold)
         template_binary = cv2_utils.to_binary(template.raw, threshold=binary_threshold)
 
-        # 处理掩码
+        # See code.
         mask_usage: MatLike | None = None
         if not ignore_template_mask and template.mask is not None:
             mask_usage = template.mask
         if mask is not None:
             mask_usage = cv2.bitwise_or(mask_usage, mask) if mask_usage is not None else mask
 
-        # 使用二值化图像进行匹配
+        # See code.
         result = cv2_utils.match_template(
             source_binary,
             template_binary,

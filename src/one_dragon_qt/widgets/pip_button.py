@@ -23,7 +23,7 @@ class PipButton(NavigationToggleButton):
             parent=parent,
         )
 
-        # 自动恢复上次的开启状态
+        # See code.
         if self.ctx.pip_config.enabled:
             self._start_pip()
             self._update_state()

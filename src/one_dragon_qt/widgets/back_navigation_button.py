@@ -24,23 +24,23 @@ class BackNavigationButton(NavigationToggleButton):
 
     def _drawBackground(self, painter: QPainter) -> None:
         if self._active:
-            # 基础强调色背景
+            # See code.
             painter.setBrush(themeColor())
             painter.drawRoundedRect(self.rect(), 5, 5)
-            # 悬停/按下时叠加半透明层（仿 PrimaryPushButton）
+            # /（ PrimaryPushButton）
             if self.isPressed:
                 painter.setBrush(QColor(0, 0, 0, 30))
                 painter.drawRoundedRect(self.rect(), 5, 5)
             elif self.isEnter:
                 painter.setBrush(QColor(255, 255, 255, 30))
                 painter.drawRoundedRect(self.rect(), 5, 5)
-        # 非 active 视为禁用，不绘制任何背景
+        # active ，
 
     def _drawIcon(self, painter: QPainter) -> None:
         if not self._active:
             painter.setOpacity(0.4)
 
-        # 图标居中（无文字）
+        # （）
         icon_size = 20
         x = (self.width() - icon_size) / 2
         y = (self.height() - icon_size) / 2
@@ -48,7 +48,7 @@ class BackNavigationButton(NavigationToggleButton):
 
         icon = self._icon
         if self._active:
-            # active: 白色图标 on 强调色背景
+            # active:  on
             if isinstance(icon, FluentIconBase):
                 icon.render(painter, rect, fill='white')
             else:

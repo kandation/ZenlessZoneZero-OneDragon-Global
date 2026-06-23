@@ -34,6 +34,7 @@ from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.choose_predefined_team import ChoosePredefinedTeam
 from zzz_od.operation.compendium.tp_by_compendium import TransportByCompendium
 from zzz_od.operation.deploy import Deploy
+from one_dragon.i18n import Lng
 
 
 class LostVoidApp(ZApplication):
@@ -60,37 +61,37 @@ class LostVoidApp(ZApplication):
             app_id=lost_void_const.APP_ID,
         )
 
-        self.next_region_type = next_region_type  # 下一个区域的类型
-        self.priority_agent_list: list[Agent] = []  # 优先选择的代理人列表
+        self.next_region_type = next_region_type  # See code.
+        self.priority_agent_list: list[Agent] = []  # See code.
 
-        self.use_priority_agent: bool = False  # 本次挑战是否使用了UP代理人
+        self.use_priority_agent: bool = False  # UP
         self._entry_nav_click_cooldown_sec: float = 1.0
         self._entry_nav_last_click_at: float = 0.0
 
         # debug
         self.lost_void_debug = lost_void_debug
 
-    @operation_node(name='初始化加载', is_start_node=True)
+    @operation_node(Lng.OP_K_4812C920C7, is_start_node=True)
     def init_for_lost_void(self) -> OperationRoundResult:
         self._reset_entry_nav_click_cooldown()
-        # 检查分配给今天的任务是否完成
+        # See code.
         if self.run_record.is_finished_by_day:
             return self.round_success(LostVoidApp.STATUS_ENOUGH_TIMES)
 
         try:
-            # 这里会加载迷失之洞的数据 识别模型 和自动战斗配置
+            # See code.
             self.ctx.lost_void.init_before_run()
         except Exception:
             return self.round_fail('初始化失败')
         return self.round_success(LostVoidApp.STATUS_AGAIN)
 
-    @node_from(from_name='初始化加载', status=STATUS_AGAIN)
-    @operation_node(name='识别初始画面')
+    @node_from(from_name=Lng.OP_K_4812C920C7, status=STATUS_AGAIN)
+    @operation_node(Lng.OP_K_9AC16F1573)
     def check_initial_screen(self) -> OperationRoundResult:
         if self.lost_void_debug:
             return self.round_success('迷失之地-大世界')
         result = self.round_by_find_and_click_area(self.last_screenshot, '迷失之地-大世界', '按钮-挑战-确认')
-        # 特殊兼容：在挑战区域开始，接力运行
+        # ：，
         if result.is_success:
             self.next_region_type = LostVoidRegionType.CHANLLENGE_TIME_TRAIL
             return self.round_wait(result.status, wait=1)
@@ -103,21 +104,21 @@ class LostVoidApp(ZApplication):
         if can_go or screen_name == f'迷失之地-{mission_name}':
             return self.round_success('可前往副本画面')
 
-        # 特殊兼容：在入口区域开始，接力运行
+        # ：，
         if screen_name == '迷失之地-入口':
             return self.round_success('迷失之地-入口')
 
-        # 未识别到画面；走快捷手册传送流程
+        # ；
         can_go = self.check_current_can_go('快捷手册-作战')
         if can_go:
             return self.round_success('可前往快捷手册')
 
         return self.round_success('未识别初始画面', wait=1)
 
-    @node_from(from_name='识别初始画面', status='可前往快捷手册')
-    @node_from(from_name='识别初始画面', status=Operation.STATUS_SCREEN_UNKNOWN)
-    @node_from(from_name='识别初始画面', status='未识别初始画面')
-    @operation_node(name='前往迷失之地-入口')
+    @node_from(from_name=Lng.OP_K_9AC16F1573, status=Lng.STATUS_K_EF7C18CE86)
+    @node_from(from_name=Lng.OP_K_9AC16F1573, status=Operation.STATUS_SCREEN_UNKNOWN)
+    @node_from(from_name=Lng.OP_K_9AC16F1573, status=Lng.STATUS_K_AE73C7D6FB)
+    @operation_node(Lng.OP_K_4C0CC8DE69)
     def tp_to_lost_void(self) -> OperationRoundResult:
         op = TransportByCompendium(self.ctx,
                                    '作战',
@@ -125,10 +126,10 @@ class LostVoidApp(ZApplication):
                                    '迷失之地')
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='识别初始画面', status='可前往副本画面')
-    @node_from(from_name='识别初始画面', status='迷失之地-入口')
-    @node_from(from_name='前往迷失之地-入口')
-    @operation_node(name='开始前等待入口加载')
+    @node_from(from_name=Lng.OP_K_9AC16F1573, status=Lng.STATUS_K_84071C2F3F)
+    @node_from(from_name=Lng.OP_K_9AC16F1573, status=Lng.STATUS_K_393D213EC1)
+    @node_from(from_name=Lng.OP_K_4C0CC8DE69)
+    @operation_node(Lng.OP_K_8D062277EF)
     def wait_lost_void_entry(self) -> OperationRoundResult:
         """等待迷失之地入口加载。"""
         return self._wait_for_lost_void_entry()
@@ -139,22 +140,22 @@ class LostVoidApp(ZApplication):
         if result.is_success:
             return self.round_retry(result.status, wait=0.5)
 
-        # 新入口UI：战线肃清/特遣调查需要先在“矩阵探索”页点击“常规”再点目标副本
-        # 到达入口的判定只认“常规”，后续分流由入口导航节点按副本目标处理
+        # UI：/“”“”
+        # “”，
         if self.config.mission_name in ['战线肃清', '特遣调查']:
             result = self.round_by_find_area(self.last_screenshot, '迷失之地-入口', '按钮-常规')
             if result.is_success:
-                return self.round_success(status='迷失之地-入口')
+                return self.round_success(status=Lng.STATUS_K_393D213EC1)
 
         screen_name = self.check_and_update_current_screen(self.last_screenshot, screen_name_list=['迷失之地-入口'])
         if screen_name != '迷失之地-入口':
             return self.round_wait(status='等待画面加载', wait=1)
         return self.round_success(status=screen_name)
 
-    @node_from(from_name='开始前等待入口加载')
-    @node_from(from_name='通关后处理')
+    @node_from(from_name=Lng.OP_K_8D062277EF)
+    @node_from(from_name=Lng.OP_K_64FC211D03)
     @node_notify(when=NotifyTiming.CURRENT_DONE, send_image=False, detail=True)
-    @operation_node(name='识别悬赏委托完成进度')
+    @operation_node(Lng.OP_K_D0FCF332A0)
     def check_bounty_commission_before(self) -> OperationRoundResult:
         """
         识别悬赏委托完成进度
@@ -171,42 +172,42 @@ class LostVoidApp(ZApplication):
                 return self.round_success(LostVoidApp.STATUS_AGAIN_MATRIX)
             return self.round_success(LostVoidApp.STATUS_AGAIN)
 
-        TARGET_SCORE = '8000'  # 目标分数文本
+        TARGET_SCORE = '8000'  # See code.
 
-        # 裁剪悬赏委托进度区域
+        # See code.
         area = self.ctx.screen_loader.get_area('迷失之地-入口', '区域-悬赏委托-进度')
         part = cv2_utils.crop_image_only(self.last_screenshot, area.rect)
 
-        # OCR识别
+        # OCR
         ocr_result_list = self.ctx.ocr.ocr(part)
 
-        # 统计 '8000' 出现次数
+        # '8000'
         target_count = sum(ocr_text.data.count(TARGET_SCORE) for ocr_text in ocr_result_list)
 
-        # 根据次数判断完成状态
+        # See code.
         if target_count == 1:
-            # 只有一个 8000,表示 xxxx/8000 (未完成)
+            # 8000, xxxx/8000 ()
             if self.config.mission_name == '矩阵行动':
                 return self.round_success(LostVoidApp.STATUS_AGAIN_MATRIX)
             return self.round_success(LostVoidApp.STATUS_AGAIN)
         elif target_count == 2:
-            # 两个 8000,表示 8000/8000 (已完成)
+            # 8000, 8000/8000 ()
             if not self.run_record.bounty_commission_complete:
                 self.run_record.bounty_commission_complete = True
             return self.round_success(LostVoidApp.STATUS_ENOUGH_TIMES)
         else:
-            # 未识别到预期的结果(0次或3次以上),返回重试
+            # (03),
             return self.round_retry(wait=0.5)
 
-    # ========== 矩阵行动入口流程节点 ==========
+    # ==========  ==========
 
-    @node_from(from_name='识别悬赏委托完成进度', status=STATUS_AGAIN_MATRIX)
-    @operation_node(name='矩阵行动-前往入口')
+    @node_from(from_name=Lng.OP_K_D0FCF332A0, status=STATUS_AGAIN_MATRIX)
+    @operation_node(Lng.OP_K_1905CE45F3)
     def matrix_goto_entry(self) -> OperationRoundResult:
         return self.round_by_goto_screen(screen_name='迷失之地-入口')
 
-    @node_from(from_name='矩阵行动-前往入口')
-    @operation_node(name='入口OCR-点击周期', node_max_retry_times=300)
+    @node_from(from_name=Lng.OP_K_1905CE45F3)
+    @operation_node(Lng.OP_K_91CA897365, node_max_retry_times=300)
     def click_period_in_entry(self) -> OperationRoundResult:
         """在入口页点击周期标签。"""
         result = self.round_by_find_area(
@@ -232,8 +233,8 @@ class LostVoidApp(ZApplication):
             return self.round_wait('点击周期', wait=0.3)
         return self.round_retry('点击周期失败', wait=0.1)
 
-    @node_from(from_name='入口OCR-点击周期', status='已开放前往挑战')
-    @operation_node(name='矩阵行动-前往挑战')
+    @node_from(from_name=Lng.OP_K_91CA897365, status=Lng.STATUS_K_36FFEB68A0)
+    @operation_node(Lng.OP_K_B2D09EE451)
     def matrix_goto_challenge(self) -> OperationRoundResult:
         """在矩阵行动入口点击前往挑战。"""
         return self.round_by_find_and_click_area(
@@ -244,8 +245,8 @@ class LostVoidApp(ZApplication):
             retry_wait=1,
         )
 
-    @node_from(from_name='矩阵行动-前往挑战')
-    @operation_node(name='矩阵行动-点击下一步')
+    @node_from(from_name=Lng.OP_K_B2D09EE451)
+    @operation_node(Lng.OP_K_DCDC1B0407)
     def matrix_click_next_step(self) -> OperationRoundResult:
         """在矩阵行动入口点击下一步。"""
         return self.round_by_find_and_click_area(
@@ -256,8 +257,8 @@ class LostVoidApp(ZApplication):
             retry_wait=1,
         )
 
-    @node_from(from_name='矩阵行动-点击下一步')
-    @operation_node(name='矩阵行动-点击预备编队')
+    @node_from(from_name=Lng.OP_K_DCDC1B0407)
+    @operation_node(Lng.OP_K_87412C9A85)
     def matrix_click_preset_team(self) -> OperationRoundResult:
         if self.ctx.lost_void.challenge_config.manually_choose_agent:
             return self.round_success('手动选取角色')
@@ -265,10 +266,10 @@ class LostVoidApp(ZApplication):
         if area is not None:
             part = cv2_utils.crop_image_only(self.last_screenshot, area.rect)
             if cv2_utils.is_colorful(part):
-                # 按钮已变成彩色，说明加载完成
-                return self.round_success(status='预备编队已加载', wait=1)
+                # ，
+                return self.round_success(status=Lng.STATUS_K_419AB2C6DF, wait=1)
 
-        # 按钮还是灰度，需要点击
+        # ，
         result = self.round_by_find_and_click_area(
             self.last_screenshot,
             '迷失之地-矩阵行动',
@@ -278,37 +279,37 @@ class LostVoidApp(ZApplication):
         if result.is_success:
             return self.round_wait(status='预备编队加载中', wait=0.5)
 
-        return self.round_retry(status='点击预备编队失败', wait=0.5)
+        return self.round_retry(status=Lng.STATUS_K_FEC2698E69, wait=0.5)
 
-    @node_from(from_name='矩阵行动-点击预备编队')
-    @operation_node(name='矩阵行动-选择预备编队', node_max_retry_times=7)
+    @node_from(from_name=Lng.OP_K_87412C9A85)
+    @operation_node(Lng.OP_K_635F255C02, node_max_retry_times=7)
     def matrix_select_team(self) -> OperationRoundResult:
-        # 初始为较高的匹配阈值，如果超过5次匹配失败则改用0.5的阈值兜底
+        # ，50.5
         lcs_percent = 0.7 if self.node_retry_times < 5 else 0.5
 
         area = self.ctx.screen_loader.get_area('迷失之地-矩阵行动', '编队列表')
         main_team_area = self.ctx.screen_loader.get_area('迷失之地-矩阵行动', '主战编队槽')
 
-        # 获取目标编队名称
+        # See code.
         predefined_idx = self.ctx.lost_void.challenge_config.predefined_team_idx
         if predefined_idx == -1:
             predefined_idx = 0
         self.ctx.lost_void.predefined_team_idx = predefined_idx
         team_name = self.ctx.team_config.team_list[predefined_idx].name
 
-        # 查找并点击目标配队
+        # See code.
         team_match_result = self.round_by_ocr_and_click(
             screen=self.last_screenshot,
             target_cn=team_name,
             lcs_percent=lcs_percent,
-            remove_whitespace=True, # 去除空白字符提高匹配兼容性
+            remove_whitespace=True, # See code.
         )
 
         if team_match_result.is_success:
-            # 等待画面更新
+            # See code.
             time.sleep(0.5)
             self.screenshot()
-            # 在主战编队槽区域检测是否出现"主战"
+            # ""
             ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(
                 image=self.last_screenshot,
                 rect=main_team_area.rect,
@@ -324,24 +325,24 @@ class LostVoidApp(ZApplication):
         self.scroll_area(screen_name='迷失之地-矩阵行动', area_name='编队列表', direction='down')
         return self.round_retry(f'未找到{team_name}, 尝试向下滚动', wait=0.3)
 
-    @node_from(from_name='矩阵行动-点击预备编队', status='手动选取角色')
-    @operation_node(name='矩阵行动-选择代理人')
+    @node_from(from_name=Lng.OP_K_87412C9A85, status=Lng.STATUS_K_6CF0B6C2E1)
+    @operation_node(Lng.OP_K_619EDAD384)
     def matrix_select_agent(self) -> OperationRoundResult:
-        # 代理人列表
+        # See code.
         agent_list_str = self.ctx.lost_void.challenge_config.team_info
         # agent_list_str = ['anby', 'yeshunguang', 'ellen']
-        # 记录角色在第几页的哪个位置
+        # See code.
         agent_page_match_list: list[[int, Point] | None] = [None] * len(agent_list_str)
 
         agent_area = self.ctx.screen_loader.get_area('迷失之地-矩阵行动', '代理人列表')
         main_team_area = self.ctx.screen_loader.get_area('迷失之地-矩阵行动', '主战编队槽')
 
-        # 1. 取消主战代理人
+        # 1.
         ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(
             image=self.last_screenshot,
             rect=main_team_area.rect)
         if len(ocr_result_list) > 0:
-            # 需要先点一下主战编队框才能取消
+            # See code.
             self.ctx.controller.click(ocr_result_list[0].center)
             time.sleep(0.5)
         for ocr_text in ocr_result_list:
@@ -349,13 +350,13 @@ class LostVoidApp(ZApplication):
                 self.ctx.controller.click(ocr_text.center)
                 time.sleep(0.5)
 
-        # 2. 找人
+        # 2.
         found = 0
         max_swipe_times = 5
         for page in range(max_swipe_times):
-            # 从取屏幕左半边选人
+            # See code.
             agent_mr_list = match_team_agent_template(self.ctx, self.last_screenshot, agent_area.rect, agent_list_str)
-            # 匹配人
+            # See code.
             for agent_idx in range(len(agent_list_str)):
                 if agent_page_match_list[agent_idx] is not None:
                     continue
@@ -365,18 +366,18 @@ class LostVoidApp(ZApplication):
                         found += 1
                         break
             if found == len(agent_list_str):
-                # 角色定位齐了, 可以选角色了
+                # ,
                 break
-            # 后面一页继续找
+            # See code.
             self.swipe_multiple_times(agent_area, 1, 1, 'down')
             self.screenshot()
 
-        # 未找齐代理人
+        # See code.
         if found < len(agent_list_str):
             self.swipe_multiple_times(agent_area, max_swipe_times, 0.2, 'up')
             return self.round_retry('未找齐代理人')
 
-        # 3. 选人
+        # 3.
         # noinspection PyUnboundLocalVariable
         self.swipe_multiple_times(agent_area, 1 + page, 0.2, 'up')
         for agent_loc in range(len(agent_page_match_list)):
@@ -387,15 +388,15 @@ class LostVoidApp(ZApplication):
 
         return self.round_success()
 
-    # 滑动x次
+    # x
     def swipe_multiple_times(self, area, swipe_num, wait, direction) -> None:
         for _ in range(swipe_num):
             screen_utils.scroll_area(self.ctx, area, direction, 0.75, 0.25)
             time.sleep(wait)
 
-    @node_from(from_name='矩阵行动-选择预备编队')
-    @node_from(from_name='矩阵行动-选择代理人')
-    @operation_node(name='矩阵行动-点击协战代理人')
+    @node_from(from_name=Lng.OP_K_635F255C02)
+    @node_from(from_name=Lng.OP_K_619EDAD384)
+    @operation_node(Lng.OP_K_2ADE593E74)
     def matrix_click_support_agent(self) -> OperationRoundResult:
         """在矩阵行动页面点击协战代理人。"""
         return self.round_by_find_and_click_area(
@@ -406,16 +407,16 @@ class LostVoidApp(ZApplication):
             retry_wait=1,
         )
 
-    @node_from(from_name='矩阵行动-点击协战代理人')
-    @operation_node(name='矩阵行动-等待代理人列表', node_max_retry_times=300)
+    @node_from(from_name=Lng.OP_K_2ADE593E74)
+    @operation_node(Lng.OP_K_F455AAB199, node_max_retry_times=300)
     def matrix_wait_support_panel(self) -> OperationRoundResult:
         ocr_result_map = self.ctx.ocr.run_ocr(self.last_screenshot)
         if self._find_ocr_text_mr(ocr_result_map, '代理人') is not None:
             return self.round_success('已出现代理人列表')
         return self.round_retry('等待代理人列表', wait=0.1)
 
-    @node_from(from_name='矩阵行动-等待代理人列表')
-    @operation_node(name='矩阵行动-选择协战代理人')
+    @node_from(from_name=Lng.OP_K_F455AAB199)
+    @operation_node(Lng.OP_K_FB59546918)
     def matrix_select_support_agent(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('迷失之地-矩阵行动', '代理人列表')
         support_team_area = self.ctx.screen_loader.get_area('迷失之地-矩阵行动', '协战编队槽')
@@ -425,7 +426,7 @@ class LostVoidApp(ZApplication):
             rect=area.rect,
         )
 
-        # 找UP代理人, 或者第一个60 (有时候up识别会不成功, up代理人会在第一个位置所以也可以点击第一个60)
+        # UP, 60 (up, up60)
         center: Point | None = None
         for ocr_text in ocr_result_list:
             if ocr_text.data.lower() == 'up':
@@ -433,17 +434,17 @@ class LostVoidApp(ZApplication):
                 center = ocr_text.center
                 break
             elif center is None and ocr_text.data.lower() == '60':
-                # 第一个60
+                # 60
                 center = ocr_text.center
 
         if center is None:
             return self.round_retry('未找到协战代理人', wait=0.5)
         self.ctx.controller.click(center)
 
-        # 等待画面更新，重新截图OCR
+        # ，OCR
         time.sleep(0.5)
         self.screenshot()
-        # 在协战编队槽区域检测是否出现"协战"
+        # ""
         ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(
             image=self.last_screenshot,
             rect=support_team_area.rect,
@@ -452,7 +453,7 @@ class LostVoidApp(ZApplication):
         for ocr_text in ocr_result_list:
             if '协战' in ocr_text.data:
                 self.ctx.lost_void.challenge_config.clear_artifact_priority_in_battle()
-                # 检查协战代理人属性, 并添加到鸣徽选择的第一优先级中
+                # ,
                 ocr_result_list_1 = self.ctx.ocr_service.get_ocr_result_list(
                     image=self.last_screenshot,
                     rect=support_team_property.rect,
@@ -467,8 +468,8 @@ class LostVoidApp(ZApplication):
 
         return self.round_retry('未找到协战', wait=0.5)
 
-    @node_from(from_name='矩阵行动-选择协战代理人')
-    @operation_node(name='矩阵行动-开始挑战')
+    @node_from(from_name=Lng.OP_K_FB59546918)
+    @operation_node(Lng.OP_K_4925B7882B)
     def matrix_start_challenge(self) -> OperationRoundResult:
         """在矩阵行动页面点击开始挑战。"""
         return self.round_by_find_and_click_area(
@@ -479,24 +480,24 @@ class LostVoidApp(ZApplication):
             retry_wait=1,
         )
 
-    # ========== 常规副本入口流程节点 ==========
+    # ==========  ==========
 
-    @node_from(from_name='识别悬赏委托完成进度', status=STATUS_AGAIN)
-    @operation_node(name='前往副本画面', node_max_retry_times=60)
+    @node_from(from_name=Lng.OP_K_D0FCF332A0, status=STATUS_AGAIN)
+    @operation_node(Lng.OP_K_EBB18E6A28, node_max_retry_times=60)
     def goto_mission_screen(self) -> OperationRoundResult:
         mission_name = self.config.mission_name
         if mission_name in ['战线肃清', '特遣调查']:
             return self.round_success('需OCR入口导航')
         return self.round_by_goto_screen(screen_name=f'迷失之地-{mission_name}')
 
-    @node_from(from_name='前往副本画面', status='需OCR入口导航')
-    @operation_node(name='入口OCR-点击常规', node_max_retry_times=300)
+    @node_from(from_name=Lng.OP_K_EBB18E6A28, status=Lng.STATUS_K_7BF5BC06A0)
+    @operation_node(Lng.OP_K_D861606810, node_max_retry_times=300)
     def click_regular_in_matrix_explore(self) -> OperationRoundResult:
         """在入口页点击常规标签。"""
         mission_name = self.config.mission_name
         mission_area_name = f'按钮-{mission_name}'
 
-        # 条件通过：检测到下一步按钮文字（战线肃清/特遣调查）
+        # ：（/）
         result = self.round_by_find_area(
             self.last_screenshot,
             '迷失之地-入口',
@@ -520,8 +521,8 @@ class LostVoidApp(ZApplication):
             return self.round_wait('点击常规', wait=0.3)
         return self.round_retry('点击常规失败', wait=0.1)
 
-    @node_from(from_name='入口OCR-点击常规', status='已显示目标副本入口')
-    @operation_node(name='入口OCR-点击目标副本', node_max_retry_times=300)
+    @node_from(from_name=Lng.OP_K_D861606810, status=Lng.STATUS_K_3E078C8752)
+    @operation_node(Lng.OP_K_C58F1AA902, node_max_retry_times=300)
     def click_target_mission_in_matrix_explore(self) -> OperationRoundResult:
         """在入口页点击目标副本入口。"""
         mission_name = self.config.mission_name
@@ -550,9 +551,9 @@ class LostVoidApp(ZApplication):
             return self.round_wait('点击目标副本', wait=0.5)
         return self.round_retry('点击目标副本失败', wait=0.1)
 
-    @node_from(from_name='前往副本画面')
-    @node_from(from_name='入口OCR-点击目标副本', status='已进入目标副本')
-    @operation_node(name='副本画面识别')
+    @node_from(from_name=Lng.OP_K_EBB18E6A28)
+    @node_from(from_name=Lng.OP_K_C58F1AA902, status=Lng.STATUS_K_9790214422)
+    @operation_node(Lng.OP_K_3067F8036B)
     def check_for_mission(self) -> OperationRoundResult:
         """
         针对不同的副本类型 进行对应的所需识别
@@ -560,12 +561,12 @@ class LostVoidApp(ZApplication):
         """
         mission_name = self.config.mission_name
 
-        # 如果是特遣调查 则额外识别当期UP角色
+        # UP
         if mission_name == '特遣调查':
             area = self.ctx.screen_loader.get_area('迷失之地-特遣调查', '区域-代理人头像')
             match_agent_list: list[MatchResult] = match_team_agent_template(self.ctx, self.last_screenshot, area.rect, None)
 
-            # 从左往右排序
+            # See code.
             match_agent_list.sort(key=lambda x: x.left_top.x)
             self.priority_agent_list = [x.data for x in match_agent_list]
 
@@ -575,18 +576,18 @@ class LostVoidApp(ZApplication):
             if len(self.priority_agent_list) > 0:
                 return self.round_success()
             else:
-                return self.round_retry(status='未识别UP代理人', wait=1)
+                return self.round_retry(status=Lng.STATUS_K_504AF71F06, wait=1)
         else:
             return self.round_success()
 
-    @node_from(from_name='副本画面识别')
-    @operation_node(name='打开调查战略列表')
+    @node_from(from_name=Lng.OP_K_3067F8036B)
+    @operation_node(Lng.OP_K_F01D639843)
     def open_strategy_list(self) -> OperationRoundResult:
         return self.round_by_click_area('迷失之地-战线肃清', '按钮-调查战略',
                                         success_wait=1, retry_wait=1)
 
-    @node_from(from_name='打开调查战略列表')
-    @operation_node(name='选择调查战略')
+    @node_from(from_name=Lng.OP_K_F01D639843)
+    @operation_node(Lng.OP_K_4269B9A1C3)
     def choose_strategy(self) -> OperationRoundResult:
         current_screen_name = self.check_and_update_current_screen(
             self.last_screenshot, screen_name_list=['迷失之地-战线肃清', '迷失之地-特遣调查']
@@ -594,16 +595,16 @@ class LostVoidApp(ZApplication):
         if current_screen_name is not None:
             return self.round_success(current_screen_name)
 
-        # [DEBUG] 打印关键决策参数
+        # [DEBUG]
         config = self.ctx.lost_void.challenge_config
         log.debug(f"【决策检查】 追新模式: {config.chase_new_mode}, "
                   f"当前挑战配置: {config.module_name}, "
                   f"预设调查战略: {config.investigation_strategy}")
 
-        # 追新模式逻辑
+        # See code.
         if config.chase_new_mode:
             return self._choose_strategy_by_chase_new_mode()
-        # 原有逻辑
+        # See code.
         else:
             return self._choose_strategy_by_ocr()
 
@@ -611,7 +612,7 @@ class LostVoidApp(ZApplication):
         """
         追新模式下的选择逻辑
         """
-        # 优先寻找无等级战略
+        # See code.
         log.debug("【追新模式】 开始执行无等级圈圈流水线分析...")
         no_level_context = self.ctx.cv_service.run_pipeline('调查战略无等级圈圈', self.last_screenshot)
         if no_level_context.is_success and no_level_context.contours:
@@ -689,7 +690,7 @@ class LostVoidApp(ZApplication):
             self.screenshot()
             swipe_attempts += 1
 
-        # 回退逻辑: 选择第一个
+        # :
         frame_context = self.ctx.cv_service.run_pipeline('调查战略等级圈圈', self.last_screenshot)
         if frame_context.is_success and frame_context.contours:
             target_contour = frame_context.contours[0]
@@ -709,7 +710,7 @@ class LostVoidApp(ZApplication):
         """
         滑动调查战略列表
         """
-        # 调查战略的详情打开之后鼠标不能在详情处滑, 会滑不动
+        # ,
         start = Point(self.ctx.controller.standard_width // 2, self.ctx.controller.standard_height // 2.5)
         end = start + Point(-800, 0)
         self.ctx.controller.drag_to(start=start, end=end)
@@ -721,9 +722,9 @@ class LostVoidApp(ZApplication):
         """
         ocr_result_map = self.ctx.ocr.run_ocr(self.last_screenshot)
         ocr_word_list = list(ocr_result_map.keys())
-        idx = str_utils.find_best_match_by_difflib(gt('确定', 'game'), ocr_word_list)
+        idx = str_utils.find_best_match_by_difflib(gt(Lng.UI_OK, 'game'), ocr_word_list)
         if idx is None or idx < 0:
-            return self.round_retry(status='未识别到确定按钮', wait=1)
+            return self.round_retry(status=Lng.STATUS_K_480E835943, wait=1)
 
         target_pos = ocr_result_map[ocr_word_list[idx]].max.center
         self.ctx.controller.click(target_pos)
@@ -750,7 +751,7 @@ class LostVoidApp(ZApplication):
             start = Point(self.ctx.controller.standard_width // 2, self.ctx.controller.standard_height // 2)
             end = start + Point(800 * (-1 if is_after else 1), 0)
             self.ctx.controller.drag_to(start=start, end=end)
-            return self.round_retry(status='未识别到目标调查战略', wait=1)
+            return self.round_retry(status=Lng.STATUS_K_A18DB2845F, wait=1)
 
         target_pos = ocr_result_map[ocr_word_list[idx]].max.center
         self.ctx.controller.click(target_pos)
@@ -758,27 +759,27 @@ class LostVoidApp(ZApplication):
 
         return self._click_confirm_after_strategy_chosen()
 
-    @node_from(from_name='选择调查战略')
-    @operation_node(name='选择周期增益')
+    @node_from(from_name=Lng.OP_K_4269B9A1C3)
+    @operation_node(Lng.OP_K_673717061B)
     def choose_buff(self) -> OperationRoundResult:
         mission_name = self.config.mission_name
         if mission_name == '特遣调查':
-            return self.round_success(status='无需选择')
+            return self.round_success(status=Lng.STATUS_K_27B1504194)
         else:
             return self.round_by_click_area(
                 '迷失之地-战线肃清',
                 f'周期增益-{self.ctx.lost_void.challenge_config.period_buff_no}',
                 success_wait=1, retry_wait=1)
 
-    @node_from(from_name='选择周期增益')
-    @operation_node(name='下一步')
+    @node_from(from_name=Lng.OP_K_673717061B)
+    @operation_node(Lng.UI_K_38CE27D846)
     def click_next(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(screen_name='通用-出战', area_name='按钮-下一步',
                                                  until_find_all=[('通用-出战', '按钮-出战')],
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='下一步')
-    @operation_node(name='检查预备编队')
+    @node_from(from_name=Lng.UI_K_38CE27D846)
+    @operation_node(Lng.OP_K_2B2D841D60)
     def check_predefined_team(self) -> OperationRoundResult:
         """
         根据配置判断是否需要切换编队
@@ -787,27 +788,27 @@ class LostVoidApp(ZApplication):
         self.use_priority_agent = False
         mission_name = self.config.mission_name
         if mission_name == '特遣调查':
-            # 本周第一次挑战 且开启了优先级配队
+            # See code.
             if (self.ctx.lost_void.challenge_config.choose_team_by_priority
                     and not self.run_record.complete_task_force_with_up):
                 self.ctx.lost_void.predefined_team_idx = self.get_target_team_idx_by_priority()
                 if self.ctx.lost_void.predefined_team_idx != -1:
                     self.use_priority_agent = True
-                    return self.round_success(status='需选择预备编队')
+                    return self.round_success(status=Lng.STATUS_K_9BB994550C)
 
-        # 配置中选择特定编队
+        # See code.
         if self.ctx.lost_void.challenge_config.predefined_team_idx != -1:
             self.ctx.lost_void.predefined_team_idx = self.ctx.lost_void.challenge_config.predefined_team_idx
-            return self.round_success(status='需选择预备编队')
+            return self.round_success(status=Lng.STATUS_K_9BB994550C)
 
-        return self.round_success(status='无需选择预备编队')
+        return self.round_success(status=Lng.STATUS_K_990F828E57)
 
     def get_target_team_idx_by_priority(self) -> int:
         """
         根据当前识别的优先代理人 选择最合适的预备编队
         :return:
         """
-        best_match_team_idx: int = self.ctx.lost_void.challenge_config.predefined_team_idx  # 如果都没匹配 使用默认的预备编队
+        best_match_team_idx: int = self.ctx.lost_void.challenge_config.predefined_team_idx  # See code.
         best_match_agent_cnt: int = 0
         for idx, team in enumerate(self.ctx.team_config.team_list):
             match_agent_cnt: int = 0
@@ -821,24 +822,24 @@ class LostVoidApp(ZApplication):
 
         return best_match_team_idx
 
-    @node_from(from_name='检查预备编队', status='需选择预备编队')
-    @operation_node(name='选择预备编队')
+    @node_from(from_name=Lng.OP_K_2B2D841D60, status=Lng.STATUS_K_9BB994550C)
+    @operation_node(Lng.OP_SELECT_PREDEFINED_TEAM)
     def choose_predefined_team(self) -> OperationRoundResult:
         op = ChoosePredefinedTeam(self.ctx, target_team_idx_list=[self.ctx.lost_void.predefined_team_idx])
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='检查预备编队', status='无需选择预备编队')
-    @node_from(from_name='选择预备编队')
-    @operation_node(name='出战')
+    @node_from(from_name=Lng.OP_K_2B2D841D60, status=Lng.STATUS_K_990F828E57)
+    @node_from(from_name=Lng.OP_SELECT_PREDEFINED_TEAM)
+    @operation_node(Lng.OP_K_8CBF72FF61)
     def deploy(self) -> OperationRoundResult:
         self.next_region_type = LostVoidRegionType.ENTRY
         op = Deploy(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='识别初始画面', status='迷失之地-大世界')
-    @node_from(from_name='出战')
-    @node_from(from_name='矩阵行动-开始挑战')
-    @operation_node(name='加载自动战斗配置')
+    @node_from(from_name=Lng.OP_K_9AC16F1573, status=Lng.STATUS_K_FCE8A33B99)
+    @node_from(from_name=Lng.OP_K_8CBF72FF61)
+    @node_from(from_name=Lng.OP_K_4925B7882B)
+    @operation_node(Lng.OP_K_683F57B496)
     def load_auto_op(self) -> OperationRoundResult:
         self.ctx.auto_battle_context.init_auto_op(
             sub_dir='auto_battle',
@@ -846,9 +847,9 @@ class LostVoidApp(ZApplication):
         )
         return self.round_success()
 
-    @node_from(from_name='加载自动战斗配置')
-    @node_from(from_name='层间移动')
-    @operation_node(name='层间移动')
+    @node_from(from_name=Lng.OP_K_683F57B496)
+    @node_from(from_name=Lng.OP_K_984E3A4C67)
+    @operation_node(Lng.OP_K_984E3A4C67)
     def run_level(self) -> OperationRoundResult:
         log.info(f'推测楼层类型 {self.next_region_type.value.value}')
         op = LostVoidRunLevel(self.ctx, self.next_region_type)
@@ -864,8 +865,8 @@ class LostVoidApp(ZApplication):
 
         return self.round_by_op_result(op_result)
 
-    @node_from(from_name='层间移动', status=LostVoidRunLevel.STATUS_COMPLETE)
-    @operation_node(name='通关后处理')
+    @node_from(from_name=Lng.OP_K_984E3A4C67, status=LostVoidRunLevel.STATUS_COMPLETE)
+    @operation_node(Lng.OP_K_64FC211D03)
     def after_complete(self) -> OperationRoundResult:
         result = self._wait_for_lost_void_entry()
         if not result.is_success:
@@ -902,23 +903,23 @@ class LostVoidApp(ZApplication):
     def _record_entry_nav_click(self) -> None:
         self._entry_nav_last_click_at = time.monotonic()
 
-    @node_from(from_name='识别悬赏委托完成进度', status=STATUS_ENOUGH_TIMES)
-    @operation_node(name='打开悬赏委托')
+    @node_from(from_name=Lng.OP_K_D0FCF332A0, status=STATUS_ENOUGH_TIMES)
+    @operation_node(Lng.OP_K_6BE8C5A027)
     def open_reward_list(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(screen_name='迷失之地-入口', area_name='按钮-悬赏委托',
                                                  until_not_find_all=[('迷失之地-入口', '按钮-悬赏委托')],
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='打开悬赏委托')
+    @node_from(from_name=Lng.OP_K_6BE8C5A027)
     @node_notify(when=NotifyTiming.CURRENT_DONE)
-    @operation_node(name='全部领取', node_max_retry_times=2)
+    @operation_node(Lng.OP_K_3C44AAEC7B, node_max_retry_times=2)
     def claim_all(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(screen_name='迷失之地-入口', area_name='按钮-悬赏委托-全部领取',
                                                  success_wait=1, retry_wait=0.5)
 
-    @node_from(from_name='全部领取')
-    @node_from(from_name='全部领取', success=False)
-    @operation_node(name='完成后返回')
+    @node_from(from_name=Lng.OP_K_3C44AAEC7B)
+    @node_from(from_name=Lng.OP_K_3C44AAEC7B, success=False)
+    @operation_node(Lng.OP_K_728FF4FC2F)
     def back_at_last(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())

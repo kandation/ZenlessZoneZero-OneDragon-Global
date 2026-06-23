@@ -17,7 +17,7 @@ class PageStackWrapper(QWidget):
         layout.setSpacing(0)
         layout.setContentsMargins(0, 0, 0, 0)
 
-        # 内层页面栈：page0=子界面, page1=二级设置
+        # ：page0=, page1=
         self._page_stack = PopUpAniStackedWidget(self)
         self._page_stack.setContentsMargins(0, 0, 0, 0)
         self._page_stack.addWidget(sub_interface)

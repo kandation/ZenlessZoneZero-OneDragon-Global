@@ -32,10 +32,10 @@ class PushSettingCard(SettingCardBase):
             parent=parent
         )
 
-        # 创建按钮并添加到布局中
+        # See code.
         self.button = QPushButton(gt(text), self)
         self.hBoxLayout.addWidget(self.button, 0, Qt.AlignmentFlag.AlignRight)
         self.hBoxLayout.addSpacing(16)
 
-        # 连接按钮点击信号到自定义的 clicked 信号
+        # clicked
         self.button.clicked.connect(self.clicked.emit)

@@ -16,15 +16,16 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class WorkWeixinApp(PushChannel):
     """企业微信应用推送渠道实现类"""
 
-    # 企业微信 API 的默认基础地址
+    # API
     _BASE_API_URL = "https://qyapi.weixin.qq.com"
 
-    # 存储 Access Token 及其过期时间，用于减少重复请求
+    # Access Token ，
     _last_access_token_info: Tuple[str, float] = ("", 0.0)
     _access_token_lock = threading.Lock()
 
@@ -33,7 +34,7 @@ class WorkWeixinApp(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="CORP_ID",
-                title="企业 ID",
+                title=gt(Lng.UI_K_2EEEB3035C),
                 icon="APPLICATION",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="企业微信后台 -> 我的企业 -> 企业信息 -> 企业 ID",
@@ -41,7 +42,7 @@ class WorkWeixinApp(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="CORP_SECRET",
-                title="应用 Secret",
+                title=gt(Lng.UI_K_2C9C0D1726),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="企业微信后台 -> 应用管理 -> 自建应用 -> 你的应用 -> Secret",
@@ -49,7 +50,7 @@ class WorkWeixinApp(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="AGENT_ID",
-                title="应用 AgentId",
+                title=gt(Lng.UI_K_348ABDA7DD),
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="企业微信后台 -> 应用管理 -> 自建应用 -> 你的应用 -> AgentId",
@@ -57,7 +58,7 @@ class WorkWeixinApp(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="TO_USER",
-                title="接收者 ID",
+                title=gt(Lng.UI_K_3534EE72E2),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="成员ID，多个用 '|' 分隔。默认 @all",
@@ -86,11 +87,11 @@ class WorkWeixinApp(PushChannel):
         with self._access_token_lock:
             cached_token, expires_at = self._last_access_token_info
 
-            # 如果缓存有效且未临近过期，直接返回
+            # ，
             if cached_token and (expires_at - time.time() > 300):
                 return cached_token, ""
 
-            # 获取新的 access_token
+            # access_token
             get_token_url = f"{self._BASE_API_URL}/cgi-bin/gettoken"
             params = {
                 "corpid": corpid,
@@ -103,7 +104,7 @@ class WorkWeixinApp(PushChannel):
 
                 if data.get("errcode") == 0:
                     access_token = data["access_token"]
-                    expires_in = data["expires_in"]  # 默认 7200 秒
+                    expires_in = data["expires_in"]  # 7200
                     self._last_access_token_info = (access_token, time.time() + expires_in)
                     log.info("企业微信应用 Access Token 获取成功")
                     return access_token, ""
@@ -125,7 +126,7 @@ class WorkWeixinApp(PushChannel):
         """
         upload_url = f"{self._BASE_API_URL}/cgi-bin/media/upload?access_token={access_token}&type=image"
 
-        # 企业微信临时素材文件大小限制：图片最大2MB
+        # ：2MB
         TARGET_SIZE = 2 * 1024 * 1024
         image_bytes_io = self.image_to_bytes(image, max_bytes=TARGET_SIZE)
 
@@ -163,7 +164,7 @@ class WorkWeixinApp(PushChannel):
         """
         upload_url = f"{self._BASE_API_URL}/cgi-bin/media/uploadimg?access_token={access_token}"
 
-        # 文档中提到图片文件大小应在 5B ~ 2MB 之间
+        # 5B ~ 2MB
         TARGET_SIZE = 2 * 1024 * 1024
         image_bytes_io = self.image_to_bytes(image, max_bytes=TARGET_SIZE)
 
@@ -252,73 +253,73 @@ class WorkWeixinApp(PushChannel):
 
         proxies = self.get_proxy(proxy_url)
 
-        # 1. 获取 Access Token
+        # 1.  Access Token
         access_token, token_err = self._get_access_token(corpid, corpsecret, proxies)
         if not access_token:
             log.error(f"企业微信应用推送失败：{token_err}")
             return False, f"企业微信应用推送失败：{token_err}"
 
-        # 2. 处理图片：如果传入了图片，尝试上传获取永久URL和临时media_id
-        permanent_image_url = ""       # 用于在content中插入img标签
-        effective_thumb_media_id = ""  # 用于mpnews的封面thumb_media_id
-        img_tag_context = ""           # img标签字符串
+        # 2. ：，URLmedia_id
+        permanent_image_url = ""       # contentimg
+        effective_thumb_media_id = ""  # mpnewsthumb_media_id
+        img_tag_context = ""           # img
 
         if image is not None:
-            # 尝试上传图片获取永久URL，用于插入到content中
+            # URL，content
             temp_permanent_image_url, permanent_upload_err = self._upload_image_permanent(access_token, image, proxies)
             if temp_permanent_image_url:
                 permanent_image_url = temp_permanent_image_url
             else:
                 log.warning(f"企业微信应用图片上传获取永久URL失败，无法在消息体中插入图片。错误: {permanent_upload_err}")
 
-            # 尝试上传图片获取临时media_id，用于mpnews封面
+            # media_id，mpnews
             temp_uploaded_media_id, upload_media_err = self._upload_image_media(access_token, image, proxies)
             if temp_uploaded_media_id:
                 effective_thumb_media_id = temp_uploaded_media_id
             else:
                 log.warning(f"企业微信应用图片上传获取临时media_id失败，无法作为封面图。错误: {upload_media_err}")
 
-        # 根据是否获取到永久URL，追加content
+        # URL，content
         if permanent_image_url:
             img_tag_context = f'<br/>\n<img src="{permanent_image_url}">'
 
-        # 3. 构建消息体：根据是否有 effective_thumb_media_id 决定发送文本还是图文消息
+        # 3. ： effective_thumb_media_id
         message_payload: dict
-        if effective_thumb_media_id: # 如果有封面media_id，发送图文消息
-            # 发送图文消息 (mpnews)
-            # 注意: mpnews 的 `content` 字段支持 HTML 标记，这里使用 <br/> 替换换行符
+        if effective_thumb_media_id: # media_id，
+            # (mpnews)
+            # : mpnews  `content`  HTML ， <br/>
             message_payload = {
                 "touser": touser,
                 "msgtype": "mpnews",
-                "agentid": int(agentid), # AgentId 需要是 int 类型
+                "agentid": int(agentid), # AgentId  int
                 "mpnews": {
                     "articles": [
                         {
                             "title": title,
                             "thumb_media_id": effective_thumb_media_id,
-                            "author": "OneDragon", # 可自定义
-                            "content_source_url": "",  # 可选，可留空
-                            "content": content.replace("\n", "<br/>\n") + img_tag_context,  # 图文消息内容支持 HTML
-                            "digest": content, # 摘要，不含 HTML
+                            "author": "OneDragon", # See code.
+                            "content_source_url": "",  # ，
+                            "content": content.replace("\n", "<br/>\n") + img_tag_context,  # HTML
+                            "digest": content, # ， HTML
                         }
                     ]
                 },
-                "safe": "0", # 是否保密，1 为保密，0 为不保密
+                "safe": "0", # ，1 ，0
             }
         else:
-            # 发送文本消息
+            # See code.
             message_payload = {
                 "touser": touser,
                 "msgtype": "text",
-                "agentid": int(agentid), # AgentId 需要是 int 类型
+                "agentid": int(agentid), # AgentId  int
                 "text": {"content": f"{title}\n{content}"},
                 "safe": "0",
             }
 
-        # 4. 发送消息
+        # 4.
         send_ok, send_msg = self._send_message_api(access_token, message_payload, proxies)
 
-        # 如果图文消息发送失败，尝试回退到文本消息（仅当原意是发送图文且发送失败时）
+        # ，（）
         if not send_ok and effective_thumb_media_id:
             log.warning(f"企业微信应用图文消息发送失败：{send_msg}，尝试发送纯文本消息。")
             text_fallback_payload = {
@@ -360,7 +361,7 @@ class WorkWeixinApp(PushChannel):
             return False, "应用 Secret 不能为空"
         if not agentid.strip():
             return False, "应用 AgentId 不能为空"
-        # 验证 AgentId 是否为有效数字
+        # AgentId
         try:
             int(agentid)
         except ValueError:

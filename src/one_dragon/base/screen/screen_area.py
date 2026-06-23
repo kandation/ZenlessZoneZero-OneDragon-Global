@@ -28,11 +28,11 @@ class ScreenArea:
         self.template_id: str = template_id or ''
         self.template_sub_dir: str = template_sub_dir or ''
         self.template_match_threshold: float = template_match_threshold
-        self.pc_alt: bool = pc_alt  # PC端需要使用ALT后才能点击
-        self.id_mark: bool = id_mark  # 是否用于画面的唯一标识
-        self.goto_list: list[str] = [] if goto_list is None else goto_list  # 交互后 可能会跳转的画面名称列表
-        self.color_range: list[list[int]] | None = color_range  # 识别时候的筛选的颜色范围 文本时候有效
-        self.gamepad_key: str | None = gamepad_key  # GamepadActionEnum 动作名 如 'menu', 'compendium'
+        self.pc_alt: bool = pc_alt  # PCALT
+        self.id_mark: bool = id_mark  # See code.
+        self.goto_list: list[str] = [] if goto_list is None else goto_list  # See code.
+        self.color_range: list[list[int]] | None = color_range  # See code.
+        self.gamepad_key: str | None = gamepad_key  # GamepadActionEnum   'menu', 'compendium'
 
     @property
     def rect(self) -> Rect:

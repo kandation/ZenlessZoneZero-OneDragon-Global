@@ -12,17 +12,19 @@ class ConfigItem:
         :param label: 显示文本
         :param value: 真实值
         """
-        self.label: str = label  # 显示文本
-        self.value: Any = label if value is None else value  # 值
-        self.desc: str = desc if desc is not None else ''  # 选项解释
+        self.label: str = label  # See code.
+        self.value: Any = label if value is None else value  # See code.
+        self.desc: str = desc if desc is not None else ''  # See code.
 
     @property
     def ui_text(self) -> str:
-        """
-        显示的文本
-        :return:
-        """
+        """显示的文本"""
         return gt(self.label)
+
+    @property
+    def ui_desc(self) -> str:
+        """Translated option description for UI."""
+        return gt(self.desc) if self.desc else ''
 
 
 def get_config_item_from_enum(enum: Iterable[Enum], value: Any) -> Optional[ConfigItem]:

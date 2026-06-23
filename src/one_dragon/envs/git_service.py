@@ -24,6 +24,7 @@ from one_dragon.envs.project_config import ProjectConfig
 from one_dragon.utils import os_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 @dataclass
@@ -51,7 +52,7 @@ class GitService:
         self._repo: Repository | None = None
         self._ensure_config_search_path()
 
-    # ================== 私有辅助方法 ==================
+    # ==================  ==================
 
     @staticmethod
     def _ensure_config_search_path() -> None:
@@ -60,11 +61,11 @@ class GitService:
         这可以避免用户的全局配置（如 http.proxy、user.name、SSL 证书路径等）影响程序的 git 操作。
         同时忽略用户可能残留的无效 SSL 证书配置，让 libgit2 使用系统默认的证书验证机制，避免 SSL 证书问题。
         """
-        settings.search_path[ConfigLevel.PROGRAMDATA] = ''  # 机器范围 (C:\ProgramData\Git\config)
-        settings.search_path[ConfigLevel.SYSTEM] = ''       # 系统级 (如 C:\Program Files\Git\mingw64\etc\gitconfig)
-        settings.search_path[ConfigLevel.GLOBAL] = ''       # 用户全局 (%USERPROFILE%\.gitconfig)
-        settings.search_path[ConfigLevel.XDG] = ''          # XDG 配置 (%USERPROFILE%\.config\git\config)
-        settings.owner_validation = False                   # 禁用仓库所有权验证
+        settings.search_path[ConfigLevel.PROGRAMDATA] = ''  # (C:\ProgramData\Git\config)
+        settings.search_path[ConfigLevel.SYSTEM] = ''       # ( C:\Program Files\Git\mingw64\etc\gitconfig)
+        settings.search_path[ConfigLevel.GLOBAL] = ''       # (%USERPROFILE%\.gitconfig)
+        settings.search_path[ConfigLevel.XDG] = ''          # XDG  (%USERPROFILE%\.config\git\config)
+        settings.owner_validation = False                   # See code.
 
     def _open_repo(self, refresh: bool = False) -> Repository:
         """打开仓库（带缓存）"""
@@ -72,7 +73,7 @@ class GitService:
             self._repo = None
 
         if self._repo is None:
-            # 检查是否是有效的 git 仓库
+            # git
             git_dir = discover_repository(self.repo_dir)
             if not git_dir:
                 raise ValueError(f'目录 {self.repo_dir} 不是有效的 Git 仓库')
@@ -93,20 +94,20 @@ class GitService:
         repo = self._open_repo()
         remote_name = self.env_config.git_remote
 
-        # 检查远程是否已存在
+        # See code.
         if remote_name in repo.remotes.names():
             remote = repo.remotes[remote_name]
 
-            # URL相同，直接返回
+            # URL，
             if remote.url == remote_url:
                 return remote
 
-            # URL不同，需要更新
+            # URL，
             log.info(f'更新远程仓库地址: {remote.url} -> {remote_url}')
             repo.remotes.set_url(remote_name, remote_url)
             return repo.remotes[remote_name]
 
-        # 远程不存在，创建新的
+        # ，
         log.info(f'创建远程仓库: {remote_name} -> {remote_url}')
         repo.remotes.create(remote_name, remote_url)
         return repo.remotes[remote_name]
@@ -150,7 +151,7 @@ class GitService:
         Returns:
             是否成功
         """
-        log.info(gt('获取远程代码'))
+        log.info(gt(Lng.UI_K_CD33F8B38F))
 
         try:
             repo = self._open_repo()
@@ -159,27 +160,27 @@ class GitService:
             refspecs = [f'+refs/heads/{branch_name}:refs/remotes/{remote.name}/{branch_name}']
             proxy = self._get_proxy_address()
 
-            # 检查本地是否存在该分支且有提交历史
-            depth = 1  # 默认深度为1
+            # See code.
+            depth = 1  # 1
             local_ref = f'refs/heads/{branch_name}'
             if local_ref in repo.references:
-                # 分支存在，检查是否有提交历史
+                # ，
                 branch_target = repo.references[local_ref].target
                 if branch_target is not None:
-                    # 有提交历史，使用增量拉取
+                    # ，
                     depth = 0
 
             try:
                 remote.fetch(refspecs=refspecs, proxy=proxy, depth=depth)
             except KeyError as e:
-                # 如果是因为找不到对象导致的错误，使用 depth=1 重试
+                # ， depth=1
                 if 'object not found' in str(e) and depth == 0:
                     log.warning(f'增量拉取失败({e})，使用 depth=1 重试')
                     remote.fetch(refspecs=refspecs, proxy=proxy, depth=1)
                 else:
                     raise
 
-            log.info(gt('获取远程代码成功'))
+            log.info(gt(Lng.UI_K_21C89D70EE))
             return True
         except Exception:
             log.error('获取远程代码失败', exc_info=True)
@@ -201,7 +202,7 @@ class GitService:
         """
         try:
             repo = self._open_repo()
-            # 如果是字符串，需要先解析为OID对象
+            # ，OID
             if isinstance(target_id, str):
                 obj = repo.revparse_single(target_id)
                 target_oid = obj.id
@@ -225,22 +226,22 @@ class GitService:
             local_oid = repo.head.target
         except Exception:
             local_oid = None
-            msg = gt('获取本地提交信息失败')
+            msg = gt(Lng.UI_K_8858F55F79)
             log.error(msg, exc_info=True)
             return local_oid, None, msg
 
-        # 检查远程分支是否存在
+        # See code.
         remote_branch_name = f'{self.env_config.git_remote}/{self.env_config.git_branch}'
         remote_ref = f'refs/remotes/{remote_branch_name}'
         if remote_ref not in repo.references:
-            msg = f'{gt("远程分支不存在")}: {remote_branch_name}'
+            msg = f'{gt(Lng.UI_K_37FC3B4F8E)}: {remote_branch_name}'
             log.error(msg)
             return local_oid, None, msg
 
         try:
             remote_oid = repo.references[remote_ref].target
         except Exception:
-            msg = gt('获取远程提交信息失败')
+            msg = gt(Lng.UI_K_C428AB1802)
             log.error(msg, exc_info=True)
             return local_oid, None, msg
 
@@ -252,16 +253,16 @@ class GitService:
         Returns:
             (是否可以继续, 错误消息)
         """
-        log.info(gt('检测当前代码是否有修改'))
+        log.info(gt(Lng.UI_K_A6BD840A81))
         try:
             repo = self._open_repo()
             is_clean = len(repo.status()) == 0
         except Exception:
             log.error('检测当前代码是否有修改失败', exc_info=True)
-            return False, gt('检测当前代码状态失败')
+            return False, gt(Lng.UI_K_82527044D4)
 
         if not is_clean and not self.env_config.force_update:
-            return False, gt('当前代码有修改 请自行处理或开启强制更新')
+            return False, gt(Lng.UI_K_C02DAB08D4)
 
         return True, ''
 
@@ -301,7 +302,7 @@ class GitService:
         except (KeyError, ValueError):
             return None
 
-    # ================== 模块清单检查 ==================
+    # ==================  ==================
 
     def _check_manifest_compatible(self, target_oid: Oid) -> tuple[bool, str]:
         """检查模块清单是否与当前运行环境兼容
@@ -319,7 +320,7 @@ class GitService:
         if not getattr(sys, 'frozen', False):
             return True, ''
 
-        # 读取本地 manifest（打包进 .runtime/ 的文件）
+        # manifest（ .runtime/ ）
         runtime_dir = Path(getattr(sys, '_MEIPASS', ''))
         local_manifest_path = runtime_dir / 'module_manifest.py'
         if not local_manifest_path.is_file():
@@ -331,12 +332,12 @@ class GitService:
             log.warning('读取本地模块清单失败，跳过检查', exc_info=True)
             return True, ''
 
-        # 从目标 commit 的 project.yml 获取清单路径
+        # commit  project.yml
         manifest_git_path = self._get_manifest_path_from_commit(target_oid)
         if not manifest_git_path:
             return True, ''
 
-        # 读取目标 commit 中的 manifest
+        # commit  manifest
         remote_manifest = self._get_file_at_commit(target_oid, manifest_git_path)
         if remote_manifest is None:
             return True, ''
@@ -344,7 +345,7 @@ class GitService:
         if local_manifest == remote_manifest:
             return True, ''
 
-        msg = gt('目标版本的运行环境与当前不兼容')
+        msg = gt(Lng.UI_K_E9BE1E5EE6)
         log.warning(f'模块清单已变更，阻止代码更新。目标: {str(target_oid)[:7]}')
         return False, msg
 
@@ -404,9 +405,9 @@ class GitService:
         local_ref = f'refs/heads/{branch_name}'
         remote_ref = f'refs/remotes/{remote_branch_name}'
 
-        # 确保本地分支存在
+        # See code.
         if local_ref not in repo.references:
-            # 尝试从远程分支创建
+            # See code.
             if remote_ref in repo.references:
                 try:
                     remote_commit = repo.get(repo.references[remote_ref].target)
@@ -419,7 +420,7 @@ class GitService:
                 log.error(f'本地和远程都不存在分支 {branch_name}')
                 return False
 
-        # 切换到分支
+        # See code.
         try:
             repo.checkout(local_ref, strategy=CheckoutStrategy.FORCE)
             repo.set_head(local_ref)
@@ -438,62 +439,60 @@ class GitService:
         Returns:
             (是否成功, 消息)
         """
-        # 获取本地和远程的提交ID
+        # ID
         local_oid, remote_oid, msg = self._get_local_and_remote_oid()
         if remote_oid is None:
             return False, msg
 
-        # HEAD 不存在，直接重置
+        # HEAD ，
         if local_oid is None:
             if force:
                 if self._reset_hard(remote_oid):
-                    msg = gt('更新本地代码成功')
+                    msg = gt(Lng.UI_K_ED4A903AD9)
                     log.debug(f'重置到远程提交成功: {str(remote_oid)[:7]}')
                     return True, msg
 
-                msg = gt('重置到远程提交失败')
+                msg = gt(Lng.UI_K_C459208240)
                 log.error(f'{msg}: {str(remote_oid)[:7]}')
                 return False, msg
 
-            msg = gt('HEAD 不存在且未开启强制更新')
+            msg = gt(Lng.UI_K_8B86E9CC16)
             log.error(msg)
             return False, msg
 
-        # 如果相同则无需更新
+        # See code.
         if local_oid == remote_oid:
             log.info(f'本地代码已是最新: {str(local_oid)[:7]}')
-            return True, gt('本地代码已是最新')
-
-        # 检查是否可以快进
+            return True, gt(Lng.UI_K_6F79D31A94)  # See code.
         can_fast_forward = False
         with contextlib.suppress(Exception):
             repo = self._open_repo()
             can_fast_forward = repo.descendant_of(remote_oid, local_oid) and len(repo.status()) == 0
 
-        # 快进更新
+        # See code.
         if can_fast_forward:
             if self._reset_hard(remote_oid):
-                msg = gt('更新本地代码成功')
+                msg = gt(Lng.UI_K_ED4A903AD9)
                 log.debug(f'快进更新成功: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
                 return True, msg
 
-            msg = gt('快进更新失败')
+            msg = gt(Lng.UI_K_8FAD07CDA8)
             log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
             return False, msg
 
-        # 强制更新
+        # See code.
         if force:
             if self._reset_hard(remote_oid):
-                msg = gt('更新本地代码成功')
+                msg = gt(Lng.UI_K_ED4A903AD9)
                 log.debug(f'强制更新成功: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
                 return True, msg
 
-            msg = gt('强制更新失败')
+            msg = gt(Lng.UI_K_850257C5FA)
             log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
             return False, msg
 
-        # 需要手动处理
-        msg = gt('本地代码有修改且无法快进更新，请手动处理后再更新')
+        # See code.
+        msg = gt(Lng.UI_K_29F279588C)
         log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
         return False, msg
 
@@ -501,83 +500,73 @@ class GitService:
         """
         初始化本地仓库并同步远程目标分支
         """
-        # 初始化仓库
+        # See code.
         if progress_callback:
-            progress_callback(1/5, gt('初始化本地 Git 仓库'))
+            progress_callback(1/5, gt(Lng.UI_K_3556718EBE))
 
         try:
             init_repository(self.repo_dir)
         except Exception:
-            msg = gt('初始化本地 Git 仓库失败')
+            msg = gt(Lng.UI_K_A4B23BEFB9)
             log.error(msg, exc_info=True)
             return False, msg
 
-        # 获取远程代码
+        # See code.
         if progress_callback:
-            progress_callback(2/5, gt('获取远程代码'))
+            progress_callback(2/5, gt(Lng.UI_K_CD33F8B38F))
 
         if not self._fetch_remote():
-            return False, gt('获取远程代码失败')
-
-        # 切换到目标分支
+            return False, gt(Lng.UI_K_E1FA469C62)  # See code.
         if progress_callback:
-            progress_callback(3/5, gt('切换到目标分支'))
+            progress_callback(3/5, gt(Lng.UI_K_6E79A577B0))
 
         if not self._checkout_branch():
-            return False, gt('切换到目标分支失败')
-
-        # 同步远程代码
+            return False, gt(Lng.UI_K_90CDD3EFDC)  # See code.
         if progress_callback:
-            progress_callback(4/5, gt('同步远程代码'))
+            progress_callback(4/5, gt(Lng.UI_K_6C00EFED06))
 
         success, message = self._sync_with_remote(force=True)
         if not success:
             return False, message
 
         if progress_callback:
-            progress_callback(5/5, gt('克隆仓库成功'))
+            progress_callback(5/5, gt(Lng.UI_K_696F703B14))
 
-        return True, gt('克隆仓库成功')
+        return True, gt(Lng.UI_K_696F703B14)
 
     def _fetch_and_checkout_latest_branch(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[bool, str]:
         """
         切换到最新的目标分支并更新代码
         """
-        log.info(gt('核对当前仓库'))
-
-        # 获取远程代码
+        log.info(gt(Lng.UI_K_0CC9FB9151))  # See code.
         if progress_callback:
-            progress_callback(1/6, gt('获取远程代码'))
+            progress_callback(1/6, gt(Lng.UI_K_CD33F8B38F))
 
         if not self._fetch_remote():
-            return False, gt('获取远程代码失败')
-
-        # 检查模块清单兼容性（仅 frozen 环境）
+            return False, gt(Lng.UI_K_E1FA469C62)  # （ frozen ）
         if progress_callback:
-            progress_callback(2/6, gt('检查运行环境兼容性'))
+            progress_callback(2/6, gt(Lng.UI_K_9EE59EFBC1))
 
         compatible, msg = self._check_remote_manifest_compatible()
         if not compatible:
             return False, msg
 
-        # 检查工作区状态
+        # See code.
         if progress_callback:
-            progress_callback(3/6, gt('检查工作区状态'))
+            progress_callback(3/6, gt(Lng.UI_K_5253B3734F))
 
         success, message = self._validate_working_directory()
         if not success:
             return False, message
 
-        # 切换到目标分支
+        # See code.
         if progress_callback:
-            progress_callback(4/6, gt('切换到目标分支'))
+            progress_callback(4/6, gt(Lng.UI_K_6E79A577B0))
 
         if not self._checkout_branch():
-            return False, gt('切换到目标分支失败')
-
-        # 同步远程分支
+            return False, gt(Lng.UI_K_90CDD3EFDC)  # See code.
         if progress_callback:
-            progress_callback(5/6, gt('同步远程分支'))
+            progress_callback(5/6, gt(Lng.UI_K_EAC29371F9))
 
         success, message = self._sync_with_remote(self.env_config.force_update)
         if not success:
@@ -588,7 +577,7 @@ class GitService:
 
         return True, message
 
-    # ================== 公共 API ==================
+    # ==================  API ==================
 
     def check_repo_exists(self) -> bool:
         """
@@ -609,7 +598,7 @@ class GitService:
         """
         获取当前分支名称
         """
-        log.info(gt('检测当前代码分支'))
+        log.info(gt(Lng.UI_K_F6F5BD3AA9))
         try:
             repo = self._open_repo()
             head = repo.head
@@ -631,28 +620,26 @@ class GitService:
         """
         当前分支是否已经最新 与远程分支一致
         """
-        log.info(gt('检测当前代码是否最新'))
+        log.info(gt(Lng.UI_K_659C3B45A8))
 
         if not self._fetch_remote():
-            return False, gt('获取远程代码失败')
-
-        # 获取本地和远程的提交ID
+            return False, gt(Lng.UI_K_E1FA469C62)  # ID
         local_oid, remote_oid, msg = self._get_local_and_remote_oid()
         if local_oid is None or remote_oid is None:
             log.error(msg)
             return False, msg
 
-        # 比较提交是否相同
+        # See code.
         if local_oid == remote_oid:
             return True, ''
 
-        return False, gt('与远程分支不一致')
+        return False, gt(Lng.UI_K_ACD8269403)
 
     def fetch_total_commit(self) -> int:
         """
         获取commit的总数。获取失败时返回0
         """
-        log.info(gt('获取commit总数'))
+        log.info(gt(Lng.UI_K_71F3BBAB98))
         walker = self._get_commit_walker()
         return sum(1 for _ in walker) if walker else 0
 
@@ -666,7 +653,7 @@ class GitService:
         Returns:
             GitLog列表
         """
-        log.info(f"{gt('获取commit')} 第{page_num + 1}页")
+        log.info(f"{gt(Lng.UI_K_3EF92382B2)} 第{page_num + 1}页")
         walker = self._get_commit_walker()
         if not walker:
             return []
@@ -712,7 +699,7 @@ class GitService:
             target_oid = obj.id
         except Exception:
             log.error(f'解析提交ID失败: {commit_id}', exc_info=True)
-            return False, gt('解析提交ID失败')
+            return False, gt(Lng.UI_K_4CEBC856A0)
 
         compatible, msg = self._check_manifest_compatible(target_oid)
         if not compatible:
@@ -720,7 +707,7 @@ class GitService:
 
         if self._reset_hard(target_oid):
             return True, ''
-        return False, gt('回滚失败')
+        return False, gt(Lng.UI_K_22D7B7389C)
 
     def get_current_version(self) -> str | None:
         """
@@ -735,7 +722,7 @@ class GitService:
         Returns:
             (最新稳定版, 最新测试版)
         """
-        # 如果不存在本地仓库，返回空
+        # ，
         if not self.check_repo_exists():
             return '', ''
 
@@ -746,20 +733,20 @@ class GitService:
             log.error('获取最新标签失败', exc_info=True)
             return '', ''
 
-        # 提取标签名称并解析为 Version 对象
+        # Version
         tags: dict[str, version.Version] = {}
         for h in heads:
             if h.name.startswith("refs/tags/"):
                 tag = h.name[len("refs/tags/"):]
-                # 验证是否为有效版本
+                # See code.
                 with contextlib.suppress(version.InvalidVersion):
                     parsed = version.parse(tag)
                     tags[tag] = parsed
 
-        # 按 Version 对象排序
+        # Version
         versions = sorted(tags.items(), key=lambda x: x[1], reverse=True)
 
-        # 找出最新的稳定版和测试版
+        # See code.
         latest_stable = ''
         latest_beta = ''
 

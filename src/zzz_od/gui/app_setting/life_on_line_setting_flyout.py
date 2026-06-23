@@ -11,6 +11,7 @@ from one_dragon_qt.widgets.setting_card.combo_box_setting_card import (
 from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 from one_dragon_qt.widgets.setting_card.spin_box_setting_card import SpinBoxSettingCard
 from zzz_od.application.life_on_line import life_on_line_const
+from one_dragon.i18n import Lng
 
 
 class LifeOnLineSettingFlyout(AppSettingFlyout):
@@ -18,13 +19,13 @@ class LifeOnLineSettingFlyout(AppSettingFlyout):
 
     def _setup_ui(self, layout: QVBoxLayout) -> None:
         self.times_opt = SpinBoxSettingCard(
-            icon='', title='每日次数',
+            icon='', title=gt(Lng.UI_K_EB8204C65D),
             minimum=0, maximum=20000,
             margins=self.card_margins,
         )
         layout.addWidget(self.times_opt)
 
-        self.done_title = SettingCardBase(icon='', title='完成次数', margins=self.card_margins)
+        self.done_title = SettingCardBase(icon='', title=gt(Lng.UI_K_667FA5F2CA), margins=self.card_margins)
         self.done_value = SettingCardBase(icon='', title='', margins=self.card_margins)
 
         done_row = QHBoxLayout()
@@ -34,7 +35,7 @@ class LifeOnLineSettingFlyout(AppSettingFlyout):
         layout.addLayout(done_row)
 
         self.team_opt = ComboBoxSettingCard(
-            icon='', title='预备编队',
+            icon='', title=gt(Lng.UI_PREDEFINED_TEAM),
             margins=self.card_margins,
         )
         layout.addWidget(self.team_opt)
@@ -53,7 +54,7 @@ class LifeOnLineSettingFlyout(AppSettingFlyout):
         self.times_opt.init_with_adapter(get_prop_adapter(config, 'daily_plan_times'))
         self.done_value.titleLabel.setText(f'当日: {run_record.daily_run_times}')
 
-        team_list = ([ConfigItem('游戏内配队', -1)] +
+        team_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                      [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])
         self.team_opt.set_options_by_list(team_list)
         self.team_opt.init_with_adapter(get_prop_adapter(config, 'predefined_team_idx'))

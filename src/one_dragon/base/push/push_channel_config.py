@@ -32,4 +32,4 @@ class PushChannelConfigField:
     required: bool = False
     options: list[str] = field(default_factory=list)
     default: str = ''
-    language: Optional[str] = None  # 代码编辑器的语言类型
+    language: Optional[str] = None  # See code.

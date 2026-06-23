@@ -4,6 +4,7 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class SuibianTempleAutoManage(ZOperation):
@@ -18,9 +19,9 @@ class SuibianTempleAutoManage(ZOperation):
             ctx: 上下文
         """
         ZOperation.__init__(self, ctx,
-                            op_name=f'{gt("随便观", "game")} {gt("自动托管", "game")}')
+                            op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_2D8662F77A, "game")}')
 
-    @operation_node(name='检查并停止托管', is_start_node=True)
+    @operation_node(Lng.OP_K_6D8C409652, is_start_node=True)
     def check_and_stop_hosting(self) -> OperationRoundResult:
         target_cn_list = [
             '停止托管',
@@ -41,15 +42,15 @@ class SuibianTempleAutoManage(ZOperation):
             if result.status == '停止托管':
                 return self.round_wait(status='点击停止', wait=1)
             elif result.status == '开始托管':
-                return self.round_success(status='开始托管')
+                return self.round_success(status=Lng.STATUS_K_C878090B10)
             elif result.status in ['领取收益', '确认', '获得奖励']:
                 return self.round_wait(status=result.status, wait=1)
             elif result.status == '托管中' or result.status == '经营方针':
                 return self.round_wait(status='点击进入托管详情', wait=1)
-        return self.round_retry(status='未识别有效按钮', wait=1)
+        return self.round_retry(status=Lng.STATUS_K_D5DC341ADC, wait=1)
 
-    @node_from(from_name='检查并停止托管', status='开始托管')
-    @operation_node(name='返回随便观')
+    @node_from(from_name=Lng.OP_K_6D8C409652, status=Lng.STATUS_K_C878090B10)
+    @operation_node(Lng.OP_K_A4C6E4E021)
     def back_to_entry(self) -> OperationRoundResult:
         current_screen_name = self.check_and_update_current_screen(self.last_screenshot, screen_name_list=['随便观-入口'])
         if current_screen_name is not None:

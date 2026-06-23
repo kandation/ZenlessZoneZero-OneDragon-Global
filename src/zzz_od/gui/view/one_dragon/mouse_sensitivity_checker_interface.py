@@ -7,6 +7,7 @@ from zzz_od.application.game_config_checker.mouse_sensitivity_checker import (
 )
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class MouseSensitivityCheckerInterface(AppRunInterface):
@@ -22,12 +23,12 @@ class MouseSensitivityCheckerInterface(AppRunInterface):
             ctx=ctx,
             app_id=mouse_sensitivity_checker_const.APP_ID,
             object_name='mouse_sensitivity_checker_interface',
-            nav_text_cn='灵敏度校准',
+            nav_text_cn=Lng.UI_K_8F5A0AEBA2,
             parent=parent,
         )
 
     def get_widget_at_top(self) -> QWidget:
         return HelpCard(
-            title='使用说明',
-            content='点击「开始」后将自动校准鼠标/手柄的转向灵敏度，用于视角转动'
+            title=gt(Lng.UI_K_9E1BB02B03),
+            content=gt(Lng.UI_K_847C632577)
         )

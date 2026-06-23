@@ -17,9 +17,9 @@ class PushChannel(ABC):
         channel_name: str,
         config_schema: list[PushChannelConfigField]
     ):
-        self.channel_id: str = channel_id  # 渠道唯一标识
-        self.channel_name: str = channel_name  # 渠道显示名称
-        self.config_schema: list[PushChannelConfigField] = config_schema  # 所需的配置字段
+        self.channel_id: str = channel_id  # See code.
+        self.channel_name: str = channel_name  # See code.
+        self.config_schema: list[PushChannelConfigField] = config_schema  # See code.
 
     @abstractmethod
     def push(
@@ -128,7 +128,7 @@ class PushChannel(ABC):
         import cv2
         best: BytesIO | None = None
 
-        # 二分搜索质量，尽量贴近 2MB
+        # ， 2MB
         lo, hi = 30, 90
         while lo <= hi:
             q = (lo + hi) // 2
@@ -143,9 +143,9 @@ class PushChannel(ABC):
             size = enc.nbytes
             if size <= max_bytes:
                 best = BytesIO(enc.tobytes())
-                lo = q + 1  # 尝试更高质量
+                lo = q + 1  # See code.
             else:
-                hi = q - 1  # 降低质量
+                hi = q - 1  # See code.
 
         return best
 

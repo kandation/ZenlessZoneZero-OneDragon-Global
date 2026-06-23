@@ -21,6 +21,7 @@ from one_dragon.envs.project_config import ProjectConfig
 from one_dragon.utils import cmd_utils, file_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class PythonService:
@@ -37,11 +38,11 @@ class PythonService:
         :return:
         """
         if self.get_uv_version() is not None:
-            msg = gt('已经安装了 UV')
+            msg = gt(Lng.UI_K_021173ADB6)
             log.info(msg)
             return True, msg
 
-        msg = gt('正在安装 UV...')
+        msg = gt(Lng.UI_K_F0FE0322D0)
         if progress_callback is not None:
             progress_callback(-1, msg)
         log.info(msg)
@@ -52,9 +53,9 @@ class PythonService:
         )
 
         if success:
-            return True, gt('安装 UV 成功')
+            return True, gt(Lng.UI_K_6556055B6A)
         else:
-            return False, gt('安装 UV 失败')
+            return False, gt(Lng.UI_K_8F5420AE77)
 
     def install_standalone_python(self, progress_callback: Callable[[float, str], None] | None) -> bool:
         """
@@ -67,7 +68,7 @@ class PythonService:
             zip_file_name, DEFAULT_ENV_PATH, DEFAULT_PYTHON_DIR_PATH, progress_callback
         )
 
-        msg = gt('Python 安装成功') if success else gt('Python 安装失败')
+        msg = gt(Lng.UI_K_C08DF2320B) if success else gt(Lng.UI_K_196A92942F)
         log.info(msg)
         if progress_callback is not None:
             progress_callback(1 if success else 0, msg)
@@ -80,7 +81,7 @@ class PythonService:
         :param progress_callback:
         :return:
         """
-        msg = gt('正在使用 UV 创建虚拟环境...')
+        msg = gt(Lng.UI_K_795DA1E3C2)
         if progress_callback is not None:
             progress_callback(-1, msg)
         log.info(msg)
@@ -91,7 +92,7 @@ class PythonService:
                                         f'--python={self.project_config.python_version}',
                                         '--no-python-downloads'])
         success = result is not None
-        msg = gt('创建虚拟环境成功') if success else gt('创建虚拟环境失败')
+        msg = gt(Lng.UI_K_F86FCD5793) if success else gt(Lng.UI_K_0D6703D9C1)
         log.info(msg)
         if progress_callback is not None:
             progress_callback(1 if success else 0, msg)
@@ -107,19 +108,19 @@ class PythonService:
         使用uv安装环境和依赖
         :return:
         """
-        msg = gt('正在使用 UV 安装依赖...')
+        msg = gt(Lng.UI_K_4A035DCE9E)
         if progress_callback is not None:
             progress_callback(-1, msg)
         log.info(msg)
 
         env_zip_path = os.path.join(DEFAULT_ENV_PATH, 'ZenlessZoneZero-OneDragon-Environment.zip')
         if os.path.exists(env_zip_path):
-            msg = gt('检测到已存在的环境压缩包，正在解压...')
+            msg = gt(Lng.UI_K_0F7E989140)
             log.info(msg)
 
             success = file_utils.unzip_file(env_zip_path, DEFAULT_WHEELS_DIR_PATH)
             if success:
-                msg = gt('解压环境包成功，正在安装运行依赖...')
+                msg = gt(Lng.UI_K_C6CC4A59D9)
                 log.info(msg)
 
         os.makedirs(DEFAULT_WHEELS_DIR_PATH, exist_ok=True)
@@ -142,7 +143,7 @@ class PythonService:
 
         result = cmd_utils.run_command(command)
         success = result is not None
-        msg = gt('运行依赖安装成功') if success else gt('运行依赖安装失败')
+        msg = gt(Lng.UI_K_2BA0A3956C) if success else gt(Lng.UI_K_81E3DEA063)
         log.info(msg)
         if progress_callback is not None:
             progress_callback(1, msg)
@@ -158,7 +159,7 @@ class PythonService:
         :param progress_callback: 进度回调
         :return:
         """
-        msg = gt('正在检查环境同步状态...')
+        msg = gt(Lng.UI_K_5BEDD4DA6F)
         if progress_callback is not None:
             progress_callback(-1, msg)
         log.info(msg)
@@ -182,7 +183,7 @@ class PythonService:
         获取当前系统环境变量中的uv路径
         :return:
         """
-        log.debug(gt('获取系统环境变量中的 UV'))
+        log.debug(gt(Lng.UI_K_EB9B1B7E79))
         message = cmd_utils.run_command(['where', 'uv'])
         if message is not None and message.endswith('.exe'):
             return message
@@ -193,7 +194,7 @@ class PythonService:
         """
         :return: 当前使用的uv版本
         """
-        log.debug(gt('检测当前 UV 版本'))
+        log.debug(gt(Lng.UI_K_D17352B2D3))
         uv_path = self.env_config.uv_path
         if uv_path == '' or not os.path.exists(uv_path):
             return None
@@ -208,7 +209,7 @@ class PythonService:
         """
         :return: 当前使用的python版本
         """
-        log.debug(gt('检测当前 Python 版本'))
+        log.debug(gt(Lng.UI_K_C02800327F))
         python_path = self.env_config.python_path
         if python_path == '' or not os.path.exists(python_path):
             return None
@@ -225,19 +226,19 @@ class PythonService:
         :param progress_callback:
         :return:
         """
-        # 清理旧环境
+        # See code.
         if progress_callback is not None:
-            progress_callback(-1, gt('正在清理旧文件'))
+            progress_callback(-1, gt(Lng.UI_K_028F36435A))
 
         self.env_config.python_path = ''
         if os.path.exists(DEFAULT_VENV_DIR_PATH):
             shutil.rmtree(DEFAULT_VENV_DIR_PATH)
 
         if not self.install_standalone_python(progress_callback):
-            return False, gt('安装 Python 失败 请尝试到「设置」更改 Python 下载源')
+            return False, gt(Lng.UI_K_15873765C3)
 
         if not self.uv_create_venv(progress_callback):
-            return False, gt('创建环境失败')
+            return False, gt(Lng.UI_K_4149C0A277)
         self.env_config.python_path = DEFAULT_VENV_PYTHON_PATH
 
         return True, ''
@@ -265,7 +266,7 @@ class PythonService:
         ping_result_list = []
         sources_to_test = list(source_enum_cls)
         if not sources_to_test:
-            msg = f"{gt('找不到')}{log_prefix}{gt('进行测速')}"
+            msg = f"{gt(Lng.UI_K_0D70CFE998)}{log_prefix}{gt(Lng.UI_K_59E26FBBDC)}"
             log.warning(msg)
             if progress_callback is not None:
                 progress_callback(-1, msg)
@@ -298,7 +299,7 @@ class PythonService:
             ping_result_list.append((source, ms))
 
         if not ping_result_list:
-            msg = f"{log_prefix}{gt('测速失败')}"
+            msg = f"{log_prefix}{gt(Lng.UI_K_A65C9C8721)}"
             log.warning(msg)
             if progress_callback is not None:
                 progress_callback(-1, msg)
@@ -309,7 +310,7 @@ class PythonService:
         best_source_obj = ping_result_list[0][0]
         best_source_ms = ping_result_list[0][1]
 
-        final_log_msg = gt(f"{gt('选择最优')}{log_prefix} {best_source_obj.label}")
+        final_log_msg = gt(f"{gt(Lng.UI_K_10648EC668)}{log_prefix} {best_source_obj.label}")
         log.info(final_log_msg)
         if progress_callback is not None:
             progress_callback(-1, final_log_msg)
@@ -324,7 +325,7 @@ class PythonService:
         """
         return self._choose_best_source_by_ping(
             PipSourceEnum,
-            gt('pip源'),
+            gt(Lng.UI_K_855B76BEA4),
             "pip_source",
             progress_callback
         )
@@ -336,7 +337,7 @@ class PythonService:
         """
         return self._choose_best_source_by_ping(
             CpythonSourceEnum,
-            gt('Python下载源'),
+            gt(Lng.UI_PYTHON_DOWNLOAD_SOURCE),
             "cpython_source",
             progress_callback
         )

@@ -27,7 +27,7 @@ class CvTemplateMatchingStep(CvStep):
     def _execute(self, context: CvPipelineContext, template_name: str = '', threshold: float = 0.8, method: str = 'TM_CCOEFF_NORMED', **kwargs):
         from one_dragon_qt.logic.image_analysis_logic import ImageAnalysisLogic
         logic = ImageAnalysisLogic()
-        # TODO: 模板加载应该支持图像
+        # TODO:
         template_image = None # logic.load_template_image(template_name) 
 
         if template_image is None:
@@ -47,7 +47,7 @@ class CvTemplateMatchingStep(CvStep):
             top_left = max_loc
             bottom_right = (top_left[0] + w, top_left[1] + h)
             
-            # 在显示图像上绘制矩形
+            # See code.
             cv2.rectangle(context.display_image, top_left, bottom_right, (0, 255, 255), 2)
             context.analysis_results.append(f"找到匹配，置信度 {max_val:.4f} at {top_left}")
         else:

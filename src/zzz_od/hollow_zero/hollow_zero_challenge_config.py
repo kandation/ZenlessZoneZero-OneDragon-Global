@@ -6,13 +6,14 @@ from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.utils import os_utils
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class HollowZeroChallengePathFinding(Enum):
 
-    DEFAULT = ConfigItem('默认', desc='默认的寻路方式')
-    ONLY_BOSS = ConfigItem('速通', desc='途经呼叫增援和业绩考察点 避免战斗')
-    CUSTOM = ConfigItem('自定义', desc='自己在下边填吧 名称可以看游戏图鉴')
+    DEFAULT = ConfigItem(Lng.UI_K_18C63459A2, desc='默认的寻路方式')
+    ONLY_BOSS = ConfigItem(Lng.UI_K_7BA23881ED, desc='途经呼叫增援和业绩考察点 避免战斗')
+    CUSTOM = ConfigItem(Lng.UI_K_F1D4FF50F3, desc='自己在下边填吧 名称可以看游戏图鉴')
 
 
 class HollowZeroChallengeConfig(YamlConfig):
@@ -57,7 +58,7 @@ class HollowZeroChallengeConfig(YamlConfig):
 
     def save(self) -> None:
         if self.old_module_name != self.module_name:
-            # 删除旧文件
+            # See code.
             os.remove(self.old_file_path)
             self.file_path = self._get_yaml_file_path()
 

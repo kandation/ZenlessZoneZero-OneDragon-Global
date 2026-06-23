@@ -43,24 +43,24 @@ class PluginInfo:
         const_module: 常量模块名
     """
 
-    # 核心信息（从 factory 获取）
+    # （ factory ）
     app_id: str
     app_name: str
     default_group: bool
 
-    # 插件来源
+    # See code.
     source: PluginSource = PluginSource.BUILTIN
 
-    # 插件元数据（从 const 获取，可选）
+    # （ const ，）
     author: str = ''
     homepage: str = ''
     version: str = ''
     description: str = ''
 
-    # 插件目录信息
+    # See code.
     plugin_dir: Path | None = None
 
-    # 工厂信息
+    # See code.
     factory_module: str = ''
     const_module: str = ''
 

@@ -33,7 +33,7 @@ def construct_map_from_yolo_result(
         else:
             pos = Rect(result.x1, result.y1, result.x2, result.y2 + height // 3)
 
-        # 判断与已有的节点是否重复
+        # See code.
         to_merge: Optional[HollowZeroMapNode] = None
         for existed in nodes:
             min_dis = min(pos.height, pos.width, existed.pos.height, existed.pos.width) // 2
@@ -42,10 +42,10 @@ def construct_map_from_yolo_result(
                 break
 
         if to_merge is not None:
-            if to_merge.entry.is_base and not entry.is_base:  # 旧的是底座 那么将新的类型赋值上去
+            if to_merge.entry.is_base and not entry.is_base:  # See code.
                 to_merge.entry = entry
-                to_merge.pos.y1 = pos.y1  # 使用具体类型的坐标
-            elif not to_merge.entry.is_base and entry.is_base:  # 旧的是格子类型 那么把底座的范围赋值上去
+                to_merge.pos.y1 = pos.y1  # See code.
+            elif not to_merge.entry.is_base and entry.is_base:  # See code.
                 to_merge.pos.x1 = pos.x1
                 to_merge.pos.x2 = pos.x2
                 to_merge.pos.y2 = pos.y2
@@ -58,10 +58,10 @@ def construct_map_from_yolo_result(
             nodes.append(node)
 
     for node in nodes:
-        if node.entry.is_base:  # 只识别到底座的 赋值为未知
+        if node.entry.is_base:  # See code.
             node.entry = unknown
 
-    if len(nodes) > 0:  # 有识别到节点才认为是有地图
+    if len(nodes) > 0:  # See code.
         return construct_map_from_nodes(ctx, nodes, detect_result.run_time)
     else:
         return None
@@ -76,10 +76,10 @@ def construct_map_from_nodes(
     for i in range(len(nodes)):
         if nodes[i].entry.entry_name == '当前':
             if current_idx is not None:
-                # 当出现多个[当前]节点时 说明上一次移动可能失败了 导致内存中有一个错误的节点
-                # 此时 只保留最新识别到的结果
+                # []
+                # See code.
                 if nodes[current_idx].check_time < nodes[i].check_time:
-                    # 将错误的[当前]节点 设置为未知 且0置信度 等待后续被识别结果覆盖
+                    # []  0
                     nodes[current_idx].entry = ctx.withered_domain.data_service.name_2_entry['未知']
                     nodes[current_idx].confidence = 0
                     current_idx = i
@@ -109,28 +109,28 @@ def construct_map_from_nodes(
             if not node_1.entry.can_go or not node_2.entry.can_go:
                 continue
 
-            if _at_left(node_1, node_2):  # 1在2左边
+            if _at_left(node_1, node_2):  # 12
                 if node_2.entry.entry_name in ['轨道-左']:
                     pass
                 elif node_1.entry.entry_name in ['轨道-上', '轨道-下', '轨道-左']:
                     pass
                 else:
                     _add_directed_edge(edges, i, j)
-            elif _at_right(node_1, node_2):  # 1在2右边
+            elif _at_right(node_1, node_2):  # 12
                 if node_2.entry.entry_name in ['轨道-右']:
                     pass
                 elif node_1.entry.entry_name in ['轨道-上', '轨道-下', '轨道-右']:
                     pass
                 else:
                     _add_directed_edge(edges, i, j)
-            elif _above(node_1, node_2):  # 1在2上边
+            elif _above(node_1, node_2):  # 12
                 if node_2.entry.entry_name in ['轨道-上']:
                     pass
                 elif node_1.entry.entry_name in ['轨道-左', '轨道-右', '轨道-上']:
                     pass
                 else:
                     _add_directed_edge(edges, i, j)
-            elif _under(node_1, node_2):  # 1在2下边
+            elif _under(node_1, node_2):  # 12
                 if node_2.entry.entry_name in ['轨道-下']:
                     pass
                 elif node_1.entry.entry_name in ['轨道-左', '轨道-右', '轨道-下']:
@@ -235,9 +235,9 @@ def is_same_map(map_1: HollowZeroMap, map_2: HollowZeroMap) -> bool:
                 same_node_cnt += 1
                 break
 
-    # 极端情况下 是在3个格子的情况下移动 剩下2个格子
-    # 如果移动后有在内存将格子更新为当前 则本次识别的2个格子的应该跟之前的一样 因此至少有50%格子一致
-    # 必须要两个地图都有50%格子在另一张地图上 因为进入盲盒区域后 可能区域里只有少量格子 但跟外层的地图刚好重合
+    # 3 2
+    # 2 50%
+    # 50%
     return same_node_cnt >= node_cnt_1 * 0.5 and same_node_cnt >= node_cnt_2 * 0.5
 
 
@@ -248,7 +248,7 @@ def merge_map(ctx: ZContext, map_list: List[HollowZeroMap]):
     nodes: List[HollowZeroMapNode] = []
     max_check_time: Optional[float] = None
 
-    # 每个地图的节点取出来后去重合并
+    # See code.
     for m in map_list:
         for node in m.nodes:
             to_merge: Optional[HollowZeroMapNode] = None
@@ -258,20 +258,20 @@ def merge_map(ctx: ZContext, map_list: List[HollowZeroMap]):
                     break
 
             if to_merge is not None:
-                if to_merge.entry.is_base:  # 旧的是底座 那么将新的类型赋值上去
+                if to_merge.entry.is_base:  # See code.
                     to_merge.entry = node.entry
-                elif node.entry.is_base:  # 旧的是格子类型 新的是底座 将底座范围赋值上去
+                elif node.entry.is_base:  # See code.
                     to_merge.pos = node.pos
-                elif to_merge.entry.entry_name == '未知' and node.entry.entry_name != '未知':  # 新旧都是格子类型 旧的是未知 将新的类型赋值上去
+                elif to_merge.entry.entry_name == '未知' and node.entry.entry_name != '未知':  # See code.
                     to_merge.entry = node.entry
-                elif to_merge.entry.entry_name != '未知' and node.entry.entry_name == '未知':  # 新旧都是格子类型 新的是未知 保持不变
+                elif to_merge.entry.entry_name != '未知' and node.entry.entry_name == '未知':  # See code.
                     pass
                 elif to_merge.confidence > 0.95 and node.confidence > 0.95:
-                    if to_merge.check_time < node.check_time:  # 两者置信度都很高 保留时间最新的结果
+                    if to_merge.check_time < node.check_time:  # See code.
                         to_merge.entry = node.entry
-                elif to_merge.confidence < node.confidence:  # 新旧都是格子类型 旧的识别置信度低 将新的类型赋值上去
+                elif to_merge.confidence < node.confidence:  # See code.
                     to_merge.entry = node.entry
-                elif to_merge.check_time < node.check_time:  # 新旧都是格子类型 新的识别时间更晚 将新的类型赋值上去
+                elif to_merge.check_time < node.check_time:  # See code.
                     to_merge.entry = node.entry
             else:
                 nodes.append(node)

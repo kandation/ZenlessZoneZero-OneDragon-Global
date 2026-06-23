@@ -5,6 +5,7 @@ from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.utils import os_utils
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class LostVoidRegionType(Enum):
@@ -12,20 +13,20 @@ class LostVoidRegionType(Enum):
     注意需要和识别模型的结果名称一致
     """
 
-    ENTRY = ConfigItem('入口')
-    COMBAT_RESONIUM = ConfigItem('战斗-鸣徽')
-    COMBAT_GEAR = ConfigItem('战斗-武备')
-    COMBAT_COIN = ConfigItem('战斗-硬币')
-    CHANLLENGE_FLAWLESS = ConfigItem('挑战-无伤')
-    CHANLLENGE_TIME_TRAIL = ConfigItem('挑战-限时')
-    CHANLLENGE_ENEMY_TRAIL = ConfigItem('挑战-收割')
-    ENCOUNTER = ConfigItem('偶遇事件')
-    PRICE_DIFFERENCE = ConfigItem('代价之间')
-    REST = ConfigItem('休憩调息')
-    BANGBOO_STORE = ConfigItem('邦布商店')
-    FRIENDLY_TALK = ConfigItem('挚交会谈')
-    ELITE = ConfigItem('战斗-道中危机')
-    BOSS = ConfigItem('战斗-终结之役')
+    ENTRY = ConfigItem(Lng.UI_K_5639F70CA4)
+    COMBAT_RESONIUM = ConfigItem(Lng.UI_K_904C7B0FF0)
+    COMBAT_GEAR = ConfigItem(Lng.UI_K_7A5E0B28C5)
+    COMBAT_COIN = ConfigItem(Lng.UI_K_3054E95C50)
+    CHANLLENGE_FLAWLESS = ConfigItem(Lng.UI_K_DECCBCBF92)
+    CHANLLENGE_TIME_TRAIL = ConfigItem(Lng.UI_K_75A3D17074)
+    CHANLLENGE_ENEMY_TRAIL = ConfigItem(Lng.UI_K_871E02150F)
+    ENCOUNTER = ConfigItem(Lng.UI_K_1BD4664EC0)
+    PRICE_DIFFERENCE = ConfigItem(Lng.UI_K_3198A367CF)
+    REST = ConfigItem(Lng.UI_K_8B41B2D5C5)
+    BANGBOO_STORE = ConfigItem(Lng.UI_K_F1D385E254)
+    FRIENDLY_TALK = ConfigItem(Lng.UI_K_4EDE095C67)
+    ELITE = ConfigItem(Lng.UI_K_1197CA61EB)
+    BOSS = ConfigItem(Lng.UI_K_F2CBFAFA62)
 
     @classmethod
     def from_value(cls, value: str):
@@ -37,18 +38,18 @@ class LostVoidRegionType(Enum):
 
 
 class LostVoidPeriodBuffNo(Enum):
-    NO_1 = ConfigItem('第一个')
-    NO_2 = ConfigItem('第二个')
-    NO_3 = ConfigItem('第三个')
+    NO_1 = ConfigItem(Lng.UI_K_0B49520022)
+    NO_2 = ConfigItem(Lng.UI_K_872937322F)
+    NO_3 = ConfigItem(Lng.UI_K_085FE41CC1)
 
 
 class LostVoidBuyOnlyPriority(Enum):
-    NONE = ConfigItem('刷新0次', value=0)
-    NO_1 = ConfigItem('刷新1次(50硬币)', value=1)
-    NO_2 = ConfigItem('刷新2次(100硬币)', value=2)
-    NO_3 = ConfigItem('刷新3次(200硬币)', value=3)
-    NO_4 = ConfigItem('刷新4次(300硬币)', value=4)
-    ALWAYS = ConfigItem('一直刷新', value=999)
+    NONE = ConfigItem(Lng.UI_K_6FE470DFA2, value=0)
+    NO_1 = ConfigItem(Lng.UI_K_4E01DFD412, value=1)
+    NO_2 = ConfigItem(Lng.UI_K_A86047D96C, value=2)
+    NO_3 = ConfigItem(Lng.UI_K_118BB95C00, value=3)
+    NO_4 = ConfigItem(Lng.UI_K_465D205DE8, value=4)
+    ALWAYS = ConfigItem(Lng.UI_K_5A4DD78E05, value=999)
 
 
 class LostVoidChallengeConfig(YamlConfig):
@@ -64,7 +65,7 @@ class LostVoidChallengeConfig(YamlConfig):
         self.old_module_name: str = self.module_name
         self.old_file_path: str = self.file_path
 
-        # 实战中整合协战代理人武备后的第一优先级
+        # See code.
         self._artifact_priority_in_battle: list[str] | None = None
 
     def copy_new(self) -> None:
@@ -96,7 +97,7 @@ class LostVoidChallengeConfig(YamlConfig):
 
     def save(self) -> None:
         if self.old_module_name != self.module_name:
-            # 删除旧文件
+            # See code.
             os.remove(self.old_file_path)
             self.file_path = self._get_yaml_file_path()
 
@@ -106,7 +107,7 @@ class LostVoidChallengeConfig(YamlConfig):
 
     @property
     def predefined_team_idx(self) -> int:
-        # 预备配队下标 -1为使用当前配队
+        # -1
         return self.get('predefined_team_idx', -1)
 
     @predefined_team_idx.setter
@@ -181,7 +182,7 @@ class LostVoidChallengeConfig(YamlConfig):
     def artifact_priority_str(self) -> str:
         return '\n'.join(self.artifact_priority)
 
-    # 实战中整合协战代理人武备后的第一优先级, 程序运行时自动添加
+    # ,
     @property
     def artifact_priority_in_battle(self) -> list[str] | None:
         if self._artifact_priority_in_battle is None:

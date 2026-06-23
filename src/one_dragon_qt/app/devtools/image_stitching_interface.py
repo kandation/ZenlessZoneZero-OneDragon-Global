@@ -10,6 +10,7 @@ from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.image_viewer_widget import ImageViewerWidget
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import MultiPushSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class ImageStitchingInterface(VerticalScrollInterface):
@@ -22,25 +23,25 @@ class ImageStitchingInterface(VerticalScrollInterface):
             self,
             content_widget=None,
             object_name='image_stitching_interface',
-            nav_text_cn='图片拼接',
+            nav_text_cn=Lng.UI_K_20C9AB3C3E,
             parent=parent,
         )
         
-        # 图像数据
-        self.base_image: np.ndarray | None = None  # 底图
-        self.second_image: np.ndarray | None = None  # 第二张图
-        self.merged_image: np.ndarray | None = None  # 合并后的图像
+        # See code.
+        self.base_image: np.ndarray | None = None  # See code.
+        self.second_image: np.ndarray | None = None  # See code.
+        self.merged_image: np.ndarray | None = None  # See code.
         
-        # 拼接参数
-        self.stitch_direction: str = 'left'  # 拼接方向: left, right, top, bottom
-        self.second_image_x: int = 0  # 第二张图的绝对X坐标
-        self.second_image_y: int = 0  # 第二张图的绝对Y坐标
-        self.overlap_width_ratio: float = 0.9  # 宽度重叠比例
-        self.overlap_height_ratio: float = 0.9  # 高度重叠比例
+        # See code.
+        self.stitch_direction: str = 'left'  # : left, right, top, bottom
+        self.second_image_x: int = 0  # X
+        self.second_image_y: int = 0  # Y
+        self.overlap_width_ratio: float = 0.9  # See code.
+        self.overlap_height_ratio: float = 0.9  # See code.
 
-        # 显示状态保持
-        self.saved_scale_percent: int = 100  # 保存的缩放百分比
-        self.should_preserve_scale: bool = False  # 是否应该保持缩放
+        # See code.
+        self.saved_scale_percent: int = 100  # See code.
+        self.should_preserve_scale: bool = False  # See code.
 
     def get_content_widget(self) -> QWidget:
         """获取主要内容组件。
@@ -50,7 +51,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
         Returns:
             QWidget: 配置好的主要内容组件
         """
-        # 主容器，水平布局
+        # ，
         main_widget = QWidget()
         main_layout = QHBoxLayout(main_widget)
         main_layout.setContentsMargins(0, 0, 0, 0)
@@ -74,7 +75,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
         control_layout.setContentsMargins(0, 0, 0, 0)
         control_layout.setSpacing(12)
 
-        # 图像加载
+        # See code.
         self.load_base_btn = PushButton(text='加载底图')
         self.load_base_btn.clicked.connect(self.on_load_base_clicked)
         
@@ -83,25 +84,25 @@ class ImageStitchingInterface(VerticalScrollInterface):
         
         load_card = MultiPushSettingCard(
             icon=FluentIcon.FOLDER,
-            title='图像加载',
+            title=gt(Lng.UI_K_616A663A51),
             btn_list=[self.load_base_btn, self.load_second_btn]
         )
         control_layout.addWidget(load_card)
 
-        # 拼接方向
+        # See code.
         self.direction_combo = ComboBox()
         self.direction_combo.addItems(['左边', '右边', '上边', '下边'])
         self.direction_combo.currentTextChanged.connect(self.on_direction_changed)
 
         direction_card = MultiPushSettingCard(
             icon=FluentIcon.ALIGNMENT,
-            title='拼接方向',
-            content='第二张图相对于底图的位置',
+            title=gt(Lng.UI_K_F764DD0D77),
+            content=gt(Lng.UI_K_3EF6B08F81),
             btn_list=[self.direction_combo]
         )
         control_layout.addWidget(direction_card)
 
-        # 重叠比例
+        # See code.
         self.overlap_width_input = SpinBox()
         self.overlap_width_input.setRange(0, 100)
         self.overlap_width_input.setValue(90)
@@ -116,8 +117,8 @@ class ImageStitchingInterface(VerticalScrollInterface):
 
         overlap_card = MultiPushSettingCard(
             icon=FluentIcon.ZOOM,
-            title='重叠比例',
-            content='宽度和高度的重叠区域大小',
+            title=gt(Lng.UI_K_8F33FD0D6A),
+            content=gt(Lng.UI_K_B774ED1FF3),
             btn_list=[
                 BodyLabel('宽度:'), self.overlap_width_input,
                 BodyLabel('高度:'), self.overlap_height_input
@@ -125,18 +126,18 @@ class ImageStitchingInterface(VerticalScrollInterface):
         )
         control_layout.addWidget(overlap_card)
 
-        # 自动匹配
+        # See code.
         self.auto_match_btn = PushButton(text='自动匹配')
         self.auto_match_btn.clicked.connect(self.on_auto_match_clicked)
         
         match_card = MultiPushSettingCard(
             icon=FluentIcon.SEARCH,
-            title='图像匹配',
+            title=gt(Lng.UI_K_57B114BD7E),
             btn_list=[self.auto_match_btn]
         )
         control_layout.addWidget(match_card)
 
-        # 手动调整
+        # See code.
         self.offset_x_input = SpinBox()
         self.offset_x_input.setRange(-999, 999)
         self.offset_x_input.setValue(0)
@@ -153,8 +154,8 @@ class ImageStitchingInterface(VerticalScrollInterface):
 
         offset_card = MultiPushSettingCard(
             icon=FluentIcon.MOVE,
-            title='手动调整',
-            content='微调第二张图的位置（累积偏移）',
+            title=gt(Lng.UI_K_33DA57577B),
+            content=gt(Lng.UI_K_2477695EA0),
             btn_list=[
                 BodyLabel('ΔX:'), self.offset_x_input, self.apply_x_offset_btn,
                 BodyLabel('ΔY:'), self.offset_y_input, self.apply_y_offset_btn
@@ -162,7 +163,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
         )
         control_layout.addWidget(offset_card)
 
-        # 合并操作
+        # See code.
         self.merge_btn = PushButton(text='合并图像')
         self.merge_btn.clicked.connect(self.on_merge_clicked)
 
@@ -174,7 +175,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
 
         merge_card = MultiPushSettingCard(
             icon=FluentIcon.SAVE,
-            title='合并操作',
+            title=gt(Lng.UI_K_F16D5ED2E8),
             btn_list=[self.merge_btn, self.save_btn, self.clear_btn]
         )
         control_layout.addWidget(merge_card)
@@ -195,7 +196,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
         display_layout.setContentsMargins(0, 0, 0, 0)
         display_layout.setSpacing(12)
 
-        # 图像显示器
+        # See code.
         self.image_viewer = ImageViewerWidget()
         display_layout.addWidget(self.image_viewer)
 
@@ -216,13 +217,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
             return None
 
         if image.ndim == 2:
-            # 灰度图转RGB
+            # RGB
             return cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
         elif image.ndim == 3:
-            # 已经是3通道，直接返回
+            # 3，
             return image
         else:
-            # 其他格式，尝试转换
+            # ，
             return image
 
     def on_load_base_clicked(self):
@@ -242,7 +243,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
                 if image is None:
                     raise ValueError("无法读取图像文件")
 
-                # 确保是RGB格式
+                # RGB
                 self.base_image = self._ensure_rgb_format(image)
 
                 log.info(f'加载底图成功: {file_path}, 形状: {self.base_image.shape}')
@@ -270,13 +271,13 @@ class ImageStitchingInterface(VerticalScrollInterface):
                 if image is None:
                     raise ValueError("无法读取图像文件")
 
-                # 确保是RGB格式
+                # RGB
                 self.second_image = self._ensure_rgb_format(image)
 
-                # 自动根据方向设置初始位置
+                # See code.
                 self.second_image_x, self.second_image_y = self._calculate_initial_position()
 
-                # 启用缩放保持（从加载第二张图开始）
+                # （）
                 self.should_preserve_scale = True
 
                 log.info(f'加载第二张图成功: {file_path}, 形状: {self.second_image.shape}')
@@ -326,17 +327,17 @@ class ImageStitchingInterface(VerticalScrollInterface):
             return
 
         try:
-            # 执行图像匹配，基于当前位置进行微调
+            # ，
             match_offset_x, match_offset_y = self._perform_image_matching()
 
-            # 应用匹配结果到绝对坐标
+            # See code.
             self.second_image_x += match_offset_x
             self.second_image_y += match_offset_y
 
-            # 启用缩放保持
+            # See code.
             self.should_preserve_scale = True
 
-            # 更新显示
+            # See code.
             self._update_display()
 
             log.info(f'自动匹配完成，调整偏移: ({match_offset_x}, {match_offset_y})')
@@ -356,16 +357,16 @@ class ImageStitchingInterface(VerticalScrollInterface):
             QMessageBox.warning(self, '错误', '请先加载第二张图')
             return
 
-        # 获取当前输入的X偏移量
+        # X
         delta_x = self.offset_x_input.value()
 
-        # 累积应用到绝对坐标
+        # See code.
         self.second_image_x += delta_x
 
-        # 启用缩放保持
+        # See code.
         self.should_preserve_scale = True
 
-        # 更新显示
+        # See code.
         self._update_display()
         log.info(f'应用X偏移: Δ{delta_x}, 新位置: ({self.second_image_x}, {self.second_image_y})')
 
@@ -379,16 +380,16 @@ class ImageStitchingInterface(VerticalScrollInterface):
             QMessageBox.warning(self, '错误', '请先加载第二张图')
             return
 
-        # 获取当前输入的Y偏移量
+        # Y
         delta_y = self.offset_y_input.value()
 
-        # 累积应用到绝对坐标
+        # See code.
         self.second_image_y += delta_y
 
-        # 启用缩放保持
+        # See code.
         self.should_preserve_scale = True
 
-        # 更新显示
+        # See code.
         self._update_display()
         log.info(f'应用Y偏移: Δ{delta_y}, 新位置: ({self.second_image_x}, {self.second_image_y})')
 
@@ -403,21 +404,21 @@ class ImageStitchingInterface(VerticalScrollInterface):
             return
 
         try:
-            # 执行图像合并
+            # See code.
             self.merged_image = self._merge_images()
 
-            # 将合并后的图像设为新的底图
+            # See code.
             self.base_image = self.merged_image.copy()
             self.second_image = None
 
-            # 重置第二张图的位置
+            # See code.
             self.second_image_x = 0
             self.second_image_y = 0
 
-            # 禁用缩放保持（新的底图）
+            # （）
             self.should_preserve_scale = False
 
-            # 更新显示
+            # See code.
             self._update_display()
             self._update_button_states()
 
@@ -465,14 +466,14 @@ class ImageStitchingInterface(VerticalScrollInterface):
             self.second_image = None
             self.merged_image = None
 
-            # 重置第二张图位置
+            # See code.
             self.second_image_x = 0
             self.second_image_y = 0
 
-            # 禁用缩放保持（清空状态）
+            # （）
             self.should_preserve_scale = False
 
-            # 更新显示
+            # See code.
             self._update_display()
             self._update_button_states()
 
@@ -486,29 +487,29 @@ class ImageStitchingInterface(VerticalScrollInterface):
         保持当前的缩放比例和滚动位置。
         """
         if self.base_image is None:
-            # 没有底图时显示空白图像
+            # See code.
             empty_image = np.zeros((200, 200, 3), dtype=np.uint8)
-            empty_image.fill(240)  # 浅灰色背景
+            empty_image.fill(240)  # See code.
             self.image_viewer.set_image(empty_image)
             self.should_preserve_scale = False
             return
 
-        # 保存当前缩放状态（如果需要保持）
+        # （）
         if self.should_preserve_scale:
             self.saved_scale_percent = self.image_viewer.scale_spinbox.value()
 
-        # 如果有第二张图，显示重叠效果
+        # ，
         if self.second_image is not None:
             display_image = self._create_overlay_image()
         else:
             display_image = self.base_image.copy()
 
-        # 图像已经是RGB格式，直接显示
+        # RGB，
         self.image_viewer.set_image(display_image)
 
-        # 强制恢复缩放状态（如果需要保持）
+        # （）
         if self.should_preserve_scale:
-            # 使用QTimer延迟执行，确保图像已经完全加载
+            # QTimer，
             from PySide6.QtCore import QTimer
             QTimer.singleShot(10, lambda: self._restore_scale_state())
 
@@ -556,19 +557,19 @@ class ImageStitchingInterface(VerticalScrollInterface):
         second_h, second_w = self.second_image.shape[:2]
 
         if self.stitch_direction == 'left':
-            # 第二张图在左边
+            # See code.
             x = -second_w
             y = 0
         elif self.stitch_direction == 'right':
-            # 第二张图在右边
+            # See code.
             x = base_w
             y = 0
         elif self.stitch_direction == 'top':
-            # 第二张图在上边
+            # See code.
             x = 0
             y = -second_h
         elif self.stitch_direction == 'bottom':
-            # 第二张图在下边
+            # See code.
             x = 0
             y = base_h
         else:
@@ -591,24 +592,24 @@ class ImageStitchingInterface(VerticalScrollInterface):
         if self.base_image is None or self.second_image is None:
             return 0, 0
 
-        # 根据拼接方向提取匹配区域
+        # See code.
         base_region, second_region = self._extract_matching_regions()
 
         if base_region is None or second_region is None:
             raise ValueError("无法提取匹配区域")
 
-        # 转换为灰度图进行匹配
+        # See code.
         base_gray = cv2.cvtColor(base_region, cv2.COLOR_RGB2GRAY)
         second_gray = cv2.cvtColor(second_region, cv2.COLOR_RGB2GRAY)
 
-        # 使用模板匹配
+        # See code.
         result = cv2.matchTemplate(base_gray, second_gray, cv2.TM_CCOEFF_NORMED)
         _, max_val, _, max_loc = cv2.minMaxLoc(result)
 
-        if max_val < 0.3:  # 匹配度阈值
+        if max_val < 0.3:  # See code.
             raise ValueError(f"匹配度过低: {max_val:.3f}")
 
-        # 计算偏移量
+        # See code.
         offset_x, offset_y = self._calculate_offset_from_match(max_loc)
 
         log.info(f'匹配成功，匹配度: {max_val:.3f}')
@@ -629,11 +630,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
         second_h, second_w = self.second_image.shape[:2]
 
         if self.stitch_direction == 'left':
-            # 第二张图在左边，取第二张图的右边部分和底图的左边部分
+            # ，
             overlap_w = max(1, int(min(base_w, second_w) * self.overlap_width_ratio))
             overlap_h = max(1, int(min(base_h, second_h) * self.overlap_height_ratio))
 
-            # 计算垂直居中的起始位置
+            # See code.
             base_start_y = max(0, (base_h - overlap_h) // 2)
             second_start_y = max(0, (second_h - overlap_h) // 2)
 
@@ -641,7 +642,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
             second_region = self.second_image[second_start_y:second_start_y + overlap_h, second_w - overlap_w:]
 
         elif self.stitch_direction == 'right':
-            # 第二张图在右边，取第二张图的左边部分和底图的右边部分
+            # ，
             overlap_w = max(1, int(min(base_w, second_w) * self.overlap_width_ratio))
             overlap_h = max(1, int(min(base_h, second_h) * self.overlap_height_ratio))
 
@@ -652,7 +653,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
             second_region = self.second_image[second_start_y:second_start_y + overlap_h, :overlap_w]
 
         elif self.stitch_direction == 'top':
-            # 第二张图在上边，取第二张图的下边部分和底图的上边部分
+            # ，
             overlap_w = max(1, int(min(base_w, second_w) * self.overlap_width_ratio))
             overlap_h = max(1, int(min(base_h, second_h) * self.overlap_height_ratio))
 
@@ -663,7 +664,7 @@ class ImageStitchingInterface(VerticalScrollInterface):
             second_region = self.second_image[second_h - overlap_h:, second_start_x:second_start_x + overlap_w]
 
         elif self.stitch_direction == 'bottom':
-            # 第二张图在下边，取第二张图的上边部分和底图的下边部分
+            # ，
             overlap_w = max(1, int(min(base_w, second_w) * self.overlap_width_ratio))
             overlap_h = max(1, int(min(base_h, second_h) * self.overlap_height_ratio))
 
@@ -692,11 +693,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
         match_x, match_y = match_loc
 
         if self.stitch_direction in ['left', 'right']:
-            # 水平拼接，主要关注垂直偏移
+            # ，
             offset_x = 0
             offset_y = match_y
         else:
-            # 垂直拼接，主要关注水平偏移
+            # ，
             offset_x = match_x
             offset_y = 0
 
@@ -716,11 +717,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
         base_h, base_w = self.base_image.shape[:2]
         second_h, second_w = self.second_image.shape[:2]
 
-        # 使用绝对坐标
+        # See code.
         second_x = self.second_image_x
         second_y = self.second_image_y
 
-        # 计算合并后的画布大小
+        # See code.
         min_x = min(0, second_x)
         min_y = min(0, second_y)
         max_x = max(base_w, second_x + second_w)
@@ -729,35 +730,35 @@ class ImageStitchingInterface(VerticalScrollInterface):
         canvas_w = max_x - min_x
         canvas_h = max_y - min_y
 
-        # 创建画布
+        # See code.
         canvas = np.zeros((canvas_h, canvas_w, 3), dtype=np.uint8)
 
-        # 放置底图
+        # See code.
         base_start_x = -min_x
         base_start_y = -min_y
         canvas[base_start_y:base_start_y + base_h, base_start_x:base_start_x + base_w] = self.base_image
 
-        # 放置第二张图（半透明）
+        # （）
         second_start_x = second_x - min_x
         second_start_y = second_y - min_y
 
-        # 确保坐标在画布范围内
+        # See code.
         if (second_start_x < canvas_w and second_start_y < canvas_h and
             second_start_x + second_w > 0 and second_start_y + second_h > 0):
 
-            # 计算实际的重叠区域
+            # See code.
             x1 = max(0, second_start_x)
             y1 = max(0, second_start_y)
             x2 = min(canvas_w, second_start_x + second_w)
             y2 = min(canvas_h, second_start_y + second_h)
 
-            # 计算在第二张图中的对应区域
+            # See code.
             src_x1 = x1 - second_start_x
             src_y1 = y1 - second_start_y
             src_x2 = src_x1 + (x2 - x1)
             src_y2 = src_y1 + (y2 - y1)
 
-            # 半透明叠加
+            # See code.
             alpha = 0.5
             canvas[y1:y2, x1:x2] = (
                 canvas[y1:y2, x1:x2] * (1 - alpha) +
@@ -782,11 +783,11 @@ class ImageStitchingInterface(VerticalScrollInterface):
         base_h, base_w = self.base_image.shape[:2]
         second_h, second_w = self.second_image.shape[:2]
 
-        # 使用绝对坐标
+        # See code.
         second_x = self.second_image_x
         second_y = self.second_image_y
 
-        # 计算合并后的画布大小
+        # See code.
         min_x = min(0, second_x)
         min_y = min(0, second_y)
         max_x = max(base_w, second_x + second_w)
@@ -795,15 +796,15 @@ class ImageStitchingInterface(VerticalScrollInterface):
         canvas_w = max_x - min_x
         canvas_h = max_y - min_y
 
-        # 创建画布
+        # See code.
         canvas = np.zeros((canvas_h, canvas_w, 3), dtype=np.uint8)
 
-        # 放置底图
+        # See code.
         base_start_x = -min_x
         base_start_y = -min_y
         canvas[base_start_y:base_start_y + base_h, base_start_x:base_start_x + base_w] = self.base_image
 
-        # 智能放置第二张图（只填充空白区域）
+        # （）
         second_start_x = second_x - min_x
         second_start_y = second_y - min_y
 
@@ -820,21 +821,21 @@ class ImageStitchingInterface(VerticalScrollInterface):
             src_x2 = src_x1 + (x2 - x1)
             src_y2 = src_y1 + (y2 - y1)
 
-            # 获取重叠区域
+            # See code.
             canvas_region = canvas[y1:y2, x1:x2]
             second_region = self.second_image[src_y1:src_y2, src_x1:src_x2]
 
-            # 创建掩码：底图中接近黑色的区域（RGB值都小于阈值）
-            # 阈值设为30，可以捕获黑色和非常暗的区域
+            # ：（RGB）
+            # 30，
             threshold = 30
             base_is_dark = np.all(canvas_region <= threshold, axis=2)
 
-            # 只在底图为暗色的地方放置第二张图
-            for c in range(3):  # RGB三个通道
+            # See code.
+            for c in range(3):  # RGB
                 canvas_region[:, :, c] = np.where(
                     base_is_dark,
-                    second_region[:, :, c],  # 底图暗色区域用第二张图填充
-                    canvas_region[:, :, c]   # 底图有颜色区域保持不变
+                    second_region[:, :, c],  # See code.
+                    canvas_region[:, :, c]   # See code.
                 )
 
         return canvas

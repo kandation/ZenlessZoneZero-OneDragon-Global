@@ -28,17 +28,17 @@ class ColorInfoWidget(QWidget):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
 
-        # 获取颜色信息
+        # See code.
         pos = self.color_info.get('pos', (0, 0))
         rgb = self.color_info.get('rgb') or self.color_info.get('display_rgb', (0, 0, 0))
         hsv = self.color_info.get('hsv') or self.color_info.get('display_hsv', (0, 0, 0))
         title = self.color_info.get('title', '颜色信息')
 
-        # 标题标签
+        # See code.
         title_label = SubtitleLabel(title)
         layout.addWidget(title_label, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        # 颜色块
+        # See code.
         color_block = QWidget()
         color_block.setFixedSize(60, 30)
         color_block.setStyleSheet(f"""
@@ -50,7 +50,7 @@ class ColorInfoWidget(QWidget):
         """)
         layout.addWidget(color_block, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        # 坐标信息
+        # See code.
         pos_container = QHBoxLayout()
         pos_label_left = BodyLabel("坐标")
         pos_str = f'({pos[0]}, {pos[1]})'
@@ -61,7 +61,7 @@ class ColorInfoWidget(QWidget):
         pos_container.addWidget(pos_label_right, alignment=Qt.AlignmentFlag.AlignRight)
         layout.addLayout(pos_container)
 
-        # RGB信息
+        # RGB
         rgb_container = QHBoxLayout()
         rgb_label_left = BodyLabel("RGB")
         rgb_str = f"({rgb[0]}, {rgb[1]}, {rgb[2]})"
@@ -72,7 +72,7 @@ class ColorInfoWidget(QWidget):
         rgb_container.addWidget(rgb_label_right, alignment=Qt.AlignmentFlag.AlignRight)
         layout.addLayout(rgb_container)
 
-        # HSV信息
+        # HSV
         hsv_container = QHBoxLayout()
         hsv_label_left = BodyLabel("HSV")
         hsv_str = f"({hsv[0]}, {hsv[1]}, {hsv[2]})"
@@ -83,7 +83,7 @@ class ColorInfoWidget(QWidget):
         hsv_container.addWidget(hsv_label_right, alignment=Qt.AlignmentFlag.AlignRight)
         layout.addLayout(hsv_container)
 
-        # 设置最小宽度
+        # See code.
         self.setMinimumWidth(190)
 
 
@@ -105,12 +105,12 @@ class MultiColorFlyoutView(FlyoutViewBase):
 
     def _setup_ui(self):
         """设置UI布局"""
-        # 创建水平布局
+        # See code.
         layout = QHBoxLayout(self)
         layout.setContentsMargins(36, 4, 4, 4)
         layout.setSpacing(0)
 
-        # 为每个颜色信息创建控件
+        # See code.
         for idx, color_info in enumerate(self.color_infos):
             if not self._validate_color_info(color_info):
                 continue
@@ -123,7 +123,7 @@ class MultiColorFlyoutView(FlyoutViewBase):
                 separator.setStyleSheet("background-color: #c0c0c0;")
                 layout.addWidget(separator, alignment=Qt.AlignmentFlag.AlignVCenter)
 
-        # 如果没有有效的颜色信息，显示错误消息
+        # ，
         if layout.count() == 0:
             error_label = BodyLabel("无有效颜色信息")
             error_label.setStyleSheet("color: #d13438; padding: 20px;")
@@ -167,14 +167,14 @@ class ColorTip:
         :param parent: 父控件
         :return: 配置好的 TeachingTip 实例
         """
-        # 关闭现有的提示框
+        # See code.
         if cls._current_tip is not None:
             QTimer.singleShot(250, cls._current_tip.close)
 
-        # 创建多颜色控件视图
+        # See code.
         content_view = MultiColorFlyoutView(color_infos)
 
-        # 创建并显示 TeachingTip
+        # TeachingTip
         tip = TeachingTip.make(
             view=content_view,
             target=target,
@@ -183,7 +183,7 @@ class ColorTip:
             parent=parent
         )
 
-        # 保存当前提示框引用
+        # See code.
         cls._current_tip = tip
         content_view.closeButton.clicked.connect(cls._current_tip.close)
 

@@ -57,8 +57,8 @@ class WorldPatrolLargeMapIcon:
     ):
         self.icon_name: str = icon_name
         self.template_id: str = template_id
-        self.lm_pos: Point = Point(lm_pos[0], lm_pos[1])  # 图标中心点在大地图上的坐标
-        self.tp_pos: Point = self.lm_pos if tp_pos is None else Point(tp_pos[0], tp_pos[1])  # 传送落地后的坐标
+        self.lm_pos: Point = Point(lm_pos[0], lm_pos[1])  # See code.
+        self.tp_pos: Point = self.lm_pos if tp_pos is None else Point(tp_pos[0], tp_pos[1])  # See code.
 
     def to_dict(self) -> dict:
         return {

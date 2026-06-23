@@ -46,6 +46,7 @@ from zzz_od.hollow_zero.hollow_map.hollow_zero_map import (
     HollowZeroMapNode,
 )
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class HollowRunner(ZOperation):
@@ -55,7 +56,7 @@ class HollowRunner(ZOperation):
     def __init__(self, ctx: ZContext):
         ZOperation.__init__(
             self, ctx,
-            op_name=gt('空洞操作器', 'game')
+            op_name=gt(Lng.GAME_K_F98DCA8909, 'game')
         )
 
         self.config: WitheredDomainConfig = self.ctx.run_context.get_config(
@@ -102,7 +103,7 @@ class HollowRunner(ZOperation):
             # HollowZeroSpecialEvent.NEED_INTERACT.value.event_name: HollowInteract,
         }
 
-        # 部分格子有一个选项作为入口
+        # See code.
         self._entry_event_handlers: dict[str, Type] = {
             '邦布商人': BambooMerchant,
             '守门人': CriticalStage,
@@ -115,36 +116,36 @@ class HollowRunner(ZOperation):
         }
 
         self._last_save_image_time: float = 0
-        self._last_move_time: float = 0  # 上一次移动的时间
+        self._last_move_time: float = 0  # See code.
 
-        self._handled_events: set[str] = set()  # 当前已处理过的事件 移动后清空
+        self._handled_events: set[str] = set()  # See code.
 
-    @operation_node(name='画面识别', is_start_node=True, node_max_retry_times=60)
+    @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True, node_max_retry_times=60)
     def check_screen(self) -> OperationRoundResult:
 
         result = hollow_event_utils.check_screen(self.ctx, self.last_screenshot, self._handled_events)
         if result is not None and result not in [
-            HollowZeroSpecialEvent.HOLLOW_INSIDE.value.event_name,  # 空洞内部比较特殊 仅为识别使用 不做响应处理
-            HollowZeroSpecialEvent.RESONIUM_STORE_5.value.event_name,  # 商人格子不会消失 为了防止循环进入商店 仅在移动格子时候触发进入商店 平时出现这个选项不做点击
-            HollowZeroSpecialEvent.DOOR_BATTLE_ENTRY.value.event_name,  # 这扇门在第一次过去的时候就会开 如果没开到 说明上场战斗没有S 开不了 就不继续了
+            HollowZeroSpecialEvent.HOLLOW_INSIDE.value.event_name,  # See code.
+            HollowZeroSpecialEvent.RESONIUM_STORE_5.value.event_name,  # See code.
+            HollowZeroSpecialEvent.DOOR_BATTLE_ENTRY.value.event_name,  # S
         ]:
             return self._handle_event(self.last_screenshot, result)
 
         if result in [
-            HollowZeroSpecialEvent.HOLLOW_INSIDE.value.event_name,  # 当前有显示背包 可以尝试识别地图
-            HollowZeroSpecialEvent.RESONIUM_STORE_5.value.event_name,  # 商人格子也需要寻路
-            HollowZeroSpecialEvent.DOOR_BATTLE_ENTRY.value.event_name,  # 门扉禁闭-善战 开不了门 就移动去其他地方
+            HollowZeroSpecialEvent.HOLLOW_INSIDE.value.event_name,  # See code.
+            HollowZeroSpecialEvent.RESONIUM_STORE_5.value.event_name,  # See code.
+            HollowZeroSpecialEvent.DOOR_BATTLE_ENTRY.value.event_name,  # -
         ]:
             current_map = self.ctx.withered_domain.map_service.cal_map_by_screen(self.last_screenshot, self.last_screenshot_time)
             if current_map is not None:
                 result = self.try_move_by_map(self.last_screenshot, self.last_screenshot_time, current_map)
                 if result is not None:
                     return result
-            # 识别不到地图 说明可能是空洞里有需要确认的对话框 随便点击一下吧对话框取消掉
+            # See code.
             else:
                 self.round_by_click_area('零号空洞-事件', '空白')
         else:
-            # 未知的情况 点击一下继续
+            # See code.
             self.round_by_click_area('零号空洞-事件', '空白')
 
         return self.round_retry('未能识别当前画面', wait=1)
@@ -164,7 +165,7 @@ class HollowRunner(ZOperation):
                 self._handled_events.add(event_name)
             op = NormalEventHandler(self.ctx, normal_event)
             op_result = op.execute()
-            if op_result.success:  # 失败的时候继续尝试特殊事件 防止错误匹配到普通事件上
+            if op_result.success:  # See code.
                 return self.round_wait()
 
         if event_name in self._special_event_handlers:
@@ -180,7 +181,7 @@ class HollowRunner(ZOperation):
                 return self.round_wait()
 
         if event_name == HollowZeroSpecialEvent.MISSION_COMPLETE.value.event_name:
-            return self.round_success(status='通关-完成')
+            return self.round_success(status=Lng.OP_K_55A8204DFE)
 
         if any_match:
             return self.round_retry('事件处理失败', wait=1)
@@ -199,25 +200,25 @@ class HollowRunner(ZOperation):
         if target_node is None:
             return None
 
-        # if target_node.entry.entry_name == '不宜久留':  # 测试代码 在特殊情况停下
-        #     return self.round_fail('不宜久留')
+        # if target_node.entry.entry_name == '':  #
+        # return self.round_fail('')
         next_to_move = target_node.next_node_to_move
         log.info(f"前往目标: [{target_node.entry.entry_name}] 当前移动: [{next_to_move.entry.entry_name}]")
 
-        # 999 是寻路兜底策略的特殊标识 是在识别识别的情况下使用的
+        # 999
         pathfinding_success = next_to_move is not None and next_to_move.path_step_cnt != 999
         if not pathfinding_success:
             self._save_debug_image(screen)
             if next_to_move is None:
                 return self.round_retry('自动寻路失败')
 
-        # 寻路失败的话 间隔1秒才尝试一次兜底策略的移动
+        # 1
         if not pathfinding_success and screen_time - self._last_move_time < 1:
             return self.round_retry('自动寻路失败')
 
         if pathfinding_success:
             self.ctx.withered_domain.check_info_before_move(screen, current_map)
-            # self._try_click_speed_up(screen)  # 可以在游戏内设置继承上一次
+            # self._try_click_speed_up(screen)  #
             extra_finished = self._check_extra_task_finished(screen, current_map)
             if extra_finished:
                 return self.round_success(HollowRunner.STATUS_LEAVE)
@@ -225,11 +226,11 @@ class HollowRunner(ZOperation):
         self._last_move_time = screen_time
         to_click = self.get_map_node_pos_to_click(screen, next_to_move)
         self.ctx.controller.click(to_click)
-        # 每个格子大概需要0.25秒移动 再加一秒等待格子事件触发
+        # 0.25
         move_time = next_to_move.path_node_cnt * 0.25 + 1
         time.sleep(move_time)
 
-        # 如果是特殊需要选项的格子 则使用对应的事件指令处理 可以同时用来等待移动的时间
+        # See code.
         op: Optional[ZOperation] = None
         entry_name = next_to_move.entry.entry_name
         if entry_name in self._entry_event_handlers and not self.ctx.withered_domain.had_been_entry(entry_name):
@@ -238,7 +239,7 @@ class HollowRunner(ZOperation):
         self.ctx.withered_domain.update_context_after_move(current_map, next_to_move)
         self._handled_events.clear()
 
-        # 如果是特殊需要选项的格子 则使用对应的事件指令处理 可以同时用来等待移动的时间
+        # See code.
         entry_name = next_to_move.entry.entry_name
         if op is not None:
             op_result = op.execute()
@@ -259,16 +260,16 @@ class HollowRunner(ZOperation):
         :param node: 需要点击的格子
         :return: 需要点击的位置
         """
-        # 识别画面上是否有选项
+        # See code.
         opt = hollow_event_utils.check_entry_opt_pos_at_right(self.ctx, screen, set())
-        if opt is None:  # 没有选项的时候 随便点击
+        if opt is None:  # See code.
             return node.pos.center
         else:
-            # 有选项的时候 点击离选项最远的一个角
+            # See code.
             node_rect: Rect = node.pos
             opt_rect: Rect = opt.rect
 
-            # 格子的4个角 往里面移动一点 防止最终点击到格子外
+            # 4
             offset = 15
             pos_list = [
                 Point(node_rect.x1, node_rect.y1) + Point(offset, offset),
@@ -277,7 +278,7 @@ class HollowRunner(ZOperation):
                 Point(node_rect.x2, node_rect.y2) + Point(-offset, -offset),
             ]
 
-            # 找出离选项中点最远的点
+            # See code.
             target_pos = None
             for pos in pos_list:
                 if target_pos is None or cal_utils.distance_between(pos, opt_rect.center) > cal_utils.distance_between(target_pos, opt_rect.center):
@@ -286,7 +287,7 @@ class HollowRunner(ZOperation):
             return target_pos
 
     def _try_click_speed_up(self, screen: MatLike) -> None:
-        # 快进
+        # See code.
         if not self.ctx.withered_domain.speed_up_clicked:
             result = self.round_by_find_and_click_area(screen, '零号空洞-事件', '快进')
             time.sleep(0.2)
@@ -303,22 +304,22 @@ class HollowRunner(ZOperation):
         level_info = self.ctx.withered_domain.level_info
 
         if self.run_record.is_finished_by_day():
-            # 已经完成了
+            # See code.
             return True
 
-        # 完成指定次数后才会触发刷业绩的选项
+        # See code.
         if not self.run_record.is_finished_by_weekly_times():
             return False
 
         if self.config.extra_task == HollowZeroExtraTask.NONE.value.value:
             return False
 
-        # 判断是否到达层数退出
+        # See code.
         extra_exit_by_level: bool = False
         if current_map.contains_entry('业绩考察点空'):
             self.run_record.no_eval_point = True
         if self.config.extra_exit == HollowZeroExtraExitEnum.LEVEL_2_EVA.value.value:
-            if level_info.level > 2 or (level_info.level == 2 and level_info.phase > 1):  # 已经过了指定的楼层
+            if level_info.level > 2 or (level_info.level == 2 and level_info.phase > 1):  # See code.
                 extra_exit_by_level = True
             if level_info.level == 2 and level_info.phase == 1:
                 if self.ctx.withered_domain.had_been_entry('业绩考察点') and not current_map.contains_entry('业绩考察点'):
@@ -326,7 +327,7 @@ class HollowRunner(ZOperation):
                 if current_map.contains_entry('业绩考察点空'):
                     extra_exit_by_level = True
         elif self.config.extra_exit == HollowZeroExtraExitEnum.LEVEL_3_EVA.value.value:
-            if level_info.level == 3 and level_info.phase > 1:  # 已经过了指定的楼层
+            if level_info.level == 3 and level_info.phase > 1:  # See code.
                 extra_exit_by_level = True
             if level_info.level == 3 and level_info.phase == 1:
                 if self.ctx.withered_domain.had_been_entry('业绩考察点') and not current_map.contains_entry('业绩考察点'):
@@ -341,7 +342,7 @@ class HollowRunner(ZOperation):
             else:
                 return extra_exit_by_level
         elif self.config.extra_task == HollowZeroExtraTask.PERIOD_REWARD.value.value:
-            # 周期性奖励在关键进展的战斗后判断
+            # See code.
             if self.config.extra_exit == HollowZeroExtraExitEnum.COMPLETE.value.value:
                 return False
             else:
@@ -362,8 +363,8 @@ class HollowRunner(ZOperation):
         from one_dragon.utils import debug_utils
         debug_utils.save_debug_image(screen, prefix='pathfinding_fail')
 
-    @node_from(from_name='画面识别', status=STATUS_LEAVE)
-    @operation_node(name='离开空洞')
+    @node_from(from_name=Lng.OP_K_0508FF47CA, status=STATUS_LEAVE)
+    @operation_node(Lng.GAME_K_5F67C41F8F)
     def exit_hollow(self) -> OperationRoundResult:
         op = HollowExitByMenu(self.ctx)
         result = op.execute()
@@ -371,22 +372,22 @@ class HollowRunner(ZOperation):
             self.run_record.add_daily_times()
         return self.round_by_op_result(result)
 
-    @node_from(from_name='画面识别', status='通关-完成')
-    @operation_node(name='通关-完成', node_max_retry_times=60)
+    @node_from(from_name=Lng.OP_K_0508FF47CA, status=Lng.OP_K_55A8204DFE)
+    @operation_node(Lng.OP_K_55A8204DFE, node_max_retry_times=60)
     def mission_complete(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-事件', '通关-完成')
         if result.is_success:
             reward = self.round_by_find_area(self.last_screenshot, '零号空洞-战斗', '通关-丁尼奖励')
             if not reward.is_success:
-                # 领满奖励了
+                # See code.
                 self.run_record.period_reward_complete = True
                 self.save_screenshot()
             else:
-                # 防止因为动画效果 奖励还没有出现 就出现了按钮
+                # See code.
                 self.run_record.period_reward_complete = False
             return self.round_wait(result.status, wait=1)
 
-        # 一直尝试点击直到出现街区
+        # See code.
         result = self.round_by_find_area(self.last_screenshot, '零号空洞-入口', '街区')
         if result.is_success:
             self.run_record.add_daily_times()
@@ -404,7 +405,7 @@ def __debug():
     op = HollowRunner(ctx)
     # from one_dragon.utils import debug_utils
     # screen = debug_utils.get_debug_image('_1723977819253')
-    # result = op.round_by_find_and_click_area(screen, '零号空洞-事件', '快进')
+    # result = op.round_by_find_and_click_area(screen, '-', '')
     # print(result.is_success)
     op.execute()
 

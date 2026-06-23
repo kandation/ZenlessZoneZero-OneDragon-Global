@@ -42,7 +42,7 @@ class AtomicOpFactory:
         """
         op_name = op_def.op_name
         op_data = op_def.data
-        # 有几个特殊参数 在这里统一提取
+        # See code.
         press: bool = op_name.endswith('-按下')
         release: bool = op_name.endswith('-松开')
         press_time = None
@@ -53,7 +53,7 @@ class AtomicOpFactory:
                 press_time = float(op_data[0])
 
         if op_name == AtomicBtnSwitchAgent.OP_NAME or op_name == '切换角色':
-            # 切换角色 只是一个兼容 后续删掉
+            # See code.
             return AtomicBtnSwitchAgent(self.auto_battle_context, op_def)
         elif op_name == AtomicBtnQuickAssist.OP_NAME:
             return AtomicBtnQuickAssist(self.auto_battle_context, op_def)

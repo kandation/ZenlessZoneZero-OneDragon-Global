@@ -18,6 +18,7 @@ from one_dragon_qt.widgets.horizontal_setting_card_group import (
 from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 from one_dragon_qt.widgets.setting_card.switch_setting_card import SwitchSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class AppNotifySettingCard(SettingCardBase):
@@ -38,8 +39,8 @@ class AppNotifySettingCard(SettingCardBase):
         self.detail_combo = ComboBox(self)
         self._init_options()
 
-        lifecycle_label = QLabel(gt('应用'), self)
-        detail_label = QLabel(gt('节点'), self)
+        lifecycle_label = QLabel(gt(Lng.UI_K_5B0520A9BF), self)
+        detail_label = QLabel(gt(Lng.OP_K_3BF3C0A8D6), self)
         self.hBoxLayout.addWidget(lifecycle_label, 0, Qt.AlignmentFlag.AlignRight)
         self.hBoxLayout.addSpacing(8)
         self.hBoxLayout.addWidget(self.lifecycle_combo, 0, Qt.AlignmentFlag.AlignRight)
@@ -93,7 +94,7 @@ class NotifySettingInterface(VerticalScrollInterface):
             self,
             content_widget=None,
             object_name='notify_setting_interface',
-            nav_text_cn='通知设置',
+            nav_text_cn=Lng.UI_K_748A48377F,
             nav_icon=FluentIcon.MESSAGE,
             parent=parent,
         )
@@ -102,20 +103,20 @@ class NotifySettingInterface(VerticalScrollInterface):
         """创建通知设置内容。"""
         content_widget = Column()
 
-        basic_group = SettingCardGroup(gt('通用'))
+        basic_group = SettingCardGroup(gt(Lng.UI_K_AA05FD09A6))
         content_widget.add_widget(basic_group)
 
         self.merge_error_notify_switch = SwitchSettingCard(
             icon=FluentIcon.INFO,
-            title='合并模式失败节点立即通知',
-            content='节点通知为全部合并时，失败节点会额外立即推送',
+            title=gt(Lng.UI_K_509381BFD4),
+            content=gt(Lng.UI_K_44C24F4B4E),
             on_text_cn='开启',
             off_text_cn='关闭',
         )
         self.merge_error_notify_switch.value_changed.connect(self._on_merge_error_notify_changed)
         basic_group.addSettingCard(self.merge_error_notify_switch)
 
-        app_group = SettingCardGroup(gt('应用通知'))
+        app_group = SettingCardGroup(gt(Lng.UI_K_87378532AC))
         content_widget.add_widget(app_group)
 
         row_cards: list[AppNotifySettingCard] = []

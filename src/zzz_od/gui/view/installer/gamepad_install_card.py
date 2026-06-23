@@ -8,6 +8,7 @@ from one_dragon_qt.widgets.install_card.base_install_card import BaseInstallCard
 from one_dragon.utils import cmd_utils, os_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class GamepadInstallCard(BaseInstallCard):
@@ -17,7 +18,7 @@ class GamepadInstallCard(BaseInstallCard):
         BaseInstallCard.__init__(
             self,
             ctx=ctx,
-            title_cn='虚拟手柄',
+            title_cn=Lng.UI_K_E6EBBE2DA6,
             install_method=self.install_requirements,
             parent=parent
         )
@@ -41,13 +42,13 @@ class GamepadInstallCard(BaseInstallCard):
         """
         if not self.ctx.env_config.uv_path:
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.GOLD.value)
-            msg = gt('未配置 UV')
+            msg = gt(Lng.UI_K_320BFDB875)
         elif not self.ctx.python_service.uv_check_sync_status(groups=['gamepad']):
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.GOLD.value)
-            msg = gt('需更新')
+            msg = gt(Lng.UI_K_EF9B34E968)
         else:
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value)
-            msg = f"{gt('已安装')}"
+            msg = f"{gt(Lng.UI_K_9D5BF2A10A)}"
 
         return icon, msg
 

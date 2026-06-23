@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 
 _auto_battle_operator_executor = ThreadPoolExecutor(thread_name_prefix='_auto_battle_operator_executor', max_workers=2)
 
-# 自动战斗配置的默认回退模板名
+# See code.
 FALLBACK_TEMPLATE_NAME = '全配队通用'
 
 
@@ -53,33 +53,33 @@ class AutoBattleOperator(ConditionalOperator):
             state_record_service=ctx.state_record_service,
         )
 
-        # 配置文件的zzz定制内容
-        self.author: str = ''  #  作者
+        # zzz
+        self.author: str = ''  # See code.
         self.homepage: str = ''
         self.thanks: str = ''
         self.version: str = ''
         self.introduction: str = ''
-        self.team_list: list[list[str]] = []  # 配队信息
+        self.team_list: list[list[str]] = []  # See code.
 
-        self.check_dodge_interval: float = 0.02  # 检测闪避的间隔
-        self.check_agent_interval: float = 0.5  # 检测代理人的间隔
-        self.check_chain_interval: float = 1  # 检测连携技的间隔
-        self.check_quick_interval: float = 0.5  # 检测快速支援的间隔
-        self.check_end_interval: float = 5  # 检测战斗结束的间隔
-        self.target_lock_interval: float = 1  # 检测锁定目标的间隔
-        self.abnormal_status_interval: float = 0  # 检测异常状态的间隔
-        self.auto_lock_interval = 1  # 自动锁定的间隔
-        self.auto_turn_interval = 2  # 自动转向的间隔
+        self.check_dodge_interval: float = 0.02  # See code.
+        self.check_agent_interval: float = 0.5  # See code.
+        self.check_chain_interval: float = 1  # See code.
+        self.check_quick_interval: float = 0.5  # See code.
+        self.check_end_interval: float = 5  # See code.
+        self.target_lock_interval: float = 1  # See code.
+        self.abnormal_status_interval: float = 0  # See code.
+        self.auto_lock_interval = 1  # See code.
+        self.auto_turn_interval = 2  # See code.
 
         self.ctx: AutoBattleContext = ctx
 
-        # 自动周期
-        self.last_lock_time: float = 0  # 上一次锁定的时间
-        self.last_turn_time: float = 0  # 上一次转动视角的时间
+        # See code.
+        self.last_lock_time: float = 0  # See code.
+        self.last_turn_time: float = 0  # See code.
 
-        # 停止事件
+        # See code.
         self._stop_event = Event()
-        self._periodic_generation: int = 0  # 会话代际计数器
+        self._periodic_generation: int = 0  # See code.
 
     def load_other_info(self, data: dict[str, Any]) -> None:
         """
@@ -156,14 +156,14 @@ class AutoBattleOperator(ConditionalOperator):
         2. 转向 - 有机会找到后方太远的敌人；迷失之地可以转动下层入口
         :return:
         """
-        if self.auto_lock_interval <= 0 and self.auto_turn_interval <= 0:  # 不开启自动锁定 和 自动转向
+        if self.auto_lock_interval <= 0 and self.auto_turn_interval <= 0:  # See code.
             return
         lock_op = AtomicBtnLock(self.ctx)
         turn_op = AtomicTurn(self.ctx, 100)
         while self.is_running and self._periodic_generation == generation:
             now = time.time()
 
-            if not self.ctx.last_check_in_battle:  # 当前画面不是战斗画面 就不运行了
+            if not self.ctx.last_check_in_battle:  # See code.
                 if self._stop_event.wait(timeout=0.2):
                     break
                 continue

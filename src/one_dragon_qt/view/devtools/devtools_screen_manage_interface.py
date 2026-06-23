@@ -55,6 +55,7 @@ from one_dragon_qt.widgets.setting_card.multi_push_setting_card import (
 from one_dragon_qt.widgets.setting_card.push_setting_card import PushSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from one_dragon_qt.widgets.zoomable_image_label import ZoomableClickImageLabel
+from one_dragon.i18n import Lng
 
 
 class ScreenInfoWorker(QObject):
@@ -68,8 +69,8 @@ class ColumnMeta:
     display_name: str
     attr_name: str | None = None
     parser: Callable[[str], Any] | None = None
-    width: int | None = None  # None = 自动宽度
-    formatter: Callable[[Any], str] | None = None  # 属性值 → 显示文本，None = str()
+    width: int | None = None  # None =
+    formatter: Callable[[Any], str] | None = None  # → ，None = str()
 
 
 def _parse_rect(text: str) -> Rect:
@@ -120,14 +121,14 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             content_widget=None,
             object_name='devtools_screen_manage_interface',
             parent=parent,
-            nav_text_cn='画面管理'
+            nav_text_cn=Lng.UI_K_260814D669
         )
-        self._init_history()  # 初始化历史记录功能
+        self._init_history()  # See code.
 
         self.ctx: OneDragonContext = ctx
 
         self.chosen_screen: ScreenInfo | None = None
-        self.last_screen_dir: str | None = None  # 上一次选择的图片路径
+        self.last_screen_dir: str | None = None  # See code.
 
         self._whole_update = ScreenInfoWorker()
         self._whole_update.signal.connect(self._update_display_by_screen)
@@ -165,8 +166,8 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
         self.merge_opt = PushSettingCard(
             icon=FluentIcon.SETTING,
-            title='更新合并配置文件',
-            content='手动更改yml文件后 需要触发更新生效',
+            title=gt(Lng.UI_K_F7FF842B51),
+            content=gt(Lng.UI_K_2D6D095FB6),
             text='更新',
         )
         self.merge_opt.clicked.connect(self._on_merge_clicked)
@@ -176,16 +177,16 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         control_layout.addWidget(btn_row)
 
         self.existed_yml_btn = EditableComboBox()
-        self.existed_yml_btn.setPlaceholderText(gt('选择已有'))
+        self.existed_yml_btn.setPlaceholderText(gt(Lng.UI_K_02ED03D509))
         self.existed_yml_btn.currentTextChanged.connect(self._on_choose_existed_yml)
         self._update_existed_yml_options()
         btn_row.add_widget(self.existed_yml_btn)
 
-        self.create_btn = PushButton(text=gt('新建'))
+        self.create_btn = PushButton(text=gt(Lng.UI_K_26BB841878))
         self.create_btn.clicked.connect(self._on_create_clicked)
         btn_row.add_widget(self.create_btn)
 
-        self.save_btn = PushButton(text=gt('保存'))
+        self.save_btn = PushButton(text=gt(Lng.UI_SAVE))
         self.save_btn.clicked.connect(self._on_save_clicked)
         btn_row.add_widget(self.save_btn)
 
@@ -193,7 +194,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.delete_btn.clicked.connect(self._on_delete_clicked)
         btn_row.add_widget(self.delete_btn)
 
-        self.cancel_btn = PushButton(text=gt('取消'))
+        self.cancel_btn = PushButton(text=gt(Lng.UI_CANCEL))
         self.cancel_btn.clicked.connect(self._on_cancel_clicked)
         btn_row.add_widget(self.cancel_btn)
 
@@ -202,21 +203,21 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         img_btn_row = Row(spacing=6, margins=Margins(0, 0, 0, 0))
         control_layout.addWidget(img_btn_row)
 
-        self.pc_alt_opt = CheckBox(text=gt('PC 点击需 Alt'))
+        self.pc_alt_opt = CheckBox(text=gt(Lng.UI_K_BB726D2562))
         self.pc_alt_opt.stateChanged.connect(self._on_pc_alt_changed)
         img_btn_row.add_widget(self.pc_alt_opt)
 
         img_btn_row.add_stretch(1)
 
-        self.choose_image_btn = PushButton(text=gt('选择图片'))
+        self.choose_image_btn = PushButton(text=gt(Lng.UI_K_BA9FC45DD9))
         self.choose_image_btn.clicked.connect(self.choose_existed_image)
         img_btn_row.add_widget(self.choose_image_btn)
 
-        self.screenshot_btn = PushButton(text=gt('截图'))
+        self.screenshot_btn = PushButton(text=gt(Lng.UI_K_369ABFF3BC))
         self.screenshot_btn.clicked.connect(self._on_screenshot_clicked)
         img_btn_row.add_widget(self.screenshot_btn)
 
-        self.choose_template_btn = PushButton(text=gt('导入模板区域'))
+        self.choose_template_btn = PushButton(text=gt(Lng.UI_K_A1CA39D89A))
         self.choose_template_btn.clicked.connect(self.choose_existed_template)
         img_btn_row.add_widget(self.choose_template_btn)
 
@@ -225,14 +226,14 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.screen_id_edit.setMinimumWidth(200)
         self.screen_id_edit.editingFinished.connect(self._on_screen_id_changed)
 
-        self.screen_name_label = BodyLabel(text=gt('名称'))
+        self.screen_name_label = BodyLabel(text=gt(Lng.UI_K_D7EC2D3FEA))
         self.screen_name_edit = LineEdit()
         self.screen_name_edit.setMinimumWidth(200)
         self.screen_name_edit.editingFinished.connect(self._on_screen_name_changed)
 
         self.screen_info_opt = MultiLineSettingCard(
             icon=FluentIcon.HOME,
-            title=gt('画面信息'),
+            title=gt(Lng.UI_K_6BCAA39762),
             line_list=[
                 [self.screen_id_label, self.screen_id_edit],
                 [self.screen_name_label, self.screen_name_edit]
@@ -244,7 +245,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.table_widget = self._init_area_table_widget()
         control_layout.addWidget(self.table_widget, stretch=1)
 
-        self.popup_table_btn = PushButton(text=gt('弹出表格'))
+        self.popup_table_btn = PushButton(text=gt(Lng.UI_K_BA3E9D08EE))
         self.popup_table_btn.clicked.connect(self._on_popup_table)
         control_layout.addWidget(self.popup_table_btn)
 
@@ -264,7 +265,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
 
-        # 创建横向滚动区域
+        # See code.
         scroll_area = ScrollArea()
         scroll_area.setWidgetResizable(True)
         scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
@@ -283,15 +284,15 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             if col.width is not None:
                 self.area_table.setColumnWidth(idx, col.width)
 
-        # 让表格宽度始终等于所有列宽之和
+        # See code.
         self._sync_table_width()
         self.area_table.horizontalHeader().sectionResized.connect(self._on_table_column_resized)
 
-        # table的行被选中时 触发
-        self.area_table_row_selected: int = -1  # 选中的行
+        # table
+        self.area_table_row_selected: int = -1  # See code.
         self.area_table.cellClicked.connect(self.on_area_table_cell_clicked)
 
-        # 将表格放入滚动区域
+        # See code.
         scroll_area.setWidget(self.area_table)
         layout.addWidget(scroll_area)
 
@@ -316,7 +317,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             return
 
         self._popup_win = QDialog(self)
-        self._popup_win.setWindowTitle(gt('区域表格编辑'))
+        self._popup_win.setWindowTitle(gt(Lng.UI_K_F71739FBD2))
         self._popup_win.setWindowFlags(
             self._popup_win.windowFlags() | Qt.WindowType.WindowMaximizeButtonHint
         )
@@ -327,26 +328,26 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         popup_layout = QVBoxLayout(self._popup_win)
         popup_layout.setContentsMargins(4, 4, 4, 4)
 
-        # 将表格卡片移到弹出窗口
+        # See code.
         self.table_widget.setParent(self._popup_win)
         popup_layout.addWidget(self.table_widget)
         self.table_widget.show()
         self.popup_table_btn.hide()
 
-        # 占位拉伸，把其他控件挤到顶部
+        # ，
         self._control_layout.addStretch(1)
 
         self._popup_win.show()
 
     def _on_popup_closed(self) -> None:
         """弹出窗口关闭后，将表格放回原位。"""
-        # 移除占位拉伸（layout 最后一个 item）
+        # （layout  item）
         last = self._control_layout.count() - 1
         spacer = self._control_layout.itemAt(last)
         if spacer is not None and spacer.widget() is None:
             self._control_layout.removeItem(spacer)
 
-        # 插到弹出按钮前面
+        # See code.
         btn_idx = self._control_layout.indexOf(self.popup_table_btn)
         self._control_layout.insertWidget(btn_idx, self.table_widget, stretch=1)
         self.table_widget.show()
@@ -368,18 +369,18 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
         self.x_pos_label = LineEdit()
         self.x_pos_label.setReadOnly(True)
-        self.x_pos_label.setPlaceholderText(gt('横'))
+        self.x_pos_label.setPlaceholderText(gt(Lng.UI_K_8CAC9E056A))
 
         self.y_pos_label = LineEdit()
         self.y_pos_label.setReadOnly(True)
-        self.y_pos_label.setPlaceholderText(gt('纵'))
+        self.y_pos_label.setPlaceholderText(gt(Lng.UI_K_35D82A3965))
 
-        self.image_click_pos_opt = MultiPushSettingCard(icon=FluentIcon.MOVE, title='鼠标点击坐标',
-                                                        content='图片左上角为(0, 0)',
+        self.image_click_pos_opt = MultiPushSettingCard(icon=FluentIcon.MOVE, title=gt(Lng.UI_K_E0E052B066),
+                                                        content=gt(Lng.UI_K_674CE4A8BE),
                                                         btn_list=[self.x_pos_label, self.y_pos_label])
         layout.addWidget(self.image_click_pos_opt)
 
-        # 使用Mixin创建历史记录UI
+        # MixinUI
         history_ui = self._create_history_ui()
         layout.addWidget(history_ui)
 
@@ -413,7 +414,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.screen_name_edit.setDisabled(not chosen)
         self.pc_alt_opt.setDisabled(not chosen)
 
-        if not chosen:  # 清除一些值
+        if not chosen:  # See code.
             self.screen_id_edit.setText('')
             self.screen_name_edit.setText('')
             self.pc_alt_opt.setChecked(False)
@@ -456,7 +457,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
                 text = col.formatter(val) if col.formatter else str(val)
                 self.area_table.setItem(idx, col_idx, QTableWidgetItem(text))
 
-        # 最后一行 只保留一个新增按钮
+        # See code.
         add_btn = ToolButton(FluentIcon.ADD, parent=None)
         add_btn.setFixedSize(32, 32)
         add_btn.clicked.connect(self._on_area_add_clicked)
@@ -471,7 +472,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         image_to_show = None if self.chosen_screen is None else self.chosen_screen.get_image_to_show(self.area_table_row_selected)
         if image_to_show is not None:
             image = Cv2Image(image_to_show)
-            # 当图像尺寸相同时保留缩放和位置状态，这样绘制框时不会重置用户的视图状态
+            # ，
             preserve_state = (self.image_label.original_pixmap is not None and
                             image_to_show.shape[:2] == (self.image_label.original_pixmap.height(),
                                                         self.image_label.original_pixmap.width()))
@@ -482,12 +483,12 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
     def _on_choose_existed_yml(self, screen_name: str):
         """选择了已有的yml。"""
         self.chosen_screen = None
-        # 搜索时 输入了一半时候会找到对应的画面
+        # See code.
         with suppress(Exception):
             self.chosen_screen = self.ctx.screen_loader.get_screen(screen_name, copy=True)
         if self.chosen_screen is None:
             return
-        # 清除撤回记录
+        # See code.
         self._clear_history()
         self._update_history_buttons()
         self._whole_update.signal.emit()
@@ -498,7 +499,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             return
 
         self.chosen_screen = ScreenInfo({})
-        # 清除撤回记录
+        # See code.
         self._clear_history()
         self._whole_update.signal.emit()
 
@@ -528,7 +529,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         self.area_table_row_selected = -1
         self.x_pos_label.setText('')
         self.y_pos_label.setText('')
-        # 清除撤回记录
+        # See code.
         self._clear_history()
         self._whole_update.signal.emit()
 
@@ -544,7 +545,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
         file_path, _ = QFileDialog.getOpenFileName(
             self,
-            gt('选择图片'),
+            gt(Lng.UI_K_BA9FC45DD9),
             dir=default_dir,
             filter="PNG (*.png)",
         )
@@ -572,9 +573,9 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             return
 
         if self.chosen_screen is None:
-            # 没有选中画面时，自动创建一个新的
+            # ，
             self.chosen_screen = ScreenInfo({})
-            # 清除撤回记录
+            # See code.
             self._clear_history()
             self._whole_update.signal.emit()
 
@@ -591,10 +592,10 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             return
 
         if isinstance(image_data, str):
-            # 文件路径，使用 read_image 读取
+            # ， read_image
             self.chosen_screen.screen_image = cv2_utils.read_image(image_data)
         else:
-            # numpy 数组，直接使用
+            # numpy ，
             self.chosen_screen.screen_image = image_data
         self._image_update.signal.emit()
 
@@ -612,7 +613,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
         file_path, _ = QFileDialog.getOpenFileName(
             self,
-            gt('选择模板配置文件'),
+            gt(Lng.UI_K_A3FBA140D3),
             dir=default_dir,
             filter="YML (*.yml)",
         )
@@ -642,7 +643,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         if len(template_info.point_list) >= 2:
             p1 = template_info.point_list[0]
             p2 = template_info.point_list[1]
-            # 需要取稍微比模板大一点的范围
+            # See code.
             area.pc_rect = Rect(max(0, p1.x - 10), max(0, p1.y - 10),
                                 min(self.ctx.project_config.screen_standard_width, p2.x + 10),
                                 min(self.ctx.project_config.screen_standard_height, p2.y + 10))
@@ -699,7 +700,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         area_item = self.chosen_screen.area_list[row]
         text = self.area_table.item(row, column).text().strip()
 
-        # 直接从 AREA_COLUMNS 获取属性名和解析器
+        # AREA_COLUMNS
         if column >= len(self.AREA_COLUMNS):
             return
         col_meta = self.AREA_COLUMNS[column]
@@ -708,17 +709,17 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         attr_name = col_meta.attr_name
         handler = col_meta.parser
 
-        # 记录修改前的状态
+        # See code.
         old_value = getattr(area_item, attr_name)
 
-        # 应用新值
+        # See code.
         try:
             new_value = handler(text)
             setattr(area_item, attr_name, new_value)
             if attr_name == 'pc_rect':
                 self._image_update.signal.emit()
         except Exception as e:
-            # 如果解析失败，不进行修改
+            # ，
             log.error('解析失败', exc_info=True)
             self.show_info_bar(
                 '解析失败',
@@ -728,7 +729,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             )
             return
 
-        # 添加到撤回历史记录
+        # See code.
         table_change = {
             'type': 'table_edit',
             'row_index': row,
@@ -760,14 +761,14 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
 
         area_item = self.chosen_screen.area_list[self.area_table_row_selected]
 
-        # 记录撤回信息
+        # See code.
         rect_change = {
             'row_index': self.area_table_row_selected,
             'old_rect': Rect(area_item.pc_rect.x1, area_item.pc_rect.y1, area_item.pc_rect.x2, area_item.pc_rect.y2),
             'new_rect': Rect(x1, y1, x2, y2)
         }
 
-        # 添加到历史记录
+        # See code.
         self._add_history_record(rect_change)
 
         self.area_table.blockSignals(True)
@@ -777,7 +778,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         area_item.pc_rect = Rect(x1, y1, x2, y2)
         self._image_update.signal.emit()
 
-        # 更新撤回按钮
+        # See code.
         self._update_history_buttons()
 
     def on_area_id_check_changed(self):
@@ -801,7 +802,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         """
         处理键盘快捷键
         """
-        # 使用Mixin处理历史记录快捷键
+        # Mixin
         if self.history_key_press_event(event):
             return
 
@@ -811,7 +812,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
         """
         处理画面管理特定的键盘快捷键
         """
-        # 这里可以添加特定的键盘快捷键处理
+        # See code.
         return False
 
     def _has_valid_context(self) -> bool:
@@ -828,46 +829,46 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             return
 
         if change_record.get('type') == 'table_edit':
-            # 处理表格编辑的撤回
+            # See code.
             row_index = change_record['row_index']
             change_type = change_record['change_type']
             old_value = change_record['old_value']
 
-            # 检查行索引是否仍然有效
+            # See code.
             if row_index < 0 or row_index >= len(self.chosen_screen.area_list):
                 return
 
             area_item = self.chosen_screen.area_list[row_index]
 
-            # 根据修改类型恢复原值
+            # See code.
             setattr(area_item, change_type, old_value)
 
-            # 如果是坐标修改，需要更新图像显示
+            # ，
             if change_type == 'pc_rect':
                 self._image_update.signal.emit()
 
-            # 更新表格显示
+            # See code.
             self._update_area_table_display()
 
         else:
-            # 处理拖框操作的撤回
+            # See code.
             row_index = change_record['row_index']
             old_rect = change_record['old_rect']
 
-            # 检查行索引是否仍然有效
+            # See code.
             if row_index < 0 or row_index >= len(self.chosen_screen.area_list):
                 return
 
-            # 恢复旧的矩形
+            # See code.
             area_item = self.chosen_screen.area_list[row_index]
             area_item.pc_rect = old_rect
 
-            # 更新表格显示
+            # See code.
             self.area_table.blockSignals(True)
             self.area_table.item(row_index, self.AREA_FIELD_2_COLUMN['位置']).setText(f'({old_rect.x1}, {old_rect.y1}, {old_rect.x2}, {old_rect.y2})')
             self.area_table.blockSignals(False)
 
-            # 更新图像显示
+            # See code.
             self._image_update.signal.emit()
 
     def _apply_redo(self, change_record: dict[str, Any]) -> None:
@@ -878,18 +879,18 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             return
 
         if change_record.get('type') == 'table_edit':
-            # 处理表格编辑的恢复
+            # See code.
             row_index = change_record['row_index']
             change_type = change_record['change_type']
             new_value = change_record['new_value']
 
-            # 检查行索引是否仍然有效
+            # See code.
             if row_index < 0 or row_index >= len(self.chosen_screen.area_list):
                 return
 
             area_item = self.chosen_screen.area_list[row_index]
 
-            # 将文本恢复为正确类型
+            # See code.
             parser = next((col.parser for col in self.AREA_COLUMNS if col.attr_name == change_type), None)
             parsed = parser(new_value) if parser else new_value
             setattr(area_item, change_type, parsed)
@@ -897,28 +898,28 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             if change_type == 'pc_rect':
                 self._image_update.signal.emit()
 
-            # 更新表格显示
+            # See code.
             self._area_table_update.signal.emit()
 
         else:
-            # 处理拖框操作的恢复
+            # See code.
             row_index = change_record['row_index']
             new_rect = change_record['new_rect']
 
-            # 检查行索引是否仍然有效
+            # See code.
             if row_index < 0 or row_index >= len(self.chosen_screen.area_list):
                 return
 
-            # 恢复新的矩形
+            # See code.
             area_item = self.chosen_screen.area_list[row_index]
             area_item.pc_rect = new_rect
 
-            # 更新表格显示
+            # See code.
             self.area_table.blockSignals(True)
             self.area_table.item(row_index, self.AREA_FIELD_2_COLUMN['位置']).setText(f'({new_rect.x1}, {new_rect.y1}, {new_rect.x2}, {new_rect.y2})')
             self.area_table.blockSignals(False)
 
-            # 更新图像显示
+            # See code.
             self._image_update.signal.emit()
 
     def _on_merge_clicked(self) -> None:

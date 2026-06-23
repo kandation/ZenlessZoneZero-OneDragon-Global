@@ -10,6 +10,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class IGot(PushChannel):
@@ -20,7 +21,7 @@ class IGot(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="PUSH_KEY",
-                title="推送 Key",
+                title=gt(Lng.UI_K_FCA9203C3A),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入 iGot 的 推送 Key",
@@ -63,17 +64,17 @@ class IGot(PushChannel):
             if not ok:
                 return False, msg
 
-            # 构建请求URL和数据
+            # URL
             url = f'https://push.hellyw.com/{push_key}'
             data = {"title": title, "content": content}
             headers = {"Content-Type": "application/x-www-form-urlencoded"}
 
-            # 发送请求
+            # See code.
             response = requests.post(url, data=data, headers=headers, timeout=15)
             response.raise_for_status()
             response_json = response.json()
 
-            # 检查响应结果
+            # See code.
             if response_json.get("ret") == 0:
                 return True, "推送成功"
             else:

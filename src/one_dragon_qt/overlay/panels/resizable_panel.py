@@ -185,7 +185,7 @@ class ResizablePanel(QFrame):
             }}
             """
         )
-        # WA_TranslucentBackground 窗口 setStyleSheet 不一定自动触发重绘
+        # WA_TranslucentBackground  setStyleSheet
         self.update()
 
     # ------------------------------------------------------------------

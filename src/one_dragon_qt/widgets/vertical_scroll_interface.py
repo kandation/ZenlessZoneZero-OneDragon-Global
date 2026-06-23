@@ -22,7 +22,7 @@ class VerticalScrollInterface(BaseInterface):
                                nav_text_cn=nav_text_cn, nav_icon=nav_icon)
 
         self._param_content_widget: QWidget | None = content_widget
-        self._init: bool = False  # 是否已经初始化了布局
+        self._init: bool = False  # See code.
 
     def on_interface_shown(self) -> None:
         """
@@ -41,7 +41,7 @@ class VerticalScrollInterface(BaseInterface):
         if self._init:
             return
 
-        # 创建一个垂直布局，底边距为0（由滚动内容末尾的11px空白提供视觉边距）
+        # ，0（11px）
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(0, 11, 0, 0)
         main_layout.setSpacing(0)
@@ -64,7 +64,7 @@ class VerticalScrollInterface(BaseInterface):
         scroll_area.setViewportMargins(11, 0, 11, 0)
         main_layout.addWidget(scroll_area, stretch=1)
 
-        # 包一层容器，用底边距在滚动内容末尾提供视觉边距
+        # ，
         wrapper = QWidget()
         wrapper.setStyleSheet("QWidget { background-color: transparent; }")
         wrapper_layout = QVBoxLayout(wrapper)

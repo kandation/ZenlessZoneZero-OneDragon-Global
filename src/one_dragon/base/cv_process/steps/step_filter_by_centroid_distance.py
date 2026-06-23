@@ -21,20 +21,20 @@ class CvStepFilterByCentroidDistance(CvStep):
         return "根据轮廓质心之间的距离进行过滤。如果一个轮廓在指定的`max_distance`内找不到任何其他轮廓的质心，它就会被过滤掉。"
 
     def _execute(self, context: CvPipelineContext, max_distance: int = 10, draw_contours: bool = True, **kwargs):
-        # 数量保护检查
+        # See code.
         if len(context.contours) > 1000:
             context.success = False
             context.analysis_results.append("轮廓数量超过1000，跳过处理")
-            context.contours = []  # 清空轮廓列表
+            context.contours = []  # See code.
             return
 
         if len(context.contours) < 2:
             context.analysis_results.append("轮廓数量不足2，跳过质心距离过滤")
             return
 
-        # 1. 计算所有质心
+        # 1.
         centroids = []
-        valid_indices = []  # 记录有效质心的原始索引
+        valid_indices = []  # See code.
         for i, contour in enumerate(context.contours):
             moments = cv2.moments(contour)
             if moments["m00"] != 0:
@@ -45,26 +45,26 @@ class CvStepFilterByCentroidDistance(CvStep):
             else:
                 context.analysis_results.append(f"轮廓 {i} 面积为0 (过滤)")
 
-        # 2. 使用K-D树进行高效邻近查询
+        # 2. K-D
         if len(centroids) < 2:
             context.contours = []
             context.success = False
             context.analysis_results.append(f"有效轮廓数量不足2，无法过滤")
             return
 
-        # 构建K-D树
+        # K-D
         kdtree = KDTree(centroids)
 
-        # 查找每个点的邻居
+        # See code.
         filtered_contours = []
         retained_indices = []
 
-        # 查询每个点在指定半径内的邻居索引列表（包含自身）
-        # query_ball_point返回的是一个列表的列表，每个子列表是对应点的邻居索引
+        # （）
+        # query_ball_point，
         neighbor_indices_list = kdtree.query_ball_point(centroids, max_distance)
 
         for i, neighbor_indices in enumerate(neighbor_indices_list):
-            # 如果邻居数量>1，说明除了自身外还有其他邻居，不是孤立点
+            # >1，，
             if len(neighbor_indices) > 1:
                 original_idx = valid_indices[i]
                 filtered_contours.append(context.contours[original_idx])

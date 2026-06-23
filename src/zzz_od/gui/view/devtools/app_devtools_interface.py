@@ -18,6 +18,7 @@ from zzz_od.gui.view.devtools.devtools_screenshot_helper_interface import (
     DevtoolsScreenshotHelperInterface,
 )
 from zzz_od.gui.view.devtools.operation_debug_interface import OperationDebugInterface
+from one_dragon.i18n import Lng
 
 
 class AppDevtoolsInterface(PivotNavigatorInterface):
@@ -27,7 +28,7 @@ class AppDevtoolsInterface(PivotNavigatorInterface):
                  parent=None):
         self.ctx: ZContext = ctx
         PivotNavigatorInterface.__init__(self, object_name='app_devtools_interface', parent=parent,
-                                         nav_text_cn='开发工具', nav_icon=FluentIcon.DEVELOPER_TOOLS)
+                                         nav_text_cn=Lng.UI_K_2C509530BF, nav_icon=FluentIcon.DEVELOPER_TOOLS)
 
     def create_sub_interface(self):
         """

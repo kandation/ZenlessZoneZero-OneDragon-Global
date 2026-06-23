@@ -28,15 +28,15 @@ class ConditionalOperatorLoader:
         state_handler_template_sub_dir: list[str],
         read_from_merged: bool = True,
     ):
-        self._read_from_merged: bool = read_from_merged  # 是否从合并的配置文件中读取
-        self._sub_dir: list[str] = sub_dir  # 配置入口文件所在目录
-        self._operation_template_sub_dir: list[str] = operation_template_sub_dir  # 操作模板所在目录
-        self._state_handler_template_sub_dir: list[str] = state_handler_template_sub_dir  # 状态处理器模板所在目录
+        self._read_from_merged: bool = read_from_merged  # See code.
+        self._sub_dir: list[str] = sub_dir  # See code.
+        self._operation_template_sub_dir: list[str] = operation_template_sub_dir  # See code.
+        self._state_handler_template_sub_dir: list[str] = state_handler_template_sub_dir  # See code.
 
-        self._template_name: str = template_name  # 配置入口文件名
+        self._template_name: str = template_name  # See code.
         self._raw_data: dict[str, Any] = {}
 
-        # 配置数据
+        # See code.
         self.scenes: list[Scene] = []
 
     def load(self) -> None:
@@ -60,8 +60,8 @@ class ConditionalOperatorLoader:
         """
         校验配置 有问题时抛出异常
         """
-        usage_states = []  # 已经监听的状态变更
-        normal_scene: bool = False  # 是否已经出现过无触发器的场景
+        usage_states = []  # See code.
+        normal_scene: bool = False  # See code.
         for scene in self.scenes:
             if len(scene.triggers) > 0:
                 for trigger in scene.triggers:
@@ -118,7 +118,7 @@ class ConditionalOperatorLoader:
         Returns:
             list[StateHandler]: 加载模板后的状态处理器列表
         """
-        if handler.state_template is not None:  # 当前是一个模板
+        if handler.state_template is not None:  # See code.
             if handler.state_template in usage_states_handler_templates:
                 raise ValueError('状态处理器模板循环引用 ' + handler.state_template)
             usage_states_handler_templates.add(handler.state_template)
@@ -127,7 +127,7 @@ class ConditionalOperatorLoader:
             data = ConditionalOperatorLoader.load_yaml_config(self._state_handler_template_sub_dir, handler.state_template)
             handlers = data.get("handlers", [])
             for handler_data in handlers:
-                # 递归加载
+                # See code.
                 new_handler = StateHandler(handler_data)
                 new_handlers = self.load_template_for_state_handler(
                     new_handler,
@@ -142,7 +142,7 @@ class ConditionalOperatorLoader:
 
             return all_new_handlers
 
-        if len(handler.sub_handlers) > 0:  # 存在子处理器 则处理子处理器
+        if len(handler.sub_handlers) > 0:  # See code.
             all_new_handlers: list[StateHandler] = []
             for sub_handler in handler.sub_handlers:
                 new_handlers = self.load_template_for_state_handler(

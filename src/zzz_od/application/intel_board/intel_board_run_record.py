@@ -5,7 +5,7 @@ from one_dragon.base.operation.application_run_record import (
 from zzz_od.application.intel_board import intel_board_const
 from zzz_od.application.intel_board.intel_board_config import IntelBoardConfig
 
-# 每次战斗获得的经验值
+# See code.
 EXP_PER_NOTORIOUS_HUNT = 500
 EXP_PER_EXPERT_CHALLENGE = 250
 EXP_TARGET = 5000
@@ -97,5 +97,5 @@ class IntelBoardRunRecord(AppRunRecord):
         if self._should_reset_by_dt():
             self.reset_record()
         elif not self.is_finished_by_week:
-            # 同周未完成：只重置运行状态，保留周计数
+            # ：，
             AppRunRecord.reset_record(self)

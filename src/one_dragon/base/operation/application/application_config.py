@@ -22,7 +22,7 @@ class ApplicationConfig(YamlOperator):
             f"{app_id}.yml",
         )
 
-        # 需要从没有group_id的版本迁移过来 预计 2026-09-21 可以删除这段代码
+        # group_id  2026-09-21
         old_path = os.path.join(
             os_utils.get_path_under_work_dir("config", ('%02d' % instance_idx)),
             f"{app_id}.yml",

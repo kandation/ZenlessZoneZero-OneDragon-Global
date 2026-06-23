@@ -1,0 +1,5217 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ui th
+msgid 'lng_op_confirm'
+msgstr '确认'
+
+msgid 'lng_op_disable_hdr'
+msgstr 'ปิด HDR'
+
+msgid 'lng_op_eat_ramen'
+msgstr 'กินราเมน'
+
+msgid 'lng_op_enter_game'
+msgstr '进入游戏'
+
+msgid 'lng_op_enter_hdd_dungeon'
+msgstr 'เข้าดันgeons HDD'
+
+msgid 'lng_op_go_to_menu'
+msgstr 'ไปเมนู'
+
+msgid 'lng_op_interact'
+msgstr 'โต้ตอบ'
+
+msgid 'lng_op_k_0054f6a48a'
+msgstr '判断副本名称'
+
+msgid 'lng_op_k_009e3180c0'
+msgstr '识别弱点并计算配队'
+
+msgid 'lng_op_k_00cc1111f7'
+msgstr '点击返回'
+
+msgid 'lng_op_k_00dfa22140'
+msgstr '执行指令'
+
+msgid 'lng_op_k_01b880e65d'
+msgstr '点击退出'
+
+msgid 'lng_op_k_023cc04c86'
+msgstr '多间-战斗'
+
+msgid 'lng_op_k_02ad5a5ccc'
+msgstr '输入兑换码'
+
+msgid 'lng_op_k_02e91ded2d'
+msgstr '检查画面'
+
+msgid 'lng_op_k_0508ff47ca'
+msgstr '画面识别'
+
+msgid 'lng_op_k_050bcde168'
+msgstr '选择邦布'
+
+msgid 'lng_op_k_054908821c'
+msgstr '挑战结果处理完成'
+
+msgid 'lng_op_k_0555e9b198'
+msgstr 'ออกระหว่างต่อสู้'
+
+msgid 'lng_op_k_058a3b0882'
+msgstr '点击兑换码'
+
+msgid 'lng_op_k_064205e377'
+msgstr '确认脱离卡死'
+
+msgid 'lng_op_k_06473763bd'
+msgstr '选择专业挑战室'
+
+msgid 'lng_op_k_064be75bd1'
+msgstr '前往定期采办'
+
+msgid 'lng_op_k_065fc44363'
+msgstr '专业挑战室'
+
+msgid 'lng_op_k_0907f145b7'
+msgstr '等待画面加载'
+
+msgid 'lng_op_k_0b2400ce14'
+msgstr '运行指令'
+
+msgid 'lng_op_k_0c2b34d626'
+msgstr '前往零号空洞-入口'
+
+msgid 'lng_op_k_0ca66ea7bf'
+msgstr '选择章节'
+
+msgid 'lng_op_k_0ccff9bbe8'
+msgstr '禁用自动HDR'
+
+msgid 'lng_op_k_0cf8b44081'
+msgstr '挑战完成'
+
+msgid 'lng_op_k_0e46d8d6b7'
+msgstr 'ภารกิจ'
+
+msgid 'lng_op_k_0eb50a4081'
+msgstr '识别并存储优先级'
+
+msgid 'lng_op_k_0ebf1d7a90'
+msgstr '选择数量'
+
+msgid 'lng_op_k_0f47025e40'
+msgstr '重置筛选'
+
+msgid 'lng_op_k_0fc9608904'
+msgstr '开始营业'
+
+msgid 'lng_op_k_10e53103a4'
+msgstr '选择编队确认'
+
+msgid 'lng_op_k_1108cfa128'
+msgstr '对话选咖啡'
+
+msgid 'lng_op_k_12536ae0c5'
+msgstr '游历时间弹窗确认'
+
+msgid 'lng_op_k_12d658166e'
+msgstr '已在邻里街坊-进入好物铺'
+
+msgid 'lng_op_k_134ae355e8'
+msgstr '自定义模版的返回'
+
+msgid 'lng_op_k_137fac623e'
+msgstr '自动运行'
+
+msgid 'lng_op_k_155149d24d'
+msgstr '点击完成'
+
+msgid 'lng_op_k_1622dc9b6b'
+msgstr 'ไม่ทราบ'
+
+msgid 'lng_op_k_16bfd73422'
+msgstr '实战模拟室'
+
+msgid 'lng_op_k_17acd250da'
+msgstr 'เลื่อนลง'
+
+msgid 'lng_op_k_17deb7a522'
+msgstr '识别副本分类'
+
+msgid 'lng_op_k_1809faaedf'
+msgstr '点击派遣'
+
+msgid 'lng_op_k_1889ab7a21'
+msgstr '等级全部领取'
+
+msgid 'lng_op_k_1905ce45f3'
+msgstr '矩阵行动-前往入口'
+
+msgid 'lng_op_k_192bb969cb'
+msgstr '展开子区域列表'
+
+msgid 'lng_op_k_194408a55d'
+msgstr '等待经营画面加载'
+
+msgid 'lng_op_k_199ab82c5a'
+msgstr '选择鸣徽'
+
+msgid 'lng_op_k_1b054b196f'
+msgstr '快速选择'
+
+msgid 'lng_op_k_1b571fc962'
+msgstr '失败退出空洞'
+
+msgid 'lng_op_k_1b9beca193'
+msgstr '检查运行次数'
+
+msgid 'lng_op_k_1c7945a3d9'
+msgstr '选择前往'
+
+msgid 'lng_op_k_1d5620ec56'
+msgstr '选择百通宝商品'
+
+msgid 'lng_op_k_1e19dc14a1'
+msgstr '选择位置'
+
+msgid 'lng_op_k_20086c5da7'
+msgstr '饮茶仙后处理游历'
+
+msgid 'lng_op_k_2498af2c1f'
+msgstr '点击刮刮卡'
+
+msgid 'lng_op_k_263edab14b'
+msgstr '选择后移动'
+
+msgid 'lng_op_k_26a5c575c2'
+msgstr '点击传送'
+
+msgid 'lng_op_k_27de27b8c1'
+msgstr '结束处理'
+
+msgid 'lng_op_k_280acb8a3e'
+msgstr '关闭快捷使用'
+
+msgid 'lng_op_k_28ca5da865'
+msgstr '点击丽都城募'
+
+msgid 'lng_op_k_2a726a32b6'
+msgstr 'ดำเนินการกลุ่มแอป'
+
+msgid 'lng_op_k_2ade593e74'
+msgstr '矩阵行动-点击协战代理人'
+
+msgid 'lng_op_k_2b2d841d60'
+msgstr '检查预备编队'
+
+msgid 'lng_op_k_2b795b81f3'
+msgstr '购买后确定'
+
+msgid 'lng_op_k_2b944f38c1'
+msgstr '识别当前数量'
+
+msgid 'lng_op_k_2bcc0029e5'
+msgstr '准备选择副本'
+
+msgid 'lng_op_k_2c2394ded2'
+msgstr '点击退出战斗'
+
+msgid 'lng_op_k_2c3ac42e5d'
+msgstr '前往游历'
+
+msgid 'lng_op_k_2cb046f4f4'
+msgstr '前往售卖铺'
+
+msgid 'lng_op_k_2cb472ff9c'
+msgstr '初始化'
+
+msgid 'lng_op_k_2d9a519e58'
+msgstr '交互处理'
+
+msgid 'lng_op_k_2e5e8bb0cb'
+msgstr '初始化传送点搜索'
+
+msgid 'lng_op_k_2ea890d436'
+msgstr '恶名狩猎'
+
+msgid 'lng_op_k_2f188614ea'
+msgstr '点击空白处继续'
+
+msgid 'lng_op_k_2fea5b29a3'
+msgstr '处理好物铺'
+
+msgid 'lng_op_k_303365327e'
+msgstr '多间-返回主界面'
+
+msgid 'lng_op_k_3067f8036b'
+msgstr '副本画面识别'
+
+msgid 'lng_op_k_306f5e1a67'
+msgstr '出战确认'
+
+msgid 'lng_op_k_308e6c59d1'
+msgstr 'เลือกหลังต่อสู้'
+
+msgid 'lng_op_k_314cbacf96'
+msgstr '购买云纹徽商品'
+
+msgid 'lng_op_k_315eacd193'
+msgstr 'เลื่อนขึ้น'
+
+msgid 'lng_op_k_321de86119'
+msgstr '刮刮'
+
+msgid 'lng_op_k_32d63583bb'
+msgstr '手柄检测'
+
+msgid 'lng_op_k_332bbdea63'
+msgstr '返回定期采办'
+
+msgid 'lng_op_k_34bc183ea7'
+msgstr '处理德丰大押'
+
+msgid 'lng_op_k_34e96bf784'
+msgstr '钓鱼'
+
+msgid 'lng_op_k_367870ed5f'
+msgstr '处理邦巢'
+
+msgid 'lng_op_k_36a6249fd8'
+msgstr '处理购买动画'
+
+msgid 'lng_op_k_37ef6750e2'
+msgstr '国际服-换服'
+
+msgid 'lng_op_k_3812515d1b'
+msgstr 'ข้อมูล 1'
+
+msgid 'lng_op_k_39273d6289'
+msgstr '点击开始售卖'
+
+msgid 'lng_op_k_39ee129a50'
+msgstr 'โหมดเนื้อเรื่อง'
+
+msgid 'lng_op_k_3acf98e63f'
+msgstr '前往随便观'
+
+msgid 'lng_op_k_3adfbb06f2'
+msgstr '开始前返回大世界'
+
+msgid 'lng_op_k_3b02248ca3'
+msgstr '关闭弹窗'
+
+msgid 'lng_op_k_3b77cdd950'
+msgstr '退出后等待'
+
+msgid 'lng_op_k_3b7da24e8a'
+msgstr '选择弃置'
+
+msgid 'lng_op_k_3bee16a481'
+msgstr '处理自动托管'
+
+msgid 'lng_op_k_3bf3c0a8d6'
+msgstr 'โหนด'
+
+msgid 'lng_op_k_3c44aaec7b'
+msgstr '全部领取'
+
+msgid 'lng_op_k_3caf8c819c'
+msgstr '取消售卖后返回售卖铺'
+
+msgid 'lng_op_k_3e130d9eb6'
+msgstr '进入选择数量'
+
+msgid 'lng_op_k_3fbdecb52e'
+msgstr '进入成功'
+
+msgid 'lng_op_k_3fea7ca76c'
+msgstr 'สถานะ'
+
+msgid 'lng_op_k_408354a6fa'
+msgstr '前往制造'
+
+msgid 'lng_op_k_4269b9a1c3'
+msgstr '选择调查战略'
+
+msgid 'lng_op_k_426e2daedf'
+msgstr '等待退出'
+
+msgid 'lng_op_k_42a7ff4606'
+msgstr '等待返回入口'
+
+msgid 'lng_op_k_43921d76ac'
+msgstr '转向检测'
+
+msgid 'lng_op_k_43d1e28ae3'
+msgstr '选择商品'
+
+msgid 'lng_op_k_43d58d07d4'
+msgstr '点击开工'
+
+msgid 'lng_op_k_44fe741c4e'
+msgstr 'ระหว่างต่อสู้ - เริ่มใหม่'
+
+msgid 'lng_op_k_457b2aecec'
+msgstr '判断下一次'
+
+msgid 'lng_op_k_4593b8661f'
+msgstr '所有应用完成后'
+
+msgid 'lng_op_k_45d4eb1375'
+msgstr '战斗撤退'
+
+msgid 'lng_op_k_4706b1db24'
+msgstr '识别推荐上架'
+
+msgid 'lng_op_k_47ad57d784'
+msgstr '关闭区域信息弹窗'
+
+msgid 'lng_op_k_47dd81c684'
+msgstr '传送副本'
+
+msgid 'lng_op_k_48087c7540'
+msgstr 'ผู้ช่วยภารกิจ'
+
+msgid 'lng_op_k_4812c920c7'
+msgstr '初始化加载'
+
+msgid 'lng_op_k_488c2e0d90'
+msgstr '初始画面识别'
+
+msgid 'lng_op_k_48b6430308'
+msgstr '识别营业状态'
+
+msgid 'lng_op_k_4925b7882b'
+msgstr '矩阵行动-开始挑战'
+
+msgid 'lng_op_k_49fc0ac82f'
+msgstr '无目标处理'
+
+msgid 'lng_op_k_4a50988f83'
+msgstr '上架'
+
+msgid 'lng_op_k_4abbd93a32'
+msgstr '筛选传送点'
+
+msgid 'lng_op_k_4ad5271202'
+msgstr '识别录像带主题'
+
+msgid 'lng_op_k_4c0cc8de69'
+msgstr '前往迷失之地-入口'
+
+msgid 'lng_op_k_4c0ebc2151'
+msgstr '点单后跳过'
+
+msgid 'lng_op_k_4c1842e533'
+msgstr '开始体力计划'
+
+msgid 'lng_op_k_4c763bb67e'
+msgstr 'รัน'
+
+msgid 'lng_op_k_4dcd3eb2f7'
+msgstr '副本特殊移动'
+
+msgid 'lng_op_k_4e1018fbf4'
+msgstr '停止追踪'
+
+msgid 'lng_op_k_5002ee3571'
+msgstr '快速选择确认'
+
+msgid 'lng_op_k_50865d49cb'
+msgstr '从游历返回材料菜单'
+
+msgid 'lng_op_k_511b4b83bb'
+msgstr '尝试交互'
+
+msgid 'lng_op_k_512bf3b3ea'
+msgstr '点击退出战斗确认'
+
+msgid 'lng_op_k_536d0e8136'
+msgstr '更新楼层信息'
+
+msgid 'lng_op_k_53c5b177e2'
+msgstr '不占用点单确认'
+
+msgid 'lng_op_k_558711a267'
+msgstr '点击失败退出完成'
+
+msgid 'lng_op_k_5589803044'
+msgstr '前往绳网'
+
+msgid 'lng_op_k_55a8204dfe'
+msgstr '通关-完成'
+
+msgid 'lng_op_k_5701a8c57b'
+msgstr '战斗超时'
+
+msgid 'lng_op_k_5745df1e60'
+msgstr '更换邦布'
+
+msgid 'lng_op_k_57b1fbbe42'
+msgstr '好物铺-返回邻里'
+
+msgid 'lng_op_k_5833503d4f'
+msgstr '等待战斗画面加载'
+
+msgid 'lng_op_k_58c812c241'
+msgstr '最小缩放'
+
+msgid 'lng_op_k_596cc7e93f'
+msgstr '保存截图'
+
+msgid 'lng_op_k_5a56e74805'
+msgstr '处理饮茶仙'
+
+msgid 'lng_op_k_5b66b3368a'
+msgstr '查看奖励结果'
+
+msgid 'lng_op_k_5bd1c4b0f4'
+msgstr '收获后重新派遣'
+
+msgid 'lng_op_k_5bf7867e33'
+msgstr '打开菜单'
+
+msgid 'lng_op_k_5c15d555d8'
+msgstr '保存错误信息'
+
+msgid 'lng_op_k_5c3afc4137'
+msgstr '初始化自动战斗'
+
+msgid 'lng_op_k_5c783b0bd3'
+msgstr '多间-准备出战'
+
+msgid 'lng_op_k_5ce14d24ba'
+msgstr '确认后处理'
+
+msgid 'lng_op_k_5d4408583c'
+msgstr '持续截图'
+
+msgid 'lng_op_k_5d8e3515df'
+msgstr '准备自动战斗'
+
+msgid 'lng_op_k_5e1872b4af'
+msgstr '选择类型'
+
+msgid 'lng_op_k_5f49ae8a89'
+msgstr '点击派驻'
+
+msgid 'lng_op_k_606fbc0f06'
+msgstr '初始回到大世界'
+
+msgid 'lng_op_k_6154f82f9c'
+msgstr '下层入口处理'
+
+msgid 'lng_op_k_61670cb82d'
+msgstr '打开选择邦布'
+
+msgid 'lng_op_k_619edad384'
+msgstr '矩阵行动-选择代理人'
+
+msgid 'lng_op_k_61d93bc29b'
+msgstr '关闭筛选'
+
+msgid 'lng_op_k_6270c5d98f'
+msgstr '通关交互'
+
+msgid 'lng_op_k_62ab1f560a'
+msgstr 'แก้ไขการทำงานเส้นทาง'
+
+msgid 'lng_op_k_630483d214'
+msgstr '选择武备'
+
+msgid 'lng_op_k_635f255c02'
+msgstr '矩阵行动-选择预备编队'
+
+msgid 'lng_op_k_63afb80165'
+msgstr '判断剩余次数'
+
+msgid 'lng_op_k_63eb3239d7'
+msgstr 'B服新-点击下拉菜单'
+
+msgid 'lng_op_k_644a689ec8'
+msgstr '等待大世界加载'
+
+msgid 'lng_op_k_64fc211d03'
+msgstr '通关后处理'
+
+msgid 'lng_op_k_653eefeb79'
+msgstr '已派遣'
+
+msgid 'lng_op_k_673717061b'
+msgstr '选择周期增益'
+
+msgid 'lng_op_k_6828879512'
+msgstr '选择电量来源'
+
+msgid 'lng_op_k_682cb71cfe'
+msgstr '战斗失败退出'
+
+msgid 'lng_op_k_683f57b496'
+msgstr '加载自动战斗配置'
+
+msgid 'lng_op_k_6877247590'
+msgstr '关闭菜单'
+
+msgid 'lng_op_k_69086de265'
+msgstr '开始前返回'
+
+msgid 'lng_op_k_69415238bb'
+msgstr '下一节点'
+
+msgid 'lng_op_k_6ad79824c7'
+msgstr '轮间等待'
+
+msgid 'lng_op_k_6bd920ba91'
+msgstr '选择宣传员'
+
+msgid 'lng_op_k_6be8c5a027'
+msgstr '打开悬赏委托'
+
+msgid 'lng_op_k_6d50e4ef7c'
+msgstr '点击成长任务'
+
+msgid 'lng_op_k_6d8c409652'
+msgstr '检查并停止托管'
+
+msgid 'lng_op_k_6e90763d4c'
+msgstr '移动靠近交互'
+
+msgid 'lng_op_k_6ed49836c2'
+msgstr '点击确认'
+
+msgid 'lng_op_k_7031f38f1c'
+msgstr '选择子副本'
+
+msgid 'lng_op_k_70dd28b769'
+msgstr '启用自动HDR'
+
+msgid 'lng_op_k_70f8e5a03c'
+msgstr '点击携带'
+
+msgid 'lng_op_k_7173f80900'
+msgstr '拒绝'
+
+msgid 'lng_op_k_71fa3bd0e5'
+msgstr '登录成功'
+
+msgid 'lng_op_k_721512cd6a'
+msgstr '获取应用组配置'
+
+msgid 'lng_op_k_723561de78'
+msgstr '购买百通宝商品'
+
+msgid 'lng_op_k_728ff4fc2f'
+msgstr '完成后返回'
+
+msgid 'lng_op_k_7302aba8e0'
+msgstr '选择恶名狩猎'
+
+msgid 'lng_op_k_732fc383d6'
+msgstr '开始恶名狩猎'
+
+msgid 'lng_op_k_738f89d3a5'
+msgstr '兜底选择'
+
+msgid 'lng_op_k_741acc93f2'
+msgstr 'กำลังหยุดชั่วคราว'
+
+msgid 'lng_op_k_741d3a99f0'
+msgstr '点击开始制造'
+
+msgid 'lng_op_k_749395b4d0'
+msgstr '丽都周纪'
+
+msgid 'lng_op_k_74e132842d'
+msgstr '前往更多功能画面'
+
+msgid 'lng_op_k_75d7903bc5'
+msgstr '前往邻里街坊'
+
+msgid 'lng_op_k_77f229959e'
+msgstr '处理寻路失败'
+
+msgid 'lng_op_k_78e5257fcc'
+msgstr '派遣游历小队'
+
+msgid 'lng_op_k_795268fef7'
+msgstr '退出战斗'
+
+msgid 'lng_op_k_79a5860f40'
+msgstr '点击结算按钮'
+
+msgid 'lng_op_k_79b6cc397e'
+msgstr '关闭燃竭模式'
+
+msgid 'lng_op_k_79dfed63e2'
+msgstr '初始化上下文'
+
+msgid 'lng_op_k_7a939204b6'
+msgstr '国服-输入账号密码-新'
+
+msgid 'lng_op_k_7b684e4f56'
+msgstr '选择货架开始售卖'
+
+msgid 'lng_op_k_7cbc7fc245'
+msgstr '选择副本类型'
+
+msgid 'lng_op_k_7d1c5a0de3'
+msgstr '点击菜单'
+
+msgid 'lng_op_k_7dab17d544'
+msgstr '检测新兑换码'
+
+msgid 'lng_op_k_7e2b40fc86'
+msgstr '选择节点'
+
+msgid 'lng_op_k_7e493f83ac'
+msgstr '点击出战'
+
+msgid 'lng_op_k_7e58fb66d9'
+msgstr '选择编队'
+
+msgid 'lng_op_k_7e89017f51'
+msgstr '点击拆解确认'
+
+msgid 'lng_op_k_7ecd39ac72'
+msgstr '点击录像带入口'
+
+msgid 'lng_op_k_7ef71f86c6'
+msgstr '战斗失败撤退'
+
+msgid 'lng_op_k_805d8d51cf'
+msgstr '点击进入游戏'
+
+msgid 'lng_op_k_80e252fc70'
+msgstr '检查回到委托列表'
+
+msgid 'lng_op_k_81855c088a'
+msgstr '兑换后确认'
+
+msgid 'lng_op_k_8185b85cab'
+msgstr '执行应用'
+
+msgid 'lng_op_k_821e0282aa'
+msgstr '识别编队角色'
+
+msgid 'lng_op_k_8294e0ed39'
+msgstr '打开筛选'
+
+msgid 'lng_op_k_82a3087679'
+msgstr '自动战斗结束'
+
+msgid 'lng_op_k_834e7351a5'
+msgstr '点击等级回馈'
+
+msgid 'lng_op_k_8407102286'
+msgstr '战斗前移动'
+
+msgid 'lng_op_k_84a2f40385'
+msgstr 'เพิ่มการทำงาน'
+
+msgid 'lng_op_k_84a3c5a6da'
+msgstr '电量确认'
+
+msgid 'lng_op_k_84feebf53c'
+msgstr '处理售卖铺'
+
+msgid 'lng_op_k_85936242fc'
+msgstr '对话'
+
+msgid 'lng_op_k_85a8e126b9'
+msgstr '进入副本'
+
+msgid 'lng_op_k_85c02ffa2c'
+msgstr '抉择深度追猎'
+
+msgid 'lng_op_k_86eb468fa7'
+msgstr '点击可收获'
+
+msgid 'lng_op_k_8711c56c7b'
+msgstr '检查邦布类型'
+
+msgid 'lng_op_k_87412c9a85'
+msgstr '矩阵行动-点击预备编队'
+
+msgid 'lng_op_k_87bb5bbcc3'
+msgstr 'ว่าง'
+
+msgid 'lng_op_k_87f56f17ef'
+msgstr '战斗结果-确定'
+
+msgid 'lng_op_k_88a59948dd'
+msgstr '选择委托'
+
+msgid 'lng_op_k_88fa853ec9'
+msgstr '跳过或结束计划'
+
+msgid 'lng_op_k_89d65214bc'
+msgstr '抉择恶名狩猎'
+
+msgid 'lng_op_k_8bd843bfad'
+msgstr '识别电量'
+
+msgid 'lng_op_k_8bf32762ce'
+msgstr '完成后等待加载'
+
+msgid 'lng_op_k_8c4b899dd6'
+msgstr '点单'
+
+msgid 'lng_op_k_8cbf72ff61'
+msgstr '出战'
+
+msgid 'lng_op_k_8d062277ef'
+msgstr '开始前等待入口加载'
+
+msgid 'lng_op_k_8d5f7f31d1'
+msgstr '更新优先级'
+
+msgid 'lng_op_k_8dfbf031d6'
+msgstr '选择等级'
+
+msgid 'lng_op_k_8e72dad929'
+msgstr '点击挑战结果退出'
+
+msgid 'lng_op_k_8e755fabb5'
+msgstr '定期采办提交'
+
+msgid 'lng_op_k_8efb38d910'
+msgstr '执行按键'
+
+msgid 'lng_op_k_8f5e3e8ab3'
+msgstr '检查邦布'
+
+msgid 'lng_op_k_8f9c88a3f5'
+msgstr '结束后返回'
+
+msgid 'lng_op_k_915018f275'
+msgstr '初始化模型'
+
+msgid 'lng_op_k_91ca897365'
+msgstr '入口OCR-点击周期'
+
+msgid 'lng_op_k_9309434bbe'
+msgstr '多间-战斗结束'
+
+msgid 'lng_op_k_943e6d3324'
+msgstr '日常'
+
+msgid 'lng_op_k_946dea2529'
+msgstr '点击情报板'
+
+msgid 'lng_op_k_94ce43dd67'
+msgstr '恢复后处理'
+
+msgid 'lng_op_k_9543aeadd2'
+msgstr '点击后确定'
+
+msgid 'lng_op_k_957f1bb254'
+msgstr '切换账号重新打开游戏'
+
+msgid 'lng_op_k_95ba855290'
+msgstr '加载配置'
+
+msgid 'lng_op_k_95db3c1e0d'
+msgstr '点击奖励入口'
+
+msgid 'lng_op_k_9650794ba8'
+msgstr '点单后确认'
+
+msgid 'lng_op_k_96865157b1'
+msgstr '执行传送'
+
+msgid 'lng_op_k_96d7a076c4'
+msgstr '完成后返回大世界'
+
+msgid 'lng_op_k_96feb87a80'
+msgstr '移动前转向'
+
+msgid 'lng_op_k_9769f62afa'
+msgstr '点击开始游戏'
+
+msgid 'lng_op_k_97bc182b87'
+msgstr '获取卦象'
+
+msgid 'lng_op_k_983dbb845a'
+msgstr '移动完成'
+
+msgid 'lng_op_k_984e3a4c67'
+msgstr '层间移动'
+
+msgid 'lng_op_k_98c426b4c2'
+msgstr 'เลือกดันgeons'
+
+msgid 'lng_op_k_99cf778775'
+msgstr '接取失败'
+
+msgid 'lng_op_k_9a80b32b43'
+msgstr '营业后确认'
+
+msgid 'lng_op_k_9ac16f1573'
+msgstr '识别初始画面'
+
+msgid 'lng_op_k_9b60d86938'
+msgstr '前往菜单画面'
+
+msgid 'lng_op_k_9b6370e626'
+msgstr '战斗结束'
+
+msgid 'lng_op_k_9b813e3119'
+msgstr '向前移动准备战斗'
+
+msgid 'lng_op_k_9b9d683fde'
+msgstr '快捷手册-日常'
+
+msgid 'lng_op_k_9bd8fad4ca'
+msgstr '打开并进入游戏'
+
+msgid 'lng_op_k_9d9262eb5c'
+msgstr '已在好物铺-购买'
+
+msgid 'lng_op_k_9d98742fe6'
+msgstr '点击拆解'
+
+msgid 'lng_op_k_9e7448a02e'
+msgstr '选择副本分类'
+
+msgid 'lng_op_k_9f78760e80'
+msgstr '处理游历'
+
+msgid 'lng_op_k_a1ba1c72cb'
+msgstr '通关次数'
+
+msgid 'lng_op_k_a2816cc4a2'
+msgstr '等待拉面店加载'
+
+msgid 'lng_op_k_a2b3b3b014'
+msgstr '识别家政券数量'
+
+msgid 'lng_op_k_a38480dc57'
+msgstr '战斗中'
+
+msgid 'lng_op_k_a39d077168'
+msgstr '选择传送点'
+
+msgid 'lng_op_k_a3e3b88377'
+msgstr '开始'
+
+msgid 'lng_op_k_a42670ba6b'
+msgstr '无法派遣'
+
+msgid 'lng_op_k_a4c6e4e021'
+msgstr '返回随便观'
+
+msgid 'lng_op_k_a68afcfa66'
+msgstr '主动退出'
+
+msgid 'lng_op_k_a784b0e6ee'
+msgstr '非战斗画面识别'
+
+msgid 'lng_op_k_a8f5c84641'
+msgstr '选择模式'
+
+msgid 'lng_op_k_a8f8a78343'
+msgstr '确认电量来源'
+
+msgid 'lng_op_k_aa7cfd746e'
+msgstr '点击自动选择邦布'
+
+msgid 'lng_op_k_aa98466b20'
+msgstr 'รันเส้นทาง'
+
+msgid 'lng_op_k_ab9632473b'
+msgstr '所有节点完成'
+
+msgid 'lng_op_k_ab97f6baab'
+msgstr '效果确认'
+
+msgid 'lng_op_k_acbdf03210'
+msgstr '打开情报板'
+
+msgid 'lng_op_k_acd5cb847a'
+msgstr 'ล้มเหลว'
+
+msgid 'lng_op_k_ad849cb970'
+msgstr '停止追踪后返回大世界'
+
+msgid 'lng_op_k_ae21163420'
+msgstr '恢复电量'
+
+msgid 'lng_op_k_aebe6dcf46'
+msgstr '查找下一条计划'
+
+msgid 'lng_op_k_af59f64b9b'
+msgstr '识别低等级'
+
+msgid 'lng_op_k_afc09c80c9'
+msgstr '识别特殊移动'
+
+msgid 'lng_op_k_afd5dcd4eb'
+msgstr '切换账号后处理'
+
+msgid 'lng_op_k_b0ef904897'
+msgstr '丢弃'
+
+msgid 'lng_op_k_b1c5566d0e'
+msgstr '切换到云纹徽-周期'
+
+msgid 'lng_op_k_b27e27406e'
+msgstr '返回界面'
+
+msgid 'lng_op_k_b2a1945b69'
+msgstr '打开地图'
+
+msgid 'lng_op_k_b2c8fad7a3'
+msgstr '等待入口加载'
+
+msgid 'lng_op_k_b2d09ee451'
+msgstr '矩阵行动-前往挑战'
+
+msgid 'lng_op_k_b300285148'
+msgstr 'กำลังเดินทาง'
+
+msgid 'lng_op_k_b793d3f0f3'
+msgstr 'กำลังขาย'
+
+msgid 'lng_op_k_b7ae2d59ea'
+msgstr '查看双倍活动'
+
+msgid 'lng_op_k_b7b0f98475'
+msgstr '前往饮茶仙'
+
+msgid 'lng_op_k_b7b8ac1874'
+msgstr '等待加载'
+
+msgid 'lng_op_k_b8190fca0d'
+msgstr '多间-选择房间'
+
+msgid 'lng_op_k_b9048fb1a3'
+msgstr '战斗后移动'
+
+msgid 'lng_op_k_b904ab875c'
+msgstr '开始自动战斗'
+
+msgid 'lng_op_k_b9d71d821e'
+msgstr '购买云纹徽商品后处理'
+
+msgid 'lng_op_k_b9d8f7d238'
+msgstr '点击游历小队'
+
+msgid 'lng_op_k_ba46afc342'
+msgstr '点击退出确认'
+
+msgid 'lng_op_k_baa6129ca7'
+msgstr '领取奖励'
+
+msgid 'lng_op_k_bb89510d08'
+msgstr '执行路线'
+
+msgid 'lng_op_k_bc964b74dd'
+msgstr '确认离开'
+
+msgid 'lng_op_k_bd70cfd75e'
+msgstr '确认营业'
+
+msgid 'lng_op_k_bd846a5596'
+msgstr '等待切换账号可按'
+
+msgid 'lng_op_k_bd887c0b09'
+msgstr '加载动作指令'
+
+msgid 'lng_op_k_bdb344096e'
+msgstr '刷新委托'
+
+msgid 'lng_op_k_be5c1bfb70'
+msgstr '点击前往'
+
+msgid 'lng_op_k_be7373ecb7'
+msgstr '关闭奖励'
+
+msgid 'lng_op_k_bedf850d24'
+msgstr '上架筛选'
+
+msgid 'lng_op_k_bf0a42fe38'
+msgstr '挑战结果处理确定'
+
+msgid 'lng_op_k_bfe4d8d69e'
+msgstr '点击派遣弹窗确认'
+
+msgid 'lng_op_k_c07cd98b08'
+msgstr '选择TAB'
+
+msgid 'lng_op_k_c102373506'
+msgstr '制造派驻'
+
+msgid 'lng_op_k_c1172d9a8e'
+msgstr '判断再来一次'
+
+msgid 'lng_op_k_c13ce8f11a'
+msgstr '点击游历完成'
+
+msgid 'lng_op_k_c15b667179'
+msgstr '前往分解画面'
+
+msgid 'lng_op_k_c1ff2834bb'
+msgstr '国际服-输入账号密码'
+
+msgid 'lng_op_k_c221ca9cb1'
+msgstr '设置起始坐标'
+
+msgid 'lng_op_k_c29e357ea0'
+msgstr '购买结束'
+
+msgid 'lng_op_k_c2ddf07bc7'
+msgstr '处理节点'
+
+msgid 'lng_op_k_c3f01ab0b9'
+msgstr '点击聘用'
+
+msgid 'lng_op_k_c46f50f439'
+msgstr '切换到百通宝-周期'
+
+msgid 'lng_op_k_c4b0e20abc'
+msgstr '尝试查找编队'
+
+msgid 'lng_op_k_c4c9c30d71'
+msgstr '重新开始-确认'
+
+msgid 'lng_op_k_c51e2ce295'
+msgstr '关闭经营页面'
+
+msgid 'lng_op_k_c562ea0080'
+msgstr '检查定期采办委托'
+
+msgid 'lng_op_k_c58f1aa902'
+msgstr '入口OCR-点击目标副本'
+
+msgid 'lng_op_k_c5c50ddb12'
+msgstr '选择配队'
+
+msgid 'lng_op_k_c5e1f01e3d'
+msgstr '点击选择'
+
+msgid 'lng_op_k_c63dd3e808'
+msgstr 'เทเลพอร์ตบนแผนที่'
+
+msgid 'lng_op_k_c64c0a02ed'
+msgstr '检测游戏窗口'
+
+msgid 'lng_op_k_c7524d1b3a'
+msgstr '任务全部领取'
+
+msgid 'lng_op_k_c794ce99de'
+msgstr '切换实例配置'
+
+msgid 'lng_op_k_c83696e119'
+msgstr '传送回录像店'
+
+msgid 'lng_op_k_c8607c58f4'
+msgstr '等待咖啡店加载'
+
+msgid 'lng_op_k_c9ec594b98'
+msgstr '鸣徽催化'
+
+msgid 'lng_op_k_ca642be04e'
+msgstr '结果统计'
+
+msgid 'lng_op_k_cd0b9aca27'
+msgstr 'ลบที่เลือก'
+
+msgid 'lng_op_k_cdf1544c39'
+msgstr '前往制作'
+
+msgid 'lng_op_k_cea696646b'
+msgstr '选择库存不足货架'
+
+msgid 'lng_op_k_ceed01cd94'
+msgstr '点击宣传员入口'
+
+msgid 'lng_op_k_d09cbbce58'
+msgstr '打开3D地图'
+
+msgid 'lng_op_k_d0fcf332a0'
+msgstr '识别悬赏委托完成进度'
+
+msgid 'lng_op_k_d144a4a65f'
+msgstr '点击预备编队'
+
+msgid 'lng_op_k_d1b98dc95e'
+msgstr '点击离开'
+
+msgid 'lng_op_k_d308ec249f'
+msgstr '点击更多'
+
+msgid 'lng_op_k_d592b49db6'
+msgstr '区域巡防'
+
+msgid 'lng_op_k_d5a27d4963'
+msgstr ''
+
+msgid 'lng_op_k_d679aea3aa'
+msgstr 'กำลังรัน'
+
+msgid 'lng_op_k_d708601cd9'
+msgstr '多间-战斗失败'
+
+msgid 'lng_op_k_d72043c596'
+msgstr '前往邦巢'
+
+msgid 'lng_op_k_d72832d901'
+msgstr '准备下一轮'
+
+msgid 'lng_op_k_d861606810'
+msgstr '入口OCR-点击常规'
+
+msgid 'lng_op_k_d89666e308'
+msgstr '领取积分'
+
+msgid 'lng_op_k_d8e807f1ed'
+msgstr '运行应用组'
+
+msgid 'lng_op_k_d9665506a3'
+msgstr '未知画面'
+
+msgid 'lng_op_k_da656945ec'
+msgstr '确认恢复电量'
+
+msgid 'lng_op_k_db047a9c19'
+msgstr '点击开始'
+
+msgid 'lng_op_k_db2cee37ea'
+msgstr '搜索传送点循环'
+
+msgid 'lng_op_k_dc612f1c79'
+msgstr '交互后处理'
+
+msgid 'lng_op_k_dcbf41c7a4'
+msgstr '交互失败'
+
+msgid 'lng_op_k_dcdc1b0407'
+msgstr '矩阵行动-点击下一步'
+
+msgid 'lng_op_k_dd442b73a2'
+msgstr 'B服-输入账号密码'
+
+msgid 'lng_op_k_dd5aad23ca'
+msgstr '处理制造坊'
+
+msgid 'lng_op_k_ddfb7d7e47'
+msgstr '闪避判断'
+
+msgid 'lng_op_k_de5f93eb6e'
+msgstr '检查进度'
+
+msgid 'lng_op_k_de9cc3dd82'
+msgstr 'ประเภทการทำงาน'
+
+msgid 'lng_op_k_defc03ce09'
+msgstr '选择咖啡'
+
+msgid 'lng_op_k_e018fade89'
+msgstr '选择游历时间'
+
+msgid 'lng_op_k_e0604e9ada'
+msgstr '检查缺少的素材'
+
+msgid 'lng_op_k_e08b312edb'
+msgstr '选择难度'
+
+msgid 'lng_op_k_e1098bd174'
+msgstr '结算周期上限'
+
+msgid 'lng_op_k_e183c6f133'
+msgstr '寻找委托'
+
+msgid 'lng_op_k_e26fd0303f'
+msgstr '鸣徽交易'
+
+msgid 'lng_op_k_e2a58d1cbb'
+msgstr '选择子区域'
+
+msgid 'lng_op_k_e2bad34e32'
+msgstr '选择代理人方案'
+
+msgid 'lng_op_k_e2fb0b7161'
+msgstr '选择主题'
+
+msgid 'lng_op_k_e5e24dd167'
+msgstr '派遣成功'
+
+msgid 'lng_op_k_e7824959e7'
+msgstr '打开邮件'
+
+msgid 'lng_op_k_e8c5d7ee4c'
+msgstr '成功后返回'
+
+msgid 'lng_op_k_e9045c749a'
+msgstr '处理家政券'
+
+msgid 'lng_op_k_ea6a6c6422'
+msgstr '轮次结束判定'
+
+msgid 'lng_op_k_eaeb621df7'
+msgstr '国服-输入账号密码'
+
+msgid 'lng_op_k_eaf4789c80'
+msgstr '等待游戏打开'
+
+msgid 'lng_op_k_eb3bf178c2'
+msgstr '选择云纹徽商品'
+
+msgid 'lng_op_k_ebb18e6a28'
+msgstr '前往副本画面'
+
+msgid 'lng_op_k_ecff77a8d4'
+msgstr '使用'
+
+msgid 'lng_op_k_ed624f54dd'
+msgstr '处理战斗失败'
+
+msgid 'lng_op_k_eda26d7514'
+msgstr '选择拉面'
+
+msgid 'lng_op_k_eeda260c6a'
+msgstr 'ข้อมูล 2'
+
+msgid 'lng_op_k_f01d639843'
+msgstr '打开调查战略列表'
+
+msgid 'lng_op_k_f0d1c51ab0'
+msgstr '购买百通宝商品后处理'
+
+msgid 'lng_op_k_f24227c64c'
+msgstr '委托代行中弹窗'
+
+msgid 'lng_op_k_f306209a0a'
+msgstr '选择新派遣'
+
+msgid 'lng_op_k_f455aab199'
+msgstr '矩阵行动-等待代理人列表'
+
+msgid 'lng_op_k_f4cb29bd98'
+msgstr '识别商店类型'
+
+msgid 'lng_op_k_f53062d028'
+msgstr '进入藏品页面'
+
+msgid 'lng_op_k_f55db44d64'
+msgstr '多间-出战'
+
+msgid 'lng_op_k_f59d2bfd35'
+msgstr 'กำลังผลิต'
+
+msgid 'lng_op_k_f7667b411a'
+msgstr '接取委托'
+
+msgid 'lng_op_k_f7ff5e031d'
+msgstr '加载自动战斗指令'
+
+msgid 'lng_op_k_f89c1e423b'
+msgstr '自动战斗模式'
+
+msgid 'lng_op_k_f8b55bf1a2'
+msgstr '区域类型初始化'
+
+msgid 'lng_op_k_f91c4f940f'
+msgstr '点击取消售卖'
+
+msgid 'lng_op_k_faa170c2c8'
+msgstr '查找并选择下一个可执行任务'
+
+msgid 'lng_op_k_faaadc447b'
+msgstr 'ลำดับ'
+
+msgid 'lng_op_k_fb59546918'
+msgstr '矩阵行动-选择协战代理人'
+
+msgid 'lng_op_k_fcd1bed87b'
+msgstr '选择游戏'
+
+msgid 'lng_op_k_fd27978630'
+msgstr '打开恢复界面'
+
+msgid 'lng_op_k_fd6d4c582b'
+msgstr '发送通知'
+
+msgid 'lng_op_k_fd8ea6acc4'
+msgstr '移动交互'
+
+msgid 'lng_op_k_fda947ae04'
+msgstr '更多选择登出'
+
+msgid 'lng_op_k_fdba82fdfd'
+msgstr 'B服新-选择登录过的账号'
+
+msgid 'lng_op_k_fe65f8b6dc'
+msgstr '脱困'
+
+msgid 'lng_op_k_fea95b5f8a'
+msgstr '识别活跃度'
+
+msgid 'lng_op_k_fec3c0ab5b'
+msgstr '前往德丰大押'
+
+msgid 'lng_op_k_feebb847c2'
+msgstr '购买藏品'
+
+msgid 'lng_op_k_ff190ad89e'
+msgstr '返回菜单'
+
+msgid 'lng_op_k_ff3d400d56'
+msgstr '更多登出确认'
+
+msgid 'lng_op_k_ffd2d7ef1b'
+msgstr '点击奖励'
+
+msgid 'lng_op_open_and_login_game'
+msgstr 'เปิดและล็อกอินเกม'
+
+msgid 'lng_op_open_game'
+msgstr 'เปิดเกม'
+
+msgid 'lng_op_open_quick_manual'
+msgstr 'เปิดคู่มือด่วน'
+
+msgid 'lng_op_restore_hdr'
+msgstr 'คืนค่า HDR'
+
+msgid 'lng_op_return_to_world'
+msgstr 'กลับโลกเปิด'
+
+msgid 'lng_op_run_energy_plan_after_completion'
+msgstr 'รันแผนพลังงานหลังจบ'
+
+msgid 'lng_op_select_category'
+msgstr 'เลือกหมวดหมู่'
+
+msgid 'lng_op_select_predefined_team'
+msgstr 'เลือกทีมสำรอง'
+
+msgid 'lng_op_select_tab'
+msgstr 'เลือกแท็บ'
+
+msgid 'lng_op_simulate_key'
+msgstr 'จำลองปุ่ม'
+
+msgid 'lng_op_snake_vs_snake_suicide'
+msgstr 'Snake vs Snake ฆ่าตัวตาย'
+
+msgid 'lng_op_start_arcade_game'
+msgstr 'เริ่มเกมอาร์เคด'
+
+msgid 'lng_op_success'
+msgstr 'สำเร็จ'
+
+msgid 'lng_op_switch_account'
+msgstr 'สลับบัญชี'
+
+msgid 'lng_op_teleport'
+msgstr 'เทเลพอร์ต'
+
+msgid 'lng_op_wait_for_world_screen'
+msgstr 'รอหน้าจอโลกเปิด'
+
+msgid 'lng_status_k_00a5c795b1'
+msgstr '房间挑战完成'
+
+msgid 'lng_status_k_00c0adb89c'
+msgstr '点击S级邦布'
+
+msgid 'lng_status_k_00f3e26d43'
+msgstr '检测剧情模式'
+
+msgid 'lng_status_k_01f0a6e4e6'
+msgstr '需要重新识别'
+
+msgid 'lng_status_k_0253001221'
+msgstr '次数用尽'
+
+msgid 'lng_status_k_03826e76e0'
+msgstr '继续挑战-矩阵行动'
+
+msgid 'lng_status_k_03d54467d2'
+msgstr '普通战斗-完成'
+
+msgid 'lng_status_k_051b7edcec'
+msgstr '完成通关次数'
+
+msgid 'lng_status_k_0596e2ad4d'
+msgstr '多间模式'
+
+msgid 'lng_status_k_07371167e5'
+msgstr '大世界-战斗'
+
+msgid 'lng_status_k_078c9000c9'
+msgstr '未识别弹窗'
+
+msgid 'lng_status_k_089260a1f4'
+msgstr '已返回邻里街坊'
+
+msgid 'lng_status_k_0bb45ba560'
+msgstr '周期挑战无剩余次数'
+
+msgid 'lng_status_k_0be5aa6087'
+msgstr 'B服新-同意隐私政策'
+
+msgid 'lng_status_k_0bf341e203'
+msgstr '返回战斗'
+
+msgid 'lng_status_k_0d266354e6'
+msgstr '下一阶段'
+
+msgid 'lng_status_k_0e5f8722f0'
+msgstr '游历完成'
+
+msgid 'lng_status_k_0fff4982f4'
+msgstr '未识别到副本'
+
+msgid 'lng_status_k_11f77cc205'
+msgstr '普通战斗-撤退'
+
+msgid 'lng_status_k_12458a06a5'
+msgstr '按钮-制造'
+
+msgid 'lng_status_k_12c6d6d445'
+msgstr '未匹配到目标文本'
+
+msgid 'lng_status_k_141749c807'
+msgstr '已完成基本次数'
+
+msgid 'lng_status_k_15d3002a72'
+msgstr '等待咖啡店加载失败，重传送超限'
+
+msgid 'lng_status_k_169912e7b5'
+msgstr '路线已全部完成'
+
+msgid 'lng_status_k_1ade8c0312'
+msgstr '按键可用-特殊攻击'
+
+msgid 'lng_status_k_1b4a4a8119'
+msgstr '继续使用电量'
+
+msgid 'lng_status_k_1b623b5346'
+msgstr '优先级无返回'
+
+msgid 'lng_status_k_1cacab636b'
+msgstr '找不到商品或已完成'
+
+msgid 'lng_status_k_1d12221d50'
+msgstr '零号空洞-挑战结果'
+
+msgid 'lng_status_k_1df6bf657c'
+msgstr '点击兑换确认失败'
+
+msgid 'lng_status_k_1f0423571b'
+msgstr '重开游戏成功'
+
+msgid 'lng_status_k_2129e5c52e'
+msgstr '已选择邦布'
+
+msgid 'lng_status_k_22c7dfbd9c'
+msgstr '没有可运行的计划'
+
+msgid 'lng_status_k_2322c7b4c7'
+msgstr '未找到可购买商品'
+
+msgid 'lng_status_k_2333169eef'
+msgstr '无剩余次数'
+
+msgid 'lng_status_k_23d0eed8b1'
+msgstr '下一个'
+
+msgid 'lng_status_k_242cfc5f9e'
+msgstr '识别朝向失败'
+
+msgid 'lng_status_k_253a52cb5a'
+msgstr '进入轮间等待'
+
+msgid 'lng_status_k_27b1504194'
+msgstr '无需选择'
+
+msgid 'lng_status_k_29931d1379'
+msgstr '未安装虚拟手柄依赖'
+
+msgid 'lng_status_k_2ad676a008'
+msgstr '移动失败'
+
+msgid 'lng_status_k_2ee62eeccc'
+msgstr '战斗失败'
+
+msgid 'lng_status_k_3238c84d6a'
+msgstr '进入下层'
+
+msgid 'lng_status_k_32673fdef7'
+msgstr '等待对话框加载'
+
+msgid 'lng_status_k_3623a5a152'
+msgstr '未识别邦布类型'
+
+msgid 'lng_status_k_369662b059'
+msgstr '翻页'
+
+msgid 'lng_status_k_36ffeb68a0'
+msgstr '已开放前往挑战'
+
+msgid 'lng_status_k_379175566d'
+msgstr '需要更新优先级'
+
+msgid 'lng_status_k_3794af13eb'
+msgstr '无需停止追踪'
+
+msgid 'lng_status_k_38204a9258'
+msgstr '无法识别武备槽位'
+
+msgid 'lng_status_k_38fb26b404'
+msgstr '战斗结果-再来一次'
+
+msgid 'lng_status_k_393d213ec1'
+msgstr '迷失之地-入口'
+
+msgid 'lng_status_k_39f26be827'
+msgstr '未发现新委托'
+
+msgid 'lng_status_k_3a250ce4cb'
+msgstr '未在大世界'
+
+msgid 'lng_status_k_3cbc0694b1'
+msgstr '已达上限'
+
+msgid 'lng_status_k_3e078c8752'
+msgstr '已显示目标副本入口'
+
+msgid 'lng_status_k_3f3db540a7'
+msgstr '战斗区域'
+
+msgid 'lng_status_k_3ff8b90997'
+msgstr 'ระบุระยะทางล้มเหลว'
+
+msgid 'lng_status_k_405893e6c2'
+msgstr '继续前往副本'
+
+msgid 'lng_status_k_40f10ebaaa'
+msgstr '无法识别武备名称'
+
+msgid 'lng_status_k_419ab2c6df'
+msgstr '预备编队已加载'
+
+msgid 'lng_status_k_44551d6f66'
+msgstr '国际服-账号密码进入游戏'
+
+msgid 'lng_status_k_44848a0506'
+msgstr '本轮计划已完成'
+
+msgid 'lng_status_k_44dfed2154'
+msgstr '需选择类型'
+
+msgid 'lng_status_k_47ddcda40e'
+msgstr '不在邦巢界面，等待加载'
+
+msgid 'lng_status_k_480e835943'
+msgstr '未识别到确定按钮'
+
+msgid 'lng_status_k_4958d544bb'
+msgstr '未选择邦布'
+
+msgid 'lng_status_k_4c13a4cfef'
+msgstr '未能识别当前画面'
+
+msgid 'lng_status_k_4e9b4053cd'
+msgstr '无需支援'
+
+msgid 'lng_status_k_4ecad44154'
+msgstr '没找到目标咖啡'
+
+msgid 'lng_status_k_4fd4960067'
+msgstr '已完成一轮计划'
+
+msgid 'lng_status_k_504af71f06'
+msgstr '未识别UP代理人'
+
+msgid 'lng_status_k_50998f0296'
+msgstr '有新的兑换码'
+
+msgid 'lng_status_k_50ed297c4f'
+msgstr '未开启自动托管'
+
+msgid 'lng_status_k_52e3944627'
+msgstr '已滑动次数达到上限'
+
+msgid 'lng_status_k_53a623b6aa'
+msgstr '准备最终退出'
+
+msgid 'lng_status_k_53f49d9a4d'
+msgstr '当期剩余奖励次数'
+
+msgid 'lng_status_k_540c4bc9a1'
+msgstr '已点单'
+
+msgid 'lng_status_k_541fd2d395'
+msgstr '持有上限'
+
+msgid 'lng_status_k_5422edb803'
+msgstr '等待完成'
+
+msgid 'lng_status_k_5498819486'
+msgstr '选择失败'
+
+msgid 'lng_status_k_55e5c6d00d'
+msgstr '价格低于配置要求'
+
+msgid 'lng_status_k_56334fa21e'
+msgstr '对话点单'
+
+msgid 'lng_status_k_578b1ea166'
+msgstr '兑换码兑换'
+
+msgid 'lng_status_k_5900862798'
+msgstr '随便观-入口'
+
+msgid 'lng_status_k_59396d6738'
+msgstr '电量不足'
+
+msgid 'lng_status_k_599f9496d2'
+msgstr '不可贪杯确认'
+
+msgid 'lng_status_k_5b3440c0f6'
+msgstr '未配置恶名狩猎计划'
+
+msgid 'lng_status_k_5bdb55cde0'
+msgstr '重新选择电量来源'
+
+msgid 'lng_status_k_5c45c72102'
+msgstr '路线或开始下标有误'
+
+msgid 'lng_status_k_5ce8a3eacb'
+msgstr '已安装虚拟手柄依赖'
+
+msgid 'lng_status_k_5d354ba5b2'
+msgstr '战斗结果-完成'
+
+msgid 'lng_status_k_5d77797d30'
+msgstr '未识别当前画面'
+
+msgid 'lng_status_k_5d82c3932e'
+msgstr '继续识别目标'
+
+msgid 'lng_status_k_5e3a0df8eb'
+msgstr '接应支援代理人'
+
+msgid 'lng_status_k_605d1339df'
+msgstr '识别不到选项'
+
+msgid 'lng_status_k_60d2ac2ec0'
+msgstr '战斗结束-撤退'
+
+msgid 'lng_status_k_62b340241a'
+msgstr '全部兑换完毕'
+
+msgid 'lng_status_k_641e3dd68e'
+msgstr '未识别到目标'
+
+msgid 'lng_status_k_649346d471'
+msgstr '所有节点都完成挑战'
+
+msgid 'lng_status_k_654d230d2a'
+msgstr '尝试脱困'
+
+msgid 'lng_status_k_668158f1b7'
+msgstr '按钮-挑战-确认'
+
+msgid 'lng_status_k_680717c779'
+msgstr '已返回邦巢界面'
+
+msgid 'lng_status_k_68111310ae'
+msgstr '迷失之地-挑战结果'
+
+msgid 'lng_status_k_68209b8d88'
+msgstr '购买成功'
+
+msgid 'lng_status_k_683cc48467'
+msgstr '可以使用家政券'
+
+msgid 'lng_status_k_694086cfe8'
+msgstr '未发现新商品'
+
+msgid 'lng_status_k_6a1214234d'
+msgstr '所需材料不足'
+
+msgid 'lng_status_k_6aa71a2752'
+msgstr '点击未知画面 (对话后)'
+
+msgid 'lng_status_k_6cf0b6c2e1'
+msgstr '手动选取角色'
+
+msgid 'lng_status_k_6d8f968ae5'
+msgstr '本周期已完成'
+
+msgid 'lng_status_k_6e18773d57'
+msgstr '切换账号确定'
+
+msgid 'lng_status_k_7109d078d0'
+msgstr '恢复电量成功'
+
+msgid 'lng_status_k_71d5621a58'
+msgstr '未识别商店类型'
+
+msgid 'lng_status_k_731c7c2bb7'
+msgstr '已选择全部录像带'
+
+msgid 'lng_status_k_7407bdb556'
+msgstr '周期挑战有剩余次数'
+
+msgid 'lng_status_k_766acdf8a0'
+msgstr '按键-交互'
+
+msgid 'lng_status_k_77d0f92d6f'
+msgstr '库存充足'
+
+msgid 'lng_status_k_77dda31dc5'
+msgstr '周期挑战有剩余次数，本次跳过深度追猎'
+
+msgid 'lng_status_k_79305bdf3c'
+msgstr '未找到邻里街坊'
+
+msgid 'lng_status_k_795856e214'
+msgstr '执行超时'
+
+msgid 'lng_status_k_7a1f815fe8'
+msgstr '战斗结束-退出'
+
+msgid 'lng_status_k_7a86f8d20e'
+msgstr '全部指令已完成'
+
+msgid 'lng_status_k_7ad91bea76'
+msgstr '进入下一轮'
+
+msgid 'lng_status_k_7b679aa32a'
+msgstr '等待经营画面加载失败，重传送超限'
+
+msgid 'lng_status_k_7bef03e0f1'
+msgstr '发现地图'
+
+msgid 'lng_status_k_7bef77252d'
+msgstr 'ผ่าน'
+
+msgid 'lng_status_k_7bf5bc06a0'
+msgstr '需OCR入口导航'
+
+msgid 'lng_status_k_7d0bb0089a'
+msgstr '未识别目标文本'
+
+msgid 'lng_status_k_7d7ba1dd8e'
+msgstr '无法派驻'
+
+msgid 'lng_status_k_7e4f7869e6'
+msgstr '武备升级失败'
+
+msgid 'lng_status_k_7eda596a82'
+msgstr '全部完成'
+
+msgid 'lng_status_k_7f4548f301'
+msgstr '过夜后继续'
+
+msgid 'lng_status_k_80b267b91e'
+msgstr '交互成功'
+
+msgid 'lng_status_k_8282fdf72a'
+msgstr '按键可用-快速支援'
+
+msgid 'lng_status_k_82ba959988'
+msgstr '无奖励可领取'
+
+msgid 'lng_status_k_84071c2f3f'
+msgstr '可前往副本画面'
+
+msgid 'lng_status_k_8420739f62'
+msgstr '无需手柄'
+
+msgid 'lng_status_k_846c7cbb5a'
+msgstr '开始移动'
+
+msgid 'lng_status_k_84f2932f54'
+msgstr '未在地图页面'
+
+msgid 'lng_status_k_85b437b427'
+msgstr '未找到返回按钮'
+
+msgid 'lng_status_k_8615ce5221'
+msgstr '战斗结果-撤退'
+
+msgid 'lng_status_k_86274c47c4'
+msgstr '点击获得确认失败'
+
+msgid 'lng_status_k_86696a9062'
+msgstr '所有房间完成'
+
+msgid 'lng_status_k_86f44dde46'
+msgstr '跳过购买-已售罄'
+
+msgid 'lng_status_k_874fcfb3bf'
+msgstr '外层选择'
+
+msgid 'lng_status_k_881b84fc9e'
+msgstr '日常奖励领取成功'
+
+msgid 'lng_status_k_894971f840'
+msgstr '按钮-街区'
+
+msgid 'lng_status_k_896d843b2b'
+msgstr '未发现缺少的素材'
+
+msgid 'lng_status_k_89bf955519'
+msgstr '继续挑战'
+
+msgid 'lng_status_k_8bd8b71277'
+msgstr '挑战结果-确定'
+
+msgid 'lng_status_k_8ce23779b4'
+msgstr '准备重试'
+
+msgid 'lng_status_k_8d07d4dc1c'
+msgstr '没有增益的咖啡'
+
+msgid 'lng_status_k_8d438fb61b'
+msgstr '按钮-同类型确认'
+
+msgid 'lng_status_k_8d6637ca93'
+msgstr '到达目标'
+
+msgid 'lng_status_k_8f9fe5624f'
+msgstr '按键可用-终结技'
+
+msgid 'lng_status_k_903b25f64e'
+msgstr '未知状态'
+
+msgid 'lng_status_k_91b6d1bfe6'
+msgstr '派遣'
+
+msgid 'lng_status_k_95445d4908'
+msgstr '国服-账号密码'
+
+msgid 'lng_status_k_959d467d01'
+msgstr '迷失之地-战斗失败'
+
+msgid 'lng_status_k_9790214422'
+msgstr '已进入目标副本'
+
+msgid 'lng_status_k_9849f33b79'
+msgstr '不占用上限的咖啡'
+
+msgid 'lng_status_k_98b18f0bc0'
+msgstr '跳过派遣'
+
+msgid 'lng_status_k_990f828e57'
+msgstr '无需选择预备编队'
+
+msgid 'lng_status_k_99dec2f80e'
+msgstr '派驻失败'
+
+msgid 'lng_status_k_9a1f688f57'
+msgstr '无委托'
+
+msgid 'lng_status_k_9a807ac9f2'
+msgstr '游戏路径不同'
+
+msgid 'lng_status_k_9bb994550c'
+msgstr '需选择预备编队'
+
+msgid 'lng_status_k_9bfe4c5ca1'
+msgstr '继续检查邦布'
+
+msgid 'lng_status_k_9c6fc6d8fc'
+msgstr '在空洞内'
+
+msgid 'lng_status_k_9cc84518c3'
+msgstr '已完成刷取业绩'
+
+msgid 'lng_status_k_9d419757b1'
+msgstr '不购买该类型邦布'
+
+msgid 'lng_status_k_a00bc49810'
+msgstr 'กำลังระบุการโต้ตอบ'
+
+msgid 'lng_status_k_a18db2845f'
+msgstr '未识别到目标调查战略'
+
+msgid 'lng_status_k_a40d99f89f'
+msgstr '非战斗区域'
+
+msgid 'lng_status_k_a483462dfc'
+msgstr '等待经营画面'
+
+msgid 'lng_status_k_a50fb4ba5d'
+msgstr '坐标计算失败，重启当前路线'
+
+msgid 'lng_status_k_a67920479c'
+msgstr '接替小组成员'
+
+msgid 'lng_status_k_a6a6d348c8'
+msgstr '已完成所有副本选择'
+
+msgid 'lng_status_k_a6e0f387f4'
+msgstr '无需前往游历'
+
+msgid 'lng_status_k_a7489b6c01'
+msgstr 'B服-登录'
+
+msgid 'lng_status_k_a8d18d1d23'
+msgstr '蛇对蛇-点击空白处继续'
+
+msgid 'lng_status_k_a9656635a0'
+msgstr '挑战结果-完成'
+
+msgid 'lng_status_k_ab28533aa5'
+msgstr '未筛选'
+
+msgid 'lng_status_k_ae73c7d6fb'
+msgstr '未识别初始画面'
+
+msgid 'lng_status_k_b32213191c'
+msgstr '按钮-确认'
+
+msgid 'lng_status_k_b3a70578f0'
+msgstr '可收获'
+
+msgid 'lng_status_k_b4a3e3e2e0'
+msgstr '大世界'
+
+msgid 'lng_status_k_b5bddf6088'
+msgstr '没有加成'
+
+msgid 'lng_status_k_b66f11b868'
+msgstr '代理人方案培养'
+
+msgid 'lng_status_k_b683f1e5c8'
+msgstr '零号空洞-结算周期上限'
+
+msgid 'lng_status_k_b6a32ff54c'
+msgstr 'B服新-登录记录'
+
+msgid 'lng_status_k_b7ea7a6a81'
+msgstr '无需选择副本'
+
+msgid 'lng_status_k_b8104d7027'
+msgstr '对话框前往'
+
+msgid 'lng_status_k_b8269061b0'
+msgstr '战斗结果-倒带'
+
+msgid 'lng_status_k_ba44fe943b'
+msgstr '符合购买要求'
+
+msgid 'lng_status_k_bad8372016'
+msgstr '未发现地图'
+
+msgid 'lng_status_k_bb6a15cefc'
+msgstr '未找到追踪按钮'
+
+msgid 'lng_status_k_c0fe612984'
+msgstr '3D地图'
+
+msgid 'lng_status_k_c1ca0e3d29'
+msgstr '按键可用-连携技'
+
+msgid 'lng_status_k_c275d6d724'
+msgstr '未找到好物铺'
+
+msgid 'lng_status_k_c33cf806e3'
+msgstr '国服-账号密码-新'
+
+msgid 'lng_status_k_c479a8fc65'
+msgstr '按优先级选择藏品失败'
+
+msgid 'lng_status_k_c4aa96fd4c'
+msgstr '等待对话框'
+
+msgid 'lng_status_k_c684fb3070'
+msgstr '跳过缺失材料判断'
+
+msgid 'lng_status_k_c70316d813'
+msgstr '已确认兑换'
+
+msgid 'lng_status_k_c8458e2d28'
+msgstr '进入战斗'
+
+msgid 'lng_status_k_c878090b10'
+msgstr '开始托管'
+
+msgid 'lng_status_k_cb9718e12b'
+msgstr '派驻完成'
+
+msgid 'lng_status_k_d032924704'
+msgstr '标识-BOSS血条'
+
+msgid 'lng_status_k_d080146cfb'
+msgstr '不需要移动'
+
+msgid 'lng_status_k_d10bff45e6'
+msgstr '库存不足'
+
+msgid 'lng_status_k_d142962cd9'
+msgstr '邦布电量不足'
+
+msgid 'lng_status_k_d233bbff58'
+msgstr '材料已处理过'
+
+msgid 'lng_status_k_d3125eee3a'
+msgstr '未发现可提交委托'
+
+msgid 'lng_status_k_d3482dd866'
+msgstr '正在营业'
+
+msgid 'lng_status_k_d591fd46a3'
+msgstr '二级标题-鸣徽交易'
+
+msgid 'lng_status_k_d5dc341adc'
+msgstr '未识别有效按钮'
+
+msgid 'lng_status_k_d77d2990f3'
+msgstr '刮刮卡'
+
+msgid 'lng_status_k_d7830eb429'
+msgstr '处于交互中'
+
+msgid 'lng_status_k_d7bef11f39'
+msgstr '完成指定次数'
+
+msgid 'lng_status_k_d8073bf072'
+msgstr '确认后继续检查邦布'
+
+msgid 'lng_status_k_d9e9d5b13a'
+msgstr '找不到 前往'
+
+msgid 'lng_status_k_dba4d45a63'
+msgstr '无任务追踪'
+
+msgid 'lng_status_k_dbb5ed0fc3'
+msgstr '深度追猎'
+
+msgid 'lng_status_k_dd1591e63d'
+msgstr '游历小队'
+
+msgid 'lng_status_k_de8b7b2250'
+msgstr '零号空洞-入口'
+
+msgid 'lng_status_k_df4a4c58c2'
+msgstr '继续抽奖'
+
+msgid 'lng_status_k_dfe14b4244'
+msgstr '点击邦布能源插件失败'
+
+msgid 'lng_status_k_e037fc4028'
+msgstr '未找到聘用按钮'
+
+msgid 'lng_status_k_e12240e3f7'
+msgstr '需要移动'
+
+msgid 'lng_status_k_e31f5cce91'
+msgstr '选择成功'
+
+msgid 'lng_status_k_e35a27c08c'
+msgstr '找不到 代理人方案培养'
+
+msgid 'lng_status_k_e62a7245d6'
+msgstr '有坐标但卡住，重启当前路线'
+
+msgid 'lng_status_k_e67bc21c62'
+msgstr '脱离卡死'
+
+msgid 'lng_status_k_e6a6e1635c'
+msgstr '遭遇战斗'
+
+msgid 'lng_status_k_e7278dd5db'
+msgstr '游戏数据已更新'
+
+msgid 'lng_status_k_e8f6ecfcb4'
+msgstr '未识别可购买藏品'
+
+msgid 'lng_status_k_ea4a363d8f'
+msgstr '未开启'
+
+msgid 'lng_status_k_ea565571e6'
+msgstr '特训目标已达成'
+
+msgid 'lng_status_k_eaaec21a66'
+msgstr '不在随便观'
+
+msgid 'lng_status_k_eaf302160d'
+msgstr '跳过收获'
+
+msgid 'lng_status_k_ec0f964d79'
+msgstr '点击跳过'
+
+msgid 'lng_status_k_ec1dd95d99'
+msgstr '对话框确认'
+
+msgid 'lng_status_k_ecb09ea021'
+msgstr '返回重试'
+
+msgid 'lng_status_k_edf44aca23'
+msgstr '继续-确认'
+
+msgid 'lng_status_k_ee0cbf81c7'
+msgstr '材料充足'
+
+msgid 'lng_status_k_ee41363ff0'
+msgstr '提前收获'
+
+msgid 'lng_status_k_ef7c18ce86'
+msgstr '可前往快捷手册'
+
+msgid 'lng_status_k_f013ea9dcb'
+msgstr '加载中'
+
+msgid 'lng_status_k_f27ca23837'
+msgstr '已喝过'
+
+msgid 'lng_status_k_f2fd35488e'
+msgstr '已派驻'
+
+msgid 'lng_status_k_f323e72f34'
+msgstr '刷新邦布完成'
+
+msgid 'lng_status_k_f3534a47b2'
+msgstr '二级标题-鸣徽催化'
+
+msgid 'lng_status_k_f3596d97e5'
+msgstr '国际服-密码输入区域'
+
+msgid 'lng_status_k_f75f47ef35'
+msgstr '无法从好物铺返回'
+
+msgid 'lng_status_k_f78b71d648'
+msgstr '传送到录像店'
+
+msgid 'lng_status_k_f81607bc2d'
+msgstr '平均角度差过小，检测结果不可靠'
+
+msgid 'lng_status_k_f8c999fa21'
+msgstr '尝试恢复电量'
+
+msgid 'lng_status_k_f93013a368'
+msgstr '识别需移动交互'
+
+msgid 'lng_status_k_f99aae7fcc'
+msgstr '没有合适邦布'
+
+msgid 'lng_status_k_f9a365f9ad'
+msgstr '自定义模板'
+
+msgid 'lng_status_k_fad49f7c54'
+msgstr '未提供打开游戏方式'
+
+msgid 'lng_status_k_fadcd89767'
+msgstr '推荐上架'
+
+msgid 'lng_status_k_fce8a33b99'
+msgstr '迷失之地-大世界'
+
+msgid 'lng_status_k_fe0cc2a89a'
+msgstr '全部结束'
+
+msgid 'lng_status_k_fe1f394c35'
+msgstr '手柄灵敏度检测需先完成鼠标灵敏度检测 (turn_dx)'
+
+msgid 'lng_status_k_fe3223ef84'
+msgstr '加载指令失败'
+
+msgid 'lng_status_k_fe72da43e8'
+msgstr '未识别到小地图'
+
+msgid 'lng_status_k_fec2698e69'
+msgstr '点击预备编队失败'
+
+msgid 'lng_ui_account'
+msgstr 'บัญชี'
+
+msgid 'lng_ui_account_list'
+msgstr 'รายการบัญชี'
+
+msgid 'lng_ui_activate'
+msgstr 'เปิดใช้งาน'
+
+msgid 'lng_ui_add_new'
+msgstr 'เพิ่ม'
+
+msgid 'lng_ui_advanced_parameters'
+msgstr 'พารามิเตอร์ขั้นสูง'
+
+msgid 'lng_ui_all_discarded'
+msgstr 'ทิ้งทั้งหมดแล้ว'
+
+msgid 'lng_ui_amount_outside_energy_plan'
+msgstr 'จำนวนนอกแผนพลังงาน'
+
+msgid 'lng_ui_api_version'
+msgstr 'เวอร์ชัน API'
+
+msgid 'lng_ui_appearance'
+msgstr 'ธีม'
+
+msgid 'lng_ui_auto_battle'
+msgstr 'Auto Battle'
+
+msgid 'lng_ui_automatically_copy_screenshot_to_clipboard_when_'
+msgstr 'คัดลอกภาพจับหน้าจอไปคลิปบอร์ดอัตโนมัติเมื่อกดปุ่มจับภาพ'
+
+msgid 'lng_ui_basic'
+msgstr 'พื้นฐาน'
+
+msgid 'lng_ui_borderless_window'
+msgstr 'หน้าต่างไร้ขอบ'
+
+msgid 'lng_ui_cancel'
+msgstr '取消'
+
+msgid 'lng_ui_chain_attack_cancel'
+msgstr 'Chain Attack - ยกเลิก'
+
+msgid 'lng_ui_chain_attack_left'
+msgstr 'Chain Attack - ซ้าย'
+
+msgid 'lng_ui_chain_attack_right'
+msgstr 'Chain Attack - ขวา'
+
+msgid 'lng_ui_challenge_after_drinking'
+msgstr 'ท้าทายหลังดื่ม'
+
+msgid 'lng_ui_challenge_config'
+msgstr 'ตั้งค่าความท้าทาย'
+
+msgid 'lng_ui_challenge_dungeon'
+msgstr 'ดันgeons ท้าทาย'
+
+msgid 'lng_ui_checking'
+msgstr 'กำลังตรวจสอบ'
+
+msgid 'lng_ui_checking_status'
+msgstr 'กำลังตรวจสอบสถานะ...'
+
+msgid 'lng_ui_code_not_synced'
+msgstr 'ยังไม่ได้ซิงค์โค้ด'
+
+msgid 'lng_ui_code_repository'
+msgstr 'ที่เก็บโค้ด'
+
+msgid 'lng_ui_code_synced'
+msgstr 'ซิงค์โค้ดแล้ว'
+
+msgid 'lng_ui_coffee_plan'
+msgstr 'แผนกาแฟ'
+
+msgid 'lng_ui_coffee_selection'
+msgstr 'เลือกกาแฟ'
+
+msgid 'lng_ui_command_configuration'
+msgstr 'ตั้งค่าคำสั่ง'
+
+msgid 'lng_ui_configuration_name'
+msgstr 'ชื่อการตั้งค่า'
+
+msgid 'lng_ui_configuration_source'
+msgstr 'แหล่งการตั้งค่า'
+
+msgid 'lng_ui_confirm_configuration'
+msgstr 'ยืนยันการตั้งค่า'
+
+msgid 'lng_ui_copy_screenshot_to_clipboard'
+msgstr 'คัดลอกภาพจับหน้าจอไปคลิปบอร์ด'
+
+msgid 'lng_ui_critical_node_reset_run_records'
+msgstr 'Critical Node รีเซ็ตบันทึกการรัน'
+
+msgid 'lng_ui_current'
+msgstr 'ปัจจุบัน'
+
+msgid 'lng_ui_current_account_settings'
+msgstr 'ตั้งค่าบัญชีปัจจุบัน'
+
+msgid 'lng_ui_current_branch'
+msgstr 'สาขาปัจจุบัน'
+
+msgid 'lng_ui_custom_homepage_background'
+msgstr 'พื้นหลังหน้าแรกแบบกำหนดเอง'
+
+msgid 'lng_ui_custom_notification_title'
+msgstr 'หัวข้อแจ้งเตือนแบบกำหนดเอง'
+
+msgid 'lng_ui_daily_entry_count'
+msgstr 'จำนวนครั้งต่อวัน'
+
+msgid 'lng_ui_dashboard'
+msgstr 'แดชบอร์ด'
+
+msgid 'lng_ui_debug'
+msgstr 'ดีบัก'
+
+msgid 'lng_ui_debug_mode'
+msgstr 'โหมดดีบัก'
+
+msgid 'lng_ui_delete'
+msgstr 'ลบ'
+
+msgid 'lng_ui_dodge'
+msgstr 'หลบหลีก'
+
+msgid 'lng_ui_download_failed'
+msgstr 'ดาวน์โหลดล้มเหลว'
+
+msgid 'lng_ui_download_instructions'
+msgstr 'คำอธิบายการดาวน์โหลด'
+
+msgid 'lng_ui_download_link_cannot_be_constructed_battle_id_is'
+msgstr 'ไม่สามารถสร้างลิงก์ดาวน์โหลดได้ Battle ID เป็น None'
+
+msgid 'lng_ui_downloaded'
+msgstr 'ดาวน์โหลดแล้ว'
+
+msgid 'lng_ui_downloading'
+msgstr 'กำลังดาวน์โหลด'
+
+msgid 'lng_ui_dynamic_background'
+msgstr 'พื้นหลังแบบเคลื่อนไหว'
+
+msgid 'lng_ui_email_service_selection'
+msgstr 'เลือกบริการอีเมล'
+
+msgid 'lng_ui_enterprise_wechat_proxy_address'
+msgstr 'ที่อยู่พร็อกซี Enterprise WeChat'
+
+msgid 'lng_ui_environment_download_source'
+msgstr 'แหล่งดาวน์โหลดสภาพแวดล้อม'
+
+msgid 'lng_ui_error'
+msgstr 'ข้อผิดพลาด'
+
+msgid 'lng_ui_error_occurred_during_download'
+msgstr 'เกิดข้อผิดพลาดระหว่างดาวน์โหลด'
+
+msgid 'lng_ui_file_has_been_downloaded_and_saved_to'
+msgstr 'ดาวน์โหลดไฟล์และบันทึกไว้ที่'
+
+msgid 'lng_ui_flash_recognition'
+msgstr 'ตรวจจับ Flash'
+
+msgid 'lng_ui_friend_token_or_user_id'
+msgstr 'Friend Token หรือ User ID'
+
+msgid 'lng_ui_fullscreen'
+msgstr 'เต็มจอ'
+
+msgid 'lng_ui_game_basic'
+msgstr 'พื้นฐานเกม'
+
+msgid 'lng_ui_game_path'
+msgstr 'เส้นทางเกม'
+
+msgid 'lng_ui_game_screenshot'
+msgstr 'จับภาพเกม'
+
+msgid 'lng_ui_game_server'
+msgstr 'เซิร์ฟเวอร์เกม'
+
+msgid 'lng_ui_game_settings'
+msgstr 'ตั้งค่าเกม'
+
+msgid 'lng_ui_gamepad_keys'
+msgstr 'ปุ่มจอย'
+
+msgid 'lng_ui_git_related'
+msgstr 'เกี่ยวกับ Git'
+
+msgid 'lng_ui_hollow_grid_recognition'
+msgstr 'ตรวจจับช่อง Hollow'
+
+msgid 'lng_ui_if_download_fails_try_changing_network_proxy_in_'
+msgstr 'หากดาวน์โหลดล้มเหลว ลองเปลี่ยนพร็อกซีเครือข่ายใน「สภาพแวดล้อมสคริปต์」'
+
+msgid 'lng_ui_include_image_in_notification'
+msgstr 'แนบรูปในการแจ้งเตือน'
+
+msgid 'lng_ui_input_method'
+msgstr 'วิธีป้อนข้อมูล'
+
+msgid 'lng_ui_installation_guide'
+msgstr 'คู่มือการติดตั้ง'
+
+msgid 'lng_ui_k_001200a983'
+msgstr 'เลือกพื้นหลังหน้าแรก'
+
+msgid 'lng_ui_k_008477f7f0'
+msgstr 'เซิร์ฟเวอร์ HK/MO/TW'
+
+msgid 'lng_ui_k_0113e03513'
+msgstr 'หลังจากกด ให้บันทึกภาพหน้าจอภายในระยะเวลา (วินาที) เพื่อจับภาพที่พลาด'
+
+msgid 'lng_ui_k_01971608e5'
+msgstr 'เพิ่มทั้งพื้นที่'
+
+msgid 'lng_ui_k_020005e248'
+msgstr 'ที่อยู่ Push หรือ Key'
+
+msgid 'lng_ui_k_021173adb6'
+msgstr 'ติดตั้ง UV แล้ว'
+
+msgid 'lng_ui_k_023b51b5a7'
+msgstr 'ซอร์สโค้ด · ฟีดแบ็ก · Star⭐'
+
+msgid 'lng_ui_k_0287a01467'
+msgstr 'เซิร์ฟเวอร์เอเชีย'
+
+msgid 'lng_ui_k_028f36435a'
+msgstr 'กำลังล้างไฟล์เก่า'
+
+msgid 'lng_ui_k_02ed03d509'
+msgstr 'เลือกที่มีอยู่'
+
+msgid 'lng_ui_k_03816381ec'
+msgstr 'สลับมุมมอง'
+
+msgid 'lng_ui_k_0410cb0057'
+msgstr 'กำลังตรวจสอบ...'
+
+msgid 'lng_ui_k_04a0913e60'
+msgstr 'ติดตั้งคลิกเดียว'
+
+msgid 'lng_ui_k_04a80fcb04'
+msgstr 'แตกไฟล์ล้มเหลว'
+
+msgid 'lng_ui_k_04d3e8abbd'
+msgstr 'เซิร์ฟเวอร์อีเมล'
+
+msgid 'lng_ui_k_0565aa248f'
+msgstr 'การกระทำของผู้ใช้'
+
+msgid 'lng_ui_k_0579e0d315'
+msgstr 'วิธีจัดการเมื่อถอดตัวจากเส้นทางล้มเหลวและติดอีกครั้ง'
+
+msgid 'lng_ui_k_05853d9ceb'
+msgstr 'ซูม'
+
+msgid 'lng_ui_k_05f2eddea5'
+msgstr 'เวลาหมดอายุของล็อก (วินาที)'
+
+msgid 'lng_ui_k_0618aa8525'
+msgstr 'ดูคำแนะนำ'
+
+msgid 'lng_ui_k_061b40d699'
+msgstr 'คลิปบอร์ด'
+
+msgid 'lng_ui_k_062db28d8e'
+msgstr 'โหมดแก้ไขแผง'
+
+msgid 'lng_ui_k_0642b7b090'
+msgstr 'รีเซ็ตแล้ว'
+
+msgid 'lng_ui_k_06daf1ca5b'
+msgstr 'จดจำทีมสำรอง'
+
+msgid 'lng_ui_k_070f313f5c'
+msgstr 'ครั้งแรกของสัปดาห์ เลือกทีมที่มีตัว UP ปัจจุบันก่อน'
+
+msgid 'lng_ui_k_073e5d8107'
+msgstr 'มินิแมป'
+
+msgid 'lng_ui_k_07448c8cd7'
+msgstr 'ทำการเก็บรางวัลรอบแล้ว หากผิดพลาดสามารถรีเซ็ตได้'
+
+msgid 'lng_ui_k_079e1f3123'
+msgstr 'ที่อยู่พร็อกซีส่วนตัว'
+
+msgid 'lng_ui_k_07cbb27827'
+msgstr 'จอยซ้าย-กด'
+
+msgid 'lng_ui_k_085fe41cc1'
+msgstr 'ที่สาม'
+
+msgid 'lng_ui_k_095e938e2a'
+msgstr 'หยุด'
+
+msgid 'lng_ui_k_09805a85f1'
+msgstr 'Lost Void'
+
+msgid 'lng_ui_k_09c1c2f3ab'
+msgstr 'ปรับแผนที่ใหญ่ ต้องทำแค่ครั้งแรก'
+
+msgid 'lng_ui_k_09d285948c'
+msgstr 'เลเวล 30'
+
+msgid 'lng_ui_k_0a5f226e0e'
+msgstr 'ทดสอบเสร็จสิ้น'
+
+msgid 'lng_ui_k_0a846f5305'
+msgstr 'กำลังตรวจสอบอัปเดตโค้ด...'
+
+msgid 'lng_ui_k_0ae830fcef'
+msgstr 'ชื่อเป้าหมาย'
+
+msgid 'lng_ui_k_0b49520022'
+msgstr 'อันแรก'
+
+msgid 'lng_ui_k_0b9ecd534c'
+msgstr 'ผู้ช่วยหลบหลีก'
+
+msgid 'lng_ui_k_0bc9dbd1c6'
+msgstr 'ค่าสูงสุดกรองสี (R,G,B หรือ H,S,V)'
+
+msgid 'lng_ui_k_0c3f383215'
+msgstr 'กำลังตรวจสอบเวอร์ชัน...'
+
+msgid 'lng_ui_k_0cc9fb9151'
+msgstr 'ตรวจสอบที่เก็บปัจจุบัน'
+
+msgid 'lng_ui_k_0d6703d9c1'
+msgstr 'สร้าง virtual environment ล้มเหลว'
+
+msgid 'lng_ui_k_0d70cfe998'
+msgstr 'ไม่พบ'
+
+msgid 'lng_ui_k_0da7725706'
+msgstr 'ใช้ SSL'
+
+msgid 'lng_ui_k_0dde457804'
+msgstr 'ขนาดตัวอักษรแผง'
+
+msgid 'lng_ui_k_0e51af8800'
+msgstr 'ตั้งค่าท้าทาย - 迷'
+
+msgid 'lng_ui_k_0e82895b9f'
+msgstr 'เกี่ยวกับ Python'
+
+msgid 'lng_ui_k_0ec9eaf9c3'
+msgstr '更多'
+
+msgid 'lng_ui_k_0f7e989140'
+msgstr 'ตรวจพบไฟล์บีบอัดสภาพแวดล้อมที่มีอยู่ กำลังแตกไฟล์...'
+
+msgid 'lng_ui_k_0fbba52e4c'
+msgstr 'URL callback ผลลัพธ์'
+
+msgid 'lng_ui_k_0fc32f1cda'
+msgstr 'ป้อนคำค้นหาสถานะเพื่อกรอง...'
+
+msgid 'lng_ui_k_1050991fef'
+msgstr 'ข้อมูลผิดพลาด'
+
+msgid 'lng_ui_k_10648ec668'
+msgstr 'เลือกที่ดีที่สุด'
+
+msgid 'lng_ui_k_10d23d1f68'
+msgstr 'ค่าสถานะ'
+
+msgid 'lng_ui_k_113dc1a25e'
+msgstr 'สวิตช์ Auto Battle'
+
+msgid 'lng_ui_k_116b2ec968'
+msgstr 'ล้มเหลวเงียบ'
+
+msgid 'lng_ui_k_118bb95c00'
+msgstr 'รีเฟรช 3 ครั้ง (200 เหรียญ)'
+
+msgid 'lng_ui_k_1197ca61eb'
+msgstr 'ต่อสู้-วิกฤตระหว่างทาง'
+
+msgid 'lng_ui_k_11b269ee98'
+msgstr 'วิธีหลบ'
+
+msgid 'lng_ui_k_125d9c2fc8'
+msgstr 'BUFF แรก'
+
+msgid 'lng_ui_k_127a84e4d1'
+msgstr 'การตั้งค่าออนไลน์'
+
+msgid 'lng_ui_k_129e85bc47'
+msgstr 'ระยะห่างการจับภาพ (วินาที)'
+
+msgid 'lng_ui_k_14469fdecb'
+msgstr 'ซูม Y ชั้นภาพ'
+
+msgid 'lng_ui_k_1452ff77d0'
+msgstr 'ไม่รันใน OneDragon'
+
+msgid 'lng_ui_k_1456f585f7'
+msgstr 'จับภาพเมื่อไม่สามารถคำนวณทิศทาง'
+
+msgid 'lng_ui_k_14faa47bd1'
+msgstr 'โปรดเลือกไปป์ไลน์ก่อน'
+
+msgid 'lng_ui_k_1527bc689d'
+msgstr 'เซิร์ฟเวอร์จีน'
+
+msgid 'lng_ui_k_156a0de022'
+msgstr 'แตกไฟล์สำเร็จ'
+
+msgid 'lng_ui_k_1580a77649'
+msgstr '饮茶仙-รีเฟรชภารกิจ'
+
+msgid 'lng_ui_k_15873765c3'
+msgstr ''
+
+msgid 'lng_ui_k_158744a80f'
+msgstr 'สภาพแวดล้อมรัน'
+
+msgid 'lng_ui_k_1603b069c2'
+msgstr 'จันทร์'
+
+msgid 'lng_ui_k_1625939b7a'
+msgstr 'สร้างคำสั่ง cURL'
+
+msgid 'lng_ui_k_162bddbaf2'
+msgstr 'คำอธิบายแผนพลังงาน'
+
+msgid 'lng_ui_k_1648a14e65'
+msgstr 'จับภาพหน้าจอเกมล้มเหลว'
+
+msgid 'lng_ui_k_165fee17e9'
+msgstr 'เลเวล 65'
+
+msgid 'lng_ui_k_16b8f9e40f'
+msgstr ''
+
+msgid 'lng_ui_k_16da16d3bf'
+msgstr 'ช่องสี'
+
+msgid 'lng_ui_k_170a741a79'
+msgstr 'ดำเนินการต่อ'
+
+msgid 'lng_ui_k_170fc8e27c'
+msgstr 'พฤหัส'
+
+msgid 'lng_ui_k_176e15d2fc'
+msgstr 'ติดตั้งเสร็จ!'
+
+msgid 'lng_ui_k_17b2f68591'
+msgstr 'ไอคอน Push'
+
+msgid 'lng_ui_k_17bd5731ed'
+msgstr 'แหล่งโค้ด'
+
+msgid 'lng_ui_k_185cf70649'
+msgstr 'Stable'
+
+msgid 'lng_ui_k_186ef58900'
+msgstr 'โปรดป้อนเนื้อหาคำขอในรูปแบบ JSON'
+
+msgid 'lng_ui_k_18c63459a2'
+msgstr 'ค่าเริ่มต้น'
+
+msgid 'lng_ui_k_196a92942f'
+msgstr 'ติดตั้ง Python ล้มเหลว'
+
+msgid 'lng_ui_k_19fcb9eb25'
+msgstr 'เวลา'
+
+msgid 'lng_ui_k_1a6aa24e76'
+msgstr 'ดำเนินการ'
+
+msgid 'lng_ui_k_1ae7100e5e'
+msgstr 'รีเฟรชอัตโนมัติเพื่อซื้อ Bangboo ระดับ S ใช้ได้หลังจากร้านถึงเลเวล 25'
+
+msgid 'lng_ui_k_1bd4664ec0'
+msgstr 'เหตุการณ์สุ่มพบ'
+
+msgid 'lng_ui_k_1bec0c7b30'
+msgstr 'ไปเมื่อถึงได้ในขั้นตอนเดียว'
+
+msgid 'lng_ui_k_1c467b1a33'
+msgstr 'ลำดับความสำคัญของตัวเลือก'
+
+msgid 'lng_ui_k_1d4ea00630'
+msgstr 'หยุดการทำงาน'
+
+msgid 'lng_ui_k_1e831f14e7'
+msgstr 'ตั้งค่าการรัน'
+
+msgid 'lng_ui_k_1ee1990ad1'
+msgstr 'กำลังติดตั้ง...'
+
+msgid 'lng_ui_k_1ee2a1be76'
+msgstr 'คลิกแผนที่ใหญ่เพื่ออัปเดตพิกัด'
+
+msgid 'lng_ui_k_1f64fc6b93'
+msgstr 'ตั้งค่าการต่อสู้'
+
+msgid 'lng_ui_k_1fcbb1d60c'
+msgstr '3 ใบ'
+
+msgid 'lng_ui_k_2004cd69f1'
+msgstr 'อันสุดท้าย'
+
+msgid 'lng_ui_k_200793f9fe'
+msgstr 'ทีมในเกม'
+
+msgid 'lng_ui_k_2052b6b1be'
+msgstr 'ซื้อของในร้านค้าดี'
+
+msgid 'lng_ui_k_2096aa233d'
+msgstr 'เซิร์ฟเวอร์ยุโรป'
+
+msgid 'lng_ui_k_20ae1c61f4'
+msgstr 'สร้างมาสก์อัตโนมัติ'
+
+msgid 'lng_ui_k_20c9ab3c3e'
+msgstr 'การต่อภาพ'
+
+msgid 'lng_ui_k_20e5d84518'
+msgstr 'บันทึกมาสก์'
+
+msgid 'lng_ui_k_21017cba9e'
+msgstr 'โทเค็นเข้าใช้'
+
+msgid 'lng_ui_k_21831168ba'
+msgstr 'จุดผ่านที่優先'
+
+msgid 'lng_ui_k_21be079e04'
+msgstr 'บันทึกภาพสังเคราะห์ที่ patched'
+
+msgid 'lng_ui_k_21c89d70ee'
+msgstr 'รับโค้ดระยะไกลสำเร็จ'
+
+msgid 'lng_ui_k_21ebf167e8'
+msgstr 'ในโฟลเดอร์ config/auto_battle_operation'
+
+msgid 'lng_ui_k_220469f7f3'
+msgstr 'เทมเพลตทั้งหมดถูกสร้างแล้ว'
+
+msgid 'lng_ui_k_221968cbb6'
+msgstr 'เมื่อตรวจไม่พบเนื้อหาใดๆ ในภาพ ให้รอก่อนเริ่มการตรวจจับรอบถัดไป'
+
+msgid 'lng_ui_k_22ce05b0af'
+msgstr 'อัปเดตโค้ดแล้ว รีสตาร์ทเพื่อใช้การเปลี่ยนแปลง'
+
+msgid 'lng_ui_k_22d7b7389c'
+msgstr 'ย้อนกลับล้มเหลว'
+
+msgid 'lng_ui_k_2305051ed0'
+msgstr 'ถอน'
+
+msgid 'lng_ui_k_231fd676ea'
+msgstr 'กำลังติดตั้ง'
+
+msgid 'lng_ui_k_235a168365'
+msgstr 'แสดงแผงสายการตัดสินใจ'
+
+msgid 'lng_ui_k_239e76f147'
+msgstr 'ภาพ'
+
+msgid 'lng_ui_k_242b29179d'
+msgstr 'ประเภทพื้นหลังหน้าแรก'
+
+msgid 'lng_ui_k_2457513054'
+msgstr 'เสาร์'
+
+msgid 'lng_ui_k_2477695ea0'
+msgstr 'ปรับตำแหน่งของภาพที่สอง (การเลื่อนสะสม)'
+
+msgid 'lng_ui_k_251b56d4df'
+msgstr 'URL คำขอ'
+
+msgid 'lng_ui_k_251d95059c'
+msgstr 'เริ่ม, หยุดชั่วคราว, หรือดำเนินการแอปพลิเคชันต่อ'
+
+msgid 'lng_ui_k_2539f710bf'
+msgstr 'ลำดับความสำคัญสูงสุด แต่ไม่รับประกันความถูกต้อง'
+
+msgid 'lng_ui_k_259d9b4e01'
+msgstr 'รีเซ็ตรายการแล้ว'
+
+msgid 'lng_ui_k_25dd8a1e65'
+msgstr 'ไม่ท้าทาย'
+
+msgid 'lng_ui_k_260814d669'
+msgstr 'การจัดการภาพ'
+
+msgid 'lng_ui_k_260be23099'
+msgstr 'อีเมลผู้ส่ง/ผู้รับ'
+
+msgid 'lng_ui_k_263ed11d89'
+msgstr 'เลือกตัวละคร, เครื่องหมาย และอีเวนต์'
+
+msgid 'lng_ui_k_2646b813e8'
+msgstr 'รหัสผ่านเข้าสู่ระบบ'
+
+msgid 'lng_ui_k_266fdcc721'
+msgstr 'ทดสอบการแจ้งเตือนแบบพุช'
+
+msgid 'lng_ui_k_26bb841878'
+msgstr 'สร้างใหม่'
+
+msgid 'lng_ui_k_26f59ffeb4'
+msgstr 'เปิดใช้งานกิจกรรมสองเท่า'
+
+msgid 'lng_ui_k_2719690008'
+msgstr 'ข้ามเนื้อเรื่อง'
+
+msgid 'lng_ui_k_27a04a1aaa'
+msgstr 'โหมดทีมทั่วไปจะจับคู่ทีมเฉพาะให้อัตโนมัติ หากมีปัญหาโปรดแจ้ง'
+
+msgid 'lng_ui_k_27ca568be2'
+msgstr 'ดำเนินการต่อ'
+
+msgid 'lng_ui_k_27f9298782'
+msgstr 'ผลการวัดความเร็ว'
+
+msgid 'lng_ui_k_27ffcb357e'
+msgstr 'ไปป์ไลน์'
+
+msgid 'lng_ui_k_29085983c3'
+msgstr 'ป้อนด้วยคีย์บอร์ด'
+
+msgid 'lng_ui_k_29dd94ed3e'
+msgstr 'เลื่อนแนวตั้ง'
+
+msgid 'lng_ui_k_29f279588c'
+msgstr ''
+
+msgid 'lng_ui_k_2a525cf066'
+msgstr 'BUFF ที่สอง'
+
+msgid 'lng_ui_k_2a8abdb950'
+msgstr 'ไม่สามารถรับเวอร์ชัน UV'
+
+msgid 'lng_ui_k_2ab15a00fe'
+msgstr 'ปิด HDR'
+
+msgid 'lng_ui_k_2adc6ca451'
+msgstr 'เวอร์ชันระบบต่ำกว่า Windows 10 2004, Overlay ถูกปิดใช้งาน'
+
+msgid 'lng_ui_k_2b3abf4408'
+msgstr 'หากติดอีกครั้งให้พยายามหลุด'
+
+msgid 'lng_ui_k_2b6bc0f293'
+msgstr 'การทำงาน'
+
+msgid 'lng_ui_k_2ba0a3956c'
+msgstr 'การติดตั้ง dependencies สำเร็จ'
+
+msgid 'lng_ui_k_2bad16643d'
+msgstr 'ผู้ช่วยจับภาพ'
+
+msgid 'lng_ui_k_2c509530bf'
+msgstr 'เครื่องมือพัฒนา'
+
+msgid 'lng_ui_k_2c708b7047'
+msgstr 'ตั้งค่าพร็อกซีเครือข่าย'
+
+msgid 'lng_ui_k_2c9c0d1726'
+msgstr 'ใช้ Secret'
+
+msgid 'lng_ui_k_2d672ba3a7'
+msgstr 'Secret ของแอปที่สร้างเอง'
+
+msgid 'lng_ui_k_2d6d095fb6'
+msgstr 'หลังจากแก้ไขไฟล์ yml ด้วยตนเอง ต้องเรียกใช้การอัปเดตเพื่อให้มีผล'
+
+msgid 'lng_ui_k_2d711b09bd'
+msgstr 'เนื้อหา'
+
+msgid 'lng_ui_k_2dc10981cd'
+msgstr 'ส่งทีมที่เหลือตามลำดับความสำคัญ'
+
+msgid 'lng_ui_k_2dd255cc58'
+msgstr 'เทมเพลตสมบูรณ์'
+
+msgid 'lng_ui_k_2ebe2b9448'
+msgstr 'ลำดับอัปเดตแล้ว'
+
+msgid 'lng_ui_k_2eeeb3035c'
+msgstr 'รหัสองค์กร'
+
+msgid 'lng_ui_k_2f2814df6f'
+msgstr 'เลือกของสะสม NEW! ก่อน'
+
+msgid 'lng_ui_k_2fd99be22c'
+msgstr 'การตั้งค่าที่กำหนดเอง'
+
+msgid 'lng_ui_k_2fdab75790'
+msgstr 'ตรวจจับการหลบ'
+
+msgid 'lng_ui_k_2fdfa8368d'
+msgstr 'โหมดคลิก'
+
+msgid 'lng_ui_k_305040d59b'
+msgstr 'โหมดพื้นหลังไม่พร้อมใช้งาน'
+
+msgid 'lng_ui_k_3054e95c50'
+msgstr 'ต่อสู้-เหรียญ'
+
+msgid 'lng_ui_k_3198a367cf'
+msgstr 'ระหว่างค่าใช้จ่าย'
+
+msgid 'lng_ui_k_31d1c5653f'
+msgstr 'ไปป์ไลน์ถูกเปลี่ยนชื่อเป็น'
+
+msgid 'lng_ui_k_31f33b7f81'
+msgstr 'วิธีการหาเส้นทาง'
+
+msgid 'lng_ui_k_320bfdb875'
+msgstr 'ไม่ได้กำหนดค่า UV'
+
+msgid 'lng_ui_k_327ce24e63'
+msgstr 'ไปป์ไลน์ถูกบันทึกเป็น'
+
+msgid 'lng_ui_k_339b94e66f'
+msgstr 'วิธีการแจ้งเตือนการทดสอบ'
+
+msgid 'lng_ui_k_33da57577b'
+msgstr 'ปรับด้วยตนเอง'
+
+msgid 'lng_ui_k_341a60eae8'
+msgstr 'จัดส่ง - ระยะเวลา'
+
+msgid 'lng_ui_k_348abda7dd'
+msgstr 'ใช้ AgentId'
+
+msgid 'lng_ui_k_349e43521f'
+msgstr 'รายชื่อเส้นทาง'
+
+msgid 'lng_ui_k_34a686f996'
+msgstr ''
+
+msgid 'lng_ui_k_3534ee72e2'
+msgstr 'ID ผู้รับ'
+
+msgid 'lng_ui_k_3556718ebe'
+msgstr 'เริ่มต้น Git repository ในเครื่อง'
+
+msgid 'lng_ui_k_35796746aa'
+msgstr 'Payload'
+
+msgid 'lng_ui_k_35b2f5a67c'
+msgstr 'เปิดใช้ HDR'
+
+msgid 'lng_ui_k_35cde1e5d4'
+msgstr 'Overlay เริ่มต้นมองเห็นได้หรือไม่'
+
+msgid 'lng_ui_k_35d74d8a67'
+msgstr 'ปุ่มหลักสลับแสดง/ซ่อน'
+
+msgid 'lng_ui_k_35d82a3965'
+msgstr 'แนวตั้ง'
+
+msgid 'lng_ui_k_36607bf313'
+msgstr 'ดำเนินการกรองสี'
+
+msgid 'lng_ui_k_369abff3bc'
+msgstr 'จับภาพหน้าจอ'
+
+msgid 'lng_ui_k_36e2817c1a'
+msgstr 'S及以下'
+
+msgid 'lng_ui_k_36f8d5215a'
+msgstr 'URL เปลี่ยนเส้นทาง Push'
+
+msgid 'lng_ui_k_37fc3b4f8e'
+msgstr 'ไม่มีสาขาระยะไกล'
+
+msgid 'lng_ui_k_3837abe638'
+msgstr 'ประเภทคอนโทรลเลอร์พื้นหลัง'
+
+msgid 'lng_ui_k_38b18e1674'
+msgstr 'เลือกภาพหน้าจอ'
+
+msgid 'lng_ui_k_38c5e8d01c'
+msgstr 'ช่องทางส่ง'
+
+msgid 'lng_ui_k_38ce27d846'
+msgstr '下一步'
+
+msgid 'lng_ui_k_38ec61c725'
+msgstr 'ลำดับความสำคัญของตัวเลือกโต้ตอบ'
+
+msgid 'lng_ui_k_391d6ea1e7'
+msgstr 'แผนพลังงาน'
+
+msgid 'lng_ui_k_3931d2c647'
+msgstr '✓ ติดตั้งเสร็จ'
+
+msgid 'lng_ui_k_394e264409'
+msgstr 'คัดลอกหมายเลขเวอร์ชันแล้ว'
+
+msgid 'lng_ui_k_395c1ca17f'
+msgstr 'คัดลอกโค้ดวิธีการไปยังคลิปบอร์ดแล้ว'
+
+msgid 'lng_ui_k_3996ab72e3'
+msgstr 'หากติดอีกครั้งให้ข้ามการหลุด'
+
+msgid 'lng_ui_k_39e2224036'
+msgstr 'ตั้งค่า Lost Void'
+
+msgid 'lng_ui_k_3aed2c11e9'
+msgstr '自动'
+
+msgid 'lng_ui_k_3b962ceb2f'
+msgstr 'ให้ความสำคัญแผนพลังงาน'
+
+msgid 'lng_ui_k_3c85270b9e'
+msgstr 'พื้นฐาน Overlay'
+
+msgid 'lng_ui_k_3dfb81776d'
+msgstr 'รันเฉพาะปัจจุบัน'
+
+msgid 'lng_ui_k_3eba744730'
+msgstr 'ไปชุมชน'
+
+msgid 'lng_ui_k_3ef6b08f81'
+msgstr 'ตำแหน่งของภาพที่สองเทียบกับภาพพื้นหลัง'
+
+msgid 'lng_ui_k_3ef92382b2'
+msgstr 'รับ commit'
+
+msgid 'lng_ui_k_3fc1315b4d'
+msgstr 'ระบุตำแหน่ง (2)'
+
+msgid 'lng_ui_k_4006f45222'
+msgstr 'ตั้งค่าแอป'
+
+msgid 'lng_ui_k_40106d554a'
+msgstr 'รีเซ็ตแผง Overlay เป็นตำแหน่งและขนาดเริ่มต้น'
+
+msgid 'lng_ui_k_4049b8d8f1'
+msgstr 'ค่าเริ่มต้น _patched'
+
+msgid 'lng_ui_k_406c6c02a0'
+msgstr 'ภายในจำนวนรีเฟรชที่กำหนด ซื้อเฉพาะของสะสมลำดับความสำคัญแรก'
+
+msgid 'lng_ui_k_407fd4f2fb'
+msgstr 'ลบขั้นตอน'
+
+msgid 'lng_ui_k_408a7abb86'
+msgstr 'หลังจากสิ้นสุด'
+
+msgid 'lng_ui_k_40af36cdce'
+msgstr 'กลุ่ม Push'
+
+msgid 'lng_ui_k_4149c0a277'
+msgstr 'สร้างสภาพแวดล้อมล้มเหลว'
+
+msgid 'lng_ui_k_4194133ba2'
+msgstr '2 ใบ'
+
+msgid 'lng_ui_k_41c3d72b39'
+msgstr 'มีผลเมื่อใช้ทีมในเกมเป็นทีมสำรอง'
+
+msgid 'lng_ui_k_41e8e8b993'
+msgstr 'มืด'
+
+msgid 'lng_ui_k_424d74f919'
+msgstr 'รหัสกลุ่ม'
+
+msgid 'lng_ui_k_42861ce8c8'
+msgstr 'รหัสอุปกรณ์'
+
+msgid 'lng_ui_k_43bfe41699'
+msgstr 'Life on Line'
+
+msgid 'lng_ui_k_43f149177a'
+msgstr 'ระดับเริ่มต้น'
+
+msgid 'lng_ui_k_44870e6f12'
+msgstr 'หากเกมภาพกระตุก อาจไม่เปิดใช้'
+
+msgid 'lng_ui_k_449677aada'
+msgstr 'แสดงค่าเริ่มต้น'
+
+msgid 'lng_ui_k_44c24f4b4e'
+msgstr 'เมื่อการแจ้งเตือนโหนดรวมทั้งหมด โหนดที่ล้มเหลวจะถูกส่งเพิ่มทันที'
+
+msgid 'lng_ui_k_4654665534'
+msgstr 'คู่มือ · แนะนำฟีเจอร์'
+
+msgid 'lng_ui_k_465d205de8'
+msgstr 'รีเฟรช 4 ครั้ง (300 เหรียญ)'
+
+msgid 'lng_ui_k_470bcd19c6'
+msgstr 'ออกหลังจาก 2 ชั้น'
+
+msgid 'lng_ui_k_4793ea4315'
+msgstr 'โหลด'
+
+msgid 'lng_ui_k_48d0a09bdd'
+msgstr 'สว่าง'
+
+msgid 'lng_ui_k_48f2a7018a'
+msgstr 'เป้าหมายฟาร์ม'
+
+msgid 'lng_ui_k_496f897822'
+msgstr 'City Fund'
+
+msgid 'lng_ui_k_49b37c08fe'
+msgstr 'ท้าทายเฉพาะแผนพลังงาน'
+
+msgid 'lng_ui_k_49dd7eb887'
+msgstr 'ตรวจจับทิศทางของมินิแมป'
+
+msgid 'lng_ui_k_4a035dce9e'
+msgstr 'กำลังติดตั้ง dependencies ด้วย UV...'
+
+msgid 'lng_ui_k_4a46129391'
+msgstr 'ลบไฟล์สำเร็จ'
+
+msgid 'lng_ui_k_4aa9d3c424'
+msgstr 'Withered Domain'
+
+msgid 'lng_ui_k_4ab4fb95fb'
+msgstr 'วิธีการจับภาพหน้าจอ'
+
+msgid 'lng_ui_k_4b1758870a'
+msgstr 'หากไม่สามารถเข้าถึง GitHub ได้ โปรดดูเอกสารช่วยเหลือ'
+
+msgid 'lng_ui_k_4b5175782e'
+msgstr 'รันใน OneDragon'
+
+msgid 'lng_ui_k_4bce926d0f'
+msgstr 'ข้ามไอเทมราคาถูกด้านล่าง'
+
+msgid 'lng_ui_k_4bdc2b6445'
+msgstr 'ปุ่มทิศทาง-ซ้าย'
+
+msgid 'lng_ui_k_4c1e2fd306'
+msgstr 'จับภาพหลบหลีก'
+
+msgid 'lng_ui_k_4c3f9194d5'
+msgstr 'ทีมเป้าหมาย'
+
+msgid 'lng_ui_k_4cad5aa7d2'
+msgstr 'สภาพแวดล้อมสคริปต์'
+
+msgid 'lng_ui_k_4ccbdc5301'
+msgstr 'เมนู'
+
+msgid 'lng_ui_k_4cebc856a0'
+msgstr 'แยกวิเคราะห์ ID commit ล้มเหลว'
+
+msgid 'lng_ui_k_4cf1864cfb'
+msgstr 'หากดึงข้อมูลไม่ได้ ไปที่ https://ghproxy.link/ เพื่ออัปเดตเอง'
+
+msgid 'lng_ui_k_4d2b1f6774'
+msgstr 'การตั้งค่าพร็อกซี'
+
+msgid 'lng_ui_k_4d554a901c'
+msgstr 'บันทึกเป็น'
+
+msgid 'lng_ui_k_4d634eb6f5'
+msgstr 'พื้นที่สี'
+
+msgid 'lng_ui_k_4db7edc05f'
+msgstr 'ปรับให้พอดีกับหน้าต่าง'
+
+msgid 'lng_ui_k_4e01dfd412'
+msgstr 'รีเฟรช 1 ครั้ง (50 เหรียญ)'
+
+msgid 'lng_ui_k_4e291e8326'
+msgstr 'ที่อยู่ Gotify'
+
+msgid 'lng_ui_k_4ede095c67'
+msgstr 'สนทนากับเพื่อนสนิท'
+
+msgid 'lng_ui_k_4f1bd76ecf'
+msgstr 'ทำการเก็บผลงานแล้ว หากผิดพลาดสามารถรีเซ็ตได้'
+
+msgid 'lng_ui_k_4f1e569317'
+msgstr 'ซื้อเฉพาะลำดับความสำคัญที่สอง'
+
+msgid 'lng_ui_k_4f956dd889'
+msgstr 'สภาพแวดล้อมซิงค์แล้ว'
+
+msgid 'lng_ui_k_4f9c16b32d'
+msgstr 'ยกเลิกการดาวน์โหลด'
+
+msgid 'lng_ui_k_4fcf9f2216'
+msgstr 'รีเซ็ตความคืบหน้า'
+
+msgid 'lng_ui_k_5001f374f3'
+msgstr '5 ใบ'
+
+msgid 'lng_ui_k_509381bfd4'
+msgstr 'แจ้งเตือนทันทีเมื่อโหมดรวมล้มเหลว'
+
+msgid 'lng_ui_k_50c7f861e6'
+msgstr 'ร้านกาแฟ'
+
+msgid 'lng_ui_k_5172b3459e'
+msgstr 'Ridu Weekly (รับรางวัล)'
+
+msgid 'lng_ui_k_51e9501d7a'
+msgstr 'ชุมชนทางการ'
+
+msgid 'lng_ui_k_5253b3734f'
+msgstr 'ตรวจสอบสถานะพื้นที่ทำงาน'
+
+msgid 'lng_ui_k_52c571ca3c'
+msgstr 'เมื่อเปิด จะจับภาพก่อนกดปุ่ม เมื่อปิด จะจับภาพหลังกดปุ่ม'
+
+msgid 'lng_ui_k_52d2671d5e'
+msgstr 'ระดับการขัดจังหวะ Push'
+
+msgid 'lng_ui_k_52f5e9771e'
+msgstr 'ทำภารกิจรับรางวัล'
+
+msgid 'lng_ui_k_54343d5da0'
+msgstr 'โค้ดเป็นเวอร์ชันล่าสุดแล้ว'
+
+msgid 'lng_ui_k_54e63a4221'
+msgstr 'Espresso'
+
+msgid 'lng_ui_k_550d31c7c1'
+msgstr 'รางวัลความกระตือรือร้น'
+
+msgid 'lng_ui_k_5518e526da'
+msgstr 'หลังจากทำครบจำนวนพื้นฐานแล้ว ให้ทำต่อ'
+
+msgid 'lng_ui_k_55206faeee'
+msgstr 'โปรดป้อนรหัสแลก'
+
+msgid 'lng_ui_k_562466c5c2'
+msgstr 'รอให้ฉากคัตซีนเล่นอัตโนมัติ'
+
+msgid 'lng_ui_k_562d7476ab'
+msgstr 'อาทิตย์'
+
+msgid 'lng_ui_k_5639f70ca4'
+msgstr 'ทางเข้า'
+
+msgid 'lng_ui_k_565e12bc66'
+msgstr 'Headers'
+
+msgid 'lng_ui_k_5660bcd256'
+msgstr 'การแจ้งเตือน'
+
+msgid 'lng_ui_k_56a851859a'
+msgstr 'อัปเดตเสร็จสมบูรณ์'
+
+msgid 'lng_ui_k_5718b52b08'
+msgstr '✓ ครบเงื่อนไขทั้งหมดแล้ว'
+
+msgid 'lng_ui_k_573c7a0c10'
+msgstr 'อัปเดตโค้ดล้มเหลว'
+
+msgid 'lng_ui_k_5754d2f485'
+msgstr 'ค่าต่ำสุดกรองสี (R,G,B หรือ H,S,V)'
+
+msgid 'lng_ui_k_577e9d5daa'
+msgstr 'ร้านผลิต-จำนวนดึงสูงสุด'
+
+msgid 'lng_ui_k_57b114bd7e'
+msgstr 'จับคู่ภาพ'
+
+msgid 'lng_ui_k_57ed1190d3'
+msgstr 'ไม่ใช้'
+
+msgid 'lng_ui_k_5804a0d026'
+msgstr 'ไม่สามารถรับเวอร์ชัน Python'
+
+msgid 'lng_ui_k_58fd75c1b6'
+msgstr 'ปรับแต่งเล็กน้อย'
+
+msgid 'lng_ui_k_593d96e6b6'
+msgstr 'เลือกตำแหน่งตัวละครตามการตั้งค่า Auto Battle'
+
+msgid 'lng_ui_k_59dd0ba6b6'
+msgstr 'ไม่ดำเนินการ'
+
+msgid 'lng_ui_k_59e26fbbdc'
+msgstr 'ทดสอบความเร็ว'
+
+msgid 'lng_ui_k_5a4dd78e05'
+msgstr 'รีเฟรชตลอดเวลา'
+
+msgid 'lng_ui_k_5a56acdbe5'
+msgstr 'ออกหลังจาก 3 ชั้น'
+
+msgid 'lng_ui_k_5a8a9ec02c'
+msgstr 'เลเวล 60'
+
+msgid 'lng_ui_k_5a90844d33'
+msgstr 'รายการเส้นทาง'
+
+msgid 'lng_ui_k_5aa7f9f44c'
+msgstr 'ซ้อนทับ (3)'
+
+msgid 'lng_ui_k_5b0520a9bf'
+msgstr 'ใช้'
+
+msgid 'lng_ui_k_5bedd4da6f'
+msgstr 'กำลังตรวจสอบสถานะการซิงค์สภาพแวดล้อม...'
+
+msgid 'lng_ui_k_5bfff9a428'
+msgstr 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์'
+
+msgid 'lng_ui_k_5cb2526873'
+msgstr 'ID เทมเพลต'
+
+msgid 'lng_ui_k_5cb5cd025f'
+msgstr 'ป้องกันการจับภาพหน้าจอ'
+
+msgid 'lng_ui_k_5cc232620c'
+msgstr 'ลบแล้ว'
+
+msgid 'lng_ui_k_5d289074e5'
+msgstr 'ดีบักคำสั่ง'
+
+msgid 'lng_ui_k_5e3ac457bc'
+msgstr 'สร้างเทมเพลตตัวละคร'
+
+msgid 'lng_ui_k_5ed0ce2eae'
+msgstr 'กระดานข่าวกรอง'
+
+msgid 'lng_ui_k_5ee7f895d4'
+msgstr 'อัตราส่วนซูม:'
+
+msgid 'lng_ui_k_5f24084433'
+msgstr 'เลื่อน Y ชั้นภาพ'
+
+msgid 'lng_ui_k_5f411223ca'
+msgstr '返回'
+
+msgid 'lng_ui_k_5f4d71f977'
+msgstr 'ลำดับความสำคัญประเภทโซน'
+
+msgid 'lng_ui_k_5f7f083b30'
+msgstr 'รวม Trigram'
+
+msgid 'lng_ui_k_5fa6de98a7'
+msgstr 'เมื่อเปิด หากแผนใดพลังงานไม่พอและฟื้นไม่ได้ จะลองแผนถัดไปตามลำดับ'
+
+msgid 'lng_ui_k_60233828b6'
+msgstr 'ไป'
+
+msgid 'lng_ui_k_60d8da8daa'
+msgstr 'จอยซ้าย-บน'
+
+msgid 'lng_ui_k_6116c2049c'
+msgstr 'เพิ่มการเคลื่อนที่(4)'
+
+msgid 'lng_ui_k_61432e8511'
+msgstr ''
+
+msgid 'lng_ui_k_616a663a51'
+msgstr 'โหลดภาพ'
+
+msgid 'lng_ui_k_623724750f'
+msgstr 'สำหรับการพัฒนา เริ่มดีบักบางแอป'
+
+msgid 'lng_ui_k_62cea74981'
+msgstr 'ผู้เขียน'
+
+msgid 'lng_ui_k_62e33cea63'
+msgstr ''
+
+msgid 'lng_ui_k_631cd22018'
+msgstr 'ยืนยันการลบ'
+
+msgid 'lng_ui_k_643ad6f80f'
+msgstr 'คำอธิบายการรันแอป'
+
+msgid 'lng_ui_k_650afa9cd9'
+msgstr 'วันเริ่ม Notorious Hunt (ท้าทายรอบ)'
+
+msgid 'lng_ui_k_6556055b6a'
+msgstr 'ติดตั้ง UV สำเร็จ'
+
+msgid 'lng_ui_k_659c3b45a8'
+msgstr 'ตรวจสอบความอัปเดตของโค้ด'
+
+msgid 'lng_ui_k_65f471319a'
+msgstr 'ป้อนคำค้นหา...'
+
+msgid 'lng_ui_k_666d11edfc'
+msgstr 'เพิ่มแอปพลิเคชัน'
+
+msgid 'lng_ui_k_667d1fc8f5'
+msgstr 'รายการรอตั้งค่า'
+
+msgid 'lng_ui_k_667fa5f2ca'
+msgstr 'จำนวนครั้งที่เสร็จ'
+
+msgid 'lng_ui_k_6697e4f93d'
+msgstr 'อัปเดตอัตโนมัติ'
+
+msgid 'lng_ui_k_669e899523'
+msgstr 'ล้มเหลวบางส่วน'
+
+msgid 'lng_ui_k_66a17f4b2d'
+msgstr 'วิธีจัดการเมื่อ UI หาย'
+
+msgid 'lng_ui_k_66be893114'
+msgstr 'ปล่อยท่าไม้ตายทันทีที่พร้อม'
+
+msgid 'lng_ui_k_66c09c4c62'
+msgstr 'เลเวล 50'
+
+msgid 'lng_ui_k_66f5e225b7'
+msgstr 'แหล่งที่มา'
+
+msgid 'lng_ui_k_674ce4a8be'
+msgstr 'มุมซ้ายบนของภาพคือ (0, 0)'
+
+msgid 'lng_ui_k_6789bc29c9'
+msgstr 'ทำการเก็บรางวัลตามรอบแล้ว หากผิดพลาดสามารถรีเซ็ตได้'
+
+msgid 'lng_ui_k_679b7ad9d2'
+msgstr 'ครอบตัดไปยังพื้นที่ที่ใช้งานได้อัตโนมัติ'
+
+msgid 'lng_ui_k_679f3efd60'
+msgstr 'แสดง CV Pipeline'
+
+msgid 'lng_ui_k_67e20897e6'
+msgstr 'จับภาพก่อนกดปุ่ม'
+
+msgid 'lng_ui_k_6801b1fbe0'
+msgstr 'ปุ่มคีย์บอร์ด'
+
+msgid 'lng_ui_k_68404fd864'
+msgstr 'หมายเลขกลุ่ม'
+
+msgid 'lng_ui_k_68d982a1cc'
+msgstr 'ย้าย'
+
+msgid 'lng_ui_k_69435ef8dc'
+msgstr 'แสดงแผงล็อก'
+
+msgid 'lng_ui_k_696f703b14'
+msgstr 'โคลน repository สำเร็จ'
+
+msgid 'lng_ui_k_697b07b971'
+msgstr 'รหัสผ่านผู้ใช้'
+
+msgid 'lng_ui_k_69a3551af3'
+msgstr 'ซิงค์โค้ดเสร็จสิ้น'
+
+msgid 'lng_ui_k_6a0fb0eef8'
+msgstr 'โปรดป้อน ID ตัวละครก่อน'
+
+msgid 'lng_ui_k_6a46ec0dd1'
+msgstr 'ติดตั้งตัวเรียกใช้งานล้มเหลว'
+
+msgid 'lng_ui_k_6ad116a7be'
+msgstr 'ตัวเลือกการประมวลผล'
+
+msgid 'lng_ui_k_6ad7e35cdf'
+msgstr 'ปล่อยท่าไม้ตายทันทีโดยไม่สนจังหวะ'
+
+msgid 'lng_ui_k_6b1606d277'
+msgstr 'จำนวนรอบ World Patrol ต่อวัน'
+
+msgid 'lng_ui_k_6b591cdd29'
+msgstr 'หลังจบแต่ละรอบ: หากไม่ถึงจะรอให้ครบ หากเกินจะเริ่มรอบถัดไปทันที'
+
+msgid 'lng_ui_k_6bcaa39762'
+msgstr 'ข้อมูลหน้าจอ'
+
+msgid 'lng_ui_k_6bed3dc501'
+msgstr 'จุดเทเลพอร์ต'
+
+msgid 'lng_ui_k_6bf1f392c0'
+msgstr 'สถานะปัจจุบัน'
+
+msgid 'lng_ui_k_6c00efed06'
+msgstr 'ซิงค์โค้ดระยะไกล'
+
+msgid 'lng_ui_k_6c39bd9d9e'
+msgstr 'รีเซ็ตตำแหน่งแผง Overlay แล้ว'
+
+msgid 'lng_ui_k_6c5aacbb1b'
+msgstr 'ร้านค้า-ซื้อด้วยเลือด'
+
+msgid 'lng_ui_k_6d9083c9e9'
+msgstr ''
+
+msgid 'lng_ui_k_6db60f70cc'
+msgstr 'สนับสนุน'
+
+msgid 'lng_ui_k_6e79a577b0'
+msgstr 'สลับไปยังสาขาเป้าหมาย'
+
+msgid 'lng_ui_k_6f571cd08b'
+msgstr 'อินสแตนซ์ที่รัน'
+
+msgid 'lng_ui_k_6f5b5ee24a'
+msgstr 'ติดตั้งล้มเหลว'
+
+msgid 'lng_ui_k_6f79d31a94'
+msgstr 'โค้ดภายในเครื่องเป็นเวอร์ชันล่าสุดแล้ว'
+
+msgid 'lng_ui_k_6f9caffde0'
+msgstr 'จอยขวา-ขึ้น'
+
+msgid 'lng_ui_k_6fc2694911'
+msgstr 'เลือกหรือสร้างไปป์ไลน์ใหม่'
+
+msgid 'lng_ui_k_6fe470dfa2'
+msgstr 'รีเฟรช 0 ครั้ง'
+
+msgid 'lng_ui_k_7090be1689'
+msgstr 'ติดตั้งล้มเหลว! เปิดเอกสารแก้ไขปัญหาโดยอัตโนมัติ'
+
+msgid 'lng_ui_k_70e7c98e26'
+msgstr 'ที่อยู่พร็อกซีฟรี'
+
+msgid 'lng_ui_k_713ef4e0e7'
+msgstr 'เลือกวัดความเร็วอัตโนมัติ'
+
+msgid 'lng_ui_k_715b50f36b'
+msgstr 'แสดงแผงสถานะ'
+
+msgid 'lng_ui_k_716e626d47'
+msgstr 'เกณฑ์จับคู่ไอคอน'
+
+msgid 'lng_ui_k_71a49a2352'
+msgstr 'เปิดเกมใหม่และลองเส้นทางอีกครั้ง'
+
+msgid 'lng_ui_k_71abfd4122'
+msgstr 'Alibaba Cloud'
+
+msgid 'lng_ui_k_71bbc726ac'
+msgstr 'ตามระบบ'
+
+msgid 'lng_ui_k_71f3bbab98'
+msgstr 'รับจำนวนคอมมิตทั้งหมด'
+
+msgid 'lng_ui_k_7248e4a509'
+msgstr 'หากคุณชอบโปรเจกต์นี้ คุณสามารถสนับสนุนค่าบำรุงรักษาให้ผู้เขียนได้~'
+
+msgid 'lng_ui_k_728c7b93b3'
+msgstr 'คีย์ลัดคงที่ Ctrl+Alt ปุ่มหลักปรับเองได้'
+
+msgid 'lng_ui_k_73aa3ec5eb'
+msgstr 'ย้ายไปด้านบน'
+
+msgid 'lng_ui_k_7434baf945'
+msgstr 'สาขาที่กำหนดเอง'
+
+msgid 'lng_ui_k_747edde210'
+msgstr 'เลื่อน X ชั้นภาพ'
+
+msgid 'lng_ui_k_748a48377f'
+msgstr 'ตั้งค่าการแจ้งเตือน'
+
+msgid 'lng_ui_k_756016ac5d'
+msgstr 'ไม่ได้ติดตั้ง สามารถเลือก uv.exe ของคุณเอง'
+
+msgid 'lng_ui_k_75a3d17074'
+msgstr 'ท้าทาย-จำกัดเวลา'
+
+msgid 'lng_ui_k_75f0fa966d'
+msgstr 'กดไลก์'
+
+msgid 'lng_ui_k_767e14c5d3'
+msgstr 'แสดง YOLO'
+
+msgid 'lng_ui_k_769d88e425'
+msgstr '完成'
+
+msgid 'lng_ui_k_76e00616c4'
+msgstr 'จุด'
+
+msgid 'lng_ui_k_7753f550a6'
+msgstr 'การตั้งค่าต่อไปนี้ยังไม่พร้อม อาจส่งผลต่อการทำงานปกติ:'
+
+msgid 'lng_ui_k_77e5b6821d'
+msgstr 'ดำเนินการแบบวนซ้ำ'
+
+msgid 'lng_ui_k_7808a68ee1'
+msgstr 'การประมวลผลภาพ'
+
+msgid 'lng_ui_k_7810a7b0c1'
+msgstr 'ปุ่มทิศทาง-ลง'
+
+msgid 'lng_ui_k_785df77382'
+msgstr 'ไม่พบ vgamepad / ViGEmBus โปรดติดตั้งไดรเวอร์คอนโทรลเลอร์เสมือนก่อน'
+
+msgid 'lng_ui_k_78abb3e7e1'
+msgstr 'ปุ่มทิศทาง-ขวา'
+
+msgid 'lng_ui_k_790d108f2a'
+msgstr 'ดาวน์โหลดล้มเหลว ลองเปลี่ยนพร็อกซีเครือข่าย'
+
+msgid 'lng_ui_k_792c07c3d0'
+msgstr 'เลือกพื้นที่'
+
+msgid 'lng_ui_k_795da1e3c2'
+msgstr 'กำลังสร้างสภาพแวดล้อมเสมือนด้วย UV...'
+
+msgid 'lng_ui_k_7994b2a2bd'
+msgstr 'บันทึกการติดตั้ง'
+
+msgid 'lng_ui_k_79ae67a973'
+msgstr 'จอยซ้าย-ขวา'
+
+msgid 'lng_ui_k_79b34e4687'
+msgstr 'รูปร่าง'
+
+msgid 'lng_ui_k_79d3abe929'
+msgstr 'คัดลอก'
+
+msgid 'lng_ui_k_7a01c37427'
+msgstr 'เมื่อเปิดใช้งาน สามารถปรับแต่งสีธีมได้'
+
+msgid 'lng_ui_k_7a3f6a9efd'
+msgstr 'เพิ่มขั้นตอน'
+
+msgid 'lng_ui_k_7a4bcfd71a'
+msgstr 'Token บอท'
+
+msgid 'lng_ui_k_7a5e0b28c5'
+msgstr 'ต่อสู้-อาวุธ'
+
+msgid 'lng_ui_k_7aeb4b099f'
+msgstr 'จอยขวา-ซ้าย'
+
+msgid 'lng_ui_k_7b92c5968f'
+msgstr 'บันทึกปุ่มจับภาพ'
+
+msgid 'lng_ui_k_7ba23881ed'
+msgstr 'ผ่านเร็ว'
+
+msgid 'lng_ui_k_7c73f56422'
+msgstr 'ลำดับความสำคัญรางวัล'
+
+msgid 'lng_ui_k_7ca265cc8f'
+msgstr 'ใช้ STARTTLS'
+
+msgid 'lng_ui_k_7dcb1e1984'
+msgstr 'แก้ไขการดำเนินการ'
+
+msgid 'lng_ui_k_7e32182437'
+msgstr 'จำนวนครั้งลองใหม่สะสมต่อเส้นทาง เกินแล้วข้ามเส้นทาง'
+
+msgid 'lng_ui_k_7e480952b9'
+msgstr 'ฟาร์ม EXP ให้เต็ม'
+
+msgid 'lng_ui_k_7e9e162947'
+msgstr 'โหมด:'
+
+msgid 'lng_ui_k_7ec907e705'
+msgstr 'สีตัวอักษร'
+
+msgid 'lng_ui_k_7f1a6d4b12'
+msgstr 'บันทึกเป็นล้มเหลว'
+
+msgid 'lng_ui_k_800125c147'
+msgstr 'ระดับการแยกชิ้นส่วน'
+
+msgid 'lng_ui_k_805cf39073'
+msgstr 'ข้ามขั้นตอนนี้'
+
+msgid 'lng_ui_k_80b58375ab'
+msgstr 'สาขาหลัก'
+
+msgid 'lng_ui_k_811f543fd4'
+msgstr 'ติดตั้งสำเร็จ'
+
+msgid 'lng_ui_k_819cc023c2'
+msgstr 'เปิดไฟล์รูปภาพ'
+
+msgid 'lng_ui_k_81c1e83e1d'
+msgstr 'Beta'
+
+msgid 'lng_ui_k_81e3dea063'
+msgstr 'การติดตั้ง dependencies ล้มเหลว'
+
+msgid 'lng_ui_k_823ea45c67'
+msgstr 'แผนที่'
+
+msgid 'lng_ui_k_82527044d4'
+msgstr 'ตรวจสอบสถานะโค้ดปัจจุบันล้มเหลว'
+
+msgid 'lng_ui_k_82b16c952f'
+msgstr ''
+
+msgid 'lng_ui_k_82cc843bff'
+msgstr 'เปิดเกมใหม่และข้ามเส้นทาง'
+
+msgid 'lng_ui_k_838660c039'
+msgstr 'การทดสอบกล่องโต้ตอบเสร็จสิ้น'
+
+msgid 'lng_ui_k_847652d1d8'
+msgstr 'เว็บไซต์'
+
+msgid 'lng_ui_k_847c632577'
+msgstr 'หลังกด「เริ่ม」จะปรับความไวการหมุนมุมมองของเมาส์/จอยอัตโนมัติ'
+
+msgid 'lng_ui_k_84fdc17837'
+msgstr ''
+
+msgid 'lng_ui_k_850257c5fa'
+msgstr 'อัปเดตบังคับล้มเหลว'
+
+msgid 'lng_ui_k_855a7d2a1a'
+msgstr 'ต้องดาวน์โหลด'
+
+msgid 'lng_ui_k_855b76bea4'
+msgstr 'pip source'
+
+msgid 'lng_ui_k_86048b4fea'
+msgstr 'ลบ'
+
+msgid 'lng_ui_k_860b874ad7'
+msgstr 'ต่างประเทศ'
+
+msgid 'lng_ui_k_860c3e0208'
+msgstr 'รวม(4)'
+
+msgid 'lng_ui_k_866b795eae'
+msgstr 'โหลดล้มเหลว'
+
+msgid 'lng_ui_k_86ebf9a041'
+msgstr 'เลือกไฟล์รูปภาพ'
+
+msgid 'lng_ui_k_871e02150f'
+msgstr 'ท้าทาย-เก็บเกี่ยว'
+
+msgid 'lng_ui_k_872937322f'
+msgstr 'ที่สอง'
+
+msgid 'lng_ui_k_87378532ac'
+msgstr 'แจ้งเตือนแอป'
+
+msgid 'lng_ui_k_87b89d2662'
+msgstr 'มีผลเฉพาะ Auto Battle หากใช้จอย กรุณาติดตั้งไดรเวอร์จอยเสมือนก่อน'
+
+msgid 'lng_ui_k_87c4375fc1'
+msgstr 'จีน - GitHub พร็อกซี'
+
+msgid 'lng_ui_k_8858f55f79'
+msgstr 'รับข้อมูล commit ในเครื่องล้มเหลว'
+
+msgid 'lng_ui_k_8a2209b580'
+msgstr 'ซื้อสินค้าที่ระบุในร้านค้าดีอัตโนมัติ'
+
+msgid 'lng_ui_k_8a66a14347'
+msgstr 'ภาพต้นฉบับเทมเพลต'
+
+msgid 'lng_ui_k_8a946de047'
+msgstr 'มีอยู่แล้ว จะเขียนทับหรือไม่?'
+
+msgid 'lng_ui_k_8b41b2d5c5'
+msgstr 'พักผ่อนและปรับลมหายใจ'
+
+msgid 'lng_ui_k_8b86e9cc16'
+msgstr 'HEAD ไม่มีอยู่และไม่ได้เปิดบังคับอัปเดต'
+
+msgid 'lng_ui_k_8c1a80596c'
+msgstr 'อินสแตนซ์ทั้งหมด'
+
+msgid 'lng_ui_k_8c90720ffa'
+msgstr 'ซื้อเฉพาะไอเทมตามลำดับความสำคัญจากพ่อค้า Bangboo'
+
+msgid 'lng_ui_k_8c9985e5c3'
+msgstr 'ฟาร์มเพิ่ม'
+
+msgid 'lng_ui_k_8cac9e056a'
+msgstr 'แนวนอน'
+
+msgid 'lng_ui_k_8cebc4d777'
+msgstr 'ค่าสีสูงสุด'
+
+msgid 'lng_ui_k_8d63ef388e'
+msgstr 'หause'
+
+msgid 'lng_ui_k_8dc09ebe97'
+msgstr 'รับ'
+
+msgid 'lng_ui_k_8e50f41dcb'
+msgstr 'หมายเลข QQ'
+
+msgid 'lng_ui_k_8e7c6c3197'
+msgstr 'มาสก์เทมเพลต'
+
+msgid 'lng_ui_k_8f33fd0d6a'
+msgstr 'อัตราการซ้อนทับ'
+
+msgid 'lng_ui_k_8f5420ae77'
+msgstr 'ติดตั้ง UV ล้มเหลว'
+
+msgid 'lng_ui_k_8f5a0aeba2'
+msgstr 'ปรับความไว'
+
+msgid 'lng_ui_k_8fad07cda8'
+msgstr 'อัปเดตแบบกรอไปข้างหน้าล้มเหลว'
+
+msgid 'lng_ui_k_9011ee8093'
+msgstr 'กิจกรรมสองเท่า'
+
+msgid 'lng_ui_k_904c7b0ff0'
+msgstr 'ต่อสู้-ตราสัญลักษณ์'
+
+msgid 'lng_ui_k_909034f917'
+msgstr 'ทำซ้ำคำสั่งอย่างต่อเนื่องเพื่อให้แน่ใจว่าสามารถดำเนินการได้ต่อเนื่อง'
+
+msgid 'lng_ui_k_90cdd3efdc'
+msgstr 'สลับไปยังสาขาเป้าหมายล้มเหลว'
+
+msgid 'lng_ui_k_91283e0814'
+msgstr 'ผู้ช่วยการต่อสู้'
+
+msgid 'lng_ui_k_91afb586ec'
+msgstr 'หลังกดปุ่ม เข้า/ออก Auto Battle'
+
+msgid 'lng_ui_k_924f67de61'
+msgstr 'ประเภทบริการ'
+
+msgid 'lng_ui_k_92bd9f8e45'
+msgstr '驱动盘拆解'
+
+msgid 'lng_ui_k_93a3735916'
+msgstr 'Tinman\'s Blend'
+
+msgid 'lng_ui_k_93a37a521c'
+msgstr ''
+
+msgid 'lng_ui_k_93a422508a'
+msgstr 'กำลังยกเลิก'
+
+msgid 'lng_ui_k_93a53eab4d'
+msgstr 'วิธีฟาร์มเพิ่ม'
+
+msgid 'lng_ui_k_93d4adb5ad'
+msgstr ''
+
+msgid 'lng_ui_k_945b06d95c'
+msgstr ''
+
+msgid 'lng_ui_k_947d983961'
+msgstr 'คำแนะนำ'
+
+msgid 'lng_ui_k_957fedf7f0'
+msgstr 'จดจำตัวละครทีมสำรอง'
+
+msgid 'lng_ui_k_95b351c862'
+msgstr 'แก้ไข'
+
+msgid 'lng_ui_k_9699000025'
+msgstr 'เพิ่มเส้นทาง'
+
+msgid 'lng_ui_k_96b36061b2'
+msgstr 'Launcher แบบรวม'
+
+msgid 'lng_ui_k_96ee49b8fc'
+msgstr ''
+
+msgid 'lng_ui_k_96f525d2cc'
+msgstr 'เปิดใช้งานเลเยอร์ภาพ'
+
+msgid 'lng_ui_k_9700bbe944'
+msgstr 'Launcher'
+
+msgid 'lng_ui_k_974e748456'
+msgstr 'ข้อผิดพลาดที่ไม่ทราบ'
+
+msgid 'lng_ui_k_97d03d4621'
+msgstr 'เลือกภูมิภาค'
+
+msgid 'lng_ui_k_9813426f60'
+msgstr 'คัดลอกวิธีการ'
+
+msgid 'lng_ui_k_9817e6772a'
+msgstr 'เลือกโหมดการทำงาน'
+
+msgid 'lng_ui_k_98a4c5fa58'
+msgstr 'จีน - Gitee'
+
+msgid 'lng_ui_k_98c186f81a'
+msgstr 'ที่อยู่ API'
+
+msgid 'lng_ui_k_990bf9d9b8'
+msgstr 'จำนวนวินาทีที่触发'
+
+msgid 'lng_ui_k_998480d0fc'
+msgstr 'วิธีการควบคุม'
+
+msgid 'lng_ui_k_9b601b8efa'
+msgstr 'เวอร์ชันปัจจุบัน'
+
+msgid 'lng_ui_k_9b9afc9dee'
+msgstr 'ใช้พลังงานที่เก็บไว้'
+
+msgid 'lng_ui_k_9bc58f2a7b'
+msgstr 'ร้านค้า-ซื้อด้วยเหรียญ'
+
+msgid 'lng_ui_k_9bcbd65034'
+msgstr 'ติดตั้งแบบกำหนดเอง'
+
+msgid 'lng_ui_k_9bff7a874c'
+msgstr '兑换码'
+
+msgid 'lng_ui_k_9c094318bb'
+msgstr 'เลือกเวลาออกเมื่อฟาร์มเพิ่ม'
+
+msgid 'lng_ui_k_9d5bf2a10a'
+msgstr 'ติดตั้งแล้ว'
+
+msgid 'lng_ui_k_9daf5f4df2'
+msgstr 'แสดงแผงประสิทธิภาพ'
+
+msgid 'lng_ui_k_9e1bb02b03'
+msgstr 'คำแนะนำการใช้งาน'
+
+msgid 'lng_ui_k_9e4ab3933a'
+msgstr 'ตั้งค่าพารามิเตอร์'
+
+msgid 'lng_ui_k_9e72b73e4f'
+msgstr 'App ID ของแอปที่สร้างเอง'
+
+msgid 'lng_ui_k_9ee12ca5dc'
+msgstr 'ปิดเกม'
+
+msgid 'lng_ui_k_9ee59efbc1'
+msgstr 'ตรวจสอบความเข้ากันได้ของสภาพแวดล้อมรันไทม์'
+
+msgid 'lng_ui_k_9fbe696bc3'
+msgstr 'คีย์บอร์ดและเมาส์'
+
+msgid 'lng_ui_k_9fd41bff57'
+msgstr 'ไม่มีเทมเพลตที่ใช้ได้'
+
+msgid 'lng_ui_k_a028f61b7c'
+msgstr 'วิธีจัดการหลังสงสัยว่าติดลิฟต์'
+
+msgid 'lng_ui_k_a05128ed43'
+msgstr 'เวลารวม'
+
+msgid 'lng_ui_k_a0faa7a934'
+msgstr 'เลือกโหมด'
+
+msgid 'lng_ui_k_a175d12d29'
+msgstr 'ระยะห่างการคลิกโต้ตอบ (วินาที)'
+
+msgid 'lng_ui_k_a1c0119659'
+msgstr ''
+
+msgid 'lng_ui_k_a1c72315e1'
+msgstr 'ปรับลำดับ'
+
+msgid 'lng_ui_k_a1ca39d89a'
+msgstr 'นำเข้าพื้นที่เทมเพลต'
+
+msgid 'lng_ui_k_a2de3f052e'
+msgstr 'โปรดตรวจสอบว่าไดเรกทอรีสภาพแวดล้อมเสมือนที่สร้างด้วยตนเองคือ'
+
+msgid 'lng_ui_k_a2f719878a'
+msgstr 'เมื่อเปิดใช้ กด Ctrl+Alt+O เพื่อสลับแสดง/ซ่อน'
+
+msgid 'lng_ui_k_a31a617ee2'
+msgstr '4 ใบ'
+
+msgid 'lng_ui_k_a3333c5d34'
+msgstr 'ดูคู่มือ GitHub'
+
+msgid 'lng_ui_k_a33f757ad5'
+msgstr 'กดดาวที่มุมขวาบนของ GitHub เป็นวิธีที่ง่ายที่สุด'
+
+msgid 'lng_ui_k_a3588867e4'
+msgstr ''
+
+msgid 'lng_ui_k_a3fba140d3'
+msgstr 'เลือกไฟล์คอนฟิกเทมเพลต'
+
+msgid 'lng_ui_k_a4b23befb9'
+msgstr 'เริ่มต้น Git repository ในเครื่องล้มเหลว'
+
+msgid 'lng_ui_k_a4c8147ede'
+msgstr 'ลำดับความสำคัญของข้อความ'
+
+msgid 'lng_ui_k_a4dbd146cc'
+msgstr 'เส้นทาง'
+
+msgid 'lng_ui_k_a53d460de9'
+msgstr 'หน้าต่าง'
+
+msgid 'lng_ui_k_a5d1c511d7'
+msgstr 'ชื่อเทมเพลต'
+
+msgid 'lng_ui_k_a634510766'
+msgstr 'เพิ่มงานอัตโนมัติเมื่อมีกิจกรรม'
+
+msgid 'lng_ui_k_a65c9c8721'
+msgstr 'ทดสอบความเร็วล้มเหลว'
+
+msgid 'lng_ui_k_a65f5bb037'
+msgstr 'ส่วนต่อท้ายไฟล์ patched'
+
+msgid 'lng_ui_k_a6bd840a81'
+msgstr 'ตรวจสอบการแก้ไขโค้ด'
+
+msgid 'lng_ui_k_a6fa0f51ec'
+msgstr 'รันแอป'
+
+msgid 'lng_ui_k_a7392c9f64'
+msgstr 'คลิกแล้วเพิ่มการเคลื่อนที่อัตโนมัติ'
+
+msgid 'lng_ui_k_a7dcd2ab5b'
+msgstr 'สำหรับปรับค่าชดเชยแนวนอนของกรอบตรวจจับ (พิกเซล)'
+
+msgid 'lng_ui_k_a86047d96c'
+msgstr 'รีเฟรช 2 ครั้ง (100 เหรียญ)'
+
+msgid 'lng_ui_k_a87ad1f94c'
+msgstr ''
+
+msgid 'lng_ui_k_a87faac71a'
+msgstr 'เลื่อนแนวนอน'
+
+msgid 'lng_ui_k_a884b733d9'
+msgstr 'BUFF ที่สาม'
+
+msgid 'lng_ui_k_a8a5d70e19'
+msgstr 'เพิ่มเส้นทางเดี่ยว'
+
+msgid 'lng_ui_k_a8b0c20416'
+msgstr 'ทั้งหมด'
+
+msgid 'lng_ui_k_a8da52e1f9'
+msgstr 'ตั้งค่าปุ่ม'
+
+msgid 'lng_ui_k_a8f1b2590b'
+msgstr ''
+
+msgid 'lng_ui_k_a90100ae79'
+msgstr 'ภายในจำนวนรีเฟรชที่กำหนด ซื้อเฉพาะของสะสมลำดับความสำคัญที่สอง'
+
+msgid 'lng_ui_k_a90228706b'
+msgstr 'Bilibili'
+
+msgid 'lng_ui_k_a9284c598e'
+msgstr 'วันที่หมดอายุ'
+
+msgid 'lng_ui_k_a9b8d8f814'
+msgstr 'สาขาทดสอบ'
+
+msgid 'lng_ui_k_a9f5cdd203'
+msgstr 'การตั้งค่าในเครื่อง'
+
+msgid 'lng_ui_k_aa05fd09a6'
+msgstr '通用'
+
+msgid 'lng_ui_k_aa0ba2bb3c'
+msgstr 'บันทึกเทมเพลตล้มเหลว'
+
+msgid 'lng_ui_k_aab3049804'
+msgstr 'คุณแน่ใจหรือไม่ว่าต้องการลบไปป์ไลน์'
+
+msgid 'lng_ui_k_aaf68ac571'
+msgstr 'เลือกรายชื่อ'
+
+msgid 'lng_ui_k_ab558285ee'
+msgstr 'คำอธิบายการตั้งค่า'
+
+msgid 'lng_ui_k_aba46da9b4'
+msgstr 'ภาพตัดเทมเพลต'
+
+msgid 'lng_ui_k_ac95d972c4'
+msgstr 'บันทึกการทำงาน'
+
+msgid 'lng_ui_k_acd8269403'
+msgstr 'ไม่ตรงกับสาขาระยะไกล'
+
+msgid 'lng_ui_k_ad7d40213b'
+msgstr 'เส้นทางที่ใช้ได้ในพื้นที่ปัจจุบัน'
+
+msgid 'lng_ui_k_ae0056a969'
+msgstr 'ระยะเวลากะพริบ (วินาที)'
+
+msgid 'lng_ui_k_ae6889423a'
+msgstr 'ใช้ WDA_EXCLUDEFROMCAPTURE ซ่อน Overlay'
+
+msgid 'lng_ui_k_ae8e02290b'
+msgstr 'จำนวนบรรทัดสูงสุดของล็อก'
+
+msgid 'lng_ui_k_af0a77f431'
+msgstr 'ซิงค์โค้ดล้มเหลว'
+
+msgid 'lng_ui_k_af97b420bf'
+msgstr 'แผงควบคุมและรีเฟรช'
+
+msgid 'lng_ui_k_b000479a6a'
+msgstr 'อ่านคำแนะนำก่อนใช้งานและถามคำถาม'
+
+msgid 'lng_ui_k_b02b8bfbdc'
+msgstr 'ประเภทเป้าหมาย'
+
+msgid 'lng_ui_k_b037cf2e49'
+msgstr 'จำนวนครั้งแผนรายสัปดาห์'
+
+msgid 'lng_ui_k_b0f94d05bf'
+msgstr 'เมื่อ UI หายครบจำนวนวินาทีนี้ จะถือว่าติดลิฟต์'
+
+msgid 'lng_ui_k_b114290814'
+msgstr 'หลังเปิดใช้ ไปตั้งค่าในแต่ละโมดูล การตั้งค่าแยกกันระหว่างบัญชี'
+
+msgid 'lng_ui_k_b1551d7f60'
+msgstr 'ระยะเวลา (วินาที)'
+
+msgid 'lng_ui_k_b15d91274e'
+msgstr 'ปิด'
+
+msgid 'lng_ui_k_b168831c45'
+msgstr 'บันทึกเส้นทาง World Patrol'
+
+msgid 'lng_ui_k_b18b5ade42'
+msgstr 'คลิกอัตโนมัติ'
+
+msgid 'lng_ui_k_b230156425'
+msgstr 'ลำดับความสำคัญที่สองของคอลเลกชัน (พิจารณาเมื่อไม่รีเฟรช)'
+
+msgid 'lng_ui_k_b2a549c8fe'
+msgstr 'จำนวนลองใหม่สูงสุดต่อเส้นทาง'
+
+msgid 'lng_ui_k_b37e836556'
+msgstr 'ตัวช่วยติดตั้ง OneDragon'
+
+msgid 'lng_ui_k_b3e42b847b'
+msgstr 'แทรกตัวแปร'
+
+msgid 'lng_ui_k_b3fbf5a2da'
+msgstr 'ส่งข้อความทดสอบเพื่อตรวจสอบการตั้งค่าการแจ้งเตือน'
+
+msgid 'lng_ui_k_b431fb8c3b'
+msgstr 'คัดลอกการตั้งค่าเริ่มต้นแล้วแก้ไขได้'
+
+msgid 'lng_ui_k_b5429c69d2'
+msgstr ''
+
+msgid 'lng_ui_k_b59dc0213e'
+msgstr 'ตัวชี้วัดประสิทธิภาพ'
+
+msgid 'lng_ui_k_b5a6a07e48'
+msgstr 'อังคาร'
+
+msgid 'lng_ui_k_b5ea0b30c6'
+msgstr 'พร็อกซีฟรี'
+
+msgid 'lng_ui_k_b613b48f7b'
+msgstr 'สภาพแวดล้อมเสมือน Python'
+
+msgid 'lng_ui_k_b642dad5ae'
+msgstr 'Bangboo Nest - ราคาซื้อต่ำสุด'
+
+msgid 'lng_ui_k_b6c1fccc1d'
+msgstr 'เข้าร่วมช่องสนทนาอย่างเป็นทางการ'
+
+msgid 'lng_ui_k_b713b089a7'
+msgstr 'Overlay ไม่พร้อมใช้'
+
+msgid 'lng_ui_k_b751b5a6b8'
+msgstr 'ตรวจความไวเมาส์'
+
+msgid 'lng_ui_k_b774ed1ff3'
+msgstr 'ขนาดพื้นที่ซ้อนทับของความกว้างและความสูง'
+
+msgid 'lng_ui_k_b7b0ca8784'
+msgstr 'ติดตั้งส่วนขยาย'
+
+msgid 'lng_ui_k_b8894f6910'
+msgstr 'กำลังแตกไฟล์'
+
+msgid 'lng_ui_k_b902b1bf85'
+msgstr 'การตั้งค่าแชร์'
+
+msgid 'lng_ui_k_b92a4ae5b6'
+msgstr 'ฟาร์มแต้มผลงานให้เต็ม'
+
+msgid 'lng_ui_k_b9324a67aa'
+msgstr 'ผ่านด่านแบบสมบูรณ์ สำหรับทำภารกิจที่ได้รับมอบหมาย'
+
+msgid 'lng_ui_k_ba3e9d08ee'
+msgstr 'แสดงตาราง'
+
+msgid 'lng_ui_k_ba4ee66e7c'
+msgstr ''
+
+msgid 'lng_ui_k_ba9dc6d2d4'
+msgstr 'ประวัติ'
+
+msgid 'lng_ui_k_ba9fc45dd9'
+msgstr 'เลือกรูปภาพ'
+
+msgid 'lng_ui_k_bac205a626'
+msgstr 'บันทึกเทมเพลต'
+
+msgid 'lng_ui_k_bb5ea0f3cf'
+msgstr 'เริ่มติดตั้ง'
+
+msgid 'lng_ui_k_bb726d2562'
+msgstr 'คลิก PC ต้องใช้ Alt'
+
+msgid 'lng_ui_k_bbb46f4905'
+msgstr 'โปรแกรมเริ่มต้น'
+
+msgid 'lng_ui_k_bc15bf0b06'
+msgstr 'เวอร์ชันเป้าหมาย'
+
+msgid 'lng_ui_k_bc996e77a2'
+msgstr 'ตั้งค่า Withered Domain'
+
+msgid 'lng_ui_k_bcbfe2f27b'
+msgstr 'บัญชีดำ'
+
+msgid 'lng_ui_k_bd8000e2e2'
+msgstr 'โหมดไล่ล่า'
+
+msgid 'lng_ui_k_bd9fcf46b4'
+msgstr 'เลิกทำ'
+
+msgid 'lng_ui_k_be0e8edb81'
+msgstr 'ปิดอัปเดตโค้ดอัตโนมัติ ข้าม'
+
+msgid 'lng_ui_k_bf2fdfd2d1'
+msgstr 'สร้างด้วยคลิกเดียว'
+
+msgid 'lng_ui_k_bf3c8a0150'
+msgstr 'เวลาเตือนก่อน UI หาย'
+
+msgid 'lng_ui_k_bf46f1b88d'
+msgstr 'หลังกดปุ่ม เข้า/ออก Auto Dodge'
+
+msgid 'lng_ui_k_bf880e8e5c'
+msgstr 'ส่งเทมเพลต'
+
+msgid 'lng_ui_k_bfb948674f'
+msgstr 'เกี่ยวกับเครือข่าย'
+
+msgid 'lng_ui_k_bfe68ca8a4'
+msgstr 'ติดตั้งล้มเหลว!'
+
+msgid 'lng_ui_k_bff8d2c53f'
+msgstr 'ปรับเอง หากน้อยเกินไปอาจกดไม่ติด มากเกินไปอาจกระทบการทำงาน'
+
+msgid 'lng_ui_k_c02800327f'
+msgstr 'ตรวจสอบเวอร์ชัน Python ปัจจุบัน'
+
+msgid 'lng_ui_k_c02dab08d4'
+msgstr 'โค้ดปัจจุบันมีการแก้ไข โปรดจัดการเองหรือเปิดอัปเดตบังคับ'
+
+msgid 'lng_ui_k_c031965e90'
+msgstr 'รูปแบบข้อมูลที่เซิร์ฟเวอร์ส่งกลับไม่ถูกต้อง'
+
+msgid 'lng_ui_k_c0335f14bf'
+msgstr 'จัดการหลายบัญชี'
+
+msgid 'lng_ui_k_c08df2320b'
+msgstr 'ติดตั้ง Python สำเร็จ'
+
+msgid 'lng_ui_k_c0d598a8ed'
+msgstr 'กำลังจะลบคอนฟิกนี้'
+
+msgid 'lng_ui_k_c15cae1134'
+msgstr 'ช่วงเวลาติดตามหน้าต่าง(ms)'
+
+msgid 'lng_ui_k_c1aaa2d279'
+msgstr 'จอยขวา-ขวา'
+
+msgid 'lng_ui_k_c1c051a5ac'
+msgstr 'พิกัดตัวละคร'
+
+msgid 'lng_ui_k_c2aaffd89f'
+msgstr 'หากเลเวลต่ำ แนะนำให้เปิดเฉพาะอาวุธวิกฤต'
+
+msgid 'lng_ui_k_c2bde70083'
+msgstr 'Launcher ดั้งเดิม'
+
+msgid 'lng_ui_k_c2c7c6f442'
+msgstr 'เลเวล 40'
+
+msgid 'lng_ui_k_c34d6b3981'
+msgstr 'โหมดพื้นหลัง (เบต้า)'
+
+msgid 'lng_ui_k_c354f97359'
+msgstr 'จัดการบัญชี'
+
+msgid 'lng_ui_k_c357dc6ee7'
+msgstr 'บันทึกไปป์ไลน์ล้มเหลว'
+
+msgid 'lng_ui_k_c358a71c97'
+msgstr 'กลยุทธ์สำรวจ'
+
+msgid 'lng_ui_k_c371412312'
+msgstr 'โปรดเลือกภาพหน้าจอหรือภาพหน้าจอเกมก่อน'
+
+msgid 'lng_ui_k_c39ced2c54'
+msgstr 'เอกสารช่วยเหลือ'
+
+msgid 'lng_ui_k_c3a30d933d'
+msgstr 'ผู้ช่วยในเกม'
+
+msgid 'lng_ui_k_c3cb48b69a'
+msgstr 'ย้อนกลับ'
+
+msgid 'lng_ui_k_c3d3debbf7'
+msgstr 'ลบแผนพลังงาน'
+
+msgid 'lng_ui_k_c428ab1802'
+msgstr 'รับข้อมูล commit ระยะไกลล้มเหลว'
+
+msgid 'lng_ui_k_c459208240'
+msgstr 'รีเซ็ตเป็น commit ระยะไกลล้มเหลว'
+
+msgid 'lng_ui_k_c49e6d962f'
+msgstr 'เวลาขั้นต่ำต่อรอบ (เวลารีเฟรชศัตรู)'
+
+msgid 'lng_ui_k_c4b521a6ce'
+msgstr 'เลือกจุดเทเลพอร์ตเริ่มต้นของเส้นทาง'
+
+msgid 'lng_ui_k_c4de7e5950'
+msgstr 'จัดการการใช้พลังงานรายวัน รองรับลำดับความสำคัญและรันแบบวนซ้ำ'
+
+msgid 'lng_ui_k_c583c81d67'
+msgstr 'ส่วนต่อท้ายที่อยู่ Webhook'
+
+msgid 'lng_ui_k_c58f84ccce'
+msgstr 'ชื่อผู้ใช้ Bilibili'
+
+msgid 'lng_ui_k_c5b04b3d75'
+msgstr 'สำหรับปรับค่าชดเชยแนวตั้งของกรอบตรวจจับ (พิกเซล)'
+
+msgid 'lng_ui_k_c6554293bd'
+msgstr 'เวอร์ชันโค้ด'
+
+msgid 'lng_ui_k_c67333e921'
+msgstr 'วิธีการดำเนินการ'
+
+msgid 'lng_ui_k_c6cc4a59d9'
+msgstr ''
+
+msgid 'lng_ui_k_c6fe6add91'
+msgstr 'คีย์ตรวจสอบลายเซ็นบอท'
+
+msgid 'lng_ui_k_c70a9b048f'
+msgstr 'ไปตั้งค่า'
+
+msgid 'lng_ui_k_c7a675dff9'
+msgstr 'เลือกพื้นที่แล้ว'
+
+msgid 'lng_ui_k_c7db6d4f1a'
+msgstr 'กู้คืน'
+
+msgid 'lng_ui_k_c7e142141f'
+msgstr 'คำแนะนำการใช้รูปร่าง'
+
+msgid 'lng_ui_k_c8ce4b36cb'
+msgstr 'เปลี่ยนชื่อ'
+
+msgid 'lng_ui_k_c905397f40'
+msgstr ''
+
+msgid 'lng_ui_k_c91665bc97'
+msgstr 'โปรดเลือกสีธีม'
+
+msgid 'lng_ui_k_c91f01b8af'
+msgstr ''
+
+msgid 'lng_ui_k_c946b97ee3'
+msgstr 'ใช้แบตเตอรี่สำรองและแบตเตอรี่อีเทอร์พร้อมกัน'
+
+msgid 'lng_ui_k_c94ab0d24b'
+msgstr 'Bangboo Nest - ซื้อ'
+
+msgid 'lng_ui_k_cb3e43e3d0'
+msgstr 'ปฏิบัติการเมทริกซ์ - เลือกเอเยนต์ด้วยตนเอง'
+
+msgid 'lng_ui_k_cba73c8edc'
+msgstr 'เวลารอเมื่อไม่มีเนื้อหา (วินาที)'
+
+msgid 'lng_ui_k_cbe6c15822'
+msgstr 'World Patrol'
+
+msgid 'lng_ui_k_cbed863851'
+msgstr 'ช่วงเวลารีเฟรชสถานะ(ms)'
+
+msgid 'lng_ui_k_cc02f63f65'
+msgstr 'หากในประเทศไม่สามารถเข้าถึง GitHub ให้เลือก Gitee'
+
+msgid 'lng_ui_k_ccb5a53186'
+msgstr 'เลือก Hollow และระดับความยาก'
+
+msgid 'lng_ui_k_cd02694dcc'
+msgstr 'โปรดเลือกหรือสร้างเทมเพลตก่อน'
+
+msgid 'lng_ui_k_cd33f8b38f'
+msgstr 'รับโค้ดระยะไกล'
+
+msgid 'lng_ui_k_cd3d612893'
+msgstr 'โปรดเปิดรูปภาพก่อน'
+
+msgid 'lng_ui_k_cd82d2bb25'
+msgstr 'ประเภทแจ้งเตือน'
+
+msgid 'lng_ui_k_cd91d89667'
+msgstr 'จำนวนครั้งพื้นฐานต่อสัปดาห์'
+
+msgid 'lng_ui_k_cd9664d732'
+msgstr 'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ'
+
+msgid 'lng_ui_k_cde03990be'
+msgstr 'การแจ้งเตือนโหนด'
+
+msgid 'lng_ui_k_ce0c704e00'
+msgstr 'ค่าสีต่ำสุด'
+
+msgid 'lng_ui_k_ce0fcbb0ed'
+msgstr 'แสดงผลการวาด YOLO/OCR/Template/CV'
+
+msgid 'lng_ui_k_d00b485b26'
+msgstr 'ย้อนกลับ'
+
+msgid 'lng_ui_k_d056c5f199'
+msgstr 'ตรวจสอบและอัปเดตโค้ดอัตโนมัติเมื่อเริ่มต้นด้วย exe'
+
+msgid 'lng_ui_k_d06407e071'
+msgstr '✗ ติดตั้งล้มเหลว'
+
+msgid 'lng_ui_k_d08ea6d6b5'
+msgstr 'วาดภาพด้วยภาพ'
+
+msgid 'lng_ui_k_d0e63e39f7'
+msgstr ''
+
+msgid 'lng_ui_k_d0f2813620'
+msgstr 'พร็อกซีส่วนตัว'
+
+msgid 'lng_ui_k_d1071d9567'
+msgstr 'เพิ่มแผนพลังงาน'
+
+msgid 'lng_ui_k_d137f8dfbb'
+msgstr 'เทมเพลตล้มเหลว'
+
+msgid 'lng_ui_k_d13f3e996d'
+msgstr 'การกำหนดค่า QQ'
+
+msgid 'lng_ui_k_d17352b2d3'
+msgstr 'ตรวจสอบเวอร์ชัน UV ปัจจุบัน'
+
+msgid 'lng_ui_k_d19cffdaa2'
+msgstr 'จำนวนรอบทั้งหมดในการรันครั้งเดียว'
+
+msgid 'lng_ui_k_d19fe76121'
+msgstr 'ท้าทายทั้งหมด'
+
+msgid 'lng_ui_k_d1a294e572'
+msgstr 'ชื่อหน้าต่างที่กำหนดเอง'
+
+msgid 'lng_ui_k_d1cd82cd80'
+msgstr 'ตั้งค่า World Patrol'
+
+msgid 'lng_ui_k_d1d55616f3'
+msgstr 'รหัสแลกมีอยู่แล้ว'
+
+msgid 'lng_ui_k_d2749074c9'
+msgstr 'ครอบตัดล้มเหลว โปรดตรวจสอบการกำหนดค่าเทมเพลต'
+
+msgid 'lng_ui_k_d3ce40d862'
+msgstr 'พื้นที่'
+
+msgid 'lng_ui_k_d3ec501021'
+msgstr 'พร็อกซีเครือข่าย'
+
+msgid 'lng_ui_k_d41b4f5085'
+msgstr 'ใช้ไอคอนคำนวณพิกัด'
+
+msgid 'lng_ui_k_d46c0510ef'
+msgstr 'ใช้แบตเตอรี่อีเทอร์'
+
+msgid 'lng_ui_k_d48c905abe'
+msgstr 'ชื่อผู้ส่ง/ผู้รับ'
+
+msgid 'lng_ui_k_d4f326d922'
+msgstr 'คำแนะนำการใช้ Bilibili'
+
+msgid 'lng_ui_k_d526e5f943'
+msgstr 'ปรับเกณฑ์จับคู่ไอคอน ค่าเริ่มต้น 0.7'
+
+msgid 'lng_ui_k_d568b83c5f'
+msgstr 'ปุ่มดีบัก'
+
+msgid 'lng_ui_k_d57d8269ad'
+msgstr 'สร้างเทมเพลต头像 6 อันสำหรับตัวละครที่ระบุ'
+
+msgid 'lng_ui_k_d5ce1ea6ee'
+msgstr 'แสดง OCR'
+
+msgid 'lng_ui_k_d688a3a4d0'
+msgstr 'จีนตัวย่อ'
+
+msgid 'lng_ui_k_d71bf04549'
+msgstr 'ล้างจุด'
+
+msgid 'lng_ui_k_d73c4487db'
+msgstr 'โปรดป้อนชื่อไปป์ไลน์'
+
+msgid 'lng_ui_k_d748497cb5'
+msgstr 'ภาพพื้นหลัง'
+
+msgid 'lng_ui_k_d7c4110adb'
+msgstr 'ระยะห่างการจับภาพ (วินาที)'
+
+msgid 'lng_ui_k_d7ec2d3fea'
+msgstr 'ชื่อ'
+
+msgid 'lng_ui_k_d7f0d336e0'
+msgstr 'เริ่มดาวน์โหลด'
+
+msgid 'lng_ui_k_d81bb206a8'
+msgstr 'ไม่มี'
+
+msgid 'lng_ui_k_d8638d42b5'
+msgstr 'ไม่ได้ติดตั้ง สามารถเลือกสร้างด้วยตนเอง'
+
+msgid 'lng_ui_k_d86870f6d5'
+msgstr 'เลือกของคุณ'
+
+msgid 'lng_ui_k_d8cfe0855a'
+msgstr 'ความคืบหน้าการติดตั้ง'
+
+msgid 'lng_ui_k_d9106cce1c'
+msgstr 'Ctrl+Z เลิกทำ, Ctrl+Shift+Z ทำซ้ำ'
+
+msgid 'lng_ui_k_d9523e347c'
+msgstr 'ไฟล์ไม่มีอยู่'
+
+msgid 'lng_ui_k_d9885d19b8'
+msgstr 'เมื่อเปิด ลากปรับตำแหน่งได้ และปรับฟอนต์/ความโปร่งใสในหน้าต่างล็อก'
+
+msgid 'lng_ui_k_d98f5ff5a6'
+msgstr 'รีเซ็ตรายวัน'
+
+msgid 'lng_ui_k_d9b8e11082'
+msgstr 'จัดส่ง - ลำดับความสำคัญของดันเจี้ยน'
+
+msgid 'lng_ui_k_d9d8b66635'
+msgstr 'จับภาพ (1)'
+
+msgid 'lng_ui_k_db232e54e9'
+msgstr 'ติดตั้งตัวเรียกใช้งานสำเร็จ'
+
+msgid 'lng_ui_k_dd22bddccc'
+msgstr 'ตัวแก้ไขโค้ด JSON'
+
+msgid 'lng_ui_k_dd4971d3ba'
+msgstr 'ภาพต้นฉบับ'
+
+msgid 'lng_ui_k_dd502c13f3'
+msgstr 'แทร็กแพด'
+
+msgid 'lng_ui_k_ddf8e84c81'
+msgstr 'มีปัญหา? คลิกที่นี่เพื่อหาคำตอบ'
+
+msgid 'lng_ui_k_de88d67afa'
+msgstr 'ไฟล์มีอยู่แล้ว'
+
+msgid 'lng_ui_k_de95ca7c0f'
+msgstr 'บันทึกแผนที่ใหญ่'
+
+msgid 'lng_ui_k_deccbcbf92'
+msgstr 'ท้าทาย-ไร้บาดเจ็บ'
+
+msgid 'lng_ui_k_df9992b4b0'
+msgstr 'ลำดับความสำคัญแรกของคอลเลกชัน'
+
+msgid 'lng_ui_k_dfa4e0bbad'
+msgstr ''
+
+msgid 'lng_ui_k_dfb8d511c7'
+msgstr 'ชื่อผู้ใช้'
+
+msgid 'lng_ui_k_dff6ccc16f'
+msgstr 'เปิดร้านวิดีโอ'
+
+msgid 'lng_ui_k_e0e052b066'
+msgstr 'พิกัดคลิกเมาส์'
+
+msgid 'lng_ui_k_e1227ced2f'
+msgstr 'ใช้ไฟล์คอนฟิกแบบรวม'
+
+msgid 'lng_ui_k_e1dc091971'
+msgstr 'บัฟตามรอบ'
+
+msgid 'lng_ui_k_e1fa469c62'
+msgstr 'รับโค้ดระยะไกลล้มเหลว'
+
+msgid 'lng_ui_k_e2eaf029b8'
+msgstr 'Auto Dodge'
+
+msgid 'lng_ui_k_e2fb29cf31'
+msgstr 'เปิดรูปภาพ'
+
+msgid 'lng_ui_k_e34afd00a8'
+msgstr 'จอยซ้าย-ล่าง'
+
+msgid 'lng_ui_k_e360a4cb7c'
+msgstr 'ซิงค์โค้ด'
+
+msgid 'lng_ui_k_e3736f6de2'
+msgstr 'จุดเทเลพอร์ต'
+
+msgid 'lng_ui_k_e3759bba44'
+msgstr 'ซูม X ชั้นภาพ'
+
+msgid 'lng_ui_k_e3cf912fb3'
+msgstr 'เลือกเส้นทาง'
+
+msgid 'lng_ui_k_e3f8f93d04'
+msgstr ''
+
+msgid 'lng_ui_k_e4090eb70c'
+msgstr 'กำลังดาวน์โหลด'
+
+msgid 'lng_ui_k_e459c63414'
+msgstr 'เมนูฟังก์ชัน'
+
+msgid 'lng_ui_k_e4e62348c9'
+msgstr 'จอยซ้าย-ซ้าย'
+
+msgid 'lng_ui_k_e53376fa06'
+msgstr 'ID ผู้ใช้'
+
+msgid 'lng_ui_k_e55ee4af20'
+msgstr 'เปิด Overlay'
+
+msgid 'lng_ui_k_e565932db8'
+msgstr 'ตั้งค่าท้าทาย - 枯'
+
+msgid 'lng_ui_k_e5a5a9ae7f'
+msgstr 'หยุดชั่วคราวเมื่อเกมทำงานเบื้องหลัง'
+
+msgid 'lng_ui_k_e5f71fc31e'
+msgstr 'ค้นหา'
+
+msgid 'lng_ui_k_e60725e762'
+msgstr 'พุธ'
+
+msgid 'lng_ui_k_e616b3c3c7'
+msgstr 'ตัดภาพกลับด้าน'
+
+msgid 'lng_ui_k_e65f1ae282'
+msgstr 'จะทำให้ AI เล่นดีขึ้นได้อย่างไร?'
+
+msgid 'lng_ui_k_e6cb5714bb'
+msgstr 'รีเซ็ตตำแหน่งแผง'
+
+msgid 'lng_ui_k_e6de746ff2'
+msgstr 'อ่านภาพหน้าจอล้มเหลว'
+
+msgid 'lng_ui_k_e6ebbe2da6'
+msgstr 'จอยเสมือน'
+
+msgid 'lng_ui_k_e712878ac6'
+msgstr 'สามารถติดตั้งหรือกำหนดค่าได้'
+
+msgid 'lng_ui_k_e7ce08f54f'
+msgstr 'การตัดภาพ'
+
+msgid 'lng_ui_k_e83a014e26'
+msgstr 'อัปเดตแบบบังคับ'
+
+msgid 'lng_ui_k_e86a50a9c9'
+msgstr 'ต้องติดตั้งหรือกำหนดค่า'
+
+msgid 'lng_ui_k_e8d5a05f68'
+msgstr 'Bilibili ล็อกอินด้วยบันทึกที่มีอยู่ ต้องล็อกอินเกมด้วยตนเองก่อน'
+
+msgid 'lng_ui_k_e8f9190b28'
+msgstr 'ปุ่มทิศทาง-ขึ้น'
+
+msgid 'lng_ui_k_e9665de0c1'
+msgstr 'จอยขวา-ลง'
+
+msgid 'lng_ui_k_e9be1e5ee6'
+msgstr 'สภาพแวดล้อมรันไทม์ของเวอร์ชันเป้าหมายไม่เข้ากันกับปัจจุบัน'
+
+msgid 'lng_ui_k_e9e8054f8b'
+msgstr '邮件'
+
+msgid 'lng_ui_k_e9eb4ed196'
+msgstr 'รับที่อยู่พร็อกซีฟรีอัตโนมัติ'
+
+msgid 'lng_ui_k_e9fb7a8c54'
+msgstr 'พร็อกซี GitHub'
+
+msgid 'lng_ui_k_ea3bec89d5'
+msgstr 'ฟาร์มรางวัลรอบให้เต็ม'
+
+msgid 'lng_ui_k_ea6698a6b1'
+msgstr 'ฟาร์มพลังงาน'
+
+msgid 'lng_ui_k_eab0d841a2'
+msgstr 'หลีกเลี่ยงจุดทางผ่าน'
+
+msgid 'lng_ui_k_eac29371f9'
+msgstr 'ซิงค์สาขาระยะไกล'
+
+msgid 'lng_ui_k_eb79cea638'
+msgstr 'ศุกร์'
+
+msgid 'lng_ui_k_eb8204c65d'
+msgstr 'จำนวนครั้งต่อวัน'
+
+msgid 'lng_ui_k_eb9b1b7e79'
+msgstr 'รับ UV จากตัวแปรสภาพแวดล้อมของระบบ'
+
+msgid 'lng_ui_k_ebad1dc2ab'
+msgstr 'วิเคราะห์ประสิทธิภาพ'
+
+msgid 'lng_ui_k_ec0cbd918d'
+msgstr 'เลือกภูมิภาค: ยังไม่ได้เลือก'
+
+msgid 'lng_ui_k_ece709e7c8'
+msgstr 'การเข้ารหัส Webhook'
+
+msgid 'lng_ui_k_ed4a903ad9'
+msgstr 'อัปเดตโค้ดภายในเครื่องสำเร็จ'
+
+msgid 'lng_ui_k_ed752639f1'
+msgstr 'บันทึกการตั้งค่า'
+
+msgid 'lng_ui_k_edb1d57ad7'
+msgstr 'มหาวิทยาลัยชิงหัว'
+
+msgid 'lng_ui_k_edb9ba1366'
+msgstr 'สีธีมที่กำหนดเอง'
+
+msgid 'lng_ui_k_ede69da8db'
+msgstr 'กลับไปเป็นรายการภารกิจเริ่มต้นแล้ว'
+
+msgid 'lng_ui_k_eeb6908870'
+msgstr 'ขั้นก่อนหน้า'
+
+msgid 'lng_ui_k_eec5e483df'
+msgstr 'ตรวจสอบก่อนเริ่ม'
+
+msgid 'lng_ui_k_ef4c316231'
+msgstr 'A及以下'
+
+msgid 'lng_ui_k_ef9b34e968'
+msgstr 'ต้องอัปเดต'
+
+msgid 'lng_ui_k_efb87d3783'
+msgstr 'แสดง Template'
+
+msgid 'lng_ui_k_efda06d72c'
+msgstr 'ไม่มีภาพที่พร้อมใช้งานสำหรับการวิเคราะห์'
+
+msgid 'lng_ui_k_effc47a774'
+msgstr 'การประมวลผล GPU'
+
+msgid 'lng_ui_k_f0a5532e8b'
+msgstr 'ปิดสำหรับดีบักไฟล์เทมเพลต เปิดปกติได้'
+
+msgid 'lng_ui_k_f0af540e46'
+msgstr ''
+
+msgid 'lng_ui_k_f0fe0322d0'
+msgstr 'กำลังติดตั้ง UV...'
+
+msgid 'lng_ui_k_f10e132214'
+msgstr 'สี Hex เช่น #f2f2f2'
+
+msgid 'lng_ui_k_f1194d6206'
+msgstr 'เสียงเรียกเข้า Push'
+
+msgid 'lng_ui_k_f11f71187a'
+msgstr 'ตัวแทน UP ประจำช่วง'
+
+msgid 'lng_ui_k_f16847f496'
+msgstr 'แสดงบันทึก'
+
+msgid 'lng_ui_k_f16d5ed2e8'
+msgstr 'การรวม'
+
+msgid 'lng_ui_k_f176e4587a'
+msgstr 'ไม่สามารถใช้การควบคุมด้วยจอย'
+
+msgid 'lng_ui_k_f19bc87366'
+msgstr 'จัดการเทมเพลต'
+
+msgid 'lng_ui_k_f1d385e254'
+msgstr 'ร้านค้า Bangboo'
+
+msgid 'lng_ui_k_f1d4ff50f3'
+msgstr 'กำหนดเอง'
+
+msgid 'lng_ui_k_f230a7d812'
+msgstr 'วิธีจัดการเมื่อลองเส้นทางใหม่'
+
+msgid 'lng_ui_k_f26ef91424'
+msgstr 'ดาวน์โหลด'
+
+msgid 'lng_ui_k_f2cbfafa62'
+msgstr 'ต่อสู้-ศึกสุดท้าย'
+
+msgid 'lng_ui_k_f2eebd82ce'
+msgstr 'ปิดเครื่อง'
+
+msgid 'lng_ui_k_f31cd83842'
+msgstr 'Push URL'
+
+msgid 'lng_ui_k_f339cb39e6'
+msgstr 'ซื้อเมื่อ HP ≥ x%'
+
+msgid 'lng_ui_k_f397e2dd2e'
+msgstr 'เพิ่มแผน Notorious Hunt'
+
+msgid 'lng_ui_k_f45c4e6567'
+msgstr 'ไม่ได้ติดตั้ง'
+
+msgid 'lng_ui_k_f4c48c9627'
+msgstr 'สภาพแวดล้อมยังไม่ซิงค์ โปรดคลิกติดตั้งเริ่มต้นเพื่ออัปเดต'
+
+msgid 'lng_ui_k_f51e40bafc'
+msgstr 'ขัดจังหวะ'
+
+msgid 'lng_ui_k_f53a544af4'
+msgstr 'เปิดได้เมื่อร้านกาแฟทำงานหลังแผนพลังงาน'
+
+msgid 'lng_ui_k_f546255948'
+msgstr 'โหมดเลือกกรอบ'
+
+msgid 'lng_ui_k_f562f75c64'
+msgstr 'ที่อยู่บริการ'
+
+msgid 'lng_ui_k_f5c3795be5'
+msgstr 'ทางการ'
+
+msgid 'lng_ui_k_f6a99887bb'
+msgstr 'สามารถดาวน์โหลดได้'
+
+msgid 'lng_ui_k_f6f18e0979'
+msgstr 'บัญชีขาว'
+
+msgid 'lng_ui_k_f6f5bd3aa9'
+msgstr 'ตรวจสอบสาขาโค้ดปัจจุบัน'
+
+msgid 'lng_ui_k_f7151c2789'
+msgstr 'ซื้อเฉพาะลำดับความสำคัญแรก'
+
+msgid 'lng_ui_k_f71739fbd2'
+msgstr 'แก้ไขตารางโซน'
+
+msgid 'lng_ui_k_f72c6ffa92'
+msgstr 'คีย์'
+
+msgid 'lng_ui_k_f764dd0d77'
+msgstr 'ทิศทางการต่อ'
+
+msgid 'lng_ui_k_f77124f06f'
+msgstr 'ป้อนชื่อตัวแทนเป็นภาษาอังกฤษ'
+
+msgid 'lng_ui_k_f7ff842b51'
+msgstr 'อัปเดตและรวมไฟล์กำหนดค่า'
+
+msgid 'lng_ui_k_f807887ac8'
+msgstr 'คีย์บอท WeChat Work'
+
+msgid 'lng_ui_k_f80e7f371b'
+msgstr 'จำนวนเริ่มต้น'
+
+msgid 'lng_ui_k_f83127025e'
+msgstr 'ภาพปัจจุบัน'
+
+msgid 'lng_ui_k_f8410135a6'
+msgstr 'รันครั้งแรก กำลังซิงค์ที่เก็บโค้ด...'
+
+msgid 'lng_ui_k_f86fcd5793'
+msgstr 'สร้าง virtual environment สำเร็จ'
+
+msgid 'lng_ui_k_f88134e8b7'
+msgstr 'กระจายรันในแต่ละวัน'
+
+msgid 'lng_ui_k_f89f4c7674'
+msgstr 'การดำเนินการนี้ไม่สามารถยกเลิกได้'
+
+msgid 'lng_ui_k_f8dfedcd8a'
+msgstr 'บันทึกแล้ว'
+
+msgid 'lng_ui_k_f9544656c6'
+msgstr 'หยุดแอปที่กำลังทำงาน ไม่สามารถกู้คืนได้'
+
+msgid 'lng_ui_k_f9773a4eab'
+msgstr 'วิธี HTTP'
+
+msgid 'lng_ui_k_f9ac8d4741'
+msgstr 'คู่มือด่วน'
+
+msgid 'lng_ui_k_fa044880d1'
+msgstr 'แก้ไขไอคอน'
+
+msgid 'lng_ui_k_fa35d0ab39'
+msgstr 'ซื้อเฉพาะลำดับความสำคัญ'
+
+msgid 'lng_ui_k_fa675d122a'
+msgstr 'นี่คือข้อความทดสอบ'
+
+msgid 'lng_ui_k_fab5ad9c2a'
+msgstr 'ทำภารกิจรับรางวัลแล้ว หากผิดพลาดสามารถรีเซ็ตได้'
+
+msgid 'lng_ui_k_fabbbb14c2'
+msgstr 'ความโปร่งใสแผง (%)'
+
+msgid 'lng_ui_k_fb321f7b22'
+msgstr '1 ใบ'
+
+msgid 'lng_ui_k_fb3440850a'
+msgstr 'กระจาย Hollow ไปยังแต่ละวัน'
+
+msgid 'lng_ui_k_fb43d5ffa2'
+msgstr 'ภาพต้นฉบับ'
+
+msgid 'lng_ui_k_fbb8705762'
+msgstr ''
+
+msgid 'lng_ui_k_fbecd9e3d4'
+msgstr 'บริการผิดปกติ'
+
+msgid 'lng_ui_k_fc1e5d6617'
+msgstr 'ข้ามแผน'
+
+msgid 'lng_ui_k_fc227d289b'
+msgstr 'ดาวน์โหลดเสร็จ'
+
+msgid 'lng_ui_k_fca9203c3a'
+msgstr 'Push Key'
+
+msgid 'lng_ui_k_fce87240df'
+msgstr 'เลือกพื้นที่สีสำหรับกรองสี'
+
+msgid 'lng_ui_k_fd4fd2ac16'
+msgstr 'จอยขวา-กด'
+
+msgid 'lng_ui_k_fdc5810a64'
+msgstr 'เก็บ Push หรือไม่'
+
+msgid 'lng_ui_k_fe7509e0ed'
+msgstr 'ค่า'
+
+msgid 'lng_ui_k_fe8b1f4f99'
+msgstr '⚠ ข้ามขั้นตอนนี้แล้ว'
+
+msgid 'lng_ui_k_fefd445754'
+msgstr 'แสดงแผงไทม์ไลน์'
+
+msgid 'lng_ui_k_ff1324d808'
+msgstr 'วิเคราะห์ภาพ'
+
+msgid 'lng_ui_k_ff3200cc5d'
+msgstr 'ล้างการเลือก'
+
+msgid 'lng_ui_k_ff72c5a9c3'
+msgstr 'เซิร์ฟเวอร์อเมริกา'
+
+msgid 'lng_ui_k_ff7b9e05bb'
+msgstr 'ย้อนกลับ(5)'
+
+msgid 'lng_ui_k_ff9b680f56'
+msgstr 'แตกไฟล์ล้มเหลว เตรียมลองใหม่'
+
+msgid 'lng_ui_k_ffaa395f6a'
+msgstr 'เวอร์ชันแนะนำ'
+
+msgid 'lng_ui_k_ffd468b317'
+msgstr 'สวิตช์ Auto Dodge'
+
+msgid 'lng_ui_language_changed_successfully_please_restart_the'
+msgstr 'เปลี่ยนภาษาสำเร็จ กรุณารีสตาร์ทแอปเพื่อให้มีผล'
+
+msgid 'lng_ui_last_run'
+msgstr 'รันล่าสุด'
+
+msgid 'lng_ui_launch_onedragon'
+msgstr 'เริ่ม OneDragon'
+
+msgid 'lng_ui_launch_parameters'
+msgstr 'พารามิเตอร์เริ่มเกม'
+
+msgid 'lng_ui_lock_enemy'
+msgstr 'ล็อกศัตรู'
+
+msgid 'lng_ui_login'
+msgstr '登录'
+
+msgid 'lng_ui_loop_commands'
+msgstr 'คำสั่งวนซ้ำ'
+
+msgid 'lng_ui_lost_void_recognition'
+msgstr 'ตรวจจับ Lost Void'
+
+msgid 'lng_ui_message_receiver'
+msgstr 'ผู้รับข้อความ'
+
+msgid 'lng_ui_monitor_index'
+msgstr 'ลำดับจอภาพ'
+
+msgid 'lng_ui_move_backward'
+msgstr 'เคลื่อนที่ - หลัง'
+
+msgid 'lng_ui_move_forward'
+msgstr 'เคลื่อนที่ - หน้า'
+
+msgid 'lng_ui_move_left'
+msgstr 'เคลื่อนที่ - ซ้าย'
+
+msgid 'lng_ui_move_right'
+msgstr 'เคลื่อนที่ - ขวา'
+
+msgid 'lng_ui_no_auto_sync'
+msgstr 'ไม่ซิงค์อัตโนมัติ'
+
+msgid 'lng_ui_normal_attack'
+msgstr 'โจมตีปกติ'
+
+msgid 'lng_ui_normally_no_need_to_enable'
+msgstr 'ปกติไม่จำเป็นต้องเปิด'
+
+msgid 'lng_ui_not_selected'
+msgstr 'ยังไม่ได้เลือก'
+
+msgid 'lng_ui_notice'
+msgstr 'แจ้งเตือน'
+
+msgid 'lng_ui_notification_method'
+msgstr 'วิธีแจ้งเตือน'
+
+msgid 'lng_ui_notorious_hunt'
+msgstr 'Notorious Hunt'
+
+msgid 'lng_ui_ocr_recognition'
+msgstr 'OCR'
+
+msgid 'lng_ui_ok'
+msgstr 'ตกลง'
+
+msgid 'lng_ui_onedragon'
+msgstr 'OneDragon'
+
+msgid 'lng_ui_only_affects_manual_game_launch_onedragon_will_a'
+msgstr ''
+
+msgid 'lng_ui_open_source'
+msgstr 'ที่อยู่ Open Source'
+
+msgid 'lng_ui_password'
+msgstr 'รหัสผ่าน'
+
+msgid 'lng_ui_pip_source'
+msgstr 'แหล่ง Pip'
+
+msgid 'lng_ui_planned_runs'
+msgstr 'จำนวนครั้งตามแผน'
+
+msgid 'lng_ui_please_select_a_configuration_to_download'
+msgstr 'กรุณาเลือกการตั้งค่าหนึ่งรายการเพื่อดาวน์โหลด'
+
+msgid 'lng_ui_predefined_team'
+msgstr '预备编队'
+
+msgid 'lng_ui_press_key'
+msgstr 'กดปุ่ม'
+
+msgid 'lng_ui_proxy_address'
+msgstr 'ที่อยู่พร็อกซี'
+
+msgid 'lng_ui_proxy_type'
+msgstr 'ประเภทพร็อกซี'
+
+msgid 'lng_ui_python_download_source'
+msgstr 'แหล่งดาวน์โหลด Python'
+
+msgid 'lng_ui_recommended_branch'
+msgstr 'สาขาที่แนะนำ'
+
+msgid 'lng_ui_region_selection'
+msgstr 'เลือกภูมิภาค'
+
+msgid 'lng_ui_reset'
+msgstr 'รีเซ็ต'
+
+msgid 'lng_ui_resource_download'
+msgstr 'ดาวน์โหลดทรัพยากร'
+
+msgid 'lng_ui_restart_later'
+msgstr 'รีสตาร์ทภายหลัง'
+
+msgid 'lng_ui_restart_now'
+msgstr 'รีสตาร์ททันที'
+
+msgid 'lng_ui_restart_required_after_update_if_unable_to_run_t'
+msgstr ''
+
+msgid 'lng_ui_run_records'
+msgstr 'บันทึกการรัน'
+
+msgid 'lng_ui_runs_completed'
+msgstr 'จำนวนครั้งที่รันแล้ว'
+
+msgid 'lng_ui_save'
+msgstr 'บันทึก'
+
+msgid 'lng_ui_script_keys'
+msgstr 'ปุ่มสคริปต์'
+
+msgid 'lng_ui_select'
+msgstr 'เลือก'
+
+msgid 'lng_ui_settings'
+msgstr '设置'
+
+msgid 'lng_ui_single_key_duration_seconds'
+msgstr 'ระยะเวลากดปุ่มครั้งเดียว (วินาที)'
+
+msgid 'lng_ui_source_configuration'
+msgstr 'ตั้งค่าแหล่งที่มา'
+
+msgid 'lng_ui_special_attack'
+msgstr 'โจมตีพิเศษ'
+
+msgid 'lng_ui_start_running'
+msgstr 'เริ่มทำงาน'
+
+msgid 'lng_ui_static_background'
+msgstr 'พื้นหลังแบบคงที่'
+
+msgid 'lng_ui_switch_character_next'
+msgstr 'สลับตัวละคร - ถัดไป'
+
+msgid 'lng_ui_switch_character_previous'
+msgstr 'สลับตัวละคร - ก่อนหน้า'
+
+msgid 'lng_ui_toggle_hdr_status'
+msgstr 'สลับสถานะ HDR'
+
+msgid 'lng_ui_ui_language'
+msgstr 'ภาษาอินเทอร์เฟซ'
+
+msgid 'lng_ui_ui_theme'
+msgstr 'ธีมอินเทอร์เฟซ'
+
+msgid 'lng_ui_ultimate'
+msgstr 'ท่าไมตตาย'
+
+msgid 'lng_ui_user_token'
+msgstr 'User Token'
+
+msgid 'lng_ui_version_poster'
+msgstr 'โปสเตอร์เวอร์ชัน'
+
+msgid 'lng_ui_video_store_agent_1'
+msgstr 'ตัวละครร้านวิดีโอ-1'
+
+msgid 'lng_ui_video_store_agent_2'
+msgstr 'ตัวละครร้านวิดีโอ-2'
+
+msgid 'lng_ui_weekly_entry_count'
+msgstr 'จำนวนครั้งต่อสัปดาห์'
+
+msgid 'lng_ui_welcome_to_onedragon'
+msgstr 'ยินดีต้อนรับสู่ OneDragon'
+
+msgid 'lng_ui_welcome_to_zenless_zone_zero_onedragon'
+msgstr 'ยินดีต้อนรับสู่ Zenless Zone Zero OneDragon'
+
+msgid 'lng_ui_window_size'
+msgstr 'ขนาดหน้าต่าง'
+
+msgid 'lng_ui_wrong_password'
+msgstr 'รหัสผ่านไม่ถูกต้อง~'
+

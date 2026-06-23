@@ -27,37 +27,37 @@ class ZoomableClickImageLabel(QLabel):
 
     left_clicked_with_pos = Signal(int, int)
     right_clicked_with_pos = Signal(int, int)
-    rect_selected = Signal(int, int, int, int)  # 左上角x,y 和 右下角x,y
-    image_pasted = Signal(object)  # 通过拖放或粘贴加载图片时发出，参数为 numpy 数组 (RGB 格式) 或文件路径 (str)
+    rect_selected = Signal(int, int, int, int)  # x,y  x,y
+    image_pasted = Signal(object)  # ， numpy  (RGB )  (str)
 
     def __init__(self, parent=None):
         super().__init__(parent)
 
-        # 设置为可扩展的尺寸策略，以便在布局中正确填充空间
+        # ，
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
-        # 缩放相关变量
+        # See code.
         self.scale_factor = 1.0
         self.min_scale = 0.05
         self.max_scale = 8.0
         self.original_pixmap: QPixmap = None
-        self.current_scaled_pixmap = QPixmap()  # 保存当前缩放级别的图像
+        self.current_scaled_pixmap = QPixmap()  # See code.
 
-        # 拖动相关变量
+        # See code.
         self.is_dragging = False
-        self.drag_started = False  # 是否已经开始实际拖拽
+        self.drag_started = False  # See code.
         self.last_drag_pos = QPoint()
-        self.image_offset = QPoint(0, 0)  # 图像偏移量
-        self.drag_threshold = 5  # 最小拖拽距离阈值
+        self.image_offset = QPoint(0, 0)  # See code.
+        self.drag_threshold = 5  # See code.
 
-        # 启用拖放与粘贴支持
+        # See code.
         self.setAcceptDrops(True)
-        # 点击获得焦点（用于 Ctrl+V 粘贴）
+        # （ Ctrl+V ）
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
-        # 拖放视觉反馈状态
+        # See code.
         self.is_drag_over = False
 
-        # 矩形选择相关变量
+        # See code.
         self.is_selecting = False
         self.selection_start = QPoint()
         self.selection_end = QPoint()
@@ -67,22 +67,22 @@ class ZoomableClickImageLabel(QLabel):
         鼠标按下事件，处理Ctrl+左键拖动、左键矩形选择、右键粘贴/单击
         """
         if event.button() == Qt.MouseButton.LeftButton:
-            # 检查是否按下了Ctrl键
+            # Ctrl
             if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
-                # Ctrl+左键准备拖动图片
+                # Ctrl+
                 self.is_dragging = True
                 self.drag_started = False
                 self.last_drag_pos = event.pos()
                 self.is_selecting = False
             else:
-                # 普通左键开始矩形选择
+                # See code.
                 self.is_selecting = True
                 self.selection_start = event.pos()
                 self.selection_end = event.pos()
                 self.is_dragging = False
                 self.drag_started = False
         elif event.button() == Qt.MouseButton.RightButton:
-            # 右键发送坐标信号
+            # See code.
             image_pos = self.map_display_to_image_coords(event.pos())
             if image_pos is not None:
                 self.right_clicked_with_pos.emit(image_pos.x(), image_pos.y())
@@ -92,33 +92,33 @@ class ZoomableClickImageLabel(QLabel):
         鼠标移动事件，处理Ctrl+左键拖动图片和普通左键矩形选择
         """
         if self.is_dragging and (event.buttons() & Qt.MouseButton.LeftButton) and (event.modifiers() & Qt.KeyboardModifier.ControlModifier):
-            # Ctrl+左键拖动图片
-            # 计算移动距离
+            # Ctrl+
+            # See code.
             delta = event.pos() - self.last_drag_pos
 
-            # 如果还没开始实际拖拽，检查是否超过阈值
+            # ，
             if not self.drag_started:
                 total_distance = delta.manhattanLength()
                 if total_distance >= self.drag_threshold:
                     self.drag_started = True
                     self.setCursor(Qt.CursorShape.ClosedHandCursor)
                 else:
-                    return  # 未达到阈值，不进行拖拽
+                    return  # ，
 
-            # 计算新的偏移量并限制边界
+            # See code.
             new_offset = self.image_offset + delta
             limited_offset = self._limit_image_bounds(new_offset)
 
-            # 只有在偏移量确实改变时才更新
+            # See code.
             if limited_offset != self.image_offset:
                 self.image_offset = limited_offset
                 self.last_drag_pos = event.pos()
-                # 拖动时只需要请求重绘，不需要重新缩放
+                # ，
                 self.update()
         elif self.is_selecting and (event.buttons() & Qt.MouseButton.LeftButton):
-            # 普通左键矩形选择
+            # See code.
             self.selection_end = event.pos()
-            self.update()  # 重绘以显示选择矩形
+            self.update()  # See code.
 
     def mouseReleaseEvent(self, event: QMouseEvent):
         """
@@ -126,20 +126,20 @@ class ZoomableClickImageLabel(QLabel):
         """
         if event.button() == Qt.MouseButton.LeftButton:
             if self.is_dragging and self.drag_started:
-                # 结束Ctrl+左键拖动
+                # Ctrl+
                 self.is_dragging = False
                 self.drag_started = False
                 self.setCursor(Qt.CursorShape.ArrowCursor)
             elif self.is_selecting:
-                # 结束矩形选择
+                # See code.
                 self.is_selecting = False
 
-                # 计算矩形范围并转换为图像坐标
+                # See code.
                 start_pos = self.map_display_to_image_coords(self.selection_start)
                 end_pos = self.map_display_to_image_coords(self.selection_end)
 
                 if start_pos is not None and end_pos is not None:
-                    # 确保坐标顺序正确（左上角和右下角）
+                    # （）
                     x1, y1 = start_pos.x(), start_pos.y()
                     x2, y2 = end_pos.x(), end_pos.y()
 
@@ -148,22 +148,22 @@ class ZoomableClickImageLabel(QLabel):
                     right = max(x1, x2)
                     bottom = max(y1, y2)
 
-                    # 如果矩形有实际大小（不是单点），发送矩形选择信号
-                    if abs(right - left) > 2 or abs(bottom - top) > 2:  # 允许小的误差
+                    # （），
+                    if abs(right - left) > 2 or abs(bottom - top) > 2:  # See code.
                         self.rect_selected.emit(left, top, right, bottom)
                     else:
-                        # 如果是单点点击，发送点击信号
+                        # ，
                         self.left_clicked_with_pos.emit(x1, y1)
 
-                # 清除选择矩形的显示
+                # See code.
                 self.update()
             else:
-                # 普通点击事件（没有拖动也没有选择）
+                # （）
                 image_pos = self.map_display_to_image_coords(event.pos())
                 if image_pos is not None:
                     self.left_clicked_with_pos.emit(image_pos.x(), image_pos.y())
 
-                # 重置状态
+                # See code.
                 self.is_dragging = False
                 self.drag_started = False
                 self.setCursor(Qt.CursorShape.ArrowCursor)
@@ -214,7 +214,7 @@ class ZoomableClickImageLabel(QLabel):
 
     def keyPressEvent(self, event: QKeyEvent):
         """键盘事件处理，支持 Ctrl+V 粘贴"""
-        # Ctrl+V 粘贴
+        # Ctrl+V
         if event.key() == Qt.Key.Key_V and (event.modifiers() & Qt.KeyboardModifier.ControlModifier):
             clipboard = QApplication.clipboard()
             if self._try_emit_image_from_mime(clipboard.mimeData()):
@@ -231,7 +231,7 @@ class ZoomableClickImageLabel(QLabel):
         if mime is None:
             return False
 
-        # 优先尝试从 URL 获取本地图片文件（直接发送文件路径，避免转换）
+        # URL （，）
         if mime.hasUrls():
             urls = mime.urls()
             if urls:
@@ -240,7 +240,7 @@ class ZoomableClickImageLabel(QLabel):
                     self.image_pasted.emit(local_file)
                     return True
 
-        # 尝试从 image 数据获取（剪贴板截图等）
+        # image （）
         if mime.hasImage():
             arr = self._qimage_to_numpy(mime.imageData())
             if arr is not None:
@@ -259,7 +259,7 @@ class ZoomableClickImageLabel(QLabel):
             return None
 
         try:
-            # 如果是 QPixmap，先转换为 QImage
+            # QPixmap， QImage
             if isinstance(image_data, QPixmap):
                 if image_data.isNull():
                     return None
@@ -268,16 +268,16 @@ class ZoomableClickImageLabel(QLabel):
             if not isinstance(image_data, QImage) or image_data.isNull():
                 return None
 
-            # 转换为 RGB888 格式
+            # RGB888
             image = image_data.convertToFormat(QImage.Format.Format_RGB888)
             width = image.width()
             height = image.height()
             bytes_per_line = image.bytesPerLine()
 
-            # 从 QImage 获取数据
+            # QImage
             ptr = image.bits()
             arr = np.array(ptr).reshape(height, bytes_per_line)
-            # 裁剪到实际宽度（去除行填充）
+            # （）
             arr = arr[:, :width * 3].reshape(height, width, 3)
             return arr.copy()
         except Exception:
@@ -292,25 +292,25 @@ class ZoomableClickImageLabel(QLabel):
         old_pixmap = self.original_pixmap
         self.original_pixmap = pixmap
 
-        # 检查是否需要保留状态
+        # See code.
         should_preserve = (preserve_state and
                           old_pixmap is not None and
                           pixmap is not None and
                           old_pixmap.size() == pixmap.size())
 
         if not should_preserve:
-            self.image_offset = QPoint(0, 0)  # 重置偏移量
-            # 初始加载时，将图片宽度缩放到等于控件宽度
+            self.image_offset = QPoint(0, 0)  # See code.
+            # ，
             if self.width() > 0 and self.original_pixmap is not None:
                 self.scale_factor = self.width() / self.original_pixmap.width()
-                # 应用缩放上下限
+                # See code.
                 self.scale_factor = max(self.min_scale, min(self.max_scale, self.scale_factor))
             else:
                 self.scale_factor = 1.0
 
-        # 应用边界限制
+        # See code.
         self.image_offset = self._limit_image_bounds(self.image_offset)
-        # 更新缩放后的图像并触发重绘
+        # See code.
         self.update_scaled_pixmap()
 
     def setImage(self, image, preserve_state: bool = False):
@@ -325,13 +325,13 @@ class ZoomableClickImageLabel(QLabel):
             self.update()
             return
 
-        # 如果是Cv2Image对象，获取其QPixmap
+        # Cv2Image，QPixmap
         if hasattr(image, 'to_qpixmap'):
             pixmap = image.to_qpixmap()
         elif isinstance(image, QPixmap):
             pixmap = image
         else:
-            # 尝试其他可能的转换
+            # See code.
             try:
                 pixmap = QPixmap(image)
             except Exception:
@@ -346,35 +346,35 @@ class ZoomableClickImageLabel(QLabel):
         if self.original_pixmap is None or self.original_pixmap.isNull():
             return
 
-        # 获取鼠标在控件中的位置
+        # See code.
         mouse_pos = event.position().toPoint()
 
-        # 直接计算鼠标在原始图像中的浮点坐标，避免int()转换的精度损失
+        # ，int()
         image_x = (mouse_pos.x() - self.image_offset.x()) / self.scale_factor
         image_y = (mouse_pos.y() - self.image_offset.y()) / self.scale_factor
 
-        # 计算新的缩放比例
+        # See code.
         old_scale = self.scale_factor
         if event.angleDelta().y() > 0:
-            new_scale = self.scale_factor * 1.1  # 放大
+            new_scale = self.scale_factor * 1.1  # See code.
         else:
-            new_scale = self.scale_factor / 1.1  # 缩小
+            new_scale = self.scale_factor / 1.1  # See code.
 
-        # 应用上下限
+        # See code.
         new_scale = max(self.min_scale, min(self.max_scale, new_scale))
 
-        # 如果缩放未发生变化（被限制），则无需继续
+        # （），
         if abs(new_scale - old_scale) < 1e-9:
             return
 
-        # 更新当前缩放并调整偏移，使鼠标仍指向图像上的同一点
+        # ，
         self.scale_factor = new_scale
 
         new_offset_x = round(mouse_pos.x() - image_x * self.scale_factor)
         new_offset_y = round(mouse_pos.y() - image_y * self.scale_factor)
         self.image_offset = QPoint(new_offset_x, new_offset_y)
 
-        # 缩放后应用边界限制并更新显示
+        # See code.
         self.image_offset = self._limit_image_bounds(self.image_offset)
         self.update_scaled_pixmap()
 
@@ -384,9 +384,9 @@ class ZoomableClickImageLabel(QLabel):
         """
         super().resizeEvent(event)
         if self.original_pixmap is not None and not self.original_pixmap.isNull():
-            # 应用边界限制
+            # See code.
             self.image_offset = self._limit_image_bounds(self.image_offset)
-            # 触发重绘以适应新尺寸
+            # See code.
             self.update()
 
     def update_scaled_pixmap(self):
@@ -397,7 +397,7 @@ class ZoomableClickImageLabel(QLabel):
         if self.original_pixmap is None or self.original_pixmap.isNull():
             return
 
-        # 计算目标逻辑尺寸
+        # See code.
         new_width = int(self.original_pixmap.width() * self.scale_factor)
         new_height = int(self.original_pixmap.height() * self.scale_factor)
         target_size = QSize(new_width, new_height)
@@ -408,41 +408,41 @@ class ZoomableClickImageLabel(QLabel):
             self.devicePixelRatio()
         )
 
-        # 请求重绘，让paintEvent来处理显示
+        # ，paintEvent
         self.update()
 
     def paintEvent(self, event: QPaintEvent):
         """
         在控件上高效地绘制图像和选择矩形。
         """
-        # 如果没有可绘制的图像，但存在原始图像，则尝试重新生成缩放后的 pixmap
+        # ，， pixmap
         if (self.current_scaled_pixmap.isNull()
             and self.original_pixmap is not None
             and not self.original_pixmap.isNull()
         ):
-            # 尝试恢复 current_scaled_pixmap（防止在交互过程中被清空导致闪烁/消失）
+            # current_scaled_pixmap（/）
             with contextlib.suppress(Exception):
                 self.update_scaled_pixmap()
 
-        # 如果仍然没有可绘制的图像，调用父类的paintEvent
+        # ，paintEvent
         if self.current_scaled_pixmap.isNull():
             super().paintEvent(event)
             return
 
         painter = QPainter(self)
-        # 清空背景
+        # See code.
         painter.eraseRect(self.rect())
 
-        # 根据当前的偏移量，直接将缩放好的图像绘制到控件上
+        # ，
         painter.drawPixmap(self.image_offset, self.current_scaled_pixmap)
 
-        # 如果正在进行矩形选择，绘制选择矩形
+        # ，
         if self.is_selecting:
-            # 设置画笔样式
+            # See code.
             pen = QPen(Qt.GlobalColor.red, 2, Qt.PenStyle.DashLine)
             painter.setPen(pen)
 
-            # 计算矩形
+            # See code.
             x1, y1 = self.selection_start.x(), self.selection_start.y()
             x2, y2 = self.selection_end.x(), self.selection_end.y()
 
@@ -451,16 +451,16 @@ class ZoomableClickImageLabel(QLabel):
             width = abs(x2 - x1)
             height = abs(y2 - y1)
 
-            # 绘制选择矩形
+            # See code.
             rect = QRect(left, top, width, height)
             painter.drawRect(rect)
 
-        # 如果处于拖放悬停状态，绘制视觉反馈（半透明遮罩 + 虚线边框）
+        # ，（ + ）
         if getattr(self, 'is_drag_over', False):
             highlight_color = QColor(30, 144, 255)  # DodgerBlue
-            # 半透明填充
+            # See code.
             painter.fillRect(self.rect(), QColor(highlight_color.red(), highlight_color.green(), highlight_color.blue(), 30))
-            # 虚线边框
+            # See code.
             pen = QPen(highlight_color, 3, Qt.PenStyle.DashLine)
             painter.setPen(pen)
             painter.setBrush(Qt.BrushStyle.NoBrush)
@@ -475,10 +475,10 @@ class ZoomableClickImageLabel(QLabel):
         if self.original_pixmap is None:
             return None
 
-        # 考虑图像偏移量，先减去偏移量得到在缩放图像上的真实坐标
+        # ，
         adjusted_pos = display_pos - self.image_offset
 
-        # 然后除以缩放比例得到原始图像坐标
+        # See code.
         image_x = int(adjusted_pos.x() / self.scale_factor)
         image_y = int(adjusted_pos.y() / self.scale_factor)
 
@@ -507,60 +507,60 @@ class ZoomableClickImageLabel(QLabel):
         if self.original_pixmap is None:
             return offset
 
-        # 获取缩放后的图像尺寸
+        # See code.
         scaled_width = int(self.original_pixmap.width() * self.scale_factor)
         scaled_height = int(self.original_pixmap.height() * self.scale_factor)
 
-        # 获取控件尺寸
+        # See code.
         widget_width = self.width()
         widget_height = self.height()
 
-        # # X 维度处理
+        # # X
         # if scaled_width <= widget_width:
-        #     # 图像宽度小于等于控件宽度，允许在控件范围内自由移动
+        # # ，
         #     min_x = 0
         #     max_x = widget_width - scaled_width
         #     limited_x = max(min_x, min(max_x, offset.x()))
         # else:
-        #     # 图像宽度大于控件宽度，边界限制为控件的一半位置
+        # # ，
         #     min_x = -(scaled_width - widget_width // 2)
         #     max_x = widget_width // 2
         #     limited_x = max(min_x, min(max_x, offset.x()))
 
-        # # Y 维度处理
+        # # Y
         # if scaled_height <= widget_height:
-        #     # 图像高度小于等于控件高度，允许在控件范围内自由移动
+        # # ，
         #     min_y = 0
         #     max_y = widget_height - scaled_height
         #     limited_y = max(min_y, min(max_y, offset.y()))
         # else:
-        #     # 图像高度大于控件高度，边界限制为控件的一半位置
+        # # ，
         #     min_y = -(scaled_height - widget_height // 2)
         #     max_y = widget_height // 2
         #     limited_y = max(min_y, min(max_y, offset.y()))
 
-        # X 维度处理
+        # X
         if scaled_width <= widget_width:
-            # 图像宽度小于等于控件宽度，允许在控件范围内自由移动
+            # ，
             min_x = 0
             max_x = widget_width - scaled_width
             limited_x = max(min_x, min(max_x, offset.x()))
         else:
-            # 图像宽度大于控件宽度，限制图像不能在控件留有空白
-            min_x = -(scaled_width - widget_width)  # 图像右边缘不能超出控件右边界
-            max_x = 0  # 图像左边缘不能超出控件左边界
+            # ，
+            min_x = -(scaled_width - widget_width)  # See code.
+            max_x = 0  # See code.
             limited_x = max(min_x, min(max_x, offset.x()))
 
-        # Y 维度处理
+        # Y
         if scaled_height <= widget_height:
-            # 图像高度小于等于控件高度，允许在控件范围内自由移动
+            # ，
             min_y = 0
             max_y = widget_height - scaled_height
             limited_y = max(min_y, min(max_y, offset.y()))
         else:
-            # 图像高度大于控件高度，限制图像不能在控件留有空白
-            min_y = -(scaled_height - widget_height)  # 图像下边缘不能超出控件下边界
-            max_y = 0  # 图像上边缘不能超出控件上边界
+            # ，
+            min_y = -(scaled_height - widget_height)  # See code.
+            max_y = 0  # See code.
             limited_y = max(min_y, min(max_y, offset.y()))
 
         return QPoint(limited_x, limited_y)

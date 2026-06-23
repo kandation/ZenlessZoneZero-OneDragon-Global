@@ -11,9 +11,9 @@ from PySide6.QtCore import QThread, Signal
 class UnpackResourceRunner(QThread):
     """资源解包线程：读取安装清单，将安装器目录中的文件逐一校验后搬运至工作目录。"""
 
-    unpack_done = Signal(bool)        # 搬运完成信号，参数为是否成功
-    log_message = Signal(str)       # 当前文件名日志信号
-    progress_changed = Signal(int, int)  # (current, total) 复制进度信号
+    unpack_done = Signal(bool)        # ，
+    log_message = Signal(str)       # See code.
+    progress_changed = Signal(int, int)  # (current, total)
 
     def __init__(self, installer_dir: str, work_dir: str, parent=None) -> None:
         """
@@ -40,7 +40,7 @@ class UnpackResourceRunner(QThread):
                 fdst.write(buf)
                 hasher.update(buf)
                 size += len(buf)
-        # 复制元数据（如修改时间），保持与 copy2 行为一致
+        # （）， copy2
         shutil.copystat(src, dst)
         return size, hasher.hexdigest().upper()
 
@@ -66,8 +66,8 @@ class UnpackResourceRunner(QThread):
             self.log_message.emit(f"读取安装清单失败: {e}")
             return False
 
-        # 清单格式: {"version": "...", "generated_at": "...", "files": [...]}
-        # 其中 files 为文件条目列表，每项包含 path / size / sha256
+        # : {"version": "...", "generated_at": "...", "files": [...]}
+        # files ， path / size / sha256
         if not isinstance(manifest, dict) or not isinstance(manifest.get('files'), list):
             self.log_message.emit("安装清单格式不正确")
             return False
@@ -75,15 +75,15 @@ class UnpackResourceRunner(QThread):
         files: list[dict] = manifest['files']
         total = len(files)
 
-        # 尝试获取正在运行的安装器 exe 路径，避免搬运过程中删除自己
+        # exe ，
         running_exe: Path | None = None
         try:
             running_exe = Path(sys.executable).resolve()
         except Exception:
             running_exe = None
 
-        # 预计算总大小并检查磁盘空间（留20%余量），避免搬运过程中途失败导致残留
-        # 沿父路径向上查找第一个存在的目录（防御 dst_root 尚未创建的边缘情况）
+        # （20%），
+        # （ dst_root ）
         total_size = sum(item.get('size', 0) for item in files if isinstance(item, dict))
         _check_path = dst_root
         while not _check_path.exists() and _check_path != _check_path.parent:
@@ -92,7 +92,7 @@ class UnpackResourceRunner(QThread):
             free_space = shutil.disk_usage(_check_path).free
         except Exception:
             free_space = None
-        if free_space is not None and free_space < total_size * 1.2:  # 留20%余量
+        if free_space is not None and free_space < total_size * 1.2:  # 20%
             msg = f"磁盘空间不足: 需要 {total_size/(1024**3):.2f}GB, 可用 {free_space/(1024**3):.2f}GB"
             self.log_message.emit(msg)
             return False
@@ -108,7 +108,7 @@ class UnpackResourceRunner(QThread):
             src_path = (src_root / rel_norm)
             dst_path = (dst_root / rel_norm)
 
-            # 安全：只允许搬运 src_root 下的内容
+            # ： src_root
             try:
                 if not src_path.resolve().is_relative_to(src_root.resolve()):
                     continue
@@ -120,7 +120,7 @@ class UnpackResourceRunner(QThread):
                 continue
 
             if not src_path.exists():
-                # 允许清单中包含不存在项（例如不同包型差异），跳过即可
+                # （），
                 continue
 
             dst_path.parent.mkdir(parents=True, exist_ok=True)
@@ -154,10 +154,10 @@ class UnpackResourceRunner(QThread):
 
             copied_files.append((src_path, dst_path, item))
 
-        # 进入清理阶段：emit (-1, -1) 当清理阶段的双行状态标志
+        # ：emit (-1, -1)
         self.progress_changed.emit(-1, -1)
 
-        # 复制成功后删除源文件（跳过正在运行的安装器 exe）
+        # （ exe）
         for src_path, _, _ in copied_files:
             with contextlib.suppress(Exception):
                 if running_exe is not None:
@@ -169,19 +169,19 @@ class UnpackResourceRunner(QThread):
                             continue
                 src_path.unlink(missing_ok=True)
 
-        # 尝试清理空目录：仅清理本次搬运涉及到的路径链，避免误删用户原本存在但为空的目录
+        # ：，
         dirs_to_try: set[Path] = set()
         for src_path, _, _ in copied_files:
             parent = src_path.parent
             while True:
                 if parent == src_root:
                     break
-                # 只处理 src_root 下的目录
+                # src_root
                 try:
                     if not parent.resolve().is_relative_to(src_root.resolve()):
                         break
                 except Exception:
-                    # resolve 失败时，退化为字符串前缀判断
+                    # resolve ，
                     if not str(parent).lower().startswith(str(src_root).lower()):
                         break
 
@@ -194,7 +194,7 @@ class UnpackResourceRunner(QThread):
             with contextlib.suppress(Exception):
                 p.rmdir()
 
-        # 清单文件本身不在清单列表中（避免自引用 sha 问题），这里单独搬运
+        # （ sha ），
         manifest_src = src_root / 'install_manifest.json'
         manifest_dst = dst_root / 'install_manifest.json'
         if manifest_src.exists():
@@ -213,19 +213,19 @@ class UnpackResourceRunner(QThread):
         src_root = Path(self.installer_dir)
         dst_root = Path(self.work_dir)
 
-        # 安装器目录与工作目录相同，无需搬运，直接视为成功
+        # ，，
         if self._is_same_dir(src_root, dst_root):
             self._finish(True)
             return
 
-        # 无清单说明安装目录不含待搬运资源（开发环境 / 在线安装等），视为无需解包
+        # （ / ），
         if not (src_root / 'install_manifest.json').exists():
             self._finish(True)
             return
 
         self.log_message.emit("正在读取安装清单...")
 
-        # 逐文件复制+校验，成功后删除源文件；异常视为失败
+        # +，；
         try:
             ok = self._copy_by_manifest_then_cleanup(src_root, dst_root)
             self._finish(ok)
@@ -245,5 +245,5 @@ class UnpackResourceRunner(QThread):
         try:
             return a.resolve() == b.resolve()
         except Exception:
-            # 路径 resolve 失败时降级为字符串比较（不区分大小写）
+            # resolve （）
             return str(a).lower() == str(b).lower()

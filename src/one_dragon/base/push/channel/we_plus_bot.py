@@ -10,6 +10,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class WePlusBot(PushChannel):
@@ -20,7 +21,7 @@ class WePlusBot(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="TOKEN",
-                title="用户令牌",
+                title=gt(Lng.UI_USER_TOKEN),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入用户令牌",
@@ -28,7 +29,7 @@ class WePlusBot(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="RECEIVER",
-                title="消息接收者",
+                title=gt(Lng.UI_MESSAGE_RECEIVER),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入消息接收者",
@@ -36,7 +37,7 @@ class WePlusBot(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="VERSION",
-                title="调用版本",
+                title=gt(Lng.UI_API_VERSION),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="可选",
@@ -81,12 +82,12 @@ class WePlusBot(PushChannel):
             if not ok:
                 return False, msg
 
-            # 根据内容长度自动选择模板
+            # See code.
             template = "txt"
             if len(content) > 800:
                 template = "html"
 
-            # 构建请求数据
+            # See code.
             data = {
                 "token": token,
                 "title": title,
@@ -96,14 +97,14 @@ class WePlusBot(PushChannel):
                 "version": version,
             }
 
-            # 发送请求
+            # See code.
             url = "https://www.weplusbot.com/send"
             headers = {"Content-Type": "application/json"}
             response = requests.post(url=url, json=data, headers=headers, timeout=15)
             response.raise_for_status()
             response_json = response.json()
 
-            # 检查响应结果
+            # See code.
             if response_json.get("code") == 200:
                 return True, "推送成功"
             else:

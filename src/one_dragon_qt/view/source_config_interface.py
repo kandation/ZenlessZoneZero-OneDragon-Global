@@ -11,6 +11,7 @@ from one_dragon_qt.widgets.column import Column
 from one_dragon_qt.widgets.horizontal_setting_card_group import HorizontalSettingCardGroup
 from one_dragon_qt.widgets.setting_card.combo_box_setting_card import ComboBoxSettingCard
 from one_dragon_qt.widgets.setting_card.text_setting_card import TextSettingCard
+from one_dragon.i18n import Lng
 
 
 class SourceConfigInterface(VerticalScrollInterface):
@@ -24,7 +25,7 @@ class SourceConfigInterface(VerticalScrollInterface):
             content_widget=None,
             object_name='source_config_interface',
             parent=parent,
-            nav_text_cn='源配置',
+            nav_text_cn=Lng.UI_SOURCE_CONFIGURATION,
             nav_icon=FluentIcon.GLOBE
         )
         self.ctx = ctx
@@ -35,11 +36,11 @@ class SourceConfigInterface(VerticalScrollInterface):
         content_widget.v_layout.setContentsMargins(40, 40, 40, 40)
         content_widget.v_layout.setSpacing(10)
 
-        # 标题
-        title_label = TitleLabel(gt('配置源'))
+        # See code.
+        title_label = TitleLabel(gt(Lng.UI_CONFIGURATION_SOURCE))
         content_widget.add_widget(title_label, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        # 地区选择和确认按钮的水平布局
+        # See code.
         region_confirm_widget = QWidget()
         region_confirm_layout = QHBoxLayout(region_confirm_widget)
         region_confirm_layout.setContentsMargins(0, 0, 0, 0)
@@ -47,12 +48,12 @@ class SourceConfigInterface(VerticalScrollInterface):
 
         self.region_opt = ComboBoxSettingCard(
             icon=FluentIcon.GLOBE,
-            title='地区选择',
+            title=gt(Lng.UI_REGION_SELECTION),
             options_enum=RegionEnum
         )
         self.region_opt.value_changed.connect(self._on_region_changed)
 
-        self.confirm_btn = PrimaryPushButton(gt('确认配置'))
+        self.confirm_btn = PrimaryPushButton(gt(Lng.UI_CONFIRM_CONFIGURATION))
         self.confirm_btn.setFixedSize(120, 40)
         self.confirm_btn.clicked.connect(lambda: self.finished.emit(True))
         self.confirm_btn.clicked.connect(self._init_proxy)
@@ -62,68 +63,68 @@ class SourceConfigInterface(VerticalScrollInterface):
 
         content_widget.add_widget(region_confirm_widget, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        # 高级配置组
+        # See code.
         self.advanced_group = self.get_advanced_group()
         content_widget.add_widget(self.advanced_group)
 
-        # 链接按钮行
+        # See code.
         self.links_widget = self.get_links_widget()
         content_widget.add_widget(self.links_widget, alignment=Qt.AlignmentFlag.AlignCenter)
 
         return content_widget
 
     def get_advanced_group(self) -> QWidget:
-        advanced_group = SettingCardGroup(gt('配置源'))
+        advanced_group = SettingCardGroup(gt(Lng.UI_CONFIGURATION_SOURCE))
         advanced_group.titleLabel.setVisible(False)
 
-        # 源
-        source_group = SettingCardGroup(gt('源'))
+        # See code.
+        source_group = SettingCardGroup(gt(Lng.UI_K_66F5E225B7))
 
         self.repository_type_opt = ComboBoxSettingCard(
             icon=FluentIcon.CODE,
-            title='代码仓库',
+            title=gt(Lng.UI_CODE_REPOSITORY),
             options_enum=RepositoryTypeEnum
         )
         self.repository_type_opt.value_changed.connect(lambda: self.ctx.git_service.update_remote())
 
         self.env_source_opt = ComboBoxSettingCard(
             icon=FluentIcon.CLOUD_DOWNLOAD,
-            title='环境下载源',
+            title=gt(Lng.UI_ENVIRONMENT_DOWNLOAD_SOURCE),
             options_enum=EnvSourceEnum
         )
 
         self.cpython_source_opt = ComboBoxSettingCard(
             icon=FluentIcon.DOWNLOAD,
-            title='Python下载源',
+            title=gt(Lng.UI_PYTHON_DOWNLOAD_SOURCE),
             options_enum=CpythonSourceEnum
         )
 
         self.pip_source_opt = ComboBoxSettingCard(
             icon=FluentIcon.APPLICATION,
-            title='Pip源',
+            title=gt(Lng.UI_PIP_SOURCE),
             options_enum=PipSourceEnum
         )
 
-        # 创建横向布局组件
+        # See code.
         first_row = HorizontalSettingCardGroup([self.repository_type_opt, self.cpython_source_opt])
         second_row = HorizontalSettingCardGroup([self.env_source_opt, self.pip_source_opt])
 
-        # 将横向布局组件添加到源组
+        # See code.
         source_group.addSettingCard(first_row)
         source_group.addSettingCard(second_row)
         advanced_group.addSettingCard(source_group)
 
-        # 网络代理设置
-        proxy_group = SettingCardGroup(gt('网络代理设置'))
+        # See code.
+        proxy_group = SettingCardGroup(gt(Lng.UI_K_2C708B7047))
 
         self.proxy_type_opt = ComboBoxSettingCard(
             icon=FluentIcon.GLOBE,
-            title='代理类型',
+            title=gt(Lng.UI_PROXY_TYPE),
             options_enum=ProxyTypeEnum
         )
         self.proxy_type_opt.value_changed.connect(self._update_proxy_ui)
 
-        self.proxy_url_input = TextSettingCard(icon=FluentIcon.WIFI, title='代理地址')
+        self.proxy_url_input = TextSettingCard(icon=FluentIcon.WIFI, title=gt(Lng.UI_PROXY_ADDRESS))
 
         proxy_group.addSettingCards([self.proxy_type_opt, self.proxy_url_input])
         advanced_group.addSettingCard(proxy_group)
@@ -137,26 +138,26 @@ class SourceConfigInterface(VerticalScrollInterface):
         links_layout.setContentsMargins(0, 0, 0, 0)
         links_layout.setSpacing(60)
 
-        # 官网按钮
-        self.website_btn = PushButton(gt('官网'), icon=FluentIcon.HOME)
+        # See code.
+        self.website_btn = PushButton(gt(Lng.UI_K_847652D1D8), icon=FluentIcon.HOME)
         self.website_btn.setFixedSize(140, 35)
         self.website_btn.clicked.connect(self._on_website_clicked)
         links_layout.addWidget(self.website_btn)
 
-        # GitHub仓库按钮
-        self.github_btn = PushButton(gt('开源地址'), icon=FluentIcon.GITHUB)
+        # GitHub
+        self.github_btn = PushButton(gt(Lng.UI_OPEN_SOURCE), icon=FluentIcon.GITHUB)
         self.github_btn.setFixedSize(140, 35)
         self.github_btn.clicked.connect(self._on_github_clicked)
         links_layout.addWidget(self.github_btn)
 
-        # 帮助文档按钮
-        self.help_btn = PushButton(gt('帮助文档'), icon=FluentIcon.DICTIONARY)
+        # See code.
+        self.help_btn = PushButton(gt(Lng.UI_K_C39CED2C54), icon=FluentIcon.DICTIONARY)
         self.help_btn.setFixedSize(140, 35)
         self.help_btn.clicked.connect(self._on_help_clicked)
         links_layout.addWidget(self.help_btn)
 
-        # 官方社区按钮
-        self.qq_channel_btn = PushButton(gt('官方社区'), icon=FluentIcon.CHAT)
+        # See code.
+        self.qq_channel_btn = PushButton(gt(Lng.UI_K_51E9501D7A), icon=FluentIcon.CHAT)
         self.qq_channel_btn.setFixedSize(140, 35)
         self.qq_channel_btn.clicked.connect(self._on_qq_channel_clicked)
         links_layout.addWidget(self.qq_channel_btn)
@@ -164,19 +165,19 @@ class SourceConfigInterface(VerticalScrollInterface):
         return links_widget
 
     def _on_region_changed(self, index: int, value: str):
-        if index == 0:  # 中国 - Gitee
+        if index == 0:  # - Gitee
             self.ctx.env_config.repository_type = RepositoryTypeEnum.GITEE.value.value
             self.ctx.env_config.env_source = EnvSourceEnum.GITEE.value.value
             self.ctx.env_config.cpython_source = CpythonSourceEnum.GITEE.value.value
             self.ctx.env_config.pip_source = PipSourceEnum.ALIBABA.value.value
             self.ctx.env_config.proxy_type = ProxyTypeEnum.GHPROXY.value.value
-        elif index == 1:  # 中国 - GitHub 代理
+        elif index == 1:  # - GitHub
             self.ctx.env_config.repository_type = RepositoryTypeEnum.GITHUB.value.value
             self.ctx.env_config.env_source = EnvSourceEnum.GITHUB.value.value
             self.ctx.env_config.cpython_source = CpythonSourceEnum.GITHUB.value.value
             self.ctx.env_config.pip_source = PipSourceEnum.ALIBABA.value.value
             self.ctx.env_config.proxy_type = ProxyTypeEnum.GHPROXY.value.value
-        elif index == 2:  # 海外
+        elif index == 2:  # See code.
             self.ctx.env_config.repository_type = RepositoryTypeEnum.GITHUB.value.value
             self.ctx.env_config.env_source = EnvSourceEnum.GITHUB.value.value
             self.ctx.env_config.cpython_source = CpythonSourceEnum.GITHUB.value.value
@@ -199,12 +200,12 @@ class SourceConfigInterface(VerticalScrollInterface):
         current_proxy_type = self.ctx.env_config.proxy_type
         if current_proxy_type == ProxyTypeEnum.PERSONAL.value.value:
             self.proxy_url_input.init_with_adapter(self.ctx.env_config.get_prop_adapter('personal_proxy'))
-            self.proxy_url_input.titleLabel.setText(gt('个人代理地址'))
+            self.proxy_url_input.titleLabel.setText(gt(Lng.UI_K_079E1F3123))
             self.proxy_url_input.line_edit.setPlaceholderText('http://127.0.0.1:8080')
             self.proxy_url_input.setVisible(True)
         elif current_proxy_type == ProxyTypeEnum.GHPROXY.value.value:
             self.proxy_url_input.init_with_adapter(self.ctx.env_config.get_prop_adapter('gh_proxy_url'))
-            self.proxy_url_input.titleLabel.setText(gt('免费代理地址'))
+            self.proxy_url_input.titleLabel.setText(gt(Lng.UI_K_70E7C98E26))
             self.proxy_url_input.line_edit.setPlaceholderText('https://ghproxy.link/')
             self.proxy_url_input.setVisible(True)
         else:

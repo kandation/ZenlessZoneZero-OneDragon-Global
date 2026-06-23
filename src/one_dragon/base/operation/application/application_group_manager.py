@@ -88,7 +88,7 @@ class ApplicationGroupManager:
         need_migration = not config.is_file_exists
         config.update_full_app_list(self._default_app_id_list)
 
-        # 从旧的配置文件迁移过来 2026-09-21 可删除
+        # 2026-09-21
         if need_migration:
             old_config = OneDragonAppConfig(instance_idx)
             if old_config.is_file_exists:

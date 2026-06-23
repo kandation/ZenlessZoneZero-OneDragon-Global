@@ -37,7 +37,7 @@ class TeachingTip(qtTeachingTip):
 
     def __init__(self, view, target, duration=1000,
                  tailPosition=TeachingTipTailPosition.BOTTOM, parent=None, isDeleteOnClose=True):
-        # 跳过 qtTeachingTip.__init__，用 ThemedBubble 替代 TeachTipBubble
+        # qtTeachingTip.__init__， ThemedBubble  TeachTipBubble
         super(qtTeachingTip, self).__init__(parent=parent)
         self.target = target
         self.duration = duration
@@ -99,7 +99,7 @@ class TeachingTip(qtTeachingTip):
             if isinstance(parent, QScrollArea):
                 viewport = parent.viewport()
                 target_rect = self.target.rect()
-                # target 矩形映射到 viewport 坐标系
+                # target  viewport
                 mapped_tl = self.target.mapTo(viewport, target_rect.topLeft())
                 mapped_br = self.target.mapTo(viewport, target_rect.bottomRight())
                 mapped_rect = QRect(mapped_tl, mapped_br)
@@ -132,13 +132,13 @@ class TeachingTip(qtTeachingTip):
 
     def eventFilter(self, obj, e: QEvent):
         if e.type() == QEvent.Type.MouseButtonPress and isinstance(e, QMouseEvent):
-            # ComboBox 下拉等弹出控件打开时跳过关闭
+            # ComboBox
             if QApplication.activePopupWidget() is not None:
                 return super().eventFilter(obj, e)
             global_pos = e.globalPosition().toPoint()
             if not self._bubble_global_rect().contains(global_pos):
                 self.close()
         elif e.type() == QEvent.Type.Wheel:
-            # Wheel 在 scroll area 处理之前触发，延到下一帧读取新位置
+            # Wheel  scroll area ，
             QTimer.singleShot(0, self._follow_target)
         return super().eventFilter(obj, e)

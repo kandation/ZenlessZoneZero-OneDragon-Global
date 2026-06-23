@@ -9,14 +9,15 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 def gen_sign(timestamp: int, secret: str):
-    # 拼接timestamp和secret
+    # timestampsecret
     string_to_sign = '{}\n{}'.format(timestamp, secret)
     hmac_code = hmac.new(string_to_sign.encode("utf-8"), digestmod=hashlib.sha256).digest()
 
-    # 对结果进行base64处理
+    # base64
     sign = base64.b64encode(hmac_code).decode('utf-8')
 
     return sign
@@ -28,7 +29,7 @@ class FeiShu(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="CHANNEL",
-                title="服务类型",
+                title=gt(Lng.UI_K_924F67DE61),
                 icon="APPLICATION",
                 field_type=FieldTypeEnum.COMBO,
                 options=["飞书", "Lark"],
@@ -37,7 +38,7 @@ class FeiShu(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="KEY",
-                title="Webhook地址后缀",
+                title=gt(Lng.UI_K_C583C81D67),
                 icon="CERTIFICATE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入飞书机器人的Webhook地址后缀",
@@ -45,14 +46,14 @@ class FeiShu(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="BOT_SECRET",
-                title="机器人签名校验密钥",
+                title=gt(Lng.UI_K_C6FE6ADD91),
                 icon="CERTIFICATE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="创建机器人时勾选签名校验显示的密钥",
             ),
             PushChannelConfigField(
                 var_suffix="APPID",
-                title="自建应用 App ID",
+                title=gt(Lng.UI_K_9E72B73E4F),
                 icon="APPLICATION",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="非必填，填写则用于发送图片",
@@ -60,7 +61,7 @@ class FeiShu(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="APPSECRET",
-                title="自建应用 Secret",
+                title=gt(Lng.UI_K_2D672BA3A7),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="非必填，填写则用于发送图片",
@@ -107,19 +108,19 @@ class FeiShu(PushChannel):
             if not ok:
                 return False, msg
 
-            # 根据服务类型选择基础域名
+            # See code.
             base_url = "open.feishu.cn" if channel == "飞书" else "open.larksuite.com"
 
             image_key = None
-            # 如果有图片且配置了自建应用信息，先上传图片
+            # ，
             if image is not None and len(app_id) > 0 and len(app_secret) > 0:
                 image_key = self._upload_image(image, app_id, app_secret, base_url)
                 if image_key is None:
                     return False, "图片上传失败"
 
-            # 构建消息内容
+            # See code.
             if image_key:
-                # 富文本消息（包含图片）
+                # （）
                 message_data = {
                     "msg_type": "post",
                     "content": {
@@ -140,7 +141,7 @@ class FeiShu(PushChannel):
                     }
                 }
             else:
-                # 普通文本消息
+                # See code.
                 message_data = {
                     "msg_type": "text",
                     "content": {"text": f"{title}\n{content}"}
@@ -151,7 +152,7 @@ class FeiShu(PushChannel):
                 message_data["timestamp"] = str(now)
                 message_data["sign"] = gen_sign(now, bot_secret)
 
-            # 发送消息
+            # See code.
             url = f'https://{base_url}/open-apis/bot/v2/hook/{key}'
             response = requests.post(url, json=message_data, timeout=15)
             response.raise_for_status()
@@ -179,7 +180,7 @@ class FeiShu(PushChannel):
             str | None: 图片的image_key，失败返回None
         """
         try:
-            # 获取tenant_access_token
+            # tenant_access_token
             auth_endpoint = f"https://{base_url}/open-apis/auth/v3/tenant_access_token/internal"
             auth_headers = {
                 "Content-Type": "application/json; charset=utf-8"
@@ -196,13 +197,13 @@ class FeiShu(PushChannel):
             auth_response.raise_for_status()
             tenant_access_token = auth_response.json()["tenant_access_token"]
 
-            # 上传图片
+            # See code.
             image_endpoint = f"https://{base_url}/open-apis/im/v1/images"
             image_headers = {
                 "Authorization": f"Bearer {tenant_access_token}"
             }
 
-            # 确保图片在开头
+            # See code.
             image_bytes = self.image_to_bytes(image)
             image_bytes.seek(0)
 

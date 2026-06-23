@@ -15,7 +15,7 @@ class YamlConfigAdapter:
         self.setter_convert: Optional[str] = setter_convert
 
     def get_value(self) -> Any:
-        # 获取self.field对应的property属性的值
+        # self.fieldproperty
         val = getattr(self.config, self.field)
         if self.getter_convert == 'str':
             return str(val)

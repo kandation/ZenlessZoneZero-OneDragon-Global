@@ -32,6 +32,7 @@ from one_dragon_qt.widgets.setting_card.password_switch_setting_card import (
     PasswordSwitchSettingCard,
 )
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class SettingCustomInterface(VerticalScrollInterface):
@@ -43,7 +44,7 @@ class SettingCustomInterface(VerticalScrollInterface):
             self,
             object_name='setting_custom_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='自定义设置'
+            nav_text_cn=Lng.UI_K_2FD99BE22C
         )
 
     def get_content_widget(self) -> QWidget:
@@ -54,36 +55,36 @@ class SettingCustomInterface(VerticalScrollInterface):
         return content_widget
 
     def _init_basic_group(self) -> SettingCardGroup:
-        basic_group = SettingCardGroup(gt('外观'))
+        basic_group = SettingCardGroup(gt(Lng.UI_APPEARANCE))
 
         self.ui_language_opt = ComboBoxSettingCard(
-            icon=FluentIcon.LANGUAGE, title='界面语言',
+            icon=FluentIcon.LANGUAGE, title=gt(Lng.UI_UI_LANGUAGE),
             options_enum=UILanguageEnum
         )
         self.ui_language_opt.value_changed.connect(self._on_ui_language_changed)
         basic_group.addSettingCard(self.ui_language_opt)
 
         self.theme_opt = ComboBoxSettingCard(
-            icon=FluentIcon.CONSTRACT, title='界面主题',
+            icon=FluentIcon.CONSTRACT, title=gt(Lng.UI_UI_THEME),
             options_enum=ThemeEnum
         )
         self.theme_opt.value_changed.connect(self._on_theme_changed)
         basic_group.addSettingCard(self.theme_opt)
 
-        # 自定义主题色按钮
-        self.custom_theme_color_btn = PrimaryPushButton(icon=FluentIcon.PALETTE, text=gt('自定义主题色'))
+        # See code.
+        self.custom_theme_color_btn = PrimaryPushButton(icon=FluentIcon.PALETTE, text=gt(Lng.UI_K_EDB9BA1366))
         self.custom_theme_color_btn.clicked.connect(self._on_custom_theme_color_clicked)
 
-        # 主题色模式（密码保护）
+        # （）
         self.theme_color_mode_opt = PasswordSwitchSettingCard(
             icon=FluentIcon.PALETTE,
-            title='自定义主题色',
-            content='开启后可自定义主题色',
+            title=gt(Lng.UI_K_EDB9BA1366),
+            content=gt(Lng.UI_K_7A01C37427),
             extra_btn=self.custom_theme_color_btn,
             password_hint='使用此功能需要密码哦~',
             password_hash='b0cd76b7d7829362d581b739c0b295abf53182792609078bb17a9dd917ffba7c',
             dialog_title='嘻嘻~',
-            dialog_content='密码不对哦~',
+            dialog_content=Lng.UI_WRONG_PASSWORD,
             dialog_button_text='再试试吧',
         )
         self.theme_color_mode_opt.value_changed.connect(self._on_theme_color_mode_changed)
@@ -92,23 +93,23 @@ class SettingCustomInterface(VerticalScrollInterface):
 
         self.background_type_opt = ComboBoxSettingCard(
             icon=FluentIcon.BACKGROUND_FILL,
-            title='主页背景类型',
-            content='选择主页显示的背景',
+            title=gt(Lng.UI_K_242B29179D),
+            content=gt(Lng.UI_K_001200A983),
             options_enum=BackgroundTypeEnum
         )
         self.background_type_opt.value_changed.connect(self._on_background_type_changed)
         basic_group.addSettingCard(self.background_type_opt)
 
-        self.banner_select_btn = PrimaryPushButton(FluentIcon.EDIT, gt('选择'), self)
+        self.banner_select_btn = PrimaryPushButton(FluentIcon.EDIT, gt(Lng.UI_SELECT), self)
         self.banner_select_btn.clicked.connect(self._on_banner_select_clicked)
         self.custom_banner_opt = PasswordSwitchSettingCard(
             icon=FluentIcon.PHOTO,
-            title='自定义主页背景',
+            title=gt(Lng.UI_CUSTOM_HOMEPAGE_BACKGROUND),
             extra_btn=self.banner_select_btn,
             password_hint='使用此功能需要密码哦~',
             password_hash='d678f04ece93caaa4d030696429101725cbf31657dd9ded4fdc3b71b3ee05c54',
             dialog_title='嘻嘻~',
-            dialog_content='密码不对哦~',
+            dialog_content=Lng.UI_WRONG_PASSWORD,
             dialog_button_text='再试试吧',
         )
         self.custom_banner_opt.value_changed.connect(self.reload_banner)
@@ -126,10 +127,10 @@ class SettingCustomInterface(VerticalScrollInterface):
 
     def _on_ui_language_changed(self, index: int, value: str) -> None:
         language = self.ctx.custom_config.ui_language
-        dialog = Dialog(gt("提示", "ui", language), gt("语言切换成功，需要重启应用程序以生效", "ui", language), self)
+        dialog = Dialog(gt(Lng.UI_NOTICE), gt(Lng.UI_LANGUAGE_CHANGED_SUCCESSFULLY_PLEASE_RESTART_THE), self)
         dialog.setTitleBarVisible(False)
-        dialog.yesButton.setText(gt("立即重启", "ui", language))
-        dialog.cancelButton.setText(gt("稍后重启", "ui", language))
+        dialog.yesButton.setText(gt(Lng.UI_RESTART_NOW))
+        dialog.cancelButton.setText(gt(Lng.UI_RESTART_LATER))
 
         if dialog.exec():
             app_utils.start_one_dragon(True)
@@ -143,10 +144,10 @@ class SettingCustomInterface(VerticalScrollInterface):
 
     def _on_custom_theme_color_clicked(self) -> None:
         _c = self.ctx.custom_config.theme_color
-        _d = ColorDialog(QColor(_c[0], _c[1], _c[2]), gt('请选择主题色'), self)
+        _d = ColorDialog(QColor(_c[0], _c[1], _c[2]), gt(Lng.UI_K_C91665BC97), self)
         _d.colorChanged.connect(self._update_custom_theme_color)
-        _d.yesButton.setText(gt('确定'))
-        _d.cancelButton.setText(gt('取消'))
+        _d.yesButton.setText(gt(Lng.UI_OK))
+        _d.cancelButton.setText(gt(Lng.UI_CANCEL))
         _d.exec()
 
     def _update_custom_theme_color(self, color: QColor) -> None:
@@ -159,7 +160,7 @@ class SettingCustomInterface(VerticalScrollInterface):
         ctypes.windll.shell32.SHGetFolderPathW(None, 0x0027, None, 0, _dp)
         _fp, _ = QFileDialog.getOpenFileName(
             self,
-            f"{gt('选择你的')}{gt('背景图片')}",
+            f"{gt(Lng.UI_K_D86870F6D5)}{gt(Lng.UI_K_D748497CB5)}",
             _dp.value,
             filter="Images and Videos (*.png *.jpg *.jpeg *.webp *.bmp *.webm *.mp4 *.avi *.mov *.mkv);;Images (*.png *.jpg *.jpeg *.webp *.bmp);;Videos (*.webm *.mp4 *.avi *.mov *.mkv)"
         )

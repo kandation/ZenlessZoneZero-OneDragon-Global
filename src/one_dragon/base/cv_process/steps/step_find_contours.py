@@ -33,7 +33,7 @@ class CvFindContoursStep(CvStep):
         if context.mask_image is None:
             return
 
-        # 【防卡死措施】：检查输入图像的噪点比例
+        # 【】：
         height, width = context.mask_image.shape
         total_pixels = height * width
         if total_pixels == 0:
@@ -55,7 +55,7 @@ class CvFindContoursStep(CvStep):
         context.analysis_results.append(f"找到 {len(contours)} 个轮廓")
 
         if context.debug_mode and draw_contours:
-            # 在一个新图像上绘制轮廓，以免影响下一步的处理
+            # ，
             display_with_contours = context.display_image.copy()
             cv2.drawContours(display_with_contours, contours, -1, (0, 255, 0), 2)
             context.display_image = display_with_contours

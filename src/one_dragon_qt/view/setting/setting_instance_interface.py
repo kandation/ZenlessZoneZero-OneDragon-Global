@@ -41,6 +41,7 @@ from one_dragon_qt.widgets.setting_card.password_switch_setting_card import (
 from one_dragon_qt.widgets.setting_card.push_setting_card import PushSettingCard
 from one_dragon_qt.widgets.setting_card.text_setting_card import TextSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class InstanceSettingCard(MultiPushSettingCard):
@@ -68,10 +69,10 @@ class InstanceSettingCard(MultiPushSettingCard):
         self.run_opt.setCurrentIndex(target_idx)
         self.run_opt.currentIndexChanged.connect(self._on_run_changed)
 
-        self.active_btn = PushButton(text=gt("启用"))
+        self.active_btn = PushButton(text=gt(Lng.UI_ACTIVATE))
         self.active_btn.clicked.connect(self._on_active_clicked)
         self.active_btn.setDisabled(self.instance.active)
-        self.login_btn = PushButton(text=gt("登录"))
+        self.login_btn = PushButton(text=gt(Lng.UI_LOGIN))
         self.login_btn.clicked.connect(self._on_login_clicked)
         self.delete_btn = ToolButton(FluentIcon.DELETE, parent=None)
         self.delete_btn.clicked.connect(self._on_delete_clicked)
@@ -96,7 +97,7 @@ class InstanceSettingCard(MultiPushSettingCard):
         """
         title = f"{self.instance.idx:02d}"
         if self.instance.active:
-            title += " " + gt("当前")
+            title += " " + gt(Lng.UI_CURRENT)
         self.setTitle(title)
 
     def _on_name_changed(self, text: str) -> None:
@@ -139,7 +140,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
             content_widget=None,
             object_name="setting_instance_interface",
             parent=parent,
-            nav_text_cn="多账户管理",
+            nav_text_cn=Lng.UI_K_C0335F14BF,
         )
 
     @property
@@ -174,8 +175,8 @@ class SettingInstanceInterface(VerticalScrollInterface):
         _title = base64.b64decode("5a+G56CB6aqM6K+B").decode('utf-8')
         _content = base64.b64decode("5re75Yqg6LaF6L+HNeS4qui0puaIt+mcgOimgeWvhueggemqjOivgQ==").decode('utf-8')
         _mb = MessageBox(gt(_title), gt(_content), self)
-        _mb.yesButton.setText(gt("确定"))
-        _mb.cancelButton.setText(gt("取消"))
+        _mb.yesButton.setText(gt(Lng.UI_OK))
+        _mb.cancelButton.setText(gt(Lng.UI_CANCEL))
 
         _le = LineEdit()
         # Base64 encoded placeholder text
@@ -199,8 +200,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
                 _law_text = base64.b64decode("5pmu5rOV").decode('utf-8')
                 _d = Dialog(gt(_error_title), gt(_error_content), self)
                 _d.yesButton.setText(gt(_law_text))
-                _d.cancelButton.setText(gt("取消"))
-                # Base64 encoded URL
+                _d.cancelButton.setText(gt(Lng.UI_CANCEL))  # Base64 encoded URL
                 _url = base64.b64decode("aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMXEySlF6ckVtQQ==").decode('utf-8')
                 _d.yesButton.clicked.connect(
                     lambda: webbrowser.open(_url)
@@ -215,7 +215,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
         :return:
         """
         self.content_widget = Column()
-        self._init_content_widget()  # 调用 _init_content_widget 方法初始化内容组件
+        self._init_content_widget()  # _init_content_widget
 
         return self.content_widget
 
@@ -233,7 +233,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
 
         guide_opt = HelpCard(
             url="https://one-dragon.com/zzz/zh/config.html",
-            content="点击启用后到各模块进行设置，各账户之间的设置是独立的。",
+            content=gt(Lng.UI_K_B114290814),
         )
         self.content_widget.add_widget(guide_opt)
         self.content_widget.add_widget(self._get_instanceSettings_group())
@@ -249,7 +249,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
         self.init_game_account_config()
 
     def init_game_account_config(self) -> None:
-        # 初始化账号和密码
+        # See code.
         self.game_path_opt.setContent(self.ctx.game_account_config.game_path)
         self.custom_win_title_opt.init_with_adapter(
             self.ctx.game_account_config.get_prop_adapter("use_custom_win_title")
@@ -273,7 +273,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
         self.set_ui_of_game_region(self.ctx.game_account_config.game_region)
 
     def _get_instanceSwitch_group(self) -> QWidget:
-        instance_switch_group = SettingCardGroup(gt("账户列表"))
+        instance_switch_group = SettingCardGroup(gt(Lng.UI_ACCOUNT_LIST))
 
         for instance in self.ctx.one_dragon_config.instance_list:
             instance_card = InstanceSettingCard(instance)
@@ -284,18 +284,18 @@ class SettingInstanceInterface(VerticalScrollInterface):
             instance_card.login.connect(self._on_instance_login)
             instance_card.delete.connect(self._on_instance_delete)
 
-        self.add_btn = PrimaryPushButton(text=gt("新增"))
-        self.add_btn.setFixedHeight(40)  # 设置按钮的固定高度
+        self.add_btn = PrimaryPushButton(text=gt(Lng.UI_ADD_NEW))
+        self.add_btn.setFixedHeight(40)  # See code.
         self.add_btn.clicked.connect(self._on_add_clicked)
         instance_switch_group.addSettingCard(self.add_btn)
 
         return instance_switch_group
 
     def _get_instanceSettings_group(self) -> QWidget:
-        instance_settings_group = SettingCardGroup(gt("当前账户设置"))
+        instance_settings_group = SettingCardGroup(gt(Lng.UI_CURRENT_ACCOUNT_SETTINGS))
 
         self.game_path_opt = PushSettingCard(
-            icon=FluentIcon.FOLDER, title="游戏路径", text="选择"
+            icon=FluentIcon.FOLDER, title=gt(Lng.UI_GAME_PATH), text="选择"
         )
         self.game_path_opt.clicked.connect(self._on_game_path_clicked)
         instance_settings_group.addSettingCard(self.game_path_opt)
@@ -307,7 +307,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
         )
         self.custom_win_title_opt = PasswordSwitchSettingCard(
             icon=FluentIcon.FIT_PAGE,
-            title="自定义窗口标题",
+            title=gt(Lng.UI_K_D1A294E572),
             extra_btn=self.custom_win_title_input,
             password_hash=base64.b64decode("NTY2ODEwMTBiNzUzZTFhYmU1MmM0NDlkMGFhYjI5MWIyOGYxODA4YTNhOTFiNmJhZWFhNzI2ODgzYmFhZDRiMA==").decode('utf-8'),
         )
@@ -316,39 +316,39 @@ class SettingInstanceInterface(VerticalScrollInterface):
         instance_settings_group.addSettingCard(self.custom_win_title_opt)
 
         self.game_region_opt = ComboBoxSettingCard(
-            icon=FluentIcon.HOME, title="游戏区服", options_enum=GameRegionEnum
+            icon=FluentIcon.HOME, title=gt(Lng.UI_GAME_SERVER), options_enum=GameRegionEnum
         )
         self.game_region_opt.value_changed.connect(self.on_game_region_opt_changed)
         instance_settings_group.addSettingCard(self.game_region_opt)
 
         self.game_account_opt = TextSettingCard(
             icon=FluentIcon.PEOPLE,
-            title="账号",
+            title=gt(Lng.UI_ACCOUNT),
             input_placeholder="所有信息都明文保存在本地",
         )
         instance_settings_group.addSettingCard(self.game_account_opt)
 
         self.game_password_opt = TextSettingCard(
             icon=FluentIcon.EXPRESSIVE_INPUT_ENTRY,
-            title="密码",
+            title=gt(Lng.UI_PASSWORD),
             input_placeholder="请自行妥善管理",
             is_password=True,
         )
         instance_settings_group.addSettingCard(self.game_password_opt)
 
-        self.help_bilibili_opt = HelpCard(title='B服使用提示',
-                                          content='B服请在『设置 - 脚本环境 - 基础』中设置截图方法为BitBit，否则可能无法识别登录框。')
+        self.help_bilibili_opt = HelpCard(title=gt(Lng.UI_K_D4F326D922),
+                                          content=gt(Lng.UI_K_945B06D95C))
         instance_settings_group.addSettingCard(self.help_bilibili_opt)
 
         self.bilibili_account_name = TextSettingCard(
             icon=FluentIcon.PEOPLE,
-            title="B服用户名",
-            content="B服为选择已有登录记录的用户进行登录，需要先手动登录游戏",
+            title=gt(Lng.UI_K_C58F84CCCE),
+            content=gt(Lng.UI_K_E8D5A05F68),
             input_placeholder="填写游戏中切换B服账号时显示的用户名",
         )
         instance_settings_group.addSettingCard(self.bilibili_account_name)
 
-        # self.input_way_opt = ComboBoxSettingCard(icon=FluentIcon.CLIPPING_TOOL, title='输入方式',
+        # self.input_way_opt = ComboBoxSettingCard(icon=FluentIcon.CLIPPING_TOOL, title=gt(Lng.UI_INPUT_METHOD),
         #                                          options_enum=TypeInputWay)
         # instance_settings_group.addSettingCard(self.input_way_opt)
 
@@ -373,7 +373,7 @@ class SettingInstanceInterface(VerticalScrollInterface):
         for instance_card in self.instance_card_list:
             instance_card.check_active(idx)
 
-        # 更新当前账户设置中的内容
+        # See code.
         active_instance = next(
             (
                 inst
@@ -397,10 +397,10 @@ class SettingInstanceInterface(VerticalScrollInterface):
 
     def _on_game_path_clicked(self) -> None:
         file_path, _ = QFileDialog.getOpenFileName(
-            self, f"{gt('选择你的')} ZenlessZoneZero.exe", filter="Exe (*.exe)"
+            self, f"{gt(Lng.UI_K_D86870F6D5)} ZenlessZoneZero.exe", filter="Exe (*.exe)"
         )
         if file_path is not None and file_path.endswith(".exe"):
-            log.info(f"{gt('选择路径')} {file_path}")
+            log.info(f"{gt(Lng.UI_K_E3CF912FB3)} {file_path}")
             self._on_game_path_chosen(os.path.normpath(file_path))
 
     def _on_game_path_chosen(self, file_path) -> None:

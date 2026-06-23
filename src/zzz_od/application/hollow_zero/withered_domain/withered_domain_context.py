@@ -50,12 +50,12 @@ class WitheredDomainContext:
 
         self.map_service: HollowZeroMapService = HollowZeroMapService(ctx, self.data_service)
 
-        self.map_results: List[HollowZeroMap] = []  # 识别的地图结果
-        self._visited_nodes: List[HollowZeroMapNode] = []  # 已经去过的点
-        self.last_target_node: Optional[HollowZeroMapNode] = None  # 上一次想前往的节点
-        self._last_current_node: Optional[HollowZeroMapNode] = None  # 上一次当前所在的点
-        self.speed_up_clicked: bool = False  # 是否已经点击加速
-        self.invalid_map_times: int = 0  # 识别不到正确地图的次数
+        self.map_results: List[HollowZeroMap] = []  # See code.
+        self._visited_nodes: List[HollowZeroMapNode] = []  # See code.
+        self.last_target_node: Optional[HollowZeroMapNode] = None  # See code.
+        self._last_current_node: Optional[HollowZeroMapNode] = None  # See code.
+        self.speed_up_clicked: bool = False  # See code.
+        self.invalid_map_times: int = 0  # See code.
 
     def init_before_run(self) -> None:
         """
@@ -97,10 +97,10 @@ class WitheredDomainContext:
         :param current_map:
         :return:
         """
-        if not current_map.is_valid_map:  # 有可能是[当前]节点被鼠标或者[进入商店]遮挡住了
+        if not current_map.is_valid_map:  # [][]
             self.invalid_map_times += 1
-            if self.invalid_map_times >= 5:  # 移动后 由于鼠标的遮挡 容易识别不到 因此多次识别不到才使用兜底逻辑
-                # 没有 [当前] 节点 随机走向一个空白节点
+            if self.invalid_map_times >= 5:  # See code.
+                # []
                 for node in current_map.nodes:
                     if node.entry.entry_name == '空白已通行':
                         node.path_last_node = node
@@ -111,14 +111,14 @@ class WitheredDomainContext:
                         log.info(f"优先级 [空白已通行]")
                         self.invalid_map_times = 0
                         return node
-            # 没有识别到[当前]节点的话 就不需要寻路移动了
+            # []
             return None
         else:
             self.invalid_map_times = 0
 
         hollow_pathfinding.search_map(current_map, set(self._get_avoid()), self._visited_nodes)
 
-        # 优先考虑 一步可达时前往
+        # See code.
         target = hollow_pathfinding.get_route_in_1_step(current_map, self._visited_nodes,
                                                        target_entry_list=self._get_go_in_1_step())
         target = self.try_target_node(current_map, target)
@@ -136,7 +136,7 @@ class WitheredDomainContext:
             log.info(f"优先级 [途经]")
             return target
 
-        # 是一定能走到的出口
+        # See code.
         must_go_list = [
             '守门人',
             '传送点',
@@ -150,7 +150,7 @@ class WitheredDomainContext:
                 log.info(f"优先级 [终点]")
                 return target
 
-            # 如果之前走过，但走不到 说明可能中间有格子识别错了 这种情况就一格一格地走
+            # ，
             target = hollow_pathfinding.get_route_by_entry(current_map, to_go, [])
             target = self.try_target_node(current_map, target)
             if target is not None:
@@ -158,7 +158,7 @@ class WitheredDomainContext:
                 target.path_go_way = 0
                 return target
 
-        # 随便找个一步可达的格子
+        # See code.
         target = hollow_pathfinding.get_route_in_1_step(current_map, self._visited_nodes,
                                                         target_entry_list=self.data_service.get_no_battle_list())
         target = self.try_target_node(current_map, target)
@@ -166,7 +166,7 @@ class WitheredDomainContext:
             log.info(f"优先级 [随机一步]")
             return target
 
-        # 没有匹配到特殊点的时候 按副本类型走特定方向
+        # See code.
         direction = 'w'
         if self.level_info.level >= 2 and self.level_info.phase == 1:
             direction = 'w'
@@ -181,14 +181,14 @@ class WitheredDomainContext:
             log.info(f"优先级 [方向]")
             return target
 
-        # 兜底 走一步能到的
+        # See code.
         target = hollow_pathfinding.get_route_in_1_step(current_map, self._visited_nodes)
         target = self.try_target_node(current_map, target)
         if target is not None:
             log.info(f"优先级 [兜底]")
             return target
 
-        # 最终兜底 在[当前]节点四周随便移动一格
+        # []
         if current_map.current_idx is not None:
             current_node = current_map.nodes[current_map.current_idx]
             if hollow_map_utils.is_same_node(self._last_current_node, current_node):
@@ -197,7 +197,7 @@ class WitheredDomainContext:
                 direction = arr[random.randint(0, len(arr) - 1)]
             self._last_current_node = current_node
 
-            # 伪造一个节点前往
+            # See code.
             if direction == 'w':
                 to_go = current_node.pos.center - Point(0, current_node.pos.height)
             elif direction == 's':
@@ -228,20 +228,20 @@ class WitheredDomainContext:
         """
         if target is None:
             return None
-        # 两次想要前往同一个节点
+        # See code.
         if (self.last_target_node is not None
                 and hollow_map_utils.is_same_node(self.last_target_node, target)):
-            # 第一步需要点击的节点都一样 可能是被卡着过不去了
+            # See code.
             last_node_to_move = self.last_target_node.next_node_to_move
             curr_node_to_move = target.next_node_to_move
             if hollow_map_utils.is_same_node(last_node_to_move, curr_node_to_move):
-                # 可能识别错了 导致点击的第一个位置不对 这里改为强行点击相邻节点
+                # See code.
                 target.path_go_way = 0
                 if (
-                        target.entry.entry_name in ['零号银行', '业绩考察点']  # 目标前往的点
-                        and curr_node_to_move.entry.entry_name in ['门扉禁闭-财富', '门扉禁闭-善战', '门扉禁闭-侵蚀']  # 下一步前往的格子是门 门的类型有可能识别错
+                        target.entry.entry_name in ['零号银行', '业绩考察点']  # See code.
+                        and curr_node_to_move.entry.entry_name in ['门扉禁闭-财富', '门扉禁闭-善战', '门扉禁闭-侵蚀']  # See code.
                 ):
-                    # 代表上一次点了之后 这次依然要点同样的位置 也就是无法通行 标记为已经去过了
+                    # See code.
                     self.update_context_after_move(current_map, target, update_current=False)
                     return None
 
@@ -266,17 +266,17 @@ class WitheredDomainContext:
         if visited is not None:
             visited.visited_times += 1
         else:
-            # 由于node是从某个map中来的 移动之后 会被更新为[当前]
-            # 因此需要额外创建一个节点用于记录
+            # nodemap  []
+            # See code.
             visited = HollowZeroMapNode(node.pos, node.entry)
             visited.visited_times = 1
             self._visited_nodes.append(visited)
 
-        # 部分格子后摇时间长 第一次点击时候未必能进行移动 因此这个更新可能不准确
+        # See code.
         if update_current:
             self.update_map_current_node(current_map, node)
 
-        # node的类型已经被改了 只能用visited来判断
+        # node visited
         if visited.entry.is_tp:
             self._visited_nodes.clear()
 
@@ -293,12 +293,12 @@ class WitheredDomainContext:
         :return:
         """
         next_current_node: HollowZeroMapNode = node
-        if node.entry.entry_name == '门扉禁闭-善战':  # 这个节点不能直接前往 会停在前一个节点
+        if node.entry.entry_name == '门扉禁闭-善战':  # See code.
             next_current_node = node.path_last_node
-        elif node.entry.entry_name in ['轨道-上', '轨道-下', '轨道-左', '轨道-右']:  # 轨道的移动 会到下一个节点
-            idx = hollow_map_utils.get_node_index(current_map, node)  # 找到节点下标
+        elif node.entry.entry_name in ['轨道-上', '轨道-下', '轨道-左', '轨道-右']:  # See code.
+            idx = hollow_map_utils.get_node_index(current_map, node)  # See code.
             if idx is not None and idx in current_map.edges and len(current_map.edges[idx]) > 0:
-                # 按节点下标 找到边对应的下一个节点
+                # See code.
                 next_current_node = current_map.nodes[current_map.edges[idx][0]]
 
         next_current_node_idx: int = -1
@@ -310,15 +310,15 @@ class WitheredDomainContext:
         if next_current_node_idx == -1:
             return
 
-        # 将之前的[当前]节点改为空白
+        # []
         if current_map.current_idx is not None:
-            # 只有识别到[当前]节点的时候才需要更改
+            # []
             current_node = current_map.nodes[current_map.current_idx]
             current_node.entry = self.data_service.name_2_entry['空白已通行']
-            # 设置一个较低的置信度 就算移动失败 也可以使用下一次的识别结果来更新
+            # See code.
             current_node.confidence = 0.6
 
-        # 将移动到的节点改为[当前]节点
+        # []
         next_current_node.entry = self.data_service.name_2_entry['当前']
         next_current_node.confidence = 0.6
         current_map.current_idx = next_current_node_idx
@@ -352,7 +352,7 @@ class WitheredDomainContext:
         idx = pos - 1
         if idx < 0 or idx >= len(self.agent_list):
             return
-        if self.agent_list[idx] is None:  # 接替的位置为空 直接赋值
+        if self.agent_list[idx] is None:  # See code.
             self.agent_list[idx] = new_agent
         else:
             none_idx: int = -1
@@ -361,9 +361,9 @@ class WitheredDomainContext:
                     none_idx = i
                     break
 
-            if none_idx == -1:  # 原来就是满人 直接替换赋值
+            if none_idx == -1:  # See code.
                 self.agent_list[idx] = new_agent
-            else:  # 原来不是满人 新加入的按位置赋值 原位置的角色移动到空位
+            else:  # See code.
                 self.agent_list[none_idx] = self.agent_list[idx]
                 self.agent_list[idx] = new_agent
 
@@ -421,7 +421,7 @@ class WitheredDomainContext:
             return []
 
     def check_info_before_move(self, screen: MatLike, current_map: HollowZeroMap):
-        self.check_agent_list(screen, skip_if_checked=True)  # 平时可以不识别
+        self.check_agent_list(screen, skip_if_checked=True)  # See code.
         self._check_mission_level(screen, current_map)
 
     def _check_mission_level(self, screen: MatLike, current_map: HollowZeroMap) -> None:
@@ -432,29 +432,29 @@ class WitheredDomainContext:
         :return:
         """
         level_info = self.level_info
-        if level_info.level == -1:  # 没有楼层信息 先识别
+        if level_info.level == -1:  # See code.
             area = self.ctx.screen_loader.get_area('零号空洞-事件', '当前层数')
             part = cv2_utils.crop_image_only(screen, area.rect)
             ocr_result = self.ctx.ocr.run_ocr_single_line(part)
             digit = str_utils.get_positive_digits(ocr_result, err=-1)
             level_info.level = digit
 
-        if level_info.phase == -1:  # 没有阶段信息
-            if level_info.level in [2, 3]:  # 2 3层 可以先尝试识别
+        if level_info.phase == -1:  # See code.
+            if level_info.level in [2, 3]:  # 2 3
                 if current_map.contains_entry('传送点'):
                     level_info.phase = 1
                 else:
                     level_info.phase = 2
-            else:  # 1层固定只有1阶段
+            else:  # 11
                 level_info.phase = 1
 
-        # 旧都列车
+        # See code.
         if level_info.mission_type_name is None:
             if level_info.level in [2, 3] and level_info.phase == 1:
                 if current_map.contains_entry('假面研究者'):
                     level_info.mission_type_name = '旧都列车'
 
-        # 施工废墟
+        # See code.
         if level_info.mission_type_name is None:
             if current_map.contains_entry('投机客') or current_map.contains_entry('门扉禁闭-财富'):
                 level_info.mission_type_name = '施工废墟'
@@ -469,7 +469,7 @@ class WitheredDomainContext:
         check: bool = False
         if self.agent_list is not None:
             check = self._check_agent_list_in_parallel(screen, self.agent_list)
-        if not check:  # 靠原来的识别不到 尝试全部识别
+        if not check:  # See code.
             self._check_agent_list_in_parallel(screen, None)
 
         return self.agent_list
@@ -503,7 +503,7 @@ class WitheredDomainContext:
                 log.error('识别角色头像失败', exc_info=True)
                 result_agent_list.append(None)
 
-        if any_not_none:  # 由于有空格存在 任意一个识别到就算ok
+        if any_not_none:  # ok
             self.agent_list = result_agent_list
             return True
         else:

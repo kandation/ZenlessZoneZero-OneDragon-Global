@@ -2,28 +2,30 @@ from enum import Enum
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
+from one_dragon.i18n import Lng
 
 
 class UILanguageEnum(Enum):
 
-    AUTO = ConfigItem('跟随系统', 'auto')
-    ZH = ConfigItem('简体中文', 'zh')
+    AUTO = ConfigItem(Lng.UI_K_71BBC726AC, 'auto')
+    ZH = ConfigItem(Lng.UI_K_D688A3A4D0, 'zh')
     EN = ConfigItem('English', 'en')
+    TH = ConfigItem('Thai', 'th')
 
 class ThemeEnum(Enum):
 
-    AUTO = ConfigItem('跟随系统', 'Auto')
-    LIGHT = ConfigItem('浅色', 'Light')
-    DARK = ConfigItem('深色', 'Dark')
+    AUTO = ConfigItem(Lng.UI_K_71BBC726AC, 'Auto')
+    LIGHT = ConfigItem(Lng.UI_K_48D0A09BDD, 'Light')
+    DARK = ConfigItem(Lng.UI_K_41E8E8B993, 'Dark')
 
 
 
 class BackgroundTypeEnum(Enum):
 
-    VERSION_POSTER = ConfigItem('版本海报', 'version_poster')
-    STATIC = ConfigItem('静态背景', 'static_background')
-    DYNAMIC = ConfigItem('动态背景', 'dynamic_background')
-    NONE = ConfigItem('无', 'none')
+    VERSION_POSTER = ConfigItem(Lng.UI_VERSION_POSTER, 'version_poster')
+    STATIC = ConfigItem(Lng.UI_STATIC_BACKGROUND, 'static_background')
+    DYNAMIC = ConfigItem(Lng.UI_DYNAMIC_BACKGROUND, 'dynamic_background')
+    NONE = ConfigItem(Lng.UI_K_D81BB206A8, 'none')
 
 
 class CustomConfig(YamlConfig):
@@ -152,7 +154,7 @@ class CustomConfig(YamlConfig):
                 if all(0 <= c <= 255 for c in (r, g, b)):
                     return r, g, b
 
-        # 默认值
+        # See code.
         return 0, 120, 215
 
     @theme_color.setter

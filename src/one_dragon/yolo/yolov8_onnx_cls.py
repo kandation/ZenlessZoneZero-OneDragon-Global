@@ -43,16 +43,16 @@ class ClassificationResult:
                  raw_image: MatLike,
                  class_idx: int,
                  run_time: Optional[float] = None,):
-        self.run_time: float = time.time() if run_time is None else run_time  # 识别时间
-        self.raw_image: MatLike = raw_image  # 识别的原始图片
-        self.class_idx: int = class_idx  # 分类的下标 -1代表无法识别（不满足阈值）
+        self.run_time: float = time.time() if run_time is None else run_time  # See code.
+        self.raw_image: MatLike = raw_image  # See code.
+        self.class_idx: int = class_idx  # -1（）
 
 
 class Yolov8Classifier(OnnxModelLoader):
 
     def __init__(self,
                  model_name: str,
-                 model_parent_dir_path: str,  # 默认使用本文件的目录
+                 model_parent_dir_path: str,  # See code.
                  model_download_url: str,
                  gh_proxy: bool = True,
                  gh_proxy_url: Optional[str] = None,
@@ -79,8 +79,8 @@ class Yolov8Classifier(OnnxModelLoader):
             backup_model_name=backup_model_name
         )
 
-        self.keep_result_seconds: float = keep_result_seconds  # 保留识别结果的秒数
-        self.run_result_history: List[ClassificationResult] = []  # 历史识别结果
+        self.keep_result_seconds: float = keep_result_seconds  # See code.
+        self.run_result_history: List[ClassificationResult] = []  # See code.
 
     def run(self, image: MatLike, conf: float = 0.9, run_time: Optional[float] = None) -> ClassificationResult:
         """
@@ -102,7 +102,7 @@ class Yolov8Classifier(OnnxModelLoader):
         result = self.process_output(outputs, context)
         t4 = time.time()
 
-        # log.info(f'识别完毕 预处理耗时 {t2 - t1:.3f}s, 推理耗时 {t3 - t2:.3f}s, 后处理耗时 {t4 - t3:.3f}s')
+        # log.info(f'  {t2 - t1:.3f}s,  {t3 - t2:.3f}s,  {t4 - t3:.3f}s')
 
         self.record_result(context, result)
         return result

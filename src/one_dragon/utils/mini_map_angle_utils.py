@@ -34,21 +34,21 @@ def generate_polar_remap_maps(
     Returns:
         mx, my: 用于 cv2.remap 的x, y坐标映射表。
     """
-    # 创建目标矩形图像的坐标网格。
-    # i (行) 对应半径, j (列) 对应角度。
+    # 。
+    # i () , j () 。
     i, j = np.meshgrid(np.arange(d), np.arange(angle_resolution), indexing='ij')
 
-    # 将网格坐标 (i, j) 转换为极坐标 (radius, angle)。
-    # 半径从 0 增长到 d/2。
+    # (i, j)  (radius, angle)。
+    # 0  d/2。
     radius = i / 2
-    # 当 j 从 0 变化到 angle_resolution 时，angles 从 0 变化到 2*pi (360度)
+    # j  0  angle_resolution ，angles  0  2*pi (360)
     angles = 2 * np.pi * j / angle_resolution
 
-    # --- 核心转换 ---
-    # 根据极坐标 (radius, angle) 计算出其在原始图像中的笛卡尔坐标 (mx, my)。
-    # 这是标准的极坐标到笛卡尔坐标的转换公式。
+    # ---  ---
+    # (radius, angle)  (mx, my)。
+    # 。
     # mx = centerX + r * cos(theta)
-    # my = centerY - r * sin(theta)  (注意：减号是为了让y轴向上为正，实现逆时针)
+    # my = centerY - r * sin(theta)  (：y，)
     center = d / 2
     mx = (center + radius * np.cos(angles)).astype(np.float32)
     my = (center - radius * np.sin(angles)).astype(np.float32)
@@ -82,19 +82,19 @@ def create_angular_histogram_from_peaks(
     Returns:
         np.ndarray: 一个一维数组，其索引代表角度，值代表该角度上检测到的峰值数量。
     """
-    # 1. 找到所有峰值在一维数组中的索引
-    #    `signal.find_peaks` 返回一个元组，第一个元素是峰值的索引数组
+    # 1.
+    # `signal.find_peaks` ，
     peak_indices = signal.find_peaks(
         gradient_signal,
-        height=35,  # 峰值最小高度，过滤弱梯度
-        wlen=angular_resolution,  # 峰值检测窗口长度
+        height=35,  # ，
+        wlen=angular_resolution,  # See code.
     )[0]
 
-    # 2. 将一维索引转换为对应的角度位置
+    # 2.
     angular_positions = peak_indices % angular_resolution
 
-    # 3. 使用bincount将角度列表转换为“角度-数量”直方图
-    #    minlength确保即使某些角度没有峰值，输出数组的长度也正确
+    # 3. bincount“-”
+    # minlength，
     histogram = np.bincount(angular_positions, minlength=angular_resolution)
 
     return histogram
@@ -111,10 +111,10 @@ def peak_confidence(arr: np.ndarray) -> float:
     Returns:
         float: 置信度值，范围0-1，越接近1表示检测越可靠
     """
-    length = len(arr)  # 原始数组长度
+    length = len(arr)  # See code.
 
-    # 将数组重复3次连接，这样可以处理周期性数据（角度是周期性的）
-    # 这样做可以避免在数组边界处丢失峰值
+    # 3，（）
+    # See code.
     extended_arr = np.concatenate((arr, arr, arr))
     peak_indices, properties = signal.find_peaks(
         extended_arr,
@@ -122,28 +122,28 @@ def peak_confidence(arr: np.ndarray) -> float:
         prominence=5,
     )
 
-    # 创建一个布尔掩码，筛选出位于原始数组范围内的峰值
-    # [ 左侧的副本 | 我们关心的原始数据 | 右侧的副本 ]
+    # ，
+    # [  |  |  ]
     mask = (peak_indices >= length) & (peak_indices < 2 * length)
     valid_heights = properties['peak_heights'][mask]
 
-    # 如果找到的峰值少于2个，则无法进行有意义的比较
+    # 2，
     if valid_heights.size < 2:
-        # 如果有1个峰值，它是绝对主导的，置信度为1
-        # 如果有0个峰值，置信度为0 (修正了原版逻辑)
+        # 1，，1
+        # 0，0 ()
         return 1.0 if valid_heights.size == 1 else 0.0
 
-    # 对峰值高度进行降序排序 np.partition 筛选前k个元素就位
+    # np.partition k
     partitioned = np.partition(valid_heights, -2)
     highest: float = float(partitioned[-1])
     second: float = float(partitioned[-2])
 
-    # 避免除以零的错误
+    # See code.
     if highest == 0:
         return 0.0
 
-    # 计算置信度：(最高峰 - 第二高峰) / 最高峰
-    # 值越大表示最高峰越突出，检测结果越可靠
+    # ：( - ) /
+    # ，
     confidence = (highest - second) / highest
     return confidence
 
@@ -159,16 +159,16 @@ def convolve(arr: np.ndarray, kernel: int = 3) -> np.ndarray:
     Returns:
         np.ndarray: 卷积后的平滑数组。
     """
-    # 1. 生成三角核 (Triangular Kernel)
-    #    核的范围从 -kernel+1 到 kernel-1，总长度为 2*kernel - 1
+    # 1.  (Triangular Kernel)
+    # -kernel+1  kernel-1， 2*kernel - 1
     kernel_range = np.arange(-kernel + 1, kernel)
 
-    #    根据公式 (kernel - abs(i)) / kernel 计算权重。
+    # (kernel - abs(i)) / kernel 。
     triangle_kernel = (kernel - np.abs(kernel_range)) / float(kernel)
 
-    # 2. 使用 SciPy 的 convolve 函数进行高效卷积
-    #    mode='same' 确保输出与输入大小相同。
-    #    method='fft' 利用快速傅里叶变换，对周期性数据处理得又快又好。
+    # 2.  SciPy  convolve
+    # mode='same' 。
+    # method='fft' ，。
     return signal.convolve(arr, triangle_kernel, mode='same', method='fft')
 
 
@@ -224,91 +224,91 @@ def calculate(
                 - 'view_angle': 检测到的角度
                 - 'max_index': 最大响应位置索引
     """
-    d = view_mask.shape[0]  # 获取图像尺寸 即小地图的直径
+    d = view_mask.shape[0]  # See code.
 
-    # 第二步：坐标变换，将圆形区域展开为矩形
-    # 获取极坐标到直角坐标的映射矩阵
+    # ：，
+    # See code.
     m1, m2 = generate_polar_remap_maps(d, angle_resolution=angle_resolution)
 
-    # 使用remap将圆形图像按角度展开为矩形
-    # 展开后：行代表半径，列代表角度 remap.shape=(d, angle_resolution)
+    # remap
+    # ：， remap.shape=(d, angle_resolution)
     remap = cv2.remap(view_mask, m1, m2, cv2.INTER_LINEAR)
-    # 只取中间部分，避免中心点和边缘的干扰
+    # ，
     remap = remap[int(d * radius_range[0]):int(d * radius_range[1])].astype(np.float32)
-    # 根据scale参数放大图像，提高角度检测精度
+    # scale，
     remap = cv2.resize(remap, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR)
 
-    # 第三步：梯度检测，找到视野扇形的边界
-    # 使用Scharr算子计算x方向（角度方向）的梯度 扇形边界处会有强烈的梯度变化
+    # ：，
+    # Scharrx（）
     gradient = cv2.Scharr(remap, cv2.CV_32F, 1, 0)
 
-    # 第四步：峰值检测，找到扇形的左右边界
-    # 检测正梯度峰值（左边界）和负梯度峰值（右边界） 按角度统计峰值出现次数
-    # ravel() 将2D梯度图展平为1D数组 第1行第2行第3行那样拼接起来
+    # ：，
+    # （）（）
+    # ravel() 2D1D 123
     l_hist = create_angular_histogram_from_peaks(
         gradient_signal=gradient.ravel(),
         angular_resolution=angle_resolution * scale
     )
-    # 注意：通过给gradient取反，找到负梯度峰值
+    # ：gradient，
     r_hist = create_angular_histogram_from_peaks(
         gradient_signal=-gradient.ravel(),
         angular_resolution=angle_resolution * scale
     )
 
-    # 分离左右边界：只保留左边界强于右边界的位置作为左边界，反之亦然
-    # 这样可以避免同一位置既是左边界又是右边界的情况
+    # ：，
+    # See code.
     l, r = np.maximum(l_hist - r_hist, 0), np.maximum(r_hist - l_hist, 0)
 
-    # 第五步：卷积匹配，寻找最佳的扇形角度
-    # 1. 创建用于平滑 r 信号的三角核
+    # ：，
+    # 1.  r
     kernel_width = 2 * scale
     triangle_ker_size = 3 * kernel_width
     r_convolved = convolve(r, triangle_ker_size)
 
-    # 3. 在循环中，仅对预先计算好的卷积结果进行高效移位
+    # 3. ，
     conv0 = []
     view_angle_width = int(angle_resolution * view_angle * scale / 360)
     for offset in range(-kernel_width + 1, kernel_width):
-        # 使用 np.roll 对预卷积的数组进行高效的周期性移位
+        # np.roll
         blurred_r_template = np.roll(r_convolved, shift=-view_angle_width + offset)
-        # 左边界信号*模糊的右边界信号 如果是左右边界匹配，则乘积结果会很大 方便后续评估
+        # * ，
         conv0.append(l * blurred_r_template)
 
-    # 第六步：结果处理和置信度评估
-    # 确保所有值都大于等于1，避免后续计算出现问题
+    # ：
+    # 1，
     conv0 = np.maximum(conv0, 1)
-    # 取所有偏移结果的最大值，得到最强的响应
+    # ，
     maximum = np.max(conv0, axis=0)
-    # 计算检测置信度
+    # See code.
     rotation_confidence = round(peak_confidence(maximum), 3)
 
     if rotation_confidence > 0:
         result = maximum
     else:
-        # 进行额外的平滑处理以减少噪声
-        average = np.mean(conv0, axis=0)  # 计算平均值
-        minimum = np.min(conv0, axis=0)   # 计算最小值
+        # See code.
+        average = np.mean(conv0, axis=0)  # See code.
+        minimum = np.min(conv0, axis=0)   # See code.
 
-        # 组合最大值、平均值和最小值，然后进行卷积平滑
-        # 这种组合可以增强真实信号，抑制噪声
+        # 、，
+        # ，
         result = convolve(maximum * average * minimum, 2 * scale)
         rotation_confidence = round(peak_confidence(maximum), 3)
 
-    # 第七步：将匹配点转换为角度
+    # ：
     if rotation_confidence <= 0:
-        # 放弃当前结果
+        # See code.
         max_index = None
         degree = None
     else:
-        # 找到响应最强的位置（角度索引）
+        # （）
         max_index = int(np.argmax(result))
-        # 将索引转换为标准极坐标角度：[0,360)
-        # 由右边界计算中心的坐标
+        # ：[0,360)
+        # See code.
         degree = (max_index * 360.0 / (angle_resolution * scale)) + (view_angle / 2.0)
-        # 确保角度在[0, 360)范围内
+        # [0, 360)
         degree = normalize_angle(degree)
 
-    # 存储每个步骤的结果
+    # See code.
     if debug_steps:
         steps = {
             'original': view_mask,
@@ -375,77 +375,77 @@ def calculate_sector_angle(
                 - 'left_max_index': 左边界最大响应索引
                 - 'right_max_index': 右边界最大响应索引
     """
-    d = view_mask.shape[0]  # 获取图像尺寸 即小地图的直径
+    d = view_mask.shape[0]  # See code.
 
-    # 第二步：坐标变换，将圆形区域展开为矩形（与calculate方法相同）
-    # 获取极坐标到直角坐标的映射矩阵
+    # ：，（calculate）
+    # See code.
     m1, m2 = generate_polar_remap_maps(d, angle_resolution=angle_resolution)
 
-    # 使用remap将圆形图像按角度展开为矩形
-    # 展开后：行代表半径，列代表角度 remap.shape=(d, angle_resolution)
+    # remap
+    # ：， remap.shape=(d, angle_resolution)
     remap = cv2.remap(view_mask, m1, m2, cv2.INTER_LINEAR)
-    # 只取中间部分，避免中心点和边缘的干扰
+    # ，
     remap = remap[int(d * radius_range[0]):int(d * radius_range[1])].astype(np.float32)
-    # 根据scale参数放大图像，提高角度检测精度
+    # scale，
     remap = cv2.resize(remap, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR)
 
-    # 第三步：梯度检测，找到视野扇形的边界（与calculate方法相同）
-    # 使用Scharr算子计算x方向（角度方向）的梯度 扇形边界处会有强烈的梯度变化
+    # ：，（calculate）
+    # Scharrx（）
     gradient = cv2.Scharr(remap, cv2.CV_32F, 1, 0)
 
-    # 第四步：峰值检测，找到扇形的左右边界（与calculate方法相同）
-    # 检测正梯度峰值（左边界）和负梯度峰值（右边界） 按角度统计峰值出现次数
-    # ravel() 将2D梯度图展平为1D数组 第1行第2行第3行那样拼接起来
+    # ：，（calculate）
+    # （）（）
+    # ravel() 2D1D 123
     l_hist = create_angular_histogram_from_peaks(
         gradient_signal=gradient.ravel(),
         angular_resolution=angle_resolution * scale
     )
-    # 注意：通过给gradient取反，找到负梯度峰值
+    # ：gradient，
     r_hist = create_angular_histogram_from_peaks(
         gradient_signal=-gradient.ravel(),
         angular_resolution=angle_resolution * scale
     )
 
-    # 分离左右边界：只保留左边界强于右边界的位置作为左边界，反之亦然
-    # 这样可以避免同一位置既是左边界又是右边界的情况
+    # ：，
+    # See code.
     l, r = np.maximum(l_hist - r_hist, 0), np.maximum(r_hist - l_hist, 0)
 
-    # 第五步：边界平滑和角度计算
-    # 对左右边界进行平滑处理，提高检测稳定性
+    # ：
+    # ，
     kernel_width = 2 * scale
     triangle_ker_size = 3 * kernel_width
 
     l_smoothed = convolve(l, triangle_ker_size)
     r_smoothed = convolve(r, triangle_ker_size)
 
-    # 第六步：分别计算左右边界角度
-    # 找到左边界的最强响应位置
+    # ：
+    # See code.
     left_max_index = int(np.argmax(l_smoothed))
     left_angle = (left_max_index * 360.0 / (angle_resolution * scale))
 
-    # 找到右边界的最强响应位置
+    # See code.
     right_max_index = int(np.argmax(r_smoothed))
     right_angle = (right_max_index * 360.0 / (angle_resolution * scale))
 
-    # 第七步：计算扇形角度，处理跨越0°/360°的情况
+    # ：，0°/360°
     left_angle = normalize_angle(left_angle)
     right_angle = normalize_angle(right_angle)
 
-    # 计算扇形角度，考虑跨越0°的情况
+    # ，0°
     if abs(left_angle - right_angle) <= 180:
-        # 正常情况，不跨越0°
+        # ，0°
         sector_angle = abs(left_angle - right_angle)
     else:
-        # 跨越0°的情况
+        # 0°
         sector_angle = 360 - abs(left_angle - right_angle)
 
-    # 第八步：计算检测置信度
-    # 使用左右边界的平均置信度
+    # ：
+    # See code.
     left_confidence = peak_confidence(l_smoothed)
     right_confidence = peak_confidence(r_smoothed)
     overall_confidence = round((left_confidence + right_confidence) / 2, 3)
 
-    # 存储每个步骤的结果
+    # See code.
     if debug_steps:
         steps = {
             'original': view_mask,

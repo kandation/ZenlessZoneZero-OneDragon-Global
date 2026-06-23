@@ -19,6 +19,7 @@ from zzz_od.application.suibian_temple.suibian_temple_config import (
 )
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class GoodsPos:
@@ -51,7 +52,7 @@ class SuibianTemplePawnshop(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=f'{gt("随便观", "game")} {gt("德丰大押", "game")}'
+            op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_6FDE4A2D24, "game")}'
         )
 
         self.config: SuibianTempleConfig = self.ctx.run_context.get_config(
@@ -60,10 +61,10 @@ class SuibianTemplePawnshop(ZOperation):
             group_id=application_const.DEFAULT_GROUP_ID,
         )
 
-        self.chosen_goods_list: list[str] = []  # 已经选择过的商品
-        self.chosen_unlimited_goods_list: list[str] = []  # 已经选择过的不限购商品
+        self.chosen_goods_list: list[str] = []  # See code.
+        self.chosen_unlimited_goods_list: list[str] = []  # See code.
 
-    @operation_node(name='前往德丰大押', is_start_node=True)
+    @operation_node(Lng.OP_K_FEC3C0AB5B, is_start_node=True)
     def goto_pawnshop(self) -> OperationRoundResult:
         current_screen_name = self.check_and_update_current_screen(self.last_screenshot, screen_name_list=['随便观-德丰大押'])
         if current_screen_name is not None:
@@ -79,13 +80,13 @@ class SuibianTemplePawnshop(ZOperation):
         if result.is_success:
             return self.round_wait(status=result.status, wait=1)
 
-        return self.round_retry(status='未识别当前画面', wait=1)
+        return self.round_retry(status=Lng.STATUS_K_5D77797D30, wait=1)
 
-    @node_from(from_name='前往德丰大押')
-    @operation_node(name='切换到百通宝-周期')
+    @node_from(from_name=Lng.OP_K_FEC3C0AB5B)
+    @operation_node(Lng.OP_K_C46F50F439)
     def goto_omnicoin(self) -> OperationRoundResult:
         if not self.config.pawnshop_omnicoin_enabled:
-            return self.round_success(status='未开启')
+            return self.round_success(status=Lng.STATUS_K_EA4A363D8F)
 
         return self.round_by_find_and_click_area(
             self.last_screenshot,
@@ -95,9 +96,9 @@ class SuibianTemplePawnshop(ZOperation):
             retry_wait=1,
         )
 
-    @node_from(from_name='切换到百通宝-周期')
-    @node_from(from_name='购买百通宝商品后处理')
-    @operation_node(name='选择百通宝商品', node_max_retry_times=2)
+    @node_from(from_name=Lng.OP_K_C46F50F439)
+    @node_from(from_name=Lng.OP_K_F0D1C51AB0)
+    @operation_node(Lng.OP_K_1D5620EC56, node_max_retry_times=2)
     def choose_omnicoin_goods(self) -> OperationRoundResult:
         goods_pos = self.get_goods_pos_list(self.last_screenshot, PawnshopOmnicoinGoods)
 
@@ -113,24 +114,24 @@ class SuibianTemplePawnshop(ZOperation):
                 self.ctx.controller.click(goods.pos.center)
                 return self.round_success(status=goods.name, wait=1)
 
-        return self.round_retry(status='未找到可购买商品', wait=0.3)
+        return self.round_retry(status=Lng.STATUS_K_2322C7B4C7, wait=0.3)
 
-    @node_from(from_name='选择百通宝商品')
-    @operation_node(name='购买百通宝商品')
+    @node_from(from_name=Lng.OP_K_1D5620EC56)
+    @operation_node(Lng.OP_K_723561DE78)
     def buy_omnicoin_goods(self) -> OperationRoundResult:
         return self.buy_goods()
 
-    @node_from(from_name='购买百通宝商品')
-    @operation_node(name='购买百通宝商品后处理')
+    @node_from(from_name=Lng.OP_K_723561DE78)
+    @operation_node(Lng.OP_K_F0D1C51AB0)
     def after_buy_omnicoin_goods(self) -> OperationRoundResult:
         return self.after_buy()
 
-    @node_from(from_name='切换到百通宝-周期', status='未开启')
-    @node_from(from_name='选择百通宝商品', success=False)
-    @operation_node(name='切换到云纹徽-周期')
+    @node_from(from_name=Lng.OP_K_C46F50F439, status=Lng.STATUS_K_EA4A363D8F)
+    @node_from(from_name=Lng.OP_K_1D5620EC56, success=False)
+    @operation_node(Lng.OP_K_B1C5566D0E)
     def goto_crest(self) -> OperationRoundResult:
         if not self.config.pawnshop_crest_enabled:
-            return self.round_success(status='未开启')
+            return self.round_success(status=Lng.STATUS_K_EA4A363D8F)
 
         return self.round_by_find_and_click_area(
             self.last_screenshot,
@@ -140,9 +141,9 @@ class SuibianTemplePawnshop(ZOperation):
             retry_wait=1,
         )
 
-    @node_from(from_name='切换到云纹徽-周期')
-    @node_from(from_name='购买云纹徽商品后处理')
-    @operation_node(name='选择云纹徽商品', node_max_retry_times=2)
+    @node_from(from_name=Lng.OP_K_B1C5566D0E)
+    @node_from(from_name=Lng.OP_K_B9D71D821E)
+    @operation_node(Lng.OP_K_EB3BF178C2, node_max_retry_times=2)
     def choose_crest_goods(self) -> OperationRoundResult:
         goods_pos = self.get_goods_pos_list(self.last_screenshot, PawnshopCrestGoods)
 
@@ -172,15 +173,15 @@ class SuibianTemplePawnshop(ZOperation):
                 self.ctx.controller.click(goods.pos.center)
                 return self.round_success(status=goods.name, wait=1)
 
-        return self.round_retry(status='未找到可购买商品', wait=0.3)
+        return self.round_retry(status=Lng.STATUS_K_2322C7B4C7, wait=0.3)
 
-    @node_from(from_name='选择云纹徽商品')
-    @operation_node(name='购买云纹徽商品')
+    @node_from(from_name=Lng.OP_K_EB3BF178C2)
+    @operation_node(Lng.OP_K_314CBACF96)
     def buy_crest_goods(self) -> OperationRoundResult:
         return self.buy_goods()
 
-    @node_from(from_name='购买云纹徽商品')
-    @operation_node(name='购买云纹徽商品后处理')
+    @node_from(from_name=Lng.OP_K_314CBACF96)
+    @operation_node(Lng.OP_K_B9D71D821E)
     def after_buy_crest_goods(self) -> OperationRoundResult:
         return self.after_buy()
 
@@ -204,7 +205,7 @@ class SuibianTemplePawnshop(ZOperation):
 
         log.info('识别商品列表: %s', [goods.name for goods in goods_list])
 
-        # 过滤已售罄的商品
+        # See code.
         for ocr_result in ocr_result_list:
             idx = str_utils.find_best_match_by_difflib(
                 ocr_result.data, ['已售罄', '不限购', '限购x']
@@ -214,10 +215,10 @@ class SuibianTemplePawnshop(ZOperation):
 
             target_goods: Optional[GoodsPos] = None
             for goods in goods_list:
-                # 已售罄在商品名称下方
+                # See code.
                 if not ocr_result.rect.center.y > goods.pos.center.y:
                     continue
-                # 找距离最近的
+                # See code.
                 if target_goods is None:
                     old_dis = 9999
                 else:
@@ -227,9 +228,9 @@ class SuibianTemplePawnshop(ZOperation):
                 if new_ids < old_dis:
                     target_goods = goods
 
-            if idx == 0:  # 已售罄
+            if idx == 0:  # See code.
                 target_goods.sold_out = True
-            elif idx == 1:  # 不限购
+            elif idx == 1:  # See code.
                 target_goods.unlimited = True
 
         filter_goods_list = [goods for goods in goods_list if not goods.sold_out]
@@ -270,7 +271,7 @@ class SuibianTemplePawnshop(ZOperation):
         if screen_name is not None:
             return self.round_success(status=screen_name)
 
-        # 判断是否有货币不足的情况
+        # See code.
         buy_area = self.ctx.screen_loader.get_area("随便观-德丰大押", "区域-购买货币")
         ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(
             self.last_screenshot,
@@ -296,15 +297,15 @@ class SuibianTemplePawnshop(ZOperation):
 
         self.round_by_click_area('随便观-德丰大押', '按钮-兑换关闭')
 
-        return self.round_retry(status='未识别当前画面', wait=1)
+        return self.round_retry(status=Lng.STATUS_K_5D77797D30, wait=1)
 
-    @node_from(from_name='切换到云纹徽-周期', status='未开启')
-    @node_from(from_name='购买百通宝商品', success=False)
-    @node_from(from_name='购买百通宝商品后处理', success=False)
-    @node_from(from_name='选择云纹徽商品', success=False)
-    @node_from(from_name='购买云纹徽商品', success=False)
-    @node_from(from_name='购买云纹徽商品后处理', success=False)
-    @operation_node(name='返回随便观')
+    @node_from(from_name=Lng.OP_K_B1C5566D0E, status=Lng.STATUS_K_EA4A363D8F)
+    @node_from(from_name=Lng.OP_K_723561DE78, success=False)
+    @node_from(from_name=Lng.OP_K_F0D1C51AB0, success=False)
+    @node_from(from_name=Lng.OP_K_EB3BF178C2, success=False)
+    @node_from(from_name=Lng.OP_K_314CBACF96, success=False)
+    @node_from(from_name=Lng.OP_K_B9D71D821E, success=False)
+    @operation_node(Lng.OP_K_A4C6E4E021)
     def back_to_entry(self) -> OperationRoundResult:
         current_screen_name = self.check_and_update_current_screen(self.last_screenshot, screen_name_list=['随便观-入口'])
         if current_screen_name is not None:

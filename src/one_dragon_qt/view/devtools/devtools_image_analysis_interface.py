@@ -18,6 +18,7 @@ from one_dragon_qt.widgets.color_channel_dialog import ColorChannelDialog
 from one_dragon_qt.widgets.color_tip import ColorTip
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from one_dragon_qt.widgets.zoomable_image_label import ZoomableClickImageLabel
+from one_dragon.i18n import Lng
 
 
 class PipelineNameDialog(MessageBoxBase):
@@ -28,11 +29,11 @@ class PipelineNameDialog(MessageBoxBase):
         self.titleLabel = SubtitleLabel(title, self)
         self.name_edit = LineEdit(self)
 
-        self.yesButton.setText(gt('确定'))
-        self.cancelButton.setText(gt('取消'))
+        self.yesButton.setText(gt(Lng.UI_OK))
+        self.cancelButton.setText(gt(Lng.UI_CANCEL))
 
         self.name_edit.setText(default_text)
-        self.name_edit.setPlaceholderText(gt('请输入流水线名称'))
+        self.name_edit.setPlaceholderText(gt(Lng.UI_K_D73C4487DB))
         self.name_edit.setClearButtonEnabled(True)
 
         self.viewLayout.addWidget(self.titleLabel)
@@ -48,15 +49,15 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         self.ctx: OneDragonContext = ctx
         self.logic = ImageAnalysisLogic(ctx)
         self.param_layout: QVBoxLayout = None
-        self.param_widgets = []  # 用于存储动态创建的参数控件，用于统一删除
-        self.param_widget_map = {}  # 用于通过参数名快速查找控件 {param_name: input_widget}
+        self.param_widgets = []  # ，
+        self.param_widget_map = {}  # {param_name: input_widget}
 
         VerticalScrollInterface.__init__(
             self,
             content_widget=self._init_content_widget(),
             object_name='devtools_image_analysis_interface',
             parent=parent,
-            nav_text_cn='图像分析'
+            nav_text_cn=Lng.UI_K_FF1324D808
         )
 
         self._init_signal_connections()
@@ -83,7 +84,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         self.color_channel_btn.clicked.connect(self._on_color_channel_clicked)
         self.pipeline_list_widget.currentItemChanged.connect(self._on_pipeline_selection_changed)
 
-        # 流水线管理
+        # See code.
         self.pipeline_combo.currentIndexChanged.connect(self._on_pipeline_combo_changed)
         self.save_pipeline_btn.clicked.connect(self._on_save_pipeline)
         self.save_as_pipeline_btn.clicked.connect(self._on_save_as_pipeline)
@@ -94,16 +95,16 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         """
         初始化主内容控件 (容器A)
         """
-        # 主容器A，水平布局
+        # A，
         main_widget = QWidget()
         main_layout = QHBoxLayout(main_widget)
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(12)
 
-        # 左侧控制面板B
+        # B
         control_panel_b = self._init_control_panel()
 
-        # 右侧显示面板C
+        # C
         display_panel_c = self._init_display_panel()
 
         main_layout.addWidget(control_panel_b)
@@ -115,7 +116,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         """
         初始化左侧的控制面板 (容器B)，垂直布局
         """
-        # 容器B，垂直布局
+        # B，
         scroll_area = SingleDirectionScrollArea()
 
         control_widget = QWidget()
@@ -123,16 +124,16 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         control_layout.setContentsMargins(0, 0, 16, 0)
         control_layout.setSpacing(12)
 
-        # B1: 顶部操作按钮
+        # B1:
         op_buttons_widget = self._init_op_buttons()
 
-        # B2: 流水线列表
+        # B2:
         pipeline_widget = self._init_pipeline_list_widget()
 
-        # B3: 参数区域
+        # B3:
         param_widget = self._init_step_param_widget()
 
-        # B4: 文字结果
+        # B4:
         result_widget = self._init_result_widget()
 
         control_layout.addWidget(op_buttons_widget)
@@ -149,13 +150,13 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         """
         初始化右侧的显示面板 (容器C)，垂直布局
         """
-        # 容器C，垂直布局
+        # C，
         display_widget = QWidget()
         display_layout = QVBoxLayout(display_widget)
         display_layout.setContentsMargins(0, 0, 0, 0)
         display_layout.setSpacing(12)
 
-        # C1: 图像显示区域
+        # C1:
         self.image_label = ZoomableClickImageLabel()
 
         display_layout.addWidget(self.image_label, stretch=1)
@@ -170,15 +171,15 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         layout = QHBoxLayout(widget)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addStretch(1)
-        self.open_btn = PushButton(text=gt('打开图片'), icon=FluentIcon.DOCUMENT)
+        self.open_btn = PushButton(text=gt(Lng.UI_K_E2FB29CF31), icon=FluentIcon.DOCUMENT)
         layout.addWidget(self.open_btn)
-        self.screenshot_btn = PushButton(text=gt('截图'), icon=FluentIcon.CAMERA)
+        self.screenshot_btn = PushButton(text=gt(Lng.UI_K_369ABFF3BC), icon=FluentIcon.CAMERA)
         layout.addWidget(self.screenshot_btn)
-        self.toggle_view_btn = PushButton(text=gt('切换视图'))
+        self.toggle_view_btn = PushButton(text=gt(Lng.UI_K_03816381EC))
         layout.addWidget(self.toggle_view_btn)
-        self.run_btn = PushButton(text=gt('执行'), icon=FluentIcon.PLAY_SOLID)
+        self.run_btn = PushButton(text=gt(Lng.UI_K_1A6AA24E76), icon=FluentIcon.PLAY_SOLID)
         layout.addWidget(self.run_btn)
-        self.color_channel_btn = PushButton(text=gt('色彩通道'), icon=FluentIcon.INFO)
+        self.color_channel_btn = PushButton(text=gt(Lng.UI_K_16DA16D3BF), icon=FluentIcon.INFO)
         layout.addWidget(self.color_channel_btn)
         layout.addStretch(1)
         return widget
@@ -192,15 +193,15 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         layout.setContentsMargins(12, 8, 12, 8)
         layout.setSpacing(8)
 
-        # 流水线管理面板
+        # See code.
         pipeline_manage_widget = self._init_pipeline_manage_widget()
         layout.addWidget(pipeline_manage_widget)
 
-        # 流水线步骤列表
+        # See code.
         self.pipeline_list_widget = ListWidget()
         layout.addWidget(self.pipeline_list_widget)
 
-        # 步骤管理按钮
+        # See code.
         step_manage_widget = self._init_step_manage_widget()
         layout.addWidget(step_manage_widget)
 
@@ -216,19 +217,19 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         layout.setSpacing(8)
 
         self.pipeline_combo = ComboBox()
-        self.pipeline_combo.setPlaceholderText(gt('选择或新建流水线'))
+        self.pipeline_combo.setPlaceholderText(gt(Lng.UI_K_6FC2694911))
         layout.addWidget(self.pipeline_combo, 1)
 
-        self.save_pipeline_btn = PushButton(gt('保存'))
+        self.save_pipeline_btn = PushButton(gt(Lng.UI_SAVE))
         layout.addWidget(self.save_pipeline_btn)
 
-        self.save_as_pipeline_btn = PushButton(gt('另存为'))
+        self.save_as_pipeline_btn = PushButton(gt(Lng.UI_K_4D554A901C))
         layout.addWidget(self.save_as_pipeline_btn)
 
-        self.rename_pipeline_btn = PushButton(gt('重命名'))
+        self.rename_pipeline_btn = PushButton(gt(Lng.UI_K_C8CE4B36CB))
         layout.addWidget(self.rename_pipeline_btn)
 
-        self.delete_pipeline_btn = PushButton(gt('删除'))
+        self.delete_pipeline_btn = PushButton(gt(Lng.UI_DELETE))
         layout.addWidget(self.delete_pipeline_btn)
 
         return widget
@@ -241,14 +242,14 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         btn_layout = QHBoxLayout(btn_widget)
         btn_layout.setContentsMargins(0, 0, 0, 0)
         self.add_step_combo = ComboBox()
-        self.add_step_combo.setPlaceholderText(gt('添加步骤'))
+        self.add_step_combo.setPlaceholderText(gt(Lng.UI_K_7A3F6A9EFD))
         self.add_step_combo.addItems(self.logic.get_available_step_names())
         self.add_step_combo.setCurrentIndex(-1)
         btn_layout.addStretch(1)
         btn_layout.addWidget(self.add_step_combo)
-        self.del_btn = PushButton(gt('删除步骤'))
+        self.del_btn = PushButton(gt(Lng.UI_K_407FD4F2FB))
         btn_layout.addWidget(self.del_btn)
-        self.copy_btn = PushButton(gt('复制方法'))
+        self.copy_btn = PushButton(gt(Lng.UI_K_9813426F60))
         btn_layout.addWidget(self.copy_btn)
         btn_layout.addSpacing(20)
         self.up_btn = ToolButton(FluentIcon.UP)
@@ -267,7 +268,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         self.param_layout.setContentsMargins(12, 8, 12, 8)
         self.param_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
-        self.param_title_label = SubtitleLabel(gt('参数设置'))
+        self.param_title_label = SubtitleLabel(gt(Lng.UI_K_9E4AB3933A))
         self.param_layout.addWidget(self.param_title_label)
 
         return widget
@@ -291,11 +292,11 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
 
         current_row = self.pipeline_list_widget.currentRow()
         if current_row < 0 or current_row >= len(self.logic.pipeline.steps):
-            self.param_title_label.setText(gt('参数设置'))
+            self.param_title_label.setText(gt(Lng.UI_K_9E4AB3933A))
             return
 
         step = self.logic.pipeline.steps[current_row]
-        self.param_title_label.setText(f"{step.name} - {gt('参数设置')}")
+        self.param_title_label.setText(f"{step.name} - {gt(Lng.UI_K_9E4AB3933A)}")
 
         description = step.get_description()
         if description:
@@ -308,7 +309,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         for param_name, definition in param_defs.items():
             self._create_param_widget(step, param_name, definition)
 
-        # 首次加载时，触发一次所有根参数的更新，确保子控件被正确初始化
+        # ，，
         for param_name, definition in param_defs.items():
             if 'parent' not in definition:
                 self._refresh_dependent_widgets(step, param_name)
@@ -355,7 +356,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         input_widget = None
 
         if param_type == 'tuple_int':
-            # 元组参数比较特殊，因为它创建了多个行，所以单独处理
+            # ，，
             component_labels = ['R', 'G', 'B'] if 'rgb' in param_name else ['H', 'S', 'V']
             current_value = step.params.get(param_name, definition.get('default', (0, 0, 0)))
 
@@ -377,7 +378,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
                 _set_tooltip(tuple_row)
                 self.param_layout.addWidget(tuple_row)
                 self.param_widgets.append(tuple_row)
-            return  # 直接返回，不走下面的通用逻辑
+            return  # ，
 
         elif param_type == 'int':
             spin_box = SpinBox()
@@ -411,7 +412,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
             combo_box = ComboBox()
             template_infos = self.logic.get_template_info_list()
             if not template_infos:
-                combo_box.setPlaceholderText(gt('无可用模板'))
+                combo_box.setPlaceholderText(gt(Lng.UI_K_9FD41BFF57))
                 combo_box.setEnabled(False)
             else:
                 template_names = [f"{t.sub_dir}/{t.template_id}" for t in template_infos]
@@ -428,7 +429,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
             input_widget = combo_box
         elif param_type == 'enum_area_name':
             combo_box = ComboBox()
-            # 初始为空，由 _refresh_dependent_widgets 填充
+            # ， _refresh_dependent_widgets
             combo_box.setCurrentText(step.params.get(param_name, definition.get('default', '')))
             combo_box.currentTextChanged.connect(partial(self._on_param_value_changed, step, param_name))
             input_widget = combo_box
@@ -444,11 +445,11 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         """
         当一个参数值发生变化时，更新模型并触发依赖刷新
         """
-        # 对于 CheckBox，信号传递的是 Qt.CheckState 枚举，需要转换为 bool
+        # CheckBox， Qt.CheckState ， bool
         if isinstance(value, Qt.CheckState):
             value = (value == Qt.CheckState.Checked)
 
-        # 如果值没有实际变化，则不进行任何操作，防止不必要的刷新和信号循环
+        # ，，
         if step.params.get(param_name) == value:
             return
 
@@ -476,7 +477,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
                     new_options = self.logic.get_area_names_by_screen(parent_value) if parent_value else []
 
                 child_input_widget.blockSignals(True)
-                # 优先从数据模型中恢复值，而不是从UI状态中恢复
+                # ，UI
                 current_child_value = step.params.get(child_param_name)
                 child_input_widget.clear()
                 child_input_widget.addItems(new_options)
@@ -484,7 +485,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
                 if current_child_value and current_child_value in new_options:
                     child_input_widget.setCurrentText(current_child_value)
                 else:
-                    # 如果之前保存的值在新选项中不存在，则清空模型和UI
+                    # ，UI
                     if current_child_value is not None:
                         step.params[child_param_name] = ''
                     child_input_widget.setCurrentIndex(-1)
@@ -525,7 +526,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         if not step_name:
             return
 
-        # 添加后重置，方便再次添加
+        # ，
         self.add_step_combo.setCurrentIndex(-1)
 
         self.logic.add_step(step_name)
@@ -543,11 +544,11 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         self.logic.remove_step(current_row)
         self._update_pipeline_list()
 
-        # 更新参数显示，如果列表空了就清空
+        # ，
         if len(self.logic.pipeline.steps) == 0:
             self._update_param_display()
         else:
-            # 选中被删除项的前一项，或第一项
+            # ，
             new_row = max(0, current_row - 1)
             self.pipeline_list_widget.setCurrentRow(new_row)
 
@@ -559,8 +560,8 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         clipboard = QApplication.clipboard()
         clipboard.setText(code)
         InfoBar.success(
-            title=gt('成功'),
-            content=gt('已将方法代码复制到剪贴板'),
+            title=gt(Lng.OP_SUCCESS),
+            content=gt(Lng.UI_K_395C1CA17F),
             duration=3000,
             parent=self,
             position=InfoBarPosition.TOP
@@ -598,8 +599,8 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         """
         if self.logic.context is None:
             InfoBar.error(
-                title=gt('错误'),
-                content=gt('请先打开一张图片'),
+                title=gt(Lng.UI_ERROR),
+                content=gt(Lng.UI_K_CD3D612893),
                 duration=3000,
                 parent=self,
                 position=InfoBarPosition.TOP
@@ -608,8 +609,8 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
 
         if self.logic.active_pipeline_name is None:
             InfoBar.error(
-                title=gt('错误'),
-                content=gt('请先选择一个流水线'),
+                title=gt(Lng.UI_ERROR),
+                content=gt(Lng.UI_K_14FAA47BD1),
                 duration=3000,
                 parent=self,
                 position=InfoBarPosition.TOP
@@ -619,18 +620,18 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         display_image, results = self.logic.execute_pipeline()
         self._display_image(display_image)
 
-        # 格式化显示结果，包括性能数据
+        # ，
         result_lines = []
         if self.logic.context.analysis_results:
             result_lines.extend(self.logic.context.analysis_results)
             result_lines.append("\n" + "="*20 + "\n")
 
         if self.logic.context.step_execution_times:
-            result_lines.append(f"--- {gt('性能分析')} ---")
+            result_lines.append(f"--- {gt(Lng.UI_K_EBAD1DC2AB)} ---")
             for step_name, t in self.logic.context.step_execution_times:
                 result_lines.append(f"[{step_name}] - {t:.2f} ms")
             result_lines.append("-" * 20)
-            result_lines.append(f"{gt('总耗时')}: {self.logic.context.total_execution_time:.2f} ms")
+            result_lines.append(f"{gt(Lng.UI_K_A05128ED43)}: {self.logic.context.total_execution_time:.2f} ms")
 
         self.result_text.setPlainText('\n'.join(result_lines))
         self._update_toggle_button_text()
@@ -654,7 +655,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         响应打开图片按钮
         """
         file_path, _ = QFileDialog.getOpenFileName(
-            self, gt('打开图片文件'), '', 'Image Files (*.png *.jpg *.bmp)'
+            self, gt(Lng.UI_K_819CC023C2), '', 'Image Files (*.png *.jpg *.bmp)'
         )
 
         if not file_path:
@@ -681,12 +682,12 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         :return:
         """
         if isinstance(image_data, str):
-            # 文件路径，使用 logic 的加载方法
+            # ， logic
             if self.logic.load_image_from_path(image_data):
                 self._display_image(self.logic.get_display_image())
                 self._update_toggle_button_text()
         else:
-            # numpy 数组，直接设置到 context
+            # numpy ， context
             if self.logic.load_image_from_array(image_data):
                 self._display_image(self.logic.get_display_image())
                 self._update_toggle_button_text()
@@ -699,19 +700,19 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         if image_np is None:
             return
 
-        # 根据维度判断图像类型并提取基本尺寸信息
+        # See code.
         ndim = image_np.ndim
         if ndim not in (2, 3):
             return
 
         height, width = image_np.shape[0], image_np.shape[1]
 
-        # 创建连续内存的 uint8 视图
+        # uint8
         arr = np.ascontiguousarray(image_np.astype(np.uint8, copy=False))
 
-        if ndim == 2:  # 灰度
+        if ndim == 2:  # See code.
             q_image = QImage(arr.data, width, height, int(arr.strides[0]), QImage.Format.Format_Grayscale8).copy()
-        elif ndim == 3:  # 彩色
+        elif ndim == 3:  # See code.
             channel = image_np.shape[2]
             if channel == 3:
                 q_image = QImage(arr.data, width, height, int(arr.strides[0]), QImage.Format.Format_RGB888).copy()
@@ -734,28 +735,28 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         if color_info is None:
             return
 
-        # 准备颜色信息列表
+        # See code.
         color_infos = []
 
-        # 当前图像信息
+        # See code.
         if color_info.get('display_rgb') and color_info.get('display_hsv'):
             color_infos.append({
                 'pos': color_info.get('pos'),
                 'rgb': color_info.get('display_rgb'),
                 'hsv': color_info.get('display_hsv'),
-                'title': gt('当前图像')
+                'title': gt(Lng.UI_K_F83127025E)
             })
 
-        # 原始图像信息
+        # See code.
         if color_info.get('source_rgb') and color_info.get('source_hsv'):
             color_infos.append({
                 'pos': color_info.get('source_pos'),
                 'rgb': color_info.get('source_rgb'),
                 'hsv': color_info.get('source_hsv'),
-                'title': gt('原始图像')
+                'title': gt(Lng.UI_K_DD4971D3BA)
             })
 
-        # 显示颜色提示框
+        # See code.
         if color_infos:
             ColorTip.show_color_tip(self.image_label, color_infos, self)
 
@@ -766,10 +767,10 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         if self.logic.context is None:
             return
 
-        # 获取HSV分析结果
+        # HSV
         hsv_result = self.logic.get_hsv_analysis_in_rect(left, top, right, bottom)
 
-        # 构建显示内容
+        # See code.
         content = f"({left}, {top}) - ({right}, {bottom})"
 
         if hsv_result:
@@ -779,9 +780,9 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
             content += f"\nHSV中心: {center_hsv}"
             content += f"\nHSV差值: {diff_hsv}"
 
-        # 显示结果
+        # See code.
         InfoBar.success(
-            title=gt('已选择区域'),
+            title=gt(Lng.UI_K_C7A675DFF9),
             content=content,
             duration=5000,
             parent=self,
@@ -794,27 +795,27 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         """
         if self.logic.context is None:
             InfoBar.error(
-                title=gt('错误'),
-                content=gt('请先打开一张图片'),
+                title=gt(Lng.UI_ERROR),
+                content=gt(Lng.UI_K_CD3D612893),
                 duration=3000,
                 parent=self,
                 position=InfoBarPosition.TOP
             )
             return
 
-        # 获取当前显示的图像
+        # See code.
         display_image = self.logic.get_display_image()
         if display_image is None:
             InfoBar.error(
-                title=gt('错误'),
-                content=gt('没有可用的图像进行分析'),
+                title=gt(Lng.UI_ERROR),
+                content=gt(Lng.UI_K_EFDA06D72C),
                 duration=3000,
                 parent=self,
                 position=InfoBarPosition.TOP
             )
             return
 
-        # 显示色彩通道弹窗
+        # See code.
         dialog = ColorChannelDialog(display_image, self.window())
         dialog.exec()
 
@@ -845,7 +846,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         self.save_pipeline_btn.setEnabled(not is_new)
         self.rename_pipeline_btn.setEnabled(not is_new)
         self.delete_pipeline_btn.setEnabled(not is_new)
-        self.save_as_pipeline_btn.setEnabled(True)  # 另存为总是可用
+        self.save_as_pipeline_btn.setEnabled(True)  # See code.
 
     def _on_pipeline_combo_changed(self, index: int):
         """
@@ -860,7 +861,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
             self.logic.pipeline.steps.clear()
         else:
             if not self.logic.load_pipeline(pipeline_name):
-                InfoBar.error(gt('失败'), f"{gt('流水线')} {pipeline_name} {gt('加载失败')}", parent=self)
+                InfoBar.error(gt(Lng.OP_K_ACD5CB847A), f"{gt(Lng.UI_K_27FFCB357E)} {pipeline_name} {gt(Lng.UI_K_866B795EAE)}", parent=self)
                 return
 
         self._update_pipeline_list()
@@ -872,15 +873,15 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         保存当前流水线
         """
         if self.logic.save_pipeline(self.logic.active_pipeline_name):
-            InfoBar.success(gt('成功'), f"{gt('流水线')} {self.logic.active_pipeline_name} {gt('已保存')}", parent=self)
+            InfoBar.success(gt(Lng.OP_SUCCESS), f"{gt(Lng.UI_K_27FFCB357E)} {self.logic.active_pipeline_name} {gt(Lng.UI_K_F8DFEDCD8A)}", parent=self)
         else:
-            InfoBar.error(gt('失败'), gt('流水线保存失败'), parent=self)
+            InfoBar.error(gt(Lng.OP_K_ACD5CB847A), gt(Lng.UI_K_C357DC6EE7), parent=self)
 
     def _on_save_as_pipeline(self):
         """
         另存为流水线
         """
-        dialog = PipelineNameDialog(gt('另存为'), parent=self.window())
+        dialog = PipelineNameDialog(gt(Lng.UI_K_4D554A901C), parent=self.window())
         if dialog.exec():
             text = dialog.name_edit.text()
             if text:
@@ -888,9 +889,9 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
                     self._update_pipeline_combo()
                     self.pipeline_combo.setCurrentText(text)
                     self._update_ui_status()
-                    InfoBar.success(gt('成功'), f"{gt('流水线已另存为')} {text}", parent=self)
+                    InfoBar.success(gt(Lng.OP_SUCCESS), f"{gt(Lng.UI_K_327CE24E63)} {text}", parent=self)
                 else:
-                    InfoBar.error(gt('失败'), gt('另存为失败'), parent=self)
+                    InfoBar.error(gt(Lng.OP_K_ACD5CB847A), gt(Lng.UI_K_7F1A6D4B12), parent=self)
 
     def _on_rename_pipeline(self):
         """
@@ -900,14 +901,14 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         if not old_name:
             return
 
-        dialog = PipelineNameDialog(gt('重命名'), default_text=old_name, parent=self.window())
+        dialog = PipelineNameDialog(gt(Lng.UI_K_C8CE4B36CB), default_text=old_name, parent=self.window())
         if dialog.exec():
             new_name = dialog.name_edit.text()
             if new_name and new_name != old_name:
                 self.logic.rename_pipeline(old_name, new_name)
                 self._update_pipeline_combo()
                 self.pipeline_combo.setCurrentText(new_name)
-                InfoBar.success(gt('成功'), f"{gt('流水线已重命名为')} {new_name}", parent=self)
+                InfoBar.success(gt(Lng.OP_SUCCESS), f"{gt(Lng.UI_K_31D1C5653F)} {new_name}", parent=self)
 
     def _on_delete_pipeline_btn_clicked(self):
         """
@@ -917,7 +918,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         if not name_to_delete:
             return
 
-        dialog = Dialog(gt('确认删除'), f"{gt('您确定要删除流水线')} `{name_to_delete}` ?\n{gt('此操作无法撤销。')}", self.window())
+        dialog = Dialog(gt(Lng.UI_K_631CD22018), f"{gt(Lng.UI_K_AAB3049804)} `{name_to_delete}` ?\n{gt(Lng.UI_K_F89F4C7674)}", self.window())
         if not dialog.exec():
             return
 
@@ -927,4 +928,4 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         self._update_pipeline_list()
         self._update_param_display()
         self._update_ui_status()
-        InfoBar.success(gt('成功'), f"{gt('流水线')} {name_to_delete} {gt('已删除')}", parent=self)
+        InfoBar.success(gt(Lng.OP_SUCCESS), f"{gt(Lng.UI_K_27FFCB357E)} {name_to_delete} {gt(Lng.UI_K_5CC232620C)}", parent=self)

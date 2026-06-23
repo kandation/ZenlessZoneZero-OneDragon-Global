@@ -3,6 +3,7 @@ from qfluentwidgets import RoundMenu, Action, FluentIcon, Dialog
 from one_dragon.utils import app_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.base.config.custom_config import UILanguageEnum
+from one_dragon.i18n import Lng
 
 
 class LanguageMenu(RoundMenu):
@@ -16,7 +17,7 @@ class LanguageMenu(RoundMenu):
 
     def _init_menu(self):
         """初始化菜单"""
-        # 添加语言选项
+        # See code.
         for lang_enum in UILanguageEnum:
             action = Action(
                 FluentIcon.LANGUAGE,
@@ -31,11 +32,11 @@ class LanguageMenu(RoundMenu):
         self.language_changed.emit(language)
         self.hide()
 
-        # 显示语言切换成功确认对话框
-        dialog = Dialog(gt('提示', 'ui', language), gt('语言切换成功，需要重启应用程序以生效', 'ui', language))
+        # See code.
+        dialog = Dialog(gt(Lng.UI_NOTICE), gt(Lng.UI_LANGUAGE_CHANGED_SUCCESSFULLY_PLEASE_RESTART_THE))
         dialog.setTitleBarVisible(False)
-        dialog.yesButton.setText(gt('立即重启', 'ui', language))
-        dialog.cancelButton.setText(gt('稍后重启', 'ui', language))
+        dialog.yesButton.setText(gt(Lng.UI_RESTART_NOW))
+        dialog.cancelButton.setText(gt(Lng.UI_RESTART_LATER))
 
         if dialog.exec():
             app_utils.start_one_dragon(True)

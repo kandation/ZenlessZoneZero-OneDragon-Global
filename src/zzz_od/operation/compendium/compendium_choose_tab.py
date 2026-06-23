@@ -7,6 +7,7 @@ from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class CompendiumChooseTab(ZOperation):
@@ -19,15 +20,15 @@ class CompendiumChooseTab(ZOperation):
         ZOperation.__init__(
             self, ctx,
             op_name='%s %s %s' % (
-                gt('快捷手册', 'game'),
-                gt('选择Tab'),
+                gt(Lng.UI_K_F9AC8D4741, 'game'),
+                gt(Lng.OP_SELECT_TAB),
                 gt(tab_name, 'game')
             )
         )
 
         self.tab_name: str = tab_name
 
-    @operation_node(name='选择TAB', is_start_node=True)
+    @operation_node(Lng.OP_K_C07CD98B08, is_start_node=True)
     def choose_tab(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('快捷手册', 'TAB列表')
 

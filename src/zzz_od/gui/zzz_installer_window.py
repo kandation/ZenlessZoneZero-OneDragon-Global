@@ -16,10 +16,10 @@ class ZInstallerWindow(InstallerWindowBase):
             app_icon='logo.ico'
         )
 
-        # 隐藏左侧导航栏
+        # See code.
         self.navigationInterface.setVisible(False)
 
-        # 调整标题栏位置使其左对齐
+        # See code.
         self._adjust_title_bar_position()
 
     def _adjust_title_bar_position(self):
@@ -33,18 +33,18 @@ class ZInstallerWindow(InstallerWindowBase):
         self._adjust_title_bar_position()
 
     def create_sub_interface(self):
-        # 创建镜像源配置界面
+        # See code.
         self.source_config_interface = SourceConfigInterface(self.ctx, parent=self)
         self.source_config_interface.finished.connect(self._on_source_config_finished)
         self.add_sub_interface(self.source_config_interface)
 
-        # 创建主安装界面
+        # See code.
         extend_install_cards = [GamepadInstallCard(self.ctx)]
         self.main_installer_interface = InstallerInterface(self.ctx, parent=self,
                                                            extra_install_cards=extend_install_cards)
         self.add_sub_interface(self.main_installer_interface)
 
-        # 初始显示镜像源配置界面
+        # See code.
         self.stackedWidget.setCurrentWidget(self.source_config_interface)
 
     def _on_source_config_finished(self, success: bool):

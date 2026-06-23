@@ -12,6 +12,7 @@ from zzz_od.gui.view.one_dragon.predefined_team_interface import PredefinedTeamI
 from zzz_od.gui.view.one_dragon.zzz_one_dragon_run_interface import (
     ZOneDragonRunInterface,
 )
+from one_dragon.i18n import Lng
 
 
 class ZOneDragonInterface(PivotNavigatorInterface):
@@ -23,7 +24,7 @@ class ZOneDragonInterface(PivotNavigatorInterface):
             nav_icon=FluentIcon.BUS,
             object_name='one_dragon_interface',
             parent=parent,
-            nav_text_cn='一条龙',
+            nav_text_cn=Lng.UI_ONEDRAGON,
         )
 
         self._app_run_cards: list[AppRunCard] = []

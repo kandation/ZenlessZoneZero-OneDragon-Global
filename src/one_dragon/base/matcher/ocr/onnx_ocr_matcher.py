@@ -74,28 +74,28 @@ class OnnxOcrParam:
         self.ocr_model_name: str = ocr_model_name
         self.models_dir: str = get_ocr_model_dir(ocr_model_name)
         # ===================================================================
-        # I. 设备与性能 (Device & Performance)
+        # I.  (Device & Performance)
         # ===================================================================
-        self.use_gpu = use_gpu  # 是否使用GPU进行计算
+        self.use_gpu = use_gpu  # GPU
 
         # ===================================================================
-        # II. 模型路径 (Model Paths)
+        # II.  (Model Paths)
         # ===================================================================
-        self.det_model_dir = os.path.join(self.models_dir, det_model_name)  # 文字检测模型文件路径
-        self.rec_model_dir = os.path.join(self.models_dir, rec_model_name)  # 文字识别模型文件路径
-        self.cls_model_dir = os.path.join(self.models_dir, cls_model_name)  # 方向分类模型文件路径
-        self.rec_char_dict_path = os.path.join(self.models_dir, dict_name)  # 字符字典文件路径
-        self.vis_font_path = os.path.join(self.models_dir, font_name)  # 可视化字体文件路径
+        self.det_model_dir = os.path.join(self.models_dir, det_model_name)  # See code.
+        self.rec_model_dir = os.path.join(self.models_dir, rec_model_name)  # See code.
+        self.cls_model_dir = os.path.join(self.models_dir, cls_model_name)  # See code.
+        self.rec_char_dict_path = os.path.join(self.models_dir, dict_name)  # See code.
+        self.vis_font_path = os.path.join(self.models_dir, font_name)  # See code.
 
         # ===================================================================
-        # III. 核心功能开关 (Core Feature Switches)
+        # III.  (Core Feature Switches)
         # ===================================================================
-        self.use_angle_cls = use_angle_cls  # 是否加载并使用方向分类模型
+        self.use_angle_cls = use_angle_cls  # See code.
 
         # ===================================================================
-        # IV. 文字检测超参数 (Detection Hyperparameters)
+        # IV.  (Detection Hyperparameters)
         # ===================================================================
-        self.det_limit_side_len = det_limit_side_len  # 输入图像的长边限制
+        self.det_limit_side_len = det_limit_side_len  # See code.
 
     def to_dict(self):
         """将OCR配置转换为字典格式"""
@@ -187,7 +187,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
                 log.info('加载OCR模型完毕')
                 return True
 
-            # 先检查模型文件和下载模型
+            # See code.
             done: bool = self.download(
                 download_by_github=download_by_github,
                 download_by_gitee=download_by_gitee,
@@ -201,7 +201,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
                 log.error('下载OCR模型失败')
                 return False
 
-            # 加载模型
+            # See code.
             from onnxocr.onnx_paddleocr import ONNXPaddleOcr
 
             try:
@@ -325,9 +325,9 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             rec=True,
             cls=self._ocr_param.use_angle_cls
         )
-        img_result = scan_result[0]  # 取第一张图片
+        img_result = scan_result[0]  # See code.
         if len(img_result) > 1:
-            log.debug("禁检测的OCR模型返回多个识别结果")  # 目前没有出现这种情况
+            log.debug("禁检测的OCR模型返回多个识别结果")  # See code.
 
         if img_result[0][1] < threshold:
             log.debug("OCR模型返回的识别结果置信度低于阈值")
@@ -405,7 +405,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
                 log.debug('OCR结果 [] 耗时 %.2f', time.time() - start_time)
             return ocr_result_list
 
-        scan_result = scan_result_list[0]  # 只取第一张图片
+        scan_result = scan_result_list[0]  # See code.
         for anchor in scan_result:
             anchor_position = anchor[0]
             anchor_text = anchor[1][0]

@@ -30,15 +30,14 @@ from one_dragon.base.screen.screen_utils import FindAreaResultEnum, OcrClickResu
 from one_dragon.utils import debug_utils, str_utils
 from one_dragon.utils.i18_utils import coalesce_gt, gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from one_dragon.base.operation.one_dragon_context import OneDragonContext
 
 
 class NodeStateProxy:
-    """
-    一个代理类，用于安全、便捷地访问节点的静态信息和动态执行结果。
-    """
+    """Proxy for node metadata and the latest round result."""
 
     def __init__(self, node: OperationNode | None, result: OperationRoundResult | None = None):
         self.node = node
@@ -46,9 +45,7 @@ class NodeStateProxy:
 
     @property
     def name(self) -> str | None:
-        """
-        节点的名称
-        """
+        """Stable node id (gettext key)."""
         return self.node.cn if self.node is not None else None
 
     @property
@@ -82,8 +79,8 @@ class NodeStateProxy:
 
 class Operation(OperationBase):
 
-    STATUS_TIMEOUT: ClassVar[str] = '执行超时'
-    STATUS_SCREEN_UNKNOWN: ClassVar[str] = '未能识别当前画面'
+    STATUS_TIMEOUT: ClassVar[str] = Lng.STATUS_K_795856E214
+    STATUS_SCREEN_UNKNOWN: ClassVar[str] = Lng.STATUS_K_4C13A4CFEF
 
     def __init__(
             self,
@@ -108,7 +105,7 @@ class Operation(OperationBase):
         """
         OperationBase.__init__(self)
 
-        # 指令自身属性
+        # See code.
         self.ctx: OneDragonContext = ctx
         """上下文"""
 
@@ -130,7 +127,7 @@ class Operation(OperationBase):
         self.op_to_enter_game: OperationBase | None = op_to_enter_game
         """用于打开游戏的指令"""
 
-        # 指令节点网络相关属性
+        # See code.
         self._node_map: dict[str, OperationNode] = {}
         """节点集合 key=节点名称 value=节点"""
 
@@ -140,7 +137,7 @@ class Operation(OperationBase):
         self._start_node: OperationNode | None = None
         """起始节点 初始化后才会有"""
 
-        # 指令运行时相关属性
+        # See code.
         self.operation_start_time: float = 0
         """指令开始执行的时间"""
 
@@ -191,24 +188,24 @@ class Operation(OperationBase):
         """
         now = time.time()
 
-        # 初始化节点网络
+        # See code.
         self._init_network()
 
-        # 初始化相关属性
+        # See code.
         self.operation_start_time: float = now
         self.pause_start_time: float = now
         self.current_pause_time: float = 0
         self.pause_total_time: float = 0
         self.round_start_time: float = 0
 
-        # 重置节点状态
+        # See code.
         self.node_retry_times = 0
         self.node_clicked = False
         self._current_node_start_time = now
         self._previous_round_result = None
         self.node_status.clear()
 
-        # 监听事件
+        # See code.
         self.ctx.run_context.event_bus.unlisten_all_event(self)
         self.ctx.run_context.event_bus.listen_event(ApplicationRunContextStateEventEnum.PAUSE, self._on_pause)
         self.ctx.run_context.event_bus.listen_event(ApplicationRunContextStateEventEnum.RESUME, self._on_resume)
@@ -229,10 +226,10 @@ class Operation(OperationBase):
         edge_desc_list: list[OperationEdgeDesc] = []
 
         for name, method in inspect.getmembers(self, predicate=inspect.ismethod):
-            # 从方法对象上直接获取 @operation_node 附加的节点信息
+            # @operation_node
             node: OperationNode = getattr(method, 'operation_node_annotation', None)
             if node is None:
-                # 如果方法没有被 @operation_node 装饰，则不是节点，直接跳过
+                # @operation_node ，，
                 continue
 
             node_name_map[node.cn] = node
@@ -242,7 +239,7 @@ class Operation(OperationBase):
                     raise ValueError(f'存在多个起始节点 {start_node.cn} {node.cn}')
                 start_node = node
 
-            # 从方法对象上直接获取 @node_from 附加的节点信息
+            # @node_from
             edges: list[OperationEdgeDesc] = getattr(method, 'operation_edge_annotation', None)
             if edges is None:
                 continue
@@ -278,18 +275,18 @@ class Operation(OperationBase):
         3. 构建用于图遍历的内部数据结构
         4. 确定起始节点
         """
-        # 初始化节点和边集合
+        # See code.
         self._node_edges_map.clear()
         self._node_map.clear()
 
         start_node, node_list, edge_list = self._analyse_node_annotations()
 
-        # 添加节点
+        # See code.
         for node in node_list:
             self._add_node(node)
 
-        # 添加边
-        op_in_map: dict[str, int] = {}  # 入度
+        # See code.
+        op_in_map: dict[str, int] = {}  # See code.
         for edge in edge_list:
             from_id = edge.node_from.cn
             if from_id not in self._node_edges_map:
@@ -301,8 +298,8 @@ class Operation(OperationBase):
                 op_in_map[to_id] = 0
             op_in_map[to_id] = op_in_map[to_id] + 1
 
-        if start_node is None:  # 没有指定开始节点时 自动判断
-            # 找出入度为0的开始点
+        if start_node is None:  # See code.
+            # 0
             for node in node_list:
                 if op_in_map.get(node.cn, 0) == 0:
                     if start_node is not None and start_node.cn != node.cn:
@@ -313,7 +310,7 @@ class Operation(OperationBase):
             raise ValueError('找不到起始节点')
 
         start_node = self._add_check_game_node(start_node)
-        # 初始化开始节点
+        # See code.
         self._start_node = start_node
         self._current_node = start_node
         self._previous_node = None
@@ -330,10 +327,10 @@ class Operation(OperationBase):
 
         """
         if self.need_check_game_win and start_node is not None:
-            check_game_window = OperationNode('检测游戏窗口', lambda _: self.check_game_window(), screenshot_before_round=False)
+            check_game_window = OperationNode(Lng.OP_K_C64C0A02ED, lambda _: self.check_game_window(), screenshot_before_round=False)
             self._add_node(check_game_window)
 
-            open_and_enter_game = OperationNode('打开并进入游戏', lambda _: self.open_and_enter_game(), screenshot_before_round=False)
+            open_and_enter_game = OperationNode(Lng.OP_K_9BD8FAD4CA, lambda _: self.open_and_enter_game(), screenshot_before_round=False)
             self._add_node(open_and_enter_game)
 
             no_game_edge = OperationEdge(check_game_window, open_and_enter_game, success=False)
@@ -432,7 +429,7 @@ class Operation(OperationBase):
                         node_name=node_name,
                         status_text=round_result_status,
                     )
-                if self.ctx.run_context.is_context_pause:  # 有可能触发暂停的时候仍在执行指令 执行完成后 再次触发暂停回调 保证操作的暂停回调真正生效
+                if self.ctx.run_context.is_context_pause:  # See code.
                     self._on_pause()
             except Exception as e:
                 round_result: OperationRoundResult = self.round_retry('异常')
@@ -450,7 +447,7 @@ class Operation(OperationBase):
                 )
             self._emit_overlay_round_perf((time.time() - self.round_start_time) * 1000.0)
 
-            # 重试或者等待的
+            # See code.
             if round_result.result == OperationRoundResultEnum.RETRY:
                 self.node_retry_times += 1
                 if self.node_retry_times <= self.node_max_retry_times:
@@ -463,13 +460,13 @@ class Operation(OperationBase):
             if round_result.result == OperationRoundResultEnum.WAIT:
                 continue
 
-            # 成功或者失败的 找下一个节点
+            # See code.
             next_node = self._get_next_node(round_result)
 
-            # 结束后发送节点通知
+            # See code.
             send_node_notify(self, round_result, self._current_node, next_node)
 
-            if next_node is None:  # 没有下一个节点了 当前返回什么就是什么
+            if next_node is None:  # See code.
                 if round_result.result == OperationRoundResultEnum.SUCCESS:
                     op_result = self.op_success(round_result.status, round_result.data)
                     break
@@ -480,11 +477,11 @@ class Operation(OperationBase):
                     log.error('%s 执行返回结果错误 %s', self.display_name, op_result)
                     op_result = self.op_fail(round_result.status)
                     break
-            else:  # 继续下一个节点
+            else:  # See code.
                 self._previous_round_result = round_result
                 self._previous_node = self._current_node
                 self._current_node = next_node
-                self._reset_status_for_new_node()  # 重置状态
+                self._reset_status_for_new_node()  # See code.
                 continue
 
         self.after_operation_done(op_result)
@@ -518,7 +515,7 @@ class Operation(OperationBase):
         else:
             return self.round_fail('节点处理函数和指令都没有设置')
 
-        # 自动保存启用了 save_status 的节点状态
+        # save_status
         if self._current_node.save_status and current_round_result.result in (
             OperationRoundResultEnum.SUCCESS, OperationRoundResultEnum.FAIL
         ):
@@ -538,11 +535,11 @@ class Operation(OperationBase):
         if self._current_node is None:
             return None
         edges = self._node_edges_map.get(self._current_node.cn)
-        if edges is None or len(edges) == 0:  # 没有下一个节点了
+        if edges is None or len(edges) == 0:  # See code.
             return None
 
         next_node_id: str | None = None
-        final_next_node_id: str | None = None  # 兜底指令
+        final_next_node_id: str | None = None  # See code.
         for edge in edges:
             if edge.success != (current_round_result.result == OperationRoundResultEnum.SUCCESS):
                 continue
@@ -571,9 +568,9 @@ class Operation(OperationBase):
 
         此方法为下一个节点执行初始化节点特定状态。
         """
-        self.node_retry_times = 0  # 每个节点都可以重试
-        self._current_node_start_time = time.time()  # 每个节点单独计算耗时
-        self.node_clicked = False  # 重置节点点击
+        self.node_retry_times = 0  # See code.
+        self._current_node_start_time = time.time()  # See code.
+        self.node_clicked = False  # See code.
 
     def _on_pause(self, e=None):
         """操作暂停时触发的回调。
@@ -866,7 +863,7 @@ class Operation(OperationBase):
         Returns:
             OperationRoundResult: 转换后的轮次结果。
         """
-        # 使用提供的 status 覆盖 op_result.status
+        # status  op_result.status
         status = status if status is not None else op_result.status
 
         if op_result.success:
@@ -976,7 +973,7 @@ class Operation(OperationBase):
         elif click == OcrClickResultEnum.AREA_NO_CONFIG:
             return self.round_fail(status=f'区域未配置 {area_name}')
         else:
-            return self.round_retry(status='未知状态', wait=retry_wait, wait_round_time=retry_wait_round)
+            return self.round_retry(status=Lng.STATUS_K_903B25F64E, wait=retry_wait, wait_round_time=retry_wait_round)
 
     def round_by_find_area(
         self,
@@ -1171,10 +1168,10 @@ class Operation(OperationBase):
             crop_first=crop_first,
         )
         if remove_whitespace:
-            # 移除空白字符，提升文本匹配兼容性
+            # ，
             target_cn = str_utils.remove_whitespace(target_cn)
-            # 清理OCR结果字典的键：移除所有键中的空白字符
-            # 若清理后出现重复键，后遍历到的键值对会覆盖先遍历到的
+            # OCR：
+            # ，
             ocr_result_map = {
                 str_utils.remove_whitespace(key): val
                 for key, val in ocr_result_map.items()
@@ -1276,7 +1273,7 @@ class Operation(OperationBase):
             self.ctx.controller.click(to_click)
             return self.round_success(status=match_word, wait=success_wait, wait_round_time=success_wait_round)
 
-        return self.round_retry(status='未匹配到目标文本', wait=retry_wait, wait_round_time=retry_wait_round)
+        return self.round_retry(status=Lng.STATUS_K_12C6D6D445, wait=retry_wait, wait_round_time=retry_wait_round)
 
     def round_by_ocr_and_click_with_action(
         self,
@@ -1330,7 +1327,7 @@ class Operation(OperationBase):
             crop_first=crop_first,
         )
 
-        # 从元组列表构建目标列表和动作映射
+        # See code.
         target_cn_list = [target for target, _ in target_action_list]
         action_map = dict(target_action_list)
 
@@ -1355,7 +1352,7 @@ class Operation(OperationBase):
             else:  # SUCCESS
                 return self.round_success(status=match_word, wait=success_wait, wait_round_time=success_wait_round)
 
-        return self.round_retry(status='未匹配到目标文本', wait=retry_wait, wait_round_time=retry_wait_round)
+        return self.round_retry(status=Lng.STATUS_K_12C6D6D445, wait=retry_wait, wait_round_time=retry_wait_round)
 
     def round_by_ocr(
         self,
@@ -1507,7 +1504,7 @@ class Operation(OperationBase):
             NodeStateProxy: 一个包含上一个节点状态和结果的代理对象。
 
         Example:
-            @operation_node(name='处理节点')
+            @operation_node(Lng.OP_K_C2DDF07BC7)
             def process_node(self) -> OperationRoundResult:
                 # 检查上一个节点是否成功，并且状态是'前置完成'
                 if self.previous_node.is_success and self.previous_node.status == '前置完成':

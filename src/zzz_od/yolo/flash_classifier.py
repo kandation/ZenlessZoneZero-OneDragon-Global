@@ -11,7 +11,7 @@ class FlashClassifier(Yolov8Classifier):
             self,
             model_name: str = 'yolov8n-640-flash-20250906',
             backup_model_name: str = 'yolov8n-640-flash-20250622',
-            model_parent_dir_path: Optional[str] = os.path.abspath(__file__),  # 默认使用本文件的目录
+            model_parent_dir_path: Optional[str] = os.path.abspath(__file__),  # See code.
             gh_proxy: bool = True,
             gh_proxy_url: Optional[str] = None,
             personal_proxy: Optional[str] = None,

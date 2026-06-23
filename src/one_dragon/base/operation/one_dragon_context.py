@@ -82,20 +82,20 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         self.btn_listener = PcButtonListener(on_button_tap=self._on_key_press, listen_keyboard=True, listen_mouse=True)
         self.btn_listener.start()
 
-        # 注册应用
+        # See code.
         self.run_context: ApplicationRunContext = ApplicationRunContext(self)
         self.app_group_manager: ApplicationGroupManager = ApplicationGroupManager(self)
 
         self.push_service: PushService = PushService(self)
 
-        # 初始化相关
+        # See code.
         self._init_lock = threading.Lock()
-        self._application_registered: bool = False  # 应用是否注册完毕
-        self.ready_for_application: bool = False  # 初始化完成 可以运行应用了
+        self._application_registered: bool = False  # See code.
+        self.ready_for_application: bool = False  # See code.
 
-    #------------------- 需要懒加载的都使用 @cached_property -------------------#
+    # -------------------  @cached_property -------------------#
 
-    #------------------- 以下是 应用工厂相关 -------------------#
+    # -------------------   -------------------#
 
     @cached_property
     def application_plugin_dirs(self) -> list[tuple[Path, PluginSource]]:
@@ -115,18 +115,18 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         """
         dirs: list[tuple[Path, PluginSource]] = []
 
-        # 获取实际子类的定义文件
+        # See code.
         cls_file = inspect.getfile(self.__class__)
         parent_dir = Path(cls_file).parent.parent
 
-        # 计算 application 目录：子类文件所在目录的上级目录下的 application 目录
-        # 例如：zzz_od/context/zzz_context.py -> zzz_od/application
+        # application ： application
+        # ：zzz_od/context/zzz_context.py -> zzz_od/application
         application_dir = parent_dir / 'application'
         if application_dir.is_dir():
             dirs.append((application_dir, PluginSource.BUILTIN))
 
-        # 计算项目根目录下的 plugins 目录（外部插件）
-        # 从 src 目录往上一级就是项目根目录
+        # plugins （）
+        # src
         src_dir = file_utils.find_src_dir(cls_file)
         if src_dir is not None:
             project_root = src_dir.parent
@@ -141,7 +141,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         """应用工厂管理器"""
         return ApplicationFactoryManager(self, self.application_plugin_dirs)
 
-    #------------------- 以下是 游戏/脚本级别的 -------------------#
+    # -------------------  / -------------------#
 
     @cached_property
     def one_dragon_config(self):
@@ -167,7 +167,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
     def model_config(self) -> BasicModelConfig:
         return BasicModelConfig()
 
-    #------------------- 以下是 账号实例级别的 需要在 reload_instance_config 中刷新 -------------------#
+    # -------------------    reload_instance_config  -------------------#
 
     @cached_property
     def game_account_config(self):
@@ -185,14 +185,14 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         from one_dragon.base.config.standalone_app_config import StandaloneAppConfig
         return StandaloneAppConfig(self.current_instance_idx)
 
-    #------------------- 以下是 应用注册相关 -------------------#
+    # -------------------   -------------------#
 
     def register_application_factory(self) -> None:
         """注册应用
 
         使用工厂管理器自动扫描和注册应用工厂。
         """
-        # 发现并注册应用
+        # See code.
         non_default_factories, default_factories = self.factory_manager.discover_factories()
 
         if non_default_factories:
@@ -224,10 +224,10 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         """
         log.info("开始刷新应用注册...")
 
-        # 清空现有注册
+        # See code.
         self.run_context.clear_applications()
 
-        # 重新发现并注册
+        # See code.
         non_default_factories, default_factories = self.factory_manager.discover_factories(reload_modules=True)
 
         if non_default_factories:
@@ -236,23 +236,23 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         if default_factories:
             self.run_context.registry_application(default_factories, default_group=True)
 
-        # 重新加载插件 screen
+        # screen
         self.screen_loader.reload()
         self._load_plugin_screens()
 
-        # 更新默认应用组
+        # See code.
         self.app_group_manager.set_default_apps(self.run_context.default_group_apps)
 
-        # 清除应用组配置缓存，使其重新加载
+        # ，
         self.app_group_manager.clear_config_cache()
 
-        # 刷新通知配置中的应用映射
+        # See code.
         if 'notify_config' in self.__dict__:
             del self.__dict__['notify_config']
 
         log.info("应用注册刷新完成")
 
-    #------------------- 以下是 初始化相关 -------------------#
+    # -------------------   -------------------#
 
     def init(self) -> None:
         if not self._init_lock.acquire(blocking=False):
@@ -264,11 +264,11 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             if self.custom_config.ui_language == UILanguageEnum.AUTO.value.value:
                 i18_utils.detect_and_set_default_language()
             else:
-                i18_utils.update_default_lang(self.custom_config.ui_language)
+                i18_utils.init_ui_language(self.custom_config.ui_language)
 
             log_utils.set_log_level(logging.DEBUG if self.env_config.is_debug else logging.INFO)
 
-            if not self._application_registered:  # 只需要注册一次
+            if not self._application_registered:  # See code.
                 self.register_application_factory()
                 self.app_group_manager.set_default_apps(self.run_context.default_group_apps)
                 self._application_registered = True
@@ -278,10 +278,10 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             self.screen_loader.reload()
             self._load_plugin_screens()
 
-            # 账号实例层级的配置 不是应用特有的配置
+            # See code.
             self.reload_instance_config()
 
-            # 初始化控制器
+            # See code.
             self.init_controller()
 
             self.init_for_application()
@@ -292,7 +292,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
             self.push_service.init_push_channels()
 
-            # 只有在配置了 ghproxy 代理时才更新代理地址
+            # ghproxy
             if self.env_config.is_gh_proxy:
                 self.gh_proxy_service.update_proxy_url()
 
@@ -337,7 +337,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         :param key: 按键
         :return:
         """
-        # log.info('按键 %s' % key)
+        # log.info(' %s' % key)
         if key == self.key_start_running:
             self.run_context.switch_context_pause_and_run()
         elif key == self.key_stop_running:
@@ -426,7 +426,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             )
 
         overlay_rgb = overlay_rgba[:, :, :3].astype("float32")
-        overlay_bgr = overlay_rgb[:, :, ::-1]  # RGBA -> BGR 通道顺序
+        overlay_bgr = overlay_rgb[:, :, ::-1]  # RGBA -> BGR
         alpha = (overlay_rgba[:, :, 3:4].astype("float32") / 255.0).clip(0.0, 1.0)
         base_rgb = base_image.astype("float32")
         patched = base_rgb * (1.0 - alpha) + overlay_bgr * alpha

@@ -7,16 +7,17 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class OpenGame(Operation):
 
     def __init__(self, ctx: ZContext):
         self.ctx: ZContext = ctx
-        Operation.__init__(self, ctx, op_name=gt('打开游戏'),
+        Operation.__init__(self, ctx, op_name=gt(Lng.OP_OPEN_GAME),
                            need_check_game_win=False)
 
-    @operation_node(name='打开游戏', is_start_node=True, screenshot_before_round=False)
+    @operation_node(Lng.OP_OPEN_GAME, is_start_node=True, screenshot_before_round=False)
     def open_game(self) -> OperationRoundResult:
         """
         打开游戏
@@ -28,7 +29,7 @@ class OpenGame(Operation):
         dir_path = os.path.dirname(full_path)
         exe_name = os.path.basename(full_path)
         log.info('尝试自动启动游戏 路径为 %s', full_path)
-        # 获取文件夹路径
+        # See code.
         command = f'cmd /c "start "" /d "{dir_path}" "{exe_name}"'
         if self.ctx.game_config.launch_argument:
             screen_size = self.ctx.game_config.screen_size
@@ -42,7 +43,7 @@ class OpenGame(Operation):
         command = f'{command} & exit"'
         log.info('命令行指令 %s', command)
 
-        # 若启动器使用了进程组管理，使用 CREATE_BREAKAWAY_FROM_JOB 可使子进程从jobobject中逃离， 避免OneDragon-Launcher.exe退出后，游戏被杀死
+        # ， CREATE_BREAKAWAY_FROM_JOB jobobject， OneDragon-Launcher.exe，
         subprocess.Popen(
             command,
             creationflags=subprocess.CREATE_BREAKAWAY_FROM_JOB

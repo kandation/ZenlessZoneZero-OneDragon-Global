@@ -5,34 +5,35 @@ from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.base.operation.application.application_config import ApplicationConfig
 from zzz_od.application.charge_plan.charge_plan_config import ChargePlanItem
 from zzz_od.application.notorious_hunt import notorious_hunt_const
+from one_dragon.i18n import Lng
 
 
 class NotoriousHuntLevelEnum(Enum):
 
-    DEFAULT = ConfigItem('默认等级')
-    LEVEL_65 = ConfigItem('等级Lv.65')
-    LEVEL_60 = ConfigItem('等级Lv.60')
-    LEVEL_50 = ConfigItem('等级Lv.50')
-    LEVEL_40 = ConfigItem('等级Lv.40')
-    LEVEL_30 = ConfigItem('等级Lv.30')
+    DEFAULT = ConfigItem(Lng.UI_K_43F149177A)
+    LEVEL_65 = ConfigItem(Lng.UI_K_165FEE17E9)
+    LEVEL_60 = ConfigItem(Lng.UI_K_5A8A9EC02C)
+    LEVEL_50 = ConfigItem(Lng.UI_K_66C09C4C62)
+    LEVEL_40 = ConfigItem(Lng.UI_K_C2C7C6F442)
+    LEVEL_30 = ConfigItem(Lng.UI_K_09D285948C)
 
 
 class NotoriousHuntBuffEnum(Enum):
 
-    BUFF_1 = ConfigItem('第一个BUFF', 1)
-    BUFF_2 = ConfigItem('第二个BUFF', 2)
-    BUFF_3 = ConfigItem('第三个BUFF', 3)
+    BUFF_1 = ConfigItem(Lng.UI_K_125D9C2FC8, 1)
+    BUFF_2 = ConfigItem(Lng.UI_K_2A525CF066, 2)
+    BUFF_3 = ConfigItem(Lng.UI_K_A884B733D9, 3)
 
 
 class NotoriousHuntWeekdayEnum(Enum):
 
-    MONDAY = ConfigItem('周一', 1)
-    TUESDAY = ConfigItem('周二', 2)
-    WEDNESDAY = ConfigItem('周三', 3)
-    THURSDAY = ConfigItem('周四', 4)
-    FRIDAY = ConfigItem('周五', 5)
-    SATURDAY = ConfigItem('周六', 6)
-    SUNDAY = ConfigItem('周日', 7)
+    MONDAY = ConfigItem(Lng.UI_K_1603B069C2, 1)
+    TUESDAY = ConfigItem(Lng.UI_K_B5A6A07E48, 2)
+    WEDNESDAY = ConfigItem(Lng.UI_K_E60725E762, 3)
+    THURSDAY = ConfigItem(Lng.UI_K_170FC8E27C, 4)
+    FRIDAY = ConfigItem(Lng.UI_K_EB79CEA638, 5)
+    SATURDAY = ConfigItem(Lng.UI_K_2457513054, 6)
+    SUNDAY = ConfigItem(Lng.UI_K_562D7476AB, 7)
 
 
 class NotoriousHuntConfig(ApplicationConfig):
@@ -50,7 +51,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         for plan_item in self.data.get('plan_list', []):
             self.plan_list.append(ChargePlanItem(**plan_item))
 
-        # 旧配置迁移，2026-09-21 可删除
+        # ，2026-09-21
         self._migrate_legacy_config()
 
     def _migrate_legacy_config(self) -> None:
@@ -168,7 +169,7 @@ class NotoriousHuntConfig(ApplicationConfig):
 
         start_index = 0
         if last_tried_plan is not None:
-            # 定位上次尝试的计划，从其后一位开始查找
+            # ，
             last_tried_index = -1
             for i, plan in enumerate(self.plan_list):
                 if self._is_same_plan(plan, last_tried_plan):
@@ -179,7 +180,7 @@ class NotoriousHuntConfig(ApplicationConfig):
                 start_index = last_tried_index + 1
                 if start_index >= len(self.plan_list):
                     return None
-            # 失配时 start_index 保持 0，回退为从开头查找
+            # start_index  0，
 
         for i in range(start_index, len(self.plan_list)):
             plan = self.plan_list[i]
@@ -203,7 +204,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         """
         找到一个合适的计划 增加有一次运行次数
         """
-        # 第一次 先找还没有完成的
+        # See code.
         for plan in self.plan_list:
             if not self._is_same_plan(plan, to_add):
                 continue
@@ -213,7 +214,7 @@ class NotoriousHuntConfig(ApplicationConfig):
             self.save()
             return
 
-        # 第二次 就随便加一个
+        # See code.
         for plan in self.plan_list:
             if not self._is_same_plan(plan, to_add):
                 continue
@@ -225,12 +226,12 @@ class NotoriousHuntConfig(ApplicationConfig):
         if x is None or y is None:
             return False
 
-        # 优先按 plan_id 比较：恶名狩猎计划项 mission_name 多为 None，
-        # 同副本类型的多条计划无法靠字段区分
+        # plan_id ： mission_name  None，
+        # See code.
         if x.plan_id and y.plan_id:
             return x.plan_id == y.plan_id
 
-        # 缺少 plan_id 的旧数据回退到字段比较
+        # plan_id
         return (x.tab_name == y.tab_name
                 and x.category_name == y.category_name
                 and x.mission_type_name == y.mission_type_name

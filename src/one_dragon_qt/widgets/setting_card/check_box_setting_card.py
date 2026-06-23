@@ -30,12 +30,12 @@ class CheckBoxSettingCard(SettingCardBase):
             parent=parent
         )
 
-        # 初始化 CheckBox
+        # CheckBox
         self.check_box = CheckBox(self)
         self.hBoxLayout.addWidget(self.check_box, 0, Qt.AlignmentFlag.AlignRight)
         self.hBoxLayout.addSpacing(16)
 
-        # 连接信号
+        # See code.
         self.check_box.checkStateChanged.connect(self._on_value_changed)
 
     def _on_value_changed(self, value: Qt.CheckState) -> None:

@@ -1,4 +1,5 @@
+from one_dragon.i18n import Lng
 APP_ID = "withered_domain"
-APP_NAME = "枯萎之都"
+APP_NAME = Lng.UI_K_4AA9D3C424
 DEFAULT_GROUP = True
 NEED_NOTIFY = True

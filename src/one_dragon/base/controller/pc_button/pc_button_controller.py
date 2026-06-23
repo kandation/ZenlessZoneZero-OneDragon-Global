@@ -28,7 +28,7 @@ class PcButtonController:
         try:
             for i, key in enumerate(keys):
                 if key is not None:
-                    self.press(key, press_time=None)  # 按住不放
+                    self.press(key, press_time=None)  # See code.
                     pressed.append(key)
                     if i < len(keys) - 1:
                         time.sleep(self.combo_press_time)

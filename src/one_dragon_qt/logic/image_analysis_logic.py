@@ -20,16 +20,16 @@ class ImageAnalysisLogic:
         业务逻辑的初始化
         """
         self.ctx: OneDragonContext = ctx
-        self.cv_service = ctx.cv_service  # 从上下文中获取核心服务
+        self.cv_service = ctx.cv_service  # See code.
 
         self.pipeline: CvPipeline = CvPipeline()
         self.context: CvPipelineContext = None
-        self.active_pipeline_name: str = None  # 当前激活的流水线名称
+        self.active_pipeline_name: str = None  # See code.
 
         self.view_options: list[str] = ['原始图像', '遮罩', '最终结果']
         self.current_view_index: int = 0
 
-        # UI层仍然需要知道有哪些可用的步骤，以便在界面上显示
+        # UI，
         self.available_steps: dict[str, type[CvStep]] = self.cv_service.available_steps
 
     def get_available_step_names(self) -> list[str]:
@@ -74,14 +74,14 @@ class ImageAnalysisLogic:
         if self.context is None or self.context.source_image is None:
             return None, ["请先加载图片"]
 
-        # 直接调用 pipeline 的 execute，并传入 service
+        # pipeline  execute， service
         self.context = self.pipeline.execute(
             source_image=self.context.source_image,
             service=self.cv_service,
             debug_mode=True
         )
 
-        # 执行后默认显示最终结果
+        # See code.
         self.current_view_index = 2
         return self.get_display_image(), self.context.analysis_results
 
@@ -163,27 +163,27 @@ class ImageAnalysisLogic:
         if self.context is None:
             return None
 
-        # 1. 获取当前显示的图像
+        # 1.
         display_image = self.get_display_image()
         if display_image is None:
             return None
 
-        # 2. 检查坐标是否在显示图像的范围内
+        # 2.
         image_height, image_width = display_image.shape[:2]
         if not (0 <= image_y < image_height and 0 <= image_x < image_width):
             return None
 
-        # 3. 获取显示图像的颜色
+        # 3.
         display_color_value = display_image[image_y, image_x]
-        if len(display_image.shape) == 2:  # 灰度图
+        if len(display_image.shape) == 2:  # See code.
             display_rgb = (int(display_color_value), int(display_color_value), int(display_color_value))
-        else:  # BGR/RGB 彩色图
-            # 注意：OpenCV读取的是BGR，但在逻辑层已转为RGB
+        else:  # BGR/RGB
+            # ：OpenCVBGR，RGB
             display_rgb = (int(display_color_value[0]), int(display_color_value[1]), int(display_color_value[2]))
         display_hsv_raw = cv2.cvtColor(np.uint8([[display_rgb]]), cv2.COLOR_RGB2HSV)[0][0]
         display_hsv = (int(display_hsv_raw[0]), int(display_hsv_raw[1]), int(display_hsv_raw[2]))
 
-        # 4. 计算并获取原始图像的颜色
+        # 4.
         offset_x, offset_y = self.context.crop_offset
         source_x = image_x + offset_x
         source_y = image_y + offset_y
@@ -214,7 +214,7 @@ class ImageAnalysisLogic:
         """
         return CvCodeGenerator.generate_code(self.pipeline.steps)
 
-    # ==================== 流水线文件操作(委托给CvService) ====================
+    # ==================== (CvService) ====================
 
     def get_pipeline_names(self) -> list[str]:
         return self.cv_service.get_pipeline_names()
@@ -244,7 +244,7 @@ class ImageAnalysisLogic:
         if self.active_pipeline_name == old_name:
             self.active_pipeline_name = new_name
 
-    # ==================== 模板文件操作(委托给CvService) ====================
+    # ==================== (CvService) ====================
 
     def get_screen_names(self) -> list[str]:
         """
@@ -301,19 +301,19 @@ class ImageAnalysisLogic:
         if self.context is None or self.context.source_image is None:
             return None
 
-        # 获取当前显示的图像
+        # See code.
         display_image = self.get_display_image()
         if display_image is None:
             return None
 
-        # 计算在原始图像中的坐标
+        # See code.
         offset_x, offset_y = self.context.crop_offset
         source_left = left + offset_x
         source_top = top + offset_y
         source_right = right + offset_x
         source_bottom = bottom + offset_y
 
-        # 对原始图像进行HSV分析
+        # HSV
         hsv_result = cv2_utils.get_hsv_range_in_rect(
             self.context.source_image,
             source_left, source_top, source_right, source_bottom

@@ -21,7 +21,7 @@ def get_template(ctx: ZContext, state_def: AgentStateDef,
     if total is None or pos is None:
         template_id = state_def.template_id
     else:
-        if total == 2 and pos == 2:  # 只有22位置比较特殊
+        if total == 2 and pos == 2:  # 22
             template_id = ('%s_%d_%d' % (state_def.template_id, total, pos))
         else:
             template_id = ('%s_%d_%d' % (state_def.template_id, 3, pos))
@@ -55,10 +55,10 @@ def check_cnt_by_color_range(
     mask = cv2_utils.dilate(mask, 2)
     # cv2_utils.show_image(mask, wait=0)
 
-    # 查找连通区域
+    # See code.
     num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(mask, connectivity=8)
 
-    # 统计连通区域数量
+    # See code.
     count = 0
     for i in range(1, num_labels):
         if stats[i, cv2.CC_STAT_AREA] >= state_def.connect_cnt:
@@ -107,7 +107,7 @@ def check_length_by_background_gray(
     if template is None:
         return 0
     part = cv2_utils.crop_image_only(screen, template.get_template_rect_by_point())
-    # 模版需要保证高度是1
+    # 1
     to_check = part
 
     gray = cv2.cvtColor(to_check, cv2.COLOR_RGB2GRAY).mean(axis=0)
@@ -122,9 +122,9 @@ def check_length_by_background_gray(
     lg_left = np.min(fg_mask_idx, initial=total_cnt+1)
     lg_right = np.max(fg_mask_idx, initial=0)
 
-    # 有一些条 中间是有分隔的 这部分有可能被认为前景色
-    # 所以如果前景色的左边如果能找到背景色 说明这个是分隔条
-    if bg_left < lg_left:  # 用背景色来判断长度
+    # See code.
+    # See code.
+    if bg_left < lg_left:  # See code.
         bg_cnt = bg_right - bg_left + 1
 
         if bg_cnt < 0:
@@ -133,7 +133,7 @@ def check_length_by_background_gray(
             bg_cnt = total_cnt
 
         fg_cnt = total_cnt - bg_cnt
-    else:  # 用前景色来判断长度
+    else:  # See code.
         fg_cnt = lg_right - lg_left + 1
 
         if fg_cnt < 0:
@@ -164,7 +164,7 @@ def check_length_by_foreground_gray(
     if template is None:
         return 0
     part = cv2_utils.crop_image_only(screen, template.get_template_rect_by_point())
-    # 模版需要保证高度是1
+    # 1
     gray = cv2.cvtColor(part, cv2.COLOR_RGB2GRAY).mean(axis=0)
     if state_def.split_color_range is not None:
         split_mask = (gray >= state_def.split_color_range[0]) & (gray <= state_def.split_color_range[1])
@@ -209,23 +209,23 @@ def check_length_by_foreground_color(
     to_check = part
 
     mask = filter_by_color(to_check, state_def)
-    # 查找所有非零（白色）像素的坐标
+    # （）
     white_pixels_coords = cv2.findNonZero(mask)
 
     if white_pixels_coords is None:
-        # 如果没有找到任何白色像素，则长度为0
+        # ，0
         fg_cnt = 0
     else:
-        # 使用 boundingRect 计算所有非零像素的最小外接矩形
+        # boundingRect
         _, _, w, _ = cv2.boundingRect(white_pixels_coords)
-        fg_cnt = w # 我们需要的长度就是这个矩形的宽度
+        fg_cnt = w # See code.
 
-    total_cnt = part.shape[1] # 裁剪区域的总宽度，即横条可能达到的最大水平长度
+    total_cnt = part.shape[1] # ，
 
-    # 边界检查
+    # See code.
     if fg_cnt < 0:
         fg_cnt = 0
-    # 这里的 total_cnt 已经是宽度，所以 fg_cnt 应该与宽度比较
+    # total_cnt ， fg_cnt
     if fg_cnt > total_cnt:
         fg_cnt = total_cnt
 
@@ -311,10 +311,10 @@ def check_cnt_by_color_channel_max_range(
     mask = cv2.inRange(max_channel, state_def.lower_color, state_def.upper_color)
     mask = cv2_utils.dilate(mask, 2)
 
-    # 查找连通区域
+    # See code.
     num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(mask, connectivity=8)
 
-    # 统计连通区域数量
+    # See code.
     count = 0
     for i in range(1, num_labels):
         if stats[i, cv2.CC_STAT_AREA] >= state_def.connect_cnt:
@@ -349,22 +349,22 @@ def check_cnt_by_color_channel_equal_range(
         total: Optional[int] = None,
         pos: Optional[int] = None
 ) -> int:
-    # 1. 获取模板并裁剪目标区域
+    # 1.
     template = get_template(ctx, state_def, total, pos)
     if template is None:
         return 0
     part = cv2_utils.crop_image_only(screen, template.get_template_rect_by_point())
     to_check = cv2.bitwise_and(part, part, mask=template.mask)
 
-    # 2. 分离并检查RGB三通道
+    # 2. RGB
     r, g, b = cv2.split(to_check)
-    # 检查每个像素点的三个通道是否完全相等
+    # See code.
     channel_equal = (r == g) & (g == b)
 
-    # 3. 统计三通道相等的点的数量
+    # 3.
     equal_points_count = np.sum(channel_equal)
 
-    # 4. 返回结果
+    # 4.
     return 1 if equal_points_count >= state_def.connect_cnt else 0
 
 
@@ -384,8 +384,8 @@ def check_exist_by_color_channel_equal_range(
     :param pos: 角色位置 从1开始
     :return: 存在返回1 不存在返回0
     """
-    # 直接返回check_cnt_by_color_channel_equal_range的结果
-    # 因为它已经返回了1或0（当点数量大于等于阈值时返回1，否则返回0）
+    # check_cnt_by_color_channel_equal_range
+    # 10（1，0）
     return check_cnt_by_color_channel_equal_range(ctx, screen, state_def, total, pos)
 
 
@@ -430,5 +430,5 @@ def filter_by_color(
             upper_rgb=state_def.upper_color
         )
     else:
-        # 没有任何过滤条件，返回一个全白的mask，表示全部通过
+        # ，mask，
         return np.full((image.shape[0], image.shape[1]), 255, dtype=np.uint8)

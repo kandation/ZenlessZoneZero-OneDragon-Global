@@ -28,19 +28,19 @@ class AppRunList(DraggableList):
         app_notify_clicked(str): 点击应用通知设置按钮时触发，参数为 app_id
     """
 
-    # 应用列表改变信号（拖拽排序后触发）
+    # （）
     app_list_changed = Signal(list)
 
-    # 运行某个应用
+    # See code.
     app_run_clicked = Signal(str)
 
-    # 应用开关状态改变
+    # See code.
     app_switch_changed = Signal(str, bool)
 
-    # 点击应用设置按钮
+    # See code.
     app_setting_clicked = Signal(str)
 
-    # 点击应用通知设置按钮
+    # See code.
     app_notify_clicked = Signal(str)
 
     def __init__(self, ctx: OneDragonContext, parent=None, enable_opacity_effect: bool = True):
@@ -56,16 +56,16 @@ class AppRunList(DraggableList):
         self.ctx: OneDragonContext = ctx
         self._enable_opacity_effect: bool = enable_opacity_effect
 
-        # 调用父类初始化，传递透明度效果设置
+        # ，
         super().__init__(parent=parent, enable_opacity_effect=enable_opacity_effect)
 
-        # 设置行间隔为 0
+        # 0
         self._layout.setSpacing(0)
 
-        # 存储应用卡片
+        # See code.
         self._app_cards: list[AppRunCard] = []
 
-        # 连接父类的拖拽排序信号
+        # See code.
         self.order_changed.connect(self._handle_order_changed)
 
     def set_app_list(
@@ -80,11 +80,11 @@ class AppRunList(DraggableList):
             app_list: 应用配置列表
             instance_idx: 实例索引
         """
-        # 如果已有卡片且数量一致，更新现有卡片（更高效）
+        # ，（）
         if len(self._app_cards) > 0 and len(self._app_cards) == len(app_list):
             self._update_existing_cards(app_list, instance_idx)
         else:
-            # 数量不一致或首次创建，重建整个列表
+            # ，
             self._create_new_cards(app_list, instance_idx)
 
     def _update_existing_cards(
@@ -141,12 +141,12 @@ class AppRunList(DraggableList):
             self._app_cards.append(card)
             self.add_list_item(card)
 
-            # 移除卡片的 margins，使列表项之间没有间距
+            # margins，
             card.layout().setContentsMargins(0, 0, 0, 0)
 
             card.update_display()
 
-            # 连接信号
+            # See code.
             card.move_top.connect(self._on_app_move_top)
             card.run.connect(self.app_run_clicked.emit)
             card.switched.connect(self.app_switch_changed.emit)
@@ -168,26 +168,26 @@ class AppRunList(DraggableList):
         Args:
             app_id: 应用ID
         """
-        # 找到对应应用的索引
+        # See code.
         for idx, card in enumerate(self._app_cards):
             if card.app.app_id == app_id:
-                if idx > 0:  # 不在第一位时才需要置顶
-                    # 更新 _app_cards 列表
+                if idx > 0:  # See code.
+                    # _app_cards
                     self._app_cards.pop(idx)
                     self._app_cards.insert(0, card)
 
-                    # 同步更新父类的 _items 列表
+                    # _items
                     self._items.pop(idx)
                     self._items.insert(0, card)
 
-                    # 更新索引
+                    # See code.
                     for i, c in enumerate(self._app_cards):
                         c.update_item(c.data, i)
 
-                    # 重新构建布局
+                    # See code.
                     self._rebuild_layout()
 
-                    # 触发信号
+                    # See code.
                     new_app_list = [card.app for card in self._app_cards]
                     self.app_list_changed.emit(new_app_list)
                 break
@@ -199,7 +199,7 @@ class AppRunList(DraggableList):
         Args:
             new_data_list: 新顺序的数据列表
         """
-        # 重新构建 _app_cards 的顺序
+        # _app_cards
         new_card_list: list[AppRunCard] = []
         for data in new_data_list:
             for card in self._app_cards:
@@ -208,10 +208,10 @@ class AppRunList(DraggableList):
                     break
         self._app_cards = new_card_list
 
-        # 更新所有卡片的索引
+        # See code.
         for idx, card in enumerate(self._app_cards):
             card.update_item(card.data, idx)
 
-        # 触发应用列表改变信号
+        # See code.
         new_app_list = [card.app for card in self._app_cards]
         self.app_list_changed.emit(new_app_list)

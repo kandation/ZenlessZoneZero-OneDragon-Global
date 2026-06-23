@@ -16,7 +16,7 @@ def _mark_executor_thread() -> None:
     _executor_local.is_gpu_executor_thread = True
 
 
-# 限制只能有一个方法访问 DirectML GPU 避免多 session 并发崩溃
+# DirectML GPU  session
 _executor = ThreadPoolExecutor(
     thread_name_prefix=_THREAD_PREFIX,
     max_workers=1,

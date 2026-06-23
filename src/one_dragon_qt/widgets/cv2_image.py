@@ -6,11 +6,11 @@ from PySide6.QtGui import QImage
 class Cv2Image(QImage):
 
     def __init__(self, cv_image: MatLike):
-        if cv_image.ndim == 2:  # 如果是灰度图
+        if cv_image.ndim == 2:  # See code.
             converted = cv2.cvtColor(cv_image, cv2.COLOR_GRAY2RGB)
-        elif cv_image.shape[2] == 3:  # 如果是BGR图像
-            converted = cv_image  # 转换到RGB
-        elif cv_image.shape[2] == 4:  # 如果是BGRA图像
+        elif cv_image.shape[2] == 3:  # BGR
+            converted = cv_image  # RGB
+        elif cv_image.shape[2] == 4:  # BGRA
             converted = cv_image
 
         height, width, channel = converted.shape

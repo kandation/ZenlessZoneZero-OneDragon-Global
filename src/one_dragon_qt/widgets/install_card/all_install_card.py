@@ -6,29 +6,30 @@ from one_dragon_qt.widgets.install_card.base_install_card import BaseInstallCard
 from one_dragon.utils import app_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class AllInstallCard(BaseInstallCard):
 
     def __init__(self, ctx: OneDragonEnvContext, install_cards: List[BaseInstallCard]):
-        self.install_cards: List[BaseInstallCard] = install_cards  # 按顺序进行安装的内容
-        self.installing_idx: int = -1  # 正在进行安装的下标
+        self.install_cards: List[BaseInstallCard] = install_cards  # See code.
+        self.installing_idx: int = -1  # See code.
 
         for card in self.install_cards:
             card.finished.connect(self.on_install_done)
 
         guide_btn = HyperlinkButton(
             url=ctx.project_config.quick_start_link,
-            text=gt('安装指南')
+            text=gt(Lng.UI_INSTALLATION_GUIDE)
         )
 
-        self.run_btn = PushButton(text=gt('启动一条龙'))
+        self.run_btn = PushButton(text=gt(Lng.UI_LAUNCH_ONEDRAGON))
         self.run_btn.clicked.connect(self._on_run_clicked)
 
         BaseInstallCard.__init__(
             self,
             ctx=ctx,
-            title_cn='全部',
+            title_cn=Lng.UI_K_A8B0C20416,
             content_cn='请先查看安装指南再继续',
             install_method=self.install_all,
             install_btn_text_cn='一键安装',
@@ -41,11 +42,11 @@ class AllInstallCard(BaseInstallCard):
         :return:
         """
         log.info('一键安装 开始')
-        self.update_display(None, gt('安装中'))
+        self.update_display(None, gt(Lng.UI_K_231FD676EA))
         self.installing_idx = 0
-        self._progress_callback = progress_callback  # 保存回调
+        self._progress_callback = progress_callback  # See code.
         if progress_callback is not None:
-            progress_callback(self.installing_idx / len(self.install_cards), gt('安装中'))
+            progress_callback(self.installing_idx / len(self.install_cards), gt(Lng.UI_K_231FD676EA))
         self.install_cards[self.installing_idx].start_progress()
         return True, '成功'
 
@@ -63,25 +64,25 @@ class AllInstallCard(BaseInstallCard):
         :param success:
         :return:
         """
-        if self.installing_idx == -1:  # 并非从这里开始的一键安装
+        if self.installing_idx == -1:  # See code.
             return
-        if not success:  # 失败了 重置进度
+        if not success:  # See code.
             self.update_display(None,
-                                f"{gt('安装失败')} {self.install_cards[self.installing_idx].title}")
+                                f"{gt(Lng.UI_K_6F5B5EE24A)} {self.install_cards[self.installing_idx].title}")
             self.installing_idx = -1
             self._progress_callback = None
             self.finished.emit(False)
         else:
             log.info('一键安装 开始下一个')
             self.installing_idx += 1
-            # 每次子卡片完成时调用回调
+            # See code.
             if hasattr(self, '_progress_callback') and self._progress_callback is not None:
-                self._progress_callback(self.installing_idx / len(self.install_cards), gt('安装中'))
+                self._progress_callback(self.installing_idx / len(self.install_cards), gt(Lng.UI_K_231FD676EA))
             if self.installing_idx < len(self.install_cards):
                 self.install_cards[self.installing_idx].start_progress()
             else:
                 self.update_display(FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value),
-                                    gt('安装成功'))
+                                    gt(Lng.UI_K_811F543FD4))
                 self._progress_callback = None
                 self.finished.emit(True)
 

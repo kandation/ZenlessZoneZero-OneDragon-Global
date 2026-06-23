@@ -12,6 +12,7 @@ from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.combo_box import ComboBox
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import MultiPushSettingCard
+from one_dragon.i18n import Lng
 
 
 class DownloadRunner(QThread):
@@ -83,16 +84,16 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
         :param parent: 组件的parent
         """
         self.combo_box = ComboBox()
-        self.last_index: int = -1  # 上一次选择的下标
+        self.last_index: int = -1  # See code.
 
         self.combo_box.currentIndexChanged.connect(self.on_index_changed)
 
-        self.download_btn = PrimaryPushButton(text=gt('下载'))
+        self.download_btn = PrimaryPushButton(text=gt(Lng.UI_K_F26EF91424))
         self.download_btn.clicked.connect(self._on_download_click)
 
-        self.cancel_btn = PrimaryPushButton(text=gt('取消'))
+        self.cancel_btn = PrimaryPushButton(text=gt(Lng.UI_CANCEL))
         self.cancel_btn.clicked.connect(self._on_cancel_click)
-        self.cancel_btn.setVisible(False)  # 初始隐藏取消按钮
+        self.cancel_btn.setVisible(False)  # See code.
 
         btn_list = [self.combo_box, self.download_btn, self.cancel_btn]
         if extra_btn_list is not None:
@@ -146,14 +147,14 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
         总是重新创建下载器以确保使用最新的参数和状态
         :return:
         """
-        # 创建下载器
+        # See code.
         self.downloader = self._create_downloader()
 
-        # 如果已有线程对象，只替换 downloader；否则创建新的线程对象
+        # ， downloader；
         if self.download_runner is not None:
             self.download_runner.downloader = self.downloader
         else:
-            # 首次创建线程对象
+            # See code.
             self.download_runner = DownloadRunner(self.ctx, self.downloader)
             self.download_runner.finished.connect(self._on_download_finish)
 
@@ -163,7 +164,7 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
         :param index:
         :return:
         """
-        if index == self.last_index:  # 没改变时 不发送信号
+        if index == self.last_index:  # See code.
             return
         self.last_index = index
 
@@ -203,19 +204,17 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
         is_running = self.download_runner is not None and self.download_runner.isRunning()
         is_downloaded = self.downloader is not None and self.downloader.is_file_existed()
 
-        # 下拉框：只有在非下载状态时才能切换
+        # ：
         self.combo_box.setDisabled(is_running)
 
-        # 下载按钮：下载中或已下载时禁用
+        # ：
         self.download_btn.setDisabled(is_running or is_downloaded)
         if is_running:
-            self.download_btn.setText(gt('下载中'))
+            self.download_btn.setText(gt(Lng.UI_DOWNLOADING))
         elif is_downloaded:
-            self.download_btn.setText(gt('已下载'))
+            self.download_btn.setText(gt(Lng.UI_DOWNLOADED))
         else:
-            self.download_btn.setText(gt('下载'))
-
-        # 取消按钮：下载中时显示
+            self.download_btn.setText(gt(Lng.UI_K_F26EF91424))  # ：
         self.cancel_btn.setVisible(is_running)
         self.cancel_btn.setEnabled(is_running)
 
@@ -230,10 +229,10 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
             log.warning('我知道你很急 但你先别急 正在运行了')
             return
 
-        # 重置取消信号
+        # See code.
         self.download_runner.progress_signal['signal'] = None
 
-        # 启动下载并更新UI状态
+        # UI
         self.download_runner.start()
         self.check_and_update_display()
 
@@ -248,12 +247,12 @@ class CommonDownloaderSettingCard(MultiPushSettingCard):
             log.warning('当前没有下载任务在运行')
             return
 
-        # 取消下载
+        # See code.
         self.download_runner.cancel()
         log.info('正在取消下载...')
 
-        # 更新UI状态：禁用取消按钮，显示取消中
-        self.download_btn.setText(gt('取消中'))
+        # UI：，
+        self.download_btn.setText(gt(Lng.UI_K_93A422508A))
         self.cancel_btn.setDisabled(True)
 
     def _on_download_finish(self, result, message):

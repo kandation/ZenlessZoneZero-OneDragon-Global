@@ -91,7 +91,7 @@ class Coffee:
         self.category: CompendiumCategory | None = category
         self.mission_type: CompendiumMissionType | None = mission_type
         self.mission: CompendiumMission | None = mission
-        self.extra: bool = extra  # 可额外喝 不占用次数的
+        self.extra: bool = extra  # See code.
 
     @property
     def display_name(self) -> str:
@@ -208,7 +208,7 @@ class CompendiumService:
         for category_item in category_list:
             label = category_item.category_name
             if category_item.category_name == '恶名狩猎':
-                # 普通恶名狩猎走独立 app，体力计划里只保留深度追猎入口。
+                # app，。
                 label = f'{category_item.category_name} 深度追猎'
             category_config_list.append(ConfigItem(
                 label=label,

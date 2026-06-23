@@ -16,6 +16,7 @@ from zzz_od.application.battle_assistant.auto_battle_config import (
 )
 from zzz_od.application.intel_board import intel_board_const
 from zzz_od.application.intel_board.intel_board_run_record import IntelBoardRunRecord
+from one_dragon.i18n import Lng
 
 
 class IntelBoardSettingFlyout(AppSettingFlyout):
@@ -23,25 +24,25 @@ class IntelBoardSettingFlyout(AppSettingFlyout):
 
     def _setup_ui(self, layout: QVBoxLayout) -> None:
         self.predefined_team_opt = ComboBoxSettingCard(
-            icon='', title='预备编队',
+            icon='', title=gt(Lng.UI_PREDEFINED_TEAM),
             margins=self.card_margins,
         )
         self.predefined_team_opt.value_changed.connect(self._on_team_changed)
         layout.addWidget(self.predefined_team_opt)
 
         self.auto_battle_opt = ComboBoxSettingCard(
-            icon='', title='自动战斗',
+            icon='', title=gt(Lng.UI_AUTO_BATTLE),
             margins=self.card_margins,
         )
         layout.addWidget(self.auto_battle_opt)
 
         self.exp_grind_switch = SwitchSettingCard(
-            icon='', title='刷满经验',
+            icon='', title=gt(Lng.UI_K_7E480952B9),
             margins=self.card_margins,
         )
         layout.addWidget(self.exp_grind_switch)
 
-        self.reset_btn = PushButton(gt('重置进度'))
+        self.reset_btn = PushButton(gt(Lng.UI_K_4FCF9F2216))
         self.reset_btn.clicked.connect(self._on_reset_progress)
         layout.addWidget(self.reset_btn)
 
@@ -52,7 +53,7 @@ class IntelBoardSettingFlyout(AppSettingFlyout):
             group_id=self.group_id,
         )
 
-        team_list = ([ConfigItem('游戏内配队', -1)] +
+        team_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                      [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])
         self.predefined_team_opt.set_options_by_list(team_list)
         self.predefined_team_opt.init_with_adapter(get_prop_adapter(self.config, 'predefined_team_idx'))
@@ -82,5 +83,5 @@ class IntelBoardSettingFlyout(AppSettingFlyout):
         run_record.notorious_hunt_count = 0
         run_record.expert_challenge_count = 0
         run_record.base_exp = 0
-        self.reset_btn.setText(gt('已重置'))
+        self.reset_btn.setText(gt(Lng.UI_K_0642B7B090))
         self.reset_btn.setEnabled(False)

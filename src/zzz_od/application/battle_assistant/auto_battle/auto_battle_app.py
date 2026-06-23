@@ -9,6 +9,7 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from zzz_od.application.battle_assistant.auto_battle import auto_battle_const
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.config.game_config import ControlMethodEnum
+from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from zzz_od.context.zzz_context import ZContext
@@ -36,7 +37,7 @@ class AutoBattleApp(ZApplication):
         """
         pass
 
-    @operation_node(name='手柄检测', is_start_node=True)
+    @operation_node(Lng.OP_K_32D63583BB, is_start_node=True)
     def check_gamepad(self) -> OperationRoundResult:
         """
         检测手柄
@@ -46,20 +47,20 @@ class AutoBattleApp(ZApplication):
         if gamepad_type == ControlMethodEnum.KEYBOARD.value.value:
             self.ctx.controller.enable_keyboard()
 
-            return self.round_success(status='无需手柄')
+            return self.round_success(status=Lng.STATUS_K_8420739F62)
         elif not pc_button_utils.is_vgamepad_installed():
             self.ctx.controller.enable_keyboard()
-            return self.round_fail(status='未安装虚拟手柄依赖')
+            return self.round_fail(status=Lng.STATUS_K_29931D1379)
         elif self.ctx.battle_assistant_config.control_method == ControlMethodEnum.XBOX.value.value:
             self.ctx.controller.enable_xbox()
             self.ctx.controller.btn_controller.set_key_press_time(self.ctx.game_config.xbox_key_press_time)
         elif self.ctx.battle_assistant_config.control_method == ControlMethodEnum.DS4.value.value:
             self.ctx.controller.enable_ds4()
             self.ctx.controller.btn_controller.set_key_press_time(self.ctx.game_config.ds4_key_press_time)
-        return self.round_success(status='已安装虚拟手柄依赖')
+        return self.round_success(status=Lng.STATUS_K_5CE8A3EACB)
 
-    @node_from(from_name='手柄检测')
-    @operation_node(name='加载自动战斗指令')
+    @node_from(from_name=Lng.OP_K_32D63583BB)
+    @operation_node(Lng.OP_K_F7FF5E031D)
     def load_op(self) -> OperationRoundResult:
         """
         加载战斗指令
@@ -72,22 +73,22 @@ class AutoBattleApp(ZApplication):
             )
             self.ctx.auto_battle_context.auto_ultimate_enabled = self.ctx.battle_assistant_config.auto_ultimate_enabled
         except Exception:
-            # 捕获异常，显式返回 Fail，防止框架自动重试
-            return self.round_fail(status='加载指令失败')
+            # ， Fail，
+            return self.round_fail(status=Lng.STATUS_K_FE3223EF84)
 
         self.ctx.dispatch_event(
             AutoBattleApp.EVENT_OP_LOADED,
             self.ctx.auto_battle_context.auto_op,
         )
         self.ctx.auto_battle_context.start_auto_battle()
-        # 只有在手动使用自动战斗指令时，才使用配置中的开关
-        # 其他指令调用 start_auto_battle 时，会使用默认值 True
+        # ，
+        # start_auto_battle ， True
         self.ctx.auto_battle_context.auto_ultimate_enabled = self.ctx.battle_assistant_config.auto_ultimate_enabled
 
         return self.round_success()
 
-    @node_from(from_name='加载自动战斗指令')
-    @operation_node(name='画面识别', mute=True)
+    @node_from(from_name=Lng.OP_K_F7FF5E031D)
+    @operation_node(Lng.OP_K_0508FF47CA, mute=True)
     def check_screen(self) -> OperationRoundResult:
         """
         识别当前画面 并进行点击

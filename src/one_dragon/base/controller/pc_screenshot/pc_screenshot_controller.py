@@ -56,10 +56,10 @@ class PcScreenshotController:
             return None
 
         if independent:
-            # 独立模式，按默认优先级尝试，不依赖已初始化的实例
+            # ，，
             methods_to_try_names = self._get_method_priority_list(ScreenshotMethodEnum.AUTO.value.value)
         else:
-            # 从已激活的策略开始尝试
+            # See code.
             methods_to_try_names = self._get_method_priority_list(self.active_strategy_name)
 
         for method_name in methods_to_try_names:
@@ -93,7 +93,7 @@ class PcScreenshotController:
         Returns:
             成功初始化的方法名称，全部失败返回 None
         """
-        # 如果请求的方法与当前活动策略相同，跳过重新初始化
+        # ，
         if (
             self.active_strategy_name is not None
             and method != ScreenshotMethodEnum.AUTO.value.value

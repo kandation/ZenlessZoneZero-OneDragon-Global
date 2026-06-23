@@ -64,24 +64,24 @@ def calculate_direction_angle(current_pos: Point, next_pos: Point) -> float:
     Returns:
         float: 方向角度（0-360度，正右方为0度，逆时针为正）
     """
-    # 计算坐标差值
+    # See code.
     dx = next_pos.x - current_pos.x
-    dy = next_pos.y - current_pos.y  # 在OpenCV中，y向下为正
+    dy = next_pos.y - current_pos.y  # OpenCV，y
 
-    # 使用atan2计算角度（弧度）
-    # 在OpenCV坐标系中，atan2(dy, dx)返回的角度是顺时针为正的
-    # 因为y轴方向与数学坐标系相反
+    # atan2（）
+    # OpenCV，atan2(dy, dx)
+    # y
     angle_rad = math.atan2(dy, dx)
 
-    # 转换为角度
+    # See code.
     angle_deg = math.degrees(angle_rad)
 
-    # 转换为0-360度范围，并调整为逆时针为正
-    # 由于OpenCV坐标系中y轴向下为正，atan2返回的角度是顺时针为正
-    # 需要将其转换为逆时针为正的角度系统
-    angle_deg = 360 - angle_deg  # 转换为逆时针为正
+    # 0-360，
+    # OpenCVy，atan2
+    # See code.
+    angle_deg = 360 - angle_deg  # See code.
 
-    # 确保在0-360度范围内
+    # 0-360
     if angle_deg >= 360:
         angle_deg -= 360
     elif angle_deg < 0:
@@ -98,7 +98,7 @@ def angle_delta(from_angle: float, to_angle: float) -> float:
     :return:
     """
     delta_angle = to_angle - from_angle if to_angle >= from_angle else to_angle + 360 - from_angle
-    # 正方向转太远的话就用负方向转
+    # See code.
     if delta_angle > 180:
         delta_angle -= 360
     return delta_angle
@@ -140,20 +140,20 @@ def calculate_overlap_area(r1: Rect, r2: Rect) -> float:
         overlap: 重叠面积
     """
     if r1.x1 > r2.x2 or r1.x2 < r2.x1 or r1.y1 > r2.y2 or r1.y2 < r2.y1:
-        # 两个矩形不相交，重叠面积为0
+        # ，0
         return 0
     else:
-        # 计算重叠矩形的左上角坐标和右下角坐标
+        # See code.
         overlap_x1 = max(r1.x1, r2.x1)
         overlap_y1 = max(r1.y1, r2.y1)
         overlap_x2 = min(r1.x2, r2.x2)
         overlap_y2 = min(r1.y2, r2.y2)
 
-        # 计算重叠矩形的宽度和高度
+        # See code.
         width = overlap_x2 - overlap_x1
         height = overlap_y2 - overlap_y1
 
-        # 计算重叠矩形的面积
+        # See code.
         overlap_area = width * height
         return overlap_area
 
@@ -201,12 +201,12 @@ def distance_to_line(target: Point, p1: Point, p2: Point) -> float:
     x2, y2 = p2.x, p2.y
     x0, y0 = target.x, target.y
 
-    if x1 == x2:  # 处理垂直于 y 轴的情况
+    if x1 == x2:  # y
         distance = abs(x0 - x1)
-    elif y1 == y2:  # 处理垂直于 x 轴的情况
+    elif y1 == y2:  # x
         distance = abs(y0 - y1)
     else:
-        # 计算直线的方程 Ax + By + C = 0
+        # Ax + By + C = 0
         A = y2 - y1
         B = x1 - x2
         C = x2 * y1 - x1 * y2

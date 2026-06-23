@@ -22,20 +22,20 @@ class StateHandler:
         data: dict[str, Any]
     ):
         self.original_data: dict[str, Any] = data
-        # TODO 后续改为 state_handler_template
-        self.state_template: str | None = data.get("state_template")  # 状态处理器模板 存在时忽略所有其他属性 需额外加载模板
-        # TODO 后续改为 display_name
-        self.display_name: str | None = data.get("debug_name")  # 调试时显示的名称
-        self.states: str = data.get("states", "")  # 状态表达式 命中哪些状态组合就使用本个处理器
-        self.interrupt_states: str | None = data.get("interrupt_states")  # 状态表达式 命中哪些状态组合就中断本个处理器的执行
-        self.operations: list[OperationDef] = [OperationDef(i) for i in data.get("operations", [])] # 操作列表
-        self.sub_handlers: list[StateHandler] = [StateHandler(i) for i in data.get("sub_handlers", [])]  # 子处理器 存在时忽略 operations
+        # TODO  state_handler_template
+        self.state_template: str | None = data.get("state_template")  # See code.
+        # TODO  display_name
+        self.display_name: str | None = data.get("debug_name")  # See code.
+        self.states: str = data.get("states", "")  # See code.
+        self.interrupt_states: str | None = data.get("interrupt_states")  # See code.
+        self.operations: list[OperationDef] = [OperationDef(i) for i in data.get("operations", [])] # See code.
+        self.sub_handlers: list[StateHandler] = [StateHandler(i) for i in data.get("sub_handlers", [])]  # operations
 
-        self.op_list: list[AtomicOp] = []  # 操作列表
-        self.state_cal_tree: StateCalNode | None = None  # 状态判断树
-        self.interrupt_states_cal_tree: StateCalNode | None = None  # 可被打断的状态判断树
+        self.op_list: list[AtomicOp] = []  # See code.
+        self.state_cal_tree: StateCalNode | None = None  # See code.
+        self.interrupt_states_cal_tree: StateCalNode | None = None  # See code.
 
-        # TODO 调试代码 后续删除
+        # TODO
         for k in data.keys():
             if k not in ["state_template", "debug_name", "states", "interrupt_states", "operations", "sub_handlers"]:
                 raise ValueError(f"未知字段 {k} {data}")
@@ -48,7 +48,7 @@ class StateHandler:
         """
         self.sub_handlers = sub_handlers
         self.original_data["sub_handlers"] = [i.original_data for i in sub_handlers]
-        if "operations" in self.original_data:  # 两者不会共存
+        if "operations" in self.original_data:  # See code.
             del self.original_data["operations"]
 
     def set_operations(self, operations: list[OperationDef]) -> None:
@@ -59,7 +59,7 @@ class StateHandler:
         """
         self.operations = operations
         self.original_data["operations"] = [i.original_data for i in operations]
-        if "sub_handlers" in self.original_data:  # 两者不会共存
+        if "sub_handlers" in self.original_data:  # See code.
             del self.original_data["sub_handlers"]
 
     def build(
@@ -119,7 +119,7 @@ class StateHandler:
         if self_interrupt_tree is None:
             return parent_tree
 
-        # 两个中断树都存在时，使用OR逻辑合并
+        # ，OR
         return StateCalNode(
            node_type=StateCalNodeType.OP,
            op_type=StateCalOpType.OR,

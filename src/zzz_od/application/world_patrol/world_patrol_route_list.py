@@ -3,8 +3,8 @@ from enum import StrEnum
 
 class RouteListType(StrEnum):
     """路线列表类型"""
-    WHITELIST = 'whitelist'  # 白名单
-    BLACKLIST = 'blacklist'  # 黑名单
+    WHITELIST = 'whitelist'  # See code.
+    BLACKLIST = 'blacklist'  # See code.
 
 
 class WorldPatrolRouteList:

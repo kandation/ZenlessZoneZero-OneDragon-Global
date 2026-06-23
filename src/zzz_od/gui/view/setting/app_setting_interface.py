@@ -9,6 +9,7 @@ from zzz_od.gui.view.setting.setting_game_interface import SettingGameInterface
 from zzz_od.gui.view.setting.setting_overlay_interface import SettingOverlayInterface
 
 from zzz_od.gui.view.setting.zzz_resource_download_interface import ZResourceDownloadInterface
+from one_dragon.i18n import Lng
 
 
 class AppSettingInterface(PivotNavigatorInterface):
@@ -16,7 +17,7 @@ class AppSettingInterface(PivotNavigatorInterface):
     def __init__(self, ctx: ZContext, parent=None):
         self.ctx: ZContext = ctx
         PivotNavigatorInterface.__init__(self, object_name='app_setting_interface', parent=parent,
-                                         nav_text_cn='设置', nav_icon=FluentIcon.SETTING)
+                                         nav_text_cn=Lng.UI_SETTINGS, nav_icon=FluentIcon.SETTING)
 
     def create_sub_interface(self):
         """

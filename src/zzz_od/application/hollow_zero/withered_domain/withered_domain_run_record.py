@@ -31,16 +31,16 @@ class WitheredDomainRunRecord(AppRunRecord):
         :return:
         """
         current_dt = self.get_current_dt()
-        if os_utils.get_sunday_dt(self.dt) != os_utils.get_sunday_dt(current_dt):  # 上一次运行已经是上一周
-            # 必定是重置
+        if os_utils.get_sunday_dt(self.dt) != os_utils.get_sunday_dt(current_dt):  # See code.
+            # See code.
             return AppRunRecord.STATUS_WAIT
-        elif self.dt != current_dt:  # 上一次运行已经是一天前
-            if self.is_finished_by_week():  # 看本周是否已经完成
+        elif self.dt != current_dt:  # See code.
+            if self.is_finished_by_week():  # See code.
                 return AppRunRecord.STATUS_SUCCESS
             else:
                 return AppRunRecord.STATUS_WAIT
-        else:  # 当天的
-            if self.is_finished_by_day():  # 看当天是否已经完成
+        else:  # See code.
+            if self.is_finished_by_day():  # See code.
                 return AppRunRecord.STATUS_SUCCESS
             else:
                 return AppRunRecord.STATUS_WAIT
@@ -50,14 +50,14 @@ class WitheredDomainRunRecord(AppRunRecord):
         判断并更新状态
         """
         current_dt = self.get_current_dt()
-        if os_utils.get_sunday_dt(self.dt) != os_utils.get_sunday_dt(current_dt):  # 上一次运行已经是上一周
-            # 必定是重置
+        if os_utils.get_sunday_dt(self.dt) != os_utils.get_sunday_dt(current_dt):  # See code.
+            # See code.
             self.reset_record()
             self.reset_for_weekly()
-        elif self.dt != current_dt:  # 上一次运行已经是一天前
+        elif self.dt != current_dt:  # See code.
             self.reset_record()
             self.daily_run_times = 0
-        else:  # 当天的
+        else:  # See code.
             if self.is_finished_by_week():
                 pass
             elif self.is_finished_by_day():
@@ -129,13 +129,13 @@ class WitheredDomainRunRecord(AppRunRecord):
         按周的角度看是否已经完成
         """
         if self.weekly_run_times < self.config.weekly_plan_times:
-            # 基础次数都还没有完成
+            # See code.
             return False
         if self.config.extra_task == HollowZeroExtraTask.NONE.value.value:
-            # 完成基础次数 不需要额外刷取
+            # See code.
             return True
         elif self.config.extra_task == HollowZeroExtraTask.EVA_POINT.value.value:
-            # 完成基础次数 需要刷业绩 就看空业绩点出来没有
+            # See code.
             return self.no_eval_point
         elif self.config.extra_task == HollowZeroExtraTask.PERIOD_REWARD.value.value:
             return self.period_reward_complete
@@ -163,4 +163,3 @@ class WitheredDomainRunRecord(AppRunRecord):
         @return:
         """
         self.update('period_reward_complete', new_value)
-

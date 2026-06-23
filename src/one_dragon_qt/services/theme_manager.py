@@ -5,7 +5,7 @@ from qfluentwidgets import setThemeColor
 class ThemeManager:
     """全局主题色管理器"""
 
-    _current_color = (0, 120, 215)  # 默认蓝色
+    _current_color = (0, 120, 215)  # See code.
 
     @classmethod
     def get_current_color(cls) -> tuple[int, int, int]:
@@ -21,7 +21,7 @@ class ThemeManager:
         if not isinstance(color, tuple) or len(color) != 3:
             raise ValueError("颜色必须是包含3个整数的元组 (R, G, B)")
 
-        # 显式转换并验证范围
+        # See code.
         try:
             r, g, b = (int(color[0]), int(color[1]), int(color[2]))
         except (ValueError, TypeError, IndexError):
@@ -29,13 +29,13 @@ class ThemeManager:
         if not all(0 <= c <= 255 for c in (r, g, b)):
             raise ValueError("颜色值必须在0-255范围内")
 
-        # 如果颜色没有变化，直接返回，避免不必要的样式刷新
+        # ，，
         if cls._current_color == (r, g, b):
             return
 
         cls._current_color = (r, g, b)
 
-        # 转换为QColor并设置全局主题色
+        # QColor
         qcolor = QColor(r, g, b)
         setThemeColor(qcolor)
 
@@ -62,6 +62,6 @@ class ThemeManager:
         """
         saved_color = ctx.custom_config.theme_color
         cls._current_color = saved_color
-        # 设置到qfluentwidgets但不触发信号
+        # qfluentwidgets
         qcolor = QColor(saved_color[0], saved_color[1], saved_color[2])
         setThemeColor(qcolor)

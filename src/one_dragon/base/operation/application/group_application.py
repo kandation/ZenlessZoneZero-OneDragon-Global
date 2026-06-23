@@ -10,6 +10,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n import Lng
 
 
 class GroupApplication(Application):
@@ -27,16 +28,16 @@ class GroupApplication(Application):
             self,
             ctx=ctx,
             app_id=f'group_{group_id}',
-            op_name='%s %s' % (gt('执行应用组'), group_id),
+            op_name='%s %s' % (gt(Lng.OP_K_2A726A32B6), group_id),
             op_to_enter_game=op_to_enter_game,
         )
         self._group_id: str = group_id
 
         self._group_config: Optional[ApplicationGroupConfig] = None
-        self._current_app_idx: int = 0  # 当前运行的app 下标
-        self._fail_app_idx_list: list[int] = []  # 失败的app下标 未实现重试功能
+        self._current_app_idx: int = 0  # app
+        self._fail_app_idx_list: list[int] = []  # app
 
-    @operation_node(name='获取应用组配置', is_start_node=True)
+    @operation_node(Lng.OP_K_721512CD6A, is_start_node=True)
     def get_group_config(self) -> OperationRoundResult:
         """
         找出需要运行的app
@@ -51,9 +52,9 @@ class GroupApplication(Application):
         self._current_app_idx = 0
         return self.round_success()
 
-    @node_from(from_name='获取应用组配置')
-    @node_from(from_name='执行应用')  # STATUS_ALL_DONE 以外的情况，都需要继续循环
-    @operation_node(name='执行应用')
+    @node_from(from_name=Lng.OP_K_721512CD6A)
+    @node_from(from_name=Lng.OP_K_8185B85CAB)  # STATUS_ALL_DONE ，
+    @operation_node(Lng.OP_K_8185B85CAB)
     def run_app(self) -> OperationRoundResult:
         """
         运行任务
@@ -98,7 +99,7 @@ class GroupApplication(Application):
 
         return self.round_success(status=GroupApplication.STATUS_NEXT)
 
-    @node_from(from_name='执行应用', status=STATUS_ALL_DONE)
-    @operation_node(name='所有应用完成后')
+    @node_from(from_name=Lng.OP_K_8185B85CAB, status=STATUS_ALL_DONE)
+    @operation_node(Lng.OP_K_4593B8661F)
     def after_all_done(self) -> OperationRoundResult:
         return self.round_success(status=GroupApplication.STATUS_ALL_DONE)

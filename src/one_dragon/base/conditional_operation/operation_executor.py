@@ -7,7 +7,7 @@ from one_dragon.base.conditional_operation.atomic_op import AtomicOp
 from one_dragon.utils import thread_utils
 from one_dragon.utils.log_utils import log
 
-# 当前执行1个 新的打断1个 即理论最多2个同时运行
+# 1 1 2
 _od_op_task_executor = ThreadPoolExecutor(thread_name_prefix='_od_op_task_executor', max_workers=4)
 
 
@@ -22,12 +22,12 @@ class OperationExecutor:
         指令执行器 用于管理如何执行/终止一串指令
         """
         self.op_list: list[AtomicOp] = op_list
-        self.trigger_time: float = trigger_time  # 触发时间
+        self.trigger_time: float = trigger_time  # See code.
 
         self.running: bool = False
-        self._current_op: AtomicOp | None = None  # 当前执行的指令
-        self._async_ops: list[AtomicOp] = []  # 执行过异步操作
-        self._op_lock: Lock = Lock()  # 操作锁 用于保证stop里的一定是最后执行的op
+        self._current_op: AtomicOp | None = None  # See code.
+        self._async_ops: list[AtomicOp] = []  # See code.
+        self._op_lock: Lock = Lock()  # stopop
 
     def run_async(self) -> Future:
         """
@@ -47,7 +47,7 @@ class OperationExecutor:
         for idx in range(len(self.op_list)):
             with self._op_lock:
                 if not self.running:
-                    # 被stop中断了 不继续后续的操作
+                    # stop
                     break
                 self._current_op = self.op_list[idx]
                 if self._current_op.async_op:
@@ -55,7 +55,7 @@ class OperationExecutor:
                 future: Future = _od_op_task_executor.submit(self._current_op.execute)
                 future.add_done_callback(thread_utils.handle_future_result)
 
-            # 使用短超时循环等待，以便能响应 stop()
+            # ， stop()
             while not future.done():
                 if not self.running:
                     break
@@ -69,7 +69,7 @@ class OperationExecutor:
 
             with self._op_lock:
                 if not self.running:
-                    # 被stop中断了 那么应该认为这个op没有执行完 不进行后续判断
+                    # stop op
                     break
                 self._current_op = None
                 if self.running and idx == len(self.op_list) - 1:
@@ -85,7 +85,7 @@ class OperationExecutor:
         """
         with self._op_lock:
             if not self.running:
-                # _run里面已经把op执行完了 就不需要额外的停止操作了
+                # _runop
                 self._current_op = None
                 self._async_ops.clear()
                 return True

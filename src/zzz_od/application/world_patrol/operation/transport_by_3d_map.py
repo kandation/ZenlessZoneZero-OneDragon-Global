@@ -17,6 +17,7 @@ from zzz_od.application.world_patrol.world_patrol_area import (
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class TransportBy3dMap(ZOperation):
@@ -30,12 +31,12 @@ class TransportBy3dMap(ZOperation):
         """
         使用3D地图 传送指定的传送点
         """
-        ZOperation.__init__(self, ctx, op_name=gt('传送'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_TELEPORT))
 
         self.target_area: WorldPatrolArea = area
         self.target_tp_name: str = tp_name
 
-    @operation_node(name='初始回到大世界', is_start_node=True)
+    @operation_node(Lng.OP_K_606FBC0F06, is_start_node=True)
     def back_at_first(self) -> OperationRoundResult:
         current_screen = self.check_and_update_current_screen(self.last_screenshot, screen_name_list=['3D地图'])
         if current_screen == '3D地图':
@@ -43,8 +44,8 @@ class TransportBy3dMap(ZOperation):
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='初始回到大世界')
-    @operation_node(name='打开3D地图')
+    @node_from(from_name=Lng.OP_K_606FBC0F06)
+    @operation_node(Lng.OP_K_D09CBBCE58)
     def open_map(self) -> OperationRoundResult:
         current_screen = screen_utils.get_match_screen_name(self.ctx, self.last_screenshot, screen_name_list=['3D地图'])
         if current_screen == '3D地图':
@@ -53,18 +54,18 @@ class TransportBy3dMap(ZOperation):
 
         mini_map = self.ctx.world_patrol_service.cut_mini_map(self.last_screenshot)
         if mini_map.play_mask_found:
-            # 动态裁剪只负责确认小地图已出现和维护裁剪缓存；小地图入口足够大，点击静态框中心仍可稳定打开3D地图
-            self.round_by_click_area('大世界', '小地图')  # 不要求命中实际小地图中心
+            # ；，3D
+            self.round_by_click_area('大世界', '小地图')  # See code.
 
             return self.round_wait(status='点击打开3D地图', wait=1)
         else:
-            return self.round_retry(status='未发现地图', wait=1)
+            return self.round_retry(status=Lng.STATUS_K_BAD8372016, wait=1)
 
-    @node_from(from_name='选择子区域', success=False)  # 区域有子区域但找不到 说明选择区域错误
-    @node_from(from_name='关闭区域信息弹窗')  # 搜索失败 → 关闭弹窗 → 重新选区域
-    @node_from(from_name='初始回到大世界', status='3D地图')
-    @node_from(from_name='打开3D地图')
-    @operation_node(name='选择区域', node_max_retry_times=20)
+    @node_from(from_name=Lng.OP_K_E2A58D1CBB, success=False)  # See code.
+    @node_from(from_name=Lng.OP_K_47AD57D784)  # →  →
+    @node_from(from_name=Lng.OP_K_606FBC0F06, status=Lng.STATUS_K_C0FE612984)
+    @node_from(from_name=Lng.OP_K_D09CBBCE58)
+    @operation_node(Lng.UI_K_97D03D4621, node_max_retry_times=20)
     def choose_area(self) -> OperationRoundResult:
         if self.target_area.parent_area is None:
             target_area_name = self.target_area.area_name
@@ -77,7 +78,7 @@ class TransportBy3dMap(ZOperation):
         ocr_word_list = list(ocr_result_map.keys())
         target_cn = gt(target_area_name, 'game')
 
-        # 精确匹配优先 + 兜底模糊匹配（cutoff=0.8 避免相似名称误匹配，如"科研院旧址"与"港口工厂旧址"）
+        # + （cutoff=0.8 ，""""）
         target_word_idx = str_utils.find_in_list_with_fuzzy(target_cn, ocr_word_list, cutoff=0.8)
         if target_word_idx is not None:
             mrl = ocr_result_map.get(ocr_word_list[target_word_idx])
@@ -85,7 +86,7 @@ class TransportBy3dMap(ZOperation):
                 self.ctx.controller.click(mrl.max.center)
                 return self.round_success(wait=1)
 
-        # 精确匹配优先 + 兜底模糊匹配（目标不在屏幕内，判断滚动方向，不一致会导致列表反复上下滑动）
+        # + （，，）
         order_cn_list = [i.area_name for i in self.ctx.world_patrol_service.area_list]
         is_target_after: bool = str_utils.is_target_after_ocr_list(
             target_cn=target_area_name,
@@ -97,19 +98,19 @@ class TransportBy3dMap(ZOperation):
         start_point = area.center
         end_point = start_point + Point(0, 400 * (-1 if is_target_after else 1))
         self.ctx.controller.drag_to(start=start_point, end=end_point)
-        # 等待滚动动画稳定 避免动画中OCR识别到目标但点击位置偏移
+        # OCR
         return self.round_retry(wait=1)
 
-    @node_from(from_name='选择区域')
-    @operation_node(name='展开子区域列表')
+    @node_from(from_name=Lng.UI_K_97D03D4621)
+    @operation_node(Lng.OP_K_192BB969CB)
     def expand_sub_area(self) -> OperationRoundResult:
         if self.target_area.parent_area is None:
-            return self.round_success(status='无需选择')
+            return self.round_success(status=Lng.STATUS_K_27B1504194)
 
         return self.round_by_click_area('3D地图', '按钮-当前子区域')
 
-    @node_from(from_name='展开子区域列表')
-    @operation_node(name='选择子区域', node_max_retry_times=6)
+    @node_from(from_name=Lng.OP_K_192BB969CB)
+    @operation_node(Lng.OP_K_E2A58D1CBB, node_max_retry_times=6)
     def choose_sub_area(self) -> OperationRoundResult:
         return self.round_by_ocr_and_click(
             self.last_screenshot, self.target_area.area_name,
@@ -117,9 +118,9 @@ class TransportBy3dMap(ZOperation):
             retry_wait=1,
         )
 
-    @node_from(from_name='展开子区域列表', status='无需选择')
-    @node_from(from_name='选择子区域')
-    @operation_node(name='打开筛选')
+    @node_from(from_name=Lng.OP_K_192BB969CB, status=Lng.STATUS_K_27B1504194)
+    @node_from(from_name=Lng.OP_K_E2A58D1CBB)
+    @operation_node(Lng.OP_K_8294E0ED39)
     def open_filter(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '3D地图', '标题-标识点筛选')
         if result.is_success:
@@ -128,8 +129,8 @@ class TransportBy3dMap(ZOperation):
         self.round_by_click_area('3D地图', '按钮-筛选')
         return self.round_retry(wait=1)
 
-    @node_from(from_name='打开筛选')
-    @operation_node(name='筛选传送点')
+    @node_from(from_name=Lng.OP_K_8294E0ED39)
+    @operation_node(Lng.OP_K_4ABBD93A32)
     def choose_filter(self) -> OperationRoundResult:
         if self.target_area.is_hollow:
             target_word = '裂隙信标'
@@ -142,8 +143,8 @@ class TransportBy3dMap(ZOperation):
             retry_wait=1,
         )
 
-    @node_from(from_name='筛选传送点')
-    @operation_node(name='关闭筛选')
+    @node_from(from_name=Lng.OP_K_4ABBD93A32)
+    @operation_node(Lng.OP_K_61D93BC29B)
     def close_filter(self) -> OperationRoundResult:
         current_screen = self.check_and_update_current_screen(self.last_screenshot, screen_name_list=['3D地图'])
         if current_screen == '3D地图':
@@ -152,8 +153,8 @@ class TransportBy3dMap(ZOperation):
         self.round_by_click_area('3D地图', '按钮-关闭筛选')
         return self.round_wait(status='关闭筛选', wait=1)
 
-    @node_from(from_name='关闭筛选')
-    @operation_node(name='最小缩放', is_start_node=False)
+    @node_from(from_name=Lng.OP_K_61D93BC29B)
+    @operation_node(Lng.OP_K_58C812C241, is_start_node=False)
     def click_mini_scale(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('3D地图', '按钮-最小缩放')
         start_point = area.center
@@ -161,13 +162,13 @@ class TransportBy3dMap(ZOperation):
         self.ctx.controller.drag_to(start=start_point, end=end_point)
         return self.round_success()
 
-    @node_from(from_name='最小缩放')
-    @operation_node(name='初始化传送点搜索')
+    @node_from(from_name=Lng.OP_K_58C812C241)
+    @operation_node(Lng.OP_K_2E5E8BB0CB)
     def init_tp_search(self) -> OperationRoundResult:
         """
         初始化传送点搜索：获取目标传送点信息和搜索参数
         """
-        # 获取目标传送点信息
+        # See code.
         large_map = self.ctx.world_patrol_service.get_large_map_by_area_full_id(self.target_area.full_id)
         icon_word_list = []
         target_icon: WorldPatrolLargeMapIcon = None
@@ -180,7 +181,7 @@ class TransportBy3dMap(ZOperation):
             log.error(f'未找到目标传送点配置 {self.target_tp_name}')
             return self.round_fail(f'未找到目标传送点配置 {self.target_tp_name}')
 
-        # 存储搜索所需的信息
+        # See code.
         self.large_map = large_map
         self.icon_word_list = icon_word_list
         self.target_icon = target_icon
@@ -189,8 +190,8 @@ class TransportBy3dMap(ZOperation):
         log.info(f'初始化传送点搜索完成，目标：{self.target_tp_name}')
         return self.round_success()
 
-    @node_from(from_name='初始化传送点搜索')
-    @operation_node(name='搜索传送点循环', node_max_retry_times=8)
+    @node_from(from_name=Lng.OP_K_2E5E8BB0CB)
+    @operation_node(Lng.OP_K_DB2CEE37EA, node_max_retry_times=8)
     def search_tp_icon_loop(self) -> OperationRoundResult:
         """
         传送点搜索主循环：
@@ -201,7 +202,7 @@ class TransportBy3dMap(ZOperation):
         4. 导航计算 - 匹配检查或计算精确拖动方向
         5. 执行与循环 - 执行精确拖动操作并重新开始流程
         """
-        # 步骤1: 侦察 - 寻找所有可见的传送点图标
+        # 1:  -
         part = cv2_utils.crop_image_only(self.last_screenshot, self.map_area.rect)
 
         template1 = self.ctx.template_loader.get_template('map', '3d_map_tp_icon_1')
@@ -214,29 +215,29 @@ class TransportBy3dMap(ZOperation):
             ignore_inf=True,
         )
 
-        # 步骤2: 决策点 - 根据画面内是否有图标选择行动
+        # 2:  -
         if len(all_mrl) == 0:
-            # 情况A：画面内无任何图标 - 执行随机方向拖动
+            # A： -
             log.debug('画面内无传送点图标，执行随机拖动')
             self._perform_random_drag(self.map_area)
-            return self.round_retry(wait=0.5)  # 等待拖动完成后重试
+            return self.round_retry(wait=0.5)  # See code.
 
-        # 情况B：画面内有图标 - 依次尝试每个图标
+        # B： -
         log.debug(f'画面内发现 {len(all_mrl)} 个传送点图标，开始逐个检查')
 
-        # 首先检查所有图标，看是否有目标传送点
-        navigation_reference = None  # 用于导航的参考点
+        # ，
+        navigation_reference = None  # See code.
         for idx, selected_icon in enumerate(all_mrl):
             log.debug(f'检查第 {idx + 1}/{len(all_mrl)} 个图标')
 
-            # 步骤3: 交互与识别 - 点击图标并识别名称
-            # 点击图标
+            # 3:  -
+            # See code.
             click_pos = selected_icon.center + self.map_area.left_top
             self.ctx.controller.click(click_pos)
             time.sleep(1)
             self.screenshot()
 
-            # 检查是否出现前往按钮
+            # See code.
             found_go = self.round_by_find_area(
                 screen=self.last_screenshot,
                 screen_name='3D地图',
@@ -245,9 +246,9 @@ class TransportBy3dMap(ZOperation):
 
             if found_go.is_fail:
                 log.warning('点击图标后未找到前往按钮')
-                continue  # 尝试下一个图标
+                continue  # See code.
 
-            # OCR识别传送点名称
+            # OCR
             transport_area = self.ctx.screen_loader.get_area('3D地图', '标题-当前选择传送点')
             ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(
                 self.last_screenshot,
@@ -256,52 +257,52 @@ class TransportBy3dMap(ZOperation):
 
             if len(ocr_result_list) == 0:
                 log.warning('未能OCR识别到传送点名称')
-                continue  # 尝试下一个图标
+                continue  # See code.
 
             recognized_name = ocr_result_list[0].data
             log.debug(f'OCR识别到传送点名称：{recognized_name}')
 
-            # 匹配到具体的图标
+            # See code.
             icon_idx = str_utils.find_best_match_by_difflib(gt(recognized_name, 'game'), self.icon_word_list)
             if icon_idx is None or icon_idx < 0:
                 log.warning(f'无法匹配传送点名称：{recognized_name}')
-                continue  # 尝试下一个图标
+                continue  # See code.
 
             matched_icon = self.large_map.icon_list[icon_idx]
             log.debug(f'成功匹配到传送点：{matched_icon.icon_name}')
             current_icon_name = matched_icon.icon_name
 
-            # 步骤4: 导航计算
+            # 4:
             if current_icon_name == self.target_tp_name:
-                # 找到目标传送点！
+                # ！
                 log.info(f'找到目标传送点：{self.target_tp_name}')
                 return self.round_success()
 
-            # 记录第一个图标作为导航参考点
+            # See code.
             if navigation_reference is None:
                 navigation_reference = matched_icon
                 log.debug(f'记录导航参考点：{matched_icon.icon_name}({matched_icon.lm_pos.x}, {matched_icon.lm_pos.y})')
 
-        # 所有图标都检查完毕，没有找到目标，执行导航
+        # ，，
         if navigation_reference is not None:
-            # 步骤5: 使用参考点执行精确导航
+            # 5:
             log.debug(f'当前参考位置：{navigation_reference.icon_name}({navigation_reference.lm_pos.x}, {navigation_reference.lm_pos.y})')
             log.debug(f'目标位置：{self.target_tp_name}({self.target_icon.lm_pos.x}, {self.target_icon.lm_pos.y})')
 
-            # 计算目标相对于当前位置的方向
+            # See code.
             dx = self.target_icon.lm_pos.x - navigation_reference.lm_pos.x
             dy = self.target_icon.lm_pos.y - navigation_reference.lm_pos.y
 
-            # 标准化拖动距离（避免过小的移动）
+            # （）
             drag_distance = 300
             if abs(dx) > abs(dy):
-                # 主要沿X轴移动
-                # 目标在右侧(dx>0)时，需要向左拖动地图(drag_x<0)
+                # X
+                # (dx>0)，(drag_x<0)
                 drag_x = -drag_distance if dx > 0 else drag_distance
                 drag_y = -int(drag_distance * (dy / abs(dx))) if dx != 0 else 0
             else:
-                # 主要沿Y轴移动
-                # 目标在下方(dy>0)时，需要向上拖动地图(drag_y<0)
+                # Y
+                # (dy>0)，(drag_y<0)
                 drag_y = -drag_distance if dy > 0 else drag_distance
                 drag_x = -int(drag_distance * (dx / abs(dy))) if dy != 0 else 0
 
@@ -314,25 +315,25 @@ class TransportBy3dMap(ZOperation):
 
             self.ctx.controller.drag_to(start=start_point, end=end_point)
         else:
-            # 所有图标都识别失败，执行随机拖动
+            # ，
             log.debug('所有图标识别失败，执行随机拖动')
             self._perform_random_drag(self.map_area)
 
-        # 等待拖动完成后重试
+        # See code.
         return self.round_retry(wait=0.5)
 
     def _perform_random_drag(self, map_area: ScreenArea):
         """执行随机方向拖动"""
-        # 随机选择拖动方向
+        # See code.
         directions = [
-            Point(300, 0),    # 右
-            Point(-300, 0),   # 左
-            Point(0, 300),    # 下
-            Point(0, -300),   # 上
-            Point(300, 300),  # 右下
-            Point(-300, -300), # 左上
-            Point(300, -300), # 右上
-            Point(-300, 300), # 左下
+            Point(300, 0),    # See code.
+            Point(-300, 0),   # See code.
+            Point(0, 300),    # See code.
+            Point(0, -300),   # See code.
+            Point(300, 300),  # See code.
+            Point(-300, -300), # See code.
+            Point(300, -300), # See code.
+            Point(-300, 300), # See code.
         ]
 
         direction = random.choice(directions)
@@ -342,15 +343,15 @@ class TransportBy3dMap(ZOperation):
         log.debug(f'执行随机拖动：{direction}')
         self.ctx.controller.drag_to(start=start_point, end=end_point)
 
-    @node_from(from_name='搜索传送点循环', success=False)  # 搜索失败后关闭残留弹窗
-    @operation_node(name='关闭区域信息弹窗')
+    @node_from(from_name=Lng.OP_K_DB2CEE37EA, success=False)  # See code.
+    @operation_node(Lng.OP_K_47AD57D784)
     def close_area_info_popup(self) -> OperationRoundResult:
         """搜索失败后关闭残留的传送点信息弹窗"""
         self.round_by_find_and_click_area(self.last_screenshot, '3D地图', '按钮-区域信息-关闭')
         return self.round_success()
 
-    @node_from(from_name='搜索传送点循环')
-    @operation_node(name='点击前往')
+    @node_from(from_name=Lng.OP_K_DB2CEE37EA)
+    @operation_node(Lng.OP_K_BE5C1BFB70)
     def click_go(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(
             self.last_screenshot,
@@ -359,15 +360,15 @@ class TransportBy3dMap(ZOperation):
             retry_wait=1,
         )
 
-    @node_from(from_name='点击前往')
-    @operation_node(name='等待画面加载')
+    @node_from(from_name=Lng.OP_K_BE5C1BFB70)
+    @operation_node(Lng.OP_K_0907F145B7)
     def back_at_last(self) -> OperationRoundResult:
-        # allow_battle=True: 传送落地即进入战斗时直接返回，由调用方(如锄大地)处理战斗
+        # allow_battle=True: ，()
         op = BackToNormalWorld(self.ctx, allow_battle=True)
         op_result = op.execute()
         if op_result.success and op_result.status in {'发现地图', '大世界-战斗'}:
-            # 这两个状态只说明已回到大世界或落地进战斗，未必已经识别出普通/勘域；
-            # 传送目标类型是已知的，先同步 screen 名，保证小地图缓存按正确大世界类型命中。
+            # ，/；
+            # ， screen ，。
             screen_name = '大世界-普通'
             if self.target_area.is_hollow:
                 screen_name = '大世界-勘域'

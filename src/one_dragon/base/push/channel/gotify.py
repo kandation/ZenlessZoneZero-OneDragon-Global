@@ -7,6 +7,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class Gotify(PushChannel):
@@ -15,7 +16,7 @@ class Gotify(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="URL",
-                title="Gotify 地址",
+                title=gt(Lng.UI_K_4E291E8326),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="https://push.example.de:8080",
@@ -31,7 +32,7 @@ class Gotify(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="PRIORITY",
-                title="消息优先级",
+                title=gt(Lng.UI_K_A4C8147EDE),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.COMBO,
                 options=["", "0", "1", "2", "3", "4", "5"],
@@ -76,18 +77,18 @@ class Gotify(PushChannel):
             if not ok:
                 return False, msg
 
-            # Gotify 目前不支持图片推送，忽略图片参数
+            # Gotify ，
             if image is not None:
                 log.info("Gotify 暂不支持图片推送，仅发送文本消息")
 
-            # 构建请求数据
+            # See code.
             data = {
                 "title": title,
                 "message": content,
                 "priority": int(priority) if priority.isdigit() else 5
             }
 
-            # 构建完整URL
+            # URL
             full_url = f"{url}/message?token={token}"
 
             try:

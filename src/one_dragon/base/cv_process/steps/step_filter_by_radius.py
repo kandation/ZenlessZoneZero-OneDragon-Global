@@ -42,7 +42,7 @@ class CvStepFilterByRadius(CvStep):
         context.analysis_results.append(f"按半径过滤后剩余 {len(filtered_contours)} 个轮廓")
 
         if context.debug_mode:
-            # 重新绘制保留的轮廓和圆
+            # See code.
             display_with_drawings = context.display_image.copy()
             cv2.drawContours(display_with_drawings, filtered_contours, -1, (0, 255, 0), 2)
             for center, radius in circles_to_draw:

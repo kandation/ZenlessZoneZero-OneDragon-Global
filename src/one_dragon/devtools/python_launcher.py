@@ -18,29 +18,29 @@ from colorama import Fore, Style, init
 if TYPE_CHECKING:
     from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 
-# 初始化 colorama
+# colorama
 init(autoreset=True)
 
 def print_message(message, level="INFO"):
-    # 打印消息，带有时间戳和日志级别
+    # ，
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S,%f")[:-3]
     colors = {"INFO": Fore.CYAN, "ERROR": Fore.YELLOW + Style.BRIGHT, "PASS": Fore.GREEN}
     color = colors.get(level, Fore.WHITE)
     print(f"{timestamp} | {color}{level}{Style.RESET_ALL} | {message}")
 
 def verify_working_directory():
-    # 设置当前工作目录
+    # See code.
     if getattr(sys, 'frozen', False):
         cwd = os.path.dirname(sys.executable)
 
-    # 如果目录为空，使用当前工作目录
+    # ，
     if not cwd:
         cwd = os.getcwd()
 
     os.chdir(cwd)
     print_message(f"当前工作目录：{cwd}", "INFO")
 
-    # 验证路径是否存在问题
+    # See code.
     if any('\u4e00' <= char <= '\u9fff' for char in cwd):
         print_message("路径包含中文字符", "ERROR")
         sys.exit(1)
@@ -57,7 +57,7 @@ def configure_environment(ctx: OneDragonEnvContext, cwd):
         print_message("获取 UV 路径失败，请运行安装程序。", "ERROR")
         sys.exit(1)
 
-    # 配置环境变量
+    # See code.
     print_message("开始配置环境变量...", "INFO")
     os.environ.update({
         'PYTHONPATH': os.path.join(cwd, "src"),
@@ -93,15 +93,15 @@ def execute_python_script(
         print_message(f"PYTHONPATH 设置错误，无法找到 {app_file_path}", "ERROR")
         sys.exit(1)
 
-    # 构建 uv run 命令参数
+    # uv run
     run_args = ['run', '--frozen', '-m', app_module]
     if args:
         run_args.extend(args)
         print_message(f"传递参数：{' '.join(args)}", "INFO")
 
-    # 构建 PowerShell 命令参数列表
+    # PowerShell
     def escape_powershell_arg(arg):
-        # 转义 PowerShell 中的特殊字符
+        # PowerShell
         return arg.replace("'", "''").replace('"', '""')
 
     escaped_args = [escape_powershell_arg(arg) for arg in run_args]
@@ -109,10 +109,10 @@ def execute_python_script(
 
     if piped and os.name == 'nt':
 
-        # 创建Job对象
-        # 用于管理进程组，解决 `taskkill /f /im OneDragon-Launcher.exe` 后Python.exe进程仍然存活的问题
-        # 设置JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE后， OneDragon-Launcher.exe 退出后将会kill掉所有分配进Job对象的子进程
-        # （若希望进程从中jobobject逃离，则需要设置 JOB_OBJECT_LIMIT_BREAKAWAY_OK，并设置创建进程时使用 creationflags=subprocess.CREATE_BREAKAWAY_FROM_JOB）
+        # Job
+        # ， `taskkill /f /im OneDragon-Launcher.exe` Python.exe
+        # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE， OneDragon-Launcher.exe killJob
+        # （jobobject， JOB_OBJECT_LIMIT_BREAKAWAY_OK， creationflags=subprocess.CREATE_BREAKAWAY_FROM_JOB）
         # https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects
         # https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information
         kernel32 = ctypes.windll.kernel32
@@ -166,8 +166,8 @@ def execute_python_script(
         ):
             kernel32.CloseHandle(job_handle)
             raise OSError("SetInformationJobObject failed")
-        # 创建进程
-        # stdout, stderr 设置为 None 将会输出到当前程序相应的管道中
+        # See code.
+        # stdout, stderr  None
 
         process = subprocess.Popen(
             [uv_path] + run_args,
@@ -179,7 +179,7 @@ def execute_python_script(
             encoding='utf-8'
         )
 
-        # 将进程加入Job对象
+        # Job
         if not kernel32.AssignProcessToJobObject(job_handle, process._handle):
             try:
                 process.terminate()
@@ -187,14 +187,14 @@ def execute_python_script(
                 kernel32.CloseHandle(job_handle)
             raise OSError("AssignProcessToJobObject failed")
 
-        # 注册退出处理函数，当前程序退出时，尝试主动关闭Job对象
+        # ，，Job
         def _cleanup():
             with contextlib.suppress(Exception):
                 kernel32.CloseHandle(job_handle)
         atexit.register(_cleanup)
 
-        # 注册信号处理，当前程序收到CTRL+C信号时，将信号传递给python子进程，这会使得 `process.wait()` 退出, 并得到返回值
-        # 此时控制台打印的错误信息是子进程输出的
+        # ，CTRL+C，python， `process.wait()` ,
+        # See code.
         def _on_signal(signum, frame):
             try:
                 process.send_signal(signal.CTRL_BREAK_EVENT)
@@ -204,17 +204,17 @@ def execute_python_script(
         with contextlib.suppress(Exception):
             signal.signal(signal.SIGTERM, _on_signal)
 
-        # 等待进程结束
+        # See code.
         exit_code = 0
         try:
             exit_code = process.wait()
         finally:
             ctypes.windll.kernel32.CloseHandle(job_handle)
-        # 如果子进程退出码不为0，则以同样的退出码退出当前程序
+        # 0，
         if exit_code != 0:
             sys.exit(exit_code)
     else:
-        # 构建 PowerShell 命令
+        # PowerShell
         powershell_command = [
             "Start-Process",
             f"'{escape_powershell_arg(uv_path)}'",
@@ -224,7 +224,7 @@ def execute_python_script(
             "-PassThru"
         ]
         full_command = " ".join(powershell_command)
-        # 使用 subprocess.Popen 启动新的 PowerShell 窗口并执行命令
+        # subprocess.Popen  PowerShell
         subprocess.Popen(
             ["powershell", "-Command", full_command],
             creationflags=subprocess.CREATE_NO_WINDOW if no_windows else 0
@@ -246,7 +246,7 @@ def fetch_latest_code(ctx: OneDragonEnvContext) -> None:
         print_message(f'代码更新失败 {msg}', "ERROR")
 
 def run_python(app_path, no_windows: bool = True, args: list | None = None, piped: bool = False):
-    # 主函数
+    # See code.
     try:
         cwd = verify_working_directory()
         from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext

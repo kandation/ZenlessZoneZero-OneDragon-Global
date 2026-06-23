@@ -4,6 +4,7 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QListWidget,
 from qfluentwidgets import FluentIcon, PushButton, BodyLabel
 
 from one_dragon.base.config.config_item import ConfigItem
+from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.combo_box import ComboBox
 from one_dragon_qt.widgets.editable_combo_box import EditableComboBox
@@ -16,6 +17,7 @@ from zzz_od.application.world_patrol.world_patrol_service import (
     WorldPatrolService, WorldPatrolEntry, WorldPatrolArea
 )
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class WorldPatrolRouteListInterface(VerticalScrollInterface):
@@ -25,22 +27,22 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         self.ctx: ZContext = ctx
         self.world_patrol_service: WorldPatrolService = ctx.world_patrol_service
 
-        # 数据
+        # See code.
         self.chosen_entry: WorldPatrolEntry | None = None
         self.chosen_area: WorldPatrolArea | None = None
         self.current_route_list: WorldPatrolRouteList | None = None
-        self.available_routes: list = []  # 当前区域可用的路线
+        self.available_routes: list = []  # See code.
 
         VerticalScrollInterface.__init__(
             self,
             content_widget=None,
             object_name='world_patrol_route_list_interface',
-            nav_text_cn='路线列表',
+            nav_text_cn=Lng.UI_K_5A90844D33,
             parent=parent,
         )
 
     def get_content_widget(self):
-        # 主容器A，水平布局
+        # A，
         main_widget = QWidget()
         main_layout = QHBoxLayout(main_widget)
         main_layout.setContentsMargins(0, 0, 0, 0)
@@ -58,40 +60,40 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         control_layout.setContentsMargins(0, 0, 0, 0)
         control_layout.setSpacing(12)
 
-        # 路线列表管理
+        # See code.
         self.route_list_combo = EditableComboBox()
         self.route_list_combo.currentIndexChanged.connect(self.on_route_list_changed)
 
         self.list_type_combo = ComboBox()
         self.list_type_combo.set_items([
-            ConfigItem('白名单', RouteListType.WHITELIST),
-            ConfigItem('黑名单', RouteListType.BLACKLIST),
+            ConfigItem(Lng.UI_K_F6F18E0979, RouteListType.WHITELIST),
+            ConfigItem(Lng.UI_K_BCBFE2F27B, RouteListType.BLACKLIST),
         ])
         self.list_type_combo.currentIndexChanged.connect(self.on_list_type_changed)
         list_card = MultiPushSettingCard(
             icon=FluentIcon.FOLDER,
-            title='名单选择',
+            title=gt(Lng.UI_K_AAF68AC571),
             btn_list=[self.route_list_combo, self.list_type_combo],
         )
         control_layout.addWidget(list_card)
 
-        self.new_list_btn = PushButton(text='新建')
+        self.new_list_btn = PushButton(text=gt(Lng.UI_K_26BB841878))
         self.new_list_btn.clicked.connect(self.on_new_list_clicked)
-        self.save_list_btn = PushButton(text='保存')
+        self.save_list_btn = PushButton(text=gt(Lng.UI_SAVE))
         self.save_list_btn.clicked.connect(self.on_save_list_clicked)
-        self.delete_list_btn = PushButton(text='删除')
+        self.delete_list_btn = PushButton(text=gt(Lng.UI_DELETE))
         self.delete_list_btn.clicked.connect(self.on_delete_list_clicked)
-        self.cancel_btn = PushButton(text='取消')
+        self.cancel_btn = PushButton(text=gt(Lng.UI_CANCEL))
         self.cancel_btn.clicked.connect(self.on_cancel_clicked)
 
         list_mgmt_card = MultiPushSettingCard(
             icon=FluentIcon.SAVE,
-            title='编辑',
+            title=gt(Lng.UI_K_95B351C862),
             btn_list=[self.new_list_btn, self.save_list_btn, self.delete_list_btn, self.cancel_btn],
         )
         control_layout.addWidget(list_mgmt_card)
 
-        # 区域选择
+        # See code.
         self.entry_combo_box = EditableComboBox()
         self.entry_combo_box.currentIndexChanged.connect(self.on_entry_changed)
         self.area_combo_box = EditableComboBox()
@@ -99,35 +101,35 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
 
         area_card = MultiPushSettingCard(
             icon=FluentIcon.GLOBE,
-            title='区域选择',
+            title=gt(Lng.UI_K_792C07C3D0),
             btn_list=[self.entry_combo_box, self.area_combo_box]
         )
         control_layout.addWidget(area_card)
 
-        # 路线操作
-        self.add_area_btn = PushButton(text='添加整个区域')
+        # See code.
+        self.add_area_btn = PushButton(text=gt(Lng.UI_K_01971608E5))
         self.add_area_btn.clicked.connect(self.on_add_area_clicked)
-        self.add_route_btn = PushButton(text='添加单条路线')
+        self.add_route_btn = PushButton(text=gt(Lng.UI_K_A8A5D70E19))
         self.add_route_btn.clicked.connect(self.on_add_route_clicked)
 
         route_ops_card = MultiPushSettingCard(
             icon=FluentIcon.ADD,
-            title='添加路线',
+            title=gt(Lng.UI_K_9699000025),
             btn_list=[self.add_area_btn, self.add_route_btn]
         )
         control_layout.addWidget(route_ops_card)
 
-        # 顺序调整
-        self.move_up_btn = PushButton(text='上移')
+        # See code.
+        self.move_up_btn = PushButton(text=gt(Lng.OP_K_315EACD193))
         self.move_up_btn.clicked.connect(self.on_move_up_clicked)
-        self.move_down_btn = PushButton(text='下移')
+        self.move_down_btn = PushButton(text=gt(Lng.OP_K_17ACD250DA))
         self.move_down_btn.clicked.connect(self.on_move_down_clicked)
-        self.remove_btn = PushButton(text='移除')
+        self.remove_btn = PushButton(text=gt(Lng.UI_K_86048B4FEA))
         self.remove_btn.clicked.connect(self.on_remove_clicked)
 
         order_card = MultiPushSettingCard(
             icon=FluentIcon.UP,
-            title='顺序调整',
+            title=gt(Lng.UI_K_A1C72315E1),
             btn_list=[self.move_up_btn, self.move_down_btn, self.remove_btn]
         )
         control_layout.addWidget(order_card)
@@ -142,18 +144,18 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         list_layout.setContentsMargins(0, 0, 0, 0)
         list_layout.setSpacing(12)
 
-        # 标题
-        title_label = BodyLabel('路线列表')
+        # See code.
+        title_label = BodyLabel(gt(Lng.UI_K_5A90844D33))
         title_label.setStyleSheet("font-size: 16px; font-weight: bold;")
         list_layout.addWidget(title_label)
 
-        # 路线列表
+        # See code.
         self.route_list_widget = QListWidget()
         self.route_list_widget.itemSelectionChanged.connect(self.on_selection_changed)
         list_layout.addWidget(self.route_list_widget)
 
-        # 可用路线列表
-        available_label = BodyLabel('当前区域可用路线')
+        # See code.
+        available_label = BodyLabel(gt(Lng.UI_K_AD7D40213B))
         available_label.setStyleSheet("font-size: 14px; font-weight: bold;")
         list_layout.addWidget(available_label)
 
@@ -189,7 +191,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             display_name = f"{route_list.name} ({route_list.list_type})"
             list_items.append(ConfigItem(display_name, route_list))
 
-        # 添加空选项
+        # See code.
         self.route_list_combo.set_items(list_items, self.current_route_list)
 
     def _update_btn_display(self):
@@ -233,7 +235,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         if self.chosen_area is None:
             return
 
-        # 获取当前区域的所有路线
+        # See code.
         routes = self.world_patrol_service.get_world_patrol_routes_by_area(self.chosen_area)
         self.available_routes = routes
 
@@ -243,12 +245,12 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
             item.setData(Qt.ItemDataRole.UserRole, route)
             self.source_route_list_widget.addItem(item)
 
-    # 事件处理方法
+    # See code.
     def on_route_list_changed(self, idx: int):
         """路线列表选择变化"""
         self.current_route_list = self.route_list_combo.itemData(idx)
         if self.current_route_list is not None:
-            # 更新列表类型显示
+            # See code.
             if self.current_route_list.list_type == RouteListType.WHITELIST:
                 self.list_type_combo.setCurrentIndex(0)
             else:
@@ -282,7 +284,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
                 list_type=RouteListType.WHITELIST
             )
             self._update_route_list_combo()
-            # 选择新建的列表
+            # See code.
             for i in range(self.route_list_combo.count()):
                 if self.route_list_combo.itemData(i) == self.current_route_list:
                     self.route_list_combo.setCurrentIndex(i)
@@ -330,7 +332,7 @@ class WorldPatrolRouteListInterface(VerticalScrollInterface):
         if self.current_route_list is None or self.chosen_area is None:
             return
 
-        # 显示可用路线选择对话框
+        # See code.
         if not self.available_routes:
             QMessageBox.information(self, '提示', '当前区域没有可用路线')
             return

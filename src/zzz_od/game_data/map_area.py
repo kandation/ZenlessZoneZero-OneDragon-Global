@@ -91,9 +91,9 @@ class MapAreaService:
 
         result = target_idx - current_idx
         length = len(self.area_list)
-        if result > 0 and length - result < result:  # 右边走太远了 走左边
+        if result > 0 and length - result < result:  # See code.
             result = -(length - result)
-        elif result < 0 and length - (-result) < (-result):  # 左边走太远了 走右边
+        elif result < 0 and length - (-result) < (-result):  # See code.
             result = length - (-result)
 
         return result

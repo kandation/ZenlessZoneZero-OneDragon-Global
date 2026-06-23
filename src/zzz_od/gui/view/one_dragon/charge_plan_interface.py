@@ -47,6 +47,7 @@ from zzz_od.application.notorious_hunt.notorious_hunt_config import (
     NotoriousHuntBuffEnum,
 )
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class ChargePlanCard(DraggableListItem):
@@ -63,7 +64,7 @@ class ChargePlanCard(DraggableListItem):
         self.plan: ChargePlanItem = plan
         self.config: ChargePlanConfig = config
 
-        # 创建所有控件
+        # See code.
         self.category_combo_box = ComboBox()
         self.category_combo_box.currentIndexChanged.connect(self._on_category_changed)
 
@@ -85,11 +86,11 @@ class ChargePlanCard(DraggableListItem):
         self.auto_battle_combo_box = ComboBox()
         self.auto_battle_combo_box.currentIndexChanged.connect(self._on_auto_battle_changed)
 
-        run_times_label = CaptionLabel(text=gt('已运行次数'))
+        run_times_label = CaptionLabel(text=gt(Lng.UI_RUNS_COMPLETED))
         self.run_times_input = LineEdit()
         self.run_times_input.textChanged.connect(self._on_run_times_changed)
 
-        plan_times_label = CaptionLabel(text=gt('计划次数'))
+        plan_times_label = CaptionLabel(text=gt(Lng.UI_PLANNED_RUNS))
         self.plan_times_input = LineEdit()
         self.plan_times_input.textChanged.connect(self._on_plan_times_changed)
 
@@ -98,7 +99,7 @@ class ChargePlanCard(DraggableListItem):
         self.del_btn = ToolButton(FluentIcon.DELETE, None)
         self.del_btn.clicked.connect(self._on_del_clicked)
 
-        # 创建 MultiLineSettingCard 作为 content_widget
+        # MultiLineSettingCard  content_widget
         content_widget = MultiLineSettingCard(
             icon=FluentIcon.CALENDAR,
             title='',
@@ -123,7 +124,7 @@ class ChargePlanCard(DraggableListItem):
             ]
         )
 
-        # 调用 DraggableListItem 的 __init__
+        # DraggableListItem  __init__
         DraggableListItem.__init__(
             self,
             data=plan,
@@ -167,7 +168,7 @@ class ChargePlanCard(DraggableListItem):
         """
         初始化预备编队的下拉框
         """
-        config_list = ([ConfigItem('游戏内配队', -1)] +
+        config_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                        [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])
         self.predefined_team_opt.set_items(config_list, self.plan.predefined_team_idx)
 
@@ -377,7 +378,7 @@ class DoubleRewardEventConfigCard(MultiLineSettingCard):
         """
         初始化预备编队的下拉框。
         """
-        config_list = ([ConfigItem('游戏内配队', -1)] +
+        config_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                        [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])
         self.predefined_team_opt.set_items(config_list, self.plan.predefined_team_idx)
 
@@ -417,7 +418,7 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
             self,
             object_name='zzz_charge_plan_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='体力计划'
+            nav_text_cn=Lng.UI_K_391D6EA1E7
         )
 
         self.config: ChargePlanConfig | None = None
@@ -427,29 +428,29 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.help_opt = HelpCard(
             url='https://one-dragon.com/zzz/zh/feat_one_dragon/charge_plan.html',
-            title='体力计划说明',
-            content='合理安排每日体力消耗，支持自定义优先级和循环执行',
+            title=gt(Lng.UI_K_162BDDBAF2),
+            content=gt(Lng.UI_K_C4DE7E5950),
         )
         self.content_widget.add_widget(self.help_opt)
 
-        self.loop_opt = SwitchSettingCard(icon=FluentIcon.SYNC, title='循环执行', content='开启后，全部计划均达到计划次数后，已运行次数会清零并开始下一轮')
-        self.skip_plan_opt = SwitchSettingCard(icon=FluentIcon.FLAG, title='跳过计划', content='开启后，某项计划因电量不足且无法恢复达标时，会依次尝试后续计划')
+        self.loop_opt = SwitchSettingCard(icon=FluentIcon.SYNC, title=gt(Lng.UI_K_77E5B6821D), content=gt(Lng.UI_K_34A686F996))
+        self.skip_plan_opt = SwitchSettingCard(icon=FluentIcon.FLAG, title=gt(Lng.UI_K_FC1E5D6617), content=gt(Lng.UI_K_5FA6DE98A7))
         self.content_widget.add_widget(HorizontalSettingCardGroup([self.loop_opt, self.skip_plan_opt], spacing=6))
 
-        self.daily_reset_plan_times_opt = SwitchSettingCard(icon=FluentIcon.HISTORY, title='每日重置', content='开启后，每天首次运行体力计划前，会将所有体力计划已运行次数清零')
-        self.restore_charge_opt = ComboBoxSettingCard(icon=FluentIcon.ADD_TO, title='恢复电量', content='体力不足时按所选方式恢复。若提取后仍不足以触发挑战则会跳过提取', options_enum=RestoreChargeEnum)
+        self.daily_reset_plan_times_opt = SwitchSettingCard(icon=FluentIcon.HISTORY, title=gt(Lng.UI_K_D98F5FF5A6), content=gt(Lng.UI_K_62E33CEA63))
+        self.restore_charge_opt = ComboBoxSettingCard(icon=FluentIcon.ADD_TO, title=gt(Lng.OP_K_AE21163420), content=gt(Lng.UI_K_D0E63E39F7), options_enum=RestoreChargeEnum)
         self.content_widget.add_widget(HorizontalSettingCardGroup([self.daily_reset_plan_times_opt, self.restore_charge_opt], spacing=6))
 
         self.double_reward_group = ExpandSettingCardGroup(
             icon=FluentIcon.FLAG,
-            title='双倍活动',
-            content='有活动时自动添加对应任务',
+            title=gt(Lng.UI_K_9011EE8093),
+            content=gt(Lng.UI_K_A634510766),
         )
         self.content_widget.add_widget(self.double_reward_group)
 
-        # 自动识别实战模拟室双倍活动开关
+        # See code.
         self.double_reward_opt = SwitchSettingCard(
-            icon=FluentIcon.FLAG, title='启用双倍活动'
+            icon=FluentIcon.FLAG, title=gt(Lng.UI_K_26F59FFEB4)
         )
         self.double_reward_opt.value_changed.connect(
             self.on_double_reward_changed
@@ -468,7 +469,7 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
             self.combat_simulation_double_reward_config_card
         )
 
-        self.cancel_btn = PushButton(icon=FluentIcon.CANCEL, text=gt('撤销'))
+        self.cancel_btn = PushButton(icon=FluentIcon.CANCEL, text=gt(Lng.UI_K_BD9FCF46B4))
         self.cancel_btn.setEnabled(False)
         self.cancel_btn.clicked.connect(self._on_cancel_clicked)
 
@@ -486,17 +487,17 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
             self.cancel_btn,
             self.remove_all_completed_btn,
             self.remove_all_btn
-        ], icon=FluentIcon.DELETE, title='删除体力计划')
+        ], icon=FluentIcon.DELETE, title=gt(Lng.UI_K_C3D3DEBBF7))
         self.content_widget.add_widget(self.remove_setting_card)
 
-        # 创建可拖动的列表容器
+        # See code.
         self.drag_list = DraggableList()
         self.drag_list.order_changed.connect(self._on_order_changed)
         self.content_widget.add_widget(self.drag_list)
 
         self.card_list: list[ChargePlanCard] = []
 
-        self.plus_btn = PrimaryPushButton(text=gt('新增'))
+        self.plus_btn = PrimaryPushButton(text=gt(Lng.UI_ADD_NEW))
         self.plus_btn.clicked.connect(self._on_add_clicked)
         self.content_widget.add_widget(self.plus_btn, stretch=1)
 
@@ -537,7 +538,7 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
     def update_plan_list_display(self):
         plan_list = self.config.plan_list
 
-        # 清空原来的卡片再创建新的卡片, 以防止部分信息未更新
+        # ,
         self.drag_list.clear()
         self.card_list.clear()
         idx = 0
@@ -549,11 +550,11 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
             card.move_top.connect(self._on_plan_item_move_top)
 
             self.card_list.append(card)
-            # 使用 DraggableList 的 add_list_item 方法直接添加 ChargePlanCard
+            # DraggableList  add_list_item  ChargePlanCard
             self.drag_list.add_list_item(card)
             idx += 1
 
-        # 更新所有卡片的显示
+        # See code.
         for idx, plan in enumerate(plan_list):
             self.card_list[idx].update_item(plan, idx)
 
@@ -579,8 +580,8 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
     def _on_remove_all_completed_clicked(self) -> None:
         dialog = Dialog('警告', '是否删除所有已完成的体力计划？', self)
         dialog.setTitleBarVisible(False)
-        dialog.yesButton.setText('确定')
-        dialog.cancelButton.setText('取消')
+        dialog.yesButton.setText(gt(Lng.UI_OK))
+        dialog.cancelButton.setText(gt(Lng.UI_CANCEL))
         if dialog.exec():
             self.plan_list_backup = self.config.plan_list.copy()
             not_completed_plans = [plan for plan in self.config.plan_list
@@ -593,8 +594,8 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
     def _on_remove_all_clicked(self) -> None:
         dialog = Dialog('警告', '是否删除所有体力计划？', self)
         dialog.setTitleBarVisible(False)
-        dialog.yesButton.setText('确定')
-        dialog.cancelButton.setText('取消')
+        dialog.yesButton.setText(gt(Lng.UI_OK))
+        dialog.cancelButton.setText(gt(Lng.UI_CANCEL))
         if dialog.exec():
             self.plan_list_backup = self.config.plan_list.copy()
             self.config.plan_list.clear()
@@ -614,20 +615,20 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
         Args:
             new_data_list: 新顺序的数据列表
         """
-        # 更新配置中的 plan_list 顺序
+        # plan_list
         self.config.plan_list = new_data_list
         self.config.save()
 
-        # 重新构建 card_list 的顺序
+        # card_list
         new_card_list: list[ChargePlanCard] = []
         for data in new_data_list:
-            # 找到对应数据的 card
+            # card
             for card in self.card_list:
                 if card.data == data:
                     new_card_list.append(card)
                     break
         self.card_list = new_card_list
 
-        # 更新所有卡片的索引
+        # See code.
         for idx, card in enumerate(self.card_list):
             card.update_item(card.data, idx)

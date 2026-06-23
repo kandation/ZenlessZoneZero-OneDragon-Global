@@ -59,17 +59,17 @@ class HollowZeroMapService:
         :return:
         """
         start_time = time.time()
-        # 当前帧的地图
+        # See code.
         current_map = self.cal_current_map_by_screen(screen, screenshot_time)
         if current_map is None:
             return None
 
-        # 尝试与过去识别的结果合并
+        # See code.
         merge_idx: int = -1
         merge_map: HollowZeroMap = current_map
         for i in range(len(self.map_list)):
             old_map = self.map_list[i]
-            # 判断是一样的地图 才有可能进行合并
+            # See code.
             if not hollow_map_utils.is_same_map(current_map, old_map):
                 continue
 
@@ -125,7 +125,7 @@ def __debug_cal_current_map_by_screen():
     cv2_utils.show_image(result_img, wait=0)
     import cv2
     cv2.destroyAllWindows()
-    # print(current_map.contains_entry('业绩考察点'))
+    # print(current_map.contains_entry(''))
     print(next_node_to_move.pos)
     print(to_click)
 

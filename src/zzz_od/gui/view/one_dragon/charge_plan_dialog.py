@@ -11,6 +11,7 @@ from zzz_od.application.charge_plan.charge_plan_config import (
     ChargePlanItem,
 )
 from zzz_od.gui.view.one_dragon.charge_plan_interface import ChargePlanCard
+from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from zzz_od.context.zzz_context import ZContext
@@ -24,10 +25,10 @@ class ChargePlanDialog(MessageBoxBase):
 
         super().__init__(parent)
 
-        self.yesButton.setText(gt('确定'))
-        self.cancelButton.setText(gt('取消'))
+        self.yesButton.setText(gt(Lng.UI_OK))
+        self.cancelButton.setText(gt(Lng.UI_CANCEL))
 
-        self.titleLabel = SubtitleLabel(text=gt('新增体力计划'))
+        self.titleLabel = SubtitleLabel(text=gt(Lng.UI_K_D1071D9567))
         self.viewLayout.addWidget(self.titleLabel)
 
         self._setup_card()
@@ -47,7 +48,7 @@ class ChargePlanDialog(MessageBoxBase):
             predefined_team_idx=0,
             notorious_hunt_buff_num=1,
         )
-        # 使用 DraggableList 包裹，与主界面保持一致
+        # DraggableList ，
         self.card = ChargePlanCard(self.ctx, idx=-1, plan=self.plan, config=self.config)
         self.card.move_top_btn.hide()
         self.card.del_btn.hide()

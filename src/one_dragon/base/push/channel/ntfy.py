@@ -8,6 +8,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class Ntfy(PushChannel):
@@ -33,7 +34,7 @@ class Ntfy(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="PRIORITY",
-                title="消息优先级",
+                title=gt(Lng.UI_K_A4C8147EDE),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.COMBO,
                 options=["1", "2", "3", "4", "5"],
@@ -48,21 +49,21 @@ class Ntfy(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="USERNAME",
-                title="用户名称",
+                title=gt(Lng.UI_K_DFB8D511C7),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="ntfy 应用用户名"
             ),
             PushChannelConfigField(
                 var_suffix="PASSWORD",
-                title="用户密码",
+                title=gt(Lng.UI_K_697B07B971),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="ntfy 应用密码"
             ),
             PushChannelConfigField(
                 var_suffix="ACTIONS",
-                title="用户动作",
+                title=gt(Lng.UI_K_0565AA248F),
                 icon="APPLICATION",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="ntfy 用户动作，最多三个"
@@ -115,11 +116,11 @@ class Ntfy(PushChannel):
             encoded_str = encoded_bytes.decode("utf-8")
             return f"=?utf-8?B?{encoded_str}?="
 
-        # 使用 RFC 2047 编码 title
+        # RFC 2047  title
         encoded_title = encode_rfc2047(title)
 
         data_list = []
-        # 处理图片
+        # See code.
         if image is not None:
             image_bytes = self.image_to_bytes(image)
             if image_bytes is None:
@@ -129,21 +130,21 @@ class Ntfy(PushChannel):
             data_list.append(image_bytes.getvalue())
         data_list.append(content.encode(encoding="utf-8"))
 
-        # 构建请求头
+        # See code.
         headers = {"Title": encoded_title, "Priority": priority}
 
-        # 添加认证信息
+        # See code.
         if token:
             headers['Authorization'] = "Bearer " + token
         elif username and password:
             auth_str = f"{username}:{password}"
             headers['Authorization'] = "Basic " + base64.b64encode(auth_str.encode('utf-8')).decode('utf-8')
 
-        # 添加用户动作
+        # See code.
         if actions:
             headers['Actions'] = encode_rfc2047(actions)
 
-        # 构建完整URL
+        # URL
         full_url = f"{url}/{topic}"
 
         success_cnt = 0

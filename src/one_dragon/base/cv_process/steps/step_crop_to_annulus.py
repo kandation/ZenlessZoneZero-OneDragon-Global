@@ -37,26 +37,26 @@ class CvStepCropToAnnulus(CvStep):
 
         center = ((w // 2) + center_x_offset, (h // 2) + center_y_offset)
         outer_radius = max(0, (min(h, w) // 2) - outer_radius_reduction)
-        inner_radius = max(0, inner_radius)  # 确保内圆半径不为负
+        inner_radius = max(0, inner_radius)  # See code.
         notch_radius = max(0, notch_radius)
 
-        # 确保内圆半径不大于外圆半径
+        # See code.
         if inner_radius > outer_radius:
             inner_radius = outer_radius
 
-        # 1. 创建遮罩
+        # 1.
         mask = np.zeros((h, w), dtype=np.uint8)
         cv2.circle(mask, center, outer_radius, 255, -1)
         cv2.circle(mask, center, inner_radius, 0, -1)
 
-        # 2. 创建缺口
+        # 2.
         if notch_radius > 0:
             cv2.circle(mask, (notch_x, notch_y), notch_radius, 0, -1)
         
-        # 3. 应用遮罩
+        # 3.
         masked_image = cv2.bitwise_and(context.display_image, context.display_image, mask=mask)
 
-        # 4. 计算边界框并裁剪，移除黑边
+        # 4. ，
         x1 = max(0, center[0] - outer_radius)
         y1 = max(0, center[1] - outer_radius)
         x2 = min(w, center[0] + outer_radius)

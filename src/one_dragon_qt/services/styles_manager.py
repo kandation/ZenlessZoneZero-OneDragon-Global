@@ -25,7 +25,7 @@ class OdQtStyleSheet(StyleSheetBase, Enum):
     PIVOT = "pivot"
     MULTI_SELECTION_COMBO_BOX = "multi_selection_combo_box"
 
-    # 窗口配置样式
+    # See code.
     STACKED_WIDGET = "stacked_widget"
     TITLE_BAR = "title_bar"
     NAVIGATION_INTERFACE = "navigation_interface"

@@ -3,10 +3,10 @@ from typing import Any
 
 
 class OperationRoundResultEnum(Enum):
-    RETRY = 0  # 重试
-    SUCCESS = 1  # 成功
-    WAIT = 2  # 等待 本轮不计入
-    FAIL = -1  # 失败
+    RETRY = 0  # See code.
+    SUCCESS = 1  # See code.
+    WAIT = 2  # See code.
+    FAIL = -1  # See code.
 
 
 class OperationRoundResult:

@@ -5,23 +5,24 @@ from enum import Enum
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.utils import os_utils
+from one_dragon.i18n import Lng
 
 DEFAULT_ENV_PATH = os_utils.get_path_under_work_dir('.install')
-DEFAULT_UV_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'uv')  # 默认的uv文件夹路径
-DEFAULT_UV_PATH = os.path.join(DEFAULT_UV_DIR_PATH, 'uv.exe')  # 默认的uv.exe文件路径
-DEFAULT_PYTHON_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'python')  # 默认的python文件夹路径
-DEFAULT_WHEELS_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'wheels')  # 默认的wheels文件夹路径
-DEFAULT_VENV_DIR_PATH = os_utils.get_path_under_work_dir('.venv')  # 默认的虚拟环境文件夹路径
-DEFAULT_VENV_PYTHON_PATH = os.path.join(DEFAULT_VENV_DIR_PATH, 'Scripts', 'python.exe')  # 默认的虚拟环境中python.exe的路径
+DEFAULT_UV_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'uv')  # uv
+DEFAULT_UV_PATH = os.path.join(DEFAULT_UV_DIR_PATH, 'uv.exe')  # uv.exe
+DEFAULT_PYTHON_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'python')  # python
+DEFAULT_WHEELS_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'wheels')  # wheels
+DEFAULT_VENV_DIR_PATH = os_utils.get_path_under_work_dir('.venv')  # See code.
+DEFAULT_VENV_PYTHON_PATH = os.path.join(DEFAULT_VENV_DIR_PATH, 'Scripts', 'python.exe')  # python.exe
 
-GH_PROXY_URL = 'https://ghfast.top'  # 免费代理的路径
+GH_PROXY_URL = 'https://ghfast.top'  # See code.
 
 
 class ProxyTypeEnum(Enum):
 
-    NONE = ConfigItem('无', 'None')
-    PERSONAL = ConfigItem('个人代理', 'personal')
-    GHPROXY = ConfigItem('GitHub 代理', 'ghproxy')
+    NONE = ConfigItem(Lng.UI_K_D81BB206A8, 'None')
+    PERSONAL = ConfigItem(Lng.UI_K_D0F2813620, 'personal')
+    GHPROXY = ConfigItem(Lng.UI_K_E9FB7A8C54, 'ghproxy')
 
 
 class RepositoryTypeEnum(Enum):
@@ -32,16 +33,16 @@ class RepositoryTypeEnum(Enum):
 
 class RegionEnum(Enum):
 
-    CHINA_GITEE = ConfigItem('中国 - Gitee', 'china_gitee')
-    CHINA_GHPROXY = ConfigItem('中国 - GitHub 代理', 'china_ghproxy')
-    OVERSEA = ConfigItem('海外', 'oversea')
+    CHINA_GITEE = ConfigItem(Lng.UI_K_98A4C5FA58, 'china_gitee')
+    CHINA_GHPROXY = ConfigItem(Lng.UI_K_87C4375FC1, 'china_ghproxy')
+    OVERSEA = ConfigItem(Lng.UI_K_860B874AD7, 'oversea')
 
 
 class PipSourceEnum(Enum):
 
-    PYPI = ConfigItem('官方', 'https://pypi.org/simple')
-    TSING_HUA = ConfigItem('清华大学', 'https://pypi.tuna.tsinghua.edu.cn/simple')
-    ALIBABA = ConfigItem('阿里云', 'https://mirrors.aliyun.com/pypi/simple')
+    PYPI = ConfigItem(Lng.UI_K_F5C3795BE5, 'https://pypi.org/simple')
+    TSING_HUA = ConfigItem(Lng.UI_K_EDB1D57AD7, 'https://pypi.tuna.tsinghua.edu.cn/simple')
+    ALIBABA = ConfigItem(Lng.UI_K_71ABFD4122, 'https://mirrors.aliyun.com/pypi/simple')
 
 class GitRemoteEnum(Enum):
 
@@ -51,8 +52,8 @@ class GitRemoteEnum(Enum):
 
 class GitBranchEnum(Enum):
 
-    MAIN = ConfigItem('主分支', 'main', desc='选择后请点击同步最新代码')
-    TEST = ConfigItem('测试分支', 'test', desc='选择后请点击同步最新代码')
+    MAIN = ConfigItem(Lng.UI_K_80B58375AB, 'main', desc='选择后请点击同步最新代码')
+    TEST = ConfigItem(Lng.UI_K_A9B8D8F814, 'test', desc='选择后请点击同步最新代码')
 
 
 class CpythonSourceEnum(Enum):
@@ -69,7 +70,7 @@ class EnvSourceEnum(Enum):
 
 class ScreenshotMethodEnum(Enum):
 
-    AUTO = ConfigItem('自动', 'auto')
+    AUTO = ConfigItem(Lng.UI_K_3AED2C11E9, 'auto')
     PRINT_WINDOW = ConfigItem('Print Window', 'print_window')
     BITBLT = ConfigItem('BitBlt', 'bitblt')
     MSS = ConfigItem('MSS', 'mss')

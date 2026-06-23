@@ -13,6 +13,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class OneDragonApp(Application):
@@ -35,10 +36,10 @@ class OneDragonApp(Application):
             op_to_enter_game=op_to_enter_game,
         )
 
-        self._instance_list: List[OneDragonInstance] = []  # 需要运行的实例
-        self._instance_idx: int = 0  # 当前运行的实例下标
-        self._instance_start_idx: int = 0  # 最初开始的实例下标
-        self._op_to_switch_account: Operation = op_to_switch_account  # 切换账号的op
+        self._instance_list: List[OneDragonInstance] = []  # See code.
+        self._instance_idx: int = 0  # See code.
+        self._instance_start_idx: int = 0  # See code.
+        self._op_to_switch_account: Operation = op_to_switch_account  # op
 
         self._last_account_config: GameAccountConfig | None = None
         self._last_controller: ControllerBase | None = None
@@ -73,8 +74,8 @@ class OneDragonApp(Application):
         if current_instance not in self._instance_list:
             self.ctx.switch_instance(self._instance_list[self._instance_idx].idx)
 
-    @node_from(from_name='切换账号后处理', status=STATUS_NEXT)  # 切换实例后重新开始
-    @operation_node(name='运行应用组', is_start_node=True)
+    @node_from(from_name=Lng.OP_K_AFD5DCD4EB, status=STATUS_NEXT)  # See code.
+    @operation_node(Lng.OP_K_D8E807F1ED, is_start_node=True)
     def run_group_app(self) -> OperationRoundResult:
         op = GroupApplication(
             ctx=self.ctx,
@@ -83,8 +84,8 @@ class OneDragonApp(Application):
         )
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='运行应用组')
-    @operation_node(name='切换实例配置', screenshot_before_round=False)
+    @node_from(from_name=Lng.OP_K_D8E807F1ED)
+    @operation_node(Lng.OP_K_C794CE99DE, screenshot_before_round=False)
     def switch_instance(self) -> OperationRoundResult:
         self._last_account_config = self.ctx.game_account_config
         self._last_controller = self.ctx.controller
@@ -98,50 +99,50 @@ class OneDragonApp(Application):
         if (self._last_account_config is not None
             and self._last_account_config.game_path != self.ctx.game_account_config.game_path
         ):
-            return self.round_success(status='游戏路径不同')
+            return self.round_success(status=Lng.STATUS_K_9A807AC9F2)
 
         return self.round_success()
 
-    @node_from(from_name='切换实例配置', status='游戏路径不同')
-    @operation_node(name='关闭游戏', screenshot_before_round=False)
+    @node_from(from_name=Lng.OP_K_C794CE99DE, status=Lng.STATUS_K_9A807AC9F2)
+    @operation_node(Lng.UI_K_9EE12CA5DC, screenshot_before_round=False)
     def close_game(self) -> OperationRoundResult:
-        # 刷新窗口句柄, 避免旧缓存导致误判
+        # ,
         if self._last_controller is None:
             return self.round_success()
 
         if self._last_controller.is_game_window_ready:
-            # 关闭游戏
+            # See code.
             self._last_controller.close_game()
             return self.round_retry('检查是否关闭成功', wait=3)
 
-        # 有时候游戏关闭了, 游戏占用的配置等文件没关闭, 故需等一会
+        # , ,
         log.info('等待游戏占用文件释放(10s)...')
         return self.round_success(wait=10)
 
-    @node_from(from_name='切换实例配置')
-    @operation_node(name='切换账号', screenshot_before_round=False)
+    @node_from(from_name=Lng.OP_K_C794CE99DE)
+    @operation_node(Lng.OP_SWITCH_ACCOUNT, screenshot_before_round=False)
     def switch_account(self) -> OperationRoundResult:
         if len(self._instance_list) == 1:
             return self.round_success('无需切换账号')
         if self._op_to_switch_account is None:
             return self.round_fail('未实现切换账号')
         else:
-            # return self.round_success(wait=1)  # 调试用
+            # return self.round_success(wait=1)  #
             return self.round_by_op_result(self._op_to_switch_account.execute())
 
-    @node_from(from_name='关闭游戏')
-    @operation_node(name='切换账号重新打开游戏', screenshot_before_round=False)
+    @node_from(from_name=Lng.UI_K_9EE12CA5DC)
+    @operation_node(Lng.OP_K_957F1BB254, screenshot_before_round=False)
     def after_close_game(self) -> OperationRoundResult:
         if self.op_to_enter_game is None:
             return self.round_fail('未提供打开游戏方式')
         else:
             return self.round_by_op_result(self.op_to_enter_game.execute())
 
-    @node_from(from_name='切换账号')
-    @node_from(from_name='切换账号重新打开游戏')
-    @operation_node(name='切换账号后处理', screenshot_before_round=False)
+    @node_from(from_name=Lng.OP_SWITCH_ACCOUNT)
+    @node_from(from_name=Lng.OP_K_957F1BB254)
+    @operation_node(Lng.OP_K_AFD5DCD4EB, screenshot_before_round=False)
     def after_switch_account(self) -> OperationRoundResult:
-        if self._instance_idx == self._instance_start_idx:  # 已经完成一轮了
+        if self._instance_idx == self._instance_start_idx:  # See code.
             return self.round_success(OneDragonApp.STATUS_ALL_DONE)
         else:
             return self.round_success(OneDragonApp.STATUS_NEXT)

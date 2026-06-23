@@ -62,28 +62,28 @@ class YamlConfig(YamlOperator):
         yml_path = os.path.join(dir_path, f'{self.module_name}.yml')
         sample_yml_path = os.path.join(dir_path, f'{self.module_name}.sample.yml')
 
-        # 只读sample文件模式
+        # sample
         if self._read_sample_only and os.path.exists(sample_yml_path):
             return sample_yml_path
 
-        # 指定文件存在时 直接使用
+        # See code.
         if os.path.exists(yml_path):
             return yml_path
 
-        # 备用文件存在时 复制使用
+        # See code.
         if self.backup_module_name is not None:
             backup_yml_path = os.path.join(dir_path, f'{self.backup_module_name}.yml')
             if os.path.exists(backup_yml_path):
                 shutil.copyfile(backup_yml_path, yml_path)
                 return yml_path
 
-        # 最后看是否有示例文件
+        # See code.
         if self._sample and os.path.exists(sample_yml_path):
             if self._copy_from_sample:
                 shutil.copyfile(sample_yml_path, yml_path)
             return sample_yml_path
 
-        # 冻结环境回退到 MEIPASS/resources
+        # MEIPASS/resources
         frozen_path = os_utils.get_resource_path(*sub_dir, f'{self.module_name}.yml')
         if os.path.exists(frozen_path):
             return frozen_path

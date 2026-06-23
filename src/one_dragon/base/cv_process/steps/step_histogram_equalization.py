@@ -12,7 +12,7 @@ class CvStepHistogramEqualization(CvStep):
         return "对灰度图像进行直方图均衡化，以增强全局对比度。对于光照过暗、过亮或对比度不足的图像有奇效。"
 
     def _execute(self, context: CvPipelineContext, **kwargs):
-        # 确保在灰度图上操作
+        # See code.
         if context.mask_image is not None and len(context.mask_image.shape) == 2:
             equalized_image = cv2.equalizeHist(context.mask_image)
             context.display_image = cv2.cvtColor(equalized_image, cv2.COLOR_GRAY2RGB)

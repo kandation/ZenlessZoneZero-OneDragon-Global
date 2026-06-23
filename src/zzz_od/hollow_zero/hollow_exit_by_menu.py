@@ -4,6 +4,7 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class HollowExitByMenu(ZOperation):
@@ -16,13 +17,13 @@ class HollowExitByMenu(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt('离开空洞', 'game')
+            op_name=gt(Lng.GAME_K_5F67C41F8F, 'game')
         )
 
-    @operation_node(name='点击菜单', is_start_node=True)
+    @operation_node(Lng.OP_K_7D1C5A0DE3, is_start_node=True)
     def click_menu(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '零号空洞-事件', '放弃')
-        if result.is_success:  # 点击到出现了放弃按钮为止
+        if result.is_success:  # See code.
             return self.round_success()
 
         result = self.round_by_click_area('零号空洞-事件', '菜单')
@@ -31,28 +32,28 @@ class HollowExitByMenu(ZOperation):
 
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='点击菜单')
-    @operation_node(name='点击离开')
+    @node_from(from_name=Lng.OP_K_7D1C5A0DE3)
+    @operation_node(Lng.OP_K_D1B98DC95E)
     def click_leave(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-事件', '放弃',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击离开')
-    @operation_node(name='确认离开')
+    @node_from(from_name=Lng.OP_K_D1B98DC95E)
+    @operation_node(Lng.OP_K_BC964B74DD)
     def confirm_leave(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-事件', '放弃-确认',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='确认离开')
-    @operation_node(name='点击完成', node_max_retry_times=20)
+    @node_from(from_name=Lng.OP_K_BC964B74DD)
+    @operation_node(Lng.OP_K_155149D24D, node_max_retry_times=20)
     def click_finish(self) -> OperationRoundResult:
-        # 这个按钮刚出现的时候可以按不到 需要重复按它
+        # See code.
         result = self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-事件', '通关-完成')
         if result.is_success:
             return self.round_wait(wait=1)
 
         result = self.round_by_find_area(self.last_screenshot, '零号空洞-入口', '街区')
-        if result.is_success:  # 点击直到返回显示街区为止
+        if result.is_success:  # See code.
             return self.round_success()
 
         return self.round_retry(wait=1)

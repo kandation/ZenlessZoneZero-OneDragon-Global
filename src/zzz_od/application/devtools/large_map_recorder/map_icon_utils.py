@@ -27,25 +27,25 @@ def extract_map_icon(
         else:
             merge_mask = cv2.bitwise_or(merge_mask, color_mask)
 
-    # 只裁剪有内容的部分
+    # See code.
     bw = np.where(merge_mask == 255)
     white_pixel_coordinates = list(zip(bw[1], bw[0]))
 
-    # 找到最大最小坐标值
+    # See code.
     max_x = max(white_pixel_coordinates, key=lambda i: i[0])[0]
     max_y = max(white_pixel_coordinates, key=lambda i: i[1])[1]
 
     min_x = min(white_pixel_coordinates, key=lambda i: i[0])[0]
     min_y = min(white_pixel_coordinates, key=lambda i: i[1])[1]
 
-    # 四边都留1像素的空白
+    # 1
     new_raw = np.zeros((max_y - min_y + 2, max_x - min_x + 2, 3), dtype=np.uint8)
     new_raw[1:-1, 1:-1, :] = template.raw[min_y:max_y, min_x:max_x, :]
 
     new_mask = np.zeros((max_y - min_y + 2, max_x - min_x + 2), dtype=np.uint8)
     new_mask[1:-1, 1:-1] = merge_mask[min_y:max_y, min_x:max_x]
 
-    # 使用的时候有mask 这里不扣图也没所谓
+    # mask
     # new_raw = cv2.bitwise_and(new_raw, new_raw, mask=new_mask)
 
     cv2_utils.show_image(new_raw, win_name='new_raw', wait=0)
@@ -59,64 +59,64 @@ def __debug_extract_map_icon(icon: str):
     ctx = ZContext()
 
     icon_map = {
-        # 传送点
+        # See code.
         '3d_map_tp_icon_1': [
             ((180, 180, 180), (255, 255, 255)),
             ((0, 0, 0), (20, 20, 20)),
         ],
 
-        # 传送点
+        # See code.
         '3d_map_tp_icon_2': [
             ((140, 140, 140), (255, 255, 255)),
         ],
 
-        # 传送点
+        # See code.
         'map_icon_01': [
             ((100, 100, 100), (255, 255, 255)),
         ],
 
-        # 玛瑟尔档案
+        # See code.
         'map_icon_02': [
             ((0, 90, 120), (60, 160, 180)),
             ((40, 170, 70), (60, 210, 100)),
         ],
 
-        # 小卡格车
+        # See code.
         'map_icon_03': [
             ((100, 100, 0), (170, 150, 80)),
             ((40, 170, 70), (60, 210, 100)),
         ],
 
-        # 战斗图标
+        # See code.
         'map_icon_04': [
             ((100, 0, 0), (180, 100, 100)),
             ((40, 170, 70), (60, 210, 100)),
         ],
 
-        # 采集点
+        # See code.
         'map_icon_05': [
             ((100, 80, 0), (170, 150, 80)),
             ((40, 170, 70), (60, 210, 100)),
         ],
 
-        # 应该是机关桥
+        # See code.
         'map_icon_06': [
             ((160, 160, 160), (230, 230, 230)),
         ],
 
-        # 秽浊流界
+        # See code.
         'map_icon_07': [
             ((160, 0, 0), (255, 255, 255)),
             ((0, 170, 0), (255, 255, 255)),
         ],
 
-        # 以太同调
+        # See code.
         'map_icon_08': [
             ((0, 0, 120), (255, 255, 255)),
             ((0, 170, 0), (255, 255, 255)),
         ],
 
-        # 流浪邦布想知道
+        # See code.
         'map_icon_09': [
             ((0, 0, 120), (255, 255, 255)),
             ((0, 170, 0), (255, 255, 255)),

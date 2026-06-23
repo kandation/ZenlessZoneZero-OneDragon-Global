@@ -7,6 +7,7 @@ from zzz_od.hollow_zero.event import hollow_event_utils
 from zzz_od.hollow_zero.event.event_ocr_result_handler import EventOcrResultHandler
 from zzz_od.hollow_zero.game_data.hollow_zero_event import HollowZeroSpecialEvent
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class DoorBattle(ZOperation):
@@ -26,10 +27,10 @@ class DoorBattle(ZOperation):
         ]
 
         for e in self.ctx.withered_domain.data_service.normal_events:
-            if e.entry_name == '门扉禁闭-侵蚀':  # 兼容识别错误的情况
+            if e.entry_name == '门扉禁闭-侵蚀':  # See code.
                 for opt in e.options:
                     self._handlers.append(EventOcrResultHandler(opt.option_name))
 
-    @operation_node(name='画面识别', is_start_node=True)
+    @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True)
     def check_screen(self) -> OperationRoundResult:
         return hollow_event_utils.check_event_text_and_run(self, self.last_screenshot, self._handlers)

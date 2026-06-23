@@ -10,15 +10,15 @@ from one_dragon.base.screen.screen_area import ScreenArea
 class ScreenInfo:
 
     def __init__(self, data: dict[str, Any]):
-        self.old_screen_id: str = data.get('screen_id', '')  # 旧的画面ID 用于保存时删掉旧文件
-        self.screen_id: str = data.get('screen_id', '')  # 画面ID 用于加载文件
-        self.screen_name: str = data.get('screen_name', '')  # 画面名称 用于显示
-        self.app_id: str = data.get('app_id', '')  # 所属应用ID 空字符串表示全局 screen
+        self.old_screen_id: str = data.get('screen_id', '')  # ID
+        self.screen_id: str = data.get('screen_id', '')  # ID
+        self.screen_name: str = data.get('screen_name', '')  # See code.
+        self.app_id: str = data.get('app_id', '')  # ID  screen
 
         self.screen_image: MatLike | None = None
 
-        self.pc_alt: bool = data.get('pc_alt', False)  # PC端点击是否需要使用ALT键
-        self.area_list: list[ScreenArea] = []  # 画面中包含的区域
+        self.pc_alt: bool = data.get('pc_alt', False)  # PCALT
+        self.area_list: list[ScreenArea] = []  # See code.
 
         data_area_list = data.get('area_list', [])
         for data_area in data_area_list:
@@ -57,15 +57,15 @@ class ScreenInfo:
                 color = (255, 0, 0)
                 thickness = 2
 
-            # 将框绘制在区域外侧，避免遮挡内容
-            # 通过调整坐标，让框的边缘位于区域外部
+            # ，
+            # ，
             half_thickness = thickness // 2
             outer_x1 = area.pc_rect.x1 - half_thickness
             outer_y1 = area.pc_rect.y1 - half_thickness
             outer_x2 = area.pc_rect.x2 + half_thickness
             outer_y2 = area.pc_rect.y2 + half_thickness
 
-            # 确保调整后的坐标在图像范围内
+            # See code.
             img_height, img_width = image.shape[:2]
             outer_x1 = max(0, outer_x1)
             outer_y1 = max(0, outer_y1)

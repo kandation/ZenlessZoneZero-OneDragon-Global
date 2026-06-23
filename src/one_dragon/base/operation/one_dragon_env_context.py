@@ -21,7 +21,7 @@ class OneDragonEnvContext:
         """
         self.installer_dir: Optional[str] = None
 
-    #------------------- 需要懒加载的都使用 @cached_property -------------------#
+    # -------------------  @cached_property -------------------#
 
     @cached_property
     def project_config(self):

@@ -4,6 +4,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.i18n import Lng
 
 
 class Bark(PushChannel):
@@ -12,7 +13,7 @@ class Bark(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="PUSH",
-                title="推送地址或 Key",
+                title=gt(Lng.UI_K_020005E248),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入 Bark 推送地址或 Key",
@@ -20,14 +21,14 @@ class Bark(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="DEVICE_KEY",
-                title="设备码",
+                title=gt(Lng.UI_K_42861CE8C8),
                 icon="PHONE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请填写设备码"
             ),
             PushChannelConfigField(
                 var_suffix="ARCHIVE",
-                title="推送是否存档",
+                title=gt(Lng.UI_K_FDC5810A64),
                 icon="FOLDER",
                 field_type=FieldTypeEnum.COMBO,
                 options=["", "1", "0"],
@@ -35,28 +36,28 @@ class Bark(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="GROUP",
-                title="推送分组",
+                title=gt(Lng.UI_K_40AF36CDCE),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请填写推送分组"
             ),
             PushChannelConfigField(
                 var_suffix="SOUND",
-                title="推送铃声",
+                title=gt(Lng.UI_K_F1194D6206),
                 icon="HEADPHONE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请填写铃声名称"
             ),
             PushChannelConfigField(
                 var_suffix="ICON",
-                title="推送图标",
+                title=gt(Lng.UI_K_17B2F68591),
                 icon="PHOTO",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请填写图标的URL"
             ),
             PushChannelConfigField(
                 var_suffix="LEVEL",
-                title="推送中断级别",
+                title=gt(Lng.UI_K_52D2671D5E),
                 icon="DATE_TIME",
                 field_type=FieldTypeEnum.COMBO,
                 options=["", "critical", "active", "timeSensitive", "passive"],
@@ -64,7 +65,7 @@ class Bark(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="URL",
-                title="推送跳转URL",
+                title=gt(Lng.UI_K_36F8D5215A),
                 icon="LINK",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请填写推送跳转URL"
@@ -105,19 +106,19 @@ class Bark(PushChannel):
             if len(bark_push) == 0:
                 return False, "PUSH 不能为空"
 
-            # 根据输入判断是完整URL还是Key
+            # URLKey
             if bark_push.startswith("http"):
                 url = bark_push
             else:
                 url = f'https://api.day.app/{bark_push}'
 
-            # 构建基础数据
+            # See code.
             data = {
                 "title": title,
                 "body": content,
             }
 
-            # 添加可选参数
+            # See code.
             archive = config.get('ARCHIVE')
             if archive:
                 data["isArchive"] = archive
@@ -142,7 +143,7 @@ class Bark(PushChannel):
             if url_param:
                 data["url"] = url_param
 
-            # 发送请求
+            # See code.
             headers = {"Content-Type": "application/json;charset=utf-8"}
             response = requests.post(
                 url=url,

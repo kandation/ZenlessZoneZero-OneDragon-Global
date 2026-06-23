@@ -76,7 +76,7 @@ class StateCalNode:
                 return not self.left_child.in_time_range(now)
         elif self.node_type == StateCalNodeType.STATE:
             diff = now - self.state_recorder.last_record_time
-            # log.debug('状态 [ %s ] 距离上次 %.2f, 要求区间 [%.2f, %.2f]' % (
+            # log.debug(' [ %s ]  %.2f,  [%.2f, %.2f]' % (
             #     self.state_recorder.state_name,
             #     999 if diff > 999 else diff,
             #     self.state_time_range_min,
@@ -85,7 +85,7 @@ class StateCalNode:
             time_valid = self.state_time_range_min <= diff <= self.state_time_range_max
             value_valid = True
             if self.state_value_range_min is not None and self.state_value_range_max is not None:
-                # log.debug('状态 [ %s ] 当前值 %s, 值要求区间 [%d, %d]' % (
+                # log.debug(' [ %s ]  %s,  [%d, %d]' % (
                 #     self.state_recorder.state_name,
                 #     self.state_recorder.last_value,
                 #     self.state_value_range_min,
@@ -144,37 +144,37 @@ def construct_state_cal_tree(
     if len(expr_str) == 0:
         return StateCalNode(StateCalNodeType.TRUE)
 
-    op_stack = []  # 运算符的压栈
-    op_idx_stack = []  # 运算符下标
-    node_stack = []  # 状态判断节点的压栈
+    op_stack = []  # See code.
+    op_idx_stack = []  # See code.
+    node_stack = []  # See code.
 
     expr_len = len(expr_str)
     idx = 0
     while idx < expr_len:
-        next_idx = idx + 1  # 下一个处理的下标位置
+        next_idx = idx + 1  # See code.
         display_idx = idx + 1
         c = expr_str[idx]
-        pop_op: bool = False  # 最后是否尝试弹出运算符
-        if c == ' ':  # 忽略空格字符串
+        pop_op: bool = False  # See code.
+        if c == ' ':  # See code.
             pass
-        elif c == '(':  # 左括号
+        elif c == '(':  # See code.
             if len(node_stack) > 0 and len(op_stack) == 0:
-                # 只有在表达式开头(前方还没有任何状态判断)的左括号，前方可以没有运算符
+                # ()，
                 raise ValueError('位置 %d 的左括号 前方缺少运算符' % display_idx)
 
-            op_stack.append(c)  # 压入左括号
+            op_stack.append(c)  # See code.
             op_idx_stack.append(c)
-        elif c == ')':  # 右括号
-            if len(op_stack) == 0 or op_stack[len(op_stack) - 1] != '(':  # 找不到对应左括号
+        elif c == ')':  # See code.
+            if len(op_stack) == 0 or op_stack[len(op_stack) - 1] != '(':  # See code.
                 raise ValueError('位置 %d 的右括号 找不到对应的左括号' % display_idx)
-            elif len(node_stack) == 0:  # 括号中间没有任何状态判断节点
+            elif len(node_stack) == 0:  # See code.
                 raise ValueError('位置 %d 的右括号 前方没有任何状态判断' % display_idx)
 
-            op_stack.pop(-1)  # 弹出左括号
+            op_stack.pop(-1)  # See code.
             op_idx_stack.pop(-1)
-            pop_op = True  # 计算完括号之后 可以尝试继续弹出前面的运算符
-        elif c == '[':   # 状态判断的开始
-            right_idx = expr_str.find(']', idx + 1)  # 状态判断的结束
+            pop_op = True  # See code.
+        elif c == '[':   # See code.
+            right_idx = expr_str.find(']', idx + 1)  # See code.
             if right_idx == -1:
                 raise ValueError('位置 %d 的左中括号 找不到对应的右中括号' % display_idx)
             state_str = expr_str[idx + 1:right_idx]
@@ -195,7 +195,7 @@ def construct_state_cal_tree(
             value_min: Optional[int] = None
             value_max: Optional[int] = None
             brace_left_idx = right_idx + 1
-            if brace_left_idx < expr_len and expr_str[brace_left_idx] == '{':  # 有大括号
+            if brace_left_idx < expr_len and expr_str[brace_left_idx] == '{':  # See code.
                 brace_right_idx = expr_str.find('}', brace_left_idx + 1)
                 if brace_right_idx == -1:
                     raise ValueError('位置 %d 的左大括号 找不到对应的大中括号' % (brace_left_idx + 1))
@@ -225,21 +225,21 @@ def construct_state_cal_tree(
                 state_value_range_max=value_max,
             )
             node_stack.append(node)
-            pop_op = True  # 有新的状态节点压入 可以尝试
-            next_idx = right_idx + 1  # 从右括号下一个开始处理
+            pop_op = True  # See code.
+            next_idx = right_idx + 1  # See code.
         elif c in ['&', '|', '!']:
-            op_stack.append(c)  # 运算符直接压入
+            op_stack.append(c)  # See code.
             op_idx_stack.append(idx)
         else:
             raise ValueError('位置 %d 的出现非法字符 %s' % (display_idx, c))
 
         idx = next_idx
 
-        while pop_op:  # 尝试弹出运算符
+        while pop_op:  # See code.
             if len(op_stack) == 0:
                 break
             last_op = op_stack[-1]
-            last_op_display_dix = op_idx_stack[-1]  # 在表达式中的位置
+            last_op_display_dix = op_idx_stack[-1]  # See code.
 
             if last_op == '!':
                 if len(node_stack) == 0:
@@ -271,7 +271,7 @@ def construct_state_cal_tree(
                 op_stack.pop(-1)
                 op_idx_stack.pop(-1)
                 node_stack.append(op_node)
-            else:  # 其他符号 应该只有左括号会命中这种情况
+            else:  # See code.
                 break
 
     if len(node_stack) > 1:

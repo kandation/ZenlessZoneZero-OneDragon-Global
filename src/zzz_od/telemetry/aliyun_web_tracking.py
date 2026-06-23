@@ -26,7 +26,7 @@ class AliyunWebTrackingClient:
             if response.status_code != 200:
                 log.debug(f"Aliyun WebTracking returned {response.status_code}: {response.text}")
         except Exception as exc:
-            # 仅做调试记录，不影响主流程
+            # ，
             log.debug(f"Failed to send event to Aliyun WebTracking: {exc}")
 
     def _build_payload(self, event_name: str, properties: Dict[str, Any]) -> Dict[str, str]:

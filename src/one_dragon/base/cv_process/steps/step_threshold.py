@@ -27,7 +27,7 @@ class CvStepThreshold(CvStep):
         return "将灰度图像转换为黑白二值图像，这是轮廓分析的前提。支持多种算法以适应不同光照场景。"
 
     def _execute(self, context: CvPipelineContext, method: str = 'OTSU', threshold_value: int = 127, adaptive_block_size: int = 11, adaptive_c: int = 2, **kwargs):
-        # 确保在灰度图上操作
+        # See code.
         if context.mask_image is None or len(context.mask_image.shape) != 2:
             context.analysis_results.append("错误: 请先执行灰度化步骤")
             return
@@ -35,7 +35,7 @@ class CvStepThreshold(CvStep):
         gray_image = context.mask_image
 
         if adaptive_block_size % 2 == 0:
-            adaptive_block_size += 1 # 必须为奇数
+            adaptive_block_size += 1 # See code.
             context.analysis_results.append(f"警告: 自适应块大小已调整为奇数 {adaptive_block_size}")
 
         thresh_image = None

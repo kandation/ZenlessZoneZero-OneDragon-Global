@@ -16,7 +16,7 @@ class ApplicationGroupConfigItem:
         """
         self.app_id: str = app_id
         self.enabled: bool = enabled
-        self.app_name: str = ''  # 不需要保存 每次注入
+        self.app_name: str = ''  # See code.
 
 
 class ApplicationGroupConfig(YamlOperator):
@@ -38,8 +38,8 @@ class ApplicationGroupConfig(YamlOperator):
         YamlOperator.__init__(self, file_path=file_path)
 
         self.group_id: str = group_id
-        self._all_apps: list[ApplicationGroupConfigItem] = []  # 完整有序列表（含未注册的）
-        self.app_list: list[ApplicationGroupConfigItem] = []   # 已注册的应用（过滤视图）
+        self._all_apps: list[ApplicationGroupConfigItem] = []  # （）
+        self.app_list: list[ApplicationGroupConfigItem] = []   # （）
 
         self._init_app_list()
 
@@ -55,7 +55,7 @@ class ApplicationGroupConfig(YamlOperator):
 
     def save_app_list(self) -> None:
         """保存应用列表，同步 app_list 排序到 _all_apps 后写入文件"""
-        # 将 app_list 的排序同步回 _all_apps，未注册的应用保持原位
+        # app_list  _all_apps，
         active_set = {item.app_id for item in self.app_list}
         active_indices = [i for i, item in enumerate(self._all_apps) if item.app_id in active_set]
         for idx, item in zip(active_indices, self.app_list, strict=True):
@@ -83,7 +83,7 @@ class ApplicationGroupConfig(YamlOperator):
         registered_set = set(app_id_list)
         seen: set[str] = {item.app_id for item in self._all_apps}
 
-        # 追加新注册但不在配置中的应用
+        # See code.
         changed = False
         for app_id in app_id_list:
             if app_id not in seen:
@@ -91,7 +91,7 @@ class ApplicationGroupConfig(YamlOperator):
                 self._all_apps.append(ApplicationGroupConfigItem(app_id=app_id, enabled=False))
                 changed = True
 
-        # 从 _all_apps 中过滤出已注册的应用
+        # _all_apps
         self.app_list = [item for item in self._all_apps if item.app_id in registered_set]
 
         if changed:
@@ -154,7 +154,7 @@ class ApplicationGroupConfig(YamlOperator):
                 idx = i
                 break
 
-        if idx <= 0:  # 无法交换
+        if idx <= 0:  # See code.
             return
 
         temp = self.app_list[idx - 1]
@@ -176,10 +176,10 @@ class ApplicationGroupConfig(YamlOperator):
                 idx = i
                 break
 
-        if idx <= 0:  # 已经在第一位
+        if idx <= 0:  # See code.
             return
 
-        # 移除并插入到开头
+        # See code.
         app = self.app_list.pop(idx)
         self.app_list.insert(0, app)
 

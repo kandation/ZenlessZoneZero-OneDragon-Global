@@ -114,7 +114,7 @@ class DirectoryPickerInterface(QWidget):
         self._last_log: str = ""
         self._pending_log: str = ""
 
-        # 节流计时器：最多每 250 ms 刷新一次文件名，避免闪烁
+        # ： 250 ms ，
         self._log_timer = QTimer(self)
         self._log_timer.setSingleShot(True)
         self._log_timer.setInterval(250)
@@ -124,17 +124,17 @@ class DirectoryPickerInterface(QWidget):
 
     def _init_ui(self):
         """初始化用户界面"""
-        # 创建主布局
+        # See code.
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(40, 10, 40, 40)
         main_layout.setSpacing(20)
 
-        # 语言切换按钮
+        # See code.
         self.language_btn = ToolButton(FluentIcon.LANGUAGE)
         self.language_btn.clicked.connect(self._on_language_switch)
         main_layout.addWidget(self.language_btn)
 
-        # 图标区域
+        # See code.
         if self.icon_path:
             icon_label = PixmapLabel()
             pixmap = QPixmap(self.icon_path)
@@ -150,11 +150,11 @@ class DirectoryPickerInterface(QWidget):
                 icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 main_layout.addWidget(icon_label, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        # 标题
+        # See code.
         self.title_label = SubtitleLabel(self.translator.get_text('title'))
         self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        # 路径显示区域
+        # See code.
         path_layout = QHBoxLayout()
         path_layout.setSpacing(10)
 
@@ -167,7 +167,7 @@ class DirectoryPickerInterface(QWidget):
         self.browse_btn.clicked.connect(self._on_browse_clicked)
         path_layout.addWidget(self.browse_btn)
 
-        # 确认按钮
+        # See code.
         button_layout = QHBoxLayout()
         button_layout.addStretch(1)
         self.confirm_btn = PrimaryPushButton(self.translator.get_text('confirm'))
@@ -178,7 +178,7 @@ class DirectoryPickerInterface(QWidget):
         button_layout.addWidget(self.confirm_btn)
         button_layout.addStretch(1)
 
-        # 选路页（page 0）：标题 + 路径输入 + 确认
+        # （page 0）： +  +
         pick_page = QWidget()
         pick_layout = QVBoxLayout(pick_page)
         pick_layout.setContentsMargins(0, 0, 0, 0)
@@ -188,7 +188,7 @@ class DirectoryPickerInterface(QWidget):
         pick_layout.addLayout(button_layout)
         pick_layout.addStretch(1)
 
-        # 进度页（page 1）：count → bar → status + stretch
+        # （page 1）：count → bar → status + stretch
         progress_page = QWidget()
         pg_layout = QVBoxLayout(progress_page)
         pg_layout.setContentsMargins(0, 0, 0, 0)
@@ -197,19 +197,19 @@ class DirectoryPickerInterface(QWidget):
         self.progress_bar.setRange(0, 1)
         self.progress_bar.setValue(0)
         self.indet_progress_bar = IndeterminateProgressBar()
-        # 用内层 stack 切换两种进度条，保证布局高度稳定
+        # stack ，
         self.bar_stack = QStackedWidget()
-        self.bar_stack.addWidget(self.progress_bar)       # index 0: 复制阶段（确定进度）
-        self.bar_stack.addWidget(self.indet_progress_bar) # index 1: 清理阶段（不确定进度）
+        self.bar_stack.addWidget(self.progress_bar)       # index 0: （）
+        self.bar_stack.addWidget(self.indet_progress_bar) # index 1: （）
         self.bar_stack.setCurrentIndex(0)
-        # 第一行：正在复制 xx/xx（BodyLabel，字号稍大）
+        # ： xx/xx（BodyLabel，）
         self.count_label = BodyLabel(self.translator.get_text('preparing'))
         self.count_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        # 第二行：具体文件路径（CaptionLabel，省略过长路径）
+        # ：（CaptionLabel，）
         self.status_label = CaptionLabel('')
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         self.status_label.setWordWrap(False)
-        # 禁止 status_label 撑宽窗口；文本过长时 _on_unpack_log 会做 ElideMiddle
+        # status_label ； _on_unpack_log  ElideMiddle
         self.status_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.status_label.setMinimumWidth(0)
         pg_layout.addWidget(self.count_label)
@@ -219,13 +219,13 @@ class DirectoryPickerInterface(QWidget):
         pg_layout.addWidget(self.status_label)
         pg_layout.addStretch(1)
 
-        # 展示切换器
+        # See code.
         self.picker_stack = QStackedWidget()
         self.picker_stack.addWidget(pick_page)
         self.picker_stack.addWidget(progress_page)
         main_layout.addWidget(self.picker_stack)
 
-        # 添加弹性空间
+        # See code.
         main_layout.addStretch(1)
 
     def _on_browse_clicked(self):
@@ -238,7 +238,7 @@ class DirectoryPickerInterface(QWidget):
         )
 
         if selected_dir_path:
-            # 检查路径是否为根目录
+            # See code.
             if len(selected_dir_path) <= 3:
                 w = MessageBox(
                     self.translator.get_text('warning'),
@@ -253,7 +253,7 @@ class DirectoryPickerInterface(QWidget):
                 self.confirm_btn.setEnabled(False)
                 return self._on_browse_clicked()
 
-            # 检查路径是否为全英文或者包含空格
+            # See code.
             if not all(c.isascii() for c in selected_dir_path) or ' ' in selected_dir_path:
                 w = MessageBox(
                     self.translator.get_text('warning'),
@@ -268,7 +268,7 @@ class DirectoryPickerInterface(QWidget):
                 self.confirm_btn.setEnabled(False)
                 return self._on_browse_clicked()
 
-            # 检查目录是否为空
+            # See code.
             if os.listdir(selected_dir_path):
                 w = MessageBox(
                     title=self.translator.get_text('warning'),
@@ -284,7 +284,7 @@ class DirectoryPickerInterface(QWidget):
                 else:
                     return self._on_browse_clicked()
             else:
-                # 目录为空，直接使用
+                # ，
                 self.selected_path = selected_dir_path
                 self.path_input.setText(selected_dir_path)
                 self.confirm_btn.setEnabled(True)
@@ -298,7 +298,7 @@ class DirectoryPickerInterface(QWidget):
         if not isinstance(window, DirectoryPickerWindow):
             return
 
-        # 启动解包，切换到进度页
+        # ，
         self.picker_stack.setCurrentIndex(1)
 
         self._runner = UnpackResourceRunner(self.installer_dir, self.selected_path)
@@ -329,7 +329,7 @@ class DirectoryPickerInterface(QWidget):
     def _on_unpack_progress(self, current: int, total: int) -> None:
         """更新进度条与计数行。current=-1 表示进入清理阶段。"""
         if current == -1:
-            # 清理阶段：切换到动画进度条，计数行提示清理，文件行置空
+            # ：，，
             self.bar_stack.setCurrentIndex(1)
             self.indet_progress_bar.start()
             self.count_label.setText(self.translator.get_text('cleaning'))
@@ -388,13 +388,13 @@ class DirectoryPickerWindow(PhosWindow):
         self.selected_directory: str = ""
         self.icon_path = icon_path
 
-        # 设置为模态窗口
+        # See code.
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
 
-        # 初始化窗口
+        # See code.
         self.init_window()
 
-        # 在创建其他子页面前先显示主界面
+        # See code.
         self.show()
 
         self.create_sub_interface()
@@ -407,11 +407,11 @@ class DirectoryPickerWindow(PhosWindow):
 
     def closeEvent(self, event):
         """窗口关闭事件处理"""
-        # 如果没有选择目录，退出程序
+        # ，
         if not self.selected_directory:
             QApplication.quit()
 
-        # 退出事件循环
+        # See code.
         if hasattr(self, '_event_loop') and self._event_loop.isRunning():
             self._event_loop.quit()
 
@@ -422,7 +422,7 @@ class DirectoryPickerWindow(PhosWindow):
         创建子页面
         :return:
         """
-        # 创建路径选择器界面，传入图标路径和安装器目录
+        # ，
         self.picker_interface = DirectoryPickerInterface(self, self.icon_path, self.installer_dir)
         self.addSubInterface(self.picker_interface, FluentIcon.FOLDER_ADD, "")
 
@@ -430,12 +430,12 @@ class DirectoryPickerWindow(PhosWindow):
         self.resize(600, 240)
         self.move(100, 100)
 
-        # 布局样式调整
+        # See code.
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
         self.stackedWidget.setContentsMargins(0, 0, 0, 0)
         self.navigationInterface.setContentsMargins(0, 0, 0, 0)
 
-        # 配置样式
+        # See code.
         OdQtStyleSheet.NAVIGATION_INTERFACE.apply(self.navigationInterface)
         OdQtStyleSheet.STACKED_WIDGET.apply(self.stackedWidget)
         OdQtStyleSheet.TITLE_BAR.apply(self.titleBar)

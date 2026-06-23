@@ -1,4 +1,5 @@
+from one_dragon.i18n import Lng
 APP_ID = "drive_disc_dismantle"
-APP_NAME = "驱动盘拆解"
+APP_NAME = Lng.UI_K_92BD9F8E45
 DEFAULT_GROUP = True
 NEED_NOTIFY = True

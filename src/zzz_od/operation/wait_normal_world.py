@@ -3,6 +3,7 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class WaitNormalWorld(ZOperation):
@@ -15,16 +16,16 @@ class WaitNormalWorld(ZOperation):
         """
         self.check_once = check_once
         ZOperation.__init__(self, ctx,
-                            op_name=gt('等待大世界画面')
+                            op_name=gt(Lng.OP_WAIT_FOR_WORLD_SCREEN)
                             )
 
-    @operation_node(name='画面识别', is_start_node=True, node_max_retry_times=60)
+    @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True, node_max_retry_times=60)
     def check_screen(self) -> OperationRoundResult:
         """
         识别游戏画面
         :return:
         """
-        # 大世界有两种画面：大世界-普通 / 大世界-勘域
+        # ：- / -
         world_screens = ['大世界-普通', '大世界-勘域']
         current = self.check_and_update_current_screen(
             self.last_screenshot,
@@ -41,7 +42,7 @@ class WaitNormalWorld(ZOperation):
         if result.is_success:
             return self.round_success(result.status)
 
-        # 只检测一次直接返回
+        # See code.
         if self.check_once:
             return self.round_fail('未到达大世界')
 

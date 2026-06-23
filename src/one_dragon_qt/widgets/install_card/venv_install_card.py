@@ -5,6 +5,7 @@ from typing import Tuple
 from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 from one_dragon_qt.widgets.install_card.base_install_card import BaseInstallCard
 from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n import Lng
 
 
 class VenvInstallCard(BaseInstallCard):
@@ -13,7 +14,7 @@ class VenvInstallCard(BaseInstallCard):
         BaseInstallCard.__init__(
             self,
             ctx=ctx,
-            title_cn='运行环境',
+            title_cn=Lng.UI_K_158744A80F,
             install_method=ctx.python_service.uv_sync
         )
 
@@ -37,9 +38,9 @@ class VenvInstallCard(BaseInstallCard):
         is_synced = self.ctx.python_service.uv_check_sync_status()
         if is_synced:
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value)
-            msg = f"{gt('环境已同步')}"
+            msg = f"{gt(Lng.UI_K_4F956DD889)}"
         else:
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.RED.value)
-            msg = gt('环境未同步，请点击默认安装更新')
+            msg = gt(Lng.UI_K_F4C48C9627)
 
         return icon, msg

@@ -46,28 +46,28 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
         AdapterInitMixin.__init__(self)
         self.default_content = content
 
-        # 初始化下拉框
+        # See code.
         self.combo_box = ComboBox(self)
         self.hBoxLayout.addWidget(self.combo_box, 0, Qt.AlignmentFlag.AlignRight)
         self.hBoxLayout.addSpacing(16)
 
-        # 处理工具提示
+        # See code.
         self.tooltip_text: str = tooltip
         self._tooltip: Optional[ToolTip] = None
         if self.with_tooltip:
             self.titleLabel.installEventFilter(self)
 
-        # 初始化选项
+        # See code.
         self._opts_list: List[ConfigItem] = []
         self._initialize_options(options_enum, options_list)
 
-        # 设置初始索引
+        # See code.
         self.last_index = -1
         if self.combo_box.count() > 0:
             self.combo_box.setCurrentIndex(0)
             self.last_index = 0
 
-        # 连接信号与槽
+        # See code.
         self.combo_box.currentIndexChanged.connect(self._on_index_changed)
 
     def _initialize_options(self, options_enum: Optional[Iterable[Enum]], options_list: Optional[List[ConfigItem]]) -> None:
@@ -109,7 +109,7 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
             self._tooltip.shadowEffect.setOffset(0, 1)
             self._tooltip.setDuration(0)
 
-            # 计算工具提示位置
+            # See code.
             label_pos = self.titleLabel.mapToGlobal(self.titleLabel.rect().topLeft())
             x = label_pos.x() - 64
             y = label_pos.y() - self._tooltip.size().height() - 10
@@ -151,7 +151,7 @@ class ComboBoxSettingCard(SettingCardBase, AdapterInitMixin):
     def _update_desc(self) -> None:
         """更新描述显示。"""
         if self.combo_box.currentIndex() >= 0:
-            desc = self._opts_list[self.combo_box.currentIndex()].desc
+            desc = self._opts_list[self.combo_box.currentIndex()].ui_desc
             if desc is None or len(desc) == 0:
                 desc = self.default_content
             self.setContent(desc)

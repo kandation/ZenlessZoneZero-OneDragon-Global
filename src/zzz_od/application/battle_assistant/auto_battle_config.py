@@ -26,7 +26,7 @@ def get_auto_battle_op_config_list(sub_dir: str) -> List[ConfigItem]:
 
         template_name_set.add(template_name)
 
-    # 将 template_name_set 转换为列表并排序
+    # template_name_set
     sorted_template_names = sorted(template_name_set, key=lambda x: x.lower())
 
     return [ConfigItem(label=template_name, value=template_name)

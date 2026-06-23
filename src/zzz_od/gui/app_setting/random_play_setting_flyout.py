@@ -16,6 +16,7 @@ from zzz_od.application.random_play.random_play_config import (
     RandomPlayTransportPoint,
 )
 from zzz_od.game_data.agent import AgentEnum
+from one_dragon.i18n import Lng
 
 
 class RandomPlaySettingFlyout(AppSettingFlyout):
@@ -23,7 +24,7 @@ class RandomPlaySettingFlyout(AppSettingFlyout):
 
     def _setup_ui(self, layout: QVBoxLayout) -> None:
         self.transport_point_opt = ComboBoxSettingCard(
-            icon='', title='传送地点',
+            icon='', title=gt(Lng.UI_K_6BED3DC501),
             options_enum=RandomPlayTransportPoint,
             margins=self.card_margins,
         )
@@ -35,14 +36,14 @@ class RandomPlaySettingFlyout(AppSettingFlyout):
         ]
 
         self.random_play_agent_1 = EditableComboBoxSettingCard(
-            icon='', title='影像店代理人-1',
+            icon='', title=gt(Lng.UI_VIDEO_STORE_AGENT_1),
             options_list=agents_list,
             margins=self.card_margins,
         )
         layout.addWidget(self.random_play_agent_1)
 
         self.random_play_agent_2 = EditableComboBoxSettingCard(
-            icon='', title='影像店代理人-2',
+            icon='', title=gt(Lng.UI_VIDEO_STORE_AGENT_2),
             options_list=agents_list,
             margins=self.card_margins,
         )

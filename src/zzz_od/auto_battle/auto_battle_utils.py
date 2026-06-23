@@ -47,26 +47,26 @@ def _get_agent_priority(agent: Agent) -> int:
     :param agent:
     :return:
     """
-    # -- 特殊角色判断 --
-    # 耀嘉音
+    # --  --
+    # See code.
     if agent.agent_id == 'astra_yao':
         return 5
-    # 安比, 猫又, 可琳, 珂蕾妲, 苍角, 露西, 青衣, 派派, 橘福福, 琉音
+    # , , , , , , , , ,
     if agent.agent_id in ['anby', 'nekomata', 'corin', 'koleda', 'soukaku', 'lucy', 'qingyi', 'piper', 'ju_fufu', 'dialyn']:
         return 0
-    # 雅, 仪玄, 比利, 熊, 照
+    # , , , ,
     if agent.agent_id in ['hoshimi_miyabi', 'yixuan', 'billy', 'ben', 'panyinhu', 'zhao']:
         return 4
 
-    # -- 类型判断 --
-    # 支援
+    # --  --
+    # See code.
     if agent.agent_type == AgentTypeEnum.SUPPORT:
         return 1
-    # 防护
+    # See code.
     if agent.agent_type == AgentTypeEnum.DEFENSE:
         return 2
 
-    # -- 其他 --
+    # --  --
     return 3
 
 
@@ -96,7 +96,7 @@ def switch_to_best_agent_for_moving(ctx: ZContext, timeout_seconds: float = 5) -
             time.sleep(0.2)
             continue
 
-        # 如果最佳角色就是当前角色，则无需切换
+        # ，
         if (
             len(team_info.agent_list) > 0
             and team_info.agent_list[0].agent is not None

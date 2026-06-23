@@ -14,6 +14,7 @@ from zzz_od.application.charge_plan.charge_plan_config import (
 )
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class Coupon(ZOperation):
@@ -36,8 +37,8 @@ class Coupon(ZOperation):
         self.coupon_num: Optional[int] = None
         self.can_use_times: int = 0
 
-    # 识别数量有问题，直接使用
-    # @operation_node(name='识别家政券数量', is_start_node=True)
+    # ，
+    # @operation_node(Lng.OP_K_A2B3B3B014, is_start_node=True)
     def check_coupon_num(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('家政券', '数量')
         part = cv2_utils.crop_image_only(self.last_screenshot, area.rect)
@@ -61,9 +62,9 @@ class Coupon(ZOperation):
 
         return self.round_success(Coupon.STATUS_COUPON_AVAILABLE)
 
-    # @node_from(from_name='识别家政券数量', status=STATUS_COUPON_AVAILABLE)
-    @node_from(from_name='关闭弹窗', status=STATUS_COUPON_AVAILABLE)
-    @operation_node(name='使用', is_start_node=True)
+    # @node_from(from_name=Lng.OP_K_A2B3B3B014, status=STATUS_COUPON_AVAILABLE)
+    @node_from(from_name=Lng.OP_K_3B02248CA3, status=STATUS_COUPON_AVAILABLE)
+    @operation_node(Lng.OP_K_ECFF77A8D4, is_start_node=True)
     def use_coupon(self) -> OperationRoundResult:
         result = self.round_by_click_area('家政券', '使用')
         if result.is_success:
@@ -71,8 +72,8 @@ class Coupon(ZOperation):
 
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='使用')
-    @operation_node(name='确认')
+    @node_from(from_name=Lng.OP_K_ECFF77A8D4)
+    @operation_node(Lng.OP_CONFIRM)
     def confirm_use_coupon(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '家政券', '确认')
         if result.is_success:
@@ -85,8 +86,8 @@ class Coupon(ZOperation):
             else:
                 return self.round_success()
 
-    @node_from(from_name='确认', status=STATUS_COUPON_AVAILABLE)
-    @operation_node(name='关闭弹窗')
+    @node_from(from_name=Lng.OP_CONFIRM, status=STATUS_COUPON_AVAILABLE)
+    @operation_node(Lng.OP_K_3B02248CA3)
     def close_coupon_window(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '家政券', '绳网信用')
         if result.is_success:

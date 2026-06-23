@@ -12,7 +12,7 @@ class KeyboardMouseController(PcButtonController):
         PcButtonController.__init__(self)
         self.keyboard = keyboard.Controller()
         self.mouse = mouse.Controller()
-        self._pressed_keys: set[str] = set()  # 当前按下的键
+        self._pressed_keys: set[str] = set()  # See code.
 
     def tap(self, key: str) -> None:
         """

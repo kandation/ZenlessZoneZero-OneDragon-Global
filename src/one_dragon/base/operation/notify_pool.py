@@ -29,7 +29,7 @@ class NotifyPool:
 
     def add(self, content: str, image: MatLike | None = None) -> None:
         """添加一条通知到池中"""
-        # 超出条目上限时，丢弃最旧的条目
+        # ，
         if len(self.items) >= self.max_items:
             removed = self.items.pop(0)
             if removed.image is not None:
@@ -37,7 +37,7 @@ class NotifyPool:
         self.items.append(NotifyPoolItem(content=content, image=image))
         if image is not None:
             self._image_count += 1
-            # 超出图片上限时，移除最旧的图片以释放内存
+            # ，
             if self._image_count > self.max_images:
                 self._strip_oldest_image()
 

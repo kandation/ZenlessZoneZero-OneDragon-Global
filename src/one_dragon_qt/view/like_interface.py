@@ -10,6 +10,7 @@ from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.widgets.cv2_image import Cv2Image
 from one_dragon_qt.widgets.scroll_credits import ScrollCreditsWidget
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class LikeInterface(VerticalScrollInterface):
@@ -17,41 +18,41 @@ class LikeInterface(VerticalScrollInterface):
     def __init__(self, ctx: OneDragonEnvContext, parent=None):
         VerticalScrollInterface.__init__(self, object_name='like_interface',
                                          parent=parent, content_widget=None,
-                                         nav_text_cn='点赞', nav_icon=FluentIcon.HEART)
+                                         nav_text_cn=Lng.UI_K_75F0FA966D, nav_icon=FluentIcon.HEART)
         self.ctx: OneDragonEnvContext = ctx
 
     def get_content_widget(self) -> QWidget:
-        # 主容器
+        # See code.
         main_widget = QWidget()
         main_layout = QHBoxLayout(main_widget)
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(40)
 
-        # 左侧栏
+        # See code.
         left_widget = QWidget()
         left_layout = QVBoxLayout(left_widget)
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
-        star_opt = HyperlinkCard(icon=FluentIcon.HOME, title='Star', text=gt('前往'),
-                                 content=gt('GitHub主页右上角点一个星星是最简单直接的'),
+        star_opt = HyperlinkCard(icon=FluentIcon.HOME, title='Star', text=gt(Lng.UI_K_60233828B6),
+                                 content=gt(Lng.UI_K_A33F757AD5),
                                  url=self.ctx.project_config.github_homepage)
         star_opt.setFixedHeight(50)
         left_layout.addWidget(star_opt)
 
-        help_opt = HyperlinkCard(icon=FluentIcon.HELP, title='访问GitHub指南', text=gt('前往'),
-                                 content=gt('没法访问GitHub可以查看帮助文档'),
+        help_opt = HyperlinkCard(icon=FluentIcon.HELP, title=gt(Lng.UI_K_A3333C5D34), text=gt(Lng.UI_K_60233828B6),
+                                 content=gt(Lng.UI_K_4B1758870A),
                                  url='https://one-dragon.com/other/zh/visit_github.html')
         help_opt.setFixedHeight(50)
         left_layout.addWidget(help_opt)
 
-        cafe_opt = HyperlinkCard(icon=FluentIcon.CAFE, title='赞赏', text=gt('前往'),
-                                 content=gt('如果喜欢本项目，你也可以为作者赞助一点维护费用~'),
+        cafe_opt = HyperlinkCard(icon=FluentIcon.CAFE, title=gt(Lng.UI_K_6DB60F70CC), text=gt(Lng.UI_K_60233828B6),
+                                 content=gt(Lng.UI_K_7248E4A509),
                                  url='https://one-dragon.com/other/zh/like/like.html')
         cafe_opt.setFixedHeight(50)
         left_layout.addWidget(cafe_opt)
 
-        # 左侧图片和遥测说明容器
+        # See code.
         left_content_widget = QWidget()
         left_content_layout = QVBoxLayout(left_content_widget)
         left_content_layout.setContentsMargins(0, 0, 0, 0)
@@ -66,8 +67,8 @@ class LikeInterface(VerticalScrollInterface):
         img_label.setFixedHeight(250)
         left_content_layout.addWidget(img_label, alignment=Qt.AlignmentFlag.AlignHCenter)
 
-        # 添加遥测说明文字
-        telemetry_label = QLabel(gt('我们匿名收集你的信息用于改进我们的产品，感谢您的参与！'))
+        # See code.
+        telemetry_label = QLabel(gt(Lng.UI_K_C905397F40))
         telemetry_label.setAlignment(Qt.AlignmentFlag.AlignVCenter)
         telemetry_label.setStyleSheet("""
             QLabel {
@@ -82,11 +83,11 @@ class LikeInterface(VerticalScrollInterface):
         left_layout.addWidget(left_content_widget)
         left_layout.addStretch(1)
 
-        # 右侧栏 - 滚动字幕
+        # -
         scroll_credits = ScrollCreditsWidget(self.ctx)
         scroll_credits.setMinimumWidth(400)
 
-        # 添加到主布局
+        # See code.
         main_layout.addWidget(left_widget, 1)
         main_layout.addWidget(scroll_credits, 2)
 

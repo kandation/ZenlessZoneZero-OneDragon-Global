@@ -14,12 +14,12 @@ class ExecutionInfo:
         """
         保存触发操作的相关信息
         """
-        self.trigger: str | None = None  # 触发器
-        self.interrupt_cal_tree: StateCalNode | None = interrupt_cal_tree  # 打断状态判断树
-        self.priority: int | None = None  # 优先级 只能被高等级的打断；为None时可以被随意打断
+        self.trigger: str | None = None  # See code.
+        self.interrupt_cal_tree: StateCalNode | None = interrupt_cal_tree  # See code.
+        self.priority: int | None = None  # ；None
 
-        self.op_list: list[AtomicOp] = op_list  # 需要执行的指令列表
-        self.state_list: list[str] = []  # 匹配到的状态列表 是配置中的 states 列表
+        self.op_list: list[AtomicOp] = op_list  # See code.
+        self.state_list: list[str] = []  # states
 
     def add_state(self, state: str, display_name: str | None = None) -> None:
         """

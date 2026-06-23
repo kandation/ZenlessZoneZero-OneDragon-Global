@@ -8,6 +8,7 @@ from one_dragon.base.config.notify_config import NotifyDetailMode, NotifyLifecyc
 from one_dragon.base.operation.notify_pool import NotifyPoolItem
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from one_dragon.base.operation.application_base import Application
@@ -33,12 +34,12 @@ def _get_app_info(operation: Operation) -> tuple[str | None, str | None]:
     Returns:
         (app_id, app_name) 元组，如果无法获取则返回 (None, None)
     """
-    # 从 run_context 获取当前运行的应用信息
+    # run_context
     app_id = operation.ctx.run_context.current_app_id
     if app_id is None:
         return None, None
 
-    # 尝试获取应用名称
+    # See code.
     try:
         app_name = operation.ctx.run_context.get_application_name(app_id)
         return app_id, app_name
@@ -99,24 +100,22 @@ def send_application_notify(app: Application, status: bool | None) -> None:
     if status is None and lifecycle_mode != NotifyLifecycleMode.START_AND_FINISH.value.value:
         return
 
-    # 确定状态文本
+    # See code.
     if status is True:
-        status_text = gt('成功')
+        status_text = gt(Lng.OP_SUCCESS)
     elif status is False:
-        status_text = gt('失败')
+        status_text = gt(Lng.OP_K_ACD5CB847A)
     else:  # status is None
-        status_text = gt('开始')
-
-    # 构建消息
+        status_text = gt(Lng.OP_K_A3E3B88377)  # See code.
     try:
         app_name = app.ctx.run_context.get_application_name(app_id)
     except Exception:
         app_name = app.op_name
     app_name = gt(app_name)
-    message = f"{gt('任务')}「{app_name}」{gt('运行')}{status_text}"
+    message = f"{gt(Lng.OP_K_0E46D8D6B7)}「{app_name}」{gt(Lng.OP_K_4C763BB67E)}{status_text}"
 
     if status is None:
-        # 开始通知 - 直接推送
+        # -
         app.ctx.push_service.push_async(
             title=app.ctx.notify_config.title,
             content=message,
@@ -126,7 +125,7 @@ def send_application_notify(app: Application, status: bool | None) -> None:
     pool = app.ctx.run_context.notify_pool
 
     if detail_mode == NotifyDetailMode.MERGE.value.value and len(pool) > 0:
-        # 合并模式: 生命周期开启时把结束消息放在开头，否则只合并节点消息。
+        # : ，。
         items = pool.items
         if lifecycle_mode != NotifyLifecycleMode.OFF.value.value:
             items = [NotifyPoolItem(content=message), *items]
@@ -251,22 +250,22 @@ def send_node_notify(
     if not should_collect_notify or current_node is None:
         return
 
-    # 初始化通知列表
+    # See code.
     current_notify_list: list[NodeNotifyDesc] = []
     next_notify_list: list[NodeNotifyDesc] = []
 
-    # 检查当前节点通知列表
+    # See code.
     if current_node.op_method is not None:
         current_notify_list = getattr(current_node.op_method, 'operation_notify_annotation', [])
 
-    # 检查下一节点通知列表
+    # See code.
     if next_node is not None and next_node.op_method is not None:
         next_notify_list = getattr(next_node.op_method, 'operation_notify_annotation', [])
 
-    # 合并所有需要处理的通知
+    # See code.
     all_notifications: list[NodeNotifyDesc] = []
 
-    # 收集当前节点的非 PREVIOUS_DONE 通知
+    # PREVIOUS_DONE
     for desc in current_notify_list:
         if desc.when == NotifyTiming.PREVIOUS_DONE:
             continue
@@ -276,7 +275,7 @@ def send_node_notify(
             continue
         all_notifications.append(desc)
 
-    # 收集下一节点的 PREVIOUS_DONE 通知
+    # PREVIOUS_DONE
     for desc in next_notify_list:
         if desc.when == NotifyTiming.PREVIOUS_DONE:
             all_notifications.append(desc)
@@ -298,29 +297,29 @@ def send_node_notify(
         if desc.custom_message:
             custom_message += f'\n{desc.custom_message}'
 
-    # 构建消息内容
+    # See code.
     if app_name is None:
         app_name = operation.op_name
 
     app_name = gt(app_name)
     node_name = gt(current_node.cn)
 
-    result = gt('失败') if current_fail else gt('成功')
+    result = gt(Lng.OP_K_ACD5CB847A) if current_fail else gt(Lng.OP_SUCCESS)
 
-    message = (f"{gt('任务')}「{app_name}」"
-               f"{gt('节点')}「{node_name}」\n"
-               f"{gt('运行')}「{result}」")
+    message = (f"{gt(Lng.OP_K_0E46D8D6B7)}「{app_name}」"
+               f"{gt(Lng.OP_K_3BF3C0A8D6)}「{node_name}」\n"
+               f"{gt(Lng.OP_K_4C763BB67E)}「{result}」")
 
     if detail:
         status = round_result.status
-        message += f"{gt('状态')}「{status}」" if status else ''
+        message += f"{gt(Lng.OP_K_3FEA7CA76C)}「{status}」" if status else ''
 
     if custom_message:
         message += custom_message
 
     image = operation.last_screenshot if send_image else None
 
-    # 收集到通知池
+    # See code.
     pool.add(content=message, image=image)
 
     should_send_all_nodes = detail_mode == NotifyDetailMode.ALL.value.value

@@ -33,7 +33,7 @@ class TelemetryManager:
         self._launcher_version: str = ""
         self._aliyun_client: AliyunWebTrackingClient | None = None
 
-    # ---- 公开接口 ----
+    # ----  ----
 
     def initialize(self) -> bool:
         """初始化遥测，发送 app_launched"""
@@ -75,7 +75,7 @@ class TelemetryManager:
     def is_enabled(self) -> bool:
         return self._initialized
 
-    # ---- 内部方法 ----
+    # ----  ----
 
     def _send_event(self, event_name: str, extra: dict[str, Any]) -> None:
         if not self._aliyun_client:

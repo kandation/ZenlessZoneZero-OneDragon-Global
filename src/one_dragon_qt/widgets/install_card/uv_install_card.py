@@ -7,6 +7,7 @@ from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 from one_dragon.envs.env_config import DEFAULT_UV_PATH
 from one_dragon_qt.widgets.install_card.wtih_existed_install_card import WithExistedInstallCard
 from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n import Lng
 
 
 class UVInstallCard(WithExistedInstallCard):
@@ -56,17 +57,17 @@ class UVInstallCard(WithExistedInstallCard):
 
         if uv_path == '':
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.RED.value)
-            msg = gt('未安装。可选择你自己的 uv.exe')
+            msg = gt(Lng.UI_K_756016AC5D)
         elif not os.path.exists(uv_path):
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.RED.value)
-            msg = gt('文件不存在') + ' ' + uv_path
+            msg = gt(Lng.UI_K_D9523E347C) + ' ' + uv_path
         else:
             uv_version = self.ctx.python_service.get_uv_version()
             if uv_version is None:
                 icon = FluentIcon.INFO.icon(color=FluentThemeColor.RED.value)
-                msg = gt('无法获取 UV 版本') + ' ' + uv_path
+                msg = gt(Lng.UI_K_2A8ABDB950) + ' ' + uv_path
             else:
                 icon = FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value)
-                msg = f"{gt('已安装')}" + ' ' + uv_path
+                msg = f"{gt(Lng.UI_K_9D5BF2A10A)}" + ' ' + uv_path
 
         return icon, msg

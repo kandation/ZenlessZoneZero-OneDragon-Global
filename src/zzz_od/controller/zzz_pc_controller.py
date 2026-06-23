@@ -29,7 +29,7 @@ class ZPcController(PcControllerBase):
         self.gamepad_action_keys = self.game_config.get_gamepad_action_keys()
         self.mouse_flash_duration: float = game_config.mouse_flash_duration
 
-        self.is_moving: bool = False  # 是否正在移动
+        self.is_moving: bool = False  # See code.
         self.turn_dx: float = game_config.turn_dx
         self.gamepad_turn_speed: float = game_config.gamepad_turn_speed
 
@@ -222,7 +222,7 @@ class ZPcController(PcControllerBase):
 
         max_d = max(abs(dx), abs(dy))
         stick_x = dx / max_d
-        stick_y = -dy / max_d  # 鼠标下(+) → 摇杆下(-y)
+        stick_y = -dy / max_d  # (+) → (-y)
 
         duration = max_d / self.gamepad_turn_speed
 

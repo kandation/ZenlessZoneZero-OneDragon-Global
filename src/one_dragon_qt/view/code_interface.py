@@ -22,6 +22,7 @@ from one_dragon_qt.widgets.setting_card.password_switch_setting_card import (
 )
 from one_dragon_qt.widgets.setting_card.switch_setting_card import SwitchSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class FetchTotalRunner(QThread):
@@ -59,7 +60,7 @@ class CodeInterface(VerticalScrollInterface):
             content_widget=None,
             object_name='code_interface',
             parent=parent,
-            nav_text_cn='代码同步', nav_icon=FluentIcon.SYNC
+            nav_text_cn=Lng.UI_K_E360A4CB7C, nav_icon=FluentIcon.SYNC
         )
         self.ctx: OneDragonEnvContext = ctx
 
@@ -72,14 +73,14 @@ class CodeInterface(VerticalScrollInterface):
         content_widget = Column()
 
         self.auto_update_code_opt = PasswordSwitchSettingCard(
-            icon=FluentIcon.SYNC, title='自动更新', content='使用exe启动时，自动检测并更新代码',
+            icon=FluentIcon.SYNC, title=gt(Lng.UI_K_6697E4F93D), content=gt(Lng.UI_K_D056C5F199),
             password_hash='69fec7ebc9c57ba044c55deb4e30aa1a6d6788f1da67b824ef96a590f526d20a',
             reverse_mode=True
         )
         content_widget.add_widget(self.auto_update_code_opt)
 
         self.force_update_opt = SwitchSettingCard(
-            icon=FluentIcon.SYNC, title='强制更新', content='不懂代码请开启，会将脚本更新到最新并将你的改动覆盖，不会使你的配置失效',
+            icon=FluentIcon.SYNC, title=gt(Lng.UI_K_E83A014E26), content=gt(Lng.UI_K_16B8F9E40F),
         )
         content_widget.add_widget(self.force_update_opt)
 
@@ -89,14 +90,14 @@ class CodeInterface(VerticalScrollInterface):
         content_widget.add_widget(self.code_card)
 
         self.custom_git_branch_lineedit = LineEdit()
-        self.custom_git_branch_lineedit.setPlaceholderText(gt('自定义分支'))
+        self.custom_git_branch_lineedit.setPlaceholderText(gt(Lng.UI_K_7434BAF945))
         self.custom_git_branch_lineedit.editingFinished.connect(self._on_custom_branch_edited)
         self.code_card.git_branch_opt.currentIndexChanged.connect(
             lambda: self.custom_git_branch_lineedit.setText(self.code_card.git_branch_opt.currentData())
         )
         self.custom_git_branch_opt = PasswordSwitchSettingCard(
             icon=FluentIcon.EDIT,
-            title='自定义分支',
+            title=gt(Lng.UI_K_7434BAF945),
             extra_btn=self.custom_git_branch_lineedit,
             password_hash='9eccbf284f363f3a5f416e879aa9bcb2c8d8445997f97740270fccc98d360a33'
         )
@@ -114,15 +115,15 @@ class CodeInterface(VerticalScrollInterface):
         self.log_table.setColumnWidth(1, 100)
         self.log_table.setColumnWidth(2, 150)
         self.log_table.setColumnWidth(3, 200)
-        # 设置最后一列占用剩余空间
+        # See code.
         self.log_table.horizontalHeader().setStretchLastSection(True)
         self.log_table.verticalHeader().hide()
         self.log_table.setHorizontalHeaderLabels([
-            gt('回滚'),
+            gt(Lng.UI_K_D00B485B26),
             gt('ID'),
-            gt('作者'),
-            gt('时间'),
-            gt('内容')
+            gt(Lng.UI_K_62CEA74981),
+            gt(Lng.UI_K_19FCB9EB25),
+            gt(Lng.UI_K_2D711B09BD)
         ])
         content_widget.add_widget(self.log_table)
 
@@ -164,7 +165,7 @@ class CodeInterface(VerticalScrollInterface):
         :return:
         """
         self.pager.setPageNumber((total + self.page_size - 1) // self.page_size)
-        if self.page_num == -1:  # 还没有加载过任何分页
+        if self.page_num == -1:  # See code.
             self.page_num = 0
             self.start_fetch_page()
 
@@ -251,7 +252,7 @@ class CodeInterface(VerticalScrollInterface):
             self.page_num = -1
             self.start_fetch_total()
         elif msg:
-            dialog = Dialog(gt('回滚失败'), msg, self)
+            dialog = Dialog(gt(Lng.UI_K_22D7B7389C), msg, self)
             dialog.setTitleBarVisible(False)
             dialog.cancelButton.hide()
             dialog.exec()
@@ -265,9 +266,9 @@ class CodeInterface(VerticalScrollInterface):
         """显示代码更新后的对话框"""
         if not success:
             return
-        dialog = Dialog(gt('更新完成'), gt('代码已更新，重启以应用更改'), self)
+        dialog = Dialog(gt(Lng.UI_K_56A851859A), gt(Lng.UI_K_22CE05B0AF), self)
         dialog.setTitleBarVisible(False)
-        dialog.yesButton.setText(gt('立即重启'))
-        dialog.cancelButton.setText(gt('稍后重启'))
+        dialog.yesButton.setText(gt(Lng.UI_RESTART_NOW))
+        dialog.cancelButton.setText(gt(Lng.UI_RESTART_LATER))
         if dialog.exec():
             start_one_dragon(restart=True)

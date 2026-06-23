@@ -13,9 +13,9 @@ class StateRecord:
         单次的状态记录
         """
         self.state_name: str = state_name
-        self.is_clear: bool = is_clear  # 是否清除状态
+        self.is_clear: bool = is_clear  # See code.
         self.trigger_time: float = trigger_time
-        self.trigger_time_add: float = trigger_time_add  # 时间修改
+        self.trigger_time_add: float = trigger_time_add  # See code.
         self.value: int = value
         self.value_add: int = value_to_add
 
@@ -27,10 +27,10 @@ class StateRecorder:
 
     def __init__(self, state_name: str, mutex_list: Optional[List[str]] = None):
         self.state_name: str = state_name
-        self.mutex_list: List[str] = mutex_list  # 互斥的状态 这种状态出现的时候 就会将自身状态清空
+        self.mutex_list: List[str] = mutex_list  # See code.
 
-        self.last_record_time: float = -1  # 上次记录这个状态的时间 -1代表还没有触发过 0代表被清除
-        self.last_value: Optional[int] = None  # 上一次记录的值
+        self.last_record_time: float = -1  # -1 0
+        self.last_value: Optional[int] = None  # See code.
 
     def update_state_record(self, record: StateRecord) -> None:
         """
@@ -38,11 +38,11 @@ class StateRecorder:
         :param record:
         :return:
         """
-        #不需要增减则照常处理
+        # See code.
         if record.trigger_time_add is None or record.trigger_time_add == 0:
             self.last_record_time = record.trigger_time
         else:
-            if self.last_record_time != -1:  #如果是不存在的状态则不做任何处理
+            if self.last_record_time != -1:  # See code.
                 self.last_record_time -= record.trigger_time_add
 
         if self.last_value is None:
@@ -59,7 +59,7 @@ class StateRecorder:
         互斥事件发生时 清空
         """
         if self.last_record_time == -1:
-            # 原来没有出现过的话 就不重置
+            # See code.
             return
         self.last_record_time = 0
         self.last_value = None

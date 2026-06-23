@@ -4,6 +4,7 @@ from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.game_data.hollow_zero_event import HollowZeroSpecialEvent
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class OldCapital(ZOperation):
@@ -19,7 +20,7 @@ class OldCapital(ZOperation):
             op_name=gt(event_name, 'game')
         )
 
-    @operation_node(name='选择', is_start_node=True)
+    @operation_node(Lng.UI_SELECT, is_start_node=True)
     def choose_one(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-事件', '旧都失物-返回',
                                                  success_wait=1, retry_wait=1)

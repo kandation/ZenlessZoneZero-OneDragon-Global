@@ -1,3 +1,4 @@
+from one_dragon.i18n import Lng
 try:
     import sys
 
@@ -7,7 +8,7 @@ try:
 
     from one_dragon.base.operation.one_dragon_context import ContextInstanceEventEnum
     from one_dragon.utils import app_utils
-    from one_dragon.utils.i18_utils import gt
+    from one_dragon.utils.i18_utils import gt, init_ui_language
     from one_dragon_qt.overlay.overlay_manager import OverlayManager
     from one_dragon_qt.services.styles_manager import OdQtStyleSheet
     from one_dragon_qt.view.context_event_signal import ContextEventSignal
@@ -46,7 +47,7 @@ try:
             versions = (launcher_version, code_version)
             self.get.emit(versions)
 
-    # 定义应用程序的主窗口类
+    # See code.
     class AppWindow(MainAppWindowBase):
         titleBar: PhosTitleBar
 
@@ -54,7 +55,7 @@ try:
             """初始化主窗口类，设置窗口标题和图标"""
             self.ctx: ZContext = ctx
 
-            # 记录应用启动时间
+            # See code.
             import time
             self._app_start_time = time.time()
 
@@ -78,37 +79,37 @@ try:
             self._check_version_runner = CheckVersionRunner(self.ctx)
             self._check_version_runner.get.connect(self._update_version)
 
-            # 延迟发送应用启动事件，等待窗口完全显示
+            # ，
             self._launch_timer = QTimer()
             self._launch_timer.setSingleShot(True)
             self._launch_timer.timeout.connect(self._after_app_launch)
-            self._launch_timer.start(2000)  # 2秒后发送，确保UI完全渲染
+            self._launch_timer.start(2000)  # 2，UI
 
             self.overlay_manager = OverlayManager.create(self.ctx, parent=self)
             if self.overlay_manager is not None:
                 self.overlay_manager.start()
 
-        # 继承初始化函数
+        # See code.
         def init_window(self):
-            self.resize(1140, 760)  # 3:2比例
+            self.resize(1140, 760)  # 3:2
 
-            # 初始化位置
+            # See code.
             screen = QApplication.primaryScreen()
             geometry = screen.availableGeometry()
             w, h = geometry.width(), geometry.height()
             self.move(w // 2 - self.width() // 2, h // 2 - self.height() // 2)
 
-            # 设置配置ID
+            # ID
             self.setObjectName("PhosWindow")
             self.navigationInterface.setObjectName("NavigationInterface")
             self.stackedWidget.setObjectName("StackedWidget")
             self.titleBar.setObjectName("TitleBar")
 
-            # 布局样式调整
+            # See code.
             self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
             self.navigationInterface.setContentsMargins(0, 0, 0, 0)
 
-            # 配置样式
+            # See code.
             OdQtStyleSheet.NAVIGATION_INTERFACE.apply(self.navigationInterface)
             OdQtStyleSheet.STACKED_WIDGET.apply(self.stackedWidget)
             OdQtStyleSheet.AREA_WIDGET.apply(self.areaWidget)
@@ -118,63 +119,63 @@ try:
             """创建和添加各个子界面"""
             super().create_sub_interface()
 
-            # 主页
+            # See code.
             from zzz_od.gui.view.home.home_interface import HomeInterface
             self.add_sub_interface(HomeInterface(self.ctx, parent=self))
 
-            # 游戏助手
+            # See code.
             from zzz_od.gui.view.game_assistant.game_assistant_interface import GameAssistantInterface
             self.add_sub_interface(GameAssistantInterface(self.ctx, parent=self))
 
-            # 一条龙
+            # See code.
             from zzz_od.gui.view.one_dragon.zzz_one_dragon_interface import ZOneDragonInterface
             self.add_sub_interface(ZOneDragonInterface(self.ctx, parent=self))
 
-            # 应用运行
+            # See code.
             from zzz_od.gui.view.standalone.zzz_standalone_app_interface import ZStandaloneAppInterface
             self.add_sub_interface(ZStandaloneAppInterface(self.ctx, parent=self))
 
-            # 画中画
+            # See code.
             from one_dragon_qt.widgets.pip_button import PipButton
             self.pip_btn = PipButton(self.ctx, parent=self)
             self.add_nav_widget(self.pip_btn)
 
-            # 点赞
+            # See code.
             from one_dragon_qt.view.like_interface import LikeInterface
             self.add_sub_interface(
                 LikeInterface(self.ctx, parent=self),
                 position=NavigationItemPosition.BOTTOM,
             )
 
-            # 开发工具
+            # See code.
             from zzz_od.gui.view.devtools.app_devtools_interface import AppDevtoolsInterface
             self.add_sub_interface(
                 AppDevtoolsInterface(self.ctx, parent=self),
                 position=NavigationItemPosition.BOTTOM,
             )
 
-            # 代码同步
+            # See code.
             from one_dragon_qt.view.code_interface import CodeInterface
             self.add_sub_interface(
                 CodeInterface(self.ctx, parent=self),
                 position=NavigationItemPosition.BOTTOM,
             )
 
-            # 多账号管理
+            # See code.
             from zzz_od.gui.view.accounts.app_accounts_interface import AccountsInterface
             self.add_sub_interface(
                 AccountsInterface(self.ctx, parent=self),
                 position=NavigationItemPosition.BOTTOM,
             )
 
-            # 设置
+            # See code.
             from zzz_od.gui.view.setting.app_setting_interface import AppSettingInterface
             self.add_sub_interface(
                 AppSettingInterface(self.ctx, parent=self),
                 position=NavigationItemPosition.BOTTOM,
             )
 
-            # 连接导航变化信号
+            # See code.
             self.stackedWidget.currentChanged.connect(self._on_navigation_changed)
 
         def _on_navigation_changed(self, index):
@@ -214,7 +215,7 @@ try:
             """首次运行时显示防倒卖弹窗"""
             if self.ctx.env_config.is_first_run:
                 from one_dragon_qt.widgets.welcome_dialog import WelcomeDialog
-                dialog = WelcomeDialog(self, gt('欢迎使用绝区零一条龙'))
+                dialog = WelcomeDialog(self, gt(Lng.UI_WELCOME_TO_ZENLESS_ZONE_ZERO_ONEDRAGON))
                 if dialog.exec():
                     self.ctx.env_config.is_first_run = False
 
@@ -231,7 +232,7 @@ try:
             if hasattr(self, "overlay_manager") and self.overlay_manager is not None:
                 self.overlay_manager.shutdown()
 
-            # 调用父类的关闭事件
+            # See code.
             super().closeEvent(event)
 
 
@@ -244,16 +245,16 @@ except Exception:
     _init_error = f"启动一条龙失败，报错信息如下:\n{stack_trace}"
 
 
-# 初始化应用程序，并启动主窗口
+# ，
 def main() -> None:
     if _init_error is not None:
-        # 显示错误弹窗，询问用户是否打开排障文档
+        # ，
         error_message = f"启动一条龙失败,报错信息如下:\n{stack_trace}\n\n是否打开排障文档查看解决方案?"
         # MB_ICONERROR | MB_OKCANCEL = 0x10 | 0x01 = 0x11
-        # 返回值: IDOK = 1, IDCANCEL = 2
+        # : IDOK = 1, IDCANCEL = 2
         result = ctypes.windll.user32.MessageBoxW(0, error_message, "错误", 0x11)
 
-        # 如果用户点击确定，则打开排障文档
+        # ，
         if result == 1:  # IDOK
             webbrowser.open("https://docs.qq.com/doc/p/7add96a4600d363b75d2df83bb2635a7c6a969b5")
 
@@ -266,21 +267,22 @@ def main() -> None:
     app.setAttribute(Qt.ApplicationAttribute.AA_DontCreateNativeWidgetSiblings)
 
     _ctx = ZContext()
+    init_ui_language(_ctx.custom_config.ui_language)
 
-    # 设置主题
+    # See code.
     setTheme(Theme[_ctx.custom_config.theme.upper()])
 
-    # 创建并显示主窗口
+    # See code.
     w = AppWindow(_ctx)
 
     w.show()
     w.activateWindow()
 
-    # 加载配置
+    # See code.
     init_runner = CtxInitRunner(_ctx, w)
     init_runner.start()
 
-    # 启动应用程序事件循环
+    # See code.
     quit_code = app.exec()
 
     _ctx.after_app_shutdown()

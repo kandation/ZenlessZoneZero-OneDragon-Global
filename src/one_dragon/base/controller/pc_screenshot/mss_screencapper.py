@@ -53,7 +53,7 @@ class MssScreencapper(ScreencapperBase):
                 screenshot = cv2.cvtColor(np.array(self.mss_instance.grab(monitor)), cv2.COLOR_BGRA2RGB)
         except Exception:
             if not independent:
-                if self.init():  # 重新初始化
+                if self.init():  # See code.
                     try:
                         screenshot = cv2.cvtColor(np.array(self.mss_instance.grab(monitor)), cv2.COLOR_BGRA2RGB)
                     except Exception:

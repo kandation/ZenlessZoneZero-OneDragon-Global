@@ -14,12 +14,13 @@ from one_dragon_qt.widgets.click_image_label import ClickImageLabel
 from one_dragon_qt.widgets.image_viewer_widget import ImageViewerWidget
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import MultiPushSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class ImageMattingInterface(VerticalScrollInterface):
     """图像扣图界面"""
     
-    # 保存上次使用的目录路径
+    # See code.
     last_save_directory = ""
 
     def __init__(self, ctx: OneDragonContext, parent=None):
@@ -30,15 +31,15 @@ class ImageMattingInterface(VerticalScrollInterface):
             object_name='image_matting_interface',
             content_widget=None, 
             parent=parent,
-            nav_text_cn='图像扣图'
+            nav_text_cn=Lng.UI_K_E7CE08F54F
         )
         
-        # 图像数据
+        # See code.
         self.original_image: Optional[np.ndarray] = None
         self.selected_region: Optional[Tuple[int, int, int, int]] = None  # x, y, width, height
         self.mask_image: Optional[np.ndarray] = None
         self.result_image: Optional[np.ndarray] = None
-        self.selected_region_image: Optional[np.ndarray] = None  # 选中区域的图像
+        self.selected_region_image: Optional[np.ndarray] = None  # See code.
 
     def get_content_widget(self) -> QWidget:
         """获取主要内容组件。
@@ -48,7 +49,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         Returns:
             QWidget: 配置好的主要内容组件
         """
-        # 主容器，水平布局
+        # ，
         main_widget = QWidget()
         main_layout = QHBoxLayout(main_widget)
         main_layout.setContentsMargins(0, 0, 0, 0)
@@ -73,87 +74,87 @@ class ImageMattingInterface(VerticalScrollInterface):
         control_layout.setContentsMargins(0, 0, 0, 0)
         control_layout.setSpacing(12)
 
-        # 图像加载
-        self.load_btn = PushButton(text='加载图片')
+        # See code.
+        self.load_btn = PushButton(text='See code.')
         self.load_btn.clicked.connect(self._load_image)
         
         load_card = MultiPushSettingCard(
             icon=FluentIcon.FOLDER,
-            title='图像加载',
+            title=gt(Lng.UI_K_616A663A51),
             btn_list=[self.load_btn]
         )
         control_layout.addWidget(load_card)
 
-        # 颜色过滤设置 - 颜色空间选择
+        # -
         self.color_space_combo = ComboBox()
         self.color_space_combo.addItems(["RGB", "HSV"])
         
         color_space_card = MultiPushSettingCard(
             icon=FluentIcon.PALETTE,
-            title='颜色空间',
-            content='选择颜色过滤的颜色空间',
+            title=gt(Lng.UI_K_4D634EB6F5),
+            content=gt(Lng.UI_K_FCE87240DF),
             btn_list=[self.color_space_combo]
         )
         control_layout.addWidget(color_space_card)
 
-        # 颜色过滤设置 - 下限
+        # -
         self.color_lower_input = LineEdit()
         self.color_lower_input.setPlaceholderText("0,0,0")
         self.color_lower_input.setText("0,0,0")
 
         color_lower_card = MultiPushSettingCard(
             icon=FluentIcon.DOWN,
-            title='颜色下限',
-            content='设置颜色过滤的下限值 (R,G,B 或 H,S,V)',
+            title=gt(Lng.UI_K_CE0C704E00),
+            content=gt(Lng.UI_K_5754D2F485),
             btn_list=[self.color_lower_input]
         )
         control_layout.addWidget(color_lower_card)
 
-        # 颜色过滤设置 - 上限
+        # -
         self.color_upper_input = LineEdit()
         self.color_upper_input.setPlaceholderText("255,255,255")
         self.color_upper_input.setText("255,255,255")
 
         color_upper_card = MultiPushSettingCard(
             icon=FluentIcon.UP,
-            title='颜色上限',
-            content='设置颜色过滤的上限值 (R,G,B 或 H,S,V)',
+            title=gt(Lng.UI_K_8CEBC4D777),
+            content=gt(Lng.UI_K_0BC9DBD1C6),
             btn_list=[self.color_upper_input]
         )
         control_layout.addWidget(color_upper_card)
 
-        # 应用颜色过滤按钮
-        self.filter_btn = PushButton(text='应用颜色过滤')
+        # See code.
+        self.filter_btn = PushButton(text='See code.')
         self.filter_btn.clicked.connect(self._apply_color_filter)
         self.filter_btn.setEnabled(False)
 
         filter_btn_card = MultiPushSettingCard(
             icon=FluentIcon.PLAY,
-            title='执行颜色过滤',
+            title=gt(Lng.UI_K_36607BF313),
             btn_list=[self.filter_btn]
         )
         control_layout.addWidget(filter_btn_card)
 
-        # 处理选项
+        # See code.
         self.auto_crop_switch = SwitchButton()
         self.auto_crop_switch.setChecked(True)
 
         option_card = MultiPushSettingCard(
             icon=FluentIcon.ERASE_TOOL,
-            title='处理选项',
-            content='自动裁剪到有效区域',
+            title=gt(Lng.UI_K_6AD116A7BE),
+            content=gt(Lng.UI_K_679B7AD9D2),
             btn_list=[
                 BodyLabel('自动裁剪:'), self.auto_crop_switch
             ]
         )
         control_layout.addWidget(option_card)
 
-        # 保存操作
-        self.save_result_btn = PushButton(text='保存扣图结果')
+        # See code.
+        self.save_result_btn = PushButton(text='See code.')
         self.save_result_btn.clicked.connect(self._save_result)
         self.save_result_btn.setEnabled(False)
 
-        self.save_mask_btn = PushButton(text='保存掩码图')
+        self.save_mask_btn = PushButton(text='See code.')
         self.save_mask_btn.clicked.connect(self._save_mask)
         self.save_mask_btn.setEnabled(False)
 
@@ -162,7 +163,7 @@ class ImageMattingInterface(VerticalScrollInterface):
 
         save_card = MultiPushSettingCard(
             icon=FluentIcon.SAVE,
-            title='保存操作',
+            title=gt(Lng.UI_K_AC95D972C4),
             btn_list=[self.save_result_btn, self.save_mask_btn, self.clear_btn]
         )
         control_layout.addWidget(save_card)
@@ -183,7 +184,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         display_layout.setContentsMargins(0, 0, 0, 0)
         display_layout.setSpacing(12)
 
-        # 原始图像显示器
+        # See code.
         self.original_image_viewer = ImageViewerWidget()
         self.original_image_viewer.set_interaction_mode("select")
         self.original_image_viewer.area_selected.connect(self._on_area_selected)
@@ -204,7 +205,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         display_layout.setContentsMargins(0, 0, 0, 0)
         display_layout.setSpacing(12)
 
-        # 处理后图像显示器
+        # See code.
         self.processed_image_viewer = ClickImageLabel()
         display_layout.addWidget(self.processed_image_viewer)
 
@@ -214,25 +215,25 @@ class ImageMattingInterface(VerticalScrollInterface):
         """加载图片"""
         file_path, _ = QFileDialog.getOpenFileName(
             self, 
-            gt("选择图片文件"),
+            gt(Lng.UI_K_86EBF9A041),
             "",
             "Image files (*.png *.jpg *.jpeg *.bmp *.tiff)"
         )
         
         if file_path:
             try:
-                # 使用cv2_utils加载图片
+                # cv2_utils
                 image = cv2_utils.read_image(file_path)
                 if image is None:
                     raise ValueError("无法读取图像文件")
 
-                # 确保是RGB格式
+                # RGB
                 self.original_image = self._ensure_rgb_format(image)
                 
-                # 显示图片
+                # See code.
                 self.original_image_viewer.set_image(self.original_image)
                 
-                # 重置处理状态
+                # See code.
                 self._reset_processing_state()
                 self._update_button_states()
                 
@@ -254,13 +255,13 @@ class ImageMattingInterface(VerticalScrollInterface):
             return None
 
         if image.ndim == 2:
-            # 灰度图转RGB
+            # RGB
             return cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
         elif image.ndim == 3:
-            # 已经是3通道，直接返回
+            # 3，
             return image
         else:
-            # 其他格式，尝试转换
+            # ，
             return image
 
     def _on_area_selected(self, x: int, y: int, width: int, height: int):
@@ -269,7 +270,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         self._update_button_states()
         self._reset_processing_state()
         
-        # 裁剪并显示选中区域
+        # See code.
         if self.original_image is not None:
             selected_area = self.original_image[y:y+height, x:x+width].copy()
             self.selected_region_image = selected_area
@@ -282,7 +283,7 @@ class ImageMattingInterface(VerticalScrollInterface):
             return
         
         try:
-            # 解析颜色值
+            # See code.
             lower_color = self._parse_rgb_input(self.color_lower_input.text())
             upper_color = self._parse_rgb_input(self.color_upper_input.text())
             
@@ -290,35 +291,35 @@ class ImageMattingInterface(VerticalScrollInterface):
                 QMessageBox.warning(self, '错误', '颜色值格式错误，请使用 "R,G,B" 或 "H,S,V" 格式')
                 return
             
-            # 获取选择的颜色空间
+            # See code.
             color_space = self.color_space_combo.currentText()
             
-            # 使用选中区域图像进行处理
+            # See code.
             selected_area = self.selected_region_image.copy() if self.selected_region_image is not None else None
             
             if selected_area is None:
-                # 提取选择区域
+                # See code.
                 x, y, width, height = self.selected_region
                 selected_area = self.original_image[y:y+height, x:x+width].copy()
                 self.selected_region_image = selected_area
             
-            # 转换颜色空间
+            # See code.
             if color_space == "HSV":
                 processed_image = cv2.cvtColor(selected_area, cv2.COLOR_RGB2HSV)
             else:
                 processed_image = selected_area
             
-            # 应用颜色过滤
+            # See code.
             self.mask_image = cv2.inRange(processed_image, np.array(lower_color), np.array(upper_color))
             
-            # 应用掩码到原图区域
+            # See code.
             self.result_image = cv2.bitwise_and(selected_area, selected_area, mask=self.mask_image)
             
-            # 如果启用自动裁剪
+            # See code.
             if self.auto_crop_switch.isChecked():
                 self._auto_crop_to_valid_area()
             
-            # 显示结果
+            # See code.
             self._display_result()
             self._update_button_states()
             
@@ -334,7 +335,7 @@ class ImageMattingInterface(VerticalScrollInterface):
             
             rgb = tuple(int(part.strip()) for part in parts)
             
-            # 验证范围
+            # See code.
             for val in rgb:
                 if not (0 <= val <= 255):
                     return None
@@ -348,23 +349,23 @@ class ImageMattingInterface(VerticalScrollInterface):
         if self.mask_image is None:
             return
         
-        # 找到掩码中的有效区域
+        # See code.
         coords = np.column_stack(np.where(self.mask_image > 0))
         if len(coords) == 0:
             return
         
-        # 计算边界框
+        # See code.
         y_min, x_min = coords.min(axis=0)
         y_max, x_max = coords.max(axis=0)
         
-        # 裁剪结果图和掩码图
+        # See code.
         self.result_image = self.result_image[y_min:y_max+1, x_min:x_max+1]
         self.mask_image = self.mask_image[y_min:y_max+1, x_min:x_max+1]
 
     def _display_result(self):
         """显示处理结果"""
         if self.result_image is not None:
-            # 在处理后图像查看器中显示结果
+            # See code.
             self.processed_image_viewer.set_image(self.result_image)
 
     def _save_result(self):
@@ -372,7 +373,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         if self.result_image is None:
             return
         
-        # 使用上次保存的目录作为默认目录
+        # See code.
         default_dir = ImageMattingInterface.last_save_directory if ImageMattingInterface.last_save_directory else ""
         default_path = os.path.join(default_dir, "matting_result.png") if default_dir else "matting_result.png"
         
@@ -385,10 +386,10 @@ class ImageMattingInterface(VerticalScrollInterface):
         
         if file_path:
             try:
-                # 记录保存目录
+                # See code.
                 ImageMattingInterface.last_save_directory = os.path.dirname(file_path)
                 
-                # 转换为BGR格式保存
+                # BGR
                 result_bgr = cv2.cvtColor(self.result_image, cv2.COLOR_RGB2BGR)
                 cv2.imwrite(file_path, result_bgr)
                 QMessageBox.information(self, '成功', '扣图结果已保存')
@@ -400,7 +401,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         if self.mask_image is None:
             return
         
-        # 使用上次保存的目录作为默认目录
+        # See code.
         default_dir = ImageMattingInterface.last_save_directory if ImageMattingInterface.last_save_directory else ""
         default_path = os.path.join(default_dir, "mask.png") if default_dir else "mask.png"
         
@@ -413,7 +414,7 @@ class ImageMattingInterface(VerticalScrollInterface):
         
         if file_path:
             try:
-                # 记录保存目录
+                # See code.
                 ImageMattingInterface.last_save_directory = os.path.dirname(file_path)
                 
                 cv2.imwrite(file_path, self.mask_image)
@@ -429,9 +430,9 @@ class ImageMattingInterface(VerticalScrollInterface):
         self.result_image = None
         self.selected_region_image = None
         
-        # 清空图像显示
+        # See code.
         empty_image = np.zeros((200, 200, 3), dtype=np.uint8)
-        empty_image.fill(240)  # 浅灰色背景
+        empty_image.fill(240)  # See code.
         self.original_image_viewer.set_image(empty_image)
         self.processed_image_viewer.set_image(empty_image)
         

@@ -48,6 +48,7 @@ def configure_logger(logger: logging.Logger, config: LoggerConfig) -> logging.Lo
     logger.addHandler(_build_file_handler(logger, config))
     if config.add_console_handler:
         logger.addHandler(_prepare_handler(logging.StreamHandler(), logger, config))
+    _install_i18n_log_wrappers(logger)
     return logger
 
 
@@ -217,4 +218,41 @@ def _prepare_handler(
     return handler
 
 
+_WRAPPED_LOGGER_NAMES: set[str] = set()
+
+
+def _maybe_translate_log_message(msg: object, args: tuple[object, ...]) -> tuple[object, tuple[object, ...]]:
+    try:
+        from one_dragon.utils.i18_utils import get_default_lang, gt
+
+        if get_default_lang() == 'zh' or not isinstance(msg, str):
+            return msg, args
+        translated = gt(msg, 'log')
+        if translated == msg:
+            # log.info(gt('...')) uses ui catalog — fallback without changing call sites
+            translated = gt(msg, 'ui')
+        return translated, args
+    except Exception:
+        return msg, args
+
+
+def _install_i18n_log_wrappers(logger: logging.Logger) -> None:
+    """Translate static log templates via gettext log/ui modules."""
+    if logger.name in _WRAPPED_LOGGER_NAMES:
+        return
+    _WRAPPED_LOGGER_NAMES.add(logger.name)
+    for name in ('debug', 'info', 'warning', 'error', 'critical', 'exception'):
+        original = getattr(logger, name)
+
+        def make_wrapper(orig):  # noqa: ANN001
+            def wrapper(msg: object, *args: object, **kwargs: object) -> None:
+                t_msg, t_args = _maybe_translate_log_message(msg, args)
+                return orig(t_msg, *t_args, **kwargs)
+
+            return wrapper
+
+        setattr(logger, name, make_wrapper(original))
+
+
 log = get_logger()
+_install_i18n_log_wrappers(log)

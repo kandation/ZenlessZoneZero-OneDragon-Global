@@ -10,6 +10,7 @@ from one_dragon.base.operation.notify_pool import NotifyPool
 from one_dragon.utils import thread_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from one_dragon.base.operation.application.application_config import (
@@ -26,18 +27,18 @@ if TYPE_CHECKING:
 class ApplicationRunContextStateEnum(StrEnum):
     """应用运行上下文状态枚举。"""
 
-    STOP = "STOP"  # 停止状态
-    RUNNING = "RUNNING"  # 正在运行状态
-    PAUSE = "PAUSE"  # 暂停状态
+    STOP = "STOP"  # See code.
+    RUNNING = "RUNNING"  # See code.
+    PAUSE = "PAUSE"  # See code.
 
 
 class ApplicationRunContextStateEventEnum(StrEnum):
     """应用运行上下文状态事件枚举。"""
 
-    START = "start"  # 开始运行事件
-    PAUSE = "pause"  # 暂停运行事件
-    RESUME = "resume"  # 恢复运行事件
-    STOP = "stop"  # 停止运行事件
+    START = "start"  # See code.
+    PAUSE = "pause"  # See code.
+    RESUME = "resume"  # See code.
+    STOP = "stop"  # See code.
 
 
 CONFIG = TypeVar('CONFIG', bound="ApplicationConfig")
@@ -76,15 +77,15 @@ class ApplicationRunContext:
             thread_name_prefix="one_dragon_app_run_context", max_workers=1
         )
         self.event_bus: ContextEventBus = ContextEventBus()
-        self.default_group_apps: list = []  # 默认应用组的应用ID列表
+        self.default_group_apps: list = []  # ID
 
-        # 当前运行的应用
+        # See code.
         self.current_app_id: Optional[str] = None
         self.current_instance_idx: Optional[int] = None
         self.current_group_id: Optional[str] = None
         self.current_application: Optional[Application] = None
 
-        # 通知池，应用开始时清空重用
+        # ，
         self.notify_pool: NotifyPool = NotifyPool()
 
     def registry_application(
@@ -335,7 +336,7 @@ class ApplicationRunContext:
         """
         if self.is_context_stop:
             return
-        if self.is_context_running:  # 先触发暂停 让执行中的指令停止
+        if self.is_context_running:  # See code.
             self.switch_context_pause_and_run()
         self._run_state = ApplicationRunContextStateEnum.STOP
         log.info("停止运行")
@@ -365,13 +366,13 @@ class ApplicationRunContext:
     @property
     def run_status_text(self) -> str:
         if self._run_state == ApplicationRunContextStateEnum.STOP:
-            return gt('空闲')
+            return gt(Lng.OP_K_87BB5BBCC3)
         elif self._run_state == ApplicationRunContextStateEnum.RUNNING:
-            return gt('运行中')
+            return gt(Lng.OP_K_D679AEA3AA)
         elif self._run_state == ApplicationRunContextStateEnum.PAUSE:
-            return gt('暂停中')
+            return gt(Lng.OP_K_741ACC93F2)
         else:
-            return gt('未知')
+            return gt(Lng.OP_K_1622DC9B6B)
 
     def run_application(
         self,
@@ -477,7 +478,7 @@ class ApplicationRunContext:
                 run_record = self.get_run_record(app_id=app_id, instance_idx=instance_idx)
                 run_record.check_and_update_status()
             except Exception:
-                # 部分应用没有运行记录 跳过即可
+                # See code.
                 pass
 
     def after_app_shutdown(self) -> None:
@@ -486,8 +487,8 @@ class ApplicationRunContext:
 
         关闭应用运行上下文，包括停止当前运行任务、清除运行状态。
         """
-        # 首先停止当前运行的应用，清除运行状态
+        # ，
         self.stop_running()
 
-        # 关闭执行器
+        # See code.
         self._executor.shutdown(wait=False, cancel_futures=True)

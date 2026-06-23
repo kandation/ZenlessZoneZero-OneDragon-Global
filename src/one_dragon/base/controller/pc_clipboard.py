@@ -47,7 +47,7 @@ class PcClipboard:
         :return: 无
         """
         try:
-            # 脱敏（前后10%的字符不加密）
+            # （10%）
             log.info(f'复制文字到剪切板:{mask_text(text)}')
             win32clipboard.OpenClipboard()
             win32clipboard.EmptyClipboard()
@@ -81,7 +81,7 @@ class PcClipboard:
             except Exception:
                 pass
 
-        # 使用 pynput 模拟粘贴操作
+        # pynput
         log.info('粘贴文字, 按下 Ctrl+V')
         log.debug('粘贴文字, 按下 Ctrl')
         with keyboard.pressed(Key.ctrl):

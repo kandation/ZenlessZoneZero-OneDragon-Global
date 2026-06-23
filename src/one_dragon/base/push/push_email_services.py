@@ -413,13 +413,13 @@ class PushEmailServices:
         services = cls.push_email_services
         key = keyword.strip().lower()
         for service_name, config in services.items():
-            # 关键词匹配
+            # See code.
             if key == service_name.lower():
                 return config
-            # 匹配别名
+            # See code.
             if "aliases" in config and key in [alias.lower() for alias in config["aliases"]]:
                 return config
-            # 匹配域名
+            # See code.
             if "domains" in config and key in [domain.lower() for domain in config["domains"]]:
                 return config
         return None

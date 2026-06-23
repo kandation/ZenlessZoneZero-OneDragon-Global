@@ -35,18 +35,18 @@ class EditableComboBox(qtEditableComboBox):
         old_len, new_len = len(self.items), len(items)
         new_idx = -1
 
-        # 更新已有选项和查找当前选项索引
+        # See code.
         for i in range(min(old_len, new_len)):
             self.setItemText(i, items[i].ui_text)
             self.setItemData(i, items[i].value)
             if items[i].value == old_data:
                 new_idx = i
 
-        # 移除多余的选项
+        # See code.
         for i in range(new_len, old_len):
             self.removeItem(new_len)
 
-        # 添加新选项
+        # See code.
         for i in range(old_len, new_len):
             item = items[i]
             self.addItem(item.ui_text, userData=item.value)
@@ -71,6 +71,6 @@ class EditableComboBox(qtEditableComboBox):
         """初始化自动补全器"""
         completion_strings = [item.ui_text for item in options_list]
         completer = QCompleter(completion_strings)
-        completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)  # 设置大小写不敏感
-        completer.setFilterMode(Qt.MatchFlag.MatchContains)  # 设置匹配模式为包含
+        completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)  # See code.
+        completer.setFilterMode(Qt.MatchFlag.MatchContains)  # See code.
         self.setCompleter(completer)

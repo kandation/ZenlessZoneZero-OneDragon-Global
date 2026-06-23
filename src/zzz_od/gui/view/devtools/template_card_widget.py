@@ -10,10 +10,12 @@ from qfluentwidgets import (
     SimpleCardWidget,
 )
 
+from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.utils.layout_utils import Margins
 from one_dragon_qt.widgets.cv2_image import Cv2Image
 from one_dragon_qt.widgets.fixed_size_image_label import FixedSizeImageLabel
 from one_dragon_qt.widgets.row import Row
+from one_dragon.i18n import Lng
 
 
 class TemplateCardWidget(SimpleCardWidget):
@@ -27,42 +29,42 @@ class TemplateCardWidget(SimpleCardWidget):
         self.preview_image: MatLike | None = None
         self.is_saved: bool = False
 
-        # 单行布局：标题 | 三个按钮 | 预览框
+        # ： |  |
         layout = QHBoxLayout(self)
         layout.setContentsMargins(16, 12, 16, 12)
         layout.setSpacing(16)
 
-        # 标题
-        self.title_label = BodyLabel(text=title)
+        # See code.
+        self.title_label = BodyLabel(text=gt(title))
         layout.addWidget(self.title_label)
 
-        # 分割线
+        # See code.
         line = QFrame()
         line.setFrameShape(QFrame.Shape.VLine)
         line.setFrameShadow(QFrame.Shadow.Sunken)
         layout.addWidget(line)
 
-        # 三个按钮
+        # See code.
         btn_row = Row(spacing=10, margins=Margins(0, 0, 0, 0))
         layout.addWidget(btn_row)
 
-        self.btn_choose_screenshot = PushButton(text='选择截图', icon=FluentIcon.FOLDER)
+        self.btn_choose_screenshot = PushButton(text=gt(Lng.UI_K_38B18E1674), icon=FluentIcon.FOLDER)
         btn_row.add_widget(self.btn_choose_screenshot)
 
-        self.btn_capture_game = PushButton(text='游戏截图', icon=FluentIcon.CAMERA)
+        self.btn_capture_game = PushButton(text=gt(Lng.UI_GAME_SCREENSHOT), icon=FluentIcon.CAMERA)
         btn_row.add_widget(self.btn_capture_game)
 
-        self.btn_save = PrimaryPushButton(text='保存', icon=FluentIcon.SAVE)
+        self.btn_save = PrimaryPushButton(text=gt(Lng.UI_SAVE), icon=FluentIcon.SAVE)
         self.btn_save.setEnabled(False)
         btn_row.add_widget(self.btn_save)
 
-        # 分割线
+        # See code.
         line2 = QFrame()
         line2.setFrameShape(QFrame.Shape.VLine)
         line2.setFrameShadow(QFrame.Shadow.Sunken)
         layout.addWidget(line2)
 
-        # 预览框
+        # See code.
         self.preview_label = FixedSizeImageLabel(120)
         layout.addWidget(self.preview_label)
 

@@ -20,11 +20,12 @@ from one_dragon_qt.widgets.draggable_list import DraggableListItem
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import (
     MultiPushSettingCard,
 )
+from one_dragon.i18n import Lng
 
 
 class AppRunCard(DraggableListItem):
 
-    move_top = Signal(str)  # 置顶功能，用于拖拽不能处理滚动的场景
+    move_top = Signal(str)  # ，
     run = Signal(str)
     switched = Signal(str, bool)
     setting_clicked = Signal(str)
@@ -43,23 +44,23 @@ class AppRunCard(DraggableListItem):
         self.run_record: AppRunRecord | None = run_record
 
         self.setting_btn = TransparentToolButton(FluentIcon.SETTING, None)
-        self.setting_btn.setToolTip(gt('应用设置'))
+        self.setting_btn.setToolTip(gt(Lng.UI_K_4006F45222))
         self.setting_btn.clicked.connect(self._on_setting_clicked)
 
         self.more_btn = TransparentToolButton(FluentIcon.MORE, None)
-        self.more_btn.setToolTip(gt('更多'))
+        self.more_btn.setToolTip(gt(Lng.UI_K_0EC9EAF9C3))
         self.more_btn.clicked.connect(self._show_more_menu)
 
         self.more_menu = RoundMenu()
-        self.notify_action = Action(FluentIcon.MESSAGE, gt('通知设置'), self.more_menu)
+        self.notify_action = Action(FluentIcon.MESSAGE, gt(Lng.UI_K_748A48377F), self.more_menu)
         self.notify_action.triggered.connect(lambda _checked=False: self._on_notify_clicked())
-        self.move_top_action = Action(FluentIcon.PIN, gt('移到顶部'), self.more_menu)
+        self.move_top_action = Action(FluentIcon.PIN, gt(Lng.UI_K_73AA3EC5EB), self.more_menu)
         self.move_top_action.triggered.connect(lambda _checked=False: self._on_move_top_clicked())
         self.more_menu.addAction(self.notify_action)
         self.more_menu.addAction(self.move_top_action)
 
         self.run_btn = TransparentToolButton(FluentIcon.PLAY, None)
-        self.run_btn.setToolTip(gt('运行'))
+        self.run_btn.setToolTip(gt(Lng.OP_K_4C763BB67E))
         self.run_btn.clicked.connect(self._on_run_clicked)
 
         self.switch_btn = SwitchButton()
@@ -68,7 +69,7 @@ class AppRunCard(DraggableListItem):
         self.switch_btn.setChecked(switch_on)
         self.switch_btn.checkedChanged.connect(self._on_switch_changed)
 
-        # 创建 MultiPushSettingCard 作为 content_widget
+        # MultiPushSettingCard  content_widget
         content_widget = MultiPushSettingCard(
             btn_list=[self.setting_btn, self.more_btn, self.run_btn, self.switch_btn],
             icon=FluentIcon.GAME,
@@ -76,7 +77,7 @@ class AppRunCard(DraggableListItem):
             parent=parent,
         )
 
-        # 调用 DraggableListItem 的 __init__
+        # DraggableListItem  __init__
         DraggableListItem.__init__(
             self,
             data=app,
@@ -95,7 +96,7 @@ class AppRunCard(DraggableListItem):
         if self.run_record is None:
             self.content_widget.setContent('')
         else:
-            self.content_widget.setContent(f"{gt('上次运行')} {self.run_record.run_time}")
+            self.content_widget.setContent(f"{gt(Lng.UI_LAST_RUN)} {self.run_record.run_time}")
 
             status = self.run_record.run_status_under_now
             if status == AppRunRecord.STATUS_SUCCESS:

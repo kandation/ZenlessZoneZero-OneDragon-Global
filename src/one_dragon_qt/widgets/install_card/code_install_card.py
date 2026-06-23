@@ -7,6 +7,7 @@ from one_dragon.envs.env_config import GitBranchEnum
 from one_dragon_qt.widgets.combo_box import ComboBox
 from one_dragon_qt.widgets.install_card.base_install_card import BaseInstallCard
 from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n import Lng
 
 
 class CodeInstallCard(BaseInstallCard):
@@ -22,7 +23,7 @@ class CodeInstallCard(BaseInstallCard):
         BaseInstallCard.__init__(
             self,
             ctx=ctx,
-            title_cn='代码版本',
+            title_cn=Lng.UI_K_C6554293BD,
             install_method=ctx.git_service.fetch_latest_code,
             install_btn_icon=FluentIcon.SYNC,
             install_btn_text_cn='代码同步',
@@ -30,7 +31,7 @@ class CodeInstallCard(BaseInstallCard):
             left_widgets=[self.git_branch_opt]
         )
 
-        self.updated: bool = False  # 是否已经更新了
+        self.updated: bool = False  # See code.
 
     def on_git_branch_changed(self, index: int) -> None:
         self.ctx.env_config.git_branch = self.git_branches[index].value
@@ -57,20 +58,20 @@ class CodeInstallCard(BaseInstallCard):
         """
         current_branch = self.ctx.git_service.get_current_branch()
         if current_branch is None:
-            return FluentIcon.INFO.icon(color=FluentThemeColor.RED.value), gt('未同步代码')
+            return FluentIcon.INFO.icon(color=FluentThemeColor.RED.value), gt(Lng.UI_CODE_NOT_SYNCED)
         elif current_branch != self.ctx.env_config.git_branch:
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.GOLD.value)
-            msg = f"{gt('当前分支')}: {current_branch}; {gt('建议分支')}: {self.ctx.env_config.git_branch}; {gt('不自动同步')}"
+            msg = f"{gt(Lng.UI_CURRENT_BRANCH)}: {current_branch}; {gt(Lng.UI_RECOMMENDED_BRANCH)}: {self.ctx.env_config.git_branch}; {gt(Lng.UI_NO_AUTO_SYNC)}"
             return icon, msg
         else:
             latest, msg = self.ctx.git_service.is_current_branch_latest()
             if latest:
                 icon = FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value)
-                msg = f"{gt('已同步代码')}" + ' ' + current_branch
+                msg = f"{gt(Lng.UI_CODE_SYNCED)}" + ' ' + current_branch
             else:
                 icon = FluentIcon.INFO.icon(color=FluentThemeColor.GOLD.value)
 
             if self.updated:
-                msg += ' ' + gt('更新后需重启脚本生效。如不能运行，尝试使用安装器更新运行依赖，或更新安装器')
+                msg += ' ' + gt(Lng.UI_RESTART_REQUIRED_AFTER_UPDATE_IF_UNABLE_TO_RUN_T)
 
             return icon, msg

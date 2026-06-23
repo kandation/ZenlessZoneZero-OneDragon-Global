@@ -11,6 +11,7 @@ from one_dragon.utils import os_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.install_card.base_install_card import BaseInstallCard
+from one_dragon.i18n import Lng
 
 
 class LauncherInstallCard(BaseInstallCard):
@@ -20,7 +21,7 @@ class LauncherInstallCard(BaseInstallCard):
         BaseInstallCard.__init__(
             self,
             ctx=ctx,
-            title_cn='启动器',
+            title_cn=Lng.UI_K_9700BBE944,
             install_method=self.install_launcher
         )
 
@@ -40,7 +41,7 @@ class LauncherInstallCard(BaseInstallCard):
         proxy_url = self.ctx.env_config.personal_proxy if self.ctx.env_config.is_personal_proxy else None
         ghproxy_url = self.ctx.env_config.gh_proxy_url if self.ctx.env_config.is_gh_proxy else None
         success = self.downloader.download(proxy_url=proxy_url, ghproxy_url=ghproxy_url, progress_callback=progress_callback)
-        return (True, gt('安装启动器成功')) if success else (False, gt('安装启动器失败'))
+        return (True, gt(Lng.UI_K_DB232E54E9) if success else (False, gt(Lng.UI_K_6A46EC0DD1)))
 
     def check_launcher_exist(self) -> bool:
         """
@@ -69,10 +70,10 @@ class LauncherInstallCard(BaseInstallCard):
         """
         if self.check_launcher_exist():
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value)
-            msg = gt('已安装')
+            msg = gt(Lng.UI_K_9D5BF2A10A)
             return icon, msg
         else:
             icon = FluentIcon.INFO.icon(color=FluentThemeColor.RED.value)
-            msg = gt('需下载')
+            msg = gt(Lng.UI_K_855A7D2A1A)
 
         return icon, msg

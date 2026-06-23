@@ -27,8 +27,12 @@ def compile_po_files():
     将不同语言的po文件编译成mo
     :return:
     """
-    for model in ['game', 'ui']:
-        for lang in ['zh', 'en']:
+    base_dir = os_utils.get_path_under_work_dir('assets', 'text')
+    for model in ['game', 'ui', 'log']:
+        for lang in ['zh', 'en', 'th']:
+            po_file_path = os.path.join(base_dir, model, '%s.po' % lang)
+            if not os.path.exists(po_file_path):
+                continue
             compile_lang(model, lang)
 
 

@@ -8,6 +8,7 @@ from one_dragon_qt.widgets.install_card.base_install_card import BaseInstallCard
 from one_dragon.utils import os_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class WithExistedInstallCard(BaseInstallCard):
@@ -19,7 +20,7 @@ class WithExistedInstallCard(BaseInstallCard):
                  install_btn_icon: FluentIcon = FluentIcon.DOWN,
                  install_btn_text_cn: str = '默认安装',
                  content_cn: str = '未安装'):
-        self.existed_btn = PushButton(FluentIcon.FOLDER, gt('选择已有'))
+        self.existed_btn = PushButton(FluentIcon.FOLDER, gt(Lng.UI_K_02ED03D509))
         self.existed_btn.clicked.connect(self.choose_existed_file)
 
         BaseInstallCard.__init__(
@@ -42,7 +43,7 @@ class WithExistedInstallCard(BaseInstallCard):
         if default_dir is None:
             default_dir = os_utils.get_work_dir()
         file_path, _ = QFileDialog.getOpenFileName(self,
-                                                   gt('选择你的') + self.title,
+                                                   gt(Lng.UI_K_D86870F6D5) + self.title,
                                                    dir=default_dir,
                                                    filter="Exe (*.exe)",
                                                    )

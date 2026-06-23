@@ -20,12 +20,14 @@ from one_dragon.base.operation.application.plugin_info import (
     PluginInfo,
     PluginSource,
 )
+from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from one_dragon.utils.plugin_module_loader import (
     ensure_sys_path,
     import_module_from_file,
     resolve_module_name,
 )
+from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from one_dragon.base.operation.one_dragon_context import OneDragonContext
@@ -49,8 +51,8 @@ class ApplicationFactoryManager:
         self._factory_module_suffix: str = "_factory"
         self._const_module_suffix: str = "_const"
         self._plugin_infos: dict[str, PluginInfo] = {}  # {app_id: PluginInfo}
-        self._scan_failures: list[tuple[Path, str]] = []  # 最近一次扫描的失败记录
-        self._added_sys_paths: set[str] = set()  # 跟踪已添加到 sys.path 的路径
+        self._scan_failures: list[tuple[Path, str]] = []  # See code.
+        self._added_sys_paths: set[str] = set()  # sys.path
 
     @property
     def plugin_dirs(self) -> list[tuple[Path, PluginSource]]:
@@ -94,7 +96,7 @@ class ApplicationFactoryManager:
         non_default_factories: list[ApplicationFactory] = []
         default_factories: list[ApplicationFactory] = []
 
-        # 清空旧的插件信息
+        # See code.
         self._plugin_infos.clear()
         self._scan_failures.clear()
 
@@ -106,9 +108,8 @@ class ApplicationFactoryManager:
             default_factories.extend(default)
 
         log.info(
-            f"发现 {len(non_default_factories)} 个非默认组应用, "
-            f"{len(default_factories)} 个默认组应用, "
-            f"{len(self._scan_failures)} 个失败"
+            gt(Lng.OP_K_D5A27D4963)
+            % (len(non_default_factories), len(default_factories), len(self._scan_failures))
         )
         return non_default_factories, default_factories
 
@@ -131,7 +132,7 @@ class ApplicationFactoryManager:
         non_default_factories: list[ApplicationFactory] = []
         default_factories: list[ApplicationFactory] = []
 
-        # 一次性扫描所有 .py 文件，按后缀分组
+        # .py ，
         factory_files: list[Path] = []
         const_files: list[Path] = []
         for f in directory.rglob("*.py"):
@@ -140,7 +141,7 @@ class ApplicationFactoryManager:
             elif f.stem.endswith(self._const_module_suffix):
                 const_files.append(f)
 
-        # 检测同一目录下多个 factory 或 const 文件
+        # factory  const
         conflict_dirs: set[Path] = set()
         for files, label in [
             (factory_files, '工厂'),
@@ -206,7 +207,7 @@ class ApplicationFactoryManager:
             ImportError: 模块导入失败
             Other exceptions: 工厂加载或实例化时的其他错误
         """
-        # 1. 解析 module_name 和 module_root
+        # 1.  module_name  module_root
         if base_dir is None:
             raise ImportError(f"缺少 base_dir: {factory_file}")
         result = resolve_module_name(factory_file, source, base_dir)
@@ -214,7 +215,7 @@ class ApplicationFactoryManager:
             raise ImportError(f"无法解析模块路径: {factory_file}")
         module_name, module_root = result
 
-        # 2. 第三方插件校验：必须放在子目录中
+        # 2. ：
         try:
             relative_path = factory_file.relative_to(module_root)
         except ValueError as e:
@@ -226,11 +227,11 @@ class ApplicationFactoryManager:
                 f"请放在子目录中（如 plugins/my_plugin/{factory_file.name}）"
             )
 
-        # 3. THIRD_PARTY 特殊处理：将 plugins 目录加入 sys.path
+        # 3. THIRD_PARTY ： plugins  sys.path
         if source == PluginSource.THIRD_PARTY:
             ensure_sys_path(module_root, self._added_sys_paths)
 
-        # 4. 模块加载/重载
+        # 4. /
         if module_name in sys.modules:
             if reload_modules:
                 unload_prefix = self._get_unload_prefix(module_name, source, rel_parts)
@@ -242,7 +243,7 @@ class ApplicationFactoryManager:
         else:
             module = import_module_from_file(factory_file, module_name, module_root)
 
-        # 5. 查找并实例化工厂类（每个模块最多一个）
+        # 5. （）
         factory_result = self._find_factory_in_module(
             module, module_name, factory_file, source
         )
@@ -269,11 +270,11 @@ class ApplicationFactoryManager:
             str | None: 需要卸载的模块前缀
         """
         if source == PluginSource.THIRD_PARTY:
-            # 卸载整个插件包：取相对路径第一段（插件包名）
+            # ：（）
             return rel_parts[0] if rel_parts else None
         else:
-            # BUILTIN: 仅卸载当前 factory 所在的父包
-            # 例如 zzz_od.application.xxx.xxx_factory -> zzz_od.application.xxx
+            # BUILTIN:  factory
+            # zzz_od.application.xxx.xxx_factory -> zzz_od.application.xxx
             parent, _, _ = module_name.rpartition('.')
             return parent or None
 
@@ -355,7 +356,7 @@ class ApplicationFactoryManager:
         Returns:
             PluginInfo: 插件信息
         """
-        # 从 factory 获取基本信息
+        # factory
         plugin_info = PluginInfo(
             app_id=factory.app_id,
             app_name=factory.app_name,
@@ -365,7 +366,7 @@ class ApplicationFactoryManager:
             factory_module=factory_module_name,
         )
 
-        # 查找 factory 同目录下的 const 文件
+        # factory  const
         const_file = None
         for f in factory_file.parent.iterdir():
             if f.is_file() and f.suffix == '.py' and f.stem.endswith(self._const_module_suffix):
@@ -375,7 +376,7 @@ class ApplicationFactoryManager:
         if const_file is None:
             raise ImportError(f"插件 {factory.app_id} 缺少 *{self._const_module_suffix}.py 文件")
 
-        # 与 factory 相同的包前缀 + const 文件名
+        # factory  + const
         package_prefix, _, _ = factory_module_name.rpartition('.')
         const_module_name = f"{package_prefix}.{const_file.stem}" if package_prefix else const_file.stem
 
@@ -389,7 +390,7 @@ class ApplicationFactoryManager:
 
         plugin_info.const_module = const_module_name
 
-        # 检测重复 APP_ID
+        # APP_ID
         if factory.app_id in self._plugin_infos:
             existing = self._plugin_infos[factory.app_id]
             raise ImportError(
@@ -398,13 +399,13 @@ class ApplicationFactoryManager:
                 f"首次注册于 {existing.const_module}"
             )
 
-        # 读取可选的插件元数据
+        # See code.
         plugin_info.author = getattr(const_module, 'PLUGIN_AUTHOR', '')
         plugin_info.homepage = getattr(const_module, 'PLUGIN_HOMEPAGE', '')
         plugin_info.version = getattr(const_module, 'PLUGIN_VERSION', '')
         plugin_info.description = getattr(const_module, 'PLUGIN_DESCRIPTION', '')
 
-        # 注册到插件信息表（同时作为后续重复检测的依据）
+        # （）
         self._plugin_infos[plugin_info.app_id] = plugin_info
 
         return plugin_info

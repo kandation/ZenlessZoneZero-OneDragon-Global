@@ -16,7 +16,7 @@ class OnnxModelLoader:
     def __init__(self,
                  model_name: str,
                  model_download_url: str,
-                 model_parent_dir_path: str = os.path.abspath(__file__),  # 默认使用本文件的目录
+                 model_parent_dir_path: str = os.path.abspath(__file__),  # See code.
                  gh_proxy: bool = True,
                  gh_proxy_url: str = _GH_PROXY_URL,
                  personal_proxy: str | None = '',
@@ -24,23 +24,23 @@ class OnnxModelLoader:
                  backup_model_name: str | None = None,
                  ):
         self.model_name: str = model_name
-        self.backup_model_name: str = backup_model_name  # 备用模型 默认在本地一定有的模型 在新模型无法下载使用时使用
-        self.model_download_url: str = model_download_url  # 模型下载地址
+        self.backup_model_name: str = backup_model_name  # See code.
+        self.model_download_url: str = model_download_url  # See code.
         self.model_parent_dir_path: str = model_parent_dir_path
         self.model_dir_path = os.path.join(self.model_parent_dir_path, self.model_name)
         self.gh_proxy: bool = gh_proxy
         self.gh_proxy_url: str = gh_proxy_url
         self.personal_proxy: str | None = personal_proxy
-        self.gpu: bool = gpu  # 是否使用GPU加速
+        self.gpu: bool = gpu  # GPU
 
-        # 从模型中读取到的输入输出信息
+        # See code.
         self.session: ort.InferenceSession = None
         self.input_names: list[str] = []
         self.onnx_input_width: int = 0
         self.onnx_input_height: int = 0
         self.output_names: list[str] = []
 
-        if not self.check_and_download_model():  # 新模型不ok
+        if not self.check_and_download_model():  # ok
             log.error(f'模型 {self.model_name} 未下载成功 请尝试更换代理下载')
             log.info(f'尝试使用备用模型 {self.backup_model_name}')
             self.model_name = self.backup_model_name

@@ -14,6 +14,7 @@ from one_dragon.utils.log_utils import log
 from one_dragon.yolo.detect_utils import DetectFrameResult
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class NotoriousHuntMove(ZOperation):
@@ -33,20 +34,20 @@ class NotoriousHuntMove(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt('恶名狩猎战斗', 'game'),
+            op_name=gt(Lng.GAME_K_B6B784A958, 'game'),
         )
         self.buff_num: int = buff_num
         self.move_times: int = 0
         self.no_dis_times: int = 0
 
-    @operation_node(name='初始化模型', is_start_node=True)
+    @operation_node(Lng.OP_K_915018F275, is_start_node=True)
     def init_model(self) -> OperationRoundResult:
         """加载迷失之地检测模型 用于识别距离白点"""
         self.ctx.lost_void.init_lost_void_det_model()
         return self.round_success()
 
-    @node_from(from_name='初始化模型')
-    @operation_node(name='移动靠近交互', node_max_retry_times=10)
+    @node_from(from_name=Lng.OP_K_915018F275)
+    @operation_node(Lng.OP_K_6E90763D4C, node_max_retry_times=10)
     def first_move(self) -> OperationRoundResult:
         result = self._move_by_hint()
         if result.is_success:
@@ -101,7 +102,7 @@ class NotoriousHuntMove(ZOperation):
                 self.move_times += 1
                 return self.round_wait(wait=0.5)
             else:
-                return self.round_retry(status='识别距离失败', wait=1)
+                return self.round_retry(status=Lng.STATUS_K_3FF8B90997, wait=1)
 
     def _turn_to_target(self, target: Point) -> bool:
         """根据目标的位置进行转动。"""
@@ -121,8 +122,8 @@ class NotoriousHuntMove(ZOperation):
             return False
         return True
 
-    @node_from(from_name='移动靠近交互', status='按键-交互')
-    @operation_node(name='交互')
+    @node_from(from_name=Lng.OP_K_6E90763D4C, status=Lng.STATUS_K_766ACDF8A0)
+    @operation_node(Lng.OP_INTERACT)
     def move_and_interact(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-交互')
         if result.is_success:
@@ -131,8 +132,8 @@ class NotoriousHuntMove(ZOperation):
             return self.round_retry()
         return self.round_success()
 
-    @node_from(from_name='交互')
-    @operation_node(name='选择')
+    @node_from(from_name=Lng.OP_INTERACT)
+    @operation_node(Lng.UI_SELECT)
     def choose_buff(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-普通攻击')
         if result.is_success:
@@ -146,7 +147,7 @@ class NotoriousHuntMove(ZOperation):
         choose_mr_list: list[MatchResult] = []
 
         for ocr_result, mrl in ocr_result_map.items():
-            if str_utils.find_by_lcs(gt('选择', 'game'), ocr_result, percent=1):
+            if str_utils.find_by_lcs(gt(Lng.UI_SELECT, 'game'), ocr_result, percent=1):
                 for mr in mrl:
                     choose_mr_list.append(mr)
 
@@ -164,8 +165,8 @@ class NotoriousHuntMove(ZOperation):
         self.ctx.controller.click(choose_mr_list[to_choose_idx].center)
         return self.round_wait(wait=1)
 
-    @node_from(from_name='选择')
-    @operation_node(name='选择后移动', node_max_retry_times=18)
+    @node_from(from_name=Lng.UI_SELECT)
+    @operation_node(Lng.OP_K_263EDAB14B, node_max_retry_times=18)
     def move_after_buff(self) -> OperationRoundResult:
         """选择buff后向白色提示点移动。"""
         direction_arr = [
@@ -188,9 +189,9 @@ class NotoriousHuntMove(ZOperation):
             self.no_dis_times = 0
         return result
 
-    @node_from(from_name='移动靠近交互', status='标识-BOSS血条')
-    @node_from(from_name='选择', success=False)
-    @node_from(from_name='选择后移动')
-    @operation_node(name='移动完成')
+    @node_from(from_name=Lng.OP_K_6E90763D4C, status=Lng.STATUS_K_D032924704)
+    @node_from(from_name=Lng.UI_SELECT, success=False)
+    @node_from(from_name=Lng.OP_K_263EDAB14B)
+    @operation_node(Lng.OP_K_983DBB845A)
     def move_done(self) -> OperationRoundResult:
         return self.round_success()

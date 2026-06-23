@@ -2,12 +2,12 @@ import ctypes
 import time
 from ctypes.wintypes import DWORD, WORD, SHORT, WCHAR, UINT, HANDLE
 
-# 定义常量
+# See code.
 WM_KEYDOWN = 0x0100
 WM_KEYUP = 0x0101
 
 
-# 定义结构体
+# See code.
 class KEYBDINPUT(ctypes.Structure):
     _fields_ = [
         ('wVk', WORD),
@@ -28,7 +28,7 @@ class HARDWAREINPUT(ctypes.Structure):
 
 
 
-# 定义函数原型
+# See code.
 GetWindowThreadProcessId = ctypes.windll.user32.GetWindowThreadProcessId
 AttachThreadInput = ctypes.windll.user32.AttachThreadInput
 SendMessage = ctypes.windll.user32.SendMessageW
@@ -36,7 +36,7 @@ FindWindow = ctypes.windll.user32.FindWindowW
 IsWindowVisible = ctypes.windll.user32.IsWindowVisible
 FindWindowEx = ctypes.windll.user32.FindWindowExW
 
-# 键盘映射
+# See code.
 VK_CODE = {
     'a': 0x41,
     'b': 0x42,
@@ -93,10 +93,10 @@ VK_CODE = {
 def send_key(hwnd, key):
     vk_code = VK_CODE[key]
 
-    # 发送 WM_KEYDOWN 事件
+    # WM_KEYDOWN
     SendMessage(hwnd, WM_KEYDOWN, vk_code, 0)
 
-    # 发送 WM_KEYUP 事件
+    # WM_KEYUP
     SendMessage(hwnd, WM_KEYUP, vk_code, 0)
 
 
@@ -125,20 +125,20 @@ def detach_from_window_thread(current_id, target_id):
 
 
 def main():
-    # 查找目标窗口
-    hwnd = find_window(None, "绝区零")  # 替换为你的窗口名称
+    # See code.
+    hwnd = find_window(None, "绝区零")  # See code.
     if not hwnd:
         print("Window not found.")
         return
     hwnd = ctypes.windll.user32.GetForegroundWindow()
 
-    # 获取窗口线程 ID 并附加到当前线程
+    # ID
     current_id, target_id = attach_to_window_thread(hwnd)
 
-    # 模拟按下并释放 Enter 键
+    # Enter
     send_key(hwnd, 'o')
 
-    # 解除线程附加
+    # See code.
     detach_from_window_thread(current_id, target_id)
 
 

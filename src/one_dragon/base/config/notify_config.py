@@ -132,7 +132,7 @@ class NotifyConfig(YamlConfig):
         """
         self.set_app_notify_modes(app_id, detail=mode)
 
-    # ---------- 旧版配置迁移 2027/1/1 删除----------
+    # ----------  2027/1/1 ----------
 
     def _migrate_legacy_config(self) -> None:
         """

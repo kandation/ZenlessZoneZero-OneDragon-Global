@@ -16,7 +16,7 @@ class GhProxyService:
         更新免费代理的url
         :return:
         """
-        url = 'https://ghproxy.link/js/src_views_home_HomeView_vue.js'  # 打开 https://ghproxy.link/ 后找到的js文件
+        url = 'https://ghproxy.link/js/src_views_home_HomeView_vue.js'  # https://ghproxy.link/ js
         headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Referer': 'https://ghproxy.link/'
@@ -41,16 +41,16 @@ class GhProxyService:
             log.error('自动获取免费代理地址失败')
             return
 
-        another_url_prefix_idx = js_content.find(url_prefix, url_suffix_idx)  # 理论上这个文件里只有一个 <a href> 标签 有多个时候忽略 等待后续再处理
+        another_url_prefix_idx = js_content.find(url_prefix, url_suffix_idx)  # <a href>
         if another_url_prefix_idx != -1:
             log.error('自动获取免费代理地址失败 有多个 <a href> 标签')
             return
 
         proxy_url = js_content[url_prefix_idx + len(url_prefix):url_suffix_idx]
-        # 判断 proxy_url 是一个 https 开头的域名 不包含任何路径 例如 https://ghfast.top
+        # proxy_url  https    https://ghfast.top
         pattern = r'^https://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
 
-        # 使用正则表达式匹配
+        # See code.
         if not re.match(pattern, proxy_url):
             log.error('自动获取免费代理地址失败 提取域名不合法 %s', proxy_url)
             return

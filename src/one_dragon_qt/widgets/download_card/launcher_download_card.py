@@ -17,13 +17,14 @@ from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.setting_card.common_download_card import (
     ZipDownloaderSettingCard,
 )
+from one_dragon.i18n import Lng
 
-# 原始启动器
+# See code.
 LAUNCHER_EXE = 'OneDragon-Launcher.exe'
 LAUNCHER_BACKUP = 'OneDragon-Launcher.bak.exe'
 LAUNCHER_ZIP_SUFFIX = 'Launcher.zip'
 
-# 集成启动器
+# See code.
 RUNTIME_LAUNCHER_EXE = 'OneDragon-RuntimeLauncher.exe'
 RUNTIME_LAUNCHER_BACKUP = 'OneDragon-RuntimeLauncher.bak.exe'
 RUNTIME_LAUNCHER_ZIP_SUFFIX = 'RuntimeLauncher.zip'
@@ -71,24 +72,24 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
             self,
             ctx=ctx,
             icon=FluentIcon.INFO,
-            title=gt('启动器'),
-            content=gt('检查中...'),
+            title=gt(Lng.UI_K_9700BBE944),
+            content=gt(Lng.UI_K_0410CB0057),
         )
 
-        # 启动器类型下拉框
+        # See code.
         self.type_combo = ComboBox()
-        self.type_combo.addItem(gt('原始启动器'), userData='launcher')
-        self.type_combo.addItem(gt('集成启动器'), userData='runtime')
+        self.type_combo.addItem(gt(Lng.UI_K_C2BDE70083), userData='launcher')
+        self.type_combo.addItem(gt(Lng.UI_K_96B36061B2), userData='runtime')
         self.type_combo.currentIndexChanged.connect(self._on_type_changed)
         self.btn_layout.insertWidget(1, self.type_combo, alignment=Qt.AlignmentFlag.AlignRight)
 
-        # 通道选项：稳定版 / 测试版
+        # ： /
         self.set_options_by_list([
-            ConfigItem('稳定版', 'stable'),
-            ConfigItem('测试版', 'beta')
+            ConfigItem(Lng.UI_K_185CF70649, 'stable'),
+            ConfigItem(Lng.UI_K_81C1E83E1D, 'beta')
         ])
 
-    # ---- 启动器类型 ----
+    # ----  ----
 
     @property
     def _exe_name(self) -> str:
@@ -108,13 +109,13 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
 
     def _on_type_changed(self, _index: int) -> None:
         self._launcher_type = self.type_combo.currentData()
-        # 断开旧检查器信号，避免竞态覆盖
+        # ，
         old_checker = self.version_checker
         old_checker.check_finished.disconnect(self._on_version_check_finished)
-        # 重建版本检查器（指向不同 exe）
+        # （ exe）
         self.version_checker = LauncherVersionChecker(self.ctx, self._exe_name)
         self.version_checker.check_finished.connect(self._on_version_check_finished)
-        # 重置版本状态，触发重新检查
+        # ，
         self.current_version = None
         self.latest_stable = None
         self.latest_beta = None
@@ -148,20 +149,20 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
             latest_stable: 最新稳定版标签
             latest_beta: 最新测试版标签
         """
-        # 保存版本信息
+        # See code.
         self.current_version = current_version
         self.latest_stable = latest_stable
         self.latest_beta = latest_beta
 
-        # 尝试更新标题栏版本号
+        # See code.
         if self.current_version:
             with suppress(Exception):
                 self.window().titleBar.setLauncherVersion(self.current_version)
 
-        # 根据当前版本初始化下拉框的值
+        # See code.
         self._select_channel_by_version()
 
-        # 更新UI显示
+        # UI
         self.check_and_update_display()
 
     def _update_ui_by_version(self) -> None:
@@ -169,40 +170,40 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
         根据版本信息更新UI显示
         :return:
         """
-        # 根据下拉框选择的通道决定目标版本
+        # See code.
         selected_channel = self.combo_box.currentData()
         if selected_channel == 'stable':
-            # 稳定版通道
+            # See code.
             self.target_version = self.latest_stable or 'latest'
         else:
-            # 测试版通道：优先测试版，其次稳定版，最后兜底
+            # ：，，
             self.target_version = self.latest_beta or self.latest_stable or 'latest'
 
         self._update_downloader_and_runner()
 
-        # 更新UI显示
+        # UI
         if self.current_version and self.current_version == self.target_version:
-            # 版本一致：已安装
+            # ：
             self._update_ui_state(
                 icon=FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value),
-                message=f"{gt('已安装')} {self.current_version}",
-                button_text=gt('已安装'),
+                message=f"{gt(Lng.UI_K_9D5BF2A10A)} {self.current_version}",
+                button_text=gt(Lng.UI_K_9D5BF2A10A),
                 button_enabled=False
             )
         elif self.current_version:
-            # 有新版本：可下载
+            # ：
             self._update_ui_state(
                 icon=FluentIcon.INFO.icon(color=FluentThemeColor.GOLD.value),
-                message=f"{gt('可下载')} {gt('当前版本')}: {self.current_version}; {gt('目标版本')}: {self.target_version}",
-                button_text=gt('下载'),
+                message=f"{gt(Lng.UI_K_F6A99887BB)} {gt(Lng.UI_K_9B601B8EFA)}: {self.current_version}; {gt(Lng.UI_K_BC15BF0B06)}: {self.target_version}",
+                button_text=gt(Lng.UI_K_F26EF91424),
                 button_enabled=True
             )
         else:
-            # 未安装：可下载
+            # ：
             self._update_ui_state(
                 icon=FluentIcon.INFO.icon(color=FluentThemeColor.RED.value),
-                message=f"{gt('未安装')} {gt('目标版本')}: {self.target_version}",
-                button_text=gt('下载'),
+                message=f"{gt(Lng.UI_K_F45C4E6567)} {gt(Lng.UI_K_BC15BF0B06)}: {self.target_version}",
+                button_text=gt(Lng.UI_K_F26EF91424),
                 button_enabled=True
             )
 
@@ -212,51 +213,51 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
         重写父类方法以实现启动器特有的逻辑
         :return:
         """
-        # 检查是否正在下载
+        # See code.
         is_running = self.download_runner is not None and self.download_runner.isRunning()
 
-        # 更新取消按钮的显示状态
+        # See code.
         self.cancel_btn.setVisible(is_running)
         self.cancel_btn.setEnabled(is_running)
 
-        # 如果正在下载，设置下载按钮状态并返回
+        # ，
         if is_running:
-            self.download_btn.setText(gt('下载中'))
+            self.download_btn.setText(gt(Lng.UI_DOWNLOADING))
             self.download_btn.setDisabled(True)
             self.combo_box.setDisabled(True)
             self.type_combo.setDisabled(True)
             return
 
-        # 启用下拉框
+        # See code.
         self.combo_box.setEnabled(True)
         self.type_combo.setEnabled(True)
 
-        # 检查版本检查线程状态
+        # See code.
         is_checking = self.version_checker.isRunning()
 
-        # 检查是否需要启动版本检查
+        # See code.
         need_check = (
-            self.current_version is None  # 当前版本未检查
-            or self.latest_stable is None  # 稳定版未检查
-            or self.latest_beta is None  # 测试版未检查
+            self.current_version is None  # See code.
+            or self.latest_stable is None  # See code.
+            or self.latest_beta is None  # See code.
         )
 
-        # 启动检查（如果需要且未在检查）
+        # （）
         if need_check and not is_checking:
             self.version_checker.start()
-            is_checking = True  # 标记为检查中
+            is_checking = True  # See code.
 
-        # 根据检查状态更新UI
+        # UI
         if is_checking or need_check:
-            # 正在检查或刚启动检查，显示检查中状态
+            # ，
             self._update_ui_state(
                 icon=FluentIcon.INFO,
-                message=gt('正在检查版本...'),
-                button_text=gt('检查中...'),
+                message=gt(Lng.UI_K_0C3F383215),
+                button_text=gt(Lng.UI_K_0410CB0057),
                 button_enabled=False
             )
         else:
-            # 所有信息已获取，更新UI
+            # ，UI
             self._update_ui_by_version()
 
     def _update_ui_state(
@@ -290,10 +291,10 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
             is_beta = False
 
         if is_beta:
-            # 设置为测试版
+            # See code.
             self.combo_box.setCurrentIndex(1)
         else:
-            # 设置为稳定版（包括未安装、未检查或稳定版的情况）
+            # （、）
             self.combo_box.setCurrentIndex(0)
 
     def _on_download_click(self) -> None:
@@ -319,7 +320,7 @@ class LauncherDownloadCard(ZipDownloaderSettingCard):
             except Exception as e:
                 log.error(f'{action}文件失败 {src.name}: {e}')
 
-        # 集成启动器额外处理 .runtime 目录
+        # .runtime
         if self._is_runtime:
             rt_path = work_dir / RUNTIME_DIR
             rt_bak = work_dir / RUNTIME_DIR_BACKUP

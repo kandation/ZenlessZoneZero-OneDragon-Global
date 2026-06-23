@@ -48,7 +48,7 @@ class CvMatchShapesStep(CvStep):
             context.success = False
         context.analysis_results.append(f"按形状匹配后剩余 {len(filtered_contours)} 个轮廓")
         if context.debug_mode and draw_contours:
-            # 重新绘制轮廓
+            # See code.
             display_with_contours = context.display_image.copy()
             cv2.drawContours(display_with_contours, filtered_contours, -1, (0, 255, 0), 2)
             context.display_image = display_with_contours

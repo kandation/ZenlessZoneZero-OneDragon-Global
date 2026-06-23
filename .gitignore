@@ -8,6 +8,7 @@ __pycache__/
 deploy/build/
 deploy/dist/
 .env
+.env.local
 recording.jsonl
 QWEN.md
 GEMINI.md

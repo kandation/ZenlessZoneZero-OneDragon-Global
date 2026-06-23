@@ -8,6 +8,7 @@ from zzz_od.gui.view.battle_assistant.battle_assistant_interface import (
 from zzz_od.gui.view.game_assistant.commission_assistant_interface import (
     CommissionAssistantRunInterface,
 )
+from one_dragon.i18n import Lng
 
 
 class GameAssistantInterface(PivotNavigatorInterface):
@@ -25,7 +26,7 @@ class GameAssistantInterface(PivotNavigatorInterface):
         """
         self.ctx: ZContext = ctx
         PivotNavigatorInterface.__init__(self, object_name='game_assistant_interface', parent=parent,
-                                         nav_text_cn='游戏助手', nav_icon=FluentIcon.GAME)
+                                         nav_text_cn=Lng.UI_K_C3A30D933D, nav_icon=FluentIcon.GAME)
 
     def create_sub_interface(self):
         """

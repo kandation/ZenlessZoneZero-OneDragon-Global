@@ -4,6 +4,7 @@ from PySide6.QtGui import QKeyEvent
 from qfluentwidgets import FluentIcon, PushButton
 from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import MultiPushSettingCard
+from one_dragon.i18n import Lng
 
 
 class HistoryMixin:
@@ -30,20 +31,20 @@ class HistoryMixin:
         创建历史记录相关的UI组件
         :return: 包含撤回/恢复按钮的设置卡片
         """
-        self.undo_btn = PushButton(gt('撤回'))
+        self.undo_btn = PushButton(gt(Lng.UI_K_2305051ED0))
         self.undo_btn.setIcon(FluentIcon.CANCEL)
         self.undo_btn.clicked.connect(self._on_undo_clicked)
         self.undo_btn.setEnabled(False)
 
-        self.redo_btn = PushButton(gt('恢复'))
+        self.redo_btn = PushButton(gt(Lng.UI_K_C7DB6D4F1A))
         self.redo_btn.setIcon(FluentIcon.SYNC)
         self.redo_btn.clicked.connect(self._on_redo_clicked)
         self.redo_btn.setEnabled(False)
 
         self.history_opt = MultiPushSettingCard(
             icon=FluentIcon.HISTORY,
-            title='历史记录',
-            content='Ctrl+Z 撤回，Ctrl+Shift+Z 恢复',
+            title=gt(Lng.UI_K_BA9DC6D2D4),
+            content=gt(Lng.UI_K_D9106CCE1C),
             btn_list=[self.undo_btn, self.redo_btn]
         )
 
@@ -59,10 +60,10 @@ class HistoryMixin:
 
         undo_count = self.history_index + 1
         if undo_count == 0:
-            self.undo_btn.setText(gt('撤回'))
+            self.undo_btn.setText(gt(Lng.UI_K_2305051ED0))
             self.undo_btn.setEnabled(False)
         else:
-            self.undo_btn.setText(f"{gt('撤回')} ({undo_count})")
+            self.undo_btn.setText(f"{gt(Lng.UI_K_2305051ED0)} ({undo_count})")
             self.undo_btn.setEnabled(True)
 
     def _update_redo_button_text(self) -> None:
@@ -72,10 +73,10 @@ class HistoryMixin:
 
         redo_count = len(self.history) - self.history_index - 1
         if redo_count == 0:
-            self.redo_btn.setText(gt('恢复'))
+            self.redo_btn.setText(gt(Lng.UI_K_C7DB6D4F1A))
             self.redo_btn.setEnabled(False)
         else:
-            self.redo_btn.setText(f"{gt('恢复')} ({redo_count})")
+            self.redo_btn.setText(f"{gt(Lng.UI_K_C7DB6D4F1A)} ({redo_count})")
             self.redo_btn.setEnabled(True)
 
     def _update_history_buttons(self) -> None:
@@ -95,11 +96,11 @@ class HistoryMixin:
         添加历史记录
         :param change_record: 变化记录字典
         """
-        # 如果当前不在历史末尾，移除后续的历史记录
+        # ，
         if self.history_index + 1 < len(self.history):
             self.history = self.history[:self.history_index + 1]
 
-        # 添加新的变化记录
+        # See code.
         self.history.append(change_record)
         self.history_index = len(self.history) - 1
 
@@ -111,16 +112,16 @@ class HistoryMixin:
         if self.history_index < 0 or not self._has_valid_context():
             return
 
-        # 获取当前操作记录
+        # See code.
         current_change = self.history[self.history_index]
 
-        # 应用撤回操作
+        # See code.
         self._apply_undo(current_change)
 
-        # 向前移动历史指针
+        # See code.
         self.history_index -= 1
 
-        # 更新按钮状态
+        # See code.
         self._update_undo_button_text()
         self._update_redo_button_text()
 
@@ -129,16 +130,16 @@ class HistoryMixin:
         if self.history_index + 1 >= len(self.history) or not self._has_valid_context():
             return
 
-        # 向后移动历史指针
+        # See code.
         self.history_index += 1
 
-        # 获取要恢复的操作记录
+        # See code.
         current_change = self.history[self.history_index]
 
-        # 应用恢复操作
+        # See code.
         self._apply_redo(current_change)
 
-        # 更新按钮状态
+        # See code.
         self._update_undo_button_text()
         self._update_redo_button_text()
 
@@ -151,7 +152,7 @@ class HistoryMixin:
         if not self._has_valid_context():
             return False
 
-        # Ctrl+Shift+Z 恢复操作
+        # Ctrl+Shift+Z
         if (event.key() == Qt.Key.Key_Z and
             event.modifiers() & Qt.KeyboardModifier.ControlModifier and
             event.modifiers() & Qt.KeyboardModifier.ShiftModifier):
@@ -159,14 +160,14 @@ class HistoryMixin:
             event.accept()
             return True
 
-        # Ctrl+Z 撤销操作
+        # Ctrl+Z
         if (event.key() == Qt.Key.Key_Z and
             event.modifiers() & Qt.KeyboardModifier.ControlModifier):
             self._on_undo_clicked()
             event.accept()
             return True
 
-        # 处理子类特定的快捷键
+        # See code.
         return self._handle_specific_keys(event)
 
     def _handle_specific_keys(self, event: QKeyEvent) -> bool:

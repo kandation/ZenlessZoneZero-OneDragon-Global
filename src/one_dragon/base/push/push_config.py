@@ -41,14 +41,14 @@ class PushConfig(YamlConfig):
             channel_config_schemas: 各个渠道所需的配置字段
 
         """
-        # 遍历所有配置组
+        # See code.
         for channel_id, field_list in channel_config_schemas.items():
-            # 遍历组内的每个配置项
+            # See code.
             for field in field_list:
                 var_suffix = field.var_suffix
                 prop_name = self.get_channel_config_key(channel_id, var_suffix)
 
-                # 定义getter和setter，使用闭包捕获当前的prop_name和default值
+                # gettersetter，prop_namedefault
                 def create_getter(name: str, default_value):
                     def getter(self) -> str:
                         return self.get(name, default_value)
@@ -61,7 +61,7 @@ class PushConfig(YamlConfig):
 
                     return setter
 
-                # 创建property并添加到类
+                # property
                 prop = property(
                     create_getter(prop_name, field.default),
                     create_setter(prop_name)

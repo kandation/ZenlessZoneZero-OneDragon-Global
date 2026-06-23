@@ -12,6 +12,7 @@ from one_dragon.base.operation.notify_pool import NotifyPoolItem
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class Smtp(PushChannel):
@@ -22,7 +23,7 @@ class Smtp(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="SERVER",
-                title="邮件服务器",
+                title=gt(Lng.UI_K_04D3E8ABBD),
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="smtp.exmail.qq.com:465",
@@ -30,7 +31,7 @@ class Smtp(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="SSL",
-                title="使用 SSL",
+                title=gt(Lng.UI_K_0DA7725706),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.COMBO,
                 options=["true", "false"],
@@ -39,7 +40,7 @@ class Smtp(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="STARTTLS",
-                title="使用 STARTTLS",
+                title=gt(Lng.UI_K_7CA265CC8F),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.COMBO,
                 options=["true", "false"],
@@ -48,7 +49,7 @@ class Smtp(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="EMAIL",
-                title="收发件邮箱",
+                title=gt(Lng.UI_K_260BE23099),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="将由自己发给自己",
@@ -56,7 +57,7 @@ class Smtp(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="PASSWORD",
-                title="登录密码",
+                title=gt(Lng.UI_K_2646B813E8),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="SMTP 登录密码，也可能为特殊口令",
@@ -64,7 +65,7 @@ class Smtp(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="NAME",
-                title="收发件人名称",
+                title=gt(Lng.UI_K_D48C905ABE),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="可随意填写",
@@ -101,7 +102,7 @@ class Smtp(PushChannel):
             tuple[bool, str]: 是否成功、错误信息
         """
         try:
-            # 验证配置
+            # See code.
             ok, msg = self.validate_config(config)
             if not ok:
                 return False, msg
@@ -113,13 +114,13 @@ class Smtp(PushChannel):
             password = config.get('PASSWORD', '')
             name = config.get('NAME', 'OneDragon')
 
-            # 创建邮件消息
+            # See code.
             if image is not None:
                 message = MIMEMultipart('related')
-                # 转换为HTML
+                # HTML
                 html_content = '<p>{}</p>'.format(html.escape(content).replace("\n", "<br>\n"))
 
-                # 图片内嵌
+                # See code.
                 img_data = self.image_to_bytes(image)
                 if img_data is not None:
                     img_part = MIMEImage(img_data.getvalue())
@@ -128,7 +129,7 @@ class Smtp(PushChannel):
                     message.attach(img_part)
                     html_content += '<br><img src="cid:screenshot">'
 
-                # 附加HTML部分
+                # HTML
                 text_part = MIMEText(html_content, "html", "utf-8")
                 message.attach(text_part)
             else:
@@ -144,24 +145,24 @@ class Smtp(PushChannel):
             )
             message["Subject"] = Header(title, "utf-8")
 
-            # 解析服务器地址和端口
+            # See code.
             host, port = server.split(":")
             port_int = int(port) if port else None
-            # 连接SMTP服务器并发送邮件
+            # SMTP
             smtp_server = (
                 smtplib.SMTP_SSL(host, port_int) if use_ssl
                 else smtplib.SMTP(host, port_int)
             )
 
             try:
-                # 使用STARTTLS（如果配置了）
+                # STARTTLS（）
                 if use_starttls and not use_ssl:
                     smtp_server.starttls()
 
-                # 登录
+                # See code.
                 smtp_server.login(email, password)
 
-                # 发送邮件
+                # See code.
                 smtp_server.sendmail(
                     email,
                     email,
@@ -209,14 +210,14 @@ class Smtp(PushChannel):
         if not email.strip():
             return False, "收发件邮箱不能为空"
 
-        # 简单的邮箱格式验证
+        # See code.
         if "@" not in email or "." not in email.split("@")[-1]:
             return False, "邮箱格式不正确"
 
         if not password.strip():
             return False, "登录密码不能为空"
 
-        # 检查服务器格式
+        # See code.
         if ":" not in server:
             return False, "邮件服务器格式不正确，应包含端口号（如：smtp.exmail.qq.com:465）"
 

@@ -34,6 +34,7 @@ from one_dragon_qt.widgets.setting_card.combo_box_setting_card import (
 from one_dragon_qt.widgets.setting_card.help_card import HelpCard
 from one_dragon_qt.widgets.setting_card.switch_setting_card import SwitchSettingCard
 from one_dragon_qt.windows.main_app_window_base import MainAppWindowBase
+from one_dragon.i18n import Lng
 
 
 class OneDragonRunInterface(SplitAppRunInterface):
@@ -73,26 +74,26 @@ class OneDragonRunInterface(SplitAppRunInterface):
     def get_widget_at_top(self) -> QWidget:
         top = Column()
 
-        run_group = SettingCardGroup(gt('运行设置'))
+        run_group = SettingCardGroup(gt(Lng.UI_K_1E831F14E7))
         top.add_widget(run_group)
 
         if self.help_url is not None:
             self.help_opt = HelpCard(url=self.help_url)
             run_group.addSettingCard(self.help_opt)
 
-        self.notify_switch = SwitchSettingCard(icon=FluentIcon.INFO, title='应用通知')
-        self.notify_btn = PushButton(text=gt('设置'), icon=FluentIcon.SETTING)
+        self.notify_switch = SwitchSettingCard(icon=FluentIcon.INFO, title=gt(Lng.UI_K_87378532AC))
+        self.notify_btn = PushButton(text=gt(Lng.UI_SETTINGS), icon=FluentIcon.SETTING)
         self.notify_btn.clicked.connect(self._on_notify_setting_clicked)
         self.notify_switch.hBoxLayout.addWidget(self.notify_btn, 0, Qt.AlignmentFlag.AlignRight)
         self.notify_switch.hBoxLayout.addSpacing(16)
         run_group.addSettingCard(self.notify_switch)
 
-        self.instance_run_opt = ComboBoxSettingCard(icon=FluentIcon.PEOPLE, title='运行实例',
+        self.instance_run_opt = ComboBoxSettingCard(icon=FluentIcon.PEOPLE, title=gt(Lng.UI_K_6F571CD08B),
                                                     options_enum=InstanceRun)
         self.instance_run_opt.value_changed.connect(self._on_instance_run_changed)
         run_group.addSettingCard(self.instance_run_opt)
 
-        self.after_done_opt = ComboBoxSettingCard(icon=FluentIcon.CALENDAR, title='结束后',
+        self.after_done_opt = ComboBoxSettingCard(icon=FluentIcon.CALENDAR, title=gt(Lng.UI_K_408A7ABB86),
                                                   options_enum=AfterDoneOpEnum)
         self.after_done_opt.value_changed.connect(self._on_after_done_changed)
         run_group.addSettingCard(self.after_done_opt)
@@ -138,7 +139,7 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
         self._update_setting_btn_visibility()
 
-        # AppSettingManager 可能尚未就绪，监听信号以在就绪后刷新
+        # AppSettingManager ，
         window = self.window()
         if isinstance(window, MainAppWindowBase):
             window.app_setting_manager.ready.connect(self._update_setting_btn_visibility)
@@ -190,7 +191,7 @@ class OneDragonRunInterface(SplitAppRunInterface):
         Args:
             new_app_list: 新顺序的应用列表
         """
-        # 更新配置中的 app_list 顺序
+        # app_list
         self.config.app_list = new_app_list
         self.config.save_app_list()
 

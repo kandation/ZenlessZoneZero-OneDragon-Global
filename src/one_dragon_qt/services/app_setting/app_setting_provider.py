@@ -7,8 +7,8 @@ from one_dragon.base.operation.application.application_const import DEFAULT_GROU
 class SettingType(Enum):
     """设置界面显示方式。"""
 
-    INTERFACE = "interface"  # 推入二级界面
-    FLYOUT = "flyout"  # 弹窗
+    INTERFACE = "interface"  # See code.
+    FLYOUT = "flyout"  # See code.
 
 
 class GroupIdMixin:

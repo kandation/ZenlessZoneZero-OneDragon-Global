@@ -66,7 +66,7 @@ class WxPusher(PushChannel):
             tuple[bool, str]: 是否成功、错误信息
         """
         try:
-            # 验证配置
+            # See code.
             ok, msg = self.validate_config(config)
             if not ok:
                 return False, msg
@@ -75,7 +75,7 @@ class WxPusher(PushChannel):
             topic_ids_str = config.get('TOPIC_IDS', '')
             uids_str = config.get('UIDS', '')
 
-            # 处理topic_ids和uids，将分号分隔的字符串转为数组
+            # topic_idsuids，
             topic_ids = []
             if topic_ids_str:
                 topic_ids = [
@@ -92,11 +92,11 @@ class WxPusher(PushChannel):
                     if uid.strip()
                 ]
 
-            # topic_ids uids 至少有一个
+            # topic_ids uids
             if not topic_ids and not uids:
                 return False, "主题ID和用户ID至少需要配置其中之一"
 
-            # 构建请求数据
+            # See code.
             data = {
                 "appToken": app_token,
                 "content": f"<h1>{title}</h1><br/><div style='white-space: pre-wrap;'>{content}</div>",
@@ -107,7 +107,7 @@ class WxPusher(PushChannel):
                 "verifyPayType": 0,
             }
 
-            # 发送请求
+            # See code.
             url = "https://wxpusher.zjiecode.com/api/send/message"
             headers = {"Content-Type": "application/json"}
             response = requests.post(url=url, json=data, headers=headers, timeout=15)
@@ -146,7 +146,7 @@ class WxPusher(PushChannel):
         if not topic_ids_str.strip() and not uids_str.strip():
             return False, "主题ID和用户ID至少需要配置其中之一"
 
-        # 验证主题ID格式（如果提供了）
+        # ID（）
         if topic_ids_str.strip():
             try:
                 topic_ids = [

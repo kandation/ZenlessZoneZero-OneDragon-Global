@@ -59,7 +59,7 @@ class ServerChan(PushChannel):
             if not ok:
                 return False, msg
 
-            # 判断 sendkey 是否以 'sctp' 开头，并提取数字构造 URL
+            # sendkey  'sctp' ， URL
             if sendkey.startswith('sctp'):
                 match = re.match(r'sctp(\d+)t', sendkey)
                 if match:
@@ -70,13 +70,13 @@ class ServerChan(PushChannel):
             else:
                 url = f'https://sctapi.ftqq.com/{sendkey}.send'
 
-            # 构建请求数据
+            # See code.
             message_data = {
                 "title": title,
                 "desp": content
             }
 
-            # 发送请求
+            # See code.
             headers = {'Content-Type': 'application/json;charset=utf-8'}
             response = requests.post(url, json=message_data, headers=headers, timeout=10)
 

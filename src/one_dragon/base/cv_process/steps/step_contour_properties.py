@@ -20,7 +20,7 @@ class CvContourPropertiesStep(CvStep):
 
     def _execute(self, context: CvPipelineContext, show_bounding_box: bool = True, show_center: bool = True, **kwargs):
         if not context.debug_mode:
-            return  # 非调试模式直接跳过
+            return  # See code.
 
         if not context.contours:
             context.analysis_results.append("没有轮廓可供分析")
@@ -33,9 +33,9 @@ class CvContourPropertiesStep(CvStep):
         for i, contour in enumerate(context.contours):
             moments = cv2.moments(contour)
             if moments["m00"] == 0:
-                continue  # 忽略面积为0的轮廓
+                continue  # 0
 
-            # 计算质心
+            # See code.
             cx = int(moments["m10"] / moments["m00"])
             cy = int(moments["m01"] / moments["m00"])
 
@@ -54,11 +54,11 @@ class CvContourPropertiesStep(CvStep):
             )
             context.analysis_results.append(result_str)
 
-            # 绘制
+            # See code.
             if show_bounding_box:
-                cv2.rectangle(display_with_props, (x, y), (x + w, y + h), (255, 0, 0), 2)  # 蓝色矩形
+                cv2.rectangle(display_with_props, (x, y), (x + w, y + h), (255, 0, 0), 2)  # See code.
             if show_center:
-                cv2.circle(display_with_props, (cx, cy), 5, (0, 0, 255), -1)  # 红色中心点
+                cv2.circle(display_with_props, (cx, cy), 5, (0, 0, 255), -1)  # See code.
 
         context.display_image = display_with_props
         context.analysis_results.append("轮廓属性分析完成。")

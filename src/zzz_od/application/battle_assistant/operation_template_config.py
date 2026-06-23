@@ -13,21 +13,21 @@ def get_operation_template_config_list() -> list[ConfigItem]:
 
     template_name_set = set()
 
-    # 递归查找所有 .yml 文件
+    # .yml
     for root, dirs, files in os.walk(auto_battle_dir_path):
         for file_name in files:
             if file_name.endswith('.sample.yml'):
-                template_name = os.path.join(root, file_name[:-11])  # 去掉 '.sample.yml'
+                template_name = os.path.join(root, file_name[:-11])  # '.sample.yml'
             elif file_name.endswith('.yml'):
-                template_name = os.path.join(root, file_name[:-4])  # 去掉 '.yml'
+                template_name = os.path.join(root, file_name[:-4])  # '.yml'
             else:
                 continue
 
-            # 转换为相对路径
+            # See code.
             relative_template_name = os.path.relpath(template_name, auto_battle_dir_path).replace("\\", "/")
             template_name_set.add(relative_template_name)
 
-    # 将 template_name_set 转换为列表并排序
+    # template_name_set
     sorted_template_names = sorted(template_name_set, key=lambda x: x.lower())
 
     return [ConfigItem(label=op, value=op) for op in sorted_template_names]

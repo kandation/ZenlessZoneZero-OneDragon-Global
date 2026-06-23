@@ -15,6 +15,7 @@ from zzz_od.application.charge_plan.charge_plan_config import (
 )
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class RestoreCharge(ZOperation):
@@ -83,10 +84,10 @@ class RestoreCharge(ZOperation):
         ocr_result = self.ctx.ocr.run_ocr_single_line(part)
         return str_utils.get_positive_digits(ocr_result)
 
-    @node_from(from_name='关闭快捷使用', status='重新选择电量来源')
-    @operation_node(name='打开恢复界面', is_start_node=True)
+    @node_from(from_name=Lng.OP_K_280ACB8A3E, status=Lng.STATUS_K_5BDB55CDE0)
+    @operation_node(Lng.OP_K_FD27978630, is_start_node=True)
     def click_charge_text(self) -> OperationRoundResult:
-        # 检查是否已经在恢复界面
+        # See code.
         result = self.round_by_find_area(self.last_screenshot, '恢复电量', '标题-恢复电量')
         if result.is_success:
             return self.round_success()
@@ -97,8 +98,8 @@ class RestoreCharge(ZOperation):
             return self.round_by_find_and_click_area(self.last_screenshot, '战斗画面', '战斗结果-再来一次', success_wait=0.5)
         return self.round_by_find_and_click_area(self.last_screenshot, '实战模拟室', '下一步', success_wait=0.5)
 
-    @node_from(from_name='打开恢复界面')
-    @operation_node(name='选择电量来源')
+    @node_from(from_name=Lng.OP_K_FD27978630)
+    @operation_node(Lng.OP_K_6828879512)
     def select_charge_source(self) -> OperationRoundResult:
         if self.config.restore_charge == RestoreChargeEnum.BACKUP_ONLY.value.value:
             target_list = [self.SOURCE_BACKUP_CHARGE]
@@ -121,16 +122,16 @@ class RestoreCharge(ZOperation):
             offset=Point(0, -100)
         )
 
-    @node_from(from_name='选择电量来源')
-    @operation_node(name='确认电量来源')
+    @node_from(from_name=Lng.OP_K_6828879512)
+    @operation_node(Lng.OP_K_A8F8A78343)
     def confirm_charge_source(self) -> OperationRoundResult:
         click = self.round_by_find_and_click_area(self.last_screenshot, '恢复电量', '确认', success_wait=0.5, retry_wait=0.5)
         if click.is_success:
             return self.round_success(status=self.previous_node.status, wait=0.5)
         return self.round_retry('未找到确认按钮', wait=0.5)
 
-    @node_from(from_name='确认电量来源')
-    @operation_node(name='识别当前数量')
+    @node_from(from_name=Lng.OP_K_A8F8A78343)
+    @operation_node(Lng.OP_K_2B944F38C1)
     def set_charge_amount(self) -> OperationRoundResult:
         source = self.previous_node.status
         if source is None:
@@ -148,13 +149,13 @@ class RestoreCharge(ZOperation):
         log.info(f'{source} {current_amount}')
 
         if self._should_probe_source_in_menu():
-            # 菜单态这里只预读可用恢复量，真正的提取留到副本里点“下一步”后再确认
-            # 储蓄电量和以太电池都会先进入“快捷使用”，再读取对应来源的当前数量
+            # ，“”
+            # “”，
             if self._is_source_charge_enough(source, current_amount):
-                return self.round_success(status='继续前往副本', data=current_amount, wait=0.5)
+                return self.round_success(status=Lng.STATUS_K_405893E6C2, data=current_amount, wait=0.5)
             if self._should_reselect_source(source):
                 self.skip_backup_charge = True
-                return self.round_success(status='重新选择电量来源', data=current_amount, wait=0.5)
+                return self.round_success(status=Lng.STATUS_K_5BDB55CDE0, data=current_amount, wait=0.5)
             return self.round_success(status=self.STATUS_CHARGE_NOT_ENOUGH, data=current_amount, wait=0.5)
 
         exchange_amount = self._get_amount_by_area('兑换数量-数字输入框')
@@ -168,17 +169,17 @@ class RestoreCharge(ZOperation):
         if not self._should_confirm_restore(current_amount, exchange_amount):
             if self._should_reselect_source(source):
                 self.skip_backup_charge = True
-                return self.round_success(status='重新选择电量来源', data=exchange_amount, wait=0.5)
+                return self.round_success(status=Lng.STATUS_K_5BDB55CDE0, data=exchange_amount, wait=0.5)
             return self.round_success(status=self.STATUS_CHARGE_NOT_ENOUGH, data=exchange_amount, wait=0.5)
 
         return self.round_success(status=source, data=exchange_amount, wait=0.5)
 
-    @node_from(from_name='识别当前数量', status='继续前往副本')
-    @node_from(from_name='识别当前数量', status='重新选择电量来源')
-    @node_from(from_name='识别当前数量', status=STATUS_CHARGE_NOT_ENOUGH)
-    @operation_node(name='关闭快捷使用')
+    @node_from(from_name=Lng.OP_K_2B944F38C1, status=Lng.STATUS_K_405893E6C2)
+    @node_from(from_name=Lng.OP_K_2B944F38C1, status=Lng.STATUS_K_5BDB55CDE0)
+    @node_from(from_name=Lng.OP_K_2B944F38C1, status=STATUS_CHARGE_NOT_ENOUGH)
+    @operation_node(Lng.OP_K_280ACB8A3E)
     def close_quick_use_popup(self) -> OperationRoundResult:
-        # 菜单态预读后，关闭“快捷使用”就会直接回到菜单，不需要再额外关闭一次外层“恢复电量”弹窗
+        # ，“”，“”
         result = self.round_by_find_area(self.last_screenshot, '恢复电量', '标题-快捷使用')
         if not result.is_success:
             return self.round_success(status=self.previous_node.status, wait=0.5)
@@ -189,15 +190,15 @@ class RestoreCharge(ZOperation):
 
         return self.round_retry('未关闭快捷使用', wait=0.5)
 
-    @node_from(from_name='识别当前数量', status=SOURCE_BACKUP_CHARGE)
-    @node_from(from_name='识别当前数量', status=SOURCE_ETHER_BATTERY)
-    @operation_node(name='确认恢复电量')
+    @node_from(from_name=Lng.OP_K_2B944F38C1, status=SOURCE_BACKUP_CHARGE)
+    @node_from(from_name=Lng.OP_K_2B944F38C1, status=SOURCE_ETHER_BATTERY)
+    @operation_node(Lng.OP_K_DA656945EC)
     def confirm_restore_charge(self) -> OperationRoundResult:
-        # 菜单态预读后，不会走到这里；这里只有副本内真正恢复时才点确认
+        # ，；
         return self.round_by_find_and_click_area(self.last_screenshot, '恢复电量', '确认', success_wait=1, retry_wait=0.5)
 
-    @node_from(from_name='确认恢复电量')
-    @operation_node(name='恢复后处理')
+    @node_from(from_name=Lng.OP_K_DA656945EC)
+    @operation_node(Lng.OP_K_94CE43DD67)
     def confirm_after_restore(self) -> OperationRoundResult:
         """
         选副本阶段触发恢复：“恢复电量”的确认->“快捷使用”的确认->“获得”的确认

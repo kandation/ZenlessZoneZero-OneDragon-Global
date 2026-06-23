@@ -28,10 +28,10 @@ class DefensePhaseTeamInfo:
         """
         self.phase_weakness: list[DmgTypeEnum] = phase_weakness
         self.phase_resistance: list[DmgTypeEnum] = phase_resistance
-        self.team_idx: int = -1  # 最终使用的队伍下标
+        self.team_idx: int = -1  # See code.
 
-        self.same_as_weakness: int = 0  # 是否与弱点一致
-        self.same_as_resistance: int = 0  # 是否与抗性一致
+        self.same_as_weakness: int = 0  # See code.
+        self.same_as_resistance: int = 0  # See code.
 
     def cal_score(self, defense_team_config: ShiyuDefenseTeamConfig | None) -> None:
         """
@@ -40,7 +40,7 @@ class DefensePhaseTeamInfo:
         @return:
         """
         if defense_team_config is None:
-            # 非法的下标 用最差的评分
+            # See code.
             self.same_as_weakness = 0
             self.same_as_resistance = 1
             return
@@ -76,8 +76,8 @@ class DefenseTeamSearcher:
         self.team_list: list[DefensePhaseTeamInfo] = team_list
         self.best_team_list: list[DefensePhaseTeamInfo] = []
 
-        self.phase_cnt: int = len(team_list)  # 阶段数量
-        self.predefined_team_list: list[PredefinedTeamInfo] = self.ctx.team_config.team_list  # 预备编队
+        self.phase_cnt: int = len(team_list)  # See code.
+        self.predefined_team_list: list[PredefinedTeamInfo] = self.ctx.team_config.team_list  # See code.
         self.defense_team_config: dict[int, ShiyuDefenseTeamConfig] = {}
 
         for team in self.predefined_team_list:
@@ -105,7 +105,7 @@ class DefenseTeamSearcher:
             return
 
         if self.no_way_better(phase_idx):
-            # 剪枝
+            # See code.
             return
 
         current_phase_team = self.team_list[phase_idx]
@@ -115,7 +115,7 @@ class DefenseTeamSearcher:
         normal_idx_list: list[int] = []
 
         for predefined_team in self.predefined_team_list:
-            # 之前已经选过了
+            # See code.
             if predefined_team.idx in self.chosen_idx:
                 continue
 
@@ -138,11 +138,11 @@ class DefenseTeamSearcher:
             else:
                 normal_idx_list.append(predefined_team.idx)
 
-        # 优先考虑弱点 迫不得已再选逆抗性
+        # See code.
         candidate_idx_list = weakness_idx_list + normal_idx_list + resistance_idx_list
         for idx in candidate_idx_list:
             new_team = self.predefined_team_list[idx]
-            conflict: bool = False  # 是否与现有配队有代理人冲突
+            conflict: bool = False  # See code.
             for old_idx in self.chosen_idx:
                 if self.is_team_conflict(new_team, self.predefined_team_list[old_idx]):
                     conflict = True
@@ -193,7 +193,7 @@ class DefenseTeamSearcher:
         @param next_phase_idx: 下一个搜索的阶段下标
         @return:
         """
-        # 剩余还有多少个阶段没选
+        # See code.
         phase_left = self.phase_cnt - next_phase_idx
 
         new_score: int = 0
@@ -204,7 +204,7 @@ class DefenseTeamSearcher:
         for team in self.best_team_list:
             old_score += team.score
 
-        # 剩余阶段都符合弱点拿1分 依然不能比现在更高分
+        # 1
         return new_score + phase_left <= old_score
 
     def is_team_conflict(self, team_1: PredefinedTeamInfo, team_2: PredefinedTeamInfo) -> bool:
@@ -235,7 +235,7 @@ def calc_teams(
     @param screen_name: 屏幕模板名称
     @return:
     """
-    # 先识别弱点和数量
+    # See code.
     team_list = []
 
     for phase_idx in range(phase_cnt):

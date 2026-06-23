@@ -38,7 +38,7 @@ def copy_image_to_clipboard(image) -> bool:
         pil_image = Image.fromarray(image)
         with io.BytesIO() as output:
             pil_image.save(output, "BMP")
-            data = output.getvalue()[14:]  # 跳过BMP文件头，获取DIB数据
+            data = output.getvalue()[14:]  # BMP，DIB
 
         win32clipboard.OpenClipboard()
         try:

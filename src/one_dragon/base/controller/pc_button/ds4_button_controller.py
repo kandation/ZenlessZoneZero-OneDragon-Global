@@ -5,6 +5,7 @@ from one_dragon.base.controller.pc_button import pc_button_utils
 from one_dragon.base.controller.pc_button.virtual_gamepad_controller import (
     VirtualGamepadController,
 )
+from one_dragon.i18n import Lng
 
 
 class Ds4ButtonEnum(Enum):
@@ -17,23 +18,23 @@ class Ds4ButtonEnum(Enum):
     R2 = ConfigItem('R2', 'ds4_r2')
     L1 = ConfigItem('L1', 'ds4_l1')
     R1 = ConfigItem('R1', 'ds4_r1')
-    L_STICK_W = ConfigItem('左摇杆-上', 'ds4_ls_up')
-    L_STICK_S = ConfigItem('左摇杆-下', 'ds4_ls_down')
-    L_STICK_A = ConfigItem('左摇杆-左', 'ds4_ls_left')
-    L_STICK_D = ConfigItem('左摇杆-右', 'ds4_ls_right')
-    L_THUMB = ConfigItem('左摇杆-按下', 'ds4_l_thumb')
-    R_THUMB = ConfigItem('右摇杆-按下', 'ds4_r_thumb')
-    DPAD_UP = ConfigItem('十字键-上', 'ds4_dpad_up')
-    DPAD_DOWN = ConfigItem('十字键-下', 'ds4_dpad_down')
-    DPAD_LEFT = ConfigItem('十字键-左', 'ds4_dpad_left')
-    DPAD_RIGHT = ConfigItem('十字键-右', 'ds4_dpad_right')
+    L_STICK_W = ConfigItem(Lng.UI_K_60D8DA8DAA, 'ds4_ls_up')
+    L_STICK_S = ConfigItem(Lng.UI_K_E34AFD00A8, 'ds4_ls_down')
+    L_STICK_A = ConfigItem(Lng.UI_K_E4E62348C9, 'ds4_ls_left')
+    L_STICK_D = ConfigItem(Lng.UI_K_79AE67A973, 'ds4_ls_right')
+    L_THUMB = ConfigItem(Lng.UI_K_07CBB27827, 'ds4_l_thumb')
+    R_THUMB = ConfigItem(Lng.UI_K_FD4FD2AC16, 'ds4_r_thumb')
+    DPAD_UP = ConfigItem(Lng.UI_K_E8F9190B28, 'ds4_dpad_up')
+    DPAD_DOWN = ConfigItem(Lng.UI_K_7810A7B0C1, 'ds4_dpad_down')
+    DPAD_LEFT = ConfigItem(Lng.UI_K_4BDC2B6445, 'ds4_dpad_left')
+    DPAD_RIGHT = ConfigItem(Lng.UI_K_78ABB3E7E1, 'ds4_dpad_right')
     OPTIONS = ConfigItem('OPTIONS', 'ds4_options')
     SHARE = ConfigItem('SHARE', 'ds4_share')
-    TOUCHPAD = ConfigItem('触控板', 'ds4_touchpad')
-    R_STICK_W = ConfigItem('右摇杆-上', 'ds4_rs_up')
-    R_STICK_S = ConfigItem('右摇杆-下', 'ds4_rs_down')
-    R_STICK_A = ConfigItem('右摇杆-左', 'ds4_rs_left')
-    R_STICK_D = ConfigItem('右摇杆-右', 'ds4_rs_right')
+    TOUCHPAD = ConfigItem(Lng.UI_K_DD502C13F3, 'ds4_touchpad')
+    R_STICK_W = ConfigItem(Lng.UI_K_6F9CAFFDE0, 'ds4_rs_up')
+    R_STICK_S = ConfigItem(Lng.UI_K_E9665DE0C1, 'ds4_rs_down')
+    R_STICK_A = ConfigItem(Lng.UI_K_7AEB4B099F, 'ds4_rs_left')
+    R_STICK_D = ConfigItem(Lng.UI_K_C1AAA2D279, 'ds4_rs_right')
     PS = ConfigItem('PS', 'ds4_ps')
 
 
@@ -50,7 +51,7 @@ class Ds4ButtonController(VirtualGamepadController):
         dpad = vg.DS4_DPAD_DIRECTIONS
         special = vg.DS4_SPECIAL_BUTTONS
 
-        # 普通按钮
+        # See code.
         for key, const in [
             ('ds4_cross', btn.DS4_BUTTON_CROSS),
             ('ds4_circle', btn.DS4_BUTTON_CIRCLE),
@@ -65,11 +66,11 @@ class Ds4ButtonController(VirtualGamepadController):
         ]:
             self._register_button(key, const)
 
-        # 扳机
+        # See code.
         self._register_trigger('ds4_l2', left=True)
         self._register_trigger('ds4_r2', left=False)
 
-        # DPAD（DS4 需用 directional_pad API）
+        # DPAD（DS4  directional_pad API）
         none_dir = dpad.DS4_BUTTON_DPAD_NONE
         for key, direction in [
             ('ds4_dpad_up', dpad.DS4_BUTTON_DPAD_NORTH),
@@ -82,7 +83,7 @@ class Ds4ButtonController(VirtualGamepadController):
                 lambda n=none_dir: self.pad.directional_pad(direction=n),
             )
 
-        # 特殊按钮 (PS / 触控板)
+        # (PS / )
         for key, sb in [
             ('ds4_ps', special.DS4_SPECIAL_BUTTON_PS),
             ('ds4_touchpad', special.DS4_SPECIAL_BUTTON_TOUCHPAD),
@@ -92,14 +93,14 @@ class Ds4ButtonController(VirtualGamepadController):
                 lambda s=sb: self.pad.release_special_button(special_button=s),
             )
 
-        # 左摇杆
+        # See code.
         for key, x, y in [
             ('ds4_ls_up', 0, 1), ('ds4_ls_down', 0, -1),
             ('ds4_ls_left', -1, 0), ('ds4_ls_right', 1, 0),
         ]:
             self._register_stick(key, stick='left', x=x, y=y)
 
-        # 右摇杆
+        # See code.
         for key, x, y in [
             ('ds4_rs_up', 0, 1), ('ds4_rs_down', 0, -1),
             ('ds4_rs_left', -1, 0), ('ds4_rs_right', 1, 0),

@@ -23,6 +23,7 @@ from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.widgets.log_display_card import LogDisplayCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class AppRunner(QThread):
@@ -93,25 +94,25 @@ class AppRunInterface(VerticalScrollInterface):
             content_layout.addWidget(widget_at_top)
 
         self.state_text = SubtitleLabel()
-        self.state_text.setText(f"{gt('当前状态')} {self.ctx.run_context.run_status_text}")
+        self.state_text.setText(f"{gt(Lng.UI_K_6BF1F392C0)} {self.ctx.run_context.run_status_text}")
         self.state_text.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         content_layout.addWidget(self.state_text)
 
-        # 按钮行
+        # See code.
         btn_row_widget = QWidget()
         btn_row_layout = QHBoxLayout(btn_row_widget)
         btn_row_layout.setContentsMargins(0, 0, 0, 0)
         content_layout.addWidget(btn_row_widget)
 
         self.start_btn = PrimaryPushButton(
-            text=f"{gt('开始')} {self.ctx.key_start_running.upper()}",
+            text=f"{gt(Lng.OP_K_A3E3B88377)} {self.ctx.key_start_running.upper()}",
             icon=FluentIcon.PLAY,
         )
         self.start_btn.clicked.connect(self._on_start_clicked)
         btn_row_layout.addWidget(self.start_btn)
 
         self.stop_btn = PushButton(
-            text=f"{gt('停止')} {self.ctx.key_stop_running.upper()}",
+            text=f"{gt(Lng.UI_K_095E938E2A)} {self.ctx.key_stop_running.upper()}",
             icon=FluentIcon.CLOSE
         )
         self.stop_btn.clicked.connect(self._on_stop_clicked)
@@ -169,21 +170,21 @@ class AppRunInterface(VerticalScrollInterface):
         :return:
         """
         if self.ctx.run_context.is_context_running:
-            text = gt('暂停')
+            text = gt(Lng.UI_K_8D63EF388E)
             icon = FluentIcon.PAUSE
-            self.log_card.start()  # 开始日志更新
+            self.log_card.start()  # See code.
         elif self.ctx.run_context.is_context_pause:
-            text = gt('继续')
+            text = gt(Lng.UI_K_27CA568BE2)
             icon = FluentIcon.PLAY
-            self.log_card.pause()  # 暂停日志更新
+            self.log_card.pause()  # See code.
         else:
-            text = gt('开始')
+            text = gt(Lng.OP_K_A3E3B88377)
             icon = FluentIcon.PLAY
-            self.log_card.stop()  # 停止日志更新
+            self.log_card.stop()  # See code.
 
         self.start_btn.setText(f"{text} {self.ctx.key_start_running.upper()}")
         self.start_btn.setIcon(icon)
-        self.state_text.setText(f"{gt('当前状态')} {self.ctx.run_context.run_status_text}")
+        self.state_text.setText(f"{gt(Lng.UI_K_6BF1F392C0)} {self.ctx.run_context.run_status_text}")
 
     def _on_start_clicked(self) -> None:
         if self.ctx.run_context.is_context_stop:
@@ -237,7 +238,7 @@ class SplitAppRunInterface(AppRunInterface):
         outer_layout.setContentsMargins(11, 11, 11, 0)
         outer_layout.setSpacing(10)
 
-        # 左侧：滚动区域（无底边距）
+        # ：（）
         scroll_area = SingleDirectionScrollArea(orient=Qt.Orientation.Vertical)
         left_widget = self.get_left_widget()
         left_widget.setStyleSheet("QWidget { background-color: transparent; }")
@@ -246,7 +247,7 @@ class SplitAppRunInterface(AppRunInterface):
         scroll_area.setStyleSheet("QScrollArea { background-color: transparent; border: none; }")
         outer_layout.addWidget(scroll_area, stretch=self._left_stretch)
 
-        # 右侧：运行控件（由 AppRunInterface.get_content_widget 创建）
+        # ：（ AppRunInterface.get_content_widget ）
         right_widget = self.get_content_widget()
         right_widget.layout().setContentsMargins(0, 0, 0, 11)
         outer_layout.addWidget(right_widget, stretch=self._right_stretch)

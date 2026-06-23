@@ -24,7 +24,7 @@ if __name__ == '__main__':
         sys.exit(0)
     os.chdir(work_dir)
 
-    # 延迟导入
+    # See code.
     from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
     from one_dragon.utils.i18_utils import detect_and_set_default_language, gt
     from zzz_od.gui.zzz_installer_window import ZInstallerWindow

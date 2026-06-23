@@ -6,6 +6,7 @@ from qfluentwidgets import FluentIcon
 from one_dragon_qt.view.standalone_app_run_interface import StandaloneRunInterface
 from one_dragon_qt.widgets.setting_card.help_card import HelpCard
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class ZStandaloneAppRunInterface(StandaloneRunInterface):
@@ -16,7 +17,7 @@ class ZStandaloneAppRunInterface(StandaloneRunInterface):
             self,
             ctx=ctx,
             object_name='standalone_app_run_interface',
-            nav_text_cn='应用运行',
+            nav_text_cn=Lng.UI_K_A6FA0F51EC,
             nav_icon=FluentIcon.APPLICATION,
             parent=parent,
         )
@@ -24,6 +25,6 @@ class ZStandaloneAppRunInterface(StandaloneRunInterface):
     def get_widget_at_top(self) -> QWidget:
         return HelpCard(
             url='https://one-dragon.com/zzz/zh/feat_standalone_app.html',
-            title='应用运行说明',
-            content='从应用列表中选择单个功能模块独立运行，无需跑完整的一条龙流程',
+            title=gt(Lng.UI_K_643AD6F80F),
+            content=gt(Lng.UI_K_96EE49B8FC),
         )

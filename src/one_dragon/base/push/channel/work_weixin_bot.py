@@ -8,6 +8,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class WorkWeixinBot(PushChannel):
@@ -16,7 +17,7 @@ class WorkWeixinBot(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="ORIGIN",
-                title="企业微信代理地址",
+                title=gt(Lng.UI_ENTERPRISE_WECHAT_PROXY_ADDRESS),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="可选",
@@ -24,7 +25,7 @@ class WorkWeixinBot(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="KEY",
-                title="企业微信机器人 Key",
+                title=gt(Lng.UI_K_F807887AC8),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="只填 Key"
@@ -76,7 +77,7 @@ class WorkWeixinBot(PushChannel):
             image_success = False
             error_messages = []
 
-            # 1. 先发文字
+            # 1.
             text_data = {"msgtype": "text", "text": {"content": f"{title}\n{content}"}}
             try:
                 resp_obj = requests.post(url, data=json.dumps(text_data), headers=headers, timeout=15)
@@ -107,13 +108,13 @@ class WorkWeixinBot(PushChannel):
                 error_messages.append(error_msg)
                 log.error(error_msg)
 
-            # 2. 再发图片
+            # 2.
             if image is not None:
                 image_success = self._send_image(url, headers, image, error_messages)
             else:
                 image_success = True
 
-            # 判断整体结果
+            # See code.
             if text_success and image_success:
                 return True, "推送成功"
             elif text_success or image_success:
@@ -137,7 +138,7 @@ class WorkWeixinBot(PushChannel):
         Returns:
             bool: 是否发送成功
         """
-        # 企业微信机器人图片最大支持2MB
+        # 2MB
         TARGET_SIZE = 2 * 1024 * 1024
         img_bytes = self.image_to_bytes(image, max_bytes=TARGET_SIZE)
         if img_bytes is None:

@@ -42,7 +42,7 @@ class ApplicationLauncher(LauncherBase):
 
         self.ctx.one_dragon_config.set_temp_instance_indices(instance_indices)
 
-        # 验证有效实例
+        # See code.
         valid_instances = [idx for idx in instance_indices
                            if any(instance.idx == idx for instance in self.ctx.one_dragon_config.instance_list)]
 
@@ -70,14 +70,14 @@ class ApplicationLauncher(LauncherBase):
     def run_application(self, args) -> None:
         """运行应用"""
         try:
-            # 执行一条龙应用
+            # See code.
             self.ctx.run_context.run_application(
                 app_id=application_const.ONE_DRAGON_APP_ID,
                 instance_idx=self.ctx.current_instance_idx,
                 group_id=application_const.DEFAULT_GROUP_ID,
             )
 
-            # 运行后操作
+            # See code.
             if args.close_game:
                 self.ctx.controller.close_game()
             if args.shutdown:

@@ -33,6 +33,7 @@ from zzz_od.application.hollow_zero.lost_void.lost_void_challenge_config import 
 from zzz_od.config.team_config import PredefinedTeamInfo
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.gui.view.one_dragon.predefined_team_interface import TeamSettingCard
+from one_dragon.i18n import Lng
 
 
 class LostVoidChallengeConfigInterface(VerticalScrollInterface):
@@ -43,7 +44,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
             object_name='lost_void_challenge_config_interface',
             parent=parent,
             content_widget=None,
-            nav_text_cn='挑战配置-迷'
+            nav_text_cn=Lng.UI_K_0E51AF8800
         )
 
         self.ctx: ZContext = ctx
@@ -64,15 +65,15 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         widget.add_widget(btn_row)
 
         self.existed_yml_btn = ComboBox()
-        self.existed_yml_btn.setPlaceholderText(gt('选择已有'))
+        self.existed_yml_btn.setPlaceholderText(gt(Lng.UI_K_02ED03D509))
         self.existed_yml_btn.currentIndexChanged.connect(self._on_choose_existed_yml)
         btn_row.add_widget(self.existed_yml_btn)
 
-        self.create_btn = PushButton(text=gt('新建'))
+        self.create_btn = PushButton(text=gt(Lng.UI_K_26BB841878))
         self.create_btn.clicked.connect(self._on_create_clicked)
         btn_row.add_widget(self.create_btn)
 
-        self.copy_btn = PushButton(text=gt('复制'))
+        self.copy_btn = PushButton(text=gt(Lng.UI_K_79D3ABE929))
         self.copy_btn.clicked.connect(self._on_copy_clicked)
         btn_row.add_widget(self.copy_btn)
 
@@ -80,7 +81,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         self.delete_btn.clicked.connect(self._on_delete_clicked)
         btn_row.add_widget(self.delete_btn)
 
-        self.cancel_btn = PushButton(text=gt('关闭'))
+        self.cancel_btn = PushButton(text=gt(Lng.UI_K_B15D91274E))
         self.cancel_btn.clicked.connect(self._on_cancel_clicked)
         btn_row.add_widget(self.cancel_btn)
 
@@ -90,20 +91,20 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         self.error_message.setTextColor(FluentThemeColor.RED.value)
         widget.add_widget(self.error_message)
 
-        self.name_opt = TextSettingCard(icon=FluentIcon.GAME, title='配置名称', content='默认配置复制后可修改')
+        self.name_opt = TextSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_CONFIGURATION_NAME), content=gt(Lng.UI_K_B431FB8C3B))
         self.name_opt.value_changed.connect(self._on_name_changed)
         widget.add_widget(self.name_opt)
 
-        self.predefined_team_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='预备编队')
+        self.predefined_team_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_PREDEFINED_TEAM))
         widget.add_widget(self.predefined_team_opt)
 
-        self.priority_team_opt = SwitchSettingCard(icon=FluentIcon.GAME, title='当期UP代理人',
-                                                   content='每周第1次 优先选择包含当期UP的编队')
+        self.priority_team_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_F11F71187A),
+                                                   content=gt(Lng.UI_K_070F313F5C))
         self.priority_team_opt.value_changed.connect(self.on_priority_team_changed)
         widget.add_widget(self.priority_team_opt)
 
-        self.manually_choose_agent_opt = SwitchSettingCard(icon=FluentIcon.PEOPLE, title='矩阵行动 - 手动选择代理人',
-                                                           content='需要在下框配置代理人 可用试用角色（矩阵行动无法保存默认配队）')
+        self.manually_choose_agent_opt = SwitchSettingCard(icon=FluentIcon.PEOPLE, title=gt(Lng.UI_K_CB3E43E3D0),
+                                                           content=gt(Lng.UI_K_A1C0119659))
         self.manually_choose_agent_opt.value_changed.connect(self.on_manually_choose_agent_changed)
         widget.add_widget(self.manually_choose_agent_opt)
 
@@ -111,46 +112,46 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         self.team_info_card.changed.connect(self._on_team_info_changed)
         widget.add_widget(self.team_info_card)
 
-        self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='自动战斗',
-                                                   content='预备编队使用游戏内配队时生效')
+        self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_AUTO_BATTLE),
+                                                   content=gt(Lng.UI_K_41C3D72B39))
         self.auto_battle_opt.value_changed.connect(self._on_auto_battle_config_changed)
         widget.add_widget(self.auto_battle_opt)
 
-        self.chase_new_mode_opt = SwitchSettingCard(icon=FluentIcon.TAG, title='追新模式',
-                                                      content='优先选择未满级的调查战略，开启后将禁用下方的调查战略选项')
+        self.chase_new_mode_opt = SwitchSettingCard(icon=FluentIcon.TAG, title=gt(Lng.UI_K_BD8000E2E2),
+                                                      content=gt(Lng.UI_K_E3F8F93D04))
         self.chase_new_mode_opt.value_changed.connect(self._on_chase_new_mode_toggled)
         widget.add_widget(self.chase_new_mode_opt)
 
-        self.investigation_strategy_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='调查战略',
+        self.investigation_strategy_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_C358A71C97),
                                                               options_enum=LostVoidPeriodBuffNo)
         widget.add_widget(self.investigation_strategy_opt)
 
-        self.period_buff_no_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='周期增益',
+        self.period_buff_no_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_E1DC091971),
                                                       options_enum=LostVoidPeriodBuffNo)
         widget.add_widget(self.period_buff_no_opt)
 
-        self.store_gold_opt = SwitchSettingCard(icon=FluentIcon.GAME, title='商店-使用金币购买',
-                                                content='想不买东西速刷时或在刷取成就:「空洞金融大亨」时关闭')
+        self.store_gold_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_9BC58F2A7B),
+                                                content=gt(Lng.UI_K_93A37A521C))
         widget.add_widget(self.store_gold_opt)
 
-        self.store_blood_opt = SwitchSettingCard(icon=FluentIcon.GAME, title='商店-使用血量购买',
-                                                 content='练度低情况下 仅建议绝境武备开启')
+        self.store_blood_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_6C5AACBB1B),
+                                                 content=gt(Lng.UI_K_C2AAFFD89F))
         widget.add_widget(self.store_blood_opt)
 
-        self.store_blood_min_opt = TextSettingCard(icon=FluentIcon.GAME, title='商店-使用血量购买',
-                                                   content='血量 ≥ x% 时 才会进行购买')
+        self.store_blood_min_opt = TextSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_6C5AACBB1B),
+                                                   content=gt(Lng.UI_K_F339CB39E6))
         widget.add_widget(self.store_blood_min_opt)
 
-        self.priority_new_opt = SwitchSettingCard(icon=FluentIcon.GAME, title='优先选择NEW!藏品',
-                                                  content='最高优先级 但不保证识别正确')
+        self.priority_new_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_2F2814DF6F),
+                                                  content=gt(Lng.UI_K_2539F710BF))
         widget.add_widget(self.priority_new_opt)
 
-        self.buy_only_priority_1_opt = TextSettingCard(icon=FluentIcon.GAME, title='只购买第一优先级',
-                                                       content='刷新多少次数内 只购买第一优先级内的藏品')
+        self.buy_only_priority_1_opt = TextSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_F7151C2789),
+                                                       content=gt(Lng.UI_K_406C6C02A0))
         widget.add_widget(self.buy_only_priority_1_opt)
 
-        self.buy_only_priority_2_opt = TextSettingCard(icon=FluentIcon.GAME, title='只购买第二优先级',
-                                                       content='刷新多少次数内 只购买第二优先级内的藏品')
+        self.buy_only_priority_2_opt = TextSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_4F1E569317),
+                                                       content=gt(Lng.UI_K_A90100AE79))
         widget.add_widget(self.buy_only_priority_2_opt)
 
         widget.add_stretch(1)
@@ -161,7 +162,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
         artifact_priority_widget = Column()
         widget.add_widget(artifact_priority_widget)
-        artifact_priority_title = SubtitleLabel(text=gt('藏品第一优先级'))
+        artifact_priority_title = SubtitleLabel(text=gt(Lng.UI_K_DF9992B4B0))
         artifact_priority_widget.v_layout.addWidget(artifact_priority_title)
         self.artifact_priority_input = PlainTextEdit()
         self.artifact_priority_input.textChanged.connect(self._on_artifact_priority_changed)
@@ -169,7 +170,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
         artifact_priority_widget_2 = Column()
         widget.add_widget(artifact_priority_widget_2)
-        artifact_priority_title_2 = SubtitleLabel(text=gt('藏品第二优先级 (无刷新时考虑)'))
+        artifact_priority_title_2 = SubtitleLabel(text=gt(Lng.UI_K_B230156425))
         artifact_priority_widget.v_layout.addWidget(artifact_priority_title_2)
         self.artifact_priority_input_2 = PlainTextEdit()
         self.artifact_priority_input_2.textChanged.connect(self._on_artifact_priority_2_changed)
@@ -177,7 +178,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
         region_priority_widget = Column()
         widget.add_widget(region_priority_widget)
-        region_priority_title = SubtitleLabel(text=gt('区域类型优先级'))
+        region_priority_title = SubtitleLabel(text=gt(Lng.UI_K_5F4D71F977))
         region_priority_widget.v_layout.addWidget(region_priority_title)
         self.region_type_priority_input = PlainTextEdit()
         self.region_type_priority_input.textChanged.connect(self._on_region_type_priority_changed)
@@ -207,7 +208,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
 
         self._update_existed_yml_options()
         team_config_list = (
-            [ConfigItem('游戏内配队', -1)] +
+            [ConfigItem(Lng.UI_K_200793F9FE, -1)] +
             [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list]
         )
         self.predefined_team_opt.set_options_by_list(team_config_list)
@@ -251,10 +252,10 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
             self.region_type_priority_input.setPlainText(self.chosen_config.region_type_priority_str)
             self.region_type_priority_input.blockSignals(False)
 
-            # 根据加载后的追新模式状态 更新调查战略的禁用情况
+            # See code.
             self._on_chase_new_mode_toggled(self.chase_new_mode_opt.btn.isChecked())
 
-        # 设置完选项值之后再设置禁用情况
+        # See code.
         self.existed_yml_btn.setDisabled(chosen)
         self.create_btn.setDisabled(chosen)
         self.copy_btn.setDisabled(not chosen)
@@ -298,7 +299,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         for config in config_list:
             self.existed_yml_btn.addItem(text=config.module_name, icon=None, userData=config)
         self.existed_yml_btn.setCurrentIndex(-1)
-        self.existed_yml_btn.setPlaceholderText(gt('选择已有'))
+        self.existed_yml_btn.setPlaceholderText(gt(Lng.UI_K_02ED03D509))
         self.existed_yml_btn.blockSignals(False)
 
     def _on_choose_existed_yml(self, idx: int):
@@ -351,10 +352,10 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         :return:
         """
         _title = '删除确认'
-        _content = '即将删除该配置'
+        _content = Lng.UI_K_C0D598A8ED
         _mb = MessageBox(gt(_title), gt(_content), self)
-        _mb.yesButton.setText(gt("确定"))
-        _mb.cancelButton.setText(gt("取消"))
+        _mb.yesButton.setText(gt(Lng.UI_OK))
+        _mb.cancelButton.setText(gt(Lng.UI_CANCEL))
 
         if not _mb.exec():
             return

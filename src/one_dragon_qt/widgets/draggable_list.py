@@ -49,28 +49,28 @@ from PySide6.QtWidgets import (
 from qfluentwidgets import Theme, qconfig
 
 
-# Fluent Design 常量
+# Fluent Design
 class FluentDesignConst:
     """Fluent Design 相关常量"""
     ACCENT_COLOR = "#0078d4"
     INDICATOR_HEIGHT = 3
-    INDICATOR_OFFSET = 1  # 指示器偏移量
+    INDICATOR_OFFSET = 1  # See code.
     DRAG_OPACITY = 0.3
     NORMAL_OPACITY = 1.0
     DRAG_PREVIEW_OPACITY = 0.9
     ANIMATION_DURATION = 150  # ms
     DRAG_THRESHOLD = 10  # pixels
     SHADOW_RADIUS = 8
-    SHADOW_OFFSET = 2  # 阴影偏移
+    SHADOW_OFFSET = 2  # See code.
     LAYOUT_SPACING = 4
     ITEM_MARGIN = 8
 
-    # 自动滚动相关常量
-    SCROLL_MARGIN = 40  # 触发自动滚动的边缘距离（像素）
-    SCROLL_STEP = 15  # 每次滚动的像素数
-    SCROLL_INTERVAL = 30  # 自动滚动的时间间隔（毫秒）
+    # See code.
+    SCROLL_MARGIN = 40  # （）
+    SCROLL_STEP = 15  # See code.
+    SCROLL_INTERVAL = 30  # （）
 
-    # 根据主题选择阴影颜色
+    # See code.
     @staticmethod
     def get_shadow_color() -> QColor:
         """
@@ -84,10 +84,10 @@ class FluentDesignConst:
             适合当前主题的阴影颜色
         """
         if qconfig.theme == Theme.DARK:
-            # 暗色主题：白色阴影
+            # ：
             return QColor(255, 255, 255, 50)
         else:
-            # 浅色主题：黑色阴影
+            # ：
             return QColor(0, 0, 0, 30)
 
 
@@ -107,17 +107,17 @@ class FluentDropIndicator(QFrame):
         """
         super().__init__(parent=parent)
 
-        # Fluent Design 强调色
+        # Fluent Design
         self._accent_color = QColor(FluentDesignConst.ACCENT_COLOR)
 
-        # 设置固定高度和样式
+        # See code.
         self.setFixedHeight(FluentDesignConst.INDICATOR_HEIGHT)
         self.setAutoFillBackground(True)
 
-        # 设置样式表
+        # See code.
         self._update_stylesheet()
 
-        # 初始隐藏
+        # See code.
         self.hide()
 
     def _update_stylesheet(self):
@@ -165,18 +165,18 @@ class DraggableListItem(QWidget):
         self.data = data
         self.index = index
         self.content_widget = content_widget
-        self._is_hidden_for_drag = False  # 标记是否因为拖拽而隐藏
-        self._enable_opacity_effect = enable_opacity_effect  # 是否启用透明效果
+        self._is_hidden_for_drag = False  # See code.
+        self._enable_opacity_effect = enable_opacity_effect  # See code.
 
-        # 延迟创建透明度效果（避免在 MessageBoxBase 等环境中导致初始偏移）
-        # 只在需要动画时（fade_out/fade_in 被调用）才创建 effect
+        # （ MessageBoxBase ）
+        # （fade_out/fade_in ） effect
         self._opacity_effect: QGraphicsOpacityEffect | None = None
         self._opacity_animation: QPropertyAnimation | None = None
 
-        # 初始化拖拽起始位置
+        # See code.
         self._drag_start_position = QPoint()
 
-        # 创建布局
+        # See code.
         layout = QVBoxLayout(self)
         layout.setContentsMargins(
             FluentDesignConst.ITEM_MARGIN,
@@ -214,7 +214,7 @@ class DraggableListItem(QWidget):
             self._opacity_effect.setOpacity(FluentDesignConst.NORMAL_OPACITY)
             self.setGraphicsEffect(self._opacity_effect)
 
-            # 创建动画对象并设置父对象（避免内存泄漏）
+            # （）
             self._opacity_animation = QPropertyAnimation(self._opacity_effect, b"opacity")
             self._opacity_animation.setParent(self)
             self._opacity_animation.setDuration(FluentDesignConst.ANIMATION_DURATION)
@@ -223,7 +223,7 @@ class DraggableListItem(QWidget):
     def fade_out(self):
         """淡出动画 - Fluent Design 透明度变化"""
         if not self._enable_opacity_effect:
-            return  # 透明效果已禁用
+            return  # See code.
         self._ensure_opacity_effect()
         if self._opacity_animation is None or self._opacity_effect is None:
             return
@@ -236,7 +236,7 @@ class DraggableListItem(QWidget):
     def fade_in(self):
         """淡入动画 - Fluent Design 透明度变化"""
         if not self._enable_opacity_effect:
-            return  # 透明效果已禁用
+            return  # See code.
         self._ensure_opacity_effect()
         if self._opacity_animation is None or self._opacity_effect is None:
             return
@@ -254,11 +254,11 @@ class DraggableListItem(QWidget):
             value: 透明度值 (0.0 - 1.0)
         """
         if not self._enable_opacity_effect:
-            return  # 透明效果已禁用
+            return  # See code.
         self._ensure_opacity_effect()
         if self._opacity_effect is None:
             return
-        # 停止动画（如果有）
+        # （）
         if self._opacity_animation is not None:
             self._opacity_animation.stop()
         self._opacity_effect.setOpacity(value)
@@ -270,17 +270,17 @@ class DraggableListItem(QWidget):
         Returns:
             带有半透明效果的拖拽预览图
         """
-        # 获取当前快照
+        # See code.
         pixmap = self.grab()
 
-        # 创建结果 pixmap，继承原始 pixmap 的 devicePixelRatio 确保高 DPI 下不模糊
+        # pixmap， pixmap  devicePixelRatio  DPI
         result = QPixmap(pixmap.size())
         result.setDevicePixelRatio(pixmap.devicePixelRatio())
         result.fill(Qt.GlobalColor.transparent)
 
         painter = QPainter(result)
 
-        # 直接绘制原始内容，应用半透明效果
+        # ，
         painter.setOpacity(FluentDesignConst.DRAG_PREVIEW_OPACITY)
         painter.drawPixmap(0, 0, pixmap)
         painter.end()
@@ -291,7 +291,7 @@ class DraggableListItem(QWidget):
         """鼠标按下事件"""
         if event.button() == Qt.MouseButton.LeftButton:
             self._drag_start_position = event.pos()
-            # 按下时显示手掌光标，表示可以拖拽
+            # ，
             self.setCursor(Qt.CursorShape.OpenHandCursor)
 
     def mouseMoveEvent(self, event):
@@ -300,47 +300,47 @@ class DraggableListItem(QWidget):
             super().mouseMoveEvent(event)
             return
 
-        # Fluent Design 规范：拖拽阈值
+        # Fluent Design ：
         if (event.pos() - self._drag_start_position).manhattanLength() < FluentDesignConst.DRAG_THRESHOLD:
             super().mouseMoveEvent(event)
             return
 
-        # 创建拖拽对象
+        # See code.
         drag = QDrag(self)
         mime_data = QMimeData()
 
-        # 使用自定义 MIME 类型存储索引（更安全）
+        # MIME （）
         mime_data.setData("application/x-draggablelist-index", str(self.index).encode())
         drag.setMimeData(mime_data)
 
-        # 设置 Fluent Design 风格的拖拽预览
+        # Fluent Design
         drag.setPixmap(self.create_drag_pixmap())
         drag.setHotSpot(self._drag_start_position)
 
-        # 执行拖拽
+        # See code.
         drag.exec(Qt.DropAction.MoveAction)
 
-        # 拖拽完成后恢复箭头光标
+        # See code.
         self.setCursor(Qt.CursorShape.ArrowCursor)
 
-        # 调用父类方法
+        # See code.
         super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event):
         """鼠标释放事件"""
         if event.button() == Qt.MouseButton.LeftButton:
-            # 释放时恢复箭头光标
+            # See code.
             self.setCursor(Qt.CursorShape.ArrowCursor)
         super().mouseReleaseEvent(event)
 
     def enterEvent(self, event):
         """鼠标进入事件"""
-        # 不改变光标，保持箭头
+        # ，
         super().enterEvent(event)
 
     def leaveEvent(self, event):
         """鼠标离开事件"""
-        # 离开时恢复箭头光标
+        # See code.
         self.setCursor(Qt.CursorShape.ArrowCursor)
         super().leaveEvent(event)
 
@@ -369,7 +369,7 @@ class DraggableList(QWidget):
         current_data = drag_list.get_data_list()
     """
 
-    # 顺序变化信号，参数为新的数据列表
+    # ，
     order_changed = Signal(list)
 
     def __init__(self, parent=None, enable_opacity_effect: bool = True):
@@ -384,29 +384,29 @@ class DraggableList(QWidget):
         """
         QWidget.__init__(self, parent=parent)
 
-        # 存储透明度效果设置
+        # See code.
         self._enable_opacity_effect = enable_opacity_effect
 
-        # 存储所有列表项
+        # See code.
         self._items: list[DraggableListItem] = []
 
-        # 创建主布局
+        # See code.
         self._layout = QVBoxLayout(self)
         self._layout.setSpacing(FluentDesignConst.LAYOUT_SPACING)
-        self._layout.setContentsMargins(0, 0, 16, 16)  # 右边距16适配滚动条，底部边距16留出空间
+        self._layout.setContentsMargins(0, 0, 16, 16)  # 16，16
 
-        # 创建 Fluent Design 风格的位置指示器
+        # Fluent Design
         self._drop_indicator = FluentDropIndicator(self)
 
-        # 拖拽相关状态
+        # See code.
         self._dragging_item: DraggableListItem | None = None
 
-        # 自动滚动相关
+        # See code.
         self._scroll_timer = QTimer(self)
         self._scroll_timer.timeout.connect(self._on_auto_scroll)
-        self._scroll_direction = 0  # -1: 向上, 0: 不滚动, 1: 向下
+        self._scroll_direction = 0  # -1: , 0: , 1:
 
-        # 设置接受拖拽
+        # See code.
         self.setAcceptDrops(True)
 
     def add_item(self, data: Any, content_widget: QWidget) -> None:
@@ -439,7 +439,7 @@ class DraggableList(QWidget):
         index = len(self._items)
         item.index = index
         item.setParent(self)
-        # 更新 item 的透明效果设置以匹配当前 list
+        # item  list
         item._enable_opacity_effect = self._enable_opacity_effect
         self._items.append(item)
         self._layout.addWidget(item)
@@ -467,7 +467,7 @@ class DraggableList(QWidget):
         self._items.insert(position, item)
         self._layout.insertWidget(position, item)
 
-        # 更新后续项的索引
+        # See code.
         self._update_indices()
 
     def remove_item(self, position: int) -> None:
@@ -487,7 +487,7 @@ class DraggableList(QWidget):
         self._layout.removeWidget(item)
         item.deleteLater()
 
-        # 更新后续项的索引
+        # See code.
         self._update_indices()
 
     def clear(self) -> None:
@@ -496,18 +496,18 @@ class DraggableList(QWidget):
 
         同时重置拖拽状态和停止自动滚动。
         """
-        # 停止自动滚动（如果有）
+        # （）
         self._scroll_direction = 0
         if self._scroll_timer.isActive():
             self._scroll_timer.stop()
 
-        # 清空列表项
+        # See code.
         for item in self._items:
             self._layout.removeWidget(item)
             item.deleteLater()
         self._items.clear()
 
-        # 重置拖拽状态
+        # See code.
         self._drop_indicator.hide()
         self._dragging_item = None
 
@@ -543,7 +543,7 @@ class DraggableList(QWidget):
         """
         parent = self.parent()
         while parent:
-            # 检查是否有 viewport 属性（QScrollArea 的特征）
+            # viewport （QScrollArea ）
             if hasattr(parent, 'viewport') and hasattr(parent, 'verticalScrollBar'):
                 return parent
             parent = parent.parent()
@@ -557,29 +557,29 @@ class DraggableList(QWidget):
             pos: 鼠标在列表中的位置
             scroll_area: 滚动区域对象
         """
-        # 获取滚动区域的视口高度
+        # See code.
         viewport = scroll_area.viewport()
         viewport_height = viewport.height()
 
-        # 将列表坐标映射到滚动区域视口坐标
+        # See code.
         global_pos = self.mapToGlobal(pos)
         viewport_pos = viewport.mapFromGlobal(global_pos)
 
-        # 判断是否接近边缘
+        # See code.
         margin = FluentDesignConst.SCROLL_MARGIN
 
         if viewport_pos.y() < margin:
-            # 接近顶部，向上滚动
+            # ，
             self._scroll_direction = -1
             if not self._scroll_timer.isActive():
                 self._scroll_timer.start(FluentDesignConst.SCROLL_INTERVAL)
         elif viewport_pos.y() > viewport_height - margin:
-            # 接近底部，向下滚动
+            # ，
             self._scroll_direction = 1
             if not self._scroll_timer.isActive():
                 self._scroll_timer.start(FluentDesignConst.SCROLL_INTERVAL)
         else:
-            # 不在边缘，停止滚动
+            # ，
             self._scroll_direction = 0
             if self._scroll_timer.isActive():
                 self._scroll_timer.stop()
@@ -602,20 +602,20 @@ class DraggableList(QWidget):
         step = FluentDesignConst.SCROLL_STEP
 
         if self._scroll_direction == -1:
-            # 向上滚动（检查边界）
+            # （）
             if scroll_bar.value() > 0:
                 new_value = scroll_bar.value() - step
                 scroll_bar.setValue(max(0, new_value))
             else:
-                # 已经到顶部，停止滚动
+                # ，
                 self._scroll_timer.stop()
         else:
-            # 向下滚动（检查边界）
+            # （）
             if scroll_bar.value() < scroll_bar.maximum():
                 new_value = scroll_bar.value() + step
                 scroll_bar.setValue(min(scroll_bar.maximum(), new_value))
             else:
-                # 已经到底部，停止滚动
+                # ，
                 self._scroll_timer.stop()
 
     def _accept_drag_event(self, event) -> bool:
@@ -628,7 +628,7 @@ class DraggableList(QWidget):
         Returns:
             是否接受该拖拽事件
         """
-        # 检查是否包含我们自定义的 MIME 类型
+        # MIME
         return event.mimeData().hasFormat("application/x-draggablelist-index")
 
     def dragEnterEvent(self, event):
@@ -640,7 +640,7 @@ class DraggableList(QWidget):
         if not self._accept_drag_event(event):
             return
 
-        # 从自定义 MIME 类型读取索引
+        # MIME
         data = event.mimeData().data("application/x-draggablelist-index")
         if data.isEmpty():
             return
@@ -650,7 +650,7 @@ class DraggableList(QWidget):
         except (ValueError, UnicodeDecodeError):
             return
 
-        # 保存被拖拽项的引用（仅用于透明度恢复）
+        # （）
         if 0 <= from_index < len(self._items):
             self._dragging_item = self._items[from_index]
             self._dragging_item.fade_out()
@@ -669,15 +669,15 @@ class DraggableList(QWidget):
         if not self._accept_drag_event(event):
             return
 
-        # 尝试查找并处理滚动区域
+        # See code.
         scroll_area = self._find_scroll_area_parent()
         if scroll_area:
             self._handle_auto_scroll(event.pos(), scroll_area)
 
-        # 找到放置位置
+        # See code.
         to_index = self._find_drop_position(event.pos())
 
-        # 更新位置指示器
+        # See code.
         self._update_drop_indicator(to_index)
 
         event.acceptProposedAction()
@@ -692,12 +692,12 @@ class DraggableList(QWidget):
             Qt 的 dragLeaveEvent 本身就意味着鼠标离开了组件区域。
             不需要额外检查位置（Qt6 的 event.position() 在此事件中是未定义行为）。
         """
-        # 停止自动滚动
+        # See code.
         self._scroll_direction = 0
         if self._scroll_timer.isActive():
             self._scroll_timer.stop()
 
-        # 直接恢复状态（Qt 的 dragLeaveEvent 表示真正离开了）
+        # （Qt  dragLeaveEvent ）
         self._drop_indicator.hide()
         self._cleanup_drag_state()
 
@@ -707,7 +707,7 @@ class DraggableList(QWidget):
         """
         拖拽放下事件 - 执行位置交换
         """
-        # 停止自动滚动
+        # See code.
         self._scroll_direction = 0
         if self._scroll_timer.isActive():
             self._scroll_timer.stop()
@@ -716,40 +716,40 @@ class DraggableList(QWidget):
             self._cleanup_drag_state()
             return
 
-        # 隐藏指示器
+        # See code.
         self._drop_indicator.hide()
 
-        # 使用保存的拖拽项引用来查找当前索引
+        # See code.
         if self._dragging_item is None:
             event.acceptProposedAction()
             return
 
-        # 在当前 _items 中找到被拖拽项的实际索引
+        # _items
         try:
             from_index = self._items.index(self._dragging_item)
         except ValueError:
-            # 找不到项，清理状态
+            # ，
             self._cleanup_drag_state()
             event.acceptProposedAction()
             return
 
-        # 找到放置位置
+        # See code.
         to_index = self._find_drop_position(event.pos())
 
         if to_index == -1 or from_index == to_index:
-            # 如果位置没有变化，只需要恢复显示
+            # ，
             self._cleanup_drag_state()
             event.acceptProposedAction()
             return
 
-        # 执行真正的交换
+        # See code.
         self._swap_items(from_index, to_index)
 
-        # Fluent Design: 立即恢复被拖拽项的透明度
+        # Fluent Design:
         if self._dragging_item:
             self._dragging_item.set_opacity(FluentDesignConst.NORMAL_OPACITY)
 
-        # 清理拖拽状态
+        # See code.
         self._cleanup_drag_state()
 
         event.acceptProposedAction()
@@ -766,13 +766,13 @@ class DraggableList(QWidget):
             - 空列表时返回 0（插入到开头/末尾）
             - 找不到合适位置时返回 -1
         """
-        # 空列表：插入到开头（也是末尾）
+        # ：（）
         if not self._items:
             return 0
 
         for i, item in enumerate(self._items):
             if item.geometry().contains(pos):
-                # 判断是在上半部分还是下半部分
+                # See code.
                 if pos.y() < item.geometry().center().y():
                     return i
                 else:
@@ -793,13 +793,13 @@ class DraggableList(QWidget):
             return 0
 
         if index >= len(self._items):
-            # 插入到末尾
+            # See code.
             return self._items[-1].geometry().bottom()
         elif index == 0:
-            # 插入到开头
+            # See code.
             return self._items[0].geometry().top()
         else:
-            # 插入到中间位置
+            # See code.
             return self._items[index].geometry().top()
 
     def _swap_items(self, from_index: int, to_index: int) -> None:
@@ -811,40 +811,40 @@ class DraggableList(QWidget):
             to_index: 目标插入位置 [0, len(self._items)]
                       可以等于 len(self._items)，表示插入到末尾
         """
-        # 边界检查
+        # See code.
         if not (0 <= from_index < len(self._items)):
             return
         if not (0 <= to_index <= len(self._items)):
             return
 
-        # 从列表中移除项
+        # See code.
         item = self._items.pop(from_index)
 
-        # 插入到新位置
-        # 注意：如果 to_index > from_index，由于已经移除了一个元素，需要调整索引
-        # to_index 可以等于 len(self._items)，表示插入到末尾
+        # See code.
+        # ： to_index > from_index，，
+        # to_index  len(self._items)，
         adjusted_to_index = to_index - 1 if to_index > from_index else to_index
         self._items.insert(adjusted_to_index, item)
 
-        # 重新构建布局
+        # See code.
         self._rebuild_layout()
 
-        # 更新索引
+        # See code.
         self._update_indices()
 
-        # 发出顺序变化信号
+        # See code.
         self.order_changed.emit(self.get_data_list())
 
     def _rebuild_layout(self) -> None:
         """重新构建布局"""
-        # 移除所有组件
+        # See code.
         while self._layout.count():
             child = self._layout.takeAt(0)
             if child.widget():
-                # 不删除，只是从布局中移除
+                # ，
                 pass
 
-        # 按新顺序添加组件
+        # See code.
         for item in self._items:
             self._layout.addWidget(item)
 
@@ -859,14 +859,14 @@ class DraggableList(QWidget):
             self._drop_indicator.hide()
             return
 
-        # 显示指示器
+        # See code.
         self._drop_indicator.show()
-        self._drop_indicator.raise_()  # 确保在最上层
+        self._drop_indicator.raise_()  # See code.
 
-        # 计算指示器位置
+        # See code.
         y = self._get_indicator_y_position(index)
 
-        # 更新指示器位置和大小
+        # See code.
         self._drop_indicator.setGeometry(
             0,
             y - FluentDesignConst.INDICATOR_OFFSET,

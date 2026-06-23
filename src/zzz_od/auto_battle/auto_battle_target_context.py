@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from zzz_od.auto_battle.auto_battle_operator import AutoBattleOperator
 
 
-# 模块私有的独立线程池，用于并行处理状态检测任务
+# ，
 _target_context_executor = ThreadPoolExecutor(thread_name_prefix='od_target_context', max_workers=8)
 
 
@@ -35,10 +35,10 @@ class AutoBattleTargetContext:
 
         self._check_lock = threading.Lock()
 
-        # 从数据定义加载所有启用的检测任务
+        # See code.
         self.tasks: List[DetectionTask] = [task for task in DETECTION_TASKS if task.enabled]
 
-        # 动态初始化计时器和间隔
+        # See code.
         self._last_check_times: Dict[str, float] = {task.task_id: 0 for task in self.tasks}
         self._current_intervals: Dict[str, float] = {task.task_id: task.interval for task in self.tasks}
 
@@ -61,7 +61,7 @@ class AutoBattleTargetContext:
         for task in self.tasks:
             if task.task_id == 'lock_on' and target_lock_interval > 0:
                 task.interval = target_lock_interval
-                # 同时更新动态间隔配置，以确保非锁定时使用新频率
+                # ，
                 if 'interval_if_not_state' in task.dynamic_interval_config:
                     task.dynamic_interval_config['interval_if_not_state'] = target_lock_interval
                 log.info(f"已从配置加载 [目标锁定] 检测间隔: {target_lock_interval}s")
@@ -70,7 +70,7 @@ class AutoBattleTargetContext:
                 task.interval = abnormal_status_interval
                 log.info(f"已从配置加载 [异常状态] 检测间隔: {abnormal_status_interval}s")
 
-        # 更新当前的计时器间隔
+        # See code.
         self._current_intervals: Dict[str, float] = {task.task_id: task.interval for task in self.tasks}
 
     def run_all_checks(self, screen: MatLike, screenshot_time: float):
@@ -86,10 +86,10 @@ class AutoBattleTargetContext:
             records_to_update: List[StateRecord] = []
             futures: Dict[Future, DetectionTask] = {}
 
-            # 遍历并执行所有到期的任务
+            # See code.
             for task in self.tasks:
                 interval = self._current_intervals[task.task_id]
-                if interval <= 0:  # 间隔为0或负数时，不执行此任务
+                if interval <= 0:  # 0，
                     continue
 
                 if now - self._last_check_times[task.task_id] >= interval:
@@ -101,7 +101,7 @@ class AutoBattleTargetContext:
                         cv_ctx, sync_results = self.checker.run_task(screen, task)
                         self._handle_results(records_to_update, sync_results, screenshot_time, task)
 
-            # 处理异步任务结果
+            # See code.
             for future, task in futures.items():
                 try:
                     _cv_ctx, async_results = future.result(timeout=1)
@@ -109,7 +109,7 @@ class AutoBattleTargetContext:
                 except Exception:
                     log.error(f"异步检测任务失败 [task_id={task.task_id}]", exc_info=True)
 
-            # 批量提交状态更新
+            # See code.
             if records_to_update:
                 self.ctx.auto_battle_context.state_record_service.batch_update_states(records_to_update)
 
@@ -126,20 +126,20 @@ class AutoBattleTargetContext:
         if not results:
             return
 
-        # 1. 添加状态记录
+        # 1.
         for state_name, result in results:
             if isinstance(result, tuple) and len(result) == 2 and result[0] is True:
-                # 更新时间和值: result is (True, value)
+                # : result is (True, value)
                 records_list.append(StateRecord(state_name, screenshot_time, value=result[1]))
             elif result is True:
-                # 只更新时间
+                # See code.
                 records_list.append(StateRecord(state_name, screenshot_time))
             elif result is None:
-                # 清除状态
+                # See code.
                 records_list.append(StateRecord(state_name, is_clear=True))
-            # elif result is False: 忽略，什么都不做
+            # elif result is False: ，
 
-        # 2. 处理动态间隔
+        # 2.
         dynamic_config = task.dynamic_interval_config
         if not dynamic_config:
             return
@@ -148,14 +148,14 @@ class AutoBattleTargetContext:
         found_watched_state = False
         for state_name, result in results:
             if state_name == state_to_watch:
-                # 检查是否是有效的命中结果
+                # See code.
                 if result is True or (isinstance(result, tuple) and result[0] is True):
                     self._current_intervals[task.task_id] = dynamic_config.get('interval_if_state', task.interval)
                     found_watched_state = True
-                break  # 找到要观察的状态后就可以停止了
+                break  # See code.
 
         if not found_watched_state:
-            # 如果循环结束都没找到'hit'的被观察状态，则使用 not_state 的间隔
+            # 'hit'， not_state
             self._current_intervals[task.task_id] = dynamic_config.get('interval_if_not_state', task.interval)
 
     def after_app_shutdown(self) -> None:

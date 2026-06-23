@@ -46,11 +46,11 @@ class Yolov8Detector(OnnxModelLoader):
             backup_model_name=backup_model_name
         )
 
-        self.keep_result_seconds: float = keep_result_seconds  # 保留识别结果的秒数
-        self.run_result_history: List[DetectFrameResult] = []  # 历史识别结果
+        self.keep_result_seconds: float = keep_result_seconds  # See code.
+        self.run_result_history: List[DetectFrameResult] = []  # See code.
         self.overlay_debug_bus = None
 
-        self.idx_2_class: dict[int, DetectClass] = {}  # 分类
+        self.idx_2_class: dict[int, DetectClass] = {}  # See code.
         self.class_2_idx: dict[str, int] = {}
         self.category_2_idx: dict[str, List[int]] = {}
         self._load_detect_classes(self.model_dir_path)
@@ -94,7 +94,7 @@ class Yolov8Detector(OnnxModelLoader):
         results = self.process_output(outputs, context)
         t4 = time.time()
 
-        # log.info(f'识别完毕 得到结果 {len(results)}个。预处理耗时 {t2 - t1:.3f}s, 推理耗时 {t3 - t2:.3f}s, 后处理耗时 {t4 - t3:.3f}s')
+        # log.info(f'  {len(results)}。 {t2 - t1:.3f}s,  {t3 - t2:.3f}s,  {t4 - t3:.3f}s')
 
         frame_result = self.record_result(context, results)
         self._emit_overlay_vision(frame_result)
@@ -135,7 +135,7 @@ class Yolov8Detector(OnnxModelLoader):
         keep = np.ones(shape=(predictions.shape[1]), dtype=bool)
 
         if context.label_list is not None or context.category_list is not None:
-            keep[4:] = False  # 前4位是坐标 先把所有标签都设置为False
+            keep[4:] = False  # 4 False
             if context.label_list is not None:
                 for label in context.label_list:
                     idx = self.class_2_idx.get(label)
@@ -149,7 +149,7 @@ class Yolov8Detector(OnnxModelLoader):
 
         predictions[:, keep == False] = 0
 
-        # 按置信度阈值进行基本的过滤
+        # See code.
         scores = np.max(predictions[:, 4:], axis=1)
         predictions = predictions[scores > context.conf, :]
         scores = scores[scores > context.conf]
@@ -158,17 +158,17 @@ class Yolov8Detector(OnnxModelLoader):
         if len(scores) == 0:
             return results
 
-        # 选择置信度最高的类别
+        # See code.
         class_ids = np.argmax(predictions[:, 4:], axis=1)
 
-        # 提取Bounding box
-        boxes = predictions[:, :4]  # 原始推理结果 xywh
-        scale_shape = np.array([context.scale_width, context.scale_height, context.scale_width, context.scale_height])  # 缩放后图片的大小
-        boxes = np.divide(boxes, scale_shape, dtype=np.float32)  # 转化到 0~1
-        boxes *= np.array([context.img_width, context.img_height, context.img_width, context.img_height])  # 恢复到原图的坐标
-        boxes = xywh2xyxy(boxes)  # 转化成 xyxy
+        # Bounding box
+        boxes = predictions[:, :4]  # xywh
+        scale_shape = np.array([context.scale_width, context.scale_height, context.scale_width, context.scale_height])  # See code.
+        boxes = np.divide(boxes, scale_shape, dtype=np.float32)  # 0~1
+        boxes *= np.array([context.img_width, context.img_height, context.img_width, context.img_height])  # See code.
+        boxes = xywh2xyxy(boxes)  # xyxy
 
-        # 进行NMS 获取最后的结果
+        # NMS
         indices = multiclass_nms(boxes, scores, class_ids, context.iou)
 
         for idx in indices:

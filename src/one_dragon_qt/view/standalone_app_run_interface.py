@@ -22,6 +22,7 @@ from one_dragon_qt.widgets.column import Column
 from one_dragon_qt.widgets.multi_select_list import MultiSelectListWidget
 from one_dragon_qt.widgets.selectable_app_list import SelectableAppList
 from one_dragon_qt.windows.main_app_window_base import MainAppWindowBase
+from one_dragon.i18n import Lng
 
 
 class StandaloneRunInterface(SplitAppRunInterface):
@@ -62,7 +63,7 @@ class StandaloneRunInterface(SplitAppRunInterface):
         left.add_widget(self.app_list_widget, alignment=Qt.AlignmentFlag(0))
 
         self.add_app_btn = PrimaryPushButton(
-            text=gt('添加应用'), icon=FluentIcon.ADD
+            text=gt(Lng.UI_K_666D11EDFC), icon=FluentIcon.ADD
         )
         self.add_app_btn.clicked.connect(self._on_add_app_clicked)
         btn_container = QWidget()
@@ -78,7 +79,7 @@ class StandaloneRunInterface(SplitAppRunInterface):
         SplitAppRunInterface.on_interface_shown(self)
         self._refresh_app_list()
 
-        # AppSettingManager 可能尚未就绪，监听信号以在就绪后刷新
+        # AppSettingManager ，
         window = self.window()
         if isinstance(window, MainAppWindowBase):
             window.app_setting_manager.ready.connect(self._update_setting_btn_visibility)
@@ -90,7 +91,7 @@ class StandaloneRunInterface(SplitAppRunInterface):
             with contextlib.suppress(RuntimeError):
                 window.app_setting_manager.ready.disconnect(self._update_setting_btn_visibility)
 
-    # ── 应用列表管理 ──
+    # ──  ──
 
     def _get_all_apps(self) -> dict[str, str]:
         """获取所有已注册的默认组应用 {app_id: app_name}"""
@@ -124,7 +125,7 @@ class StandaloneRunInterface(SplitAppRunInterface):
         self.app_id = target or ''
         self.ctx.standalone_app_config.active_app_id = target or ''
 
-    # ── 事件处理 ──
+    # ──  ──
 
     def _on_app_selected(self, app_id: str) -> None:
         self.app_id = app_id
@@ -187,7 +188,7 @@ class AddAppDialog(MessageBoxBase):
     def __init__(self, available_apps: dict[str, str], parent: QWidget):
         super().__init__(parent=parent)
 
-        self.titleLabel = SubtitleLabel(gt('添加应用'))
+        self.titleLabel = SubtitleLabel(gt(Lng.UI_K_666D11EDFC))
         self.viewLayout.addWidget(self.titleLabel)
         self.viewLayout.addSpacing(10)
 
@@ -207,8 +208,8 @@ class AddAppDialog(MessageBoxBase):
 
         self.viewLayout.addWidget(self._list_widget)
 
-        self.yesButton.setText(gt('确定'))
-        self.cancelButton.setText(gt('取消'))
+        self.yesButton.setText(gt(Lng.UI_OK))
+        self.cancelButton.setText(gt(Lng.UI_CANCEL))
 
     def get_selected_ids(self) -> list[str]:
         selected_rows = {idx.row() for idx in self._list_widget.selectedIndexes()}

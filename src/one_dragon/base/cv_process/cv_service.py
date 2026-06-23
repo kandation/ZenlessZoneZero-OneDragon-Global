@@ -36,7 +36,7 @@ class CvService:
         self.ocr = od_ctx.ocr
         self.template_loader = od_ctx.template_loader
 
-        # 可用的步骤类型
+        # See code.
         self.available_steps: Dict[str, Type[CvStep]] = {
             '按区域裁剪': CvStepCropByArea,
             '按模板裁剪': CvStepCropByTemplate,

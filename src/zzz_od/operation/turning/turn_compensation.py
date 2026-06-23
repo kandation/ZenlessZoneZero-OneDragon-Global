@@ -15,7 +15,7 @@ class AngleTurnCompensator:
         """创建一份独立的运行期补偿会话。"""
         self.controller: ZPcController = controller
         self.scale: float = 1.0
-        # 记录上一轮转向样本，等下一帧拿到新朝向后再学习
+        # ，
         self.last_source_angle: float | None = None
         self.last_effective_angle_diff: float | None = None
 
@@ -34,7 +34,7 @@ class AngleTurnCompensator:
         if abs(effective_angle_diff) <= self._ANGLE_EPSILON:
             return
 
-        # 用实际朝向变化反推 scale；转少放大，转多缩小
+        # scale；，
         observed_angle_change = self._observed_angle_change(
             source_angle,
             effective_angle_diff,

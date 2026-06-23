@@ -35,19 +35,19 @@ class SwitchSettingCard(SettingCardBase, AdapterInitMixin):
         )
         AdapterInitMixin.__init__(self)
 
-        # 创建按钮并设置相关属性
+        # See code.
         self.btn = SwitchButton(parent=self, indicatorPos=IndicatorPosition.RIGHT)
         self.btn._offText = gt(off_text_cn)
         self.btn._onText = gt(on_text_cn)
         self.btn.label.setText(self.btn._offText)
         self.btn.checkedChanged.connect(self._on_value_changed)
 
-        # 将按钮添加到布局
+        # See code.
         self.hBoxLayout.addWidget(self.btn, 0, Qt.AlignmentFlag.AlignRight)
         self.hBoxLayout.addSpacing(16)
 
     def _on_value_changed(self, value: bool):
-        # 更新配置适配器中的值并发出信号
+        # See code.
         if self.adapter is not None:
             self.adapter.set_value(value)
         self.value_changed.emit(value)

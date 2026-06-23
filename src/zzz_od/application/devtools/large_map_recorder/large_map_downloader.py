@@ -33,14 +33,14 @@ def get_map_image(image_url: str, resize: int = 120) -> MatLike:
         rgb = numpy_image
 
     road_mask = cv2.inRange(rgb, np.array([0, 0, 0]), np.array([30, 30, 30]))
-    # 拓展边缘 四周至少要有一个小地图的距离
-    # 计算 road_mask 中白色区域的边界框 (bounding box)
+    # See code.
+    # road_mask  (bounding box)
     coords = np.argwhere(road_mask > 0)
 
     min_y, min_x = coords.min(axis=0)
     max_y, max_x = coords.max(axis=0)
 
-    # 计算需要向四周拓展的像素值，确保边缘有至少200像素的距离
+    # ，200
     h, w = road_mask.shape
     margin = 200
     pad_top = max(0, margin - min_y)
@@ -48,7 +48,7 @@ def get_map_image(image_url: str, resize: int = 120) -> MatLike:
     pad_left = max(0, margin - min_x)
     pad_right = max(0, margin - (w - 1 - max_x))
 
-    # 使用 cv2.copyMakeBorder 拓展原始图像
+    # cv2.copyMakeBorder
     border_value = [210, 210, 210]
     return cv2.copyMakeBorder(rgb, pad_top, pad_bottom, pad_left, pad_right,
                               cv2.BORDER_CONSTANT, value=border_value)

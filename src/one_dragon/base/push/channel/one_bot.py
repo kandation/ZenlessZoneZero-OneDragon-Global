@@ -11,6 +11,7 @@ from one_dragon.base.push.push_channel_config import (
     PushChannelConfigField,
 )
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class OneBot(PushChannel):
@@ -19,7 +20,7 @@ class OneBot(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="URL",
-                title="请求地址",
+                title=gt(Lng.UI_K_251B56D4DF),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入请求地址",
@@ -27,14 +28,14 @@ class OneBot(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="USER",
-                title="QQ 号",
+                title=gt(Lng.UI_K_8E50F41DCB),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入目标 QQ 号"
             ),
             PushChannelConfigField(
                 var_suffix="GROUP",
-                title="群号",
+                title=gt(Lng.UI_K_68404FD864),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入目标群号"
@@ -107,7 +108,7 @@ class OneBot(PushChannel):
             success_count = 0
             error_messages = []
 
-            # 发送私聊消息
+            # See code.
             if user_id and len(user_id) > 0:
                 data_private["message_type"] = "private"
                 data_private["user_id"] = user_id
@@ -128,7 +129,7 @@ class OneBot(PushChannel):
                     error_messages.append(error_msg)
                     log.error(error_msg)
 
-            # 发送群聊消息
+            # See code.
             if group_id and len(group_id) > 0:
                 data_group["message_type"] = "group"
                 data_group["group_id"] = group_id
@@ -182,10 +183,10 @@ class OneBot(PushChannel):
 
         return True, "配置验证通过"
 
-    # QQ 合并转发 payload 上限约 18KB（节点数 × 开销 + 总文本字符数）
-    _FORWARD_PAYLOAD_LIMIT: int = 16000  # 留 2KB 余量
+    # QQ  payload  18KB（ ×  + ）
+    _FORWARD_PAYLOAD_LIMIT: int = 16000  # 2KB
     _TEXT_NODE_OVERHEAD: int = 17
-    _IMAGE_NODE_OVERHEAD: int = 55  # 图片节点额外协议开销
+    _IMAGE_NODE_OVERHEAD: int = 55  # See code.
 
     def _split_into_batches(
         self, nodes: list[dict], texts: list[str], has_images: list[bool]
@@ -258,7 +259,7 @@ class OneBot(PushChannel):
             if token and len(token) > 0:
                 headers['Authorization'] = f'Bearer {token}'
 
-            # 构建合并转发节点并记录每条文本和图片标记（用于拆批计算）
+            # （）
             nodes: list[dict] = []
             texts: list[str] = []
             has_images: list[bool] = []

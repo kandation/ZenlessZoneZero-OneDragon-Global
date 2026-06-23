@@ -72,7 +72,7 @@ class PushMe(PushChannel):
             if not ok:
                 return False, msg
 
-            # 构建请求数据
+            # See code.
             data = {
                 "push_key": push_key,
                 "title": title,
@@ -81,13 +81,13 @@ class PushMe(PushChannel):
                 "type": config.get('type', ''),
             }
 
-            # 使用自定义URL或默认官方地址
+            # URL
             url = custom_url if custom_url else "https://push.i-i.me/"
 
-            # 发送请求
+            # See code.
             response = requests.post(url, data=data, timeout=15)
 
-            # 检查响应结果
+            # See code.
             if response.status_code == 200 and response.text == "success":
                 return True, "推送成功"
             else:

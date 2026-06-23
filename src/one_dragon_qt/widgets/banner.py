@@ -35,7 +35,7 @@ class GradientOverlay(QWidget):
         clip_path.addRect(self.rect())
         painter.setClipPath(clip_path)
 
-        # 顶部阴影高度压低，避免首页顶部发暗区域过厚
+        # ，
         top_h = max(22, min(44, int(self.height() * 0.07)))
         right_w = max(76, min(120, int(self.width() * 0.1)))
 
@@ -61,7 +61,7 @@ class Banner(QWidget):
         self.scaled_image = None
         self.theme_color: tuple[int, int, int] = DEFAULT_THEME_COLOR
 
-        # 视频播放器组件
+        # See code.
         self.media_player = None
         self.graphics_view = None
         self.scene = None
@@ -69,7 +69,7 @@ class Banner(QWidget):
         self._was_playing = False
         self._video_fallback_image = None
 
-        # 创建顶部渐变遮罩 widget
+        # widget
         self._overlay = GradientOverlay(self)
         self._overlay.setGeometry(self.rect())
         self._overlay.show()
@@ -86,7 +86,7 @@ class Banner(QWidget):
             self._update_scaled_image()
             return
 
-        # 检查是否为视频文件（通过扩展名或文件头判断）
+        # （）
         self.is_video = self._is_video_file(media_path)
 
         if self.is_video:
@@ -117,12 +117,12 @@ class Banner(QWidget):
 
     def _is_video_file(self, file_path: str) -> bool:
         """判断文件是否为视频格式"""
-        # 先检查扩展名
+        # See code.
         ext = os.path.splitext(file_path)[1].lower()
         if ext in ['.webm', '.mp4', '.avi', '.mov', '.mkv']:
             return True
 
-        # 无扩展名时，通过文件头（magic bytes）判断
+        # ，（magic bytes）
         try:
             with open(file_path, 'rb') as f:
                 header = f.read(12)
@@ -136,7 +136,7 @@ class Banner(QWidget):
         if header[:4] == b'\x1a\x45\xdf\xa3':
             return True
 
-        # MP4/MOV: 开头4字节后是 ftyp
+        # MP4/MOV: 4 ftyp
         if len(header) >= 8 and header[4:8] == b'ftyp':
             return True
 
@@ -152,20 +152,20 @@ class Banner(QWidget):
             self._cleanup_video()
             self.banner_image = self._extract_first_video_frame(video_path)
             self.theme_color = self._extract_theme_color(self.banner_image)
-            # 预渲染首帧作为视频加载期间的后备底图
+            # See code.
             self._update_video_fallback_image()
 
-            # 创建媒体播放器（Qt 会自动尝试使用硬件加速）
+            # （Qt ）
             self.media_player = QMediaPlayer(self)
 
-            # 创建图形视图和视频项
+            # See code.
             self.graphics_view = QGraphicsView(self)
             self.graphics_view.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
             self.graphics_view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
             self.graphics_view.setFrameShape(QGraphicsView.Shape.NoFrame)
             self.graphics_view.setStyleSheet("background: transparent;")
 
-            # 渲染质量优化设置
+            # See code.
             self.graphics_view.setRenderHints(
                 QPainter.RenderHint.Antialiasing |
                 QPainter.RenderHint.SmoothPixmapTransform |
@@ -175,10 +175,10 @@ class Banner(QWidget):
             self.graphics_view.setOptimizationFlag(QGraphicsView.OptimizationFlag.DontSavePainterState, True)
             self.graphics_view.setCacheMode(QGraphicsView.CacheModeFlag.CacheBackground)
 
-            # 设置初始几何位置
+            # See code.
             self.graphics_view.setGeometry(self.rect())
 
-            # 将视图降到底层作为背景
+            # See code.
             self.graphics_view.lower()
 
             self.scene = QGraphicsScene(self)
@@ -187,13 +187,13 @@ class Banner(QWidget):
             self.video_item = QGraphicsVideoItem()
             self.scene.addItem(self.video_item)
 
-            # 设置视频输出
+            # See code.
             self.media_player.setVideoOutput(self.video_item)
 
-            # 设置视频源
+            # See code.
             self.media_player.setSource(QUrl.fromLocalFile(video_path))
 
-            # 设置循环播放
+            # See code.
             infinite_loops = getattr(QMediaPlayer, "Infinite", None)
             if infinite_loops is None and hasattr(QMediaPlayer, "Loops"):
                 infinite_loops = getattr(QMediaPlayer.Loops, "Infinite", -1)
@@ -201,17 +201,17 @@ class Banner(QWidget):
                 infinite_loops = -1
             self.media_player.setLoops(int(infinite_loops))
 
-            # 监听视频尺寸变化，用于自动调整和提取第一帧
+            # ，
             self.video_item.nativeSizeChanged.connect(self._on_video_size_changed)
 
-            # 显示视图
+            # See code.
             self.graphics_view.show()
 
-            # 开始播放
+            # See code.
             self.media_player.play()
 
         except Exception:
-            # 回退到图片模式
+            # See code.
             self.is_video = False
             self._cleanup_video()
             self.banner_image = self._create_fallback_image()
@@ -219,7 +219,7 @@ class Banner(QWidget):
 
     def _on_video_size_changed(self, size) -> None:
         """视频尺寸改变（加载完成），调整视图并提取第一帧"""
-        # 调整视频视图大小以适配新尺寸
+        # See code.
         self._resize_video_view()
 
     def _cleanup_video(self) -> None:
@@ -272,17 +272,17 @@ class Banner(QWidget):
         if not self.graphics_view or not self.video_item:
             return
 
-        # 设置视图大小和位置（始终填充整个 widget）
+        # （ widget）
         self.graphics_view.setGeometry(self.rect())
 
-        # 获取视频原始尺寸
+        # See code.
         video_size = self.video_item.nativeSize()
         if video_size.isEmpty():
-            # 视频尺寸未加载时，先设置一个默认大小
+            # ，
             return
 
-        # 计算缩放比例以填充整个区域（保持宽高比）
-        # 防止除零错误（控件初次布局或隐藏时）
+        # （）
+        # （）
         if self.width() == 0 or self.height() == 0:
             return
 
@@ -290,21 +290,21 @@ class Banner(QWidget):
         video_ratio = video_size.width() / video_size.height()
 
         if widget_ratio > video_ratio:
-            # 视频较窄，以宽度为准
+            # ，
             scale = self.width() / video_size.width()
         else:
-            # 视频较宽，以高度为准
+            # ，
             scale = self.height() / video_size.height()
 
-        # 设置视频项大小
+        # See code.
         self.video_item.setSize(video_size * scale)
 
-        # 更新场景矩形以适配视频项
+        # See code.
         scene = self.graphics_view.scene()
         if scene:
             scene.setSceneRect(self.video_item.boundingRect())
 
-        # 确保视图居中显示
+        # See code.
         self.graphics_view.centerOn(self.video_item)
 
     def _load_image(self, image_path: str) -> QImage:
@@ -366,19 +366,19 @@ class Banner(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
 
-        # 直角裁切路径
+        # See code.
         path = QPainterPath()
         path.addRect(self.rect())
         painter.setClipPath(path)
 
-        # 计算绘制位置，使图片居中
+        # ，
         pixel_ratio = img.devicePixelRatio()
         logical_width = img.width() // pixel_ratio
         logical_height = img.height() // pixel_ratio
         x = int((self.width() - logical_width) // 2)
         y = int((self.height() - logical_height) // 2)
 
-        # 绘制缩放后的图片
+        # See code.
         painter.drawPixmap(x, y, img)
 
     def resizeEvent(self, event):
@@ -386,7 +386,7 @@ class Banner(QWidget):
         if self.is_video:
             self._resize_video_view()
             self._update_video_fallback_image()
-            # 确保视频视图始终在底层
+            # See code.
             if self.graphics_view:
                 self.graphics_view.lower()
         else:

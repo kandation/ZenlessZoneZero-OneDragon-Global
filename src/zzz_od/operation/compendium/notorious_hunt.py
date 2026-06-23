@@ -34,6 +34,7 @@ from zzz_od.operation.compendium.notorious_hunt_move import NotoriousHuntMove
 from zzz_od.operation.restore_charge import RestoreCharge
 from zzz_od.operation.zzz_operation import ZOperation
 from zzz_od.screen_area.screen_normal_world import ScreenNormalWorldEnum
+from one_dragon.i18n import Lng
 
 
 class NotoriousHunt(ZOperation):
@@ -54,7 +55,7 @@ class NotoriousHunt(ZOperation):
         ZOperation.__init__(
             self, ctx,
             op_name='{} {}'.format(
-                gt('恶名狩猎', 'game'),
+                gt(Lng.OP_K_2EA890D436, 'game'),
                 gt(plan.mission_type_name, 'game')
             )
         )
@@ -76,7 +77,7 @@ class NotoriousHunt(ZOperation):
         )
 
         self.plan: ChargePlanItem = plan
-        self.use_charge_power: bool = use_charge_power  # 是否使用电量 深度追猎
+        self.use_charge_power: bool = use_charge_power  # See code.
         self.can_run_times: int = -1
 
     def _match_mission_type(self, target_name: str, ocr_result: str) -> bool:
@@ -94,27 +95,27 @@ class NotoriousHunt(ZOperation):
                     break
         return any(str_utils.find_by_lcs(gt(n, 'game'), ocr_result, percent=0.5) for n in names)
 
-    @operation_node(name='等待入口加载', node_max_retry_times=60)
+    @operation_node(Lng.OP_K_B2C8FAD7A3, node_max_retry_times=60)
     def wait_entry_load(self) -> OperationRoundResult:
         r1 = self.round_by_find_area(self.last_screenshot, '恶名狩猎', '当期剩余奖励次数')
         if r1.is_success:
-            return self.round_success(r1.status, wait=1)  # 画面加载有延时 稍微等待
+            return self.round_success(r1.status, wait=1)  # See code.
 
         r2 = self.round_by_find_area(self.last_screenshot, '恶名狩猎', '按钮-街区')
         if r2.is_success:
-            return self.round_success(r2.status, wait=1)  # 画面加载有延时 稍微等待
+            return self.round_success(r2.status, wait=1)  # See code.
 
         return self.round_retry(r1.status, wait=1)
 
-    @node_from(from_name='等待入口加载', status='按钮-街区')
-    @operation_node(name='判断副本名称')
+    @node_from(from_name=Lng.OP_K_B2C8FAD7A3, status=Lng.STATUS_K_894971F840)
+    @operation_node(Lng.OP_K_0054F6A48A)
     def check_mission(self) -> OperationRoundResult:
         if self.plan.is_agent_plan:
-        # 通过代理人进入则跳过重新选择副本
+        # See code.
             return self.round_success()
         area = self.ctx.screen_loader.get_area('恶名狩猎', '标题-副本名称')
         ocr_result_map = self.ctx.ocr.crop_and_run_ocr(self.last_screenshot, area.rect)
-        is_target_mission: bool = False  # 当前是否目标副本
+        is_target_mission: bool = False  # See code.
 
         for ocr_result in ocr_result_map:
             if self._match_mission_type(self.plan.mission_type_name, ocr_result):
@@ -126,9 +127,9 @@ class NotoriousHunt(ZOperation):
         else:
             return self.round_by_click_area('菜单', '返回', success_wait=1)
 
-    @node_from(from_name='等待入口加载', status='当期剩余奖励次数')  # 最开始在外面的副本列表
-    @node_from(from_name='判断副本名称', status='返回')  # 当前副本不符合 返回列表重新选择
-    @operation_node(name='选择副本')
+    @node_from(from_name=Lng.OP_K_B2C8FAD7A3, status=Lng.STATUS_K_53F49D9A4D)  # See code.
+    @node_from(from_name=Lng.OP_K_0054F6A48A, status=Lng.UI_K_5F411223CA)  # See code.
+    @operation_node(Lng.OP_K_98C426B4C2)
     def choose_mission(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('恶名狩猎', '副本名称列表')
 
@@ -140,14 +141,14 @@ class NotoriousHunt(ZOperation):
                 if self.ctx.controller.click(to_click):
                     return self.round_success(wait=2)
 
-        # 未匹配时 判断该往哪边滑动
+        # See code.
         hunt_category = self.ctx.compendium_service.get_category_data('训练', '恶名狩猎')
-        with_left: bool = False  # 当前识别有在目标左边的副本
+        with_left: bool = False  # See code.
         for mission_type in reversed(hunt_category.mission_type_list):
             if self._match_mission_type(self.plan.mission_type_name, mission_type.mission_type_name):
                 break
 
-            find: bool = False  # 当前画面有没有识别到 mission_type
+            find: bool = False  # mission_type
             for ocr_result, _ in ocr_result_map.items():
                 if str_utils.find_by_lcs(gt(mission_type.mission_type_name, 'game'), ocr_result, percent=0.5):
                     find = True
@@ -165,9 +166,9 @@ class NotoriousHunt(ZOperation):
 
         return self.round_retry(f'未能识别{self.plan.mission_type_name}', wait_round_time=2)
 
-    @node_from(from_name='判断副本名称')  # 当前副本符合 继续选择
-    @node_from(from_name='选择副本')
-    @operation_node(name='抉择恶名狩猎', node_max_retry_times=10)
+    @node_from(from_name=Lng.OP_K_0054F6A48A)  # See code.
+    @node_from(from_name=Lng.OP_K_98C426B4C2)
+    @operation_node(Lng.OP_K_89D65214BC, node_max_retry_times=10)
     def decide_notorious_hunt(self) -> OperationRoundResult:
         """
         恶名狩猎周期挑战
@@ -189,7 +190,7 @@ class NotoriousHunt(ZOperation):
 
             ocr_result = self.ctx.ocr.run_ocr_single_line(part)
             left_times = str_utils.get_positive_digits(ocr_result, None)
-            if left_times is None:  # 识别不到时 使用记录中的数量
+            if left_times is None:  # See code.
                 if self.node_retry_times < self.node_max_retry_times:
                     return self.round_retry('未识别到剩余次数', wait=0.5)
                 self.can_run_times = self.run_record.left_times
@@ -199,15 +200,15 @@ class NotoriousHunt(ZOperation):
 
             log.info('恶名狩猎剩余奖励次数 %s', self.can_run_times)
 
-            # 运行次数上限是计划剩余次数
+            # See code.
             need_run_times = self.plan.plan_times - self.plan.run_times
             if self.can_run_times > need_run_times:
                 self.can_run_times = need_run_times
 
             return self.round_success(NotoriousHunt.STATUS_WITH_LEFT_TIMES)
 
-    @node_from(from_name='抉择恶名狩猎', status='深度追猎')
-    @operation_node(name='抉择深度追猎')
+    @node_from(from_name=Lng.OP_K_89D65214BC, status=Lng.STATUS_K_DBB5ED0FC3)
+    @operation_node(Lng.OP_K_85C02FFA2C)
     def decide_by_use_power(self) -> OperationRoundResult:
         """
         恶名狩猎深度追猎
@@ -216,7 +217,7 @@ class NotoriousHunt(ZOperation):
         区域对应文本"剩余奖励次数"会变成"电量消耗"，深度追猎需要消耗体力
         """
 
-        # 尝试点亮"深度追猎-ON"之后的对话框
+        # "-ON"
         result = self.round_by_find_and_click_area(self.last_screenshot, '恶名狩猎', '按钮-深度追猎-确认')
         if result.is_success:
             return self.round_wait(result.status, wait=1)
@@ -233,9 +234,9 @@ class NotoriousHunt(ZOperation):
 
         return self.round_success(NotoriousHunt.STATUS_BLOCKED_BY_LEFT_TIMES)
 
-    @node_from(from_name='抉择恶名狩猎', status=STATUS_WITH_LEFT_TIMES)
-    @node_from(from_name='抉择深度追猎', status=STATUS_NO_LEFT_TIMES)
-    @operation_node(name='选择难度')
+    @node_from(from_name=Lng.OP_K_89D65214BC, status=STATUS_WITH_LEFT_TIMES)
+    @node_from(from_name=Lng.OP_K_85C02FFA2C, status=STATUS_NO_LEFT_TIMES)
+    @operation_node(Lng.OP_K_E08B312EDB)
     def choose_level(self) -> OperationRoundResult:
         if self.plan.level == NotoriousHuntLevelEnum.DEFAULT.value.value:
             return self.round_success()
@@ -248,7 +249,7 @@ class NotoriousHunt(ZOperation):
         result = self.round_by_ocr_and_click(screen, self.plan.level, area=area,
                                            success_wait=1)
 
-        # 如果选择的是最高难度 那第一下有可能选中不到 多选一下兜底
+        # See code.
         screen = self.screenshot()
         self.round_by_ocr_and_click(screen, self.plan.level, area=area,
                                     success_wait=1)
@@ -258,16 +259,16 @@ class NotoriousHunt(ZOperation):
         else:
             return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='选择难度')
-    @node_from(from_name='恢复电量', status=RestoreCharge.STATUS_RESTORE_SUCCESS)
-    @operation_node(name='下一步', node_max_retry_times=10)  # 部分机器加载较慢 延长出战的识别时间
+    @node_from(from_name=Lng.OP_K_E08B312EDB)
+    @node_from(from_name=Lng.OP_K_AE21163420, status=RestoreCharge.STATUS_RESTORE_SUCCESS)
+    @operation_node(Lng.UI_K_38CE27D846, node_max_retry_times=10)  # See code.
     def click_next(self) -> OperationRoundResult:
-        # 防止前面电量识别错误
+        # See code.
         result = self.round_by_find_area(self.last_screenshot, '恢复电量', '标题-恢复电量')
         if result.is_success:
             return self.round_success(status=NotoriousHunt.STATUS_CHARGE_NOT_ENOUGH)
 
-        # 点击直到出战按钮出现
+        # See code.
         result = self.round_by_find_area(self.last_screenshot, '实战模拟室', '出战')
         if result.is_success:
             return self.round_success(result.status)
@@ -275,21 +276,21 @@ class NotoriousHunt(ZOperation):
         result = self.round_by_find_and_click_area(self.last_screenshot, '实战模拟室', '下一步')
         if result.is_success:
             time.sleep(0.5)
-            self.ctx.controller.mouse_move(ScreenNormalWorldEnum.UID.value.center)  # 点击后 移开鼠标 防止识别不到出战
+            self.ctx.controller.mouse_move(ScreenNormalWorldEnum.UID.value.center)  # See code.
             return self.round_wait(result.status, wait=0.5)
 
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='下一步', status=STATUS_CHARGE_NOT_ENOUGH)
-    @operation_node(name='恢复电量')
+    @node_from(from_name=Lng.UI_K_38CE27D846, status=STATUS_CHARGE_NOT_ENOUGH)
+    @operation_node(Lng.OP_K_AE21163420)
     def restore_charge(self) -> OperationRoundResult:
         if not self.charge_plan_config.is_restore_charge_enabled:
             return self.round_success(NotoriousHunt.STATUS_CHARGE_NOT_ENOUGH)
         op = RestoreCharge(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='下一步', status='出战')
-    @operation_node(name='选择预备编队')
+    @node_from(from_name=Lng.UI_K_38CE27D846, status=Lng.OP_K_8CBF72FF61)
+    @operation_node(Lng.OP_SELECT_PREDEFINED_TEAM)
     def choose_predefined_team(self) -> OperationRoundResult:
         if self.plan.predefined_team_idx == -1:
             return self.round_success('无需选择预备编队')
@@ -297,17 +298,17 @@ class NotoriousHunt(ZOperation):
             op = ChoosePredefinedTeam(self.ctx, [self.plan.predefined_team_idx])
             return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='选择预备编队')
-    @operation_node(name='出战')
+    @node_from(from_name=Lng.OP_SELECT_PREDEFINED_TEAM)
+    @operation_node(Lng.OP_K_8CBF72FF61)
     def click_start(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(
             self.last_screenshot, '实战模拟室', '出战',
             success_wait=1, retry_wait_round=1
         )
 
-    @node_from(from_name='出战')
-    @node_from(from_name='重新开始-确认')
-    @operation_node(name='加载自动战斗指令')
+    @node_from(from_name=Lng.OP_K_8CBF72FF61)
+    @node_from(from_name=Lng.OP_K_C4C9C30D71)
+    @operation_node(Lng.OP_K_F7FF5E031D)
     def init_auto_battle(self) -> OperationRoundResult:
         if self.plan.predefined_team_idx == -1:
             auto_battle = self.plan.auto_battle_config
@@ -321,8 +322,8 @@ class NotoriousHunt(ZOperation):
         )
         return self.round_success()
 
-    @node_from(from_name='加载自动战斗指令')
-    @operation_node(name='等待战斗画面加载', node_max_retry_times=60, is_start_node=False)
+    @node_from(from_name=Lng.OP_K_F7FF5E031D)
+    @operation_node(Lng.OP_K_5833503D4F, node_max_retry_times=60, is_start_node=False)
     def wait_battle_screen(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-普通攻击')
         if result.is_success:
@@ -334,21 +335,21 @@ class NotoriousHunt(ZOperation):
 
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='等待战斗画面加载')
-    @operation_node(name='战斗前移动')
+    @node_from(from_name=Lng.OP_K_5833503D4F)
+    @operation_node(Lng.OP_K_8407102286)
     def run_battle(self) -> OperationRoundResult:
         op = NotoriousHuntMove(self.ctx, self.plan.notorious_hunt_buff_num)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='战斗前移动')
-    @node_from(from_name='战斗失败', status='战斗结果-倒带')
-    @operation_node(name='开始自动战斗')
+    @node_from(from_name=Lng.OP_K_8407102286)
+    @node_from(from_name=Lng.STATUS_K_2EE62EECCC, status=Lng.STATUS_K_B8269061B0)
+    @operation_node(Lng.OP_K_B904AB875C)
     def start_auto_op(self) -> OperationRoundResult:
         self.ctx.auto_battle_context.start_auto_battle()
         return self.round_success()
 
-    @node_from(from_name='开始自动战斗')
-    @operation_node(name='自动战斗', mute=True, timeout_seconds=600)
+    @node_from(from_name=Lng.OP_K_B904AB875C)
+    @operation_node(Lng.UI_AUTO_BATTLE, mute=True, timeout_seconds=600)
     def auto_battle(self) -> OperationRoundResult:
         if self.ctx.auto_battle_context.last_check_end_result is not None:
             self.ctx.auto_battle_context.stop_auto_battle()
@@ -361,8 +362,8 @@ class NotoriousHunt(ZOperation):
 
         return self.round_wait(wait=self.ctx.battle_assistant_config.screenshot_interval)
 
-    @node_from(from_name='自动战斗', status='普通战斗-撤退')
-    @operation_node(name='战斗失败')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, status=Lng.STATUS_K_11F77CC205)
+    @operation_node(Lng.STATUS_K_2EE62EECCC)
     def battle_fail(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '战斗画面', '战斗结果-倒带')
 
@@ -376,26 +377,26 @@ class NotoriousHunt(ZOperation):
 
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='战斗失败', status='战斗结果-撤退')
-    @operation_node(name='战斗失败退出')
+    @node_from(from_name=Lng.STATUS_K_2EE62EECCC, status=Lng.STATUS_K_8615CE5221)
+    @operation_node(Lng.OP_K_682CB71CFE)
     def battle_fail_exit(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '战斗画面', '战斗结果-退出')
 
-        if result.is_success:  # 战斗失败 返回失败到外层 中断后续挑战
+        if result.is_success:  # See code.
             return self.round_fail(result.status, wait=10)
         else:
             return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='战斗前移动', success=False)
-    @node_from(from_name='自动战斗', success=False, status=Operation.STATUS_TIMEOUT)
-    @operation_node(name='退出战斗')
+    @node_from(from_name=Lng.OP_K_8407102286, success=False)
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, success=False, status=Operation.STATUS_TIMEOUT)
+    @operation_node(Lng.OP_K_795268FEF7)
     def exit_battle(self) -> OperationRoundResult:
         self.ctx.auto_battle_context.stop_auto_battle()
         op = ExitInBattle(self.ctx, '战斗-挑战结果-失败', '按钮-退出')
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='退出战斗')
-    @operation_node(name='点击挑战结果退出')
+    @node_from(from_name=Lng.OP_K_795268FEF7)
+    @operation_node(Lng.OP_K_8E72DAD929)
     def click_result_exit(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(screen_name='战斗-挑战结果-失败', area_name='按钮-退出',
                                                    until_not_find_all=[('战斗-挑战结果-失败', '按钮-退出')],
@@ -405,9 +406,9 @@ class NotoriousHunt(ZOperation):
         else:
             return self.round_retry(status=result.status, wait=1)
 
-    @node_from(from_name='自动战斗')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE)
     @node_notify(when=NotifyTiming.CURRENT_SUCCESS, detail=True)
-    @operation_node(name='战斗结束')
+    @operation_node(Lng.OP_K_9B6370E626)
     def after_battle(self) -> OperationRoundResult:
         self.can_run_times -= 1
         if self.use_charge_power:
@@ -417,8 +418,8 @@ class NotoriousHunt(ZOperation):
             self.config.add_plan_run_times(self.plan)
         return self.round_success()
 
-    @node_from(from_name='战斗结束')
-    @operation_node(name='判断下一次')
+    @node_from(from_name=Lng.OP_K_9B6370E626)
+    @operation_node(Lng.OP_K_457B2AECEC)
     def check_next(self) -> OperationRoundResult:
         if self.use_charge_power:
             try_next = self.plan.plan_times > self.plan.run_times
@@ -427,27 +428,27 @@ class NotoriousHunt(ZOperation):
         op = ChooseNextOrFinishAfterBattle(self.ctx, try_next, is_agent_plan=self.plan.is_agent_plan)
         result = op.execute()
         if result.status == '战斗结果-完成' and self.can_run_times > 0:
-            # 可能是其他设备挑战了 没有剩余次数了
+            # See code.
             self.run_record.left_times = 0
         return self.round_by_op_result(result)
 
-    @node_from(from_name='判断下一次', status='战斗结果-再来一次')
-    @operation_node(name='重新开始-确认')
+    @node_from(from_name=Lng.OP_K_457B2AECEC, status=Lng.STATUS_K_38FB26B404)
+    @operation_node(Lng.OP_K_C4C9C30D71)
     def restart_confirm(self) -> OperationRoundResult:
-        if self.use_charge_power:  # 使用体力的时候不需要重新确认
+        if self.use_charge_power:  # See code.
             return self.round_success()
         return self.round_by_find_and_click_area(self.last_screenshot, '恶名狩猎', '重新开始-确认',
                                                  success_wait=1, retry_wait_round=1)
 
-    @node_from(from_name='判断下一次', status='战斗结果-完成')
-    @operation_node(name='等待返回入口', node_max_retry_times=60)
+    @node_from(from_name=Lng.OP_K_457B2AECEC, status=Lng.STATUS_K_5D354BA5B2)
+    @operation_node(Lng.OP_K_42A7FF4606, node_max_retry_times=60)
     def wait_back_to_entry(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '恶名狩猎', '剩余奖励次数')
-        if result.is_success:  # 普通模式
+        if result.is_success:  # See code.
             return self.round_success(wait=1)
 
         result = self.round_by_find_area(self.last_screenshot, '恶名狩猎', '按钮-街区')
-        if result.is_success:  # 深度追猎
+        if result.is_success:  # See code.
             return self.round_success(wait=1)
 
         return self.round_retry(result.status, wait=1)

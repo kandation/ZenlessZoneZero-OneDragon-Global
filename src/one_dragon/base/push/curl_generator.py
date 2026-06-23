@@ -6,11 +6,11 @@ from typing import Optional, Any
 class CurlGenerator:
     """cURL 命令生成器"""
 
-    # 常量定义
+    # See code.
     DEFAULT_METHOD = "POST"
     DEFAULT_CONTENT_TYPE = "application/json"
 
-    # 模板变量正则
+    # See code.
     TEMPLATE_PATTERN = re.compile(r'\$(\w+)')
 
     def generate_curl_command(self, config: dict[str, str], style: str = 'pwsh') -> Optional[str]:
@@ -24,20 +24,20 @@ class CurlGenerator:
         Returns:
             生成的 cURL 命令字符串，如果配置无效则返回 None
         """
-        # 验证必需的配置
+        # See code.
         if not config or not config.get('url'):
             return None
 
-        # 生成模板变量替换映射
+        # See code.
         replacements = self._create_template_replacements()
 
-        # 构建 cURL 命令各部分
+        # cURL
         curl_parts = self._build_curl_parts(config, replacements, style)
 
-        # 根据风格选择合适的连接符
+        # See code.
         line_continuation = self._get_line_continuation_by_style(style)
 
-        # 返回完整的 cURL 命令
+        # cURL
         return line_continuation.join(curl_parts)
 
     def generate_pwsh_curl(self, config: dict[str, str]) -> Optional[str]:
@@ -91,18 +91,18 @@ class CurlGenerator:
         method = config.get("method", self.DEFAULT_METHOD)
         curl_parts = [f'curl -X {method}']
 
-        # 添加 Content-Type
+        # Content-Type
         content_type = config.get('content_type')
         if content_type:
             curl_parts.append(f'-H "Content-Type: {content_type}"')
 
-        # 添加自定义 headers
+        # headers
         self._add_custom_headers(curl_parts, config.get('headers', ''), replacements, style)
 
-        # 添加请求体
+        # See code.
         self._add_request_body(curl_parts, config.get('body', ''), replacements, style)
 
-        # 添加 URL
+        # URL
         url = self._replace_template_variables(config.get('url', ''), replacements)
         curl_parts.append(f'"{url}"')
 
@@ -129,8 +129,8 @@ class CurlGenerator:
                 self._add_headers_from_list(curl_parts, headers_data, replacements, style)
 
         except (json.JSONDecodeError, TypeError) as e:
-            # 解析失败时忽略 headers，但可以记录警告
-            # TODO: 可以考虑添加日志记录
+            # headers，
+            # TODO:
             pass
 
     def _add_headers_from_dict(self, curl_parts: list[str], headers: dict[str, Any], replacements: dict[str, str], style: str) -> None:
@@ -145,7 +145,7 @@ class CurlGenerator:
         for key, value in headers.items():
             if key and value is not None:
                 header_value = self._replace_template_variables(str(value), replacements)
-                # 转义特殊字符
+                # See code.
                 escaped_key = self._escape_header_value(str(key), style)
                 escaped_value = self._escape_header_value(header_value, style)
                 curl_parts.append(f'-H "{escaped_key}: {escaped_value}"')
@@ -181,25 +181,25 @@ class CurlGenerator:
         if not body.strip():
             return
 
-        # 替换模板变量
+        # See code.
         processed_body = self._replace_template_variables(body, replacements)
 
-        # 尝试将 JSON 转换为紧凑格式，去除格式化换行符
+        # JSON ，
         try:
-            # 如果是有效的 JSON，转换为紧凑格式
+            # JSON，
             json_obj = json.loads(processed_body)
             processed_body = json.dumps(json_obj, separators=(',', ':'), ensure_ascii=False)
         except (json.JSONDecodeError, TypeError):
-            # 如果不是有效的 JSON，保持原样
+            # JSON，
             pass
 
-        # 根据不同 shell 选择引用方式
+        # shell
         if style == 'pwsh':
-            # PowerShell: 使用单引号避免转义问题，只需要处理单引号本身
+            # PowerShell: ，
             escaped_body = processed_body.replace("'", "''")
             curl_parts.append(f"-d '{escaped_body}'")
         else:
-            # Unix/Linux: 使用双引号并转义特殊字符
+            # Unix/Linux:
             escaped_body = self._escape_json_string(processed_body, style)
             curl_parts.append(f'-d "{escaped_body}"')
 
@@ -233,9 +233,9 @@ class CurlGenerator:
             续行符字符串
         """
         if style == 'pwsh':
-            return ' `\r\n  '  # PowerShell 使用反引号
+            return ' `\r\n  '  # PowerShell
         else:  # unix
-            return ' \\\n  '  # Unix/Linux 使用反斜杠
+            return ' \\\n  '  # Unix/Linux
 
     def _escape_header_value(self, value: str, style: str) -> str:
         """
@@ -248,10 +248,10 @@ class CurlGenerator:
         Returns:
             转义后的值
         """
-        # 基本转义：双引号和换行符
+        # ：
         escaped = value.replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r')
 
-        # PowerShell 额外转义反引号
+        # PowerShell
         if style == 'pwsh':
             escaped = escaped.replace('`', '``')
 
@@ -268,5 +268,5 @@ class CurlGenerator:
         Returns:
             转义后的字符串
         """
-        # Unix/Linux: 转义双引号、反斜杠和换行符
+        # Unix/Linux: 、
         return json_str.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r')

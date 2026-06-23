@@ -15,6 +15,7 @@ from one_dragon.utils.log_utils import log
 from zzz_od.application.hollow_zero.lost_void.operation.interact.lost_void_artifact_pos import LostVoidArtifactPos
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class LostVoidChooseCommon(ZOperation):
@@ -26,15 +27,15 @@ class LostVoidChooseCommon(ZOperation):
         """
         ZOperation.__init__(self, ctx, op_name='迷失之地-通用选择')
 
-        self.to_choose_artifact: bool = False  # 需要选择普通藏品
-        self.to_choose_gear: bool = False  # 需要选择武备
-        self.to_choose_gear_branch: bool = False  # 需要选择武备分支
-        self.to_choose_num: int = 1  # 需选数量（本轮总目标）
-        self.chosen_idx_list: list[int] = []  # 已经选择过的下标
-        self.fallback_click_count: int = 0  # 按钮计数缺失时，使用本轮点击次数作为兜底
-        self.last_choose_target_num: int = 0  # 记录上一轮目标数量，用于重置点击计数
+        self.to_choose_artifact: bool = False  # See code.
+        self.to_choose_gear: bool = False  # See code.
+        self.to_choose_gear_branch: bool = False  # See code.
+        self.to_choose_num: int = 1  # （）
+        self.chosen_idx_list: list[int] = []  # See code.
+        self.fallback_click_count: int = 0  # ，
+        self.last_choose_target_num: int = 0  # ，
 
-    @operation_node(name='选择', is_start_node=True)
+    @operation_node(Lng.UI_SELECT, is_start_node=True)
     def choose_artifact(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('迷失之地-通用选择', '文本-详情')
         self.ctx.controller.mouse_move(area.center + Point(0, 100))
@@ -55,15 +56,15 @@ class LostVoidChooseCommon(ZOperation):
             if chosen_cnt >= self.to_choose_num:
                 return self.click_confirm()
 
-            # 四层流程：NEW -> 同流派 -> 优先级 -> 兜底
-            # 每层都按“还需选择数量”补齐，补满即确认。
+            # ：NEW ->  ->  ->
+            # “”，。
             if len(art_list) > 0 and self.select_by_layers(self.to_choose_num):
                 return self.click_confirm()
 
-            # 兜底：无条件点击可见文本块后直接确认，避免卡死。
+            # ：，。
             self.try_choose_by_click_name_text(target_num=self.to_choose_num)
 
-            # 关键修正：多选场景必须选满后才能确认，避免“1/2就点确定”导致卡死/退出。
+            # ：，“1/2”/。
             _, latest_screen = self.ctx.controller.screenshot()
             _, final_chosen_list = self.get_artifact_pos(latest_screen)
             final_chosen_cnt = self.get_effective_chosen_count(latest_screen, final_chosen_list, self.to_choose_num)
@@ -76,10 +77,10 @@ class LostVoidChooseCommon(ZOperation):
         return self.click_confirm()
 
     def select_by_layers(self, target_num: int) -> bool:
-        # 选择策略：
-        # 1) 先取NEW候选（无需试探点击）
-        # 2) 再取优先级候选
-        # 3) 合并去重后仅点击第一个，然后重算
+        # ：
+        # 1) NEW（）
+        # 2)
+        # 3) ，
         for _ in range(12):
             _, current_screen = self.ctx.controller.screenshot()
             can_choose_list, chosen_list = self.get_artifact_pos(current_screen)
@@ -98,7 +99,7 @@ class LostVoidChooseCommon(ZOperation):
 
             priority_list: list[LostVoidArtifactPos] = []
             if self.has_priority_rule():
-                # 用当前排序规则产出优先级候选顺序
+                # See code.
                 priority_list = self.ctx.lost_void.get_artifact_by_priority(
                     available_list, len(available_list),
                     consider_priority_1=True,
@@ -304,7 +305,7 @@ class LostVoidChooseCommon(ZOperation):
         """
         confirm_cnt = self._get_chosen_count_from_confirm_button(screen, target_num)
         if confirm_cnt is not None:
-            # 以按钮计数为准，同时同步兜底计数，避免后续切换来源时出现突变。
+            # ，，。
             self.fallback_click_count = confirm_cnt
             return confirm_cnt
         log.debug(f'按钮计数未命中，使用点击次数兜底={self.fallback_click_count}')
@@ -353,7 +354,7 @@ class LostVoidChooseCommon(ZOperation):
 
         all_result_list.sort(key=lambda i: (i.center.x, i.center.y))
 
-        # 同一卡片名称可能被OCR拆成多个文本块，按X坐标做一次聚合，避免重复点同一张
+        # OCR，X，
         result_list: list[MatchResult] = []
         for mr in all_result_list:
             duplicated = False
@@ -391,7 +392,7 @@ class LostVoidChooseCommon(ZOperation):
         @return: tuple[识别到的武备的位置, 已经选择的位置]
         """
         self.check_choose_title(screen)
-        if self.to_choose_num == 0:  # 不需要选择的
+        if self.to_choose_num == 0:  # See code.
             return [], []
 
         artifact_pos_list: list[LostVoidArtifactPos] = self.ctx.lost_void.get_artifact_pos(
@@ -453,20 +454,20 @@ class LostVoidChooseCommon(ZOperation):
                 self.to_choose_artifact = True
                 self.to_choose_num = 1
             elif rule_id == 'CHOOSE_1':
-                # 1.5 更新后 武备和普通鸣徽都可能是这个标题
+                # 1.5
                 self.to_choose_num = 1
 
-        # 第一轮：精准匹配（避免“1项”被模糊吸附到“2项”）
+        # ：（“1”“2”）
         exact_rule_list: list[tuple[str, list[str]]] = [
             ('GEAR_GAIN', ['获得武备']),
             ('GEAR_UPGRADE', ['武备已升级']),
             ('ARTIFACT_GAIN', ['获得战利品']),
             ('GEAR_BRANCH', ['请选择战术棱镜方案强化的方向']),
-            # 兼容 2枚/两枚 变体
+            # 2/
             ('CHOOSE_2', ['请选择2项', '请选择2枚鸣徽', '请选择两枚鸣徽']),
             ('CHOOSE_1_GEAR', ['请选择1个武备']),
             ('CHOOSE_1_CARD', ['请选择1张卡牌']),
-            # 你指出的文案修正：1枚鸣徽
+            # ：1
             ('CHOOSE_1', ['请选择1项', '请选择1枚鸣徽', '请选择一枚鸣徽']),
         ]
 
@@ -477,7 +478,7 @@ class LostVoidChooseCommon(ZOperation):
                 matched_rule = f'exact:{rule_id}'
                 break
 
-        # 第二轮：模糊匹配兜底（只有第一轮没命中才使用）
+        # ：（）
         if matched_rule is None and len(title_words) > 0:
             fuzzy_target_list = [
                 '获得武备',
@@ -520,7 +521,7 @@ class LostVoidChooseCommon(ZOperation):
                 matched_rule = f'fuzzy:{target_2_rule[target_phrase]}:{ocr_word}->{target_phrase}'
                 break
 
-        # 兜底：标题仍未命中时，仍可用下方GEAR标识判断为武备单选
+        # ：，GEAR
         if matched_rule is None:
             result = self.round_by_find_area(screen, '迷失之地-通用选择', '区域-武备标识')
             if result.is_success:

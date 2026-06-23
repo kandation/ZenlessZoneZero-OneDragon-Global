@@ -3,6 +3,7 @@ import importlib
 import sys
 
 from one_dragon.launcher.exe_launcher import ExeLauncher
+from one_dragon.i18n import Lng
 
 
 class RuntimeLauncher(ExeLauncher):
@@ -30,23 +31,22 @@ class RuntimeLauncher(ExeLauncher):
         first_run = not git_service.check_repo_exists()
 
         if not first_run and not env_config.auto_update_code:
-            log.info(gt('未开启代码自动更新，跳过'))
+            log.info(gt(Lng.UI_K_BE0E8EDB81))
             return
 
-        log.info(gt('首次运行，正在同步代码仓库...') if first_run else gt('正在检查代码更新...'))
+        log.info(gt(Lng.UI_K_F8410135A6) if first_run else gt(Lng.UI_K_0A846F5305))
         success, msg = git_service.fetch_latest_code()
 
         if success:
-            log.info(gt('代码同步完成') if first_run else gt('代码已是最新'))
-            # 清除同步过程中加载的模块，避免主程序使用旧版本
+            log.info(gt(Lng.UI_K_69A3551AF3) if first_run else gt(Lng.UI_K_54343D5DA0))  # ，
             for name in set(sys.modules) - pre_modules:
                 del sys.modules[name]
             importlib.invalidate_caches()
         elif first_run:
-            log.info(f"{gt('代码同步失败')}: {msg}")
+            log.info(f"{gt(Lng.UI_K_AF0A77F431)}: {msg}")
             sys.exit(1)
         else:
-            log.info(f"{gt('代码更新失败')}: {msg}")
+            log.info(f"{gt(Lng.UI_K_573C7A0C10)}: {msg}")
 
     @staticmethod
     def _hide_console() -> None:

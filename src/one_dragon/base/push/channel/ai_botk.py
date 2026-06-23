@@ -5,6 +5,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.i18n import Lng
 
 
 class AiBotK(PushChannel):
@@ -23,7 +24,7 @@ class AiBotK(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="TYPE",
-                title="目标类型",
+                title=gt(Lng.UI_K_B02B8BFBDC),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.COMBO,
                 options=["room", "contact"],
@@ -32,7 +33,7 @@ class AiBotK(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="NAME",
-                title="目标名称",
+                title=gt(Lng.UI_K_0AE830FCEF),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="发送群名或者好友昵称，和 type 要对应",
@@ -69,7 +70,7 @@ class AiBotK(PushChannel):
             tuple[bool, str]: 是否成功、错误信息
         """
         try:
-            # 验证配置
+            # See code.
             ok, msg = self.validate_config(config)
             if not ok:
                 return False, msg
@@ -78,7 +79,7 @@ class AiBotK(PushChannel):
             target_type = config.get('TYPE', 'contact')
             target_name = config.get('NAME', '')
 
-            # 根据目标类型选择不同的API端点
+            # API
             if target_type == "room":
                 url = "https://api-bot.aibotk.com/openapi/v1/chat/room"
                 data = {
@@ -94,7 +95,7 @@ class AiBotK(PushChannel):
                     "message": {"type": 1, "content": f"{title}\n{content}"},
                 }
 
-            # 发送请求
+            # See code.
             headers = {"Content-Type": "application/json"}
             response = requests.post(url, data=json.dumps(data).encode("utf-8"), headers=headers, timeout=15)
 

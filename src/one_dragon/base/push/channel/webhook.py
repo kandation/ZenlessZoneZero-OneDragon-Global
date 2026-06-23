@@ -10,6 +10,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class Webhook(PushChannel):
@@ -28,7 +29,7 @@ class Webhook(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="METHOD",
-                title="HTTP 方法",
+                title=gt(Lng.UI_K_F9773A4EAB),
                 icon="APPLICATION",
                 field_type=FieldTypeEnum.COMBO,
                 options=["POST", "GET", "PUT"],
@@ -46,13 +47,13 @@ class Webhook(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="HEADERS",
-                title="请求头 (Headers)",
+                title=gt(Lng.UI_K_565E12BC66),
                 icon="LEFT_ARROW",
                 field_type=FieldTypeEnum.KEY_VALUE,
             ),
             PushChannelConfigField(
                 var_suffix="BODY",
-                title="请求体 (Payload)",
+                title=gt(Lng.UI_K_35796746AA),
                 icon="DOCUMENT",
                 field_type=FieldTypeEnum.CODE_EDITOR,
                 language="json",
@@ -90,7 +91,7 @@ class Webhook(PushChannel):
             tuple[bool, str]: 是否成功、错误信息
         """
         try:
-            # 验证配置
+            # See code.
             ok, msg = self.validate_config(config)
             if not ok:
                 return False, msg
@@ -101,15 +102,15 @@ class Webhook(PushChannel):
             headers_str = config.get('HEADERS', '{}')
             body = config.get('BODY', '')
 
-            # 配置代理
+            # See code.
             proxies = self.get_proxy(proxy_url)
 
-            # 生成时间戳变量
+            # See code.
             timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             iso_timestamp = datetime.datetime.now().isoformat()
             unix_timestamp = str(int(time.time()))
 
-            # 变量替换
+            # See code.
             replacements = {
                 "$title": title, "{{title}}": title,
                 "$content": content, "{{content}}": content,
@@ -118,20 +119,20 @@ class Webhook(PushChannel):
                 "$unix_timestamp": unix_timestamp, "{{unix_timestamp}}": unix_timestamp,
             }
 
-            # 处理URL中的变量（需要URL编码）
+            # URL（URL）
             processed_url = url
             for placeholder, value in replacements.items():
                 processed_url = processed_url.replace(placeholder, urllib.parse.quote_plus(str(value)))
 
-            # 处理Body中的变量（不需要编码）
+            # Body（）
             processed_body = body
             for placeholder, value in replacements.items():
                 processed_body = processed_body.replace(placeholder, str(value).replace("\n", "\\n"))
 
-            # 处理图片变量
+            # See code.
             if "$image" in processed_body:
                 image_base64 = ""
-                if image is not None:  # image是MatLike，可能具有多个参数，此时if image会歧义
+                if image is not None:  # imageMatLike，，if image
                     try:
                         image_bytes = self.image_to_bytes(image)
                         if image_bytes:
@@ -143,11 +144,11 @@ class Webhook(PushChannel):
 
                 processed_body = processed_body.replace("$image", image_base64)
 
-            # 解析请求头
+            # See code.
             try:
                 headers = json.loads(headers_str) if headers_str and headers_str != "{}" else {}
             except json.JSONDecodeError:
-                # 如果解析失败，尝试解析为键值对格式
+                # ，
                 headers = {}
                 if headers_str and headers_str != "{}":
                     for line in headers_str.split('\n'):
@@ -155,12 +156,12 @@ class Webhook(PushChannel):
                             key, value = line.split(':', 1)
                             headers[key.strip()] = value.strip()
 
-            # 添加Content-Type
+            # Content-Type
             headers['Content-Type'] = content_type
 
-            # GET 请求通常不包含 body
+            # GET  body
             request_data = None if method == "GET" else processed_body.encode("utf-8")
-            # 发送请求
+            # See code.
             response = requests.request(
                 method=method,
                 url=processed_url,
@@ -170,7 +171,7 @@ class Webhook(PushChannel):
                 proxies=proxies,
             )
 
-            # 检查响应状态
+            # See code.
             response.raise_for_status()
 
             return True, f"Webhook推送成功！状态码: {response.status_code}"

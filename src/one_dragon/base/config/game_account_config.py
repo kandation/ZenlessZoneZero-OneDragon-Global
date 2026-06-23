@@ -3,6 +3,7 @@ from typing import Optional
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
+from one_dragon.i18n import Lng
 
 
 class GamePlatformEnum(Enum):
@@ -12,18 +13,18 @@ class GamePlatformEnum(Enum):
 
 class GameLanguageEnum(Enum):
 
-    CN = ConfigItem('简体中文', 'cn')
+    CN = ConfigItem(Lng.UI_K_D688A3A4D0, 'cn')
     EN = ConfigItem('English', 'en')
 
 
 class GameRegionEnum(Enum):
 
-    CN = ConfigItem('国服', 'cn')
-    CNB = ConfigItem('B服', 'cn_b')
-    AMERICA = ConfigItem('美服', 'us')
-    EUROPE = ConfigItem('欧服', 'eu')
-    ASIA = ConfigItem('亚服', 'asia')
-    TWHKMO = ConfigItem('港澳台服', 'twhkmo')
+    CN = ConfigItem(Lng.UI_K_1527BC689D, 'cn')
+    CNB = ConfigItem(Lng.UI_K_A90228706B, 'cn_b')
+    AMERICA = ConfigItem(Lng.UI_K_FF72C5A9C3, 'us')
+    EUROPE = ConfigItem(Lng.UI_K_2096AA233D, 'eu')
+    ASIA = ConfigItem(Lng.UI_K_0287A01467, 'asia')
+    TWHKMO = ConfigItem(Lng.UI_K_008477F7F0, 'twhkmo')
 
 
 class GameAccountConfig(YamlConfig):

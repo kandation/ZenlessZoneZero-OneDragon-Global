@@ -13,6 +13,7 @@ from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.transport import Transport
+from one_dragon.i18n import Lng
 
 
 class MouseSensitivityChecker(ZApplication):
@@ -25,8 +26,8 @@ class MouseSensitivityChecker(ZApplication):
             op_name=mouse_sensitivity_checker_const.APP_NAME,
         )
 
-        self.turn_distance: int = 500  # 鼠标模式：转向时鼠标移动的距离
-        self.gamepad_test_duration: float = 0.3  # 手柄模式：右摇杆推动时长（秒）
+        self.turn_distance: int = 500  # ：
+        self.gamepad_test_duration: float = 0.3  # ：（）
         self.angle_check_times: int = 0
         self.last_angle: float = 0
         self.angle_diff_list: list[float] = []
@@ -35,28 +36,28 @@ class MouseSensitivityChecker(ZApplication):
     def _is_gamepad_mode(self) -> bool:
         return self.ctx.controller.background_mode
 
-    @operation_node(name='返回大世界')
+    @operation_node(Lng.OP_RETURN_TO_WORLD)
     def back_at_first(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='返回大世界')
-    @operation_node(name='传送')
+    @node_from(from_name=Lng.OP_RETURN_TO_WORLD)
+    @operation_node(Lng.OP_TELEPORT)
     def transport(self) -> OperationRoundResult:
         op = Transport(self.ctx, '录像店', '房间')
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='传送')
-    @operation_node(name='转向检测', is_start_node=False)
+    @node_from(from_name=Lng.OP_TELEPORT)
+    @operation_node(Lng.OP_K_43921D76AC, is_start_node=False)
     def check(self) -> OperationRoundResult:
         if self._is_gamepad_mode and self.ctx.game_config.turn_dx == 0:
-            return self.round_fail(status='手柄灵敏度检测需先完成鼠标灵敏度检测 (turn_dx)')
+            return self.round_fail(status=Lng.STATUS_K_FE1F394C35)
 
         mini_map = self.ctx.world_patrol_service.cut_mini_map(self.last_screenshot)
         angle = mini_map.view_angle
 
         if angle is None:
-            return self.round_fail(status='识别朝向失败')
+            return self.round_fail(status=Lng.STATUS_K_242CFC5F9E)
         log.info(f'当前识别朝向 {angle:.2f}')
 
         if self.angle_check_times > 0:
@@ -82,19 +83,19 @@ class MouseSensitivityChecker(ZApplication):
     def _gamepad_turn_test(self) -> None:
         """直接推右摇杆固定时长，用于校准 gamepad_turn_speed。"""
         pad = self.ctx.controller.btn_controller.pad
-        pad.right_joystick_float(1.0, 0)  # 满偏转向右
+        pad.right_joystick_float(1.0, 0)  # See code.
         pad.update()
         time.sleep(self.gamepad_test_duration)
         pad.right_joystick_float(0, 0)
         pad.update()
 
-    @node_from(from_name='转向检测')
-    @operation_node(name='结果统计')
+    @node_from(from_name=Lng.OP_K_43921D76AC)
+    @operation_node(Lng.OP_K_CA642BE04E)
     def calculate(self) -> OperationRoundResult:
         mean_diff = float(np.mean(self.angle_diff_list))
 
         if abs(mean_diff) < 1e-6:
-            return self.round_fail(status='平均角度差过小，检测结果不可靠')
+            return self.round_fail(status=Lng.STATUS_K_F81607BC2D)
 
         if self._is_gamepad_mode:
             # gamepad_turn_speed = |turn_dx| * |mean_angle_diff| / test_duration

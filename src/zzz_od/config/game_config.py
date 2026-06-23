@@ -4,11 +4,12 @@ from one_dragon.base.config.basic_game_config import BasicGameConfig
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.controller.pc_button.ds4_button_controller import Ds4ButtonEnum
 from one_dragon.base.controller.pc_button.xbox_button_controller import XboxButtonEnum
+from one_dragon.i18n import Lng
 
 
 class ControlMethodEnum(Enum):
 
-    KEYBOARD = ConfigItem('键鼠', 'keyboard')
+    KEYBOARD = ConfigItem(Lng.UI_K_9FBE696BC3, 'keyboard')
     XBOX = ConfigItem('Xbox', 'xbox')
     DS4 = ConfigItem('DS4', 'ds4')
 
@@ -26,34 +27,34 @@ class GamepadActionEnum(Enum):
     screen 区域的 gamepad_key 引用存储值。
     """
 
-    MENU = ConfigItem('菜单', 'menu')
-    MAP = ConfigItem('地图', 'map')
-    MINIMAP = ConfigItem('小地图', 'minimap')
-    COMPENDIUM = ConfigItem('快捷手册', 'compendium')
-    GUIDE = ConfigItem('功能导览', 'function_menu')
+    MENU = ConfigItem(Lng.UI_K_4CCBDC5301, 'menu')
+    MAP = ConfigItem(Lng.UI_K_823EA45C67, 'map')
+    MINIMAP = ConfigItem(Lng.UI_K_073E5D8107, 'minimap')
+    COMPENDIUM = ConfigItem(Lng.UI_K_F9AC8D4741, 'compendium')
+    GUIDE = ConfigItem(Lng.UI_K_E459C63414, 'function_menu')
 
 
 class GameKeyAction(Enum):
     """游戏按键动作"""
 
-    INTERACT = ConfigItem('交互', 'interact')
-    NORMAL_ATTACK = ConfigItem('普通攻击', 'normal_attack')
-    DODGE = ConfigItem('闪避', 'dodge')
-    SWITCH_NEXT = ConfigItem('角色切换-下一个', 'switch_next')
-    SWITCH_PREV = ConfigItem('角色切换-上一个', 'switch_prev')
-    SPECIAL_ATTACK = ConfigItem('特殊攻击', 'special_attack')
-    ULTIMATE = ConfigItem('终结技', 'ultimate')
-    CHAIN_LEFT = ConfigItem('连携技-左', 'chain_left')
-    CHAIN_RIGHT = ConfigItem('连携技-右', 'chain_right')
-    MOVE_W = ConfigItem('移动-前', 'move_w')
-    MOVE_S = ConfigItem('移动-后', 'move_s')
-    MOVE_A = ConfigItem('移动-左', 'move_a')
-    MOVE_D = ConfigItem('移动-右', 'move_d')
-    LOCK = ConfigItem('锁定敌人', 'lock')
-    CHAIN_CANCEL = ConfigItem('连携技-取消', 'chain_cancel')
+    INTERACT = ConfigItem(Lng.OP_INTERACT, 'interact')
+    NORMAL_ATTACK = ConfigItem(Lng.UI_NORMAL_ATTACK, 'normal_attack')
+    DODGE = ConfigItem(Lng.UI_DODGE, 'dodge')
+    SWITCH_NEXT = ConfigItem(Lng.UI_SWITCH_CHARACTER_NEXT, 'switch_next')
+    SWITCH_PREV = ConfigItem(Lng.UI_SWITCH_CHARACTER_PREVIOUS, 'switch_prev')
+    SPECIAL_ATTACK = ConfigItem(Lng.UI_SPECIAL_ATTACK, 'special_attack')
+    ULTIMATE = ConfigItem(Lng.UI_ULTIMATE, 'ultimate')
+    CHAIN_LEFT = ConfigItem(Lng.UI_CHAIN_ATTACK_LEFT, 'chain_left')
+    CHAIN_RIGHT = ConfigItem(Lng.UI_CHAIN_ATTACK_RIGHT, 'chain_right')
+    MOVE_W = ConfigItem(Lng.UI_MOVE_FORWARD, 'move_w')
+    MOVE_S = ConfigItem(Lng.UI_MOVE_BACKWARD, 'move_s')
+    MOVE_A = ConfigItem(Lng.UI_MOVE_LEFT, 'move_a')
+    MOVE_D = ConfigItem(Lng.UI_MOVE_RIGHT, 'move_d')
+    LOCK = ConfigItem(Lng.UI_LOCK_ENEMY, 'lock')
+    CHAIN_CANCEL = ConfigItem(Lng.UI_CHAIN_ATTACK_CANCEL, 'chain_cancel')
 
 
-# 按键默认值：{prefix: {action_value: default}}
+# ：{prefix: {action_value: default}}
 _KEY_DEFAULTS: dict[str, dict[str, str]] = {
     'key': {
         'interact': 'f',
@@ -108,7 +109,7 @@ _KEY_DEFAULTS: dict[str, dict[str, str]] = {
     },
 }
 
-# 后台模式手柄动作键默认值：{prefix: {action_value: default}}
+# ：{prefix: {action_value: default}}
 _ACTION_KEY_DEFAULTS: dict[str, dict[str, list[str]]] = {
     'xbox_action': {
         'menu': [XboxButtonEnum.START.value.value],
@@ -160,7 +161,7 @@ def _with_key_properties(cls):
 @_with_key_properties
 class GameConfig(BasicGameConfig):
 
-    # 旧数字索引 → 新描述性键名映射（兼容旧版配置）
+    # → （）
     _LEGACY_GAMEPAD_KEYS: dict[str, str] = {
         **{f'xbox_{i}': k for i, k in enumerate([
             'xbox_a', 'xbox_b', 'xbox_x', 'xbox_y',
@@ -178,7 +179,7 @@ class GameConfig(BasicGameConfig):
 
     def __init__(self, instance_idx: int):
         BasicGameConfig.__init__(self, instance_idx)
-        # TODO 迁移旧配置 2026-9 删除
+        # TODO  2026-9
         self._migrate_legacy_keys()
         self._migrate_legacy_gamepad_keys()
 
@@ -303,7 +304,7 @@ class GameConfig(BasicGameConfig):
     @property
     def turn_dx(self) -> float:
         """转向时 每度所需要移动的像素距离。"""
-        return self.get('turn_dx', -5.5)  # 游戏内镜头灵敏度（X轴）为默认值3时的经验兜底值
+        return self.get('turn_dx', -5.5)  # （X）3
 
     @turn_dx.setter
     def turn_dx(self, new_value: float):

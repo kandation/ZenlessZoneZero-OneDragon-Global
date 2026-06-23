@@ -18,17 +18,17 @@ if TYPE_CHECKING:
 
 class OcrClickResultEnum(Enum):
 
-    OCR_CLICK_SUCCESS = 1  # OCR并点击成功
-    OCR_CLICK_FAIL = 0  # OCR成功但点击失败 基本不会出现
-    OCR_CLICK_NOT_FOUND = -1  # OCR找不到目标
-    AREA_NO_CONFIG = -2  # 区域配置找不到
+    OCR_CLICK_SUCCESS = 1  # OCR
+    OCR_CLICK_FAIL = 0  # OCR
+    OCR_CLICK_NOT_FOUND = -1  # OCR
+    AREA_NO_CONFIG = -2  # See code.
 
 
 class FindAreaResultEnum(Enum):
 
-    TRUE = 1  # 找到了
-    FALSE = 0  # 找不到
-    AREA_NO_CONFIG = -2  # 区域配置找不到
+    TRUE = 1  # See code.
+    FALSE = 0  # See code.
+    AREA_NO_CONFIG = -2  # See code.
 
 
 def find_area(
@@ -101,7 +101,7 @@ def find_area_in_screen_binary(
     if area is None:
         return FindAreaResultEnum.AREA_NO_CONFIG
 
-    # 对屏幕进行二值化处理
+    # See code.
     binary_screen = cv2_utils.to_binary(screen, threshold=binary_threshold)
 
     find: bool = False
@@ -118,10 +118,10 @@ def find_area_in_screen_binary(
                 find = True
                 break
     elif area.is_template_area:
-        # 裁剪区域
+        # See code.
         rect = area.rect
 
-        # 使用二值化模板匹配
+        # See code.
         mrl = ctx.tm.crop_and_match_template_binary(
             binary_screen,
             rect,
@@ -201,7 +201,7 @@ def find_template_coord_in_area(
     if area is None or not area.is_template_area:
         return None
 
-    # 在裁剪区域内进行模板匹配
+    # See code.
     mrl = ctx.tm.crop_and_match_template(
         screen,
         area.rect,
@@ -214,7 +214,7 @@ def find_template_coord_in_area(
     if mrl.max is None:
         return None
 
-    # 将相对坐标转换为绝对坐标
+    # See code.
     result = MatchResult(
         mrl.max.confidence,
         mrl.max.x + area.rect.x1,
@@ -307,22 +307,22 @@ def scroll_area(
     rect = area.rect
     height = rect.height
 
-    # 统一按“距顶部比例”计算位置，避免 start/end 计算成同一点
+    # “”， start/end
     start_ratio = max(0.0, min(1.0, start_ratio))
     end_ratio = max(0.0, min(1.0, end_ratio))
     y_start = rect.y1 + int(height * start_ratio)
     y_end = rect.y1 + int(height * end_ratio)
 
     if direction == 'up':
-        # 往上滚：手势从上往下划
+        # ：
         start = Point(rect.center.x, y_end)
         end = Point(rect.center.x, y_start)
     else:
-        # 往下滚：手势从下往上划
+        # ：
         start = Point(rect.center.x, y_start)
         end = Point(rect.center.x, y_end)
 
-    # 防止极端情况下 start/end 重合导致“看起来没有滚动”
+    # start/end “”
     if start.y == end.y:
         if start.y >= rect.center.y:
             end = Point(end.x, max(rect.y1 + 1, end.y - 1))
@@ -385,7 +385,7 @@ def get_match_screen_name_from_last(
 
     bfs_list = []
 
-    if ctx.screen_loader.current_screen_name is not None:  # 如果有记录上次所在画面 则从这个画面开始搜索
+    if ctx.screen_loader.current_screen_name is not None:  # See code.
         bfs_list.append(ctx.screen_loader.current_screen_name)
     if ctx.screen_loader.last_screen_name is not None:
         bfs_list.append(ctx.screen_loader.last_screen_name)
@@ -398,7 +398,7 @@ def get_match_screen_name_from_last(
         current_screen_name = bfs_list[bfs_idx]
         bfs_idx += 1
 
-        # 在 scope 模式下 跳过非活跃 screen 的匹配（但仍展开其邻居以保持图连通性）
+        # scope   screen （）
         if active_names is not None and current_screen_name not in active_names:
             screen_info = ctx.screen_loader.screen_info_map.get(current_screen_name)
             if screen_info is not None:
@@ -423,7 +423,7 @@ def get_match_screen_name_from_last(
                 if goto_screen not in bfs_list:
                     bfs_list.append(goto_screen)
 
-    # 最后 尝试搜索中没有出现的画面
+    # See code.
     for screen_info in ctx.screen_loader.active_screen_info_list:
         if screen_info.screen_name in bfs_list:
             continue

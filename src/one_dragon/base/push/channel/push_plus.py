@@ -4,6 +4,7 @@ from cv2.typing import MatLike
 
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
+from one_dragon.i18n import Lng
 
 
 class PushPlus(PushChannel):
@@ -12,7 +13,7 @@ class PushPlus(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="TOKEN",
-                title="用户令牌",
+                title=gt(Lng.UI_USER_TOKEN),
                 icon="VPN",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入用户令牌",
@@ -20,14 +21,14 @@ class PushPlus(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="USER",
-                title="群组编码",
+                title=gt(Lng.UI_K_424D74F919),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入群组编码"
             ),
             PushChannelConfigField(
                 var_suffix="TEMPLATE",
-                title="发送模板",
+                title=gt(Lng.UI_K_BF880E8E5C),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.COMBO,
                 options=["", "html", "txt", "json", "markdown", "cloudMonitor", "jenkins", "route"],
@@ -35,7 +36,7 @@ class PushPlus(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="CHANNEL",
-                title="发送渠道",
+                title=gt(Lng.UI_K_38C5E8D01C),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.COMBO,
                 options=["", "wechat", "webhook", "cp", "mail", "sms"],
@@ -43,21 +44,21 @@ class PushPlus(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="TO",
-                title="好友令牌或用户ID",
+                title=gt(Lng.UI_FRIEND_TOKEN_OR_USER_ID),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="微信公众号：好友令牌；企业微信：用户ID"
             ),
             PushChannelConfigField(
                 var_suffix="WEBHOOK",
-                title="Webhook 编码",
+                title=gt(Lng.UI_K_ECE709E7C8),
                 icon="CLOUD",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="可在公众号上扩展配置出更多渠道"
             ),
             PushChannelConfigField(
                 var_suffix="CALLBACKURL",
-                title="发送结果回调地址",
+                title=gt(Lng.UI_K_0FBBA52E4C),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="会把推送最终结果通知到这个地址上"
@@ -100,7 +101,7 @@ class PushPlus(PushChannel):
 
             url = "https://www.pushplus.plus/send"
 
-            # 构建请求数据
+            # See code.
             data = {
                 "token": token,
                 "title": title,
@@ -113,7 +114,7 @@ class PushPlus(PushChannel):
                 "to": config.get('TO'),
             }
 
-            # 发送请求
+            # See code.
             headers = {"Content-Type": "application/json"}
             response = requests.post(url=url, json=data, headers=headers, timeout=15).json()
 
@@ -123,7 +124,7 @@ class PushPlus(PushChannel):
             elif code in [900, 903, 905, 999]:
                 return True, response.get("msg", "推送成功")
             else:
-                # 尝试备用地址
+                # See code.
                 url_old = "http://pushplus.hxtrip.com/send"
                 headers["Accept"] = "application/json"
                 response_old = requests.post(url=url_old, json=data, headers=headers, timeout=15).json()

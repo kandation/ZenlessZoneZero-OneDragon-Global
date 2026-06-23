@@ -40,15 +40,15 @@ class SelectableAppCard(DraggableListItem):
         self.app_id = app_id
         self._selected = False
 
-        # 设置按钮
+        # See code.
         self.setting_btn = TransparentToolButton(FluentIcon.SETTING, None)
         self.setting_btn.clicked.connect(lambda: self.setting_clicked.emit(self.app_id))
 
-        # 移除按钮
+        # See code.
         self.remove_btn = TransparentToolButton(FluentIcon.CLOSE, None)
         self.remove_btn.clicked.connect(lambda: self.remove_clicked.emit(self.app_id))
 
-        # MultiPushSettingCard 提供标准 Fluent 卡片样式
+        # MultiPushSettingCard  Fluent
         content_widget = MultiPushSettingCard(
             btn_list=[self.setting_btn, self.remove_btn],
             icon=FluentIcon.GAME,
@@ -102,10 +102,10 @@ class SelectableAppList(DraggableList):
     支持选中、添加、移除、拖拽排序卡片。
     """
 
-    app_selected = Signal(str)  # 选中的 app_id
-    app_setting_clicked = Signal(str)  # 设置按钮
-    app_removed = Signal(str)  # 移除的 app_id
-    app_order_changed = Signal(list)  # 顺序变化后的 app_id 列表
+    app_selected = Signal(str)  # app_id
+    app_setting_clicked = Signal(str)  # See code.
+    app_removed = Signal(str)  # app_id
+    app_order_changed = Signal(list)  # app_id
 
     def __init__(self, parent: QWidget | None = None):
         DraggableList.__init__(self, parent=parent, enable_opacity_effect=True)

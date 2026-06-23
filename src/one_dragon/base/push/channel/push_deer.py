@@ -10,6 +10,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class PushDeer(PushChannel):
@@ -20,7 +21,7 @@ class PushDeer(PushChannel):
         config_schema = [
             PushChannelConfigField(
                 var_suffix="KEY",
-                title="推送 Key",
+                title=gt(Lng.UI_K_FCA9203C3A),
                 icon="MESSAGE",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入 PushDeer 的 KEY",
@@ -28,7 +29,7 @@ class PushDeer(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="URL",
-                title="推送 URL",
+                title=gt(Lng.UI_K_F31CD83842),
                 icon="SEND",
                 field_type=FieldTypeEnum.TEXT,
                 placeholder="请输入 PushDeer 的 推送URL",
@@ -72,7 +73,7 @@ class PushDeer(PushChannel):
             if not ok:
                 return False, msg
 
-            # 构建请求数据
+            # See code.
             data = {
                 "text": title,
                 "desp": content,
@@ -80,15 +81,15 @@ class PushDeer(PushChannel):
                 "pushkey": push_key,
             }
 
-            # 使用自定义URL或默认官方地址
+            # URL
             url = custom_url if custom_url else "https://api2.pushdeer.com/message/push"
 
-            # 发送请求
+            # See code.
             response = requests.post(url, data=data, timeout=15)
             response.raise_for_status()
             response_json = response.json()
 
-            # 检查响应结果
+            # See code.
             content_result = response_json.get("content", {}).get("result", [])
             if len(content_result) > 0:
                 return True, "推送成功"

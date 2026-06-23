@@ -17,6 +17,7 @@ from zzz_od.application.devtools.screenshot_helper.screenshot_helper_config impo
     ScreenshotHelperConfig,
 )
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class DevtoolsScreenshotHelperInterface(AppRunInterface):
@@ -31,7 +32,7 @@ class DevtoolsScreenshotHelperInterface(AppRunInterface):
             ctx=ctx,
             app_id=screenshot_helper_const.APP_ID,
             object_name='devtools_screenshot_helper_interface',
-            nav_text_cn='截图助手',
+            nav_text_cn=Lng.UI_K_2BAD16643D,
             parent=parent,
         )
         self.config: Optional[ScreenshotHelperConfig] = None
@@ -39,26 +40,26 @@ class DevtoolsScreenshotHelperInterface(AppRunInterface):
     def get_widget_at_top(self) -> QWidget:
         top_widget = Column()
 
-        self.frequency_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.GAME, title='截图间隔(秒)')
+        self.frequency_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_129E85BC47))
         top_widget.add_widget(self.frequency_opt)
 
-        self.length_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.GAME, title='持续时间(秒)')
+        self.length_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_B1551D7F60))
         top_widget.add_widget(self.length_opt)
 
-        self.key_save_opt = KeySettingCard(icon=FluentIcon.GAME, title='保存截图按键',
-                                           content='按下后，保存 持续时间(秒) 内的截图，用于捕捉漏判')
+        self.key_save_opt = KeySettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_7B92C5968F),
+                                           content=gt(Lng.UI_K_0113E03513))
         top_widget.add_widget(self.key_save_opt)
 
-        self.dodge_detect_opt = SwitchSettingCard(icon=FluentIcon.GAME, title='闪避检测',
-                                                  content='脚本识别黄光红光时，自动截图，用于捕捉误判')
+        self.dodge_detect_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_2FDAB75790),
+                                                  content=gt(Lng.UI_K_84FDC17837))
         top_widget.add_widget(self.dodge_detect_opt)
 
-        self.screenshot_before_key_opt = SwitchSettingCard(icon=FluentIcon.GAME, title='按键前截图',
-                                                          content='开启时截图按键之前的画面，关闭时截图按键之后的画面')
+        self.screenshot_before_key_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_67E20897E6),
+                                                          content=gt(Lng.UI_K_52C571CA3C))
         top_widget.add_widget(self.screenshot_before_key_opt)
 
-        self.mini_map_angle_detect_opt = SwitchSettingCard(icon=FluentIcon.GAME, title='小地图朝向检测',
-                                                           content='无法计算朝向时截图')
+        self.mini_map_angle_detect_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_49DD7EB887),
+                                                           content=gt(Lng.UI_K_1456F585F7))
         top_widget.add_widget(self.mini_map_angle_detect_opt)
 
         return top_widget

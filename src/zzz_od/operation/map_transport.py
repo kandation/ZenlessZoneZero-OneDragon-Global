@@ -7,6 +7,7 @@ from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.game_data.map_area import MapArea
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class MapTransport(ZOperation):
@@ -14,14 +15,14 @@ class MapTransport(ZOperation):
 
     def __init__(self, ctx: ZContext, area_name: str, tp_name: str) -> None:
         ZOperation.__init__(self, ctx,
-                            op_name=f"{gt('地图传送')} {gt(area_name, 'game')} {gt(tp_name, 'game')}")
+                            op_name=f"{gt(Lng.OP_K_C63DD3E808)} {gt(area_name, 'game')} {gt(tp_name, 'game')}")
 
         self.area_name: str = area_name
         self.tp_name: str = tp_name
         self._reselect_area_times: int = 0
 
-    @node_from(from_name='选择传送点', success=False)
-    @operation_node(name='选择区域', is_start_node=True)
+    @node_from(from_name=Lng.OP_K_A39D077168, success=False)
+    @operation_node(Lng.UI_K_97D03D4621, is_start_node=True)
     def choose_area(self) -> OperationRoundResult:
         self._reselect_area_times += 1
         if self._reselect_area_times > 3:
@@ -54,8 +55,8 @@ class MapTransport(ZOperation):
         self.ctx.controller.drag_to(start=start_point, end=end_point)
         return self.round_retry(wait=0.5)
 
-    @node_from(from_name='选择区域')
-    @operation_node(name='选择传送点', node_max_retry_times=10)
+    @node_from(from_name=Lng.UI_K_97D03D4621)
+    @operation_node(Lng.OP_K_A39D077168, node_max_retry_times=10)
     def choose_tp(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('地图', '传送点名称')
         ocr_map = self.ctx.ocr.run_ocr(self.last_screenshot)
@@ -93,7 +94,7 @@ class MapTransport(ZOperation):
             self.ctx.controller.drag_to(start=from_point, end=end_point)
         return self.round_retry(wait=1, data=left_cnt)
 
-    @node_from(from_name='选择传送点')
-    @operation_node(name='点击传送')
+    @node_from(from_name=Lng.OP_K_A39D077168)
+    @operation_node(Lng.OP_K_26A5C575C2)
     def click_tp(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '地图', '确认', success_wait=1, retry_wait=1)

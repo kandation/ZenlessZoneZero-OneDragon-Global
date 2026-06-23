@@ -9,7 +9,7 @@ from one_dragon_qt.widgets.page_stack_wrapper import PageStackWrapper
 
 class PivotNavigatorInterface(BaseInterface):
 
-    # 当二级页面状态变化时发射：True=有二级页面, False=无
+    # ：True=, False=
     secondary_state_changed = Signal(bool)
 
     def __init__(self,
@@ -75,7 +75,7 @@ class PivotNavigatorInterface(BaseInterface):
         self.pivot.setCurrentItem(current_widget.objectName())
         qrouter.push(self.stacked_widget, current_widget.objectName())
 
-        # 通知二级页面状态
+        # See code.
         if isinstance(current_widget, PageStackWrapper):
             self.secondary_state_changed.emit(current_widget.is_secondary_shown)
         else:

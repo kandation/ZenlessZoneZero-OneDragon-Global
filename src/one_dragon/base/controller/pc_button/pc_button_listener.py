@@ -30,20 +30,20 @@ class PcButtonListener:
         if isinstance(event, keyboard.Key):
             k = event.name
         elif isinstance(event, keyboard.KeyCode):
-            # 处理小键盘按键和特殊按键
+            # See code.
             if event.char is not None:
                 k = event.char
             elif hasattr(event, 'vk') and event.vk is not None:
-                # 使用虚拟键码来识别小键盘按键
+                # See code.
                 k = self._get_numpad_key_name(event.vk)
             elif hasattr(event, 'vk'):
-                k = f'vk_{event.vk}'  # vk 为 None 的情况
+                k = f'vk_{event.vk}'  # vk  None
             else:
-                k = 'unknown'  # 没有 vk 属性
+                k = 'unknown'  # vk
         else:
             return
 
-        # 确保按键名称不为空
+        # See code.
         if k is None or k == '':
             return
 
@@ -55,11 +55,11 @@ class PcButtonListener:
         :param vk: 虚拟键码
         :return: 按键名称
         """
-        # 小键盘数字键: vk 96-105 对应 numpad_0 到 numpad_9
+        # : vk 96-105  numpad_0  numpad_9
         if 96 <= vk <= 105:
             return f'numpad_{vk - 96}'
 
-        # 其他按键返回通用格式
+        # See code.
         return f'vk_{vk}'
 
     def _on_mouse_click(self, x, y, button: mouse.Button, pressed):

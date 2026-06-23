@@ -25,6 +25,7 @@ from qfluentwidgets import (
 
 from one_dragon.base.config.custom_config import BackgroundTypeEnum
 from one_dragon.utils import app_utils, os_utils
+from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.services.theme_manager import ThemeManager
 from one_dragon_qt.utils.color_utils import get_foreground_color
@@ -38,6 +39,7 @@ from zzz_od.gui.dialog.pre_flight_check_dialog import (
     PreFlightCheckDialog,
     check_pre_flight,
 )
+from one_dragon.i18n import Lng
 
 
 class ButtonGroup(QWidget):
@@ -54,14 +56,14 @@ class ButtonGroup(QWidget):
         layout.setSpacing(24)
         layout.setContentsMargins(8, 8, 8, 8)
 
-        # 右侧按钮列表
+        # See code.
         self.buttons = []
 
-        # 创建主页按钮
+        # See code.
         home_button = IconButton(
             FluentIcon.HOME.icon(color=QColor("#fff")),
             tip_title="官网",
-            tip_content="使用说明 · 功能介绍",
+            tip_content=Lng.UI_K_4654665534,
             isTooltip=True,
         )
         home_button.setIconSize(QSize(30, 30))
@@ -69,11 +71,11 @@ class ButtonGroup(QWidget):
         layout.addWidget(home_button)
         self.buttons.append(home_button)
 
-        # 创建 GitHub 按钮
+        # GitHub
         github_button = IconButton(
             FluentIcon.GITHUB.icon(color=QColor("#fff")),
             tip_title="GitHub",
-            tip_content="源码 · 反馈 · Star⭐",
+            tip_content=Lng.UI_K_023B51B5A7,
             isTooltip=True,
         )
         github_button.setIconSize(QSize(30, 30))
@@ -81,11 +83,11 @@ class ButtonGroup(QWidget):
         layout.addWidget(github_button)
         self.buttons.append(github_button)
 
-        # 创建 文档 按钮
+        # See code.
         doc_button = IconButton(
             FluentIcon.LIBRARY.icon(color=QColor("#fff")),
             tip_title="帮助文档",
-            tip_content="遇到问题？点这里找答案",
+            tip_content=Lng.UI_K_DDF8E84C81,
             isTooltip=True,
         )
         doc_button.setIconSize(QSize(30, 30))
@@ -93,11 +95,11 @@ class ButtonGroup(QWidget):
         layout.addWidget(doc_button)
         self.buttons.append(doc_button)
 
-        # 创建 频道 按钮
+        # See code.
         chat_button = IconButton(
             FluentIcon.CHAT.icon(color=QColor("#fff")),
             tip_title="官方频道",
-            tip_content="加入官方交流频道",
+            tip_content=Lng.UI_K_B6C1FCCC1D,
             isTooltip=True,
         )
         chat_button.setIconSize(QSize(30, 30))
@@ -133,7 +135,7 @@ class BaseThread(QThread):
     def run(self):
         self._is_running = True
         try:
-            self._run_impl()  # 子类实现具体逻辑
+            self._run_impl()  # See code.
         finally:
             self._is_running = False
 
@@ -146,7 +148,7 @@ class BaseThread(QThread):
         self._is_running = False
         if self.isRunning():
             self.quit()
-            self.wait(3000)  # 等待最多3秒
+            self.wait(3000)  # 3
             if self.isRunning():
                 self.terminate()
                 self.wait()
@@ -224,11 +226,11 @@ class BackgroundImageDownloader(BaseThread):
             if not result:
                 return
 
-            # 动态背景使用流式下载避免内存溢出
+            # See code.
             if self.download_type == "dynamic_background":
                 success = self._download_dynamic_background_video(result)
             else:
-                # 普通图片下载
+                # See code.
                 with requests.get(result, timeout=5) as img_resp:
                     if img_resp.status_code == 200:
                         self._save_image(img_resp.content)
@@ -236,7 +238,7 @@ class BackgroundImageDownloader(BaseThread):
 
             if success:
                 setattr(self.ctx.custom_config, self.config_key, datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
-                # 使用队列连接确保线程安全
+                # See code.
                 self.image_downloaded.emit(True)
 
         except Exception as e:
@@ -340,11 +342,11 @@ class HomeInterface(BaseInterface):
     """主页界面"""
 
     def __init__(self, ctx: ZContext, parent=None):
-        # 初始化父类
+        # See code.
         BaseInterface.__init__(
             self,
             object_name="home_interface",
-            nav_text_cn="仪表盘",
+            nav_text_cn=Lng.UI_DASHBOARD,
             nav_icon=FluentIcon.HOME,
             parent=parent,
         )
@@ -353,13 +355,13 @@ class HomeInterface(BaseInterface):
         self._saved_area_margins = None
         self._ready: bool = False
 
-        # 监听背景刷新信号，确保主题色在背景变化时更新
+        # ，
         self._last_reload_banner_signal = False
         self._last_applied_theme_color: tuple[int, int, int] | None = None
 
-        # 记录上次自动检查更新的时间
+        # See code.
         self._last_auto_check_time = 0
-        self._auto_check_interval = 300  # 5分钟冷却时间
+        self._auto_check_interval = 300  # 5
 
         self._init_check_runners()
         self._init_ui()
@@ -372,30 +374,30 @@ class HomeInterface(BaseInterface):
         main_layout.addWidget(self._banner_widget)
 
         v_layout = QVBoxLayout(self._banner_widget)
-        # 边缘距离由子布局控制，避免与子布局叠加导致超过 16px
+        # ， 16px
         v_layout.setContentsMargins(0, 0, 0, 0)
         v_layout.setSpacing(5)
         v_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignJustify)
 
-        # 顶部留白 64px
+        # 64px
         v_layout.addItem(QSpacerItem(10, 64, QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum))
 
-        # 底部区域 (公告卡片 + 启动按钮 + 按钮组)
+        # ( +  + )
         bottom_bar = QWidget()
         bottom_bar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         h2_layout = QHBoxLayout(bottom_bar)
 
         h2_layout.setContentsMargins(32, 32, 0, 32)
 
-        # 公告卡片
+        # See code.
         self.notice_container = NoticeCard(self.ctx.project_config.notice_url)
         apply_shadow(self.notice_container, blur=28, offset_x=0, offset_y=8, alpha=150)
         h2_layout.addWidget(self.notice_container, alignment=Qt.AlignmentFlag.AlignBottom)
 
         h2_layout.addStretch()
 
-        # 启动游戏按钮布局
-        self.start_button = PillPushButton(FluentIcon.PLAY_SOLID, '启动一条龙')
+        # See code.
+        self.start_button = PillPushButton(FluentIcon.PLAY_SOLID, gt(Lng.UI_LAUNCH_ONEDRAGON))
         self.start_button.setObjectName("start_button")
         self.start_button.setFont(QFont("Microsoft YaHei", 16, QFont.Weight.Bold))
         self.start_button.setFixedHeight(48)
@@ -403,24 +405,24 @@ class HomeInterface(BaseInterface):
         self.start_button.clicked.connect(self._on_start_game)
         apply_shadow(self.start_button, blur=24, offset_x=0, offset_y=6, alpha=140)
 
-        # 保存黑色和黄色图标
+        # See code.
         self._black_icon = FluentIcon.PLAY_SOLID.icon(color=QColor("#000000"))
         self._yellow_icon = FluentIcon.PLAY_SOLID.icon(color=QColor("#FFDB29"))
 
-        # 连接悬停事件
+        # See code.
         self.start_button.enterEvent = self._on_button_enter
         self.start_button.leaveEvent = self._on_button_leave
 
-        # 添加启动按钮到布局
+        # See code.
         h2_layout.addWidget(self.start_button, alignment=Qt.AlignmentFlag.AlignBottom)
 
-        # 按钮组
+        # See code.
         self.button_group = ButtonGroup(self.ctx)
         self.button_group.setMaximumHeight(320)
         self._apply_button_group_shadows()
         h2_layout.addWidget(self.button_group, alignment=Qt.AlignmentFlag.AlignVCenter)
 
-        # 将底部容器添加到主垂直布局
+        # See code.
         v_layout.addWidget(bottom_bar)
 
         QTimer.singleShot(0, self._update_start_button_style_from_banner)
@@ -456,12 +458,12 @@ class HomeInterface(BaseInterface):
             current_version = app_utils.get_launcher_version()
             latest_stable, latest_beta = ctx.git_service.get_latest_tag()
 
-            # 根据当前版本是否包含 -beta 来确定比较通道
+            # -beta
             if current_version and '-beta' in current_version:
-                # 测试通道：与最新测试版比较；若不存在测试版，则和稳定版比较
+                # ：；，
                 target_latest = latest_beta or latest_stable
             else:
-                # 稳定通道：与最新稳定版比较；若不存在稳定版，则视为已最新
+                # ：；，
                 target_latest = latest_stable or current_version
 
             return current_version != target_latest
@@ -486,7 +488,7 @@ class HomeInterface(BaseInterface):
             Qt.ConnectionType.QueuedConnection
         )
 
-        # 初始化背景下载器
+        # See code.
         self._version_poster_downloader = BackgroundImageDownloader(self.ctx, "version_poster", self)
         self._version_poster_downloader.image_downloaded.connect(
             self.reload_banner,
@@ -532,14 +534,14 @@ class HomeInterface(BaseInterface):
         if self._banner_widget:
             self._banner_widget.resume_media()
 
-        # 设置顶部边距为0，让海报覆盖标题栏；同时切换标题栏首页模式
+        # 0，；
         if self.main_window:
             if self._saved_area_margins is None:
                 self._saved_area_margins = self.main_window.areaLayout.contentsMargins()
             self.main_window.areaLayout.setContentsMargins(0, 0, 0, 0)
             self._set_title_bar_home_mode(True)
 
-        # 检查是否满足自动检查的冷却时间
+        # See code.
         current_time = time.time()
         should_check = (current_time - self._last_auto_check_time) > self._auto_check_interval
 
@@ -552,11 +554,11 @@ class HomeInterface(BaseInterface):
                 self._check_launcher_runner.start()
             self._last_auto_check_time = current_time
 
-        # Banner 刷新检查不需要冷却，因为它依赖信号
+        # Banner ，
         if not self._check_banner_runner.isRunning():
             self._check_banner_runner.start()
 
-        # 根据配置启动相应的背景下载器
+        # See code.
         background_type = self.ctx.custom_config.background_type
         if background_type == BackgroundTypeEnum.VERSION_POSTER.value.value:
             if not self._version_poster_downloader.isRunning():
@@ -568,10 +570,10 @@ class HomeInterface(BaseInterface):
             if not self._dynamic_background_downloader.isRunning():
                 self._dynamic_background_downloader.start()
 
-        # 检查背景是否需要刷新
+        # See code.
         self._check_banner_reload_signal()
 
-        # 初始化主题色，避免navbar颜色闪烁
+        # ，navbar
         self._update_start_button_style_from_banner()
 
         self._refresh_ready_state()
@@ -589,7 +591,7 @@ class HomeInterface(BaseInterface):
         if self._banner_widget:
             self._banner_widget.pause_media()
 
-        # 停止所有下载器，避免后台占用资源
+        # ，
         if self._version_poster_downloader.isRunning():
             self._version_poster_downloader.stop()
         if self._static_background_downloader.isRunning():
@@ -615,8 +617,8 @@ class HomeInterface(BaseInterface):
     def _show_info_bar(self, title: str, content: str, duration: int = 20000):
         """显示信息条（手动定位，避免标题栏遮挡）"""
         bar = InfoBar.success(
-            title=title,
-            content=content,
+            title=gt(title),
+            content=gt(content),
             orient=Qt.Orientation.Horizontal,
             isClosable=True,
             position=InfoBarPosition.NONE,
@@ -632,9 +634,9 @@ class HomeInterface(BaseInterface):
         self._ready = len(issues) == 0
         self._apply_button_icon()
         if self._ready:
-            self.start_button.setText('启动一条龙')
+            self.start_button.setText(gt(Lng.UI_LAUNCH_ONEDRAGON))
         else:
-            self.start_button.setText(f'{len(issues)} 项待配置 ')
+            self.start_button.setText(f'{len(issues)} {gt(Lng.UI_K_667D1FC8F5)} ')
 
     def _find_widget_by_name(self, name: str) -> QWidget | None:
         stacked = self.main_window.stackedWidget
@@ -678,13 +680,13 @@ class HomeInterface(BaseInterface):
     def _on_button_enter(self, event):
         """按钮悬停事件"""
         self.start_button.setIcon(self._yellow_icon)
-        # 调用父类的 enterEvent
+        # enterEvent
         PillPushButton.enterEvent(self.start_button, event)
 
     def _on_button_leave(self, event):
         """按钮离开悬停事件"""
         self.start_button.setIcon(self._black_icon)
-        # 调用父类的 leaveEvent
+        # leaveEvent
         PillPushButton.leaveEvent(self.start_button, event)
 
     def reload_banner(self, show_notification: bool = False) -> None:
@@ -693,14 +695,14 @@ class HomeInterface(BaseInterface):
         :param show_notification: 是否显示提示
         :return:
         """
-        # 检查widget是否仍然有效
+        # widget
         if not self._banner_widget or not self._banner_widget.isVisible():
             return
 
         try:
-            # 更新背景图片（Banner.set_media 会自动重新提取主题色）
+            # （Banner.set_media ）
             self._banner_widget.set_media(self.choose_banner_media())
-            # 依据背景重新计算按钮配色
+            # See code.
             self._update_start_button_style_from_banner()
             self.ctx.signal.reload_banner = False
             if show_notification:
@@ -710,7 +712,7 @@ class HomeInterface(BaseInterface):
 
     def choose_banner_media(self) -> str:
         """选择主页背景媒体文件"""
-        # 获取背景图片路径
+        # See code.
         custom_banner_path = Path(os_utils.get_path_under_work_dir('custom', 'assets', 'ui')) / 'banner'
         ui_dir = Path(os_utils.get_path_under_work_dir('assets', 'ui'))
         version_poster_path = ui_dir / 'version_poster.webp'
@@ -718,12 +720,12 @@ class HomeInterface(BaseInterface):
         dynamic_background_path = ui_dir / 'dynamic_background.webm'
         index_banner_path = ui_dir / 'index.png'
 
-        # 主页背景优先级：自定义 > 枚举选项 > index.png
-        # 检测自定义背景文件（支持图片和视频）
+        # ： >  > index.png
+        # （）
         if self.ctx.custom_config.custom_banner and custom_banner_path.exists() and custom_banner_path.is_file():
             return str(custom_banner_path)
 
-        # 根据枚举类型选择背景
+        # See code.
         background_type = self.ctx.custom_config.background_type
         if background_type == BackgroundTypeEnum.VERSION_POSTER.value.value and version_poster_path.exists():
             return str(version_poster_path)
@@ -748,7 +750,7 @@ class HomeInterface(BaseInterface):
 
         theme_color = self._get_theme_color()
 
-        # 跳过未变化的主题色
+        # See code.
         if theme_color == self._last_applied_theme_color:
             return
         self._last_applied_theme_color = theme_color

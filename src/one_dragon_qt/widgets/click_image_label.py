@@ -24,7 +24,7 @@ class ImageScaleEnum(Enum):
 class ClickImageLabel(ImageLabel):
 
     clicked_with_pos = Signal(int, int)
-    right_clicked_with_pos = Signal(int, int)  # 新增右键点击信号
+    right_clicked_with_pos = Signal(int, int)  # See code.
     drag_released = Signal(int, int, int, int)
 
     def __init__(self, parent: QWidget = None):
@@ -55,20 +55,20 @@ class ClickImageLabel(ImageLabel):
             image_source: 图片源，可以是文件路径字符串或OpenCV RGB格式的numpy数组
         """
         if isinstance(image_source, str):
-            # 从文件路径加载图片
+            # See code.
             if not os.path.exists(image_source):
-                return  # 无效图片，不显示任何内容
+                return  # ，
 
             pixmap = QPixmap(image_source)
             if pixmap.isNull():
-                return  # 无效图片，不显示任何内容
+                return  # ，
         elif isinstance(image_source, np.ndarray):
-            # 从OpenCV RGB格式数组加载图片
+            # OpenCV RGB
             pixmap = self._numpy_to_pixmap(image_source)
             if pixmap is None:
-                return  # 无效图片，不显示任何内容
+                return  # ，
         else:
-            return  # 不支持的格式，不显示任何内容
+            return  # ，
 
         self.setImage(pixmap)
 
@@ -82,30 +82,30 @@ class ClickImageLabel(ImageLabel):
             转换后的QPixmap对象，转换失败时返回None
         """
         try:
-            # 确保数据类型为uint8
+            # uint8
             if image_array.dtype != np.uint8:
                 image_array = image_array.astype(np.uint8)
 
-            # 确保数据在内存中是连续的，这对于QImage从内存缓冲区创建很重要
+            # ，QImage
             if not image_array.flags['C_CONTIGUOUS']:
                 image_array = np.ascontiguousarray(image_array)
 
-            if image_array.ndim == 3 and image_array.shape[2] == 3:  # 彩色RGB图
+            if image_array.ndim == 3 and image_array.shape[2] == 3:  # RGB
                 height, width, _ = image_array.shape
                 bytes_per_line = 3 * width
                 q_format = QImage.Format.Format_RGB888
-            elif image_array.ndim == 2:  # 灰度图
+            elif image_array.ndim == 2:  # See code.
                 height, width = image_array.shape
                 bytes_per_line = width
                 q_format = QImage.Format.Format_Grayscale8
             else:
-                # 不支持的数组形状
+                # See code.
                 return None
 
-            # 创建QImage
+            # QImage
             q_image = QImage(image_array.data, width, height, bytes_per_line, q_format)
 
-            # 创建QImage的深拷贝，以防原始numpy数组被回收导致图像数据丢失
+            # QImage，numpy
             return QPixmap.fromImage(q_image.copy())
         except Exception:
             return None

@@ -16,6 +16,7 @@ from zzz_od.application.hollow_zero.lost_void.operation.interact.lost_void_artif
 from zzz_od.application.hollow_zero.lost_void.operation.interact.lost_void_choose_common import LostVoidChooseCommon
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class LostVoidBangbooStore(ZOperation):
@@ -23,11 +24,11 @@ class LostVoidBangbooStore(ZOperation):
     def __init__(self, ctx: ZContext):
         ZOperation.__init__(self, ctx, op_name='迷失之地-邦布商店')
 
-        self.refresh_times: int = 0  # 刷新次数
-        self.store_type: str = '标识-金币'  # 商店类型
-        self.slide_to_right: bool = False  # 滑动到右侧看更多的商品
+        self.refresh_times: int = 0  # See code.
+        self.store_type: str = '标识-金币'  # See code.
+        self.slide_to_right: bool = False  # See code.
 
-    @operation_node(name='识别商店类型', is_start_node=True)
+    @operation_node(Lng.OP_K_F4CB29BD98, is_start_node=True)
     def check_store_type(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '迷失之地-邦布商店', '标识-金币')
         if result.is_success:
@@ -39,14 +40,14 @@ class LostVoidBangbooStore(ZOperation):
             self.store_type = result.status
             return self.round_success(result.status)
 
-        return self.round_retry(status='未识别商店类型', wait=1)
+        return self.round_retry(status=Lng.STATUS_K_71D5621A58, wait=1)
 
-    @node_from(from_name='识别商店类型')
-    @node_from(from_name='识别商店类型', success=False)
-    @node_from(from_name='确认后处理')
-    @operation_node(name='购买藏品')
+    @node_from(from_name=Lng.OP_K_F4CB29BD98)
+    @node_from(from_name=Lng.OP_K_F4CB29BD98, success=False)
+    @node_from(from_name=Lng.OP_K_5CE14D24BA)
+    @operation_node(Lng.OP_K_FEEBB847C2)
     def buy_artifact_gold(self) -> OperationRoundResult:
-        # 移动鼠标到空的区域 防止阻碍识别
+        # See code.
         area = self.ctx.screen_loader.get_area('迷失之地-邦布商店', '文本-详情')
         self.ctx.controller.mouse_move(area.center + Point(0, 100))
         time.sleep(0.1)
@@ -61,7 +62,7 @@ class LostVoidBangbooStore(ZOperation):
             if not self.ctx.lost_void.challenge_config.store_gold:
                 return self.round_fail('不使用金币购买')
 
-        # 按刷新之后的确认
+        # See code.
         result = self.round_by_find_and_click_area(self.last_screenshot, '迷失之地-邦布商店', '按钮-刷新-确认')
         if result.is_success:
             self.refresh_times += 1
@@ -69,15 +70,15 @@ class LostVoidBangbooStore(ZOperation):
 
         screen_name = self.check_and_update_current_screen()
         if screen_name != '迷失之地-邦布商店':
-            # 进入本指令之前 有可能识别错画面
-            # 处理小概率可能会漏掉的武备升级环节
+            # See code.
+            # See code.
             if screen_name == '迷失之地-通用选择':
                 op = LostVoidChooseCommon(self.ctx)
                 op_result = op.execute()
                 if op_result.success:
                     return self.round_wait(status='武备升级', wait=1)
                 else:
-                    return self.round_retry(status='武备升级失败', wait=1)
+                    return self.round_retry(status=Lng.STATUS_K_7E4F7869E6, wait=1)
             return self.round_retry(status=f'当前画面 {screen_name}', wait=1)
 
         art_list: List[LostVoidArtifactPos] = self.get_artifact_pos(self.last_screenshot)
@@ -88,7 +89,7 @@ class LostVoidBangbooStore(ZOperation):
                 self.ctx.controller.drag_to(start=start, end=end)
                 self.slide_to_right = True
                 return self.round_wait(status='向右滑动')
-            return self.round_retry(status='未识别可购买藏品', wait=1)
+            return self.round_retry(status=Lng.STATUS_K_E8F6ECFCB4, wait=1)
 
         priority_list: List[LostVoidArtifactPos] = self.ctx.lost_void.get_artifact_by_priority(
             art_list, 1,
@@ -107,14 +108,14 @@ class LostVoidBangbooStore(ZOperation):
 
             result = self.round_by_find_and_click_area(self.last_screenshot, '迷失之地-邦布商店', '按钮-刷新-可用')
             if result.is_success:
-                self.slide_to_right = False  # 刷新后 重置滑动
+                self.slide_to_right = False  # See code.
                 return self.round_wait(result.status, wait=1)
 
-            # 不可以刷新了 就不管优先级都买了
+            # See code.
             priority_list = self.ctx.lost_void.get_artifact_by_priority(art_list, len(art_list))
 
         if len(priority_list) == 0:
-            return self.round_retry(status='按优先级选择藏品失败', wait=1)
+            return self.round_retry(status=Lng.STATUS_K_C479A8FC65, wait=1)
 
         target: LostVoidArtifactPos = priority_list[0]
         target_item: LostVoidArtifact = target.artifact
@@ -133,7 +134,7 @@ class LostVoidBangbooStore(ZOperation):
             screen_name='迷失之地-邦布商店'
         )
 
-        # 识别价格
+        # See code.
         area = self.ctx.screen_loader.get_area('迷失之地-邦布商店', '区域-价格')
         part = cv2_utils.crop_image_only(screen, area.rect)
         mask = cv2.inRange(part, (200, 200, 200), (255, 255, 255))
@@ -150,7 +151,7 @@ class LostVoidBangbooStore(ZOperation):
                 for artifact_pos in artifact_pos_list:
                     artifact_pos.add_price(price, mr.rect)
 
-        # 识别购买按钮
+        # See code.
         area = self.ctx.screen_loader.get_area('迷失之地-邦布商店', '区域-购买按钮')
         part = cv2_utils.crop_image_only(screen, area.rect)
         mask = cv2.inRange(part, (200, 200, 200), (255, 255, 255))
@@ -158,7 +159,7 @@ class LostVoidBangbooStore(ZOperation):
         to_ocr = cv2.bitwise_and(part, part, mask=mask)
         ocr_result_map = self.ctx.ocr.run_ocr(to_ocr)
         for ocr_result, mrl in ocr_result_map.items():
-            if not str_utils.find_by_lcs(gt('购买', 'game'), ocr_result):
+            if not str_utils.find_by_lcs(gt(Lng.GAME_K_BDC336339C, 'game'), ocr_result):
                 continue
 
             for mr in mrl:
@@ -191,15 +192,15 @@ class LostVoidBangbooStore(ZOperation):
 
         return True
 
-    @node_from(from_name='购买藏品')
-    @operation_node(name='点击确认')
+    @node_from(from_name=Lng.OP_K_FEEBB847C2)
+    @operation_node(Lng.OP_K_6ED49836C2)
     def click_confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(screen_name='迷失之地-邦布商店', area_name='按钮-购买-确认',
                                                  success_wait=1, retry_wait=1,
                                                  until_not_find_all=[('迷失之地-邦布商店', '按钮-购买-确认')])
 
-    @node_from(from_name='点击确认')
-    @operation_node(name='确认后处理')
+    @node_from(from_name=Lng.OP_K_6ED49836C2)
+    @operation_node(Lng.OP_K_5CE14D24BA)
     def after_confirm(self) -> OperationRoundResult:
         """
         处理可能出现的武备升级环节
@@ -213,14 +214,14 @@ class LostVoidBangbooStore(ZOperation):
             if op_result.success:
                 return self.round_wait(status='武备升级', wait=1)
             else:
-                return self.round_retry(status='武备升级失败', wait=1)
+                return self.round_retry(status=Lng.STATUS_K_7E4F7869E6, wait=1)
         elif screen_name == '迷失之地-邦布商店':
             return self.round_success(status=self.store_type, wait=1)
         else:
             return self.round_retry(status=f'未知画面 {screen_name}', wait=1)
 
-    @node_from(from_name='购买藏品', success=False)
-    @operation_node(name='购买结束')
+    @node_from(from_name=Lng.OP_K_FEEBB847C2, success=False)
+    @operation_node(Lng.OP_K_C29E357EA0)
     def finish(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(screen_name='迷失之地-邦布商店', area_name='按钮-返回',
                                                  success_wait=1, retry_wait=1,

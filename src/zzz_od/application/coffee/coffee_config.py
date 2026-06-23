@@ -4,6 +4,7 @@ from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.operation.application.application_config import ApplicationConfig
 from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAdapter
 from zzz_od.game_data.map_area import TransportPoint
+from one_dragon.i18n import Lng
 
 
 class CoffeeTransportPoint(Enum):
@@ -14,20 +15,20 @@ class CoffeeTransportPoint(Enum):
 
 class CoffeeChooseWay(Enum):
 
-    PLAN_PRIORITY = ConfigItem('优先体力计划', desc='优先选择符合体力计划的咖啡，实战模拟室计划会选浓缩咖啡，没有匹配时选择汀曼特调')
-    TINMAN_ONLY = ConfigItem('汀曼特调', desc='只选择汀曼特调')
-    ESPRESSO_ONLY = ConfigItem('浓缩咖啡', desc='只选择浓缩咖啡')
+    PLAN_PRIORITY = ConfigItem(Lng.UI_K_3B962CEB2F, desc='优先选择符合体力计划的咖啡，实战模拟室计划会选浓缩咖啡，没有匹配时选择汀曼特调')
+    TINMAN_ONLY = ConfigItem(Lng.UI_K_93A3735916, desc='只选择汀曼特调')
+    ESPRESSO_ONLY = ConfigItem(Lng.UI_K_54E63A4221, desc='只选择浓缩咖啡')
 
 
 class CoffeeChallengeWay(Enum):
 
-    ALL = ConfigItem('全都挑战')
-    ONLY_PLAN = ConfigItem('只挑战体力计划')
-    NONE = ConfigItem('不挑战')
+    ALL = ConfigItem(Lng.UI_K_D19FE76121)
+    ONLY_PLAN = ConfigItem(Lng.UI_K_49B37C08FE)
+    NONE = ConfigItem(Lng.UI_K_25DD8A1E65)
 
 class CoffeeCardNumEnum(Enum):
-    # 注意需要跟charge_plan_config.CardNumEnum一致
-    DEFAULT = ConfigItem('默认数量', desc='挑战体力计划外的副本时，按游戏内设数量')
+    # charge_plan_config.CardNumEnum
+    DEFAULT = ConfigItem(Lng.UI_K_F80E7F371B, desc='挑战体力计划外的副本时，按游戏内设数量')
     NUM_1 = ConfigItem('1', desc='挑战体力计划外的副本时，选择最少数量')
 
 

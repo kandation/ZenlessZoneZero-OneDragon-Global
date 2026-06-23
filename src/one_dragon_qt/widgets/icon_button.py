@@ -7,6 +7,7 @@ from qfluentwidgets import (
 )
 from qfluentwidgets.common.overload import singledispatchmethod
 
+from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.widgets.teaching_tip import TeachingTip
 
 
@@ -33,7 +34,7 @@ class IconButton(TransparentToolButton):
         self.__init__(parent)
         self.setIcon(icon)
 
-        # 处理工具提示
+        # See code.
         if isTooltip:
             self.installEventFilter(self)
 
@@ -50,28 +51,28 @@ class IconButton(TransparentToolButton):
 
     def _show_tooltip(self) -> None:
         """显示工具提示。"""
-        self._hide_tooltip()  # 先关闭已有的 tip
+        self._hide_tooltip()  # tip
         self._tooltip = TeachingTip.create(
             target=self,
-            title=self.tip_title,
-            content=self.tip_content,
+            title=gt(self.tip_title),
+            content=gt(self.tip_content),
             tailPosition=TeachingTipTailPosition.RIGHT,
             isClosable=False,
             duration=-1,
             parent=self,
         )
-        # 设置偏移
+        # See code.
         if self._tooltip:
             tooltip_pos = self.mapToGlobal(self.rect().topRight())
 
-            tooltip_pos.setX(tooltip_pos.x() - self._tooltip.size().width() - 40)  # 水平偏移
-            tooltip_pos.setY(tooltip_pos.y() - self._tooltip.size().height() / 2 + 35)  # 垂直偏移
+            tooltip_pos.setX(tooltip_pos.x() - self._tooltip.size().width() - 40)  # See code.
+            tooltip_pos.setY(tooltip_pos.y() - self._tooltip.size().height() / 2 + 35)  # See code.
 
             self._tooltip.move(tooltip_pos)
 
     def _hide_tooltip(self) -> None:
         """隐藏工具提示。"""
-        # 先置 None 防止 close() 触发事件时重入
+        # None  close()
         tip = self._tooltip
         self._tooltip = None
         if tip is not None:

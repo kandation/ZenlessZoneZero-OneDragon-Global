@@ -68,7 +68,7 @@ class VirtualGamepadController(PcButtonController):
         self.pad.update()
 
         if press:
-            if press_time is None:  # 按住不放
+            if press_time is None:  # See code.
                 return
         else:
             if press_time is None:

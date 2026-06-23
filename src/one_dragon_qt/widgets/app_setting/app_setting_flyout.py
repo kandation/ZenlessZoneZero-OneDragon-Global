@@ -38,7 +38,7 @@ class AppSettingFlyout(FlyoutViewBase):
         layout.setSpacing(8)
         self._setup_ui(layout)
 
-        # 去掉 SettingCard 在 flyout 中多余的卡片边框和背景
+        # SettingCard  flyout
         for card in self.findChildren(SettingCard):
             card.paintEvent = lambda _e: None
 
@@ -48,7 +48,7 @@ class AppSettingFlyout(FlyoutViewBase):
     def borderColor(self) -> QColor:
         return QColor(0, 0, 0, 0)
 
-    # ---------- 子类实现 ----------
+    # ----------  ----------
 
     def _setup_ui(self, layout: QVBoxLayout) -> None:
         raise NotImplementedError
@@ -56,7 +56,7 @@ class AppSettingFlyout(FlyoutViewBase):
     def init_config(self) -> None:
         raise NotImplementedError
 
-    # ---------- 统一显示逻辑 ----------
+    # ----------  ----------
 
     @classmethod
     def show_flyout(
@@ -67,7 +67,7 @@ class AppSettingFlyout(FlyoutViewBase):
         parent: QWidget | None = None,
     ) -> TeachingTip:
         """显示配置弹出框，防止重复弹出。"""
-        # 读取基类上的共享引用，确保所有子类互斥
+        # ，
         prev = AppSettingFlyout._current_tip
         if prev is not None:
             try:

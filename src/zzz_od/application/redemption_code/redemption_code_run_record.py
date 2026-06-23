@@ -9,8 +9,8 @@ from zzz_od.application.redemption_code.redemption_code_config import (
 
 @dataclass
 class RedemptionCode:
-    code: str  # 兑换码
-    end_dt: str  # 失效日期
+    code: str  # See code.
+    end_dt: str  # See code.
 
 
 class RedemptionCodeRunRecord(AppRunRecord):
@@ -43,10 +43,10 @@ class RedemptionCodeRunRecord(AppRunRecord):
         config = RedemptionCodeConfig()
         merged: dict[str, int] = {}
 
-        # 先从 sample 配置读取
+        # sample
         merged.update(self._get_codes_from_config(config.sample_config))
 
-        # 再用用户配置覆盖（用户配置优先）
+        # （）
         merged.update(self._get_codes_from_config(config.user_config))
 
         return [

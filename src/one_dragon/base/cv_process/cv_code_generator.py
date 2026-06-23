@@ -55,14 +55,14 @@ class CvCodeGenerator:
                 op_name = step.params.get('op')
                 cv2_op = step.op_map.get(op_name)
                 kernel_size = step.params.get('kernel_size')
-                # 在代码中直接使用cv2的枚举值，并附上注释
+                # cv2，
                 line = f"mask = cv2.morphologyEx(mask, cv2.{cv2_op}, np.ones(({kernel_size}, {kernel_size}), np.uint8))  # {op_name}"
             elif isinstance(step, CvFindContoursStep):
                 mode_name = step.params.get('mode')
                 method_name = step.params.get('method')
                 cv2_mode = step.mode_map.get(mode_name)
                 cv2_method = step.method_map.get(method_name)
-                # 在代码中直接使用cv2的枚举值，并附上注释
+                # cv2，
                 line = f"contours, _ = cv2.findContours(mask, cv2.{cv2_mode}, cv2.{cv2_method})  # mode={mode_name}, method={method_name}"
             elif isinstance(step, CvStepFilterByArea):
                 min_area = step.params.get('min_area')

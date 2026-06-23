@@ -26,6 +26,7 @@ from zzz_od.application.hollow_zero.lost_void.operation.lost_void_move_by_det im
 from zzz_od.auto_battle.auto_battle_dodge_context import YoloStateEventEnum
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.game_data.agent import CommonAgentStateEnum
+from one_dragon.i18n import Lng
 
 
 class LostVoidContext:
@@ -36,15 +37,15 @@ class LostVoidContext:
         self.detector: LostVoidDetector | None = None
         self.challenge_config: LostVoidChallengeConfig | None = None
 
-        self.all_artifact_list: list[LostVoidArtifact] = []  # 武备 + 鸣徽
-        self.gear_by_name: dict[str, LostVoidArtifact] = {}  # key=名称 value=武备
-        self.cate_2_artifact: dict[str, list[LostVoidArtifact]] = {}  # key=分类 value=藏品
+        self.all_artifact_list: list[LostVoidArtifact] = []  # +
+        self.gear_by_name: dict[str, LostVoidArtifact] = {}  # key= value=
+        self.cate_2_artifact: dict[str, list[LostVoidArtifact]] = {}  # key= value=
 
-        self.investigation_strategy_list: list[LostVoidInvestigationStrategy] = []  # 调查战略
+        self.investigation_strategy_list: list[LostVoidInvestigationStrategy] = []  # See code.
 
-        self.predefined_team_idx: int = -1  # 本次挑战所使用的预备编队
-        self.priority_updated: bool = False  # 动态优先级是否已经更新
-        self.dynamic_priority_list: list[str] = []  # 动态获取的优先级列表
+        self.predefined_team_idx: int = -1  # See code.
+        self.priority_updated: bool = False  # See code.
+        self.dynamic_priority_list: list[str] = []  # See code.
 
     def init_before_run(self) -> None:
         self.priority_updated = False
@@ -259,7 +260,7 @@ class LostVoidContext:
 
         to_sort_list = []
 
-        # 取出与分类名称长度一致的前缀 用LCS来判断对应的cate分类
+        # LCScate
         for cate in self.cate_2_artifact.keys():
             cate_name = gt(cate, 'game')
 
@@ -270,14 +271,14 @@ class LostVoidContext:
                 prefix = name_full_str[:len(cate_name)]
                 to_sort_list.append((cate, str_utils.longest_common_subsequence_length(prefix, cate_name)))
 
-        # cate分类使用LCS排序
+        # cateLCS
         to_sort_list.sort(key=lambda x: x[1], reverse=True)
         sorted_cate_list = [x[0] for x in to_sort_list] + ['卡牌', '无详情']
 
-        # 按排序后的cate去匹配对应的藏品
+        # cate
         for cate in sorted_cate_list:
             art_list = self.cate_2_artifact[cate]
-            # 符合分类的情况下 判断后缀和藏品名字是否一致
+            # See code.
             for art in art_list:
                 art_name = gt(art.name, 'game')
                 suffix = name_full_str[-len(art_name):]
@@ -343,17 +344,17 @@ class LostVoidContext:
         :param screen_name: 当前界面名称，用于读取“区域-藏品名称”
         :return:
         """
-        # 识别其它标识
+        # See code.
         title_word_list = [
-            gt('有同流派武备', 'game'),
-            gt('已选择', 'game'),
-            gt('齿轮硬币不足', 'game'),
+            gt(Lng.GAME_K_1B3969E363, 'game'),
+            gt(Lng.GAME_K_F08AFD1F82, 'game'),
+            gt(Lng.GAME_K_96D0694EDB, 'game'),
             gt('NEW!', 'game')
         ]
 
         artifact_pos_list = self._build_artifact_candidates_from_name_ocr(screen, screen_name)
 
-        # 识别武备分支
+        # See code.
         if to_choose_gear_branch:
             for branch in ['a', 'b']:
                 template_id = f'gear_branch_{branch}'
@@ -364,10 +365,10 @@ class LostVoidContext:
                 if mrl is None or mrl.max is None:
                     continue
 
-                # 找横坐标最接近的藏品
+                # See code.
                 closest_artifact_pos: LostVoidArtifactPos | None = None
                 for artifact_pos in artifact_pos_list:
-                    # 标识需要在藏品的右方
+                    # See code.
                     if not mrl.max.rect.x1 > artifact_pos.rect.center.x:
                         continue
 
@@ -381,7 +382,7 @@ class LostVoidContext:
 
                 if closest_artifact_pos is not None:
                     original_artifact = closest_artifact_pos.artifact
-                    # 分支标识按OCR候选直接派生，不依赖本地藏品库
+                    # OCR，
                     closest_artifact_pos.artifact = LostVoidArtifact(
                         category=original_artifact.category,
                         name=f'{original_artifact.name}-{branch}',
@@ -390,16 +391,16 @@ class LostVoidContext:
                         template_id=original_artifact.template_id,
                     )
 
-        # 标题标识（已选择/NEW/齿轮硬币不足）仍按全图OCR做空间关联
+        # （/NEW/）OCR
         ocr_result_map = self.ctx.ocr.run_ocr(screen)
         for ocr_result, mrl in ocr_result_map.items():
             title_idx: int = str_utils.find_best_match_by_difflib(ocr_result, title_word_list)
             if title_idx is None or title_idx < 0:
                 continue
-            # 找横坐标最接近的藏品
+            # See code.
             closest_artifact_pos: LostVoidArtifactPos | None = None
             for artifact_pos in artifact_pos_list:
-                # 标题需要在藏品的上方
+                # See code.
                 if not mrl.max.rect.y2 < artifact_pos.rect.y1:
                     continue
 
@@ -412,20 +413,20 @@ class LostVoidContext:
                     closest_artifact_pos = artifact_pos
 
             if closest_artifact_pos is not None:
-                if title_idx == 0:  # 有同流派武备
+                if title_idx == 0:  # See code.
                     closest_artifact_pos.has_same_style = True
-                    # “有同流派武备”在该场景可视作已选状态，避免重复点击同一项。
+                    # “”，。
                     closest_artifact_pos.chosen = True
                     closest_artifact_pos.can_choose = False
-                elif title_idx == 1:  # 已选择
+                elif title_idx == 1:  # See code.
                     closest_artifact_pos.chosen = True
                     closest_artifact_pos.can_choose = False
-                elif title_idx == 2:  # 齿轮硬币不足
+                elif title_idx == 2:  # See code.
                     closest_artifact_pos.can_choose = False
                 elif title_idx == 3:  # NEW!
                     closest_artifact_pos.is_new = True
 
-        # artifact_pos_list = [i for i in artifact_pos_list if i.can_choose]  # 这行导致了chosen_list只会是空的
+        # artifact_pos_list = [i for i in artifact_pos_list if i.can_choose]  # chosen_list
 
         display_text = ', '.join([i.artifact.display_name for i in artifact_pos_list]) if len(artifact_pos_list) > 0 else '无'
         primary_cnt = len([i for i in artifact_pos_list if i.is_primary_name])
@@ -482,7 +483,7 @@ class LostVoidContext:
 
         raw_candidates.sort(key=lambda i: (i.rect.center.x, i.rect.center.y))
 
-        # 按x坐标聚合同一卡片，优先保留主选文本
+        # x，
         merged_candidates: list[LostVoidArtifactPos] = []
         for candidate in raw_candidates:
             merged = False
@@ -517,15 +518,15 @@ class LostVoidContext:
             if len(raw_name) == 0:
                 return None, False
 
-            # 例如 “击破: 叩击” -> “击破”，便于和配置里的分类文本做匹配
+            # “: ” -> “”，
             category = raw_category.split('：', 1)[0].split(':', 1)[0].strip()
             if len(category) == 0:
                 category = raw_category
 
             return LostVoidArtifact(category=category, name=raw_name, level='?'), True
 
-        # 卡牌界面常见主标题样式：`「xxx」yyy`
-        # 该结构应视为主选名称，而不是无详情说明文本。
+        # ：`「xxx」yyy`
+        # ，。
         quote_match = re.match(r'^「(.+?)」\s*(.+)$', text)
         if quote_match is not None:
             title = quote_match.group(1).strip()
@@ -534,7 +535,7 @@ class LostVoidContext:
                 name = f'{title} {suffix}'.strip() if len(suffix) > 0 else title
                 return LostVoidArtifact(category='卡牌', name=name, level='?'), True
 
-        # 没有[]结构，归为次选，直接保留原文。
+        # []，，。
         return LostVoidArtifact(category='无详情', name=text, level='?'), False
 
     @staticmethod
@@ -571,7 +572,7 @@ class LostVoidContext:
         for ch in [' ', '　', '·', ':', '：', '[', ']', '【', '】']:
             text = text.replace(ch, '')
 
-        # 常见别名归一
+        # See code.
         if text == '击破':
             return '异常击破'
         return text
@@ -589,7 +590,7 @@ class LostVoidContext:
         if normalized_artifact == normalized_priority:
             return True
 
-        # 允许“异常·击破”与“击破”这类前后缀兼容
+        # “·”“”
         return normalized_artifact in normalized_priority or normalized_priority in normalized_artifact
 
     def _is_priority_rule_match(self, artifact_pos: LostVoidArtifactPos, priority_rule: str) -> bool:
@@ -611,7 +612,7 @@ class LostVoidContext:
         artifact = artifact_pos.artifact
         split_idx = rule.find(' ')
         if split_idx == -1:
-            # 单词条：优先按分类匹配，次选文本可按名称/原文匹配
+            # ：，/
             if self._is_category_match(artifact.category, rule):
                 return True
             if artifact.name == rule:
@@ -671,7 +672,7 @@ class LostVoidContext:
         dedup_text = '; '.join([fmt_artifact(pos, idx) for idx, pos in enumerate(artifact_list)]) if len(artifact_list) > 0 else '无'
         log.debug(f'优先级输入候选(去重后) 共{len(artifact_list)}个: {dedup_text}')
 
-        # 合并动态优先级和静态优先级
+        # See code.
         priority_list_to_consider = []
 
         final_priority_list_1 = self.dynamic_priority_list.copy()
@@ -682,7 +683,7 @@ class LostVoidContext:
         if consider_priority_2 and self.challenge_config.artifact_priority_2:
             priority_list_to_consider.append(self.challenge_config.artifact_priority_2)
 
-        if len(priority_list_to_consider) == 0:  # 两个优先级都是空的时候 强制考虑非优先级的
+        if len(priority_list_to_consider) == 0:  # See code.
             consider_not_in_priority = True
 
         p1_text = ', '.join(final_priority_list_1) if len(final_priority_list_1) > 0 else '空'
@@ -690,7 +691,7 @@ class LostVoidContext:
         log.debug(f'优先级规则 第一优先级={p1_text}')
         log.debug(f'优先级规则 第二优先级={p2_text}')
 
-        priority_idx_list: list[int] = []  # 优先级排序的下标
+        priority_idx_list: list[int] = []  # See code.
         choose_reason_map: dict[int, str] = {}
         ignored_idx_set = set(ignore_idx_list) if ignore_idx_list is not None else set()
         all_idx_list = [i for i in range(len(artifact_list)) if i not in ignored_idx_set]
@@ -706,9 +707,9 @@ class LostVoidContext:
             choose_reason_map[target_idx] = reason
             log.debug(f'候选入队 {fmt_artifact(artifact_list[target_idx], target_idx)} 原因={reason}')
 
-        # 规则：先主选，再次选
+        # ：，
         for group_name, group_idx_list in [('主选', primary_idx_list), ('次选', secondary_idx_list)]:
-            # 1) 主次组内先考虑NEW
+            # 1) NEW
             if consider_priority_new:
                 for level in ['S', 'A', 'B', '?']:
                     for idx in group_idx_list:
@@ -723,7 +724,7 @@ class LostVoidContext:
                             continue
                         add_idx_if_absent(idx, f'{group_name}-NEW优先 命中等级={level}')
 
-            # 2) 按优先级文本匹配（坐标顺序作为同优先级稳定序）
+            # 2) （）
             for list_idx, priority_list in enumerate(priority_list_to_consider):
                 list_name = '第一优先级' if list_idx == 0 else f'第二优先级{list_idx}'
                 for priority_rule in priority_list:
@@ -740,7 +741,7 @@ class LostVoidContext:
                     else:
                         log.debug(f'规则未命中 {group_name}-{list_name} 规则="{priority_rule}"')
 
-            # 3) 其余候选按坐标顺序补齐
+            # 3)
             if consider_not_in_priority:
                 for idx in group_idx_list:
                     if idx in priority_idx_list:
@@ -777,7 +778,7 @@ class LostVoidContext:
         if len(artifact_list) <= 1:
             return artifact_list
 
-        # 按x坐标排序，便于后续处理
+        # x，
         sorted_artifacts = sorted(artifact_list, key=lambda art: art.rect.center.x)
         result = []
 
@@ -786,20 +787,20 @@ class LostVoidContext:
             current_art = sorted_artifacts[i]
             overlapping_arts = [current_art]
 
-            # 找出所有与当前藏品横坐标接近的藏品
+            # See code.
             j = i + 1
             while j < len(sorted_artifacts):
                 next_art = sorted_artifacts[j]
                 x_distance = abs(current_art.rect.center.x - next_art.rect.center.x)
 
-                if x_distance < 100:  # 横坐标太近
+                if x_distance < 100:  # See code.
                     overlapping_arts.append(next_art)
                     log.debug(f'发现重叠藏品: {current_art.artifact.display_name} 和 {next_art.artifact.display_name}, 距离: {x_distance}')
                     j += 1
                 else:
-                    break  # 由于已排序，后面的距离只会更大
+                    break  # ，
 
-            # 在重叠的藏品中选择y坐标最小的（位置最高的）
+            # y（）
             best_art = min(overlapping_arts, key=lambda art: art.rect.center.y)
             result.append(best_art)
 
@@ -807,7 +808,7 @@ class LostVoidContext:
                 removed_arts = [art.artifact.display_name for art in overlapping_arts if art != best_art]
                 log.debug(f'保留 {best_art.artifact.display_name}，移除 {", ".join(removed_arts)}')
 
-            # 跳过所有重叠的藏品
+            # See code.
             i = j
 
         return result

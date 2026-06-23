@@ -28,6 +28,7 @@ from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.transport import Transport
 from zzz_od.operation.turning.turn_compensation import AngleTurnCompensator
 from zzz_od.operation.turning.turn_to_angle import turn_to_angle
+from one_dragon.i18n import Lng
 
 
 class RandomPlayApp(ZApplication):
@@ -63,12 +64,12 @@ class RandomPlayApp(ZApplication):
         self.turn_compensator: AngleTurnCompensator = AngleTurnCompensator(self.ctx.controller)
         self.retried_transport: bool = False
 
-    @node_from(from_name='等待经营画面加载', success=False)
-    @operation_node(name='传送', is_start_node=True)
+    @node_from(from_name=Lng.OP_K_194408A55D, success=False)
+    @operation_node(Lng.OP_TELEPORT, is_start_node=True)
     def transport(self) -> OperationRoundResult:
         if self.previous_node.name == '等待经营画面加载':
             if self.retried_transport:
-                return self.round_fail(status='等待经营画面加载失败，重传送超限')
+                return self.round_fail(status=Lng.STATUS_K_7B679AA32A)
             self.retried_transport = True
 
         self.turn_compensator.clear_pending_sample()
@@ -76,8 +77,8 @@ class RandomPlayApp(ZApplication):
         op = Transport(self.ctx, item.area_name, item.tp_name)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='传送')
-    @operation_node(name='移动交互', node_max_retry_times=10)
+    @node_from(from_name=Lng.OP_TELEPORT)
+    @operation_node(Lng.OP_K_FD8EA6ACC4, node_max_retry_times=10)
     def move_and_interact(self) -> OperationRoundResult:
         """
         录像店-柜台：转向正东后前移再交互
@@ -94,28 +95,28 @@ class RandomPlayApp(ZApplication):
         self.ctx.controller.interact(press=True, press_time=0.2, release=True)
         return self.round_success()
 
-    @node_from(from_name='移动交互')
-    @operation_node(name='等待经营画面加载', node_max_retry_times=10)
+    @node_from(from_name=Lng.OP_K_FD8EA6ACC4)
+    @operation_node(Lng.OP_K_194408A55D, node_max_retry_times=10)
     def wait_run(self) -> OperationRoundResult:
-        # 每日首次。点完关闭按钮后回到本节点重判，防止昨日账本残影或未关闭
+        # 。，
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '昨日账本')
         if result.is_success:
             self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '按钮-关闭')
             return self.round_retry(wait=1)
-        # 识别到"经营状况"就点击一下以保证在该分支。二次运行时，有极低概率"无人咨询"变成"咨询中"并被默认跳转
+        # ""。，""""
         result = self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '经营状况')
         if result.is_success:
             return self.round_success()
-        # 澄辉坪-录像店营业点交互后的专属对话框。前面都没识别到说明被对话框挡住了，点击 "查看经营状况" 推进
+        # -。， ""
         area = self.ctx.screen_loader.get_area('影像店营业', '右侧选项区域')
         result = self.round_by_ocr_and_click(self.last_screenshot, '查看经营状况', area=area)
         if result.is_success:
             return self.round_retry(status=result.status, wait=1)
 
-        return self.round_retry(status='等待经营画面', wait=1)
+        return self.round_retry(status=Lng.STATUS_K_A483462DFC, wait=1)
 
-    @node_from(from_name='等待经营画面加载')
-    @operation_node(name='识别营业状态')
+    @node_from(from_name=Lng.OP_K_194408A55D)
+    @operation_node(Lng.OP_K_48B6430308)
     def check_running(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '正在营业')
         if result.is_success:
@@ -123,14 +124,14 @@ class RandomPlayApp(ZApplication):
         else:
             return self.round_success()
 
-    @node_from(from_name='识别营业状态', status=STATUS_ALREADY_RUNNING)
-    @operation_node(name='关闭经营页面')
+    @node_from(from_name=Lng.OP_K_48B6430308, status=STATUS_ALREADY_RUNNING)
+    @operation_node(Lng.OP_K_C51E2CE295)
     def close_business_page(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '返回',
                                                  retry_wait=1)
 
-    @node_from(from_name='识别营业状态')
-    @operation_node(name='点击宣传员入口')
+    @node_from(from_name=Lng.OP_K_48B6430308)
+    @operation_node(Lng.OP_K_CEED01CD94)
     def click_promoter_entry(self) -> OperationRoundResult:
         """
         在经营状况页面 点击代理人的位置
@@ -139,8 +140,8 @@ class RandomPlayApp(ZApplication):
         return self.round_by_click_area('影像店营业', '宣传员入口',
                                         retry_wait=1)
 
-    @node_from(from_name='点击宣传员入口')
-    @operation_node(name='选择宣传员')
+    @node_from(from_name=Lng.OP_K_CEED01CD94)
+    @operation_node(Lng.OP_K_6BD920BA91)
     def choose_promoter(self) -> OperationRoundResult:
         """
         在经营状况页面 点击代理人的位置
@@ -150,7 +151,7 @@ class RandomPlayApp(ZApplication):
         if not result.is_success:
             return self.round_retry(status=result.status, wait_round_time=1)
 
-        # 已经选择过了 直接返回
+        # See code.
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '换下')
         if result.is_success:
             return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '返回')
@@ -161,7 +162,7 @@ class RandomPlayApp(ZApplication):
         idx = (int(dt[-1]) % 2) + 1
 
         if RANDOM_AGENT_NAME in (target_agent_name_1, target_agent_name_2):
-            # 随机选择
+            # See code.
             self.round_by_click_area('影像店营业', f'宣传员-{idx}', pre_delay=1)
             return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '确认',
                                                      retry_wait=1)
@@ -172,7 +173,7 @@ class RandomPlayApp(ZApplication):
         else:
             candidates = [target_agent_name_2, target_agent_name_1]
 
-        # 依次尝试匹配每个候选代理人（名称 OCR → 头像匹配）
+        # （ OCR → ）
         for agent_name in candidates:
             if self._try_select_agent(agent_name, area):
                 return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '确认',
@@ -180,12 +181,12 @@ class RandomPlayApp(ZApplication):
             log.info(f'代理人匹配失败: {agent_name}')
 
         if self.node_retry_times >= 2:
-            # 滚动多次仍未找到, 兜底选第一个位置
+            # ,
             log.info('滚动多次仍未找到, 选择默认位置')
             self.round_by_click_area('影像店营业', '宣传员-1')
             return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '确认',
                                                      retry_wait=1)
-        # 向下滚动并重试
+        # See code.
         log.info('所有候选代理人匹配失败, 向下滚动重试')
         self.scroll_area('影像店营业', '宣传员列表')
         return self.round_retry(wait=0.5)
@@ -231,8 +232,8 @@ class RandomPlayApp(ZApplication):
             mr.add_offset(area.left_top)
             return mr
 
-    @node_from(from_name='选择宣传员')
-    @operation_node(name='识别录像带主题')
+    @node_from(from_name=Lng.OP_K_6BD920BA91)
+    @operation_node(Lng.OP_K_4AD5271202)
     def check_video_theme(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '经营状况')
         if not result.is_success:
@@ -255,7 +256,7 @@ class RandomPlayApp(ZApplication):
                 idx = target_list.index(results[0])
                 self._need_video_themes.append(self._all_video_themes[idx])
 
-        # 识别不到 随便补充到3个主题
+        # 3
         for theme in self._all_video_themes:
             if len(self._need_video_themes) >= 3:
                 break
@@ -266,8 +267,8 @@ class RandomPlayApp(ZApplication):
         log.info(f'所需主题 {self._need_video_themes}')
         return self.round_success()
 
-    @node_from(from_name='识别录像带主题')
-    @operation_node(name='点击录像带入口')
+    @node_from(from_name=Lng.OP_K_4AD5271202)
+    @operation_node(Lng.OP_K_7ECD39AC72)
     def click_video_entry(self) -> OperationRoundResult:
         """
         在经营状况页面 点击录像带的位置
@@ -276,8 +277,8 @@ class RandomPlayApp(ZApplication):
         return self.round_by_click_area('影像店营业', '录像带入口',
                                         retry_wait=1)
 
-    @node_from(from_name='点击录像带入口')
-    @operation_node(name='识别推荐上架')
+    @node_from(from_name=Lng.OP_K_7ECD39AC72)
+    @operation_node(Lng.OP_K_4706B1DB24)
     def check_recommended(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '推荐上架')
 
@@ -286,10 +287,10 @@ class RandomPlayApp(ZApplication):
 
         return self.round_by_find_area(self.last_screenshot, '影像店营业', '上架筛选', retry_wait=1)
 
-    @node_from(from_name='识别推荐上架', status='上架筛选')
-    @node_from(from_name='上架')
-    @node_from(from_name='上架', success=False)
-    @operation_node(name='上架筛选')
+    @node_from(from_name=Lng.OP_K_4706B1DB24, status=Lng.OP_K_BEDF850D24)
+    @node_from(from_name=Lng.OP_K_4A50988F83)
+    @node_from(from_name=Lng.OP_K_4A50988F83, success=False)
+    @operation_node(Lng.OP_K_BEDF850D24)
     def click_filter(self) -> OperationRoundResult:
         """
         在录像带画面 点击上架筛选
@@ -305,8 +306,8 @@ class RandomPlayApp(ZApplication):
         else:
             return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='上架筛选')
-    @operation_node(name='选择主题')
+    @node_from(from_name=Lng.OP_K_BEDF850D24)
+    @operation_node(Lng.OP_K_E2FB0B7161)
     def choose_theme(self) -> OperationRoundResult:
         """
         选择主题
@@ -337,28 +338,28 @@ class RandomPlayApp(ZApplication):
             else:
                 return self.round_retry(wait=0.5)
 
-        # 找不到 往下滑动
+        # See code.
         start = area.center
         end = start + Point(0, -100)
         self.ctx.controller.drag_to(start=start, end=end)
         return self.round_retry(status=f'未找到{current_target}', wait=1)
 
-    @node_from(from_name='选择主题')
-    @operation_node(name='上架')
+    @node_from(from_name=Lng.OP_K_E2FB0B7161)
+    @operation_node(Lng.OP_K_4A50988F83)
     def choose_onshelf(self) -> OperationRoundResult:
         """
         上架
         :return:
         """
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '下架',)
-        if result.is_success:  # 已经上架了
+        if result.is_success:  # See code.
             return self.round_success()
 
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '上架')
         if not result.is_success:
             return self.round_wait(status=result.status, wait_round_time=1)
 
-        # 这个点击是为了关闭筛选
+        # See code.
         click1 = self.round_by_click_area('影像店营业', '上架')
         click2 = self.round_by_click_area('影像店营业', '上架', pre_delay=0.5)
 
@@ -367,9 +368,9 @@ class RandomPlayApp(ZApplication):
         else:
             return self.round_retry(status=click1.status, wait_round_time=1)
 
-    @node_from(from_name='识别推荐上架', status='推荐上架')
-    @node_from(from_name='上架筛选', status=STATUS_ALL_VIDEO_CHOOSE)
-    @operation_node(name='返回')
+    @node_from(from_name=Lng.OP_K_4706B1DB24, status=Lng.STATUS_K_FADCD89767)
+    @node_from(from_name=Lng.OP_K_BEDF850D24, status=STATUS_ALL_VIDEO_CHOOSE)
+    @operation_node(Lng.UI_K_5F411223CA)
     def back(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '影像店营业', '经营状况')
         if result.is_success:
@@ -378,28 +379,28 @@ class RandomPlayApp(ZApplication):
         return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '返回',
                                                  retry_wait=1)
 
-    @node_from(from_name='返回')
-    @operation_node(name='开始营业')
+    @node_from(from_name=Lng.UI_K_5F411223CA)
+    @operation_node(Lng.OP_K_0FC9608904)
     def start(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '开始营业',
                                                  retry_wait=1)
 
-    @node_from(from_name='开始营业')
-    @operation_node(name='确认营业')
+    @node_from(from_name=Lng.OP_K_0FC9608904)
+    @operation_node(Lng.OP_K_BD70CFD75E)
     def confirm_business(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '开始营业-确认',
                                                  retry_wait=1)
 
-    @node_from(from_name='确认营业')
-    @operation_node(name='营业后确认')
+    @node_from(from_name=Lng.OP_K_BD70CFD75E)
+    @operation_node(Lng.OP_K_9A80B32B43)
     def confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '影像店营业', '营业后确认',
                                                  retry_wait=1)
 
-    @node_from(from_name='营业后确认')
-    @node_from(from_name='关闭经营页面')
+    @node_from(from_name=Lng.OP_K_9A80B32B43)
+    @node_from(from_name=Lng.OP_K_C51E2CE295)
     @node_notify(when=NotifyTiming.PREVIOUS_DONE)
-    @operation_node(name='返回大世界')
+    @operation_node(Lng.OP_RETURN_TO_WORLD)
     def back_to_world(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())

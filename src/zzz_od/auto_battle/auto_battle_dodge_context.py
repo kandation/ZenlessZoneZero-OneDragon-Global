@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from zzz_od.auto_battle.auto_battle_operator import AutoBattleOperator
 
 
-# 创建一个线程池执行器，用于异步执行任务
+# ，
 _dodge_check_executor = ThreadPoolExecutor(thread_name_prefix='od_dodge_check', max_workers=16)
 
 
@@ -32,20 +32,20 @@ class AudioRecorder:
     """
 
     def __init__(self):
-        self.running: bool = False  # 标记录制是否正在运行
-        self._run_lock = threading.Lock()  # 用于线程安全的锁
+        self.running: bool = False  # See code.
+        self._run_lock = threading.Lock()  # See code.
 
-        self._sample_rate = 32000  # 采样率
-        self._used_channel = 2  # 使用的音频通道数
-        self._sample_len = 0.01  # 每次采样的长度（秒）
-        self._chunk_size = int(self._sample_rate * self._sample_len)  # 每个音频块的大小
+        self._sample_rate = 32000  # See code.
+        self._used_channel = 2  # See code.
+        self._sample_len = 0.01  # （）
+        self._chunk_size = int(self._sample_rate * self._sample_len)  # See code.
 
-        self.trigger_threshold = 0.1  # 触发阈值
+        self.trigger_threshold = 0.1  # See code.
 
-        self._filter_degree = 4  # 四阶bathworth多项式, 越大阻带区域滤波程度越大
-        self._cut_off = 1000  # Hz,截止频率,对该频率一下的声音进行滤波,若需要识别人声可适当降低
+        self._filter_degree = 4  # bathworth,
+        self._cut_off = 1000  # Hz,,,
 
-        # Butterworth高通滤波
+        # Butterworth
         self.filter_b, self.filter_a = butter(
             self._filter_degree,
             self._cut_off,
@@ -54,7 +54,7 @@ class AudioRecorder:
             fs=self._sample_rate
         )
 
-        self.latest_audio = np.empty(shape=(0,), dtype=np.float64)  # 存储最新的音频数据
+        self.latest_audio = np.empty(shape=(0,), dtype=np.float64)  # See code.
         self._update_audio_lock = threading.Lock()
 
     def start_running_async(self) -> None:
@@ -67,7 +67,7 @@ class AudioRecorder:
 
             self.running = True
 
-        self.latest_audio = np.zeros(int(self._sample_rate // 2))  # 初始化音频数据缓冲区，长度为0.5秒
+        self.latest_audio = np.zeros(int(self._sample_rate // 2))  # ，0.5
         future = _dodge_check_executor.submit(self._record_loop)
         future.add_done_callback(thread_utils.handle_future_result)
 
@@ -75,7 +75,7 @@ class AudioRecorder:
         """
         音频录制循环，持续录制音频数据。
         """
-        # 这个在全局导入的话 会导致QT的选择文件无法使用
+        # QT
         import soundcard as sc
         from soundcard.mediafoundation import SoundcardRuntimeWarning
         import warnings
@@ -93,7 +93,7 @@ class AudioRecorder:
                     stream_data = stream_data.T
 
                 with self._update_audio_lock:
-                    # 更新 latest_audio
+                    # latest_audio
                     self.latest_audio[:-len(stream_data)] = self.latest_audio[len(stream_data):]
                     self.latest_audio[-len(stream_data):] = stream_data
 
@@ -126,25 +126,25 @@ class AutoBattleDodgeContext:
     """
 
     def __init__(self, ctx: ZContext):
-        self.ctx: ZContext = ctx  # 上下文对象
+        self.ctx: ZContext = ctx  # See code.
 
-        self._flash_model: FlashClassifier | None = None  # 闪避分类器
-        self._audio_recorder: AudioRecorder = AudioRecorder()  # 音频录制器
-        self._audio_template: np.ndarray | None = None  # 音频模板
+        self._flash_model: FlashClassifier | None = None  # See code.
+        self._audio_recorder: AudioRecorder = AudioRecorder()  # See code.
+        self._audio_template: np.ndarray | None = None  # See code.
 
-        # 识别锁，保证每种类型只有一个实例在进行识别
+        # ，
         self._check_dodge_flash_lock = threading.Lock()
         self._check_audio_lock = threading.Lock()
 
-        # 识别间隔
+        # See code.
         self._check_dodge_interval: float | list[float] = 0
         self._check_audio_interval: float = 0.02
 
-        # 上一次识别的时间
+        # See code.
         self._last_check_dodge_time: float = 0
         self._last_check_audio_time: float = 0
 
-        # 音频事件去重时间间隔
+        # See code.
         self._audio_event_interval: float = 0.1
         self._last_audio_event_time: float = 0
 
@@ -176,11 +176,11 @@ class AutoBattleDodgeContext:
         """
         初始化上下文，在运行前调用。
         """
-        # 上一次识别的时间
+        # See code.
         self._last_check_dodge_time = 0
         self._last_check_audio_time = 0
 
-        # 异步加载音频模板
+        # See code.
         _dodge_check_executor.submit(self.init_audio_template)
 
     def init_audio_template(self) -> None:
@@ -195,7 +195,7 @@ class AutoBattleDodgeContext:
             'template_1.wav'
         ), sr=32000)
 
-        self._audio_template = self._get_filter_wave(self._audio_template)  # 滤波
+        self._audio_template = self._get_filter_wave(self._audio_template)  # See code.
 
         log.info('加载声音模板完成')
 
@@ -212,7 +212,7 @@ class AutoBattleDodgeContext:
 
         try:
             if screenshot_time - self._last_check_dodge_time < cal_utils.random_in_range(self._check_dodge_interval):
-                # 还没有达到识别间隔
+                # See code.
                 return False
 
             self._last_check_dodge_time = screenshot_time
@@ -250,7 +250,7 @@ class AutoBattleDodgeContext:
 
         try:
             if screenshot_time - self._last_check_audio_time < cal_utils.random_in_range(self._check_audio_interval):
-                # 还没有达到识别间隔
+                # See code.
                 return False
             if self._audio_template is None:
                 return False
@@ -260,9 +260,9 @@ class AutoBattleDodgeContext:
                 return False
 
             corr = self.get_max_corr(self._audio_template, self._audio_recorder.latest_audio)
-            # log.debug('声音相似度 %.2f' % corr)
+            # log.debug(' %.2f' % corr)
 
-            # 事件去重逻辑
+            # See code.
             if corr > self._audio_recorder.trigger_threshold:
                 self._last_audio_event_time = screenshot_time
                 self._audio_recorder.clear_audio()
@@ -282,13 +282,13 @@ class AutoBattleDodgeContext:
         :param y: 音频信号y
         :return: 最大相关性系数
         """
-        y = self._get_filter_wave(y)  # 滤波
+        y = self._get_filter_wave(y)  # See code.
 
-        # 标准化
+        # See code.
         wx = scale(x, with_mean=False)
         wy = scale(y, with_mean=False)
 
-        # 计算NCC
+        # NCC
         if wx.shape[0] > wy.shape[0]:
             correlation = correlate(wx, wy, mode='same', method='fft') / wx.shape[0]
         else:

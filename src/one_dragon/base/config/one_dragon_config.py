@@ -5,12 +5,13 @@ from enum import Enum
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.utils import os_utils
+from one_dragon.i18n import Lng
 
 
 class RunInOneDragonApp(Enum):
 
-    RUN = ConfigItem('一条龙中运行', value=True)
-    DONT_RUN = ConfigItem('一条龙中不运行', value=False)
+    RUN = ConfigItem(Lng.UI_K_4B5175782E, value=True)
+    DONT_RUN = ConfigItem(Lng.UI_K_1452FF77D0, value=False)
 
 
 class OneDragonInstance:
@@ -24,15 +25,15 @@ class OneDragonInstance:
 
 class AfterDoneOpEnum(Enum):
 
-    NONE = ConfigItem('无')
-    CLOSE_GAME = ConfigItem('关闭游戏')
-    SHUTDOWN = ConfigItem('关机')
+    NONE = ConfigItem(Lng.UI_K_D81BB206A8)
+    CLOSE_GAME = ConfigItem(Lng.UI_K_9EE12CA5DC)
+    SHUTDOWN = ConfigItem(Lng.UI_K_F2EEBD82CE)
 
 
 class InstanceRun(Enum):
 
-    ALL = ConfigItem('全部实例')
-    CURRENT = ConfigItem('仅运行当前')
+    ALL = ConfigItem(Lng.UI_K_8C1A80596C)
+    CURRENT = ConfigItem(Lng.UI_K_3DFB81776D)
 
 
 class OneDragonConfig(YamlConfig):

@@ -21,6 +21,7 @@ from one_dragon_qt.widgets.setting_card.combo_box_setting_card import (
     ComboBoxSettingCard,
 )
 from one_dragon_qt.widgets.teaching_tip import TeachingTip
+from one_dragon.i18n import Lng
 
 
 class AppNotifySettingFlyout(FlyoutViewBase):
@@ -51,13 +52,13 @@ class AppNotifySettingFlyout(FlyoutViewBase):
 
         self.lifecycle_opt = ComboBoxSettingCard(
             icon='',
-            title='应用通知',
+            title=gt(Lng.UI_K_87378532AC),
             margins=self.card_margins,
             options_enum=NotifyLifecycleMode,
         )
         self.detail_opt = ComboBoxSettingCard(
             icon='',
-            title='节点通知',
+            title=gt(Lng.UI_K_CDE03990BE),
             margins=self.card_margins,
             options_enum=NotifyDetailMode,
         )

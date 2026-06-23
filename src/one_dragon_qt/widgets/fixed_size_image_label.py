@@ -19,21 +19,21 @@ class FixedSizeImageLabel(QLabel):
         self.original_pixmap: QPixmap = None
         self.aspect_ratio_mode = "width_fixed" if fixed_height is None else "both_fixed"
 
-        # 根据模式设置初始大小
+        # See code.
         if self.aspect_ratio_mode == "width_fixed":
-            # 只固定宽度，高度会根据图片比例调整
+            # ，
             self.setFixedWidth(fixed_width)
-            self.setMinimumHeight(20)  # 设置最小高度
-            self.setMaximumHeight(16777215)  # 允许高度变化
-            # 设置尺寸策略：宽度固定，高度最小
+            self.setMinimumHeight(20)  # See code.
+            self.setMaximumHeight(16777215)  # See code.
+            # ：，
             self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
         else:
-            # 固定宽度和高度
+            # See code.
             self.setFixedSize(fixed_width, fixed_height)
-            # 设置尺寸策略：固定大小
+            # ：
             self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
 
-        # 设置对齐方式为居中
+        # See code.
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
     def setPixmap(self, pixmap: QPixmap):
@@ -41,10 +41,10 @@ class FixedSizeImageLabel(QLabel):
         设置图片，自动进行高DPI缩放和长宽比保持
         """
         if pixmap is None or pixmap.isNull():
-            # 清空标签
+            # See code.
             super().setPixmap(QPixmap())
             self.original_pixmap = None
-            # 重置组件大小
+            # See code.
             if self.aspect_ratio_mode == "width_fixed":
                 self.resize(self.fixed_width, 20)
                 self.setMinimumHeight(20)
@@ -53,7 +53,7 @@ class FixedSizeImageLabel(QLabel):
 
         self.original_pixmap = pixmap
 
-        # 如果是宽度固定模式，先计算逻辑目标高度
+        # ，
         logical_target_height = None
         if self.aspect_ratio_mode == "width_fixed":
             original_width = pixmap.width()
@@ -64,14 +64,14 @@ class FixedSizeImageLabel(QLabel):
 
         scaled_pixmap = self._scale_pixmap_keep_ratio(pixmap)
 
-        # 如果是宽度固定模式，使用逻辑高度设置组件高度
+        # ，
         if self.aspect_ratio_mode == "width_fixed" and logical_target_height is not None:
-            # 使用逻辑高度而不是物理高度
+            # See code.
             self.setFixedHeight(logical_target_height)
             self.setMinimumHeight(logical_target_height)
             self.setMaximumHeight(logical_target_height)
 
-        # 调用父类方法
+        # See code.
         super().setPixmap(scaled_pixmap)
 
     def setImage(self, image):
@@ -85,7 +85,7 @@ class FixedSizeImageLabel(QLabel):
         if isinstance(image, QPixmap):
             pixmap = image
         else:
-            # 尝试从QImage创建QPixmap
+            # QImageQPixmap
             try:
                 pixmap = QPixmap.fromImage(image)
             except Exception:
@@ -101,23 +101,23 @@ class FixedSizeImageLabel(QLabel):
             return pixmap
 
         if self.aspect_ratio_mode == "width_fixed":
-            # 宽度固定模式：根据固定宽度计算对应高度
+            # ：
             original_width = pixmap.width()
             original_height = pixmap.height()
 
             if original_width == 0:
                 return pixmap
 
-            # 计算按固定宽度缩放后的高度
+            # See code.
             aspect_ratio = original_height / original_width
             target_height = int(self.fixed_width * aspect_ratio)
             target_size = QSize(self.fixed_width, target_height)
 
         else:
-            # 固定宽高模式：按比例缩放到固定尺寸
+            # ：
             target_size = QSize(self.fixed_width, self.fixed_height)
 
-        # 直接使用高DPI缩放，内部会处理比例缩放
+        # DPI，
         return scale_pixmap_for_high_dpi(
             pixmap,
             target_size,
@@ -134,7 +134,7 @@ class FixedSizeImageLabel(QLabel):
         self.aspect_ratio_mode = "both_fixed"
         super().setFixedSize(width, height)
 
-        # 如果有原始图片，重新缩放
+        # ，
         if self.original_pixmap is not None:
             scaled_pixmap = self._scale_pixmap_keep_ratio(self.original_pixmap)
             super().setPixmap(scaled_pixmap)
@@ -145,7 +145,7 @@ class FixedSizeImageLabel(QLabel):
         """
         super().resizeEvent(event)
         if self.original_pixmap is not None:
-            # 重新计算并设置正确的组件高度
+            # See code.
             if self.aspect_ratio_mode == "width_fixed":
                 original_width = self.original_pixmap.width()
                 original_height = self.original_pixmap.height()

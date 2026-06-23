@@ -36,7 +36,7 @@ class MultiPushSettingCard(SettingCardBase):
             parent=parent
         )
 
-        # 初始化按钮布局
+        # See code.
         self.btn_layout = QHBoxLayout()
         self.btn_layout.setSpacing(16)
         self.btn_layout.addStretch(1)
@@ -44,7 +44,7 @@ class MultiPushSettingCard(SettingCardBase):
             self.btn_layout.addWidget(btn, alignment=Qt.AlignmentFlag.AlignRight)
         self.btn_layout.addSpacing(16)
 
-        # 将按钮布局添加到卡片的主布局中
+        # See code.
         self.hBoxLayout.addLayout(self.btn_layout, 1)
 
 
@@ -68,12 +68,12 @@ class MultiLineSettingCard(SettingCardBase):
             parent=parent
         )
 
-        # 初始化纵向布局
+        # See code.
         v_layout = QVBoxLayout()
         v_layout.setSpacing(5)
         self.hBoxLayout.addLayout(v_layout)
 
-        # 创建每一行的按钮布局
+        # See code.
         for line in line_list:
             h_layout = QHBoxLayout()
             h_layout.setSpacing(16)
@@ -83,5 +83,5 @@ class MultiLineSettingCard(SettingCardBase):
                 h_layout.addWidget(btn, alignment=Qt.AlignmentFlag.AlignRight)
             h_layout.addSpacing(16)
 
-        # 根据按钮行数调整卡片的高度
+        # See code.
         self.setFixedHeight(60 + (len(line_list) - 1) * 30)

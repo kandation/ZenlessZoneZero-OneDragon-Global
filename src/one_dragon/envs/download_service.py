@@ -7,6 +7,7 @@ from one_dragon.envs.project_config import ProjectConfig
 from one_dragon.utils import http_utils, file_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class DownloadService:
@@ -59,59 +60,59 @@ class DownloadService:
         :param retry_count: 重试次数，默认2次
         :return: 是否成功
         """
-        # 确保临时目录存在
+        # See code.
         temp_path = Path(temp_dir)
         temp_path.mkdir(parents=True, exist_ok=True)
 
         for attempt in range(retry_count):
             zip_file_path = temp_path / file_name
 
-            # 如果文件不存在，下载它
+            # ，
             if not zip_file_path.exists():
-                msg = f"{gt('正在下载')} {file_name}..."
+                msg = f"{gt(Lng.UI_K_E4090EB70C)} {file_name}..."
                 if progress_callback is not None:
                     progress_callback(-1, msg)
                 log.info(msg)
 
                 success = self.download_env_file(file_name, str(zip_file_path), progress_callback)
                 if not success:
-                    msg = gt('下载失败 请尝试更改网络代理')
+                    msg = gt(Lng.UI_K_790D108F2A)
                     log.error(msg)
                     return False
 
-            msg = f"{gt('正在解压')} {file_name}..."
+            msg = f"{gt(Lng.UI_K_B8894F6910)} {file_name}..."
             log.info(msg)
             if progress_callback is not None:
                 progress_callback(-1, msg)
 
-            # 如果目标目录存在，先清理
+            # ，
             extract_path = Path(extract_dir)
             if extract_path.exists():
                 shutil.rmtree(extract_path)
 
-            # 解压文件
+            # See code.
             success = file_utils.unzip_file(str(zip_file_path), str(extract_path))
 
             if success:
-                msg = gt('解压成功')
+                msg = gt(Lng.UI_K_156A0DE022)
                 log.info(msg)
                 if progress_callback is not None:
                     progress_callback(1, msg)
 
-                # 成功后清理临时文件
+                # See code.
                 if clean_temp and zip_file_path.exists():
                     zip_file_path.unlink()
                 return True
             else:
-                # 解压失败，可能是zip包损坏
-                msg = gt('解压失败 准备重试') if attempt < retry_count - 1 else gt('解压失败')
+                # ，zip
+                msg = gt(Lng.UI_K_FF9B680F56) if attempt < retry_count - 1 else gt(Lng.UI_K_04A80FCB04)
                 log.warning(msg)
                 if progress_callback is not None:
                     progress_callback(0, msg)
 
-                # 删除损坏的文件，准备重试
+                # ，
                 if zip_file_path.exists():
                     zip_file_path.unlink()
 
-        # 所有重试都失败了
+        # See code.
         return False

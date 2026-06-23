@@ -3,11 +3,12 @@ from enum import Enum
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAdapter
+from one_dragon.i18n import Lng
 
 
 class TypeInputWay(Enum):
-    INPUT = ConfigItem('键盘输入', 'input', desc='需确保使用时没有启用输入法')
-    CLIPBOARD = ConfigItem('剪贴板', 'clipboard', desc='出现剪切板失败时 切换到输入法')
+    INPUT = ConfigItem(Lng.UI_K_29085983C3, 'input', desc='需确保使用时没有启用输入法')
+    CLIPBOARD = ConfigItem(Lng.UI_K_061B40D699, 'clipboard', desc='出现剪切板失败时 切换到输入法')
 
 
 class ScreenSizeEnum(Enum):
@@ -17,8 +18,8 @@ class ScreenSizeEnum(Enum):
 
 
 class FullScreenEnum(Enum):
-    WINDOWED = ConfigItem('窗口化', '0')
-    FULL_SCREEN = ConfigItem('全屏', '1')
+    WINDOWED = ConfigItem(Lng.UI_K_A53D460DE9, '0')
+    FULL_SCREEN = ConfigItem(Lng.UI_FULLSCREEN, '1')
 
 
 class MonitorEnum(Enum):

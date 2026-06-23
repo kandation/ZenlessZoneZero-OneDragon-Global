@@ -34,7 +34,7 @@ class PhosPivot(Pivot):
 
         OdQtStyleSheet.PIVOT.apply(self)
 
-        self.hBoxLayout.setSpacing(20)  # 设置统一间距，替代手动添加spacer
+        self.hBoxLayout.setSpacing(20)  # ，spacer
         self.hBoxLayout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
         self.hBoxLayout.setSizeConstraint(QHBoxLayout.SizeConstraint.SetMinimumSize)
@@ -68,7 +68,7 @@ class PhosPivot(Pivot):
         existing_count = len(self.items)
         self.items[routeKey] = widget
 
-        # 使用setSpacing统一管理间距，无需手动添加spacer
+        # setSpacing，spacer
         if index <= 0:
             self.hBoxLayout.insertWidget(0, widget, 0)
         elif index >= existing_count:

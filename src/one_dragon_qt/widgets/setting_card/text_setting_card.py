@@ -25,7 +25,7 @@ class TextSettingCard(SettingCardBase, AdapterInitMixin):
                  margins: Margins = Margins(16, 16, 0, 16),
                  input_placeholder: Optional[str] = None,
                  input_max_width: int = 300,
-                 is_password: bool = False,  # 控制是否为密码模式
+                 is_password: bool = False,  # See code.
                  parent=None):
 
         SettingCardBase.__init__(
@@ -39,49 +39,49 @@ class TextSettingCard(SettingCardBase, AdapterInitMixin):
         )
         AdapterInitMixin.__init__(self)
 
-        # 创建输入框控件
+        # See code.
         self.line_edit = LineEdit(self)
         self.line_edit.setMaximumWidth(input_max_width)
         self.line_edit.setPlaceholderText(gt(input_placeholder))
         self.line_edit.setClearButtonEnabled(True)
 
-        # 设置密码模式
+        # See code.
         if is_password:
             self.line_edit.setEchoMode(QLineEdit.EchoMode.Password)
             self.line_edit.setMaximumWidth(input_max_width - 45)
 
-            # 添加切换显示/隐藏明文的按钮
+            # /
             self.toggle_button = ToolButton(FluentIcon.HIDE)
             self.toggle_button.setCheckable(True)
-            self.toggle_button.setFixedSize(40, 33)  # 固定按钮大小
+            self.toggle_button.setFixedSize(40, 33)  # See code.
             self.toggle_button.clicked.connect(self._toggle_password_visibility)
 
-            # 创建一个水平布局，将输入框和按钮放在一起
+            # ，
             self.input_layout = QHBoxLayout()
-            self.input_layout.setContentsMargins(0, 0, 0, 0)  # 去掉内边距
-            self.input_layout.addWidget(self.line_edit)  # 左侧为输入框
-            self.input_layout.addSpacing(5)  # 添加空隙
-            self.input_layout.addWidget(self.toggle_button)  # 右侧为按钮
+            self.input_layout.setContentsMargins(0, 0, 0, 0)  # See code.
+            self.input_layout.addWidget(self.line_edit)  # See code.
+            self.input_layout.addSpacing(5)  # See code.
+            self.input_layout.addWidget(self.toggle_button)  # See code.
 
-            # 将水平布局添加到卡片的主布局中
+            # See code.
             self.hBoxLayout.addLayout(self.input_layout, 1)
         else:
-            # 如果不是密码模式，仅添加输入框
+            # ，
             self.hBoxLayout.addWidget(self.line_edit, 1)
 
-        # 添加额外的间距（如果需要）
+        # （）
         self.hBoxLayout.addSpacing(16)
 
-        # 绑定输入框内容变化信号
+        # See code.
         self.line_edit.editingFinished.connect(self._on_text_changed)
 
     def _toggle_password_visibility(self):
         """切换密码显示模式"""
         if self.toggle_button.isChecked():
-            self.line_edit.setEchoMode(QLineEdit.EchoMode.Normal)  # 显示明文
+            self.line_edit.setEchoMode(QLineEdit.EchoMode.Normal)  # See code.
             self.toggle_button.setIcon(FluentIcon.VIEW)
         else:
-            self.line_edit.setEchoMode(QLineEdit.EchoMode.Password)  # 隐藏明文
+            self.line_edit.setEchoMode(QLineEdit.EchoMode.Password)  # See code.
             self.toggle_button.setIcon(FluentIcon.HIDE)
 
     def _on_text_changed(self) -> None:

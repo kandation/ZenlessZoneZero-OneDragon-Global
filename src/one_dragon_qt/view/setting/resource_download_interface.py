@@ -14,6 +14,7 @@ from one_dragon_qt.widgets.download_card.onnx_model_download_card import (
 from one_dragon_qt.widgets.log_display_card import LogDisplayCard
 from one_dragon_qt.widgets.setting_card.help_card import HelpCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class ResourceDownloadInterface(VerticalScrollInterface):
@@ -23,7 +24,7 @@ class ResourceDownloadInterface(VerticalScrollInterface):
             self,
             object_name='resource_download_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='资源下载'
+            nav_text_cn=Lng.UI_RESOURCE_DOWNLOAD
         )
 
         self.ctx: OneDragonContext = ctx
@@ -36,7 +37,7 @@ class ResourceDownloadInterface(VerticalScrollInterface):
 
         control_layout.addWidget(self._init_common_group())
 
-        log_label = BodyLabel(gt('日志显示'))
+        log_label = BodyLabel(gt(Lng.UI_K_F16847F496))
         setFont(log_label, 20)
         control_layout.addWidget(log_label)
 
@@ -46,15 +47,15 @@ class ResourceDownloadInterface(VerticalScrollInterface):
         return content_widget
 
     def _init_common_group(self) -> SettingCardGroup:
-        group = SettingCardGroup(gt('资源下载'))
+        group = SettingCardGroup(gt(Lng.UI_RESOURCE_DOWNLOAD))
 
-        self.help_opt = HelpCard(title='下载说明', content='下载失败时 请尝试到「脚本环境」更改网络代理')
+        self.help_opt = HelpCard(title=gt(Lng.UI_DOWNLOAD_INSTRUCTIONS), content=gt(Lng.UI_IF_DOWNLOAD_FAILS_TRY_CHANGING_NETWORK_PROXY_IN_))
         group.addSettingCard(self.help_opt)
 
         self.launcher_opt = LauncherDownloadCard(self.ctx)
         group.addSettingCard(self.launcher_opt)
 
-        self.ocr_opt = OnnxModelDownloadCard(ctx=self.ctx, icon=FluentIcon.GLOBE, title='OCR识别')
+        self.ocr_opt = OnnxModelDownloadCard(ctx=self.ctx, icon=FluentIcon.GLOBE, title=gt(Lng.UI_OCR_RECOGNITION))
         self.ocr_opt.set_options_by_list(get_ocr_opts())
         self.ocr_opt.set_value_by_save_file_name(f'{self.ctx.model_config.ocr}.zip')
         self.ocr_opt.value_changed.connect(self.on_ocr_changed)

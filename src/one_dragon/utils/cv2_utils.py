@@ -24,7 +24,7 @@ def read_image(file_path: str) -> Optional[MatLike]:
         return None
     file_type = get_image_file_type(file_path)
 
-    # 默认以BGR格式加载
+    # BGR
     if file_type == 'webp':
         image = cv2.imread(file_path, cv2.IMREAD_COLOR)
     else:
@@ -50,7 +50,7 @@ def save_image(img: MatLike, file_path: str) -> None:
         img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
 
     file_type = get_image_file_type(file_path)
-    if file_type == 'webp':  # 无损压缩保存
+    if file_type == 'webp':  # See code.
         cv2.imwrite(file_path, img, [cv2.IMWRITE_WEBP_QUALITY, 100])
     else:
         cv2.imwrite(file_path, img)
@@ -142,10 +142,10 @@ def image_rotate(img: MatLike, angle: float, show_result: bool = False):
     height, width = img.shape[:2]
     center = (width // 2, height // 2)
 
-    # 获取旋转矩阵
+    # See code.
     rotation_matrix = cv2.getRotationMatrix2D(center, angle, 1.0)
 
-    # 应用旋转矩阵来旋转图像
+    # See code.
     rotated_image = cv2.warpAffine(img, rotation_matrix, (width, height))
 
     if show_result:
@@ -190,7 +190,7 @@ def match_template(source: MatLike, template: MatLike, threshold,
     :return: 所有匹配结果
     """
     tx, ty = template.shape[1], template.shape[0]
-    # 进行模板匹配
+    # See code.
     # show_image(source, win_name='source')
     # show_image(template, win_name='template')
     # show_image(mask, win_name='mask', wait=1)
@@ -200,11 +200,11 @@ def match_template(source: MatLike, template: MatLike, threshold,
     filtered_locations = np.where(np.logical_and(
         result >= threshold,
         np.isfinite(result) if ignore_inf else np.ones_like(result))
-    )  # 过滤低置信度的匹配结果
+    )  # See code.
 
-    # 遍历所有匹配结果，并输出位置和置信度
+    # ，
     for pt in zip(*filtered_locations[::-1]):
-        confidence = result[pt[1], pt[0]]  # 获取置信度
+        confidence = result[pt[1], pt[0]]  # See code.
         match_result_list.append(MatchResult(confidence, pt[0], pt[1], tx, ty))
 
     return match_result_list
@@ -219,7 +219,7 @@ def concat_vertically(img: MatLike, next_img: MatLike, decision_height: int = 15
     :param decision_height: 用第二张图的多少高度来判断重叠部分
     :return:
     """
-    # 截取一个横截面用来匹配 要用中心部分 四周空白较多容易误判
+    # See code.
     for threshold in range(95, 70, -5):
         for dh in range(decision_height, next_img.shape[0] // 2, 10):
             cy = next_img.shape[0] // 2
@@ -230,7 +230,7 @@ def concat_vertically(img: MatLike, next_img: MatLike, decision_height: int = 15
             h, w, _ = img.shape
             overlap_h = h - r.y
             extra_part = next_img[overlap_h+1:, :]
-            # 垂直拼接两张图像
+            # See code.
             return cv2.vconcat([img, extra_part])
     raise Exception('拼接图片失败')
 
@@ -244,16 +244,16 @@ def concat_horizontally(img: MatLike, next_img: MatLike, decision_width: int = 2
     :param decision_width: 用第二张图的多少宽度来判断重叠部分
     :return:
     """
-    # 截取一个横截面用来匹配 要用中心部分 四周空白较多容易误判
+    # See code.
     cx = next_img.shape[1] // 2
     next_part = next_img[:, cx - decision_width:cx + decision_width]
     result = match_template(img, next_part, 0.8)
-    # 找出置信度最高的结果
+    # See code.
     r = result.max
     h, w, _ = img.shape
     overlap_w = w - r.x + cx - decision_width
     extra_part = next_img[:, overlap_w+1:]
-    # 水平拼接两张图像
+    # See code.
     return cv2.hconcat([img, extra_part])
 
 
@@ -265,10 +265,10 @@ def concat_horizontally_2(img: MatLike, next_img: MatLike, decision_width: int =
     :param decision_width: 用第二张图的多少宽度来判断重叠部分
     :return:
     """
-    if img.shape == next_img.shape:  # 大小一致时 使用旧的方法
+    if img.shape == next_img.shape:  # See code.
         return concat_horizontally(img, next_img, decision_width)
 
-    part_1 = img[50:-50, decision_width:]  # 上下剪掉一点 左边剪掉一点
+    part_1 = img[50:-50, decision_width:]  # See code.
     result = match_template(next_img, part_1, 0.8).max
 
     if result is None:
@@ -277,16 +277,16 @@ def concat_horizontally_2(img: MatLike, next_img: MatLike, decision_width: int =
     height_1 = result.y + part_1.shape[0] + 50
     width_1 = result
 
-    # 截取一个横截面用来匹配 要用中心部分 四周空白较多容易误判
+    # See code.
     cx = next_img.shape[1] // 2
     next_part = next_img[:, cx - decision_width:cx + decision_width]
 
-    # 找出置信度最高的结果
+    # See code.
     r = result.max
     h, w, _ = img.shape
     overlap_w = w - r.x + cx - decision_width
     extra_part = next_img[:, overlap_w+1:]
-    # 水平拼接两张图像
+    # See code.
     return cv2.hconcat([img, extra_part])
 
 
@@ -328,11 +328,11 @@ def show_overlap(
     to_show_source = source.copy()
 
     if template_scale != 1:
-        # 缩放后的宽度和高度
+        # See code.
         scaled_width = int(template.shape[1] * template_scale)
         scaled_height = int(template.shape[0] * template_scale)
 
-        # 缩放小图
+        # See code.
         to_show_template = cv2.resize(template, (scaled_width, scaled_height))
     else:
         to_show_template = template
@@ -364,41 +364,41 @@ def feature_match(source_kp, source_desc, template_kp, template_desc,
     # feature_matcher = cv2.FlannBasedMatcher()
     feature_matcher = cv2.BFMatcher()
     matches = feature_matcher.knnMatch(template_desc, source_desc, k=2)
-    # 应用比值测试，筛选匹配点
+    # ，
     good_matches = []
     for m, n in matches:
         if m.distance < 0.75 * n.distance:
             good_matches.append(m)
 
-    if len(good_matches) < 4:  # 不足4个优秀匹配点时 不能使用RANSAC
+    if len(good_matches) < 4:  # 4 RANSAC
         return good_matches, None, None, None
 
-    # 提取匹配点的坐标
-    template_points = np.float32([template_kp[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # 模板的
-    source_points = np.float32([source_kp[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # 原图的
+    # See code.
+    template_points = np.float32([template_kp[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # See code.
+    source_points = np.float32([source_kp[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # See code.
 
-    # 使用RANSAC算法估计模板位置和尺度
+    # RANSAC
     _, mask = cv2.findHomography(template_points, source_points, cv2.RANSAC, 5.0, mask=source_mask)
-    # 获取内点的索引 拿最高置信度的
+    # See code.
     inlier_indices = np.where(mask.ravel() == 1)[0]
-    if len(inlier_indices) == 0:  # mask 里没找到就算了 再用good_matches的结果也是很不准的
+    if len(inlier_indices) == 0:  # mask  good_matches
         return good_matches, None, None, None
 
-    # 距离最短 置信度最高的结果
+    # See code.
     best_match = None
     for i in range(len(good_matches)):
         if mask[i] == 1 and (best_match is None or good_matches[i].distance < best_match.distance):
             best_match = good_matches[i]
 
-    query_point = source_kp[best_match.trainIdx].pt  # 原图中的关键点坐标 (x, y)
-    train_point = template_kp[best_match.queryIdx].pt  # 模板中的关键点坐标 (x, y)
+    query_point = source_kp[best_match.trainIdx].pt  # (x, y)
+    train_point = template_kp[best_match.queryIdx].pt  # (x, y)
 
-    # 获取最佳匹配的特征点的缩放比例
+    # See code.
     query_scale = source_kp[best_match.trainIdx].size
     train_scale = template_kp[best_match.queryIdx].size
     template_scale = query_scale / train_scale
 
-    # 模板图缩放后在原图上的偏移量
+    # See code.
     offset_x = query_point[0] - train_point[0] * template_scale
     offset_y = query_point[1] - train_point[1] * template_scale
 
@@ -427,56 +427,56 @@ def feature_match_for_one(source_kp, source_desc, template_kp, template_desc,
     # feature_matcher = cv2.FlannBasedMatcher()
     feature_matcher = cv2.BFMatcher()
     matches = feature_matcher.knnMatch(template_desc, source_desc, k=2)
-    # 应用比值测试，筛选匹配点
+    # ，
     good_matches = []
     for t in matches:
-        if len(t) < 2:  # 没有match的情况
+        if len(t) < 2:  # match
             return None
         m, n = t
         if m.distance < knn_distance_percent * n.distance:
             good_matches.append(m)
 
-    if len(good_matches) < 4:  # 不足4个优秀匹配点时 不能使用RANSAC
+    if len(good_matches) < 4:  # 4 RANSAC
         return None
 
-    # 提取匹配点的坐标
-    template_points = np.float32([template_kp[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # 模板的
-    source_points = np.float32([source_kp[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # 原图的
+    # See code.
+    template_points = np.float32([template_kp[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # See code.
+    source_points = np.float32([source_kp[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # See code.
 
-    # 使用RANSAC算法估计模板位置和尺度
+    # RANSAC
     homography_matrix, mask = cv2.findHomography(template_points, source_points, cv2.RANSAC, 5.0, mask=source_mask)
-    # 获取内点的索引 拿最高置信度的
+    # See code.
     inlier_indices = np.where(mask.ravel() == 1)[0]
-    if len(inlier_indices) == 0:  # mask 里没找到就算了 再用good_matches的结果也是很不准的
+    if len(inlier_indices) == 0:  # mask  good_matches
         return None
 
-    # 距离最短 置信度最高的结果
+    # See code.
     best_match = None
     for i in range(len(good_matches)):
         if mask[i] == 1 and (best_match is None or good_matches[i].distance < best_match.distance):
             best_match = good_matches[i]
 
-    query_point = source_kp[best_match.trainIdx].pt  # 原图中的关键点坐标 (x, y)
-    train_point = template_kp[best_match.queryIdx].pt  # 模板中的关键点坐标 (x, y)
+    query_point = source_kp[best_match.trainIdx].pt  # (x, y)
+    train_point = template_kp[best_match.queryIdx].pt  # (x, y)
 
-    # 获取最佳匹配的特征点的缩放比例
+    # See code.
     query_scale = source_kp[best_match.trainIdx].size
     train_scale = template_kp[best_match.queryIdx].size
     template_scale = query_scale / train_scale
 
-    # 模板图缩放后在原图上的偏移量
+    # See code.
     offset_x = query_point[0] - train_point[0] * template_scale
     offset_y = query_point[1] - train_point[1] * template_scale
 
     scaled_width = int(template_width * template_scale)
     scaled_height = int(template_height * template_scale)
 
-    # 计算综合置信度
-    # 1. 内点比例 - RANSAC内点占总good_matches的比例
+    # See code.
+    # 1.  - RANSACgood_matches
     inlier_ratio = len(inlier_indices) / len(good_matches)
-    # 2. 距离因子 - 距离越小越好，但要处理0距离的情况
+    # 2.  - ，0
     distance_factor = 1.0 / (1.0 + best_match.distance / 100.0) if best_match.distance > 0 else 1.0
-    # 3. 内点数量因子 - 内点越多越好
+    # 3.  -
     inlier_count_factor = min(1.0, len(inlier_indices) / 10.0)
 
     confidence = (
@@ -514,43 +514,43 @@ def feature_match_for_multi(
     # feature_matcher = cv2.FlannBasedMatcher()
     feature_matcher = cv2.BFMatcher()
     matches = feature_matcher.knnMatch(template_desc, source_desc, k=3)
-    # 应用比值测试，筛选匹配点
+    # ，
     good_matches = []
     for m, n, p in matches:
         if m.distance < knn_distance_percent * n.distance and m.distance < knn_distance_percent * p.distance:
             good_matches.append(m)
 
-    if len(good_matches) < 4:  # 不足4个优秀匹配点时 不能使用RANSAC
+    if len(good_matches) < 4:  # 4 RANSAC
         return match_result_list
 
-    # 提取匹配点的坐标
-    template_points = np.float32([template_kp[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # 模板的
-    source_points = np.float32([source_kp[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # 原图的
+    # See code.
+    template_points = np.float32([template_kp[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # See code.
+    source_points = np.float32([source_kp[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)  # See code.
 
-    # 使用RANSAC算法估计模板位置和尺度
+    # RANSAC
     M, mask = cv2.findHomography(template_points, source_points, cv2.RANSAC, 5.0, mask=source_mask)
-    # 获取内点的索引 拿最高置信度的
+    # See code.
     inlier_indices = np.where(mask.ravel() == 1)[0]
-    if len(inlier_indices) == 0:  # mask 里没找到就算了 再用good_matches的结果也是很不准的
+    if len(inlier_indices) == 0:  # mask  good_matches
         return match_result_list
 
     for i in range(len(good_matches)):
         if mask[i] == 1:
             match = good_matches[i]
 
-            query_point = source_kp[match.trainIdx].pt  # 原图中的关键点坐标 (x, y)
-            train_point = template_kp[match.queryIdx].pt  # 模板中的关键点坐标 (x, y)
+            query_point = source_kp[match.trainIdx].pt  # (x, y)
+            train_point = template_kp[match.queryIdx].pt  # (x, y)
 
-            # 获取最佳匹配的特征点的缩放比例
+            # See code.
             query_scale = source_kp[match.trainIdx].size
             train_scale = template_kp[match.queryIdx].size
             template_scale = query_scale / train_scale
 
-            # 模板图缩放后在原图上的偏移量
+            # See code.
             offset_x = query_point[0] - train_point[0] * template_scale
             offset_y = query_point[1] - train_point[1] * template_scale
 
-            # 缩放后的宽度和高度
+            # See code.
             scaled_width = template_width * template_scale
             scaled_height = template_height * template_scale
 
@@ -651,7 +651,7 @@ def convert_to_standard(origin, mask, width: int = 51, height: int = 51, bg_colo
     """
     final_mask = np.zeros((height, width), dtype=np.uint8)
     bw = np.where(mask == 255)
-    if len(bw[0]) == 0:  # 遇袭情况下 有可能小地图上使用颜色扣图会完全扣不到 掩码全黑
+    if len(bw[0]) == 0:  # See code.
         cx = mask.shape[1] // 2
         cy = mask.shape[0] // 2
         min_x, min_y = 0, 0
@@ -659,14 +659,14 @@ def convert_to_standard(origin, mask, width: int = 51, height: int = 51, bg_colo
     else:
         white_pixel_coordinates = list(zip(bw[1], bw[0]))
 
-        # 找到最大最小坐标值
+        # See code.
         max_x = max(white_pixel_coordinates, key=lambda i: i[0])[0]
         max_y = max(white_pixel_coordinates, key=lambda i: i[1])[1]
 
         min_x = min(white_pixel_coordinates, key=lambda i: i[0])[0]
         min_y = min(white_pixel_coordinates, key=lambda i: i[1])[1]
 
-        # 稍微扩大一下范围 why
+        # why
         if max_x < mask.shape[1]:
             max_x += min(5, mask.shape[1] - max_x)
         if max_y < mask.shape[0]:
@@ -685,7 +685,7 @@ def convert_to_standard(origin, mask, width: int = 51, height: int = 51, bg_colo
     ccx = width // 2
     ccy = height // 2
 
-    # 移动到 特定尺寸 居中
+    # See code.
     final_mask[ccy-y1:ccy+y2, ccx-x1:ccx+x2] = mask[min_y:max_y, min_x:max_x]
 
     if len(origin.shape) > 2:
@@ -696,7 +696,7 @@ def convert_to_standard(origin, mask, width: int = 51, height: int = 51, bg_colo
         final_origin[ccy - y1:ccy + y2, ccx - x1:ccx + x2] = origin[min_y:max_y, min_x:max_x]
     final_origin = cv2.bitwise_and(final_origin, final_origin, mask=final_mask)
 
-    if bg_color is not None:  # 部分图标可以背景统一使用颜色
+    if bg_color is not None:  # See code.
         final_origin[np.where(final_mask == 0)] = bg_color
 
     return final_origin, final_mask
@@ -721,15 +721,15 @@ def source_overlap_template(source, template, x, y, copy_img: bool = False, temp
     sx_start, sy_start, sx_end, sy_end = rect1
     tx_start, ty_start, tx_end, ty_end = rect2
 
-    # 定义目标图像中的感兴趣区域 (ROI)
+    # (ROI)
     source_roi = to_overlap_source[sy_start:sy_end, sx_start:sx_end]
     template_roi = template[ty_start:ty_end, tx_start:tx_end]
     template_mask_roi = template_mask[ty_start:ty_end, tx_start:tx_end]
 
     mask_condition = template_mask_roi > 0
 
-    # 使用布尔索引，只将模板中掩码为 True 的像素复制到 ROI。
-    # NumPy 会自动将这个二维的布尔掩码应用到三维的彩色图像上。
+    # ， True  ROI。
+    # NumPy 。
     source_roi[mask_condition] = template_roi[mask_condition]
 
     return to_overlap_source
@@ -744,22 +744,22 @@ def get_overlap_rect(source, template, x, y):
     :param y: 偏移量
     :return:
     """
-    # 获取要覆盖图像的宽度和高度
+    # See code.
     overlay_height, overlay_width = template.shape[:2]
 
-    # 覆盖图在原图上的坐标
+    # See code.
     sx_start = int(x)
     sy_start = int(y)
     sx_end = sx_start + overlay_width
     sy_end = sy_start + overlay_height
 
-    # 覆盖图要用的坐标
+    # See code.
     tx_start = 0
     ty_start = 0
     tx_end = overlay_width
     ty_end = overlay_height
 
-    # 覆盖图缩放后可以超出了原图的范围
+    # See code.
     if sx_start < 0:
         tx_start -= sx_start
         sx_start -= sx_start
@@ -917,15 +917,15 @@ def find_character_avatars(img: MatLike, min_area: int = 800,
     :param hsv_upper_bound: HSV上界 (H, S, V)
     :return: 角色头像边界框列表，每个元素为 (x, y, w, h)
     """
-    # 转换到HSV色彩空间并过滤低饱和度和色调值
+    # HSV
     hsv = cv2.cvtColor(img, cv2.COLOR_RGB2HSV)
     mask = cv2.inRange(hsv, hsv_lower_bound, hsv_upper_bound)
     binary = cv2.bitwise_not(mask)
 
-    # 查找连通区域
+    # See code.
     contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 
-    # 过滤小面积区域并返回边界框
+    # See code.
     valid_contours = [cnt for cnt in contours if cv2.contourArea(cnt) >= min_area]
 
     avatar_boxes = []
@@ -957,10 +957,10 @@ def find_character_avatar_center_with_offset(img: MatLike, area_offset: Tuple[in
     if not avatar_boxes:
         return None
 
-    # 选择第一个有效轮廓
+    # See code.
     x, y, w, h = avatar_boxes[0]
 
-    # 计算点击位置：轮廓中心加上偏移量
+    # ：
     center_x = x + w // 2 + area_offset[0] + click_offset[0]
     center_y = y + h // 2 + area_offset[1] + click_offset[1]
 
@@ -1004,7 +1004,7 @@ def filter_by_color(
         upper_h = _hsv_color[0] + _hsv_diff[0]
 
         if lower_h < 0:
-            # H值回绕到180附近
+            # H180
             lower1 = np.array([lower_h + 180, lower_s, lower_v], dtype=np.uint8)
             upper1 = np.array([179, upper_s, upper_v], dtype=np.uint8)
             mask1 = cv2.inRange(hsv_image, lower1, upper1)
@@ -1015,7 +1015,7 @@ def filter_by_color(
 
             mask = cv2.bitwise_or(mask1, mask2)
         elif upper_h > 179:
-            # H值回绕到0附近
+            # H0
             lower1 = np.array([lower_h, lower_s, lower_v], dtype=np.uint8)
             upper1 = np.array([179, upper_s, upper_v], dtype=np.uint8)
             mask1 = cv2.inRange(hsv_image, lower1, upper1)
@@ -1026,7 +1026,7 @@ def filter_by_color(
 
             mask = cv2.bitwise_or(mask1, mask2)
         else:
-            # H值没有回绕
+            # H
             lower = np.array([lower_h, lower_s, lower_v], dtype=np.uint8)
             upper = np.array([upper_h, upper_s, upper_v], dtype=np.uint8)
             mask = cv2.inRange(hsv_image, lower, upper)
@@ -1036,13 +1036,13 @@ def filter_by_color(
         if lower_rgb is None or upper_rgb is None:
             return np.full((image.shape[0], image.shape[1]), 0, dtype=np.uint8)
 
-        # cv2.inRange 需要 np.array
+        # cv2.inRange  np.array
         _lower_rgb = np.array(lower_rgb, dtype=np.uint8)
         _upper_rgb = np.array(upper_rgb, dtype=np.uint8)
         mask = cv2.inRange(image, _lower_rgb, _upper_rgb)
         return mask
     else:
-        # 未知模式，或者没有提供足够的参数，返回全黑的mask
+        # ，，mask
         return np.full((image.shape[0], image.shape[1]), 0, dtype=np.uint8)
 
 
@@ -1059,48 +1059,48 @@ def get_hsv_range_in_rect(image: MatLike, left: int, top: int, right: int, botto
     if image is None or image.size == 0:
         return None
 
-    # 确保坐标在图像范围内
+    # See code.
     height, width = image.shape[:2]
     left = max(0, min(left, width - 1))
     top = max(0, min(top, height - 1))
     right = max(left + 1, min(right, width))
     bottom = max(top + 1, min(bottom, height))
 
-    # 提取矩形区域
+    # See code.
     roi = image[top:bottom, left:right]
 
-    # 转换为HSV
+    # HSV
     hsv_roi = cv2.cvtColor(roi, cv2.COLOR_RGB2HSV)
 
-    # S、V通道保持原有的线性计算
+    # S、V
     s_min, v_min = np.min(hsv_roi[:, :, 1:], axis=(0, 1))
     s_max, v_max = np.max(hsv_roi[:, :, 1:], axis=(0, 1))
 
-    # 使用双区间比较算法计算H通道的中心值和差值
+    # H
     h_values = hsv_roi[:, :, 0].flatten()
     h_min = int(np.min(h_values))
     h_max = int(np.max(h_values))
 
-    # 计算线性区间长度：[min, max]
+    # ：[min, max]
     linear_length = h_max - h_min
 
-    # 计算环形区间长度：[max, min]
+    # ：[max, min]
     circular_length = (180 - h_max) + h_min
 
     if linear_length <= circular_length:
-        # 选择线性区间
+        # See code.
         h_center = (h_min + h_max) // 2
         h_diff = linear_length // 2
     else:
-        # 选择环形区间
-        # 环形区间的中心计算：从max开始，加上环形长度的一半
+        # See code.
+        # ：max，
         half_circular = circular_length // 2
         h_center = h_max + half_circular
         if h_center >= 180:
-            h_center -= 180  # 转换为0-179范围
+            h_center -= 180  # 0-179
         h_diff = half_circular
 
-    # S和V通道保持线性计算
+    # SV
     s_center = int((int(s_min) + int(s_max)) // 2)
     v_center = int((int(v_min) + int(v_max)) // 2)
     s_diff = int(s_max - s_min)
@@ -1122,50 +1122,50 @@ def get_hsv_range_in_contour(image: MatLike, contour: np.ndarray) -> dict:
     if image is None or image.size == 0 or contour is None or len(contour) == 0:
         return None
 
-    # 创建与图像同样大小的掩码
+    # See code.
     mask = np.zeros(image.shape[:2], dtype=np.uint8)
 
-    # 在掩码上绘制填充的轮廓
+    # See code.
     cv2.drawContours(mask, [contour], -1, 255, -1)
 
-    # 转换为HSV
+    # HSV
     hsv_image = cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
 
-    # 只分析轮廓内的像素
+    # See code.
     masked_hsv = hsv_image[mask > 0]
 
     if len(masked_hsv) == 0:
         return None
 
-    # S、V通道保持原有的线性计算
+    # S、V
     s_min, v_min = np.min(masked_hsv[:, 1:], axis=0)
     s_max, v_max = np.max(masked_hsv[:, 1:], axis=0)
 
-    # 使用双区间比较算法计算H通道的中心值和差值
+    # H
     h_values = masked_hsv[:, 0]
     h_min = int(np.min(h_values))
     h_max = int(np.max(h_values))
 
-    # 计算线性区间长度：[min, max]
+    # ：[min, max]
     linear_length = h_max - h_min
 
-    # 计算环形区间长度：[max, min]
+    # ：[max, min]
     circular_length = (180 - h_max) + h_min
 
     if linear_length <= circular_length:
-        # 选择线性区间
+        # See code.
         h_center = (h_min + h_max) // 2
         h_diff = linear_length // 2
     else:
-        # 选择环形区间
-        # 环形区间的中心计算：从max开始，加上环形长度的一半
+        # See code.
+        # ：max，
         half_circular = circular_length // 2
         h_center = h_max + half_circular
         if h_center >= 180:
-            h_center -= 180  # 转换为0-179范围
+            h_center -= 180  # 0-179
         h_diff = half_circular
 
-    # S和V通道保持线性计算
+    # SV
     s_center = int((int(s_min) + int(s_max)) // 2)
     v_center = int((int(v_min) + int(v_max)) // 2)
     s_diff = int(s_max - s_min)
@@ -1186,7 +1186,7 @@ def to_binary(img: MatLike, threshold: int = 127) -> MatLike:
     Returns:
         二值化图像（单通道，只有0和255两个值）
     """
-    if len(img.shape) == 3:  # 彩色图像
+    if len(img.shape) == 3:  # See code.
         gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
     else:
         gray = img
@@ -1213,25 +1213,25 @@ def is_colorful(img: MatLike, saturation_threshold: int = 30, color_ratio_thresh
     if img is None or img.size == 0:
         return False
 
-    # 确保是彩色图像
+    # See code.
     if len(img.shape) != 3 or img.shape[2] != 3:
         return False
 
-    # 转换为HSV颜色空间
+    # HSV
     hsv = cv2.cvtColor(img, cv2.COLOR_RGB2HSV)
 
-    # 获取饱和度通道（S通道）
+    # （S）
     s_channel = hsv[:, :, 1]
 
-    # 方法1：计算饱和度均值
+    # 1：
     mean_saturation = np.mean(s_channel)
 
-    # 方法2：计算具有明显饱和度的像素比例
+    # 2：
     saturated_pixels = np.sum(s_channel > saturation_threshold)
     total_pixels = s_channel.size
     color_ratio = saturated_pixels / total_pixels
 
-    # 判断条件：饱和度均值高于阈值 且 彩色像素占比高于阈值
+    # ：
     is_colorful = mean_saturation > saturation_threshold and color_ratio > color_ratio_threshold
 
     return is_colorful
@@ -1261,7 +1261,7 @@ def is_in_gray_mask(img: MatLike, rect: Rect | None = None, threshold: int = 55,
     if img is None or img.size == 0:
         return False
 
-    # 裁剪图片
+    # See code.
     if rect is not None:
         img, _ = crop_image(img, rect)
 
@@ -1270,15 +1270,15 @@ def is_in_gray_mask(img: MatLike, rect: Rect | None = None, threshold: int = 55,
 
     total = img.shape[0] * img.shape[1]
 
-    # 条件1：纯黑 或 纯白
+    # 1：
     cond1 = (np.all(img < threshold, axis=-1) | np.all(img > 255 - threshold, axis=-1))
 
-    # 条件2：RGB 相差很小（最大值 - 最小值 < 阈值）
+    # 2：RGB （ -  < ）
     img_max = img.max(axis=-1)
     img_min = img.min(axis=-1)
     cond2 = (img_max - img_min) < rgb_diff_threshold
 
-    # 满足任意一个就计数（超快向量化）
+    # （）
     count = (cond1 | cond2).sum()
     # save_image(img, 'y:\\debug.png')
     percent = count / total

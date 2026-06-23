@@ -61,7 +61,7 @@ class GameDialog(MaskDialogBase):
         self.animation.setDuration(200)
         self.animation.setEasingCurve(QEasingCurve.Type.OutQuad)
 
-        self.animation.finished.connect(self.jump_end)  # 连接结束动画的槽
+        self.animation.finished.connect(self.jump_end)  # See code.
 
         for label in self.labels:
             label.setObjectName("normal")
@@ -80,7 +80,7 @@ class GameDialog(MaskDialogBase):
         self.animation.setDuration(200)
         self.animation.setEasingCurve(QEasingCurve.Type.OutQuad)
 
-        self.animation.finished.connect(self.update_index)  # 更新索引
+        self.animation.finished.connect(self.update_index)  # See code.
         self.animation.start()
 
     def update_index(self):
@@ -88,7 +88,7 @@ class GameDialog(MaskDialogBase):
         self.isAnimtioning = False
 
     def close_dialog(self):
-        # 停止定时器
+        # See code.
         self.timer.stop()
 
         self.close()

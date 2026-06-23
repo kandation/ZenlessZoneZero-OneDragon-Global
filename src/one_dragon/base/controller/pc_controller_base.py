@@ -53,9 +53,9 @@ class PcControllerBase(ControllerBase):
         self.screenshot_controller: PcScreenshotController = PcScreenshotController(self.game_win, standard_width, standard_height)
         self.screenshot_method: str = screenshot_method
         self.background_mode: bool = False
-        self.mouse_flash_duration: float = 0.05  # 闪切键鼠模式时每步等待时长
+        self.mouse_flash_duration: float = 0.05  # See code.
         self.gamepad_action_keys: dict[str, list[str]] = {}
-        self._game_input_mode: str = 'keyboard_mouse'  # 游戏当前识别的输入设备
+        self._game_input_mode: str = 'keyboard_mouse'  # See code.
 
     def init_game_win(self) -> bool:
         """
@@ -71,8 +71,8 @@ class PcControllerBase(ControllerBase):
             return False
 
     def init_before_context_run(self) -> bool:
-        pyautogui.PAUSE = 0.001  # pyautogui的操作会有延迟, 一些需要低延迟的操作中会取消这个延迟然后恢复延迟, 以免影响其他功能
-        pyautogui.FAILSAFE = False  # 禁用 Fail-Safe,防止鼠标接近屏幕的边缘或角落时报错
+        pyautogui.PAUSE = 0.001  # pyautogui, ,
+        pyautogui.FAILSAFE = False  # Fail-Safe,
         self.init_game_win()
         if not self.background_mode:
             self.game_win.active()
@@ -153,7 +153,7 @@ class PcControllerBase(ControllerBase):
 
     def get_screenshot(self, independent: bool = False) -> MatLike | None:
         if self.is_game_window_ready:
-            # 确保截图器已初始化
+            # See code.
             if not independent and self.screenshot_controller.active_strategy_name is None:
                 self.screenshot_controller.init_screenshot(self.screenshot_method)
             return self.screenshot_controller.get_screenshot(independent)
@@ -217,11 +217,11 @@ class PcControllerBase(ControllerBase):
             return False
         time.sleep(self.mouse_flash_duration)
 
-        # mouse_event 鼠标移动，触发 Raw Input 让游戏切回键鼠
+        # mouse_event ， Raw Input
         user32.mouse_event(self.MOUSEEVENTF_MOVE, 2, 0, 0, 0)
         time.sleep(self.mouse_flash_duration)
 
-        # 切回原来的前台窗口
+        # See code.
         if prev_hwnd and prev_hwnd != hwnd:
             with contextlib.suppress(Exception):
                 win32gui.SetForegroundWindow(prev_hwnd)
@@ -447,14 +447,14 @@ class PcControllerBase(ControllerBase):
             log.error('游戏窗口未就绪，无法后台拖拽')
             return
 
-        # 转换起点坐标
+        # See code.
         scaled_start = self.game_win.get_scaled_game_pos(start)
         if scaled_start is None:
             log.error('拖拽起点不在游戏窗口区域 (%s)', start)
             return
         sx, sy = int(scaled_start.x), int(scaled_start.y)
 
-        # 转换终点坐标
+        # See code.
         scaled_end = self.game_win.get_scaled_game_pos(end)
         if scaled_end is None:
             log.error('拖拽终点不在游戏窗口区域 (%s)', end)
@@ -465,13 +465,13 @@ class PcControllerBase(ControllerBase):
             win32gui.SendMessage(hwnd, win32con.WM_ACTIVATE, win32con.WA_ACTIVE, 0)
             time.sleep(0.01)
 
-            # 移动到起点并按下
+            # See code.
             self._set_cursor_to(hwnd, sx, sy)
             time.sleep(0.01)
             win32gui.PostMessage(hwnd, win32con.WM_LBUTTONDOWN, win32con.MK_LBUTTON, 0)
             time.sleep(0.02)
 
-            # 分步移动到终点
+            # See code.
             steps = max(int(duration / 0.02), 5)
             for i in range(1, steps + 1):
                 t = i / steps
@@ -480,7 +480,7 @@ class PcControllerBase(ControllerBase):
                 self._set_cursor_to(hwnd, cx, cy)
                 time.sleep(duration / steps)
 
-            # 松开
+            # See code.
             win32gui.PostMessage(hwnd, win32con.WM_LBUTTONUP, 0, 0)
         except Exception:
             log.error('后台拖拽失败', exc_info=True)
@@ -515,7 +515,7 @@ class PcControllerBase(ControllerBase):
         win_pos = self.game_win.game2win_pos(game_pos)
         if win_pos is not None:
             pyautogui.moveTo(win_pos.x, win_pos.y)
-            time.sleep(0.1)  # 原本 pyautogui 的操作会有0.1s延迟, 现在去掉了, 故在这里加上延迟
+            time.sleep(0.1)  # pyautogui 0.1s, ,
 
     @property
     def center_point(self) -> Point:
@@ -570,7 +570,7 @@ def drag_mouse(start: Point, end: Point, duration: float = 0.5):
         end: 拖动位置
         duration: 拖动鼠标到目标位置，持续秒数
     """
-    pyautogui.moveTo(start.x, start.y)  # 将鼠标移动到起始位置
+    pyautogui.moveTo(start.x, start.y)  # See code.
     pyautogui.dragTo(end.x, end.y, duration=duration)
 
 

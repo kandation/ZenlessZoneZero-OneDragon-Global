@@ -20,22 +20,22 @@ def run_command(commands: List[str], cwd: Optional[str] = None,
     log.info(command_str)
     if message_callback is not None:
         message_callback(command_str)
-    if cwd is None:  # 这个不写在入参默认值中 防止后续函数返回值会变
+    if cwd is None:  # See code.
         cwd = os_utils.get_work_dir()
 
     try:
-        # 在Windows上
+        # Windows
         startupinfo = subprocess.STARTUPINFO()
         startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
 
-        # 为子进程指定不创建新窗口的标志
+        # See code.
         creationflags = subprocess.CREATE_NO_WINDOW
 
         process = subprocess.Popen(commands, cwd=cwd,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=1,
                                    text=True,
-                                   encoding='utf-8',  # 指定编码为 GBK
-                                   errors='ignore',  # 忽略解码错误
+                                   encoding='utf-8',  # GBK
+                                   errors='ignore',  # See code.
                                    startupinfo=startupinfo,
                                    creationflags=creationflags
                                    )
@@ -53,19 +53,19 @@ def run_command(commands: List[str], cwd: Optional[str] = None,
                     message_callback(line_strip)
                 result_str = result_str + '\n' + line_strip
 
-        # 创建两个线程分别处理 stdout 和 stderr
+        # stdout  stderr
         stdout_thread = threading.Thread(target=read_pipe, args=(process.stdout, log.info))
         stderr_thread = threading.Thread(target=read_pipe, args=(process.stderr, log.error))
 
-        # 启动线程
+        # See code.
         stdout_thread.start()
         stderr_thread.start()
 
-        # 等待线程结束
+        # See code.
         stdout_thread.join()
         stderr_thread.join()
 
-        # 等待子进程完成
+        # See code.
         process.wait()
 
         if process.returncode == 0:

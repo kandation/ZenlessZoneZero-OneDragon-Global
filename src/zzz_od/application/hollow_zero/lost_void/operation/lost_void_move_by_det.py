@@ -16,6 +16,7 @@ from zzz_od.application.hollow_zero.lost_void.lost_void_challenge_config import 
 from zzz_od.auto_battle import auto_battle_utils
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class MoveTargetWrapper:
@@ -24,13 +25,13 @@ class MoveTargetWrapper:
         self,
         detect_result: DetectObjectResult,
     ):
-        self.is_mixed: bool = False  # 是否混合楼层
+        self.is_mixed: bool = False  # See code.
         self.target_name_list: list[str] = [detect_result.detect_class.class_name[5:]]
         self.target_rect_list: list[Rect] = [Rect(detect_result.x1, detect_result.y1, detect_result.x2, detect_result.y2)]
 
-        self.leftest_target_name: str = self.target_name_list[0]  # 最左边的入口类型 也就是第一个遇到的区域
+        self.leftest_target_name: str = self.target_name_list[0]  # See code.
         self.entire_rect: Rect = self.target_rect_list[0]
-        self.merge_parent = None  # 合并后的父节点
+        self.merge_parent = None  # See code.
 
     def merge_another_target(self, other) -> bool:
         """
@@ -119,39 +120,39 @@ class LostVoidMoveByDet(ZOperation):
             self,
             ctx,
             op_name=f'迷失之地-识别寻路-{target_type[5:]}',
-            timeout_seconds=180,  # 3分钟走不到 基本就是卡死了
+            timeout_seconds=180,  # 3
         )
 
         self.current_region: LostVoidRegionType = current_region
         self.target_type: str = target_type
-        self.stop_when_interact: bool = stop_when_interact  # 可交互时停止移动
-        self.stop_when_disappear: bool = stop_when_disappear  # 目标消失时停止移动
+        self.stop_when_interact: bool = stop_when_interact  # See code.
+        self.stop_when_disappear: bool = stop_when_disappear  # See code.
         self.ignore_entry_list: list[str] | None = ignore_entry_list
         self.allow_arrival_by_interact_btn: bool = allow_arrival_by_interact_btn
 
-        # 需要按方向选的时候 按最大x值选
-        # 入口时 从右往左选可以上楼梯
+        # x
+        # See code.
         self.choose_by_max_x: bool = self.current_region in [
             LostVoidRegionType.ENTRY,
         ]
 
-        self.last_target_result: MoveTargetWrapper | None = None  # 最后一次识别到的目标
-        self.last_target_name: str | None = None  # 最后识别到的交互目标名称
-        self.same_target_times: int = 0  # 识别到相同目标的次数
-        self.stuck_times: int = 0  # 被困次数
-        self.total_turn_times: int = 0  # 总共转向次数
+        self.last_target_result: MoveTargetWrapper | None = None  # See code.
+        self.last_target_name: str | None = None  # See code.
+        self.same_target_times: int = 0  # See code.
+        self.stuck_times: int = 0  # See code.
+        self.total_turn_times: int = 0  # See code.
 
-        self.last_save_debug_image_time: float = 0  # 上一次保存debug图片的时间
+        self.last_save_debug_image_time: float = 0  # debug
 
-        self.lost_target_during_move_times: int = 0  # 移动过程中丢失目标次数
+        self.lost_target_during_move_times: int = 0  # See code.
 
-        # 转向校准
-        self.last_target_x: float | None = None  # 上一次识别到的目标x轴坐标
-        self.last_actual_turn_distance: int = 0  # 上一次实际的转向距离
-        self.estimated_turn_ratio: float = 0.2  # 估算的转向比例
-        self.turn_calibration_count: int = 1  # 转向校准次数
+        # See code.
+        self.last_target_x: float | None = None  # x
+        self.last_actual_turn_distance: int = 0  # See code.
+        self.estimated_turn_ratio: float = 0.2  # See code.
+        self.turn_calibration_count: int = 1  # See code.
 
-        self._last_attack_btn_check_time: float = 0  # 上一次检查普攻按钮的时间
+        self._last_attack_btn_check_time: float = 0  # See code.
 
         self._reset_turn_calibration_status()
 
@@ -181,9 +182,9 @@ class LostVoidMoveByDet(ZOperation):
         else:
             return self.round_retry('未在大世界画面')
 
-    @node_from(from_name='脱困')
-    @node_from(from_name='无目标处理', status=STATUS_CONTINUE)
-    @operation_node(name='移动前转向', node_max_retry_times=20, is_start_node=True)
+    @node_from(from_name=Lng.OP_K_FE65F8B6DC)
+    @node_from(from_name=Lng.OP_K_49FC0AC82F, status=STATUS_CONTINUE)
+    @operation_node(Lng.OP_K_96FEB87A80, node_max_retry_times=20, is_start_node=True)
     def turn_at_first(self) -> OperationRoundResult:
         in_world = self.ctx.lost_void.in_normal_world(self.last_screenshot)
         if not in_world:
@@ -199,11 +200,11 @@ class LostVoidMoveByDet(ZOperation):
 
         if target_result is None:
             if self.last_target_result is not None:
-                self._reset_turn_calibration_status()  # 丢失目标，重置校准
-                # 如果出现多次转向 说明可能是识别不准 然后又恰巧被卡住无法前进
+                self._reset_turn_calibration_status()  # ，
+                # See code.
                 self.lost_target_during_move_times += 1
                 # https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon/issues/867
-                if self.lost_target_during_move_times % 5 == 0:  # 尝试脱困
+                if self.lost_target_during_move_times % 5 == 0:  # See code.
                     self.stuck_times += 1
                     self.get_out_of_stuck()
             self.last_target_result = None
@@ -214,12 +215,12 @@ class LostVoidMoveByDet(ZOperation):
         if turn:
             return self.round_wait('转动朝向目标', wait=0.5)
 
-        # 移动前切换到最佳角色
+        # See code.
         auto_battle_utils.switch_to_best_agent_for_moving(self.ctx)
         return self.round_success('开始移动')
 
-    @node_from(from_name='移动前转向', status='开始移动')
-    @operation_node(name='移动')
+    @node_from(from_name=Lng.OP_K_96FEB87A80, status=Lng.STATUS_K_846C7CBB5A)
+    @operation_node(Lng.UI_K_68D982A1CC)
     def move_towards(self) -> OperationRoundResult:
         frame_result: DetectFrameResult = self.ctx.lost_void.detect_to_go(
             self.last_screenshot, screenshot_time=self.last_screenshot_time,
@@ -233,7 +234,7 @@ class LostVoidMoveByDet(ZOperation):
 
         if target_result is None:
             if self.target_type == LostVoidDetector.CLASS_ENTRY:
-                # 调用的时候识别的是入口 但进入之后发现有其他优先级更高的 退出执行
+                # See code.
                 another_result = self.ctx.lost_void.detector.get_result_by_x(frame_result, LostVoidDetector.CLASS_DISTANCE)
                 if another_result is not None:
                     return self.round_success(status=LostVoidMoveByDet.STATUS_NEED_DETECT)
@@ -243,9 +244,9 @@ class LostVoidMoveByDet(ZOperation):
                     return self.round_success(status=LostVoidMoveByDet.STATUS_NEED_DETECT)
 
             self.lost_target_during_move_times += 1
-            # 移动过程中多次丢失目标 通常是因为识别不准
-            # 游戏1.6版本出现了可以因为丢失目标转动镜头而一直无法进入脱困 issues #867
-            if self.lost_target_during_move_times % 10 == 0:  # 尝试脱困
+            # See code.
+            # 1.6 issues #867
+            if self.lost_target_during_move_times % 10 == 0:  # See code.
                 self.stuck_times += 1
                 self.get_out_of_stuck()
 
@@ -271,12 +272,12 @@ class LostVoidMoveByDet(ZOperation):
         :return: 是否进行了转动
         """
         if is_moving:
-            # 如果在移动中，每次都重置校准，并使用非常小的转向限制
+            # ，，
             self.turn_calibration_count = 1
             min_turn = 5
             max_turn = 15
         else:
-            # 静止时，使用原有的、更激进的转向限制
+            # ，、
             min_turn = 5
             max_turn = 200
 
@@ -287,35 +288,35 @@ class LostVoidMoveByDet(ZOperation):
 
         turn_distance_x = 0
         if 'x' in calibration_axis:
-            # --- X轴转向计算 (逻辑完全不变) ---
+            # --- X () ---
             if abs(diff_x) > 50:
-                # 根据上次转向的实际效果，动态校准转向比例
+                # ，
                 if self.last_target_x is not None and self.last_actual_turn_distance != 0:
                     last_diff_x = self.last_target_x - screen_center_x
                     actual_pixel_moved = diff_x - last_diff_x
 
-                    # 当目标穿越中心点(过冲)时，强力抑制，比例减半并重置校准过程
+                    # ()，，
                     if last_diff_x * diff_x < 0:
                         self.estimated_turn_ratio *= 0.5
                         self.turn_calibration_count = 1
-                    # 正常校准：使用移动平均法平滑更新比例
+                    # ：
                     elif abs(actual_pixel_moved) > 1:
                         current_ratio = abs(self.last_actual_turn_distance / actual_pixel_moved)
-                        if self.turn_calibration_count == 1:  # 首次校准，直接采用侦察值
+                        if self.turn_calibration_count == 1:  # ，
                             self.estimated_turn_ratio = current_ratio
-                        else:  # 后续校准，使用移动平均法平滑更新
+                        else:  # ，
                             n = self.turn_calibration_count
                             self.estimated_turn_ratio = (self.estimated_turn_ratio * (n - 1) + current_ratio) / n
                         self.turn_calibration_count += 1
 
-                # 计算转向指令，首次使用固定值进行侦察，后续使用自适应指令
+                # ，，
                 if self.turn_calibration_count == 1:
                     turn_distance_x = 5 if diff_x > 0 else -5
                     self.turn_calibration_count += 1
                 else:
                     turn_distance_x = int(diff_x * self.estimated_turn_ratio)
 
-                # 限制指令幅度，防止过小或过大
+                # ，
                 if 0 < abs(turn_distance_x) < min_turn:
                     turn_distance_x = min_turn if turn_distance_x > 0 else -min_turn
                 elif abs(turn_distance_x) > max_turn:
@@ -323,36 +324,36 @@ class LostVoidMoveByDet(ZOperation):
 
         turn_distance_y = 0
         if 'y' in calibration_axis:
-            # --- Y轴转向计算 (将目标保持在屏幕上半区，以获得更佳视野) ---
-            # 目标是让 diff_y 稳定在 -300 附近
+            # --- Y (，) ---
+            # diff_y  -300
             target_y = -300
-            # 设置一个死区，避免在目标附近频繁微调
+            # ，
             dead_zone = 100
 
             if diff_y > target_y + dead_zone:
-                # 目标在预定位置下方，需要向上转
-                turn_distance_y = 20  # 您可以根据需要调整这个值
+                # ，
+                turn_distance_y = 20  # See code.
             elif diff_y < target_y - dead_zone:
-                # 目标在预定位置上方，需要向下转
-                turn_distance_y = -20 # 您可以根据需要调整这个值
+                # ，
+                turn_distance_y = -20 # See code.
             else:
-                # 在目标区域内，不进行Y轴转向
+                # ，Y
                 turn_distance_y = 0
 
-        # --- 如果没有任何移动指令，则提前返回 ---
+        # --- ， ---
         if turn_distance_x == 0 and turn_distance_y == 0:
             return False
 
-        # --- 执行转向并更新状态 ---
+        # ---  ---
         if self.ctx.env_config.is_debug:
             log.debug(f'转向指令: X={turn_distance_x}, Y={turn_distance_y}, 当前X比例: {self.estimated_turn_ratio:.4f}, 移动中: {is_moving}, 校准轴: {calibration_axis}')
 
-        # 使用新的统一方法执行移动
+        # See code.
         self.ctx.controller.move_mouse_relative(turn_distance_x, turn_distance_y)
 
         self.total_turn_times += 1
 
-        # 只更新X轴的校准状态
+        # X
         self.last_target_x = target.x
         self.last_actual_turn_distance = turn_distance_x
 
@@ -396,21 +397,21 @@ class LostVoidMoveByDet(ZOperation):
             new_item = MoveTargetWrapper(result)
             entry_list.append(new_item)
 
-        # 合并结果
+        # See code.
         for x in entry_list:
             for y in entry_list:
                 if x == y:
                     continue
                 x.merge_another_target(y)
 
-        # 筛选合并后的结果
+        # See code.
         entry_list = [
             i
             for i in entry_list
             if i.merge_parent is None
         ]
 
-        if self.last_target_result is not None:  # 优先保持与上次一致的目标
+        if self.last_target_result is not None:  # See code.
             result = self.get_same_as_last_target(entry_list)
             if result is not None:
                 return result
@@ -452,35 +453,35 @@ class LostVoidMoveByDet(ZOperation):
         else:
             return None
 
-    @node_from(from_name='移动', status='尝试脱困')
-    @operation_node(name='脱困')
+    @node_from(from_name=Lng.UI_K_68D982A1CC, status=Lng.STATUS_K_654D230D2A)
+    @operation_node(Lng.OP_K_FE65F8B6DC)
     def get_out_of_stuck(self) -> OperationRoundResult:
         """
         脱困
         @return:
         """
-        # 在大世界 先切换到移动最优角色
+        # See code.
         auto_battle_utils.switch_to_best_agent_for_moving(self.ctx)
-        # 部分障碍物可以破坏 尝试攻击
+        # See code.
         self.ctx.controller.normal_attack(press=True, press_time=0.2, release=True)
 
-        if self.stuck_times % 6 == 1:  # 向左走
+        if self.stuck_times % 6 == 1:  # See code.
             self.ctx.controller.move_a(press=True, press_time=1, release=True)
-        elif self.stuck_times % 6 == 2:  # 向右走
+        elif self.stuck_times % 6 == 2:  # See code.
             self.ctx.controller.move_d(press=True, press_time=1, release=True)
-        elif self.stuck_times % 6 == 3:  # 后左前 1秒
+        elif self.stuck_times % 6 == 3:  # 1
             self.ctx.controller.move_s(press=True, press_time=1, release=True)
             self.ctx.controller.move_a(press=True, press_time=1, release=True)
             self.ctx.controller.move_w(press=True, press_time=1, release=True)
-        elif self.stuck_times % 6 == 4:  # 后右前 1秒
+        elif self.stuck_times % 6 == 4:  # 1
             self.ctx.controller.move_s(press=True, press_time=1, release=True)
             self.ctx.controller.move_d(press=True, press_time=1, release=True)
             self.ctx.controller.move_w(press=True, press_time=1, release=True)
-        elif self.stuck_times % 6 == 5:  # 后左前 2秒
+        elif self.stuck_times % 6 == 5:  # 2
             self.ctx.controller.move_s(press=True, press_time=2, release=True)
             self.ctx.controller.move_a(press=True, press_time=2, release=True)
             self.ctx.controller.move_w(press=True, press_time=2, release=True)
-        elif self.stuck_times % 6 == 0:  # 后右前 2秒
+        elif self.stuck_times % 6 == 0:  # 2
             self.ctx.controller.move_s(press=True, press_time=2, release=True)
             self.ctx.controller.move_d(press=True, press_time=2, release=True)
             self.ctx.controller.move_w(press=True, press_time=2, release=True)
@@ -500,16 +501,16 @@ class LostVoidMoveByDet(ZOperation):
         if not self.stop_when_interact:
             return False
 
-        # 1. 先检查交互按钮
+        # 1.
         result = self.round_by_find_area(screen, '战斗画面', '按键-交互')
         if not result.is_success:
-            # 没有交互按钮，检查普攻按钮是否丢失
+            # ，
             result = self.round_by_find_area(screen, '战斗画面', '按键-普通攻击')
             if not result.is_success:
-                # 普攻按钮丢失，检查距离上次停下是否超过5秒
+                # ，5
                 current_time = time.time()
                 if current_time - self._last_attack_btn_check_time >= 5:
-                    # 执行停下动作，并记录时间
+                    # ，
                     self._last_attack_btn_check_time = current_time
                     self.ctx.controller.stop_moving_forward()
                     time.sleep(0.5)
@@ -518,33 +519,33 @@ class LostVoidMoveByDet(ZOperation):
         if self.allow_arrival_by_interact_btn:
             return True
 
-        # 2. 检测图标是否变大
+        # 2.
         for result in frame_result.results:
             if result.detect_class.class_name == LostVoidDetector.CLASS_DISTANCE:
-                # 不考虑 [距离]白点
+                # []
                 continue
 
             if result.detect_class.class_name == LostVoidDetector.CLASS_INTERACT:
-                min_width = 70  # 感叹号的图标会大一点
+                min_width = 70  # See code.
             else:
-                min_width = 50  # 普通入口的图标
+                min_width = 50  # See code.
 
             if result.width > min_width and result.height > min_width:
                 return True
 
         return False
 
-    @node_from(from_name='移动前转向', status=STATUS_NO_FOUND)
-    @node_from(from_name='移动', status=STATUS_NO_FOUND)
-    @operation_node(name='无目标处理')
+    @node_from(from_name=Lng.OP_K_96FEB87A80, status=STATUS_NO_FOUND)
+    @node_from(from_name=Lng.UI_K_68D982A1CC, status=STATUS_NO_FOUND)
+    @operation_node(Lng.OP_K_49FC0AC82F)
     def handle_no_target(self) -> OperationRoundResult:
         self.ctx.controller.stop_moving_forward()
         time.sleep(0.5)
-        self.screenshot()  # 重新截图
-        self._reset_turn_calibration_status()  # 彻底丢失目标，重置转向状态以开始全新搜索
+        self.screenshot()  # See code.
+        self._reset_turn_calibration_status()  # ，
 
-        if self.stop_when_interact:  # 目标是要交互
-            # 当前可能准备进入可以交互状态 先等等交互按钮出现
+        if self.stop_when_interact:  # See code.
+            # See code.
             in_battle = self.ctx.lost_void.check_battle_encounter_in_period(1)
             if in_battle:
                 return self.round_success(LostVoidMoveByDet.STATUS_IN_BATTLE)
@@ -561,23 +562,23 @@ class LostVoidMoveByDet(ZOperation):
             if result.is_success:
                 return self.round_success(LostVoidMoveByDet.STATUS_ARRIVAL, data=self.last_target_name)
 
-        # 保存截图用于优化
+        # See code.
         if self.ctx.env_config.is_debug and self.last_screenshot_time - self.last_save_debug_image_time > 5:
             self.last_save_debug_image_time = self.last_screenshot_time
             self.save_screenshot(prefix='lost_void_move_by_det')
 
         if self.last_target_result is not None:
-            # 曾经识别到过 可能被血条 或者其它东西遮住了 尝试往前走一点
+            # See code.
             self.ctx.controller.move_w(press=True, press_time=0.5, release=True)
             self.last_target_result = None
 
-        # 没找到目标 转动
+        # See code.
         self.total_turn_times += 1
-        if self.total_turn_times >= 100:  # 基本不可能转向这么多次还没有到达
+        if self.total_turn_times >= 100:  # See code.
             return self.round_fail(LostVoidMoveByDet.STATUS_NO_FOUND)
 
         self.ctx.controller.turn_by_distance(-200)
-        # 识别不到目标的时候 判断是否在战斗 转动等待的时候持续识别 否则0.5秒才识别一次间隔太久 很难识别到黄光
+        # 0.5
         in_battle = self.ctx.lost_void.check_battle_encounter_in_period(0.5)
         if in_battle:
             return self.round_success(LostVoidMoveByDet.STATUS_IN_BATTLE)
@@ -595,7 +596,7 @@ class LostVoidMoveByDet(ZOperation):
             if len(entry.target_name_list) != len(self.last_target_result.target_name_list):
                 continue
 
-            # 偷懒 只判断最左边类型就算了
+            # See code.
             if entry.leftest_target_name != self.last_target_result.leftest_target_name:
                 continue
 

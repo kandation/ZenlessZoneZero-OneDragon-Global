@@ -5,12 +5,12 @@ from zzz_od.game_data.agent import Agent
 class PredefinedTeamInfo:
 
     def __init__(self, idx: int, name: str, auto_battle: str, agent_id_list: list[str]):
-        self.idx: int = idx  # 在编队数组里的下标
-        self.name: str = name  # 编队名称
-        self.agent_id_list: list[str] = list(agent_id_list)  # 代理人ID列表
+        self.idx: int = idx  # See code.
+        self.name: str = name  # See code.
+        self.agent_id_list: list[str] = list(agent_id_list)  # ID
         while len(self.agent_id_list) < 3:
             self.agent_id_list.append('unknown')
-        self.auto_battle: str = auto_battle  # 对应的自动战斗配置
+        self.auto_battle: str = auto_battle  # See code.
 
 
 class TeamConfig(YamlConfig):

@@ -38,6 +38,7 @@ from zzz_od.operation.transport import Transport
 from zzz_od.operation.turning.turn_compensation import AngleTurnCompensator
 from zzz_od.operation.turning.turn_to_angle import turn_to_angle
 from zzz_od.operation.wait_normal_world import WaitNormalWorld
+from one_dragon.i18n import Lng
 
 
 class CoffeeApp(ZApplication):
@@ -67,9 +68,9 @@ class CoffeeApp(ZApplication):
             group_id=application_const.DEFAULT_GROUP_ID,
         )
 
-        self.chosen_coffee: Coffee | None = None  # 选择的咖啡
-        self.charge_plan: ChargePlanItem | None = None  # 咖啡模拟生成的挑战计划
-        self.had_coffee_list: set[str] = set()  # 已经喝过的咖啡
+        self.chosen_coffee: Coffee | None = None  # See code.
+        self.charge_plan: ChargePlanItem | None = None  # See code.
+        self.had_coffee_list: set[str] = set()  # See code.
         self.turn_compensator: AngleTurnCompensator = AngleTurnCompensator(self.ctx.controller)
 
     def handle_init(self) -> None:
@@ -80,12 +81,12 @@ class CoffeeApp(ZApplication):
         self.turn_compensator.reset()
         self.retried_transport: bool = False
 
-    @node_from(from_name='等待咖啡店加载', success=False)
-    @operation_node(name='传送', is_start_node=True)
+    @node_from(from_name=Lng.OP_K_C8607C58F4, success=False)
+    @operation_node(Lng.OP_TELEPORT, is_start_node=True)
     def transport(self) -> OperationRoundResult:
         if self.previous_node.name == '等待咖啡店加载':
             if self.retried_transport:
-                return self.round_fail(status='等待咖啡店加载失败，重传送超限')
+                return self.round_fail(status=Lng.STATUS_K_15D3002A72)
             self.retried_transport = True
 
         self.turn_compensator.clear_pending_sample()
@@ -93,8 +94,8 @@ class CoffeeApp(ZApplication):
         op = Transport(self.ctx, item.area_name, item.tp_name, wait_at_last=False)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='传送')
-    @operation_node(name='等待大世界加载', node_max_retry_times=60)
+    @node_from(from_name=Lng.OP_TELEPORT)
+    @operation_node(Lng.OP_K_644A689EC8, node_max_retry_times=60)
     def wait_world(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '咖啡店', '点单')
         if result.is_success:
@@ -107,8 +108,8 @@ class CoffeeApp(ZApplication):
 
         return self.round_retry(status=result.status, wait=1)
 
-    @node_from(from_name='等待大世界加载')
-    @operation_node(name='移动交互', node_max_retry_times=10)
+    @node_from(from_name=Lng.OP_K_644A689EC8)
+    @operation_node(Lng.OP_K_FD8EA6ACC4, node_max_retry_times=10)
     def move_and_interact(self) -> OperationRoundResult:
         """
         六分街-咖啡店：转向正西后前移再交互
@@ -125,20 +126,20 @@ class CoffeeApp(ZApplication):
         self.ctx.controller.interact(press=True, press_time=0.2, release=True)
 
         if self.config.transport_point == CoffeeTransportPoint.POINT_2.value.value:
-            return self.round_success(status='对话点单')
+            return self.round_success(status=Lng.STATUS_K_56334FA21E)
         return self.round_success()
 
-    @node_from(from_name='移动交互')
-    @operation_node(name='等待咖啡店加载', node_max_retry_times=10)
+    @node_from(from_name=Lng.OP_K_FD8EA6ACC4)
+    @operation_node(Lng.OP_K_C8607C58F4, node_max_retry_times=10)
     def wait_coffee_shop(self) -> OperationRoundResult:
-        # 画面加载的时候，是滑动出现的，点单出现的时候，还未必能点击选中咖啡，因此要success_wait
+        # ，，，，success_wait
         return self.round_by_find_area(self.last_screenshot, '咖啡店', '点单',
                                        success_wait=1, retry_wait=1)
 
-    @node_from(from_name='等待大世界加载', status='点单')
-    @node_from(from_name='等待咖啡店加载')
-    @node_from(from_name='电量确认', status=STATUS_EXTRA_COFFEE)
-    @operation_node(name='选择咖啡')
+    @node_from(from_name=Lng.OP_K_644A689EC8, status=Lng.OP_K_8C4B899DD6)
+    @node_from(from_name=Lng.OP_K_C8607C58F4)
+    @node_from(from_name=Lng.OP_K_84A3C5A6DA, status=STATUS_EXTRA_COFFEE)
+    @operation_node(Lng.OP_K_DEFC03CE09)
     def choose_coffee(self) -> OperationRoundResult:
         day = os_utils.get_current_day_of_week(self.ctx.game_account_config.game_refresh_hour_offset)
         to_choose_list = self._get_coffee_to_choose(day)
@@ -168,7 +169,7 @@ class CoffeeApp(ZApplication):
                 if not str_utils.find_by_lcs(gt(coffee_name, 'game'), results[0], percent=lcs_percent):
                     continue
 
-                # 对于浓淡二字特殊判断
+                # See code.
                 if coffee_name.find('浓') > -1 and results[0].find('浓') == -1:
                     continue
                 if results[0].find('浓') > -1 and coffee_name.find('浓') == -1:
@@ -181,16 +182,16 @@ class CoffeeApp(ZApplication):
 
                 mrl = mrl_list[ocr_result_list.index(results[0])]
                 self.chosen_coffee = self.ctx.compendium_service.name_2_coffee[coffee_name]
-                time.sleep(0.5)  # 暂停半秒以防点不到咖啡
+                time.sleep(0.5)  # See code.
                 self.ctx.controller.click(mrl.max.center + area.left_top + Point(0, -50))
                 return self.round_success(self.chosen_coffee.coffee_name, wait=0.5)
 
-        if day == 7:  # 目前只有星期日需要右滑找咖啡
+        if day == 7:  # See code.
             start = area.center
             end = start + Point(-200, 0)
             self.ctx.controller.drag_to(start=start, end=end)
 
-        return self.round_retry(status='没找到目标咖啡', wait=1)
+        return self.round_retry(status=Lng.STATUS_K_4ECAD44154, wait=1)
 
     def _get_coffee_to_choose(self, day: int) -> list[str]:
         """
@@ -208,7 +209,7 @@ class CoffeeApp(ZApplication):
             opt_coffee_list = self.ctx.compendium_service.coffee_schedule[day]
 
             self.charge_plan_config.reset_plans()
-            # 先找还没有完成的计划
+            # See code.
             for plan in self.charge_plan_config.plan_list:
                 if plan.run_times >= plan.plan_times:
                     continue
@@ -217,7 +218,7 @@ class CoffeeApp(ZApplication):
                         to_choose_list.append(coffee.coffee_name)
                     break
 
-            # 再找还已经完成的计划
+            # See code.
             for plan in self.charge_plan_config.plan_list:
                 if plan.run_times < plan.plan_times:
                     continue
@@ -228,7 +229,7 @@ class CoffeeApp(ZApplication):
                         to_choose_list.append(coffee.coffee_name)
                     break
 
-            # 没有符合的咖啡 就把兜底的咖啡加进来
+            # See code.
             if len(to_choose_list) == 0:
                 for coffee in opt_coffee_list:
                     if coffee.without_benefit:
@@ -265,8 +266,8 @@ class CoffeeApp(ZApplication):
 
         return True
 
-    @node_from(from_name='选择咖啡')
-    @operation_node(name='点单')
+    @node_from(from_name=Lng.OP_K_DEFC03CE09)
+    @operation_node(Lng.OP_K_8C4B899DD6)
     def order_coffee(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '咖啡店', '点单')
         if result.is_success:
@@ -279,8 +280,8 @@ class CoffeeApp(ZApplication):
                 return self.round_success(wait=3)
         return self.round_retry(wait=1)
 
-    @node_from(from_name='点单', status=STATUS_EXTRA_COFFEE)
-    @operation_node(name='不占用点单确认')
+    @node_from(from_name=Lng.OP_K_8C4B899DD6, status=STATUS_EXTRA_COFFEE)
+    @operation_node(Lng.OP_K_53C5B177E2)
     def extra_order_confirm(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '咖啡店', '对话框确认')
         if result.is_success:
@@ -292,16 +293,16 @@ class CoffeeApp(ZApplication):
 
         return self.round_retry(wait=1)
 
-    @node_from(from_name='点单')
-    @node_from(from_name='不占用点单确认')
-    @operation_node(name='点单后跳过')
+    @node_from(from_name=Lng.OP_K_8C4B899DD6)
+    @node_from(from_name=Lng.OP_K_53C5B177E2)
+    @operation_node(Lng.OP_K_4C0EBC2151)
     def skip_after_order(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '咖啡店', '电量确认')
         if result.is_success:
             return self.round_success(result.status)
 
-        # 这个点击很怪 需要多点几次
-        # 原因是绝区零逆天按钮, 需要先拖鼠标, 让鼠标显形才能点击
+        # See code.
+        # , ,
         result = self.round_by_find_area(self.last_screenshot, '咖啡店', '点单后跳过')
         if result.is_success:
             area = self.ctx.screen_loader.get_area('咖啡店', '点单后跳过')
@@ -315,16 +316,16 @@ class CoffeeApp(ZApplication):
 
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='移动交互', status='对话点单')
-    @operation_node(name='对话选咖啡', node_max_retry_times=20)
+    @node_from(from_name=Lng.OP_K_FD8EA6ACC4, status=Lng.STATUS_K_56334FA21E)
+    @operation_node(Lng.OP_K_1108CFA128, node_max_retry_times=20)
     def dialog_choose_coffee(self) -> OperationRoundResult:
         """处理澄辉坪-汀曼咖啡交互后的专属点单对话框，对话框包含"明天再来"（无选项）即视作已喝过"""
         result = self.round_by_find_area(self.last_screenshot, '咖啡店', '对话框标题-汀曼大师')
         if not result.is_success:
-            return self.round_retry(status='等待对话框加载', wait=0.5)  # issue #2301
+            return self.round_retry(status=Lng.STATUS_K_32673FDEF7, wait=0.5)  # issue #2301
 
         if self.round_by_find_area(self.last_screenshot, '咖啡店', '对话框-明天再来').is_success:
-            return self.round_success(status='已喝过', wait=1)
+            return self.round_success(status=Lng.STATUS_K_F27CA23837, wait=1)
 
         day = os_utils.get_current_day_of_week(self.ctx.game_account_config.game_refresh_hour_offset)
         to_choose_list = self._get_coffee_to_choose(day)
@@ -334,13 +335,13 @@ class CoffeeApp(ZApplication):
         if result.is_success:
             self.chosen_coffee = self.ctx.compendium_service.name_2_coffee[result.status]
             self.had_coffee_list.add(result.status)
-            return self.round_success(status='已点单', wait=1)
-        return self.round_retry(status='等待对话框', wait=1)
+            return self.round_success(status=Lng.STATUS_K_540C4BC9A1, wait=1)
+        return self.round_retry(status=Lng.STATUS_K_C4AA96FD4C, wait=1)
 
-    @node_from(from_name='点单后跳过')
-    @node_from(from_name='对话选咖啡', status='已点单')
+    @node_from(from_name=Lng.OP_K_4C0EBC2151)
+    @node_from(from_name=Lng.OP_K_1108CFA128, status=Lng.STATUS_K_540C4BC9A1)
     @node_notify(when=NotifyTiming.CURRENT_SUCCESS)
-    @operation_node(name='电量确认')
+    @operation_node(Lng.OP_K_84A3C5A6DA)
     def charge_confirm(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '咖啡店', '电量确认')
 
@@ -352,20 +353,20 @@ class CoffeeApp(ZApplication):
 
         return self.round_retry(wait=1)
 
-    @node_from(from_name='电量确认')
-    @operation_node(name='选择前往')
+    @node_from(from_name=Lng.OP_K_84A3C5A6DA)
+    @operation_node(Lng.OP_K_1C7945A3D9)
     def choose_go(self) -> OperationRoundResult:
         if self.chosen_coffee.without_benefit:
-            # 没有加成的
+            # See code.
             return self.round_success('没有加成')
 
         if self.config.challenge_way == CoffeeChallengeWay.NONE.value.value:
-            # 不挑战的
+            # See code.
             return self.round_by_find_and_click_area(self.last_screenshot, '咖啡店', '对话框确认',
                                                      success_wait=1, retry_wait=1)
 
         if self.config.challenge_way == CoffeeChallengeWay.ONLY_PLAN.value.value:
-            # 只挑战体力计划的
+            # See code.
             in_plan = False
             for plan in self.charge_plan_config.plan_list:
                 if self._is_coffee_for_plan(self.chosen_coffee, plan):
@@ -379,8 +380,8 @@ class CoffeeApp(ZApplication):
         return self.round_by_find_and_click_area(self.last_screenshot, '咖啡店', '对话框前往',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='选择前往', status='对话框前往')
-    @operation_node(name='传送副本')
+    @node_from(from_name=Lng.OP_K_1C7945A3D9, status=Lng.STATUS_K_B8104D7027)
+    @operation_node(Lng.OP_K_47DD81C684)
     def tp_mission(self) -> OperationRoundResult:
         if self.chosen_coffee.without_benefit:
             return self.round_fail('没有增益的咖啡')
@@ -416,39 +417,39 @@ class CoffeeApp(ZApplication):
         else:
             return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='传送副本', status='实战模拟室')
-    @operation_node(name='实战模拟室')
+    @node_from(from_name=Lng.OP_K_47DD81C684, status=Lng.OP_K_16BFD73422)
+    @operation_node(Lng.OP_K_16BFD73422)
     def combat_simulation(self) -> OperationRoundResult:
         op = CombatSimulation(self.ctx, self.charge_plan)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='传送副本', status='区域巡防')
-    @operation_node(name='区域巡防')
+    @node_from(from_name=Lng.OP_K_47DD81C684, status=Lng.OP_K_D592B49DB6)
+    @operation_node(Lng.OP_K_D592B49DB6)
     def area_patrol(self) -> OperationRoundResult:
         op = AreaPatrol(self.ctx, self.charge_plan)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='传送副本', status='专业挑战室')
-    @operation_node(name='专业挑战室')
+    @node_from(from_name=Lng.OP_K_47DD81C684, status=Lng.OP_K_065FC44363)
+    @operation_node(Lng.OP_K_065FC44363)
     def expert_challenge(self) -> OperationRoundResult:
         op = ExpertChallenge(self.ctx, self.charge_plan)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='不占用点单确认', status='不可贪杯确认')  # 已经喝过了
-    @node_from(from_name='点单后跳过', status='不可贪杯确认')  # 已经喝过了
-    @node_from(from_name='对话选咖啡', status='已喝过')  # 澄辉坪-汀曼咖啡：剧情气泡 已喝过咖啡 BackToNormalWorld 兜底回大世界
-    @node_from(from_name='选择前往', status='对话框确认')
-    @node_from(from_name='选择前往', status='没有加成')
-    @node_from(from_name='实战模拟室')
-    @node_from(from_name='区域巡防')
-    @node_from(from_name='专业挑战室')
-    @operation_node(name='返回大世界')
+    @node_from(from_name=Lng.OP_K_53C5B177E2, status=Lng.STATUS_K_599F9496D2)  # See code.
+    @node_from(from_name=Lng.OP_K_4C0EBC2151, status=Lng.STATUS_K_599F9496D2)  # See code.
+    @node_from(from_name=Lng.OP_K_1108CFA128, status=Lng.STATUS_K_F27CA23837)  # -：  BackToNormalWorld
+    @node_from(from_name=Lng.OP_K_1C7945A3D9, status=Lng.STATUS_K_EC1DD95D99)
+    @node_from(from_name=Lng.OP_K_1C7945A3D9, status=Lng.STATUS_K_B5BDDF6088)
+    @node_from(from_name=Lng.OP_K_16BFD73422)
+    @node_from(from_name=Lng.OP_K_D592B49DB6)
+    @node_from(from_name=Lng.OP_K_065FC44363)
+    @operation_node(Lng.OP_RETURN_TO_WORLD)
     def back_to_world(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='返回大世界')
-    @operation_node(name='结束后运行体力计划')
+    @node_from(from_name=Lng.OP_RETURN_TO_WORLD)
+    @operation_node(Lng.OP_RUN_ENERGY_PLAN_AFTER_COMPLETION)
     def charge_plan_afterwards(self) -> OperationRoundResult:
         if self.config.run_charge_plan_afterwards:
             op = self.ctx.run_context.get_application(
@@ -468,7 +469,7 @@ def __debug():
     app = CoffeeApp(ctx)
     app.chosen_coffee = ctx.compendium_service.name_2_coffee['汀曼特调']
     # app.tp_mission()
-    # app.had_coffee_list.add('沙罗特调（浓）')
+    # app.had_coffee_list.add('（）')
     # app.choose_coffee()
     app.execute()
 

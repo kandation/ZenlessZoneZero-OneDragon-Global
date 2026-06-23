@@ -13,7 +13,7 @@ class ONNXPaddleOcr(TextSystem):
     """
 
     def __init__(self, **kwargs):
-        # 默认参数
+        # See code.
         parser = init_args()
         inference_args_dict = {}
         for action in parser._actions:
@@ -23,10 +23,10 @@ class ONNXPaddleOcr(TextSystem):
         # params.rec_image_shape = "3, 32, 320"
         params.rec_image_shape = "3, 48, 320"
 
-        # 根据传入的参数覆盖更新默认参数
+        # See code.
         params.__dict__.update(**kwargs)
 
-        # 初始化模型
+        # See code.
         super().__init__(params)
 
     def ocr(self, img, det=True, rec=True, cls=True) -> list:
@@ -77,12 +77,12 @@ class ONNXPaddleOcr(TextSystem):
 
 
 def sav2Img(org_img, result, name="draw_ocr.jpg"):
-    # 显示结果
+    # See code.
     from PIL import Image
 
     result = result[0]
     # image = Image.open(img_path).convert('RGB')
-    # 图像转BGR2RGB
+    # BGR2RGB
     image = org_img[:, :, ::-1]
     boxes = [line[0] for line in result]
     txts = [line[1][0] for line in result]

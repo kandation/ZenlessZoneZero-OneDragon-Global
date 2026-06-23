@@ -6,22 +6,23 @@ from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.base.operation.application.application_config import ApplicationConfig
 from zzz_od.application.charge_plan import charge_plan_const
+from one_dragon.i18n import Lng
 
 
 class CardNumEnum(Enum):
-    DEFAULT = ConfigItem('默认数量')
-    NUM_1 = ConfigItem('1张卡片', '1')
-    NUM_2 = ConfigItem('2张卡片', '2')
-    NUM_3 = ConfigItem('3张卡片', '3')
-    NUM_4 = ConfigItem('4张卡片', '4')
-    NUM_5 = ConfigItem('5张卡片', '5')
+    DEFAULT = ConfigItem(Lng.UI_K_F80E7F371B)
+    NUM_1 = ConfigItem(Lng.UI_K_FB321F7B22, '1')
+    NUM_2 = ConfigItem(Lng.UI_K_4194133BA2, '2')
+    NUM_3 = ConfigItem(Lng.UI_K_1FCBB1D60C, '3')
+    NUM_4 = ConfigItem(Lng.UI_K_A31A617EE2, '4')
+    NUM_5 = ConfigItem(Lng.UI_K_5001F374F3, '5')
 
 
 class RestoreChargeEnum(Enum):
-    NONE = ConfigItem('不使用')
-    BACKUP_ONLY = ConfigItem('使用储蓄电量')
-    ETHER_ONLY = ConfigItem('使用以太电池')
-    BOTH = ConfigItem('同时使用储蓄电量和以太电池')
+    NONE = ConfigItem(Lng.UI_K_57ED1190D3)
+    BACKUP_ONLY = ConfigItem(Lng.UI_K_9B9AFC9DEE)
+    ETHER_ONLY = ConfigItem(Lng.UI_K_D46C0510EF)
+    BOTH = ConfigItem(Lng.UI_K_C946B97EE3)
 
 
 @dataclass
@@ -34,11 +35,11 @@ class ChargePlanItem:
     auto_battle_config: str = '全配队通用'
     run_times: int = 0
     plan_times: int = 1
-    card_num: str = CardNumEnum.DEFAULT.value.value  # 实战模拟室的卡片数量
-    predefined_team_idx: int = -1  # 预备配队下标 -1为使用当前配队
-    notorious_hunt_buff_num: int = 1  # 恶名狩猎 选择的buff
-    plan_id: str | None = None  # 计划的唯一标识符
-    skipped: bool = field(default=False, repr=False, metadata={'persist': False})  # 单次运行中是否跳过
+    card_num: str = CardNumEnum.DEFAULT.value.value  # See code.
+    predefined_team_idx: int = -1  # -1
+    notorious_hunt_buff_num: int = 1  # buff
+    plan_id: str | None = None  # See code.
+    skipped: bool = field(default=False, repr=False, metadata={'persist': False})  # See code.
 
     def __post_init__(self) -> None:
         if self.plan_id is None:
@@ -58,7 +59,7 @@ class ChargePlanItem:
 
     @property
     def estimated_charge_power(self) -> int:
-        # 菜单态这里只做体力预估；未知类型交给副本内流程再检查真实消耗
+        # ；
         if self.category_name == '实战模拟室':
             if self.card_num == CardNumEnum.DEFAULT.value.value:
                 return 20
@@ -69,7 +70,7 @@ class ChargePlanItem:
             return 40
         if self.category_name == '恶名狩猎':
             return 60
-        return 0  # 未知类型，在副本内检查
+        return 0  # ，
 
     def to_dict(self, *, include_plan_id: bool = True) -> dict[str, str | int | None]:
         return {
@@ -223,7 +224,7 @@ class ChargePlanConfig(ApplicationConfig):
 
         start_index = 0
         if last_tried_plan is not None:
-            # 1. 从上次尝试的计划之后开始查找
+            # 1.
             last_tried_index = -1
             for i, plan in enumerate(self.plan_list):
                 if self._is_same_plan(plan, last_tried_plan):
@@ -232,14 +233,14 @@ class ChargePlanConfig(ApplicationConfig):
 
             if last_tried_index != -1:
                 start_index = last_tried_index + 1
-                # 如果已到达列表末尾，返回 None
+                # ， None
                 if start_index >= len(self.plan_list):
                     return None
             else:
-                # 2. 找不到上次计划则从头开始
+                # 2.
                 start_index = 0
 
-        # 3. 从指定位置开始遍历查找符合条件的计划
+        # 3.
         for i in range(start_index, len(self.plan_list)):
             plan = self.plan_list[i]
             if plan.skipped:
@@ -247,7 +248,7 @@ class ChargePlanConfig(ApplicationConfig):
             if plan.run_times < plan.plan_times:
                 return plan
 
-        # 4. 检查完一轮都没找到合适的计划
+        # 4.
         return None
 
     def all_plan_finished(self) -> bool:
@@ -268,7 +269,7 @@ class ChargePlanConfig(ApplicationConfig):
         """
         找到一个合适的计划 增加有一次运行次数
         """
-        # 第一次 先找还没有完成的
+        # See code.
         for plan in self.plan_list:
             if not self._is_same_plan(plan, to_add):
                 continue
@@ -278,7 +279,7 @@ class ChargePlanConfig(ApplicationConfig):
             self.save()
             return
 
-        # 第二次 就随便加一个
+        # See code.
         for plan in self.plan_list:
             if not self._is_same_plan(plan, to_add):
                 continue
@@ -292,7 +293,7 @@ class ChargePlanConfig(ApplicationConfig):
         if x is None or y is None:
             return False
 
-        # 如果两个计划都有ID，直接比较ID
+        # ID，ID
         if compare_plan_id and x.plan_id and y.plan_id:
             return x.plan_id == y.plan_id
 

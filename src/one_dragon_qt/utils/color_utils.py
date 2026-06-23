@@ -60,7 +60,7 @@ def extract_dominant_hue(image: QImage | None, max_dim: int = 200) -> float | No
     s_ch = hsv[:, :, 1].astype(np.float64) / 255.0
     v_ch = hsv[:, :, 2].astype(np.float64) / 255.0
 
-    # 过滤灰阶和暗色像素
+    # See code.
     mask = (s_ch > 0.05) & (v_ch > 0.1)
     if not np.any(mask):
         return None

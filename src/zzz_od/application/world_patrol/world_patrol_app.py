@@ -17,6 +17,7 @@ from zzz_od.application.world_patrol.world_patrol_run_record import WorldPatrolR
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
+from one_dragon.i18n import Lng
 
 
 class WorldPatrolApp(ZApplication):
@@ -42,7 +43,7 @@ class WorldPatrolApp(ZApplication):
         self.route_list: list[WorldPatrolRoute] = []
         self.route_idx: int = 0
 
-    @operation_node(name='初始化', is_start_node=True)
+    @operation_node(Lng.OP_K_2CB472FF9C, is_start_node=True)
     def init_world_patrol(self) -> OperationRoundResult:
         self.ctx.auto_battle_context.init_auto_op(self.config.auto_battle)
 
@@ -74,69 +75,69 @@ class WorldPatrolApp(ZApplication):
                     ]
         self.run_record.total_rounds = self.config.daily_loop_count
         self.run_record.set_routes_per_round(len(self.route_list))
-        # 基于当日已完成轮数计算起始轮次，使重启任务能从下一轮继续
+        # ，
         self.run_record.current_round = self.run_record.completed_rounds + 1
-        # 仅清本轮的计时字段，保留 finished 以支持任务中途停止后的续跑
+        # ， finished
         self.run_record.reset_round_timing()
         if self.run_record.current_round > self.run_record.total_rounds:
             log.info(f'锄大地当日已完成 {self.run_record.completed_rounds}/{self.run_record.total_rounds} 轮，无需再跑')
         return self.round_success(status=f'加载路线 {len(self.route_list)}')
 
-    @node_from(from_name='初始化')
-    @operation_node(name='开始前返回大世界')
+    @node_from(from_name=Lng.OP_K_2CB472FF9C)
+    @operation_node(Lng.OP_K_3ADFBB06F2)
     def back_at_first(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='开始前返回大世界')
-    @operation_node(name='前往绳网')
+    @node_from(from_name=Lng.OP_K_3ADFBB06F2)
+    @operation_node(Lng.OP_K_5589803044)
     def goto_inter_knot(self) -> OperationRoundResult:
-        # 无任务追踪 → 跳过
+        # →
         result = self.round_by_find_area(self.last_screenshot, '大世界', '任务追踪')
         if result.is_success:
-            return self.round_success(status='无任务追踪')
+            return self.round_success(status=Lng.STATUS_K_DBA4D45A63)
 
-        # 有任务追踪
+        # See code.
         return self.round_by_goto_screen(screen_name='绳网', retry_wait=1)
 
-    @node_from(from_name='前往绳网')
-    @operation_node(name='停止追踪')
+    @node_from(from_name=Lng.OP_K_5589803044)
+    @operation_node(Lng.OP_K_4E1018FBF4)
     def stop_tracking(self) -> OperationRoundResult:
-        # 找到"停止追踪" → 点击 → 成功 → 返回大世界
+        # "" →  →  →
         click_result = self.round_by_find_and_click_area(self.last_screenshot, '绳网', '按钮-停止追踪')
         if click_result.is_success:
             return click_result
-        # 没找到"停止追踪"但找到"追踪" → 直接成功跳过 → 返回大世界
+        # """" →  →
         find_result = self.round_by_find_area(self.last_screenshot, '绳网', '按钮-追踪')
         if find_result.is_success:
-            return self.round_success(status='无需停止追踪')
-        # 都没找到（不可能） → retry 几次 → 失败 → 仍然返回大世界
-        return self.round_retry(status='未找到追踪按钮', wait=1)
+            return self.round_success(status=Lng.STATUS_K_3794AF13EB)
+        # （） → retry  →  →
+        return self.round_retry(status=Lng.STATUS_K_BB6A15CEFC, wait=1)
 
-    @node_from(from_name='停止追踪')
-    @node_from(from_name='停止追踪', success=False)
-    @operation_node(name='停止追踪后返回大世界')
+    @node_from(from_name=Lng.OP_K_4E1018FBF4)
+    @node_from(from_name=Lng.OP_K_4E1018FBF4, success=False)
+    @operation_node(Lng.OP_K_AD849CB970)
     def back_after_stop_tracking(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='前往绳网', status='无任务追踪')
-    @node_from(from_name='停止追踪后返回大世界')
-    @node_from(from_name='准备下一轮', status='进入下一轮')
+    @node_from(from_name=Lng.OP_K_5589803044, status=Lng.STATUS_K_DBA4D45A63)
+    @node_from(from_name=Lng.OP_K_AD849CB970)
+    @node_from(from_name=Lng.OP_K_D72832D901, status=Lng.STATUS_K_7AD91BEA76)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='执行路线')
+    @operation_node(Lng.OP_K_BB89510D08)
     def run_route(self) -> OperationRoundResult:
-        # 当日已完成的轮数已达上限，直接走「全部完成」分支
+        # ，「」
         if self.run_record.current_round > self.run_record.total_rounds:
-            return self.round_success(status='路线已全部完成')
+            return self.round_success(status=Lng.STATUS_K_169912E7B5)
 
-        # 轮次首次进入：记录起始时间并打印开场日志
+        # ：
         if self.run_record.round_start_time is None:
             self.run_record.round_start_time = time.monotonic()
             log.info(f'开始第 {self.run_record.current_round}/{self.run_record.total_rounds} 轮锄大地')
 
         if self.route_idx >= len(self.route_list):
-            return self.round_success(status='路线已全部完成')
+            return self.round_success(status=Lng.STATUS_K_169912E7B5)
 
         route: WorldPatrolRoute = self.route_list[self.route_idx]
         if route.full_id in self.run_record.finished:
@@ -148,11 +149,11 @@ class WorldPatrolApp(ZApplication):
 
         route_finished = False
         fail_status = None
-        retry_times = self.config.route_retry_times  # 同一条路线允许传送回当前路线起点重跑的最大次数
-        attempt_idx = 0  # 当前是第几次尝试，0 表示首次执行，大于 0 表示已进入重试态
+        retry_times = self.config.route_retry_times  # See code.
+        attempt_idx = 0  # ，0 ， 0
 
         while True:
-            # 首次执行始终正常脱困；进入重试态后，是否仍尝试脱困由「路线重试处理方式」决定
+            # ；，「」
             is_restarted = attempt_idx > 0 and self.config.route_retry_action == WorldPatrolConfig.ROUTE_RETRY_ACTION_SKIP
             op = WorldPatrolRunRoute(self.ctx, route, is_restarted=is_restarted)
             result = op.execute()
@@ -185,7 +186,7 @@ class WorldPatrolApp(ZApplication):
                 return self.round_wait(status=f'界面消失已重开游戏并跳过路线 {route.full_id}')
 
             if _is_stuck_over_limit_status(result.status):
-                # 「单条路线重试上限」是硬上限：还有额度就传送回当前路线起点重跑，额度用完则跳过该路线
+                # 「」：，
                 if attempt_idx < retry_times:
                     attempt_idx += 1
                     continue
@@ -208,8 +209,8 @@ class WorldPatrolApp(ZApplication):
             self.route_idx += 1
             return self.round_wait(status=f'路线失败 {fail_status} {route.full_id}')
 
-    @node_from(from_name='执行路线', status='路线已全部完成')
-    @operation_node(name='轮次结束判定')
+    @node_from(from_name=Lng.OP_K_BB89510D08, status=Lng.STATUS_K_169912E7B5)
+    @operation_node(Lng.OP_K_EA6A6C6422)
     def decide_next_round(self) -> OperationRoundResult:
         """一轮路线跑完后的分流：
 
@@ -219,14 +220,14 @@ class WorldPatrolApp(ZApplication):
         """
         if self.run_record.current_round > self.run_record.total_rounds:
             log.info(f'锄大地当日已完成 {self.run_record.completed_rounds}/{self.run_record.total_rounds} 轮，无需再跑')
-            return self.round_success(status='全部完成')
+            return self.round_success(status=Lng.STATUS_K_7EDA596A82)
 
-        # 本轮真实跑完，加入当日已完成轮数
+        # ，
         self.run_record.inc_completed_rounds()
 
         if self.run_record.current_round >= self.run_record.total_rounds:
             log.info(f'锄大地全部循环已完成 共 {self.run_record.total_rounds} 轮')
-            return self.round_success(status='全部完成')
+            return self.round_success(status=Lng.STATUS_K_7EDA596A82)
 
         loop_interval_seconds = self.config.loop_interval_seconds
         round_duration = time.monotonic() - self.run_record.round_start_time
@@ -237,17 +238,17 @@ class WorldPatrolApp(ZApplication):
                 f'第 {self.run_record.current_round}/{self.run_record.total_rounds} 轮耗时 {round_duration:.0f}s '
                 f'最少占用 {loop_interval_seconds}s 将等待 {self.run_record.round_wait_seconds:.0f}s'
             )
-        return self.round_success(status='进入轮间等待')
+        return self.round_success(status=Lng.STATUS_K_253A52CB5A)
 
-    @node_from(from_name='轮次结束判定', status='进入轮间等待')
-    @operation_node(name='传送回录像店')
+    @node_from(from_name=Lng.OP_K_EA6A6C6422, status=Lng.STATUS_K_253A52CB5A)
+    @operation_node(Lng.OP_K_C83696E119)
     def goto_video_shop(self) -> OperationRoundResult:
         """轮间等待前先离开野怪刷新点，离开勘域以避免怪物刷新后攻击我们。"""
         op = BackToNormalWorld(self.ctx, ensure_normal_world=True)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='传送回录像店')
-    @operation_node(name='轮间等待')
+    @node_from(from_name=Lng.OP_K_C83696E119)
+    @operation_node(Lng.OP_K_6AD79824C7)
     def wait_between_rounds(self) -> OperationRoundResult:
         """以 1 秒为粒度轮询等待，借助 round_wait 让暂停/停止信号能及时响应。"""
         if self.run_record.round_wait_start_time is None:
@@ -255,22 +256,22 @@ class WorldPatrolApp(ZApplication):
 
         elapsed = time.monotonic() - self.run_record.round_wait_start_time
         if elapsed >= self.run_record.round_wait_seconds:
-            return self.round_success(status='等待完成')
+            return self.round_success(status=Lng.STATUS_K_5422EDB803)
 
         return self.round_wait(
             status=f'轮间等待中 {elapsed:.0f}/{self.run_record.round_wait_seconds:.0f}s',
             wait=min(1.0, self.run_record.round_wait_seconds - elapsed),
         )
 
-    @node_from(from_name='轮间等待', status='等待完成')
-    @operation_node(name='准备下一轮')
+    @node_from(from_name=Lng.OP_K_6AD79824C7, status=Lng.STATUS_K_5422EDB803)
+    @operation_node(Lng.OP_K_D72832D901)
     def prepare_next_round(self) -> OperationRoundResult:
         """跨轮重置：清空 finished 让下一轮所有路线重新执行，并重置本轮的时间字段。"""
         self.run_record.current_round += 1
         self.route_idx = 0
         self.run_record.reset_finished()
         self.run_record.reset_round_timing()
-        return self.round_success(status='进入下一轮')
+        return self.round_success(status=Lng.STATUS_K_7AD91BEA76)
 
     def _stop_route_actions(self) -> None:
         self.ctx.auto_battle_context.stop_auto_battle()
@@ -278,7 +279,7 @@ class WorldPatrolApp(ZApplication):
 
     def _restart_game_for_ui_disappeared(self) -> OperationRoundResult:
         if self.op_to_enter_game is None:
-            return self.round_fail(status='未提供打开游戏方式')
+            return self.round_fail(status=Lng.STATUS_K_FAD49F7C54)
 
         self._stop_route_actions()
         self.ctx.controller.close_game()
@@ -288,7 +289,7 @@ class WorldPatrolApp(ZApplication):
         if not enter_result.success:
             return self.round_fail(status=f'重开游戏失败 {enter_result.status}')
 
-        return self.round_success(status='重开游戏成功')
+        return self.round_success(status=Lng.STATUS_K_1F0423571B)
 
 
 def __debug():

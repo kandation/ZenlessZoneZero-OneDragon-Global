@@ -14,7 +14,7 @@ class WorldPatrolRunRecord(AppRunRecord):
         self.completed_rounds = self.get('completed_rounds', 0)
         self.routes_per_round = self.get('routes_per_round', 0)
 
-        # 每日多轮循环运行时字段（仅内存，不持久化）
+        # （，）
         self.current_round: int = 1
         self.total_rounds: int = 1
         self.round_start_time: float | None = None

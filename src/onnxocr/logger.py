@@ -10,13 +10,13 @@ class Logger:
         self.initLogger()
 
     def initLogger(self):
-        '''初始化日志'''
+        '''See code.'''
 
-        # 日志
+        # See code.
         self.logger = logging.getLogger(LogName)
         self.logger.setLevel(logging.DEBUG)
 
-        # 控制台
+        # See code.
         streamHandler = logging.StreamHandler()
         streamHandler.setLevel(logging.DEBUG)
         formatPrint = logging.Formatter(
@@ -25,7 +25,7 @@ class Logger:
         # self.logger.addHandler(streamHandler)
 
         return
-        # 日志文件
+        # See code.
         fileHandler = logging.FileHandler(LogFileName)
         fileHandler.setLevel(logging.ERROR)
         formatFile = logging.Formatter(

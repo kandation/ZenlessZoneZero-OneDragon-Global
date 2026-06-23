@@ -17,13 +17,13 @@ from one_dragon.utils.log_utils import log
 @dataclass(frozen=True)
 class OcrCacheEntry:
     """OCR缓存条目"""
-    image_id: int  # 图片在内存中的ID
-    image: MatLike  # 将图片也缓存起来 防止旧图片没引用被回收 导致出现新图片ID与旧图片重复
-    ocr_result_list: list[OcrMatchResult]  # OCR识别结果
-    create_time: float  # 创建时间
-    color_range: list[list[int]] | None  # 颜色范围
-    rect: Rect | None = None  # 识别区域
-    crop_first: bool = True  # 先裁剪再识别 用于从连续文本中只提取特定区域的文本
+    image_id: int  # ID
+    image: MatLike  # ID
+    ocr_result_list: list[OcrMatchResult]  # OCR
+    create_time: float  # See code.
+    color_range: list[list[int]] | None  # See code.
+    rect: Rect | None = None  # See code.
+    crop_first: bool = True  # See code.
 
 
 class OcrService:
@@ -52,7 +52,7 @@ class OcrService:
         self.ocr_matcher = ocr_matcher
         self.max_cache_size = max_cache_size
 
-        # 缓存存储：key=图片ID，value为缓存条目
+        # ：key=ID，value
         self._cache: dict[int, list[OcrCacheEntry]] = {}
         self._cache_list: list[OcrCacheEntry] = []
 
@@ -67,14 +67,14 @@ class OcrService:
             image_id = oldest_entry.image_id
 
             if image_id in self._cache:
-                # 从与 image_id 关联的列表中移除特定的条目
+                # image_id
                 try:
                     self._cache[image_id].remove(oldest_entry)
-                    # 如果这个 image_id 的列表现在为空，则从字典中移除该键
+                    # image_id ，
                     if not self._cache[image_id]:
                         self._cache.pop(image_id)
                 except ValueError:
-                    # 在罕见的并发场景下，如果条目已经被移除，可能会发生这种情况，但可以安全地忽略。
+                    # ，，，。
                     pass
 
     def _apply_color_filter(self, image: MatLike, color_range: list[list[int]]) -> MatLike:
@@ -92,7 +92,7 @@ class OcrService:
         if color_range is None:
             return image
 
-        # 应用颜色范围过滤
+        # See code.
         mask = cv2.inRange(image, np.array(color_range[0]), np.array(color_range[1]))
         return cv2.cvtColor(mask, cv2.COLOR_GRAY2RGB)
 
@@ -120,7 +120,7 @@ class OcrService:
             return None
 
         for cache_entry in cache_list:
-            # Python 的列表 == 操作符会自动处理嵌套结构和值的比较 包括None
+            # Python  ==  None
             if cache_entry.color_range != color_range:
                 continue
             if cache_entry.crop_first != crop_first:
@@ -154,7 +154,7 @@ class OcrService:
         Returns:
             ocr_result_list: OCR识别结果列表
         """
-        # 生成缓存键
+        # See code.
         image_id = id(image)
 
         cache_entity = self._get_ocr_result_list_from_cache(
@@ -164,14 +164,14 @@ class OcrService:
             crop_first=crop_first,
         )
 
-        # 检查缓存
+        # See code.
         if cache_entity is not None:
             ocr_result_list = cache_entity.ocr_result_list
         else:
-            # 应用颜色过滤
+            # See code.
             processed_image = self._apply_color_filter(image, color_range)
 
-            # 执行OCR
+            # OCR
             if crop_first and rect is not None:
                 crop_image, crop_rect = cv2_utils.crop_image(processed_image, rect)
                 bus = getattr(self.ocr_matcher, 'overlay_debug_bus', None)
@@ -189,7 +189,7 @@ class OcrService:
             else:
                 ocr_result_list = self.ocr_matcher.ocr(processed_image, threshold, merge_line_distance)
 
-            # 存储到缓存
+            # See code.
             cache_entry = OcrCacheEntry(
                 ocr_result_list=ocr_result_list,
                 create_time=time.time(),
@@ -206,11 +206,11 @@ class OcrService:
             self._clean_expired_cache()
 
         if rect is not None:
-            # 过滤出指定区域内的结果
+            # See code.
             area_result_list: list[OcrMatchResult] = []
 
             for ocr_result in ocr_result_list:
-                # 检查匹配结果是否和指定区域重叠
+                # See code.
                 if cal_utils.cal_overlap_percent(ocr_result.rect, rect, base=ocr_result.rect) > 0.7:
                     area_result_list.append(ocr_result)
 

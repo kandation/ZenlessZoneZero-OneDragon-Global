@@ -53,41 +53,41 @@ class PipWindow(QWidget):
 
         self._config = config
         self._frame: QPixmap | None = None
-        self._aspect_ratio: float = 9 / 16  # h/w，默认 16:9，收到第一帧后更新
+        self._aspect_ratio: float = 9 / 16  # h/w， 16:9，
 
-        # 拖拽状态
+        # See code.
         self._dragging: bool = False
         self._drag_start_pos: QPoint | None = None
         self._press_global_pos: QPoint | None = None
 
-        # 缩放状态
+        # See code.
         self._resizing: bool = False
         self._resize_edge: str = ''
         self._resize_start_rect: QRect | None = None
         self._resize_start_mouse: QPoint | None = None
 
-        # 右键关闭
+        # See code.
         self._right_pressed: bool = False
 
-        # 关闭按钮状态
+        # See code.
         self._close_hovered: bool = False
         self._close_visible: bool = False
 
-        # 从 config 恢复尺寸（config.width 是内容宽度，不含边框）
+        # config （config.width ，）
         b2 = self.BORDER_WIDTH * 2
         cw = max(self.MIN_WIDTH, min(self.MAX_WIDTH, config.width))
         self.resize(cw + b2, self._height_for_width(cw))
 
         self.setMouseTracking(True)
 
-        # 从 config 恢复位置
+        # config
         if config.x >= 0 and config.y >= 0:
             self.move(config.x, config.y)
         else:
             self._move_to_bottom_right()
 
     # ------------------------------------------------------------------
-    # 帧更新 (由外部 Worker signal 调用)
+    # ( Worker signal )
     # ------------------------------------------------------------------
 
     def on_frame_ready(self, frame: np.ndarray) -> None:
@@ -95,7 +95,7 @@ class PipWindow(QWidget):
         if h <= 0 or w <= 0:
             return
 
-        # 更新比例，根据宽度计算高度
+        # ，
         self._aspect_ratio = h / w
         content_w = self.width() - self.BORDER_WIDTH * 2
         new_win_h = self._height_for_width(content_w)
@@ -112,7 +112,7 @@ class PipWindow(QWidget):
         self.update()
 
     # ------------------------------------------------------------------
-    # 绘制
+    # See code.
     # ------------------------------------------------------------------
 
     def paintEvent(self, event: QPaintEvent) -> None:
@@ -125,7 +125,7 @@ class PipWindow(QWidget):
         radius = min(rect.width(), rect.height()) * self.CORNER_RADIUS_RATIO
         inner_radius = max(0, radius - b)
 
-        # 内容区：边框内侧的圆角区域
+        # ：
         content_rect = QRectF(rect.adjusted(b, b, -b, -b))
         clip_path = QPainterPath()
         clip_path.addRoundedRect(content_rect, inner_radius, inner_radius)
@@ -136,7 +136,7 @@ class PipWindow(QWidget):
         else:
             painter.fillRect(content_rect, QColor(0, 0, 0, 200))
 
-        # 边框：画在窗口最外圈，包裹内容
+        # ：，
         painter.setClipping(False)
         border_color = QColor(83, 83, 83, 144)
         painter.setPen(QPen(border_color, b))
@@ -145,7 +145,7 @@ class PipWindow(QWidget):
         border_rect = QRectF(half, half, rect.width() - b, rect.height() - b)
         painter.drawRoundedRect(border_rect, radius, radius)
 
-        # 关闭按钮（鼠标在窗体内时显示）
+        # （）
         if self._close_visible:
             btn = self._close_btn_rect()
             btn_f = QRectF(btn)
@@ -153,12 +153,12 @@ class PipWindow(QWidget):
             cy = btn_f.center().y()
             icon_half = self.CLOSE_ICON_SIZE / 2
 
-            # 半透明深色背景（悬停时更深）
+            # （）
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(QColor(0, 0, 0, 80 if self._close_hovered else 20))
             painter.drawRoundedRect(btn_f, 4, 4)
 
-            # 白色 X
+            # X
             p1 = QPointF(cx - icon_half, cy - icon_half)
             p2 = QPointF(cx + icon_half, cy + icon_half)
             p3 = QPointF(cx + icon_half, cy - icon_half)
@@ -170,7 +170,7 @@ class PipWindow(QWidget):
         painter.end()
 
     # ------------------------------------------------------------------
-    # 鼠标交互
+    # See code.
     # ------------------------------------------------------------------
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
@@ -265,15 +265,15 @@ class PipWindow(QWidget):
         new_w = new_cw + b2
         new_h = self._height_for_width(new_cw)
 
-        # 锚点缩放：鼠标在窗口中指向的内容点在屏幕上的位置不变
+        # ：
         mouse_pos = event.position()
-        # 鼠标在内容中的相对位置
+        # See code.
         content_rx = (mouse_pos.x() - self.BORDER_WIDTH) / old_cw
         content_ry = (mouse_pos.y() - self.BORDER_WIDTH) / (old_h - b2)
-        # 缩放后鼠标应在窗口中的新位置
+        # See code.
         new_mouse_x = content_rx * new_cw + self.BORDER_WIDTH
         new_mouse_y = content_ry * (new_h - b2) + self.BORDER_WIDTH
-        # 窗口左上角偏移，使屏幕上鼠标位置不动
+        # ，
         new_x = round(self.x() + mouse_pos.x() - new_mouse_x)
         new_y = round(self.y() + mouse_pos.y() - new_mouse_y)
 
@@ -281,7 +281,7 @@ class PipWindow(QWidget):
         self._save_geometry()
 
     # ------------------------------------------------------------------
-    # 边缘检测与缩放
+    # See code.
     # ------------------------------------------------------------------
 
     def _close_btn_rect(self) -> QRect:
@@ -333,14 +333,14 @@ class PipWindow(QWidget):
         edge = self._resize_edge
         b2 = self.BORDER_WIDTH * 2
 
-        new_cw = r.width() - b2  # 初始内容宽度
+        new_cw = r.width() - b2  # See code.
 
         if 'r' in edge:
             new_cw = r.width() - b2 + dx
         elif 'l' in edge:
             new_cw = r.width() - b2 - dx
 
-        # 如果只有纵向拖拽，按比例反推内容宽度
+        # ，
         if ('r' not in edge and 'l' not in edge) and ('b' in edge or 't' in edge):
             new_h = r.height() + dy if 'b' in edge else r.height() - dy
             if self._aspect_ratio > 0:
@@ -357,7 +357,7 @@ class PipWindow(QWidget):
         self._save_geometry()
 
     # ------------------------------------------------------------------
-    # 工具方法
+    # See code.
     # ------------------------------------------------------------------
 
     def _move_to_bottom_right(self) -> None:

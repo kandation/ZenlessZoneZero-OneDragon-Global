@@ -10,6 +10,7 @@ from cv2.typing import MatLike
 from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class QMsg(PushChannel):
@@ -28,7 +29,7 @@ class QMsg(PushChannel):
             ),
             PushChannelConfigField(
                 var_suffix="TYPE",
-                title="通知类型",
+                title=gt(Lng.UI_K_CD82D2BB25),
                 icon="PEOPLE",
                 field_type=FieldTypeEnum.COMBO,
                 options=["send", "group"],
@@ -73,20 +74,20 @@ class QMsg(PushChannel):
             if not ok:
                 return False, msg
 
-            # 构建请求URL
+            # URL
             url = f'https://qmsg.zendee.cn/{msg_type}/{key}'
 
-            # 处理消息内容：替换 ---- 为 -，并合并标题和内容
+            # ： ----  -，
             message_content = f"{title}\n{content}"
             message_content = message_content.replace("----", "-")
             payload = {"msg": message_content.encode("utf-8")}
 
-            # 发送请求
+            # See code.
             response = requests.post(url=url, params=payload, timeout=15)
             response.raise_for_status()
             response_json = response.json()
 
-            # 检查响应结果
+            # See code.
             if response_json.get("code") == 0:
                 return True, "推送成功"
             else:

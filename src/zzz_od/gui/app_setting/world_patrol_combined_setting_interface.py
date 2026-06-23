@@ -1,5 +1,6 @@
 from one_dragon_qt.widgets.segmented_setting_interface import SegmentedSettingInterface
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class WorldPatrolCombinedSettingInterface(SegmentedSettingInterface):
@@ -21,7 +22,7 @@ class WorldPatrolCombinedSettingInterface(SegmentedSettingInterface):
         SegmentedSettingInterface.__init__(
             self,
             object_name='world_patrol_combined_setting',
-            nav_text_cn='锄大地配置',
+            nav_text_cn=Lng.UI_K_D1CD82CD80,
             sub_interfaces=[
                 WorldPatrolSettingInterface(ctx),
                 WorldPatrolRouteListInterface(ctx),

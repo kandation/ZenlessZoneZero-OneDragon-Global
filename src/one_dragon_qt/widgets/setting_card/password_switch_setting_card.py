@@ -50,7 +50,7 @@ class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
         )
         AdapterInitMixin.__init__(self)
 
-        # 初始化属性
+        # See code.
         self.password_hash = password_hash
         self.password_hint = gt(password_hint)
         self.dialog_title = gt(dialog_title)
@@ -58,14 +58,14 @@ class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
         self.dialog_button_text = gt(dialog_button_text)
         self.reverse_mode: bool = reverse_mode
 
-        # 创建按钮并设置相关属性
+        # See code.
         self.btn = SwitchButton(parent=self, indicatorPos=IndicatorPosition.RIGHT)
         self.btn._offText = gt(off_text_cn)
         self.btn._onText = gt(on_text_cn)
         self.btn.label.setText(self.btn._offText)
         self.btn.checkedChanged.connect(self._on_value_changed)
 
-        # 添加密码输入框
+        # See code.
         self.password = LineEdit()
         self.password.setPlaceholderText(self.password_hint)
         self.password.setMinimumWidth(210)
@@ -73,20 +73,20 @@ class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
         self.password.setEchoMode(QLineEdit.EchoMode.Password)
         self.password.setMaximumWidth(self.password.maximumWidth() - 45)
 
-        # 添加切换显示/隐藏明文的按钮
+        # /
         self.toggle_button = ToolButton(FluentIcon.HIDE)
         self.toggle_button.setCheckable(True)
-        self.toggle_button.setFixedSize(40, 33)  # 固定按钮大小
+        self.toggle_button.setFixedSize(40, 33)  # See code.
         self.toggle_button.clicked.connect(self._toggle_password_visibility)
 
-        # 创建一个水平布局，将输入框和按钮放在一起
+        # ，
         self.password_layout = QHBoxLayout()
-        self.password_layout.setContentsMargins(0, 0, 0, 0)  # 去掉内边距
-        self.password_layout.addWidget(self.password)  # 左侧为输入框
-        self.password_layout.addSpacing(5)  # 添加空隙
-        self.password_layout.addWidget(self.toggle_button)  # 右侧为按钮
+        self.password_layout.setContentsMargins(0, 0, 0, 0)  # See code.
+        self.password_layout.addWidget(self.password)  # See code.
+        self.password_layout.addSpacing(5)  # See code.
+        self.password_layout.addWidget(self.toggle_button)  # See code.
 
-        # 将按钮添加到布局
+        # See code.
         self.extra_btn = extra_btn
         if self.extra_btn is not None:
             self.hBoxLayout.addWidget(self.extra_btn, 0, Qt.AlignmentFlag.AlignRight)
@@ -102,10 +102,10 @@ class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
     def _toggle_password_visibility(self) -> None:
         """切换密码显示模式"""
         if self.toggle_button.isChecked():
-            self.password.setEchoMode(QLineEdit.EchoMode.Normal)  # 显示明文
+            self.password.setEchoMode(QLineEdit.EchoMode.Normal)  # See code.
             self.toggle_button.setIcon(FluentIcon.VIEW)
         else:
-            self.password.setEchoMode(QLineEdit.EchoMode.Password)  # 隐藏明文
+            self.password.setEchoMode(QLineEdit.EchoMode.Password)  # See code.
             self.toggle_button.setIcon(FluentIcon.HIDE)
 
     def _is_password_required(self, value: bool) -> bool:
@@ -126,7 +126,7 @@ class PasswordSwitchSettingCard(SettingCardBase, AdapterInitMixin):
         dialog.exec()
 
     def _on_value_changed(self, value: bool) -> None:
-        # 更新配置适配器中的值并发出信号
+        # See code.
         if self._is_password_required(value) and not self._is_password_valid():
             self._show_password_error_dialog()
             value = not value

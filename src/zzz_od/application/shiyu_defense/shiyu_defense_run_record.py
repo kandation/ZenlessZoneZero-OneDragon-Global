@@ -10,9 +10,9 @@ class CriticalNode:
         """
         剧变节点
         """
-        self.node_cnt: int = node_cnt  # 节点数
-        self.start_dt: str = start_dt  # 开始时间
-        self.end_dt: str = end_dt  # 结束时间
+        self.node_cnt: int = node_cnt  # See code.
+        self.start_dt: str = start_dt  # See code.
+        self.end_dt: str = end_dt  # See code.
 
 
 class ShiyuDefenseRunRecord(AppRunRecord):

@@ -22,11 +22,11 @@ def search_map(current_map: HollowZeroMap, avoid_entry_list: set[str], visited_n
     if not current_map.is_valid_map:
         return
 
-    # 先避开部分节点进行搜索 例如战斗的节点
+    # See code.
     result_1 = _bfs_search_map(current_map, [current_map.current_idx], avoid_entry_list, visited_nodes)
 
-    # 可能存在部分节点 一定要经过[避免途经点]才能到达
-    # 因此 在上述搜索结果上 继续搜索剩余节点的路径
+    # []
+    # See code.
     start_idx_list = []
     for idx in range(len(current_map.nodes)):
         node = current_map.nodes[idx]
@@ -52,74 +52,74 @@ def _bfs_search_map(
     :param: visited_nodes: 已经去过的节点 这些在后续再经过时不需要步数
     :return:
     """
-    bfs_queue: List[int] = []  # 当前层的节点下标
-    searched: set[int] = set()  # 已经搜索过的节点下标
+    bfs_queue: List[int] = []  # See code.
+    searched: set[int] = set()  # See code.
     for idx in start_idx_list:
         bfs_queue.append(idx)
         searched.add(idx)
 
-    # 宽度搜索 每层先搜索不需要移动步数的；再搜索需要移动步数的
+    # ；
     while len(bfs_queue) > 0:
-        next_bfs_queue: List[int] = []  # 下一层
-        bfs_idx = 0  # 遍历当前层的节点
-        while bfs_idx < len(bfs_queue):  # 注意当前层bfs_queue会不断加入不需要步数的节点 因此用这个while
+        next_bfs_queue: List[int] = []  # See code.
+        bfs_idx = 0  # See code.
+        while bfs_idx < len(bfs_queue):  # bfs_queue while
             current_idx = bfs_queue[bfs_idx]
             current_node = current_map.nodes[current_idx]
             searched.add(current_idx)
-            bfs_idx += 1  # 标记这个节点已经处理 下一次循环需要处理下一个节点的
+            bfs_idx += 1  # See code.
 
-            if current_idx not in current_map.edges:  # 这个节点没有边 即没有可以移动的节点
+            if current_idx not in current_map.edges:  # See code.
                 continue
 
-            for next_idx in current_map.edges[current_idx]:  # 遍历这个节点的边 找到可以移动的节点
-                if next_idx in searched:  # 这个可以移动的节点 已经被搜索过
+            for next_idx in current_map.edges[current_idx]:  # See code.
+                if next_idx in searched:  # See code.
                     continue
 
                 next_node = current_map.nodes[next_idx]
                 next_entry = next_node.entry
 
-                if not next_entry.can_go:  # 无法移动
+                if not next_entry.can_go:  # See code.
                     continue
-                if avoid_entry_list is not None and next_entry.entry_name in avoid_entry_list:  # 避免途经点
+                if avoid_entry_list is not None and next_entry.entry_name in avoid_entry_list:  # See code.
                     continue
 
-                need_step = next_entry.need_step  # 前往这个节点是否需要步数
+                need_step = next_entry.need_step  # See code.
 
-                # 已经去过 且还是存在的节点 还是需要先路过
-                # 否则 依赖直接点击终点 游戏内的自动寻路有几率选择另一条更短但无法通行的路 例如是危机节点
-                # 这时候就会卡死
-                # 参考 https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon/issues/382
-                # 已经去过的节点 在 hollow_runner 中判断，不再触发对应的事件指令
-                # if (next_entry.entry_name == '邦布商人'  # 当前只有商人不会消失
+                # See code.
+                # See code.
+                # See code.
+                # https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon/issues/382
+                # hollow_runner ，
+                # if (next_entry.entry_name == ''  #
                 #         and visited_nodes is not None
-                #         and had_been_visited(next_node, visited_nodes)):  # 已经去过的节点 不需要步数
+                # and had_been_visited(next_node, visited_nodes)):  #
                 #     need_step = 0
 
-                # 根据节点类型 计算前往下一个节点的步数
+                # See code.
                 next_step_cnt = current_node.path_step_cnt + need_step
-                # 判断这条路径上 第一个需要步数的节点是哪个 即需要点击的节点
+                # See code.
                 if next_step_cnt <= 1 and next_entry.need_step > 0:
                     first_need_step_node = next_node
                 else:
                     first_need_step_node = current_node.path_first_need_step_node
 
-                # 设置下一个节点的寻路信息
+                # See code.
                 next_node.path_first_node = next_node if current_node.path_first_node is None else current_node.path_first_node
                 next_node.path_first_need_step_node = first_need_step_node
                 next_node.path_last_node = current_node
                 next_node.path_step_cnt = next_step_cnt
                 next_node.path_node_cnt = current_node.path_node_cnt + 1
-                # 构建前往下一个节点的路径
+                # See code.
 
-                if next_step_cnt == current_node.path_step_cnt:  # 相同步数 就加入当前层 继续搜索
-                    if next_idx in bfs_queue:  # 已经在当前队列
+                if next_step_cnt == current_node.path_step_cnt:  # See code.
+                    if next_idx in bfs_queue:  # See code.
                         pass
-                    elif next_idx in next_bfs_queue:  # 在下一层的队列 移动
+                    elif next_idx in next_bfs_queue:  # See code.
                         next_bfs_queue.remove(next_idx)
                         bfs_queue.append(next_idx)
-                    else:  # 都不在 放入当前的队列
+                    else:  # See code.
                         bfs_queue.append(next_idx)
-                else:  # 步数增加的 就加入下一层 等待后续搜索
+                else:  # See code.
                     if next_idx not in next_bfs_queue:
                         next_bfs_queue.append(next_idx)
 
@@ -138,17 +138,17 @@ def get_route_in_1_step(current_map: HollowZeroMap,
     """
     target: Optional[HollowZeroMapNode] = None
     for node in current_map.nodes:
-        if node.path_step_cnt != 1:  # 筛选只需要1步前往的路径
+        if node.path_step_cnt != 1:  # 1
             continue
 
-        entry = node.entry  # 目标节点的类型
-        if target_entry_list is not None and entry.entry_name not in target_entry_list:  # 不符合目标类型
+        entry = node.entry  # See code.
+        if target_entry_list is not None and entry.entry_name not in target_entry_list:  # See code.
             continue
 
-        if had_been_visited(node, visited_nodes):  # 曾经尝试去过了
+        if had_been_visited(node, visited_nodes):  # See code.
             continue
 
-        if target is None or target.path_node_cnt > node.path_node_cnt:  # 有多个候选时 优先选择经过格子数量最少的
+        if target is None or target.path_node_cnt > node.path_node_cnt:  # See code.
             target = node
 
     return target
@@ -166,7 +166,7 @@ def get_route_by_entry(current_map: HollowZeroMap,
     """
     target: Optional[HollowZeroMapNode] = None
     for node in current_map.nodes:
-        if node.path_step_cnt == -1:  # 不可前往的
+        if node.path_step_cnt == -1:  # See code.
             continue
         entry = node.entry
         if entry is None or entry.entry_name != entry_name:
@@ -175,8 +175,8 @@ def get_route_by_entry(current_map: HollowZeroMap,
         if had_been_visited(node, visited_nodes):
             continue
 
-        # 有多个候选时 优先选择步数最少的
-        # 步数一致时 优选选择经过格子数量最少的
+        # See code.
+        # See code.
         if (target is None
                 or target.path_step_cnt > node.path_step_cnt
                 or (target.path_step_cnt == node.path_step_cnt and target.path_node_cnt > node.path_node_cnt)):
@@ -195,12 +195,12 @@ def get_route_by_direction(current_map: HollowZeroMap, direction: str) -> Option
     """
     target: Optional[HollowZeroMapNode] = None
     for node in current_map.nodes:
-        if node.path_step_cnt == -1:  # 不可前往的
+        if node.path_step_cnt == -1:  # See code.
             continue
         if node.entry.entry_name in ['当前', '空白已通行', '空白未通行']:
             continue
 
-        # 根据各个方向 找到最远的格子
+        # See code.
         if target is None:
             target = node
         elif direction == 'w' and target.pos.y1 > node.pos.y1:
@@ -249,7 +249,7 @@ def draw_map(screen: MatLike, current_map: HollowZeroMap,
                          (0, 255, 0), 2)
 
     for node in current_map.nodes:
-        # 在对应坐标是显示idx
+        # idx
         msg = f'{node.entry.entry_id} : {node.path_step_cnt}'
         cv2.putText(to_draw, msg, (node.pos.left_top + Point(0, 20)).tuple(), cv2.FONT_HERSHEY_SIMPLEX,
                     0.5, (0, 0, 255), 2)

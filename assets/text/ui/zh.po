@@ -3,720 +3,5215 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-# ZZZ-OD
-msgid "ZenlessZoneZero"
-msgstr "绝区零"
+# ui zh
+msgid 'lng_op_confirm'
+msgstr '确认'
 
-# ZZZ-OD UI
-msgid "ZenlessZoneZero-OneDragon"
-msgstr "绝区零 一条龙"
+msgid 'lng_op_disable_hdr'
+msgstr '禁用HDR'
 
-msgid "ZenlessZoneZero-OneDragon-installer"
-msgstr "绝区零 一条龙 安装器"
+msgid 'lng_op_eat_ramen'
+msgstr '吃拉面'
 
-# 基础界面
-msgid "设置"
-msgstr "设置"
+msgid 'lng_op_enter_game'
+msgstr '进入游戏'
 
-msgid "语言"
-msgstr "语言"
+msgid 'lng_op_enter_hdd_dungeon'
+msgstr '进入 HDD 副本'
 
-msgid "语言切换"
-msgstr "语言切换"
+msgid 'lng_op_go_to_menu'
+msgstr '前往菜单'
 
-msgid "语言切换成功，需要重启应用程序以生效"
-msgstr "语言切换成功，需要重启应用程序以生效"
+msgid 'lng_op_interact'
+msgstr '交互'
 
-msgid "界面语言"
-msgstr "界面语言"
+msgid 'lng_op_k_0054f6a48a'
+msgstr '判断副本名称'
 
-msgid "外观"
-msgstr "外观"
+msgid 'lng_op_k_009e3180c0'
+msgstr '识别弱点并计算配队'
 
-msgid "当前账户设置"
-msgstr "当前账户设置"
+msgid 'lng_op_k_00cc1111f7'
+msgstr '点击返回'
 
-msgid "游戏基础"
-msgstr "游戏基础"
+msgid 'lng_op_k_00dfa22140'
+msgstr '执行指令'
 
-msgid "游戏按键"
-msgstr "游戏按键"
+msgid 'lng_op_k_01b880e65d'
+msgstr '点击退出'
 
-msgid "手柄按键"
-msgstr "手柄按键"
+msgid 'lng_op_k_023cc04c86'
+msgstr '多间-战斗'
 
-msgid "脚本按键"
-msgstr "脚本按键"
+msgid 'lng_op_k_02ad5a5ccc'
+msgstr '输入兑换码'
 
-msgid "启动参数"
-msgstr "启动参数"
+msgid 'lng_op_k_02e91ded2d'
+msgstr '检查画面'
 
-msgid "代理人皮肤"
-msgstr "代理人皮肤"
+msgid 'lng_op_k_0508ff47ca'
+msgstr '画面识别'
 
-# 语言切换相关
-msgid "语言已切换成功"
-msgstr "语言已切换成功"
+msgid 'lng_op_k_050bcde168'
+msgstr '选择邦布'
 
-msgid "提示"
-msgstr "提示"
+msgid 'lng_op_k_054908821c'
+msgstr '挑战结果处理完成'
 
-msgid "立即重启"
-msgstr "立即重启"
+msgid 'lng_op_k_0555e9b198'
+msgstr '战斗中退出'
 
-msgid "稍后重启"
-msgstr "稍后重启"
+msgid 'lng_op_k_058a3b0882'
+msgstr '点击兑换码'
 
-# 按钮和操作
-msgid "开"
-msgstr "开"
+msgid 'lng_op_k_064205e377'
+msgstr '确认脱离卡死'
 
-msgid "关"
-msgstr "关"
+msgid 'lng_op_k_06473763bd'
+msgstr '选择专业挑战室'
 
-msgid "请按键"
-msgstr "请按键"
+msgid 'lng_op_k_064be75bd1'
+msgstr '前往定期采办'
 
-msgid "启动一条龙"
-msgstr "启动一条龙"
+msgid 'lng_op_k_065fc44363'
+msgstr '专业挑战室'
 
-msgid "开始运行"
-msgstr "开始运行"
+msgid 'lng_op_k_0907f145b7'
+msgstr '等待画面加载'
 
-msgid "停止运行"
-msgstr "停止运行"
+msgid 'lng_op_k_0b2400ce14'
+msgstr '运行指令'
 
-msgid "游戏截图"
-msgstr "游戏截图"
+msgid 'lng_op_k_0c2b34d626'
+msgstr '前往零号空洞-入口'
 
-msgid "确认"
-msgstr "确认"
+msgid 'lng_op_k_0ca66ea7bf'
+msgstr '选择章节'
 
-msgid "取消"
-msgstr "取消"
+msgid 'lng_op_k_0ccff9bbe8'
+msgstr '禁用自动HDR'
 
-msgid "浏览"
-msgstr "浏览"
+msgid 'lng_op_k_0cf8b44081'
+msgstr '挑战完成'
 
-msgid "选择"
-msgstr "选择"
+msgid 'lng_op_k_0e46d8d6b7'
+msgstr '任务'
 
-msgid "重置"
-msgstr "重置"
+msgid 'lng_op_k_0eb50a4081'
+msgstr '识别并存储优先级'
 
-msgid "删除"
-msgstr "删除"
+msgid 'lng_op_k_0ebf1d7a90'
+msgstr '选择数量'
 
-msgid "保存"
-msgstr "保存"
+msgid 'lng_op_k_0f47025e40'
+msgstr '重置筛选'
 
-msgid "确定"
-msgstr "确定"
+msgid 'lng_op_k_0fc9608904'
+msgstr '开始营业'
 
-msgid "运行记录"
-msgstr "运行记录"
+msgid 'lng_op_k_10e53103a4'
+msgstr '选择编队确认'
 
-msgid "挑战配置"
-msgstr "挑战配置"
+msgid 'lng_op_k_1108cfa128'
+msgstr '对话选咖啡'
 
-# 游戏相关
-msgid "游戏路径"
-msgstr "游戏路径"
+msgid 'lng_op_k_12536ae0c5'
+msgstr '游历时间弹窗确认'
 
-msgid "游戏区服"
-msgstr "游戏区服"
+msgid 'lng_op_k_12d658166e'
+msgstr '已在邻里街坊-进入好物铺'
 
-msgid "账号"
-msgstr "账号"
+msgid 'lng_op_k_134ae355e8'
+msgstr '自定义模版的返回'
 
-msgid "密码"
-msgstr "密码"
+msgid 'lng_op_k_137fac623e'
+msgstr '自动运行'
 
-msgid "输入方式"
-msgstr "输入方式"
+msgid 'lng_op_k_155149d24d'
+msgstr '点击完成'
 
-msgid "切换HDR状态"
-msgstr "切换HDR状态"
+msgid 'lng_op_k_1622dc9b6b'
+msgstr '未知'
 
-msgid "启用HDR"
-msgstr "启用HDR"
+msgid 'lng_op_k_16bfd73422'
+msgstr '实战模拟室'
 
-msgid "禁用HDR"
-msgstr "禁用HDR"
+msgid 'lng_op_k_17acd250da'
+msgstr '下移'
 
-msgid "窗口尺寸"
-msgstr "窗口尺寸"
+msgid 'lng_op_k_17deb7a522'
+msgstr '识别副本分类'
 
-msgid "全屏"
-msgstr "全屏"
+msgid 'lng_op_k_1809faaedf'
+msgstr '点击派遣'
 
-msgid "无边框窗口"
-msgstr "无边框窗口"
+msgid 'lng_op_k_1889ab7a21'
+msgstr '等级全部领取'
 
-msgid "显示器序号"
-msgstr "显示器序号"
+msgid 'lng_op_k_1905ce45f3'
+msgstr '矩阵行动-前往入口'
 
-msgid "高级参数"
-msgstr "高级参数"
+msgid 'lng_op_k_192bb969cb'
+msgstr '展开子区域列表'
 
-# 按键设置
-msgid "普通攻击"
-msgstr "普通攻击"
+msgid 'lng_op_k_194408a55d'
+msgstr '等待经营画面加载'
 
-msgid "闪避"
-msgstr "闪避"
+msgid 'lng_op_k_199ab82c5a'
+msgstr '选择鸣徽'
 
-msgid "角色切换-下一个"
-msgstr "角色切换-下一个"
+msgid 'lng_op_k_1b054b196f'
+msgstr '快速选择'
 
-msgid "角色切换-上一个"
-msgstr "角色切换-上一个"
+msgid 'lng_op_k_1b571fc962'
+msgstr '失败退出空洞'
 
-msgid "特殊攻击"
-msgstr "特殊攻击"
+msgid 'lng_op_k_1b9beca193'
+msgstr '检查运行次数'
 
-msgid "终结技"
-msgstr "终结技"
+msgid 'lng_op_k_1c7945a3d9'
+msgstr '选择前往'
 
-msgid "交互"
-msgstr "交互"
+msgid 'lng_op_k_1d5620ec56'
+msgstr '选择百通宝商品'
 
-msgid "连携技-左"
-msgstr "连携技-左"
+msgid 'lng_op_k_1e19dc14a1'
+msgstr '选择位置'
 
-msgid "连携技-右"
-msgstr "连携技-右"
+msgid 'lng_op_k_20086c5da7'
+msgstr '饮茶仙后处理游历'
 
-msgid "连携技-取消"
-msgstr "连携技-取消"
+msgid 'lng_op_k_2498af2c1f'
+msgstr '点击刮刮卡'
 
-msgid "移动-前"
-msgstr "移动-前"
+msgid 'lng_op_k_263edab14b'
+msgstr '选择后移动'
 
-msgid "移动-后"
-msgstr "移动-后"
+msgid 'lng_op_k_26a5c575c2'
+msgstr '点击传送'
 
-msgid "移动-左"
-msgstr "移动-左"
+msgid 'lng_op_k_27de27b8c1'
+msgstr '结束处理'
 
-msgid "移动-右"
-msgstr "移动-右"
+msgid 'lng_op_k_280acb8a3e'
+msgstr '关闭快捷使用'
 
-msgid "锁定敌人"
-msgstr "锁定敌人"
+msgid 'lng_op_k_28ca5da865'
+msgstr '点击丽都城募'
 
-# 手柄设置
-msgid "手柄类型"
-msgstr "手柄类型"
+msgid 'lng_op_k_2a726a32b6'
+msgstr '执行应用组'
 
-msgid "单次按键持续时间(秒)"
-msgstr "单次按键持续时间(秒)"
+msgid 'lng_op_k_2ade593e74'
+msgstr '矩阵行动-点击协战代理人'
 
-# 界面主题
-msgid "界面主题"
-msgstr "界面主题"
+msgid 'lng_op_k_2b2d841d60'
+msgstr '检查预备编队'
 
-msgid "主页公告"
-msgstr "主页公告"
+msgid 'lng_op_k_2b795b81f3'
+msgstr '购买后确定'
 
+msgid 'lng_op_k_2b944f38c1'
+msgstr '识别当前数量'
 
-msgid "版本海报"
-msgstr "版本海报"
+msgid 'lng_op_k_2bcc0029e5'
+msgstr '准备选择副本'
 
-msgid "静态背景"
-msgstr "静态背景"
+msgid 'lng_op_k_2c2394ded2'
+msgstr '点击退出战斗'
 
-msgid "动态背景"
-msgstr "动态背景"
+msgid 'lng_op_k_2c3ac42e5d'
+msgstr '前往游历'
 
-msgid "自定义主页背景"
-msgstr "自定义主页背景"
+msgid 'lng_op_k_2cb046f4f4'
+msgstr '前往售卖铺'
 
-# 导航标签
-msgid "仪表盘"
-msgstr "仪表盘"
+msgid 'lng_op_k_2cb472ff9c'
+msgstr '初始化'
 
-msgid "一条龙"
-msgstr "一条龙"
+msgid 'lng_op_k_2d9a519e58'
+msgstr '交互处理'
 
-msgid "游戏设置"
-msgstr "游戏设置"
+msgid 'lng_op_k_2e5e8bb0cb'
+msgstr '初始化传送点搜索'
 
-msgid "其他设置"
-msgstr "其他设置"
+msgid 'lng_op_k_2ea890d436'
+msgstr '恶名狩猎'
 
-msgid "式舆防卫战"
-msgstr "式舆防卫战"
+msgid 'lng_op_k_2f188614ea'
+msgstr '点击空白处继续'
 
-msgid "预备编队"
-msgstr "预备编队"
+msgid 'lng_op_k_2fea5b29a3'
+msgstr '处理好物铺'
 
-msgid "恶名狩猎计划"
-msgstr "恶名狩猎计划"
+msgid 'lng_op_k_303365327e'
+msgstr '多间-返回主界面'
 
-msgid "杂项任务"
-msgstr "杂项任务"
+msgid 'lng_op_k_3067f8036b'
+msgstr '副本画面识别'
 
-msgid "咖啡计划"
-msgstr "咖啡计划"
+msgid 'lng_op_k_306f5e1a67'
+msgstr '出战确认'
 
-msgid "源配置"
-msgstr "源配置"
+msgid 'lng_op_k_308e6c59d1'
+msgstr '战斗后选择'
 
-# 功能相关
-msgid "吃拉面"
-msgstr "吃拉面"
+msgid 'lng_op_k_314cbacf96'
+msgstr '购买云纹徽商品'
 
-msgid "模拟按键"
-msgstr "模拟按键"
+msgid 'lng_op_k_315eacd193'
+msgstr '上移'
 
-msgid "等待大世界画面"
-msgstr "等待大世界画面"
+msgid 'lng_op_k_321de86119'
+msgstr '刮刮'
 
-msgid "传送"
-msgstr "传送"
+msgid 'lng_op_k_32d63583bb'
+msgstr '手柄检测'
 
-msgid "前往菜单"
-msgstr "前往菜单"
+msgid 'lng_op_k_332bbdea63'
+msgstr '返回定期采办'
 
-msgid "进入 HDD 副本"
-msgstr "进入 HDD 副本"
+msgid 'lng_op_k_34bc183ea7'
+msgstr '处理德丰大押'
 
-msgid "开始街机游戏"
-msgstr "开始街机游戏"
+msgid 'lng_op_k_34e96bf784'
+msgstr '钓鱼'
 
-msgid "进入游戏"
-msgstr "进入游戏"
+msgid 'lng_op_k_367870ed5f'
+msgstr '处理邦巢'
 
-msgid "切换账号"
-msgstr "切换账号"
+msgid 'lng_op_k_36a6249fd8'
+msgstr '处理购买动画'
 
-msgid "打开游戏"
-msgstr "打开游戏"
+msgid 'lng_op_k_37ef6750e2'
+msgstr '国际服-换服'
 
-msgid "打开并登录游戏"
-msgstr "打开并登录游戏"
+msgid 'lng_op_k_3812515d1b'
+msgstr '数据1'
 
-msgid "禁用HDR"
-msgstr "禁用HDR"
+msgid 'lng_op_k_39273d6289'
+msgstr '点击开始售卖'
 
-msgid "恢复HDR"
-msgstr "恢复HDR"
+msgid 'lng_op_k_39ee129a50'
+msgstr '剧情模式'
 
-msgid "蛇对蛇自杀"
-msgstr "蛇对蛇自杀"
+msgid 'lng_op_k_3acf98e63f'
+msgstr '前往随便观'
 
-msgid "选择预备编队"
-msgstr "选择预备编队"
+msgid 'lng_op_k_3adfbb06f2'
+msgstr '开始前返回大世界'
 
-msgid "选择分类"
-msgstr "选择分类"
+msgid 'lng_op_k_3b02248ca3'
+msgstr '关闭弹窗'
 
-msgid "选择Tab"
-msgstr "选择Tab"
+msgid 'lng_op_k_3b77cdd950'
+msgstr '退出后等待'
 
-msgid "打开快捷手册"
-msgstr "打开快捷手册"
+msgid 'lng_op_k_3b7da24e8a'
+msgstr '选择弃置'
 
-msgid "返回大世界"
-msgstr "返回大世界"
+msgid 'lng_op_k_3bee16a481'
+msgstr '处理自动托管'
 
-msgid "开始录制"
-msgstr "开始录制"
+msgid 'lng_op_k_3bf3c0a8d6'
+msgstr '节点'
 
-# 游戏设置
-msgid "使用默认队伍名称出现错选时 可更改名字解决"
-msgstr "使用默认队伍名称出现错选时 可更改名字解决"
+msgid 'lng_op_k_3c44aaec7b'
+msgstr '全部领取'
 
-msgid "本页代理人可在游戏助手中自动识别，设置仅作用于避免式舆防卫战选择配队冲突"
-msgstr "本页代理人可在游戏助手中自动识别，设置仅作用于避免式舆防卫战选择配队冲突"
+msgid 'lng_op_k_3caf8c819c'
+msgstr '取消售卖后返回售卖铺'
 
-msgid "！设置皮肤以正常使用自动战斗功能 ！"
-msgstr "！设置皮肤以正常使用自动战斗功能 ！"
+msgid 'lng_op_k_3e130d9eb6'
+msgstr '进入选择数量'
 
-msgid "切换 HDR 状态"
-msgstr "切换 HDR 状态"
+msgid 'lng_op_k_3fbdecb52e'
+msgstr '进入成功'
 
-msgid "仅影响手动启动游戏，一条龙启动游戏会自动禁用 HDR"
-msgstr "仅影响手动启动游戏，一条龙启动游戏会自动禁用 HDR"
+msgid 'lng_op_k_3fea7ca76c'
+msgstr '状态'
 
-msgid "窗口尺寸"
-msgstr "窗口尺寸"
+msgid 'lng_op_k_408354a6fa'
+msgstr '前往制造'
 
-# 代理人设置
-msgid "妮可"
-msgstr "妮可"
+msgid 'lng_op_k_4269b9a1c3'
+msgstr '选择调查战略'
 
-msgid "艾莲"
-msgstr "艾莲"
+msgid 'lng_op_k_426e2daedf'
+msgstr '等待退出'
 
-msgid "耀嘉音"
-msgstr "耀嘉音"
+msgid 'lng_op_k_42a7ff4606'
+msgstr '等待返回入口'
 
-msgid "仪玄"
-msgstr "仪玄"
+msgid 'lng_op_k_43921d76ac'
+msgstr '转向检测'
 
-msgid "匹配所有可能的皮肤"
-msgstr "匹配所有可能的皮肤"
+msgid 'lng_op_k_43d1e28ae3'
+msgstr '选择商品'
 
-# 其他设置
-msgid "影像店代理人-1"
-msgstr "影像店代理人-1"
+msgid 'lng_op_k_43d58d07d4'
+msgstr '点击开工'
 
-msgid "影像店代理人-2"
-msgstr "影像店代理人-2"
+msgid 'lng_op_k_44fe741c4e'
+msgstr '战斗中-重新开始'
 
-msgid "驱动盘拆解等级"
-msgstr "驱动盘拆解等级"
+msgid 'lng_op_k_457b2aecec'
+msgstr '判断下一次'
 
-msgid "全部已弃置"
-msgstr "全部已弃置"
+msgid 'lng_op_k_4593b8661f'
+msgstr '所有应用完成后'
 
-msgid "剧变节点 重置运行记录"
-msgstr "剧变节点 重置运行记录"
+msgid 'lng_op_k_45d4eb1375'
+msgstr '战斗撤退'
 
-# 资源下载相关
-msgid "资源下载"
-msgstr "资源下载"
+msgid 'lng_op_k_4706b1db24'
+msgstr '识别推荐上架'
 
-msgid "下载说明"
-msgstr "下载说明"
+msgid 'lng_op_k_47ad57d784'
+msgstr '关闭区域信息弹窗'
 
-msgid "下载失败时 请尝试到「脚本环境」更改网络代理"
-msgstr "下载失败时 请尝试到「脚本环境」更改网络代理"
+msgid 'lng_op_k_47dd81c684'
+msgstr '传送副本'
 
-msgid "OCR识别"
-msgstr "OCR识别"
+msgid 'lng_op_k_48087c7540'
+msgstr '委托助手'
 
-msgid "闪光识别"
-msgstr "闪光识别"
+msgid 'lng_op_k_4812c920c7'
+msgstr '初始化加载'
 
-msgid "空洞格子识别"
-msgstr "空洞格子识别"
+msgid 'lng_op_k_488c2e0d90'
+msgstr '初始画面识别'
 
-msgid "迷失之地识别"
-msgstr "迷失之地识别"
+msgid 'lng_op_k_48b6430308'
+msgstr '识别营业状态'
 
-# 咖啡和体力计划
-msgid "咖啡选择"
-msgstr "咖啡选择"
+msgid 'lng_op_k_4925b7882b'
+msgstr '矩阵行动-开始挑战'
 
-msgid "喝后挑战"
-msgstr "喝后挑战"
+msgid 'lng_op_k_49fc0ac82f'
+msgstr '无目标处理'
 
-msgid "体力计划外的数量"
-msgstr "体力计划外的数量"
+msgid 'lng_op_k_4a50988f83'
+msgstr '上架'
 
-msgid "自动战斗"
-msgstr "自动战斗"
+msgid 'lng_op_k_4abbd93a32'
+msgstr '筛选传送点'
 
-msgid "结束后运行体力计划"
-msgstr "结束后运行体力计划"
+msgid 'lng_op_k_4ad5271202'
+msgstr '识别录像带主题'
 
-# 调试相关
-msgid "指令配置"
-msgstr "指令配置"
+msgid 'lng_op_k_4c0cc8de69'
+msgstr '前往迷失之地-入口'
 
-msgid "循环指令"
-msgstr "循环指令"
+msgid 'lng_op_k_4c0ebc2151'
+msgstr '点单后跳过'
 
-msgid "调试"
-msgstr "调试"
+msgid 'lng_op_k_4c1842e533'
+msgstr '开始体力计划'
 
-# 通知设置
-msgid "自定义通知标题"
-msgstr "自定义通知标题"
+msgid 'lng_op_k_4c763bb67e'
+msgstr '运行'
 
-msgid "通知中附带图片"
-msgstr "通知中附带图片"
+msgid 'lng_op_k_4dcd3eb2f7'
+msgstr '副本特殊移动'
 
-msgid "测试通知"
-msgstr "测试通知"
+msgid 'lng_op_k_4e1018fbf4'
+msgstr '停止追踪'
 
-msgid "通知方式"
-msgstr "通知方式"
+msgid 'lng_op_k_5002ee3571'
+msgstr '快速选择确认'
 
-msgid "邮箱服务选择"
-msgstr "邮箱服务选择"
+msgid 'lng_op_k_50865d49cb'
+msgstr '从游历返回材料菜单'
 
-# 空洞零
-msgid "挑战副本"
-msgstr "挑战副本"
+msgid 'lng_op_k_511b4b83bb'
+msgstr '尝试交互'
 
-msgid "每周进入次数"
-msgstr "每周进入次数"
+msgid 'lng_op_k_512bf3b3ea'
+msgstr '点击退出战斗确认'
 
-msgid "每天进入次数"
-msgstr "每天进入次数"
+msgid 'lng_op_k_536d0e8136'
+msgstr '更新楼层信息'
 
-msgid "配置名称"
-msgstr "配置名称"
+msgid 'lng_op_k_53c5b177e2'
+msgstr '不占用点单确认'
 
-msgid "银行UP编队"
-msgstr "银行UP编队"
+msgid 'lng_op_k_558711a267'
+msgstr '点击失败退出完成'
 
-msgid "邦布商人策略"
-msgstr "邦布商人策略"
+msgid 'lng_op_k_5589803044'
+msgstr '前往绳网'
 
-msgid "买齐买净"
-msgstr "买齐买净"
+msgid 'lng_op_k_55a8204dfe'
+msgstr '通关-完成'
 
-msgid "血量阈值"
-msgstr "血量阈值"
+msgid 'lng_op_k_5701a8c57b'
+msgstr '战斗超时'
 
-msgid "识别鸣徽关键词"
-msgstr "识别鸣徽关键词"
+msgid 'lng_op_k_5745df1e60'
+msgstr '更换邦布'
 
-msgid "第一优先级刷新次数"
-msgstr "第一优先级刷新次数"
+msgid 'lng_op_k_57b1fbbe42'
+msgstr '好物铺-返回邻里'
 
-msgid "第二优先级刷新次数"
-msgstr "第二优先级刷新次数"
+msgid 'lng_op_k_5833503d4f'
+msgstr '等待战斗画面加载'
 
-# 提示信息
-msgid "当前"
-msgstr "当前"
+msgid 'lng_op_k_58c812c241'
+msgstr '最小缩放'
 
-msgid "选择你的 ZenlessZoneZero.exe"
-msgstr "选择你的 ZenlessZoneZero.exe"
+msgid 'lng_op_k_596cc7e93f'
+msgstr '保存截图'
 
-msgid "我知道了"
-msgstr "我知道了"
+msgid 'lng_op_k_5a56e74805'
+msgstr '处理饮茶仙'
 
-msgid "请选择安装路径"
-msgstr "请选择安装路径"
+msgid 'lng_op_k_5b66b3368a'
+msgstr '查看奖励结果'
 
-msgid "选择安装路径..."
-msgstr "选择安装路径..."
+msgid 'lng_op_k_5bd1c4b0f4'
+msgstr '收获后重新派遣'
 
-msgid "配置源"
-msgstr "配置源"
+msgid 'lng_op_k_5bf7867e33'
+msgstr '打开菜单'
 
-msgid "地区选择"
-msgstr "地区选择"
+msgid 'lng_op_k_5c15d555d8'
+msgstr '保存错误信息'
 
-msgid "确认配置"
-msgstr "确认配置"
+msgid 'lng_op_k_5c3afc4137'
+msgstr '初始化自动战斗'
 
-msgid "代码仓库"
-msgstr "代码仓库"
+msgid 'lng_op_k_5c783b0bd3'
+msgstr '多间-准备出战'
 
-msgid "环境下载源"
-msgstr "环境下载源"
+msgid 'lng_op_k_5ce14d24ba'
+msgstr '确认后处理'
 
-msgid "Python下载源"
-msgstr "Python下载源"
+msgid 'lng_op_k_5d4408583c'
+msgstr '持续截图'
 
-msgid "Pip源"
-msgstr "Pip源"
+msgid 'lng_op_k_5d8e3515df'
+msgstr '准备自动战斗'
 
-msgid "代理类型"
-msgstr "代理类型"
+msgid 'lng_op_k_5e1872b4af'
+msgstr '选择类型'
 
-msgid "代理地址"
-msgstr "代理地址"
+msgid 'lng_op_k_5f49ae8a89'
+msgstr '点击派驻'
 
-# 欢迎对话框
-msgid "欢迎使用绝区零一条龙"
-msgstr "欢迎使用绝区零一条龙"
+msgid 'lng_op_k_606fbc0f06'
+msgstr '初始回到大世界'
 
-msgid "欢迎使用一条龙"
-msgstr "欢迎使用一条龙"
+msgid 'lng_op_k_6154f82f9c'
+msgstr '下层入口处理'
 
-# 下载和安装相关
-msgid "未选择模型"
-msgstr "未选择模型"
+msgid 'lng_op_k_61670cb82d'
+msgstr '打开选择邦布'
 
-msgid "检查中"
-msgstr "检查中"
+msgid 'lng_op_k_619edad384'
+msgstr '矩阵行动-选择代理人'
 
-msgid "已下载"
-msgstr "已下载"
+msgid 'lng_op_k_61d93bc29b'
+msgstr '关闭筛选'
 
-msgid "下载中"
-msgstr "下载中"
+msgid 'lng_op_k_6270c5d98f'
+msgstr '通关交互'
 
-msgid "未选择"
-msgstr "未选择"
+msgid 'lng_op_k_62ab1f560a'
+msgstr '编辑路线操作'
 
-msgid "请选择一条配置进行下载。"
-msgstr "请选择一条配置进行下载。"
+msgid 'lng_op_k_630483d214'
+msgstr '选择武备'
 
-msgid "错误"
-msgstr "错误"
+msgid 'lng_op_k_635f255c02'
+msgstr '矩阵行动-选择预备编队'
 
-msgid "下载链接无法构建，战斗 ID 为 None"
-msgstr "下载链接无法构建，战斗 ID 为 None"
+msgid 'lng_op_k_63afb80165'
+msgstr '判断剩余次数'
 
-msgid "成功"
-msgstr "成功"
+msgid 'lng_op_k_63eb3239d7'
+msgstr 'B服新-点击下拉菜单'
 
-msgid "文件已下载并保存到"
-msgstr "文件已下载并保存到"
+msgid 'lng_op_k_644a689ec8'
+msgstr '等待大世界加载'
 
-msgid "下载失败"
-msgstr "下载失败"
+msgid 'lng_op_k_64fc211d03'
+msgstr '通关后处理'
 
-msgid "下载过程中出错"
-msgstr "下载过程中出错"
+msgid 'lng_op_k_653eefeb79'
+msgstr '已派遣'
 
-msgid "状态检查中..."
-msgstr "状态检查中..."
+msgid 'lng_op_k_673717061b'
+msgstr '选择周期增益'
 
-msgid "未选择图片"
-msgstr "未选择图片"
+msgid 'lng_op_k_6828879512'
+msgstr '选择电量来源'
 
-# 密码相关对话框
-msgid "嘻嘻~"
-msgstr "嘻嘻~"
+msgid 'lng_op_k_682cb71cfe'
+msgstr '战斗失败退出'
 
-msgid "密码不对哦~"
-msgstr "密码不对哦~"
+msgid 'lng_op_k_683f57b496'
+msgstr '加载自动战斗配置'
 
-msgid "再试试吧"
-msgstr "再试试吧"
+msgid 'lng_op_k_6877247590'
+msgstr '关闭菜单'
 
-msgid "使用此功能需要密码哦~"
-msgstr "使用此功能需要密码哦~"
+msgid 'lng_op_k_69086de265'
+msgstr '开始前返回'
 
-# 欢迎对话框按钮
-msgid "快速开始"
-msgstr "快速开始"
+msgid 'lng_op_k_69415238bb'
+msgstr '下一节点'
 
-msgid "自助排障"
-msgstr "自助排障"
+msgid 'lng_op_k_6ad79824c7'
+msgstr '轮间等待'
 
-msgid "开源地址"
-msgstr "开源地址"
+msgid 'lng_op_k_6bd920ba91'
+msgstr '选择宣传员'
 
-# 计划相关
-msgid "已运行次数"
-msgstr "已运行次数"
+msgid 'lng_op_k_6be8c5a027'
+msgstr '打开悬赏委托'
 
-msgid "计划次数"
-msgstr "计划次数"
+msgid 'lng_op_k_6d50e4ef7c'
+msgstr '点击成长任务'
 
-# 账户操作
-msgid "启用"
-msgstr "启用"
+msgid 'lng_op_k_6d8c409652'
+msgstr '检查并停止托管'
 
-msgid "登录"
-msgstr "登录"
+msgid 'lng_op_k_6e90763d4c'
+msgstr '移动靠近交互'
 
-msgid "账户列表"
-msgstr "账户列表"
+msgid 'lng_op_k_6ed49836c2'
+msgstr '点击确认'
 
-msgid "新增"
-msgstr "新增"
+msgid 'lng_op_k_7031f38f1c'
+msgstr '选择子副本'
 
-# 运行状态
-msgid "上次运行"
-msgstr "上次运行"
+msgid 'lng_op_k_70dd28b769'
+msgstr '启用自动HDR'
 
-# Git 和代码同步相关
-msgid "未配置Git"
-msgstr "未配置Git"
+msgid 'lng_op_k_70f8e5a03c'
+msgstr '点击携带'
 
-msgid "未同步代码"
-msgstr "未同步代码"
+msgid 'lng_op_k_7173f80900'
+msgstr '拒绝'
 
-msgid "当前分支"
-msgstr "当前分支"
+msgid 'lng_op_k_71fa3bd0e5'
+msgstr '登录成功'
 
-msgid "建议分支"
-msgstr "建议分支"
+msgid 'lng_op_k_721512cd6a'
+msgstr '获取应用组配置'
 
-msgid "不自动同步"
-msgstr "不自动同步"
+msgid 'lng_op_k_723561de78'
+msgstr '购买百通宝商品'
 
-msgid "已同步代码"
-msgstr "已同步代码"
+msgid 'lng_op_k_728ff4fc2f'
+msgstr '完成后返回'
 
-msgid "更新后需重启脚本生效。如不能运行，尝试使用安装器更新运行依赖，或更新安装器"
-msgstr "更新后需重启脚本生效。如不能运行，尝试使用安装器更新运行依赖，或更新安装器"
+msgid 'lng_op_k_7302aba8e0'
+msgstr '选择恶名狩猎'
 
-# 安装相关
-msgid "安装指南"
-msgstr "安装指南"
+msgid 'lng_op_k_732fc383d6'
+msgstr '开始恶名狩猎'
 
-# 环境设置相关
-msgid "基础"
-msgstr "基础"
+msgid 'lng_op_k_738f89d3a5'
+msgstr '兜底选择'
 
-msgid "调试模式"
-msgstr "调试模式"
+msgid 'lng_op_k_741acc93f2'
+msgstr '暂停中'
 
-msgid "正常无需开启"
-msgstr "正常无需开启"
+msgid 'lng_op_k_741d3a99f0'
+msgstr '点击开始制造'
 
-msgid "复制截图到剪贴板"
-msgstr "复制截图到剪贴板"
+msgid 'lng_op_k_749395b4d0'
+msgstr '丽都周纪'
 
-msgid "按下截图按键时，自动将截图复制到剪贴板"
-msgstr "按下截图按键时，自动将截图复制到剪贴板"
+msgid 'lng_op_k_74e132842d'
+msgstr '前往更多功能画面'
 
-msgid "Git相关"
-msgstr "Git相关"
+msgid 'lng_op_k_75d7903bc5'
+msgstr '前往邻里街坊'
 
-# 推送设置占位符文本
-msgid "会把推送最终结果通知到这个地址上"
-msgstr "会把推送最终结果通知到这个地址上"
+msgid 'lng_op_k_77f229959e'
+msgstr '处理寻路失败'
 
-msgid "好友令牌或用户ID"
-msgstr "好友令牌或用户ID"
+msgid 'lng_op_k_78e5257fcc'
+msgstr '派遣游历小队'
 
-msgid "微信公众号：好友令牌；企业微信：用户ID"
-msgstr "微信公众号：好友令牌；企业微信：用户ID"
+msgid 'lng_op_k_795268fef7'
+msgstr '退出战斗'
 
-msgid "用户令牌"
-msgstr "用户令牌"
+msgid 'lng_op_k_79a5860f40'
+msgstr '点击结算按钮'
 
-msgid "请输入用户令牌"
-msgstr "请输入用户令牌"
+msgid 'lng_op_k_79b6cc397e'
+msgstr '关闭燃竭模式'
 
-msgid "消息接收者"
-msgstr "消息接收者"
+msgid 'lng_op_k_79dfed63e2'
+msgstr '初始化上下文'
 
-msgid "请输入消息接收者"
-msgstr "请输入消息接收者"
+msgid 'lng_op_k_7a939204b6'
+msgstr '国服-输入账号密码-新'
 
-msgid "调用版本"
-msgstr "调用版本"
+msgid 'lng_op_k_7b684e4f56'
+msgstr '选择货架开始售卖'
 
-msgid "可选"
-msgstr "可选"
+msgid 'lng_op_k_7cbc7fc245'
+msgstr '选择副本类型'
 
-msgid "请输入 Qmsg 酱的 QMSG_KEY"
-msgstr "请输入 Qmsg 酱的 QMSG_KEY"
+msgid 'lng_op_k_7d1c5a0de3'
+msgstr '点击菜单'
 
-msgid "请输入 Qmsg 酱的 QMSG_TYPE"
-msgstr "请输入 Qmsg 酱的 QMSG_TYPE"
+msgid 'lng_op_k_7dab17d544'
+msgstr '检测新兑换码'
 
-msgid "企业微信代理地址"
-msgstr "企业微信代理地址"
+msgid 'lng_op_k_7e2b40fc86'
+msgstr '选择节点'
 
-# 账户设置相关
-msgid "游戏区服"
-msgstr "游戏区服"
+msgid 'lng_op_k_7e493f83ac'
+msgstr '点击出战'
 
-msgid "所有信息都明文保存在本地"
-msgstr "所有信息都明文保存在本地"
+msgid 'lng_op_k_7e58fb66d9'
+msgstr '选择编队'
 
-msgid "请自行妥善管理"
-msgstr "请自行妥善管理"
+msgid 'lng_op_k_7e89017f51'
+msgstr '点击拆解确认'
 
-# 主题和外观设置
-msgid "界面主题"
-msgstr "界面主题"
+msgid 'lng_op_k_7ecd39ac72'
+msgstr '点击录像带入口'
 
-msgid "版本活动海报持续整个版本"
-msgstr "版本活动海报持续整个版本"
+msgid 'lng_op_k_7ef71f86c6'
+msgstr '战斗失败撤退'
 
-msgid "关闭后仅用本地图片"
-msgstr "关闭后仅用本地图片"
+msgid 'lng_op_k_805d8d51cf'
+msgstr '点击进入游戏'
 
-msgid "自定义主页背景"
-msgstr "自定义主页背景"
+msgid 'lng_op_k_80e252fc70'
+msgstr '检查回到委托列表'
 
-msgid "设置后重启脚本生效"
-msgstr "设置后重启脚本生效"
+msgid 'lng_op_k_81855c088a'
+msgstr '兑换后确认'
+
+msgid 'lng_op_k_8185b85cab'
+msgstr '执行应用'
+
+msgid 'lng_op_k_821e0282aa'
+msgstr '识别编队角色'
+
+msgid 'lng_op_k_8294e0ed39'
+msgstr '打开筛选'
+
+msgid 'lng_op_k_82a3087679'
+msgstr '自动战斗结束'
+
+msgid 'lng_op_k_834e7351a5'
+msgstr '点击等级回馈'
+
+msgid 'lng_op_k_8407102286'
+msgstr '战斗前移动'
+
+msgid 'lng_op_k_84a2f40385'
+msgstr '添加操作'
+
+msgid 'lng_op_k_84a3c5a6da'
+msgstr '电量确认'
+
+msgid 'lng_op_k_84feebf53c'
+msgstr '处理售卖铺'
+
+msgid 'lng_op_k_85936242fc'
+msgstr '对话'
+
+msgid 'lng_op_k_85a8e126b9'
+msgstr '进入副本'
+
+msgid 'lng_op_k_85c02ffa2c'
+msgstr '抉择深度追猎'
+
+msgid 'lng_op_k_86eb468fa7'
+msgstr '点击可收获'
+
+msgid 'lng_op_k_8711c56c7b'
+msgstr '检查邦布类型'
+
+msgid 'lng_op_k_87412c9a85'
+msgstr '矩阵行动-点击预备编队'
+
+msgid 'lng_op_k_87bb5bbcc3'
+msgstr '空闲'
+
+msgid 'lng_op_k_87f56f17ef'
+msgstr '战斗结果-确定'
+
+msgid 'lng_op_k_88a59948dd'
+msgstr '选择委托'
+
+msgid 'lng_op_k_88fa853ec9'
+msgstr '跳过或结束计划'
+
+msgid 'lng_op_k_89d65214bc'
+msgstr '抉择恶名狩猎'
+
+msgid 'lng_op_k_8bd843bfad'
+msgstr '识别电量'
+
+msgid 'lng_op_k_8bf32762ce'
+msgstr '完成后等待加载'
+
+msgid 'lng_op_k_8c4b899dd6'
+msgstr '点单'
+
+msgid 'lng_op_k_8cbf72ff61'
+msgstr '出战'
+
+msgid 'lng_op_k_8d062277ef'
+msgstr '开始前等待入口加载'
+
+msgid 'lng_op_k_8d5f7f31d1'
+msgstr '更新优先级'
+
+msgid 'lng_op_k_8dfbf031d6'
+msgstr '选择等级'
+
+msgid 'lng_op_k_8e72dad929'
+msgstr '点击挑战结果退出'
+
+msgid 'lng_op_k_8e755fabb5'
+msgstr '定期采办提交'
+
+msgid 'lng_op_k_8efb38d910'
+msgstr '执行按键'
+
+msgid 'lng_op_k_8f5e3e8ab3'
+msgstr '检查邦布'
+
+msgid 'lng_op_k_8f9c88a3f5'
+msgstr '结束后返回'
+
+msgid 'lng_op_k_915018f275'
+msgstr '初始化模型'
+
+msgid 'lng_op_k_91ca897365'
+msgstr '入口OCR-点击周期'
+
+msgid 'lng_op_k_9309434bbe'
+msgstr '多间-战斗结束'
+
+msgid 'lng_op_k_943e6d3324'
+msgstr '日常'
+
+msgid 'lng_op_k_946dea2529'
+msgstr '点击情报板'
+
+msgid 'lng_op_k_94ce43dd67'
+msgstr '恢复后处理'
+
+msgid 'lng_op_k_9543aeadd2'
+msgstr '点击后确定'
+
+msgid 'lng_op_k_957f1bb254'
+msgstr '切换账号重新打开游戏'
+
+msgid 'lng_op_k_95ba855290'
+msgstr '加载配置'
+
+msgid 'lng_op_k_95db3c1e0d'
+msgstr '点击奖励入口'
+
+msgid 'lng_op_k_9650794ba8'
+msgstr '点单后确认'
+
+msgid 'lng_op_k_96865157b1'
+msgstr '执行传送'
+
+msgid 'lng_op_k_96d7a076c4'
+msgstr '完成后返回大世界'
+
+msgid 'lng_op_k_96feb87a80'
+msgstr '移动前转向'
+
+msgid 'lng_op_k_9769f62afa'
+msgstr '点击开始游戏'
+
+msgid 'lng_op_k_97bc182b87'
+msgstr '获取卦象'
+
+msgid 'lng_op_k_983dbb845a'
+msgstr '移动完成'
+
+msgid 'lng_op_k_984e3a4c67'
+msgstr '层间移动'
+
+msgid 'lng_op_k_98c426b4c2'
+msgstr '选择副本'
+
+msgid 'lng_op_k_99cf778775'
+msgstr '接取失败'
+
+msgid 'lng_op_k_9a80b32b43'
+msgstr '营业后确认'
+
+msgid 'lng_op_k_9ac16f1573'
+msgstr '识别初始画面'
+
+msgid 'lng_op_k_9b60d86938'
+msgstr '前往菜单画面'
+
+msgid 'lng_op_k_9b6370e626'
+msgstr '战斗结束'
+
+msgid 'lng_op_k_9b813e3119'
+msgstr '向前移动准备战斗'
+
+msgid 'lng_op_k_9b9d683fde'
+msgstr '快捷手册-日常'
+
+msgid 'lng_op_k_9bd8fad4ca'
+msgstr '打开并进入游戏'
+
+msgid 'lng_op_k_9d9262eb5c'
+msgstr '已在好物铺-购买'
+
+msgid 'lng_op_k_9d98742fe6'
+msgstr '点击拆解'
+
+msgid 'lng_op_k_9e7448a02e'
+msgstr '选择副本分类'
+
+msgid 'lng_op_k_9f78760e80'
+msgstr '处理游历'
+
+msgid 'lng_op_k_a1ba1c72cb'
+msgstr '通关次数'
+
+msgid 'lng_op_k_a2816cc4a2'
+msgstr '等待拉面店加载'
+
+msgid 'lng_op_k_a2b3b3b014'
+msgstr '识别家政券数量'
+
+msgid 'lng_op_k_a38480dc57'
+msgstr '战斗中'
+
+msgid 'lng_op_k_a39d077168'
+msgstr '选择传送点'
+
+msgid 'lng_op_k_a3e3b88377'
+msgstr '开始'
+
+msgid 'lng_op_k_a42670ba6b'
+msgstr '无法派遣'
+
+msgid 'lng_op_k_a4c6e4e021'
+msgstr '返回随便观'
+
+msgid 'lng_op_k_a68afcfa66'
+msgstr '主动退出'
+
+msgid 'lng_op_k_a784b0e6ee'
+msgstr '非战斗画面识别'
+
+msgid 'lng_op_k_a8f5c84641'
+msgstr '选择模式'
+
+msgid 'lng_op_k_a8f8a78343'
+msgstr '确认电量来源'
+
+msgid 'lng_op_k_aa7cfd746e'
+msgstr '点击自动选择邦布'
+
+msgid 'lng_op_k_aa98466b20'
+msgstr '运行路线'
+
+msgid 'lng_op_k_ab9632473b'
+msgstr '所有节点完成'
+
+msgid 'lng_op_k_ab97f6baab'
+msgstr '效果确认'
+
+msgid 'lng_op_k_acbdf03210'
+msgstr '打开情报板'
+
+msgid 'lng_op_k_acd5cb847a'
+msgstr '失败'
+
+msgid 'lng_op_k_ad849cb970'
+msgstr '停止追踪后返回大世界'
+
+msgid 'lng_op_k_ae21163420'
+msgstr '恢复电量'
+
+msgid 'lng_op_k_aebe6dcf46'
+msgstr '查找下一条计划'
+
+msgid 'lng_op_k_af59f64b9b'
+msgstr '识别低等级'
+
+msgid 'lng_op_k_afc09c80c9'
+msgstr '识别特殊移动'
+
+msgid 'lng_op_k_afd5dcd4eb'
+msgstr '切换账号后处理'
+
+msgid 'lng_op_k_b0ef904897'
+msgstr '丢弃'
+
+msgid 'lng_op_k_b1c5566d0e'
+msgstr '切换到云纹徽-周期'
+
+msgid 'lng_op_k_b27e27406e'
+msgstr '返回界面'
+
+msgid 'lng_op_k_b2a1945b69'
+msgstr '打开地图'
+
+msgid 'lng_op_k_b2c8fad7a3'
+msgstr '等待入口加载'
+
+msgid 'lng_op_k_b2d09ee451'
+msgstr '矩阵行动-前往挑战'
+
+msgid 'lng_op_k_b300285148'
+msgstr '游历中'
+
+msgid 'lng_op_k_b793d3f0f3'
+msgstr '售卖中'
+
+msgid 'lng_op_k_b7ae2d59ea'
+msgstr '查看双倍活动'
+
+msgid 'lng_op_k_b7b0f98475'
+msgstr '前往饮茶仙'
+
+msgid 'lng_op_k_b7b8ac1874'
+msgstr '等待加载'
+
+msgid 'lng_op_k_b8190fca0d'
+msgstr '多间-选择房间'
+
+msgid 'lng_op_k_b9048fb1a3'
+msgstr '战斗后移动'
+
+msgid 'lng_op_k_b904ab875c'
+msgstr '开始自动战斗'
+
+msgid 'lng_op_k_b9d71d821e'
+msgstr '购买云纹徽商品后处理'
+
+msgid 'lng_op_k_b9d8f7d238'
+msgstr '点击游历小队'
+
+msgid 'lng_op_k_ba46afc342'
+msgstr '点击退出确认'
+
+msgid 'lng_op_k_baa6129ca7'
+msgstr '领取奖励'
+
+msgid 'lng_op_k_bb89510d08'
+msgstr '执行路线'
+
+msgid 'lng_op_k_bc964b74dd'
+msgstr '确认离开'
+
+msgid 'lng_op_k_bd70cfd75e'
+msgstr '确认营业'
+
+msgid 'lng_op_k_bd846a5596'
+msgstr '等待切换账号可按'
+
+msgid 'lng_op_k_bd887c0b09'
+msgstr '加载动作指令'
+
+msgid 'lng_op_k_bdb344096e'
+msgstr '刷新委托'
+
+msgid 'lng_op_k_be5c1bfb70'
+msgstr '点击前往'
+
+msgid 'lng_op_k_be7373ecb7'
+msgstr '关闭奖励'
+
+msgid 'lng_op_k_bedf850d24'
+msgstr '上架筛选'
+
+msgid 'lng_op_k_bf0a42fe38'
+msgstr '挑战结果处理确定'
+
+msgid 'lng_op_k_bfe4d8d69e'
+msgstr '点击派遣弹窗确认'
+
+msgid 'lng_op_k_c07cd98b08'
+msgstr '选择TAB'
+
+msgid 'lng_op_k_c102373506'
+msgstr '制造派驻'
+
+msgid 'lng_op_k_c1172d9a8e'
+msgstr '判断再来一次'
+
+msgid 'lng_op_k_c13ce8f11a'
+msgstr '点击游历完成'
+
+msgid 'lng_op_k_c15b667179'
+msgstr '前往分解画面'
+
+msgid 'lng_op_k_c1ff2834bb'
+msgstr '国际服-输入账号密码'
+
+msgid 'lng_op_k_c221ca9cb1'
+msgstr '设置起始坐标'
+
+msgid 'lng_op_k_c29e357ea0'
+msgstr '购买结束'
+
+msgid 'lng_op_k_c2ddf07bc7'
+msgstr '处理节点'
+
+msgid 'lng_op_k_c3f01ab0b9'
+msgstr '点击聘用'
+
+msgid 'lng_op_k_c46f50f439'
+msgstr '切换到百通宝-周期'
+
+msgid 'lng_op_k_c4b0e20abc'
+msgstr '尝试查找编队'
+
+msgid 'lng_op_k_c4c9c30d71'
+msgstr '重新开始-确认'
+
+msgid 'lng_op_k_c51e2ce295'
+msgstr '关闭经营页面'
+
+msgid 'lng_op_k_c562ea0080'
+msgstr '检查定期采办委托'
+
+msgid 'lng_op_k_c58f1aa902'
+msgstr '入口OCR-点击目标副本'
+
+msgid 'lng_op_k_c5c50ddb12'
+msgstr '选择配队'
+
+msgid 'lng_op_k_c5e1f01e3d'
+msgstr '点击选择'
+
+msgid 'lng_op_k_c63dd3e808'
+msgstr '地图传送'
+
+msgid 'lng_op_k_c64c0a02ed'
+msgstr '检测游戏窗口'
+
+msgid 'lng_op_k_c7524d1b3a'
+msgstr '任务全部领取'
+
+msgid 'lng_op_k_c794ce99de'
+msgstr '切换实例配置'
+
+msgid 'lng_op_k_c83696e119'
+msgstr '传送回录像店'
+
+msgid 'lng_op_k_c8607c58f4'
+msgstr '等待咖啡店加载'
+
+msgid 'lng_op_k_c9ec594b98'
+msgstr '鸣徽催化'
+
+msgid 'lng_op_k_ca642be04e'
+msgstr '结果统计'
+
+msgid 'lng_op_k_cd0b9aca27'
+msgstr '删除选中'
+
+msgid 'lng_op_k_cdf1544c39'
+msgstr '前往制作'
+
+msgid 'lng_op_k_cea696646b'
+msgstr '选择库存不足货架'
+
+msgid 'lng_op_k_ceed01cd94'
+msgstr '点击宣传员入口'
+
+msgid 'lng_op_k_d09cbbce58'
+msgstr '打开3D地图'
+
+msgid 'lng_op_k_d0fcf332a0'
+msgstr '识别悬赏委托完成进度'
+
+msgid 'lng_op_k_d144a4a65f'
+msgstr '点击预备编队'
+
+msgid 'lng_op_k_d1b98dc95e'
+msgstr '点击离开'
+
+msgid 'lng_op_k_d308ec249f'
+msgstr '点击更多'
+
+msgid 'lng_op_k_d592b49db6'
+msgstr '区域巡防'
+
+msgid 'lng_op_k_d5a27d4963'
+msgstr '发现 %s 个非默认组应用, %s 个默认组应用, %s 个失败'
+
+msgid 'lng_op_k_d679aea3aa'
+msgstr '运行中'
+
+msgid 'lng_op_k_d708601cd9'
+msgstr '多间-战斗失败'
+
+msgid 'lng_op_k_d72043c596'
+msgstr '前往邦巢'
+
+msgid 'lng_op_k_d72832d901'
+msgstr '准备下一轮'
+
+msgid 'lng_op_k_d861606810'
+msgstr '入口OCR-点击常规'
+
+msgid 'lng_op_k_d89666e308'
+msgstr '领取积分'
+
+msgid 'lng_op_k_d8e807f1ed'
+msgstr '运行应用组'
+
+msgid 'lng_op_k_d9665506a3'
+msgstr '未知画面'
+
+msgid 'lng_op_k_da656945ec'
+msgstr '确认恢复电量'
+
+msgid 'lng_op_k_db047a9c19'
+msgstr '点击开始'
+
+msgid 'lng_op_k_db2cee37ea'
+msgstr '搜索传送点循环'
+
+msgid 'lng_op_k_dc612f1c79'
+msgstr '交互后处理'
+
+msgid 'lng_op_k_dcbf41c7a4'
+msgstr '交互失败'
+
+msgid 'lng_op_k_dcdc1b0407'
+msgstr '矩阵行动-点击下一步'
+
+msgid 'lng_op_k_dd442b73a2'
+msgstr 'B服-输入账号密码'
+
+msgid 'lng_op_k_dd5aad23ca'
+msgstr '处理制造坊'
+
+msgid 'lng_op_k_ddfb7d7e47'
+msgstr '闪避判断'
+
+msgid 'lng_op_k_de5f93eb6e'
+msgstr '检查进度'
+
+msgid 'lng_op_k_de9cc3dd82'
+msgstr '操作类型'
+
+msgid 'lng_op_k_defc03ce09'
+msgstr '选择咖啡'
+
+msgid 'lng_op_k_e018fade89'
+msgstr '选择游历时间'
+
+msgid 'lng_op_k_e0604e9ada'
+msgstr '检查缺少的素材'
+
+msgid 'lng_op_k_e08b312edb'
+msgstr '选择难度'
+
+msgid 'lng_op_k_e1098bd174'
+msgstr '结算周期上限'
+
+msgid 'lng_op_k_e183c6f133'
+msgstr '寻找委托'
+
+msgid 'lng_op_k_e26fd0303f'
+msgstr '鸣徽交易'
+
+msgid 'lng_op_k_e2a58d1cbb'
+msgstr '选择子区域'
+
+msgid 'lng_op_k_e2bad34e32'
+msgstr '选择代理人方案'
+
+msgid 'lng_op_k_e2fb0b7161'
+msgstr '选择主题'
+
+msgid 'lng_op_k_e5e24dd167'
+msgstr '派遣成功'
+
+msgid 'lng_op_k_e7824959e7'
+msgstr '打开邮件'
+
+msgid 'lng_op_k_e8c5d7ee4c'
+msgstr '成功后返回'
+
+msgid 'lng_op_k_e9045c749a'
+msgstr '处理家政券'
+
+msgid 'lng_op_k_ea6a6c6422'
+msgstr '轮次结束判定'
+
+msgid 'lng_op_k_eaeb621df7'
+msgstr '国服-输入账号密码'
+
+msgid 'lng_op_k_eaf4789c80'
+msgstr '等待游戏打开'
+
+msgid 'lng_op_k_eb3bf178c2'
+msgstr '选择云纹徽商品'
+
+msgid 'lng_op_k_ebb18e6a28'
+msgstr '前往副本画面'
+
+msgid 'lng_op_k_ecff77a8d4'
+msgstr '使用'
+
+msgid 'lng_op_k_ed624f54dd'
+msgstr '处理战斗失败'
+
+msgid 'lng_op_k_eda26d7514'
+msgstr '选择拉面'
+
+msgid 'lng_op_k_eeda260c6a'
+msgstr '数据2'
+
+msgid 'lng_op_k_f01d639843'
+msgstr '打开调查战略列表'
+
+msgid 'lng_op_k_f0d1c51ab0'
+msgstr '购买百通宝商品后处理'
+
+msgid 'lng_op_k_f24227c64c'
+msgstr '委托代行中弹窗'
+
+msgid 'lng_op_k_f306209a0a'
+msgstr '选择新派遣'
+
+msgid 'lng_op_k_f455aab199'
+msgstr '矩阵行动-等待代理人列表'
+
+msgid 'lng_op_k_f4cb29bd98'
+msgstr '识别商店类型'
+
+msgid 'lng_op_k_f53062d028'
+msgstr '进入藏品页面'
+
+msgid 'lng_op_k_f55db44d64'
+msgstr '多间-出战'
+
+msgid 'lng_op_k_f59d2bfd35'
+msgstr '制造中'
+
+msgid 'lng_op_k_f7667b411a'
+msgstr '接取委托'
+
+msgid 'lng_op_k_f7ff5e031d'
+msgstr '加载自动战斗指令'
+
+msgid 'lng_op_k_f89c1e423b'
+msgstr '自动战斗模式'
+
+msgid 'lng_op_k_f8b55bf1a2'
+msgstr '区域类型初始化'
+
+msgid 'lng_op_k_f91c4f940f'
+msgstr '点击取消售卖'
+
+msgid 'lng_op_k_faa170c2c8'
+msgstr '查找并选择下一个可执行任务'
+
+msgid 'lng_op_k_faaadc447b'
+msgstr '序号'
+
+msgid 'lng_op_k_fb59546918'
+msgstr '矩阵行动-选择协战代理人'
+
+msgid 'lng_op_k_fcd1bed87b'
+msgstr '选择游戏'
+
+msgid 'lng_op_k_fd27978630'
+msgstr '打开恢复界面'
+
+msgid 'lng_op_k_fd6d4c582b'
+msgstr '发送通知'
+
+msgid 'lng_op_k_fd8ea6acc4'
+msgstr '移动交互'
+
+msgid 'lng_op_k_fda947ae04'
+msgstr '更多选择登出'
+
+msgid 'lng_op_k_fdba82fdfd'
+msgstr 'B服新-选择登录过的账号'
+
+msgid 'lng_op_k_fe65f8b6dc'
+msgstr '脱困'
+
+msgid 'lng_op_k_fea95b5f8a'
+msgstr '识别活跃度'
+
+msgid 'lng_op_k_fec3c0ab5b'
+msgstr '前往德丰大押'
+
+msgid 'lng_op_k_feebb847c2'
+msgstr '购买藏品'
+
+msgid 'lng_op_k_ff190ad89e'
+msgstr '返回菜单'
+
+msgid 'lng_op_k_ff3d400d56'
+msgstr '更多登出确认'
+
+msgid 'lng_op_k_ffd2d7ef1b'
+msgstr '点击奖励'
+
+msgid 'lng_op_open_and_login_game'
+msgstr '打开并登录游戏'
+
+msgid 'lng_op_open_game'
+msgstr '打开游戏'
+
+msgid 'lng_op_open_quick_manual'
+msgstr '打开快捷手册'
+
+msgid 'lng_op_restore_hdr'
+msgstr '恢复HDR'
+
+msgid 'lng_op_return_to_world'
+msgstr '返回大世界'
+
+msgid 'lng_op_run_energy_plan_after_completion'
+msgstr '结束后运行体力计划'
+
+msgid 'lng_op_select_category'
+msgstr '选择分类'
+
+msgid 'lng_op_select_predefined_team'
+msgstr '选择预备编队'
+
+msgid 'lng_op_select_tab'
+msgstr '选择Tab'
+
+msgid 'lng_op_simulate_key'
+msgstr '模拟按键'
+
+msgid 'lng_op_snake_vs_snake_suicide'
+msgstr '蛇对蛇自杀'
+
+msgid 'lng_op_start_arcade_game'
+msgstr '开始街机游戏'
+
+msgid 'lng_op_success'
+msgstr '成功'
+
+msgid 'lng_op_switch_account'
+msgstr '切换账号'
+
+msgid 'lng_op_teleport'
+msgstr '传送'
+
+msgid 'lng_op_wait_for_world_screen'
+msgstr '等待大世界画面'
+
+msgid 'lng_status_k_00a5c795b1'
+msgstr '房间挑战完成'
+
+msgid 'lng_status_k_00c0adb89c'
+msgstr '点击S级邦布'
+
+msgid 'lng_status_k_00f3e26d43'
+msgstr '检测剧情模式'
+
+msgid 'lng_status_k_01f0a6e4e6'
+msgstr '需要重新识别'
+
+msgid 'lng_status_k_0253001221'
+msgstr '次数用尽'
+
+msgid 'lng_status_k_03826e76e0'
+msgstr '继续挑战-矩阵行动'
+
+msgid 'lng_status_k_03d54467d2'
+msgstr '普通战斗-完成'
+
+msgid 'lng_status_k_051b7edcec'
+msgstr '完成通关次数'
+
+msgid 'lng_status_k_0596e2ad4d'
+msgstr '多间模式'
+
+msgid 'lng_status_k_07371167e5'
+msgstr '大世界-战斗'
+
+msgid 'lng_status_k_078c9000c9'
+msgstr '未识别弹窗'
+
+msgid 'lng_status_k_089260a1f4'
+msgstr '已返回邻里街坊'
+
+msgid 'lng_status_k_0bb45ba560'
+msgstr '周期挑战无剩余次数'
+
+msgid 'lng_status_k_0be5aa6087'
+msgstr 'B服新-同意隐私政策'
+
+msgid 'lng_status_k_0bf341e203'
+msgstr '返回战斗'
+
+msgid 'lng_status_k_0d266354e6'
+msgstr '下一阶段'
+
+msgid 'lng_status_k_0e5f8722f0'
+msgstr '游历完成'
+
+msgid 'lng_status_k_0fff4982f4'
+msgstr '未识别到副本'
+
+msgid 'lng_status_k_11f77cc205'
+msgstr '普通战斗-撤退'
+
+msgid 'lng_status_k_12458a06a5'
+msgstr '按钮-制造'
+
+msgid 'lng_status_k_12c6d6d445'
+msgstr '未匹配到目标文本'
+
+msgid 'lng_status_k_141749c807'
+msgstr '已完成基本次数'
+
+msgid 'lng_status_k_15d3002a72'
+msgstr '等待咖啡店加载失败，重传送超限'
+
+msgid 'lng_status_k_169912e7b5'
+msgstr '路线已全部完成'
+
+msgid 'lng_status_k_1ade8c0312'
+msgstr '按键可用-特殊攻击'
+
+msgid 'lng_status_k_1b4a4a8119'
+msgstr '继续使用电量'
+
+msgid 'lng_status_k_1b623b5346'
+msgstr '优先级无返回'
+
+msgid 'lng_status_k_1cacab636b'
+msgstr '找不到商品或已完成'
+
+msgid 'lng_status_k_1d12221d50'
+msgstr '零号空洞-挑战结果'
+
+msgid 'lng_status_k_1df6bf657c'
+msgstr '点击兑换确认失败'
+
+msgid 'lng_status_k_1f0423571b'
+msgstr '重开游戏成功'
+
+msgid 'lng_status_k_2129e5c52e'
+msgstr '已选择邦布'
+
+msgid 'lng_status_k_22c7dfbd9c'
+msgstr '没有可运行的计划'
+
+msgid 'lng_status_k_2322c7b4c7'
+msgstr '未找到可购买商品'
+
+msgid 'lng_status_k_2333169eef'
+msgstr '无剩余次数'
+
+msgid 'lng_status_k_23d0eed8b1'
+msgstr '下一个'
+
+msgid 'lng_status_k_242cfc5f9e'
+msgstr '识别朝向失败'
+
+msgid 'lng_status_k_253a52cb5a'
+msgstr '进入轮间等待'
+
+msgid 'lng_status_k_27b1504194'
+msgstr '无需选择'
+
+msgid 'lng_status_k_29931d1379'
+msgstr '未安装虚拟手柄依赖'
+
+msgid 'lng_status_k_2ad676a008'
+msgstr '移动失败'
+
+msgid 'lng_status_k_2ee62eeccc'
+msgstr '战斗失败'
+
+msgid 'lng_status_k_3238c84d6a'
+msgstr '进入下层'
+
+msgid 'lng_status_k_32673fdef7'
+msgstr '等待对话框加载'
+
+msgid 'lng_status_k_3623a5a152'
+msgstr '未识别邦布类型'
+
+msgid 'lng_status_k_369662b059'
+msgstr '翻页'
+
+msgid 'lng_status_k_36ffeb68a0'
+msgstr '已开放前往挑战'
+
+msgid 'lng_status_k_379175566d'
+msgstr '需要更新优先级'
+
+msgid 'lng_status_k_3794af13eb'
+msgstr '无需停止追踪'
+
+msgid 'lng_status_k_38204a9258'
+msgstr '无法识别武备槽位'
+
+msgid 'lng_status_k_38fb26b404'
+msgstr '战斗结果-再来一次'
+
+msgid 'lng_status_k_393d213ec1'
+msgstr '迷失之地-入口'
+
+msgid 'lng_status_k_39f26be827'
+msgstr '未发现新委托'
+
+msgid 'lng_status_k_3a250ce4cb'
+msgstr '未在大世界'
+
+msgid 'lng_status_k_3cbc0694b1'
+msgstr '已达上限'
+
+msgid 'lng_status_k_3e078c8752'
+msgstr '已显示目标副本入口'
+
+msgid 'lng_status_k_3f3db540a7'
+msgstr '战斗区域'
+
+msgid 'lng_status_k_3ff8b90997'
+msgstr '识别距离失败'
+
+msgid 'lng_status_k_405893e6c2'
+msgstr '继续前往副本'
+
+msgid 'lng_status_k_40f10ebaaa'
+msgstr '无法识别武备名称'
+
+msgid 'lng_status_k_419ab2c6df'
+msgstr '预备编队已加载'
+
+msgid 'lng_status_k_44551d6f66'
+msgstr '国际服-账号密码进入游戏'
+
+msgid 'lng_status_k_44848a0506'
+msgstr '本轮计划已完成'
+
+msgid 'lng_status_k_44dfed2154'
+msgstr '需选择类型'
+
+msgid 'lng_status_k_47ddcda40e'
+msgstr '不在邦巢界面，等待加载'
+
+msgid 'lng_status_k_480e835943'
+msgstr '未识别到确定按钮'
+
+msgid 'lng_status_k_4958d544bb'
+msgstr '未选择邦布'
+
+msgid 'lng_status_k_4c13a4cfef'
+msgstr '未能识别当前画面'
+
+msgid 'lng_status_k_4e9b4053cd'
+msgstr '无需支援'
+
+msgid 'lng_status_k_4ecad44154'
+msgstr '没找到目标咖啡'
+
+msgid 'lng_status_k_4fd4960067'
+msgstr '已完成一轮计划'
+
+msgid 'lng_status_k_504af71f06'
+msgstr '未识别UP代理人'
+
+msgid 'lng_status_k_50998f0296'
+msgstr '有新的兑换码'
+
+msgid 'lng_status_k_50ed297c4f'
+msgstr '未开启自动托管'
+
+msgid 'lng_status_k_52e3944627'
+msgstr '已滑动次数达到上限'
+
+msgid 'lng_status_k_53a623b6aa'
+msgstr '准备最终退出'
+
+msgid 'lng_status_k_53f49d9a4d'
+msgstr '当期剩余奖励次数'
+
+msgid 'lng_status_k_540c4bc9a1'
+msgstr '已点单'
+
+msgid 'lng_status_k_541fd2d395'
+msgstr '持有上限'
+
+msgid 'lng_status_k_5422edb803'
+msgstr '等待完成'
+
+msgid 'lng_status_k_5498819486'
+msgstr '选择失败'
+
+msgid 'lng_status_k_55e5c6d00d'
+msgstr '价格低于配置要求'
+
+msgid 'lng_status_k_56334fa21e'
+msgstr '对话点单'
+
+msgid 'lng_status_k_578b1ea166'
+msgstr '兑换码兑换'
+
+msgid 'lng_status_k_5900862798'
+msgstr '随便观-入口'
+
+msgid 'lng_status_k_59396d6738'
+msgstr '电量不足'
+
+msgid 'lng_status_k_599f9496d2'
+msgstr '不可贪杯确认'
+
+msgid 'lng_status_k_5b3440c0f6'
+msgstr '未配置恶名狩猎计划'
+
+msgid 'lng_status_k_5bdb55cde0'
+msgstr '重新选择电量来源'
+
+msgid 'lng_status_k_5c45c72102'
+msgstr '路线或开始下标有误'
+
+msgid 'lng_status_k_5ce8a3eacb'
+msgstr '已安装虚拟手柄依赖'
+
+msgid 'lng_status_k_5d354ba5b2'
+msgstr '战斗结果-完成'
+
+msgid 'lng_status_k_5d77797d30'
+msgstr '未识别当前画面'
+
+msgid 'lng_status_k_5d82c3932e'
+msgstr '继续识别目标'
+
+msgid 'lng_status_k_5e3a0df8eb'
+msgstr '接应支援代理人'
+
+msgid 'lng_status_k_605d1339df'
+msgstr '识别不到选项'
+
+msgid 'lng_status_k_60d2ac2ec0'
+msgstr '战斗结束-撤退'
+
+msgid 'lng_status_k_62b340241a'
+msgstr '全部兑换完毕'
+
+msgid 'lng_status_k_641e3dd68e'
+msgstr '未识别到目标'
+
+msgid 'lng_status_k_649346d471'
+msgstr '所有节点都完成挑战'
+
+msgid 'lng_status_k_654d230d2a'
+msgstr '尝试脱困'
+
+msgid 'lng_status_k_668158f1b7'
+msgstr '按钮-挑战-确认'
+
+msgid 'lng_status_k_680717c779'
+msgstr '已返回邦巢界面'
+
+msgid 'lng_status_k_68111310ae'
+msgstr '迷失之地-挑战结果'
+
+msgid 'lng_status_k_68209b8d88'
+msgstr '购买成功'
+
+msgid 'lng_status_k_683cc48467'
+msgstr '可以使用家政券'
+
+msgid 'lng_status_k_694086cfe8'
+msgstr '未发现新商品'
+
+msgid 'lng_status_k_6a1214234d'
+msgstr '所需材料不足'
+
+msgid 'lng_status_k_6aa71a2752'
+msgstr '点击未知画面 (对话后)'
+
+msgid 'lng_status_k_6cf0b6c2e1'
+msgstr '手动选取角色'
+
+msgid 'lng_status_k_6d8f968ae5'
+msgstr '本周期已完成'
+
+msgid 'lng_status_k_6e18773d57'
+msgstr '切换账号确定'
+
+msgid 'lng_status_k_7109d078d0'
+msgstr '恢复电量成功'
+
+msgid 'lng_status_k_71d5621a58'
+msgstr '未识别商店类型'
+
+msgid 'lng_status_k_731c7c2bb7'
+msgstr '已选择全部录像带'
+
+msgid 'lng_status_k_7407bdb556'
+msgstr '周期挑战有剩余次数'
+
+msgid 'lng_status_k_766acdf8a0'
+msgstr '按键-交互'
+
+msgid 'lng_status_k_77d0f92d6f'
+msgstr '库存充足'
+
+msgid 'lng_status_k_77dda31dc5'
+msgstr '周期挑战有剩余次数，本次跳过深度追猎'
+
+msgid 'lng_status_k_79305bdf3c'
+msgstr '未找到邻里街坊'
+
+msgid 'lng_status_k_795856e214'
+msgstr '执行超时'
+
+msgid 'lng_status_k_7a1f815fe8'
+msgstr '战斗结束-退出'
+
+msgid 'lng_status_k_7a86f8d20e'
+msgstr '全部指令已完成'
+
+msgid 'lng_status_k_7ad91bea76'
+msgstr '进入下一轮'
+
+msgid 'lng_status_k_7b679aa32a'
+msgstr '等待经营画面加载失败，重传送超限'
+
+msgid 'lng_status_k_7bef03e0f1'
+msgstr '发现地图'
+
+msgid 'lng_status_k_7bef77252d'
+msgstr '通关'
+
+msgid 'lng_status_k_7bf5bc06a0'
+msgstr '需OCR入口导航'
+
+msgid 'lng_status_k_7d0bb0089a'
+msgstr '未识别目标文本'
+
+msgid 'lng_status_k_7d7ba1dd8e'
+msgstr '无法派驻'
+
+msgid 'lng_status_k_7e4f7869e6'
+msgstr '武备升级失败'
+
+msgid 'lng_status_k_7eda596a82'
+msgstr '全部完成'
+
+msgid 'lng_status_k_7f4548f301'
+msgstr '过夜后继续'
+
+msgid 'lng_status_k_80b267b91e'
+msgstr '交互成功'
+
+msgid 'lng_status_k_8282fdf72a'
+msgstr '按键可用-快速支援'
+
+msgid 'lng_status_k_82ba959988'
+msgstr '无奖励可领取'
+
+msgid 'lng_status_k_84071c2f3f'
+msgstr '可前往副本画面'
+
+msgid 'lng_status_k_8420739f62'
+msgstr '无需手柄'
+
+msgid 'lng_status_k_846c7cbb5a'
+msgstr '开始移动'
+
+msgid 'lng_status_k_84f2932f54'
+msgstr '未在地图页面'
+
+msgid 'lng_status_k_85b437b427'
+msgstr '未找到返回按钮'
+
+msgid 'lng_status_k_8615ce5221'
+msgstr '战斗结果-撤退'
+
+msgid 'lng_status_k_86274c47c4'
+msgstr '点击获得确认失败'
+
+msgid 'lng_status_k_86696a9062'
+msgstr '所有房间完成'
+
+msgid 'lng_status_k_86f44dde46'
+msgstr '跳过购买-已售罄'
+
+msgid 'lng_status_k_874fcfb3bf'
+msgstr '外层选择'
+
+msgid 'lng_status_k_881b84fc9e'
+msgstr '日常奖励领取成功'
+
+msgid 'lng_status_k_894971f840'
+msgstr '按钮-街区'
+
+msgid 'lng_status_k_896d843b2b'
+msgstr '未发现缺少的素材'
+
+msgid 'lng_status_k_89bf955519'
+msgstr '继续挑战'
+
+msgid 'lng_status_k_8bd8b71277'
+msgstr '挑战结果-确定'
+
+msgid 'lng_status_k_8ce23779b4'
+msgstr '准备重试'
+
+msgid 'lng_status_k_8d07d4dc1c'
+msgstr '没有增益的咖啡'
+
+msgid 'lng_status_k_8d438fb61b'
+msgstr '按钮-同类型确认'
+
+msgid 'lng_status_k_8d6637ca93'
+msgstr '到达目标'
+
+msgid 'lng_status_k_8f9fe5624f'
+msgstr '按键可用-终结技'
+
+msgid 'lng_status_k_903b25f64e'
+msgstr '未知状态'
+
+msgid 'lng_status_k_91b6d1bfe6'
+msgstr '派遣'
+
+msgid 'lng_status_k_95445d4908'
+msgstr '国服-账号密码'
+
+msgid 'lng_status_k_959d467d01'
+msgstr '迷失之地-战斗失败'
+
+msgid 'lng_status_k_9790214422'
+msgstr '已进入目标副本'
+
+msgid 'lng_status_k_9849f33b79'
+msgstr '不占用上限的咖啡'
+
+msgid 'lng_status_k_98b18f0bc0'
+msgstr '跳过派遣'
+
+msgid 'lng_status_k_990f828e57'
+msgstr '无需选择预备编队'
+
+msgid 'lng_status_k_99dec2f80e'
+msgstr '派驻失败'
+
+msgid 'lng_status_k_9a1f688f57'
+msgstr '无委托'
+
+msgid 'lng_status_k_9a807ac9f2'
+msgstr '游戏路径不同'
+
+msgid 'lng_status_k_9bb994550c'
+msgstr '需选择预备编队'
+
+msgid 'lng_status_k_9bfe4c5ca1'
+msgstr '继续检查邦布'
+
+msgid 'lng_status_k_9c6fc6d8fc'
+msgstr '在空洞内'
+
+msgid 'lng_status_k_9cc84518c3'
+msgstr '已完成刷取业绩'
+
+msgid 'lng_status_k_9d419757b1'
+msgstr '不购买该类型邦布'
+
+msgid 'lng_status_k_a00bc49810'
+msgstr '识别正在交互'
+
+msgid 'lng_status_k_a18db2845f'
+msgstr '未识别到目标调查战略'
+
+msgid 'lng_status_k_a40d99f89f'
+msgstr '非战斗区域'
+
+msgid 'lng_status_k_a483462dfc'
+msgstr '等待经营画面'
+
+msgid 'lng_status_k_a50fb4ba5d'
+msgstr '坐标计算失败，重启当前路线'
+
+msgid 'lng_status_k_a67920479c'
+msgstr '接替小组成员'
+
+msgid 'lng_status_k_a6a6d348c8'
+msgstr '已完成所有副本选择'
+
+msgid 'lng_status_k_a6e0f387f4'
+msgstr '无需前往游历'
+
+msgid 'lng_status_k_a7489b6c01'
+msgstr 'B服-登录'
+
+msgid 'lng_status_k_a8d18d1d23'
+msgstr '蛇对蛇-点击空白处继续'
+
+msgid 'lng_status_k_a9656635a0'
+msgstr '挑战结果-完成'
+
+msgid 'lng_status_k_ab28533aa5'
+msgstr '未筛选'
+
+msgid 'lng_status_k_ae73c7d6fb'
+msgstr '未识别初始画面'
+
+msgid 'lng_status_k_b32213191c'
+msgstr '按钮-确认'
+
+msgid 'lng_status_k_b3a70578f0'
+msgstr '可收获'
+
+msgid 'lng_status_k_b4a3e3e2e0'
+msgstr '大世界'
+
+msgid 'lng_status_k_b5bddf6088'
+msgstr '没有加成'
+
+msgid 'lng_status_k_b66f11b868'
+msgstr '代理人方案培养'
+
+msgid 'lng_status_k_b683f1e5c8'
+msgstr '零号空洞-结算周期上限'
+
+msgid 'lng_status_k_b6a32ff54c'
+msgstr 'B服新-登录记录'
+
+msgid 'lng_status_k_b7ea7a6a81'
+msgstr '无需选择副本'
+
+msgid 'lng_status_k_b8104d7027'
+msgstr '对话框前往'
+
+msgid 'lng_status_k_b8269061b0'
+msgstr '战斗结果-倒带'
+
+msgid 'lng_status_k_ba44fe943b'
+msgstr '符合购买要求'
+
+msgid 'lng_status_k_bad8372016'
+msgstr '未发现地图'
+
+msgid 'lng_status_k_bb6a15cefc'
+msgstr '未找到追踪按钮'
+
+msgid 'lng_status_k_c0fe612984'
+msgstr '3D地图'
+
+msgid 'lng_status_k_c1ca0e3d29'
+msgstr '按键可用-连携技'
+
+msgid 'lng_status_k_c275d6d724'
+msgstr '未找到好物铺'
+
+msgid 'lng_status_k_c33cf806e3'
+msgstr '国服-账号密码-新'
+
+msgid 'lng_status_k_c479a8fc65'
+msgstr '按优先级选择藏品失败'
+
+msgid 'lng_status_k_c4aa96fd4c'
+msgstr '等待对话框'
+
+msgid 'lng_status_k_c684fb3070'
+msgstr '跳过缺失材料判断'
+
+msgid 'lng_status_k_c70316d813'
+msgstr '已确认兑换'
+
+msgid 'lng_status_k_c8458e2d28'
+msgstr '进入战斗'
+
+msgid 'lng_status_k_c878090b10'
+msgstr '开始托管'
+
+msgid 'lng_status_k_cb9718e12b'
+msgstr '派驻完成'
+
+msgid 'lng_status_k_d032924704'
+msgstr '标识-BOSS血条'
+
+msgid 'lng_status_k_d080146cfb'
+msgstr '不需要移动'
+
+msgid 'lng_status_k_d10bff45e6'
+msgstr '库存不足'
+
+msgid 'lng_status_k_d142962cd9'
+msgstr '邦布电量不足'
+
+msgid 'lng_status_k_d233bbff58'
+msgstr '材料已处理过'
+
+msgid 'lng_status_k_d3125eee3a'
+msgstr '未发现可提交委托'
+
+msgid 'lng_status_k_d3482dd866'
+msgstr '正在营业'
+
+msgid 'lng_status_k_d591fd46a3'
+msgstr '二级标题-鸣徽交易'
+
+msgid 'lng_status_k_d5dc341adc'
+msgstr '未识别有效按钮'
+
+msgid 'lng_status_k_d77d2990f3'
+msgstr '刮刮卡'
+
+msgid 'lng_status_k_d7830eb429'
+msgstr '处于交互中'
+
+msgid 'lng_status_k_d7bef11f39'
+msgstr '完成指定次数'
+
+msgid 'lng_status_k_d8073bf072'
+msgstr '确认后继续检查邦布'
+
+msgid 'lng_status_k_d9e9d5b13a'
+msgstr '找不到 前往'
+
+msgid 'lng_status_k_dba4d45a63'
+msgstr '无任务追踪'
+
+msgid 'lng_status_k_dbb5ed0fc3'
+msgstr '深度追猎'
+
+msgid 'lng_status_k_dd1591e63d'
+msgstr '游历小队'
+
+msgid 'lng_status_k_de8b7b2250'
+msgstr '零号空洞-入口'
+
+msgid 'lng_status_k_df4a4c58c2'
+msgstr '继续抽奖'
+
+msgid 'lng_status_k_dfe14b4244'
+msgstr '点击邦布能源插件失败'
+
+msgid 'lng_status_k_e037fc4028'
+msgstr '未找到聘用按钮'
+
+msgid 'lng_status_k_e12240e3f7'
+msgstr '需要移动'
+
+msgid 'lng_status_k_e31f5cce91'
+msgstr '选择成功'
+
+msgid 'lng_status_k_e35a27c08c'
+msgstr '找不到 代理人方案培养'
+
+msgid 'lng_status_k_e62a7245d6'
+msgstr '有坐标但卡住，重启当前路线'
+
+msgid 'lng_status_k_e67bc21c62'
+msgstr '脱离卡死'
+
+msgid 'lng_status_k_e6a6e1635c'
+msgstr '遭遇战斗'
+
+msgid 'lng_status_k_e7278dd5db'
+msgstr '游戏数据已更新'
+
+msgid 'lng_status_k_e8f6ecfcb4'
+msgstr '未识别可购买藏品'
+
+msgid 'lng_status_k_ea4a363d8f'
+msgstr '未开启'
+
+msgid 'lng_status_k_ea565571e6'
+msgstr '特训目标已达成'
+
+msgid 'lng_status_k_eaaec21a66'
+msgstr '不在随便观'
+
+msgid 'lng_status_k_eaf302160d'
+msgstr '跳过收获'
+
+msgid 'lng_status_k_ec0f964d79'
+msgstr '点击跳过'
+
+msgid 'lng_status_k_ec1dd95d99'
+msgstr '对话框确认'
+
+msgid 'lng_status_k_ecb09ea021'
+msgstr '返回重试'
+
+msgid 'lng_status_k_edf44aca23'
+msgstr '继续-确认'
+
+msgid 'lng_status_k_ee0cbf81c7'
+msgstr '材料充足'
+
+msgid 'lng_status_k_ee41363ff0'
+msgstr '提前收获'
+
+msgid 'lng_status_k_ef7c18ce86'
+msgstr '可前往快捷手册'
+
+msgid 'lng_status_k_f013ea9dcb'
+msgstr '加载中'
+
+msgid 'lng_status_k_f27ca23837'
+msgstr '已喝过'
+
+msgid 'lng_status_k_f2fd35488e'
+msgstr '已派驻'
+
+msgid 'lng_status_k_f323e72f34'
+msgstr '刷新邦布完成'
+
+msgid 'lng_status_k_f3534a47b2'
+msgstr '二级标题-鸣徽催化'
+
+msgid 'lng_status_k_f3596d97e5'
+msgstr '国际服-密码输入区域'
+
+msgid 'lng_status_k_f75f47ef35'
+msgstr '无法从好物铺返回'
+
+msgid 'lng_status_k_f78b71d648'
+msgstr '传送到录像店'
+
+msgid 'lng_status_k_f81607bc2d'
+msgstr '平均角度差过小，检测结果不可靠'
+
+msgid 'lng_status_k_f8c999fa21'
+msgstr '尝试恢复电量'
+
+msgid 'lng_status_k_f93013a368'
+msgstr '识别需移动交互'
+
+msgid 'lng_status_k_f99aae7fcc'
+msgstr '没有合适邦布'
+
+msgid 'lng_status_k_f9a365f9ad'
+msgstr '自定义模板'
+
+msgid 'lng_status_k_fad49f7c54'
+msgstr '未提供打开游戏方式'
+
+msgid 'lng_status_k_fadcd89767'
+msgstr '推荐上架'
+
+msgid 'lng_status_k_fce8a33b99'
+msgstr '迷失之地-大世界'
+
+msgid 'lng_status_k_fe0cc2a89a'
+msgstr '全部结束'
+
+msgid 'lng_status_k_fe1f394c35'
+msgstr '手柄灵敏度检测需先完成鼠标灵敏度检测 (turn_dx)'
+
+msgid 'lng_status_k_fe3223ef84'
+msgstr '加载指令失败'
+
+msgid 'lng_status_k_fe72da43e8'
+msgstr '未识别到小地图'
+
+msgid 'lng_status_k_fec2698e69'
+msgstr '点击预备编队失败'
+
+msgid 'lng_ui_account'
+msgstr '账号'
+
+msgid 'lng_ui_account_list'
+msgstr '账户列表'
+
+msgid 'lng_ui_activate'
+msgstr '启用'
+
+msgid 'lng_ui_add_new'
+msgstr '新增'
+
+msgid 'lng_ui_advanced_parameters'
+msgstr '高级参数'
+
+msgid 'lng_ui_all_discarded'
+msgstr '全部已弃置'
+
+msgid 'lng_ui_amount_outside_energy_plan'
+msgstr '体力计划外的数量'
+
+msgid 'lng_ui_api_version'
+msgstr '调用版本'
+
+msgid 'lng_ui_appearance'
+msgstr '外观'
+
+msgid 'lng_ui_auto_battle'
+msgstr '自动战斗'
+
+msgid 'lng_ui_automatically_copy_screenshot_to_clipboard_when_'
+msgstr '按下截图按键时，自动将截图复制到剪贴板'
+
+msgid 'lng_ui_basic'
+msgstr '基础'
+
+msgid 'lng_ui_borderless_window'
+msgstr '无边框窗口'
+
+msgid 'lng_ui_cancel'
+msgstr '取消'
+
+msgid 'lng_ui_chain_attack_cancel'
+msgstr '连携技-取消'
+
+msgid 'lng_ui_chain_attack_left'
+msgstr '连携技-左'
+
+msgid 'lng_ui_chain_attack_right'
+msgstr '连携技-右'
+
+msgid 'lng_ui_challenge_after_drinking'
+msgstr '喝后挑战'
+
+msgid 'lng_ui_challenge_config'
+msgstr '挑战配置'
+
+msgid 'lng_ui_challenge_dungeon'
+msgstr '挑战副本'
+
+msgid 'lng_ui_checking'
+msgstr '检查中'
+
+msgid 'lng_ui_checking_status'
+msgstr '状态检查中...'
+
+msgid 'lng_ui_code_not_synced'
+msgstr '未同步代码'
+
+msgid 'lng_ui_code_repository'
+msgstr '代码仓库'
+
+msgid 'lng_ui_code_synced'
+msgstr '已同步代码'
+
+msgid 'lng_ui_coffee_plan'
+msgstr '咖啡计划'
+
+msgid 'lng_ui_coffee_selection'
+msgstr '咖啡选择'
+
+msgid 'lng_ui_command_configuration'
+msgstr '指令配置'
+
+msgid 'lng_ui_configuration_name'
+msgstr '配置名称'
+
+msgid 'lng_ui_configuration_source'
+msgstr '配置源'
+
+msgid 'lng_ui_confirm_configuration'
+msgstr '确认配置'
+
+msgid 'lng_ui_copy_screenshot_to_clipboard'
+msgstr '复制截图到剪贴板'
+
+msgid 'lng_ui_critical_node_reset_run_records'
+msgstr '剧变节点 重置运行记录'
+
+msgid 'lng_ui_current'
+msgstr '当前'
+
+msgid 'lng_ui_current_account_settings'
+msgstr '当前账户设置'
+
+msgid 'lng_ui_current_branch'
+msgstr '当前分支'
+
+msgid 'lng_ui_custom_homepage_background'
+msgstr '自定义主页背景'
+
+msgid 'lng_ui_custom_notification_title'
+msgstr '自定义通知标题'
+
+msgid 'lng_ui_daily_entry_count'
+msgstr '每天进入次数'
+
+msgid 'lng_ui_dashboard'
+msgstr '仪表盘'
+
+msgid 'lng_ui_debug'
+msgstr '调试'
+
+msgid 'lng_ui_debug_mode'
+msgstr '调试模式'
+
+msgid 'lng_ui_delete'
+msgstr '删除'
+
+msgid 'lng_ui_dodge'
+msgstr '闪避'
+
+msgid 'lng_ui_download_failed'
+msgstr '下载失败'
+
+msgid 'lng_ui_download_instructions'
+msgstr '下载说明'
+
+msgid 'lng_ui_download_link_cannot_be_constructed_battle_id_is'
+msgstr '下载链接无法构建，战斗 ID 为 None'
+
+msgid 'lng_ui_downloaded'
+msgstr '已下载'
+
+msgid 'lng_ui_downloading'
+msgstr '下载中'
+
+msgid 'lng_ui_dynamic_background'
+msgstr '动态背景'
+
+msgid 'lng_ui_email_service_selection'
+msgstr '邮箱服务选择'
+
+msgid 'lng_ui_enterprise_wechat_proxy_address'
+msgstr '企业微信代理地址'
+
+msgid 'lng_ui_environment_download_source'
+msgstr '环境下载源'
+
+msgid 'lng_ui_error'
+msgstr '错误'
+
+msgid 'lng_ui_error_occurred_during_download'
+msgstr '下载过程中出错'
+
+msgid 'lng_ui_file_has_been_downloaded_and_saved_to'
+msgstr '文件已下载并保存到'
+
+msgid 'lng_ui_flash_recognition'
+msgstr '闪光识别'
+
+msgid 'lng_ui_friend_token_or_user_id'
+msgstr '好友令牌或用户ID'
+
+msgid 'lng_ui_fullscreen'
+msgstr '全屏'
+
+msgid 'lng_ui_game_basic'
+msgstr '游戏基础'
+
+msgid 'lng_ui_game_path'
+msgstr '游戏路径'
+
+msgid 'lng_ui_game_screenshot'
+msgstr '游戏截图'
+
+msgid 'lng_ui_game_server'
+msgstr '游戏区服'
+
+msgid 'lng_ui_game_settings'
+msgstr '游戏设置'
+
+msgid 'lng_ui_gamepad_keys'
+msgstr '手柄按键'
+
+msgid 'lng_ui_git_related'
+msgstr 'Git相关'
+
+msgid 'lng_ui_hollow_grid_recognition'
+msgstr '空洞格子识别'
+
+msgid 'lng_ui_if_download_fails_try_changing_network_proxy_in_'
+msgstr '下载失败时 请尝试到「脚本环境」更改网络代理'
+
+msgid 'lng_ui_include_image_in_notification'
+msgstr '通知中附带图片'
+
+msgid 'lng_ui_input_method'
+msgstr '输入方式'
+
+msgid 'lng_ui_installation_guide'
+msgstr '安装指南'
+
+msgid 'lng_ui_k_001200a983'
+msgstr '选择主页显示的背景'
+
+msgid 'lng_ui_k_008477f7f0'
+msgstr '港澳台服'
+
+msgid 'lng_ui_k_0113e03513'
+msgstr '按下后，保存 持续时间(秒) 内的截图，用于捕捉漏判'
+
+msgid 'lng_ui_k_01971608e5'
+msgstr '添加整个区域'
+
+msgid 'lng_ui_k_020005e248'
+msgstr '推送地址或 Key'
+
+msgid 'lng_ui_k_021173adb6'
+msgstr '已经安装了 UV'
+
+msgid 'lng_ui_k_023b51b5a7'
+msgstr '源码 · 反馈 · Star⭐'
+
+msgid 'lng_ui_k_0287a01467'
+msgstr '亚服'
+
+msgid 'lng_ui_k_028f36435a'
+msgstr '正在清理旧文件'
+
+msgid 'lng_ui_k_02ed03d509'
+msgstr '选择已有'
+
+msgid 'lng_ui_k_03816381ec'
+msgstr '切换视图'
+
+msgid 'lng_ui_k_0410cb0057'
+msgstr '检查中...'
+
+msgid 'lng_ui_k_04a0913e60'
+msgstr '一键安装'
+
+msgid 'lng_ui_k_04a80fcb04'
+msgstr '解压失败'
+
+msgid 'lng_ui_k_04d3e8abbd'
+msgstr '邮件服务器'
+
+msgid 'lng_ui_k_0565aa248f'
+msgstr '用户动作'
+
+msgid 'lng_ui_k_0579e0d315'
+msgstr '路线脱困失败，重试后再次卡住时的处理方式'
+
+msgid 'lng_ui_k_05853d9ceb'
+msgstr '缩放'
+
+msgid 'lng_ui_k_05f2eddea5'
+msgstr '日志过期秒数'
+
+msgid 'lng_ui_k_0618aa8525'
+msgstr '查看指南'
+
+msgid 'lng_ui_k_061b40d699'
+msgstr '剪贴板'
+
+msgid 'lng_ui_k_062db28d8e'
+msgstr '面板编辑模式'
+
+msgid 'lng_ui_k_0642b7b090'
+msgstr '已重置'
+
+msgid 'lng_ui_k_06daf1ca5b'
+msgstr '预备编队识别'
+
+msgid 'lng_ui_k_070f313f5c'
+msgstr '每周第1次 优先选择包含当期UP的编队'
+
+msgid 'lng_ui_k_073e5d8107'
+msgstr '小地图'
+
+msgid 'lng_ui_k_07448c8cd7'
+msgstr '已完成刷取周期奖励 如错误可重置'
+
+msgid 'lng_ui_k_079e1f3123'
+msgstr '个人代理地址'
+
+msgid 'lng_ui_k_07cbb27827'
+msgstr '左摇杆-按下'
+
+msgid 'lng_ui_k_085fe41cc1'
+msgstr '第三个'
+
+msgid 'lng_ui_k_095e938e2a'
+msgstr '停止'
+
+msgid 'lng_ui_k_09805a85f1'
+msgstr '迷失之地'
+
+msgid 'lng_ui_k_09c1c2f3ab'
+msgstr '调整大地图的，只有第一次需要'
+
+msgid 'lng_ui_k_09d285948c'
+msgstr '等级Lv.30'
+
+msgid 'lng_ui_k_0a5f226e0e'
+msgstr '测试完成'
+
+msgid 'lng_ui_k_0a846f5305'
+msgstr '正在检查代码更新...'
+
+msgid 'lng_ui_k_0ae830fcef'
+msgstr '目标名称'
+
+msgid 'lng_ui_k_0b49520022'
+msgstr '第一个'
+
+msgid 'lng_ui_k_0b9ecd534c'
+msgstr '闪避助手'
+
+msgid 'lng_ui_k_0bc9dbd1c6'
+msgstr '设置颜色过滤的上限值 (R,G,B 或 H,S,V)'
+
+msgid 'lng_ui_k_0c3f383215'
+msgstr '正在检查版本...'
+
+msgid 'lng_ui_k_0cc9fb9151'
+msgstr '核对当前仓库'
+
+msgid 'lng_ui_k_0d6703d9c1'
+msgstr '创建虚拟环境失败'
+
+msgid 'lng_ui_k_0d70cfe998'
+msgstr '找不到'
+
+msgid 'lng_ui_k_0da7725706'
+msgstr '使用 SSL'
+
+msgid 'lng_ui_k_0dde457804'
+msgstr '面板字体大小'
+
+msgid 'lng_ui_k_0e51af8800'
+msgstr '挑战配置-迷'
+
+msgid 'lng_ui_k_0e82895b9f'
+msgstr 'Python相关'
+
+msgid 'lng_ui_k_0ec9eaf9c3'
+msgstr '更多'
+
+msgid 'lng_ui_k_0f7e989140'
+msgstr '检测到已存在的环境压缩包，正在解压...'
+
+msgid 'lng_ui_k_0fbba52e4c'
+msgstr '发送结果回调地址'
+
+msgid 'lng_ui_k_0fc32f1cda'
+msgstr '输入状态关键词过滤...'
+
+msgid 'lng_ui_k_1050991fef'
+msgstr '数据错误'
+
+msgid 'lng_ui_k_10648ec668'
+msgstr '选择最优'
+
+msgid 'lng_ui_k_10d23d1f68'
+msgstr '状态值'
+
+msgid 'lng_ui_k_113dc1a25e'
+msgstr '自动战斗开关'
+
+msgid 'lng_ui_k_116b2ec968'
+msgstr '静默失败'
+
+msgid 'lng_ui_k_118bb95c00'
+msgstr '刷新3次(200硬币)'
+
+msgid 'lng_ui_k_1197ca61eb'
+msgstr '战斗-道中危机'
+
+msgid 'lng_ui_k_11b269ee98'
+msgstr '闪避方式'
+
+msgid 'lng_ui_k_125d9c2fc8'
+msgstr '第一个BUFF'
+
+msgid 'lng_ui_k_127a84e4d1'
+msgstr '在线配置'
+
+msgid 'lng_ui_k_129e85bc47'
+msgstr '截图间隔(秒)'
+
+msgid 'lng_ui_k_14469fdecb'
+msgstr '视觉层 Y 缩放'
+
+msgid 'lng_ui_k_1452ff77d0'
+msgstr '一条龙中不运行'
+
+msgid 'lng_ui_k_1456f585f7'
+msgstr '无法计算朝向时截图'
+
+msgid 'lng_ui_k_14faa47bd1'
+msgstr '请先选择一个流水线'
+
+msgid 'lng_ui_k_1527bc689d'
+msgstr '国服'
+
+msgid 'lng_ui_k_156a0de022'
+msgstr '解压成功'
+
+msgid 'lng_ui_k_1580a77649'
+msgstr '饮茶仙-委托刷新'
+
+msgid 'lng_ui_k_15873765c3'
+msgstr '安装 Python 失败 请尝试到「设置」更改 Python 下载源'
+
+msgid 'lng_ui_k_158744a80f'
+msgstr '运行环境'
+
+msgid 'lng_ui_k_1603b069c2'
+msgstr '周一'
+
+msgid 'lng_ui_k_1625939b7a'
+msgstr '生成 cURL 命令'
+
+msgid 'lng_ui_k_162bddbaf2'
+msgstr '体力计划说明'
+
+msgid 'lng_ui_k_1648a14e65'
+msgstr '游戏截图失败'
+
+msgid 'lng_ui_k_165fee17e9'
+msgstr '等级Lv.65'
+
+msgid 'lng_ui_k_16b8f9e40f'
+msgstr '不懂代码请开启，会将脚本更新到最新并将你的改动覆盖，不会使你的配置失效'
+
+msgid 'lng_ui_k_16da16d3bf'
+msgstr '色彩通道'
+
+msgid 'lng_ui_k_170a741a79'
+msgstr '仍然继续'
+
+msgid 'lng_ui_k_170fc8e27c'
+msgstr '周四'
+
+msgid 'lng_ui_k_176e15d2fc'
+msgstr '安装完成！'
+
+msgid 'lng_ui_k_17b2f68591'
+msgstr '推送图标'
+
+msgid 'lng_ui_k_17bd5731ed'
+msgstr '代码源'
+
+msgid 'lng_ui_k_185cf70649'
+msgstr '稳定版'
+
+msgid 'lng_ui_k_186ef58900'
+msgstr '请输入 JSON 格式的请求体'
+
+msgid 'lng_ui_k_18c63459a2'
+msgstr '默认'
+
+msgid 'lng_ui_k_196a92942f'
+msgstr 'Python 安装失败'
+
+msgid 'lng_ui_k_19fcb9eb25'
+msgstr '时间'
+
+msgid 'lng_ui_k_1a6aa24e76'
+msgstr '执行'
+
+msgid 'lng_ui_k_1ae7100e5e'
+msgstr '自动刷新购买S级别邦布。随便观25级后可用。'
+
+msgid 'lng_ui_k_1bd4664ec0'
+msgstr '偶遇事件'
+
+msgid 'lng_ui_k_1bec0c7b30'
+msgstr '一步可达时前往'
+
+msgid 'lng_ui_k_1c467b1a33'
+msgstr '选项优先级'
+
+msgid 'lng_ui_k_1d4ea00630'
+msgstr '停止运行'
+
+msgid 'lng_ui_k_1e831f14e7'
+msgstr '运行设置'
+
+msgid 'lng_ui_k_1ee1990ad1'
+msgstr '正在安装...'
+
+msgid 'lng_ui_k_1ee2a1be76'
+msgstr '点击大地图可更新坐标'
+
+msgid 'lng_ui_k_1f64fc6b93'
+msgstr '战斗配置'
+
+msgid 'lng_ui_k_1fcbb1d60c'
+msgstr '3张卡片'
+
+msgid 'lng_ui_k_2004cd69f1'
+msgstr '最后一个'
+
+msgid 'lng_ui_k_200793f9fe'
+msgstr '游戏内配队'
+
+msgid 'lng_ui_k_2052b6b1be'
+msgstr '好物铺购买'
+
+msgid 'lng_ui_k_2096aa233d'
+msgstr '欧服'
+
+msgid 'lng_ui_k_20ae1c61f4'
+msgstr '自动生成掩码'
+
+msgid 'lng_ui_k_20c9ab3c3e'
+msgstr '图片拼接'
+
+msgid 'lng_ui_k_20e5d84518'
+msgstr '保存掩码'
+
+msgid 'lng_ui_k_21017cba9e'
+msgstr '访问令牌'
+
+msgid 'lng_ui_k_21831168ba'
+msgstr '优先途经点'
+
+msgid 'lng_ui_k_21be079e04'
+msgstr '保存 patched 合成图'
+
+msgid 'lng_ui_k_21c89d70ee'
+msgstr '获取远程代码成功'
+
+msgid 'lng_ui_k_21ebf167e8'
+msgstr '在 config/auto_battle_operation 文件夹'
+
+msgid 'lng_ui_k_220469f7f3'
+msgstr '全部模板已生成'
+
+msgid 'lng_ui_k_221968cbb6'
+msgstr '当画面检测不到任何内容时, 开启下一轮检测的等待时间'
+
+msgid 'lng_ui_k_22ce05b0af'
+msgstr '代码已更新，重启以应用更改'
+
+msgid 'lng_ui_k_22d7b7389c'
+msgstr '回滚失败'
+
+msgid 'lng_ui_k_2305051ed0'
+msgstr '撤回'
+
+msgid 'lng_ui_k_231fd676ea'
+msgstr '安装中'
+
+msgid 'lng_ui_k_235a168365'
+msgstr '显示决策链路面板'
+
+msgid 'lng_ui_k_239e76f147'
+msgstr '画面'
+
+msgid 'lng_ui_k_242b29179d'
+msgstr '主页背景类型'
+
+msgid 'lng_ui_k_2457513054'
+msgstr '周六'
+
+msgid 'lng_ui_k_2477695ea0'
+msgstr '微调第二张图的位置（累积偏移）'
+
+msgid 'lng_ui_k_251b56d4df'
+msgstr '请求地址'
+
+msgid 'lng_ui_k_251d95059c'
+msgstr '开始、暂停、恢复某个应用'
+
+msgid 'lng_ui_k_2539f710bf'
+msgstr '最高优先级 但不保证识别正确'
+
+msgid 'lng_ui_k_259d9b4e01'
+msgstr '列表已重置'
+
+msgid 'lng_ui_k_25dd8a1e65'
+msgstr '不挑战'
+
+msgid 'lng_ui_k_260814d669'
+msgstr '画面管理'
+
+msgid 'lng_ui_k_260be23099'
+msgstr '收发件邮箱'
+
+msgid 'lng_ui_k_263ed11d89'
+msgstr '选择角色、鸣徽和事件'
+
+msgid 'lng_ui_k_2646b813e8'
+msgstr '登录密码'
+
+msgid 'lng_ui_k_266fdcc721'
+msgstr '测试推送通知'
+
+msgid 'lng_ui_k_26bb841878'
+msgstr '新建'
+
+msgid 'lng_ui_k_26f59ffeb4'
+msgstr '启用双倍活动'
+
+msgid 'lng_ui_k_2719690008'
+msgstr '跳过剧情'
+
+msgid 'lng_ui_k_27a04a1aaa'
+msgstr '全配队通用会自动为您的队伍匹配专属配队，遇到问题请反馈。'
+
+msgid 'lng_ui_k_27ca568be2'
+msgstr '继续'
+
+msgid 'lng_ui_k_27f9298782'
+msgstr '测速结果'
+
+msgid 'lng_ui_k_27ffcb357e'
+msgstr '流水线'
+
+msgid 'lng_ui_k_29085983c3'
+msgstr '键盘输入'
+
+msgid 'lng_ui_k_29dd94ed3e'
+msgstr '纵移'
+
+msgid 'lng_ui_k_29f279588c'
+msgstr '本地代码有修改且无法快进更新，请手动处理后再更新'
+
+msgid 'lng_ui_k_2a525cf066'
+msgstr '第二个BUFF'
+
+msgid 'lng_ui_k_2a8abdb950'
+msgstr '无法获取 UV 版本'
+
+msgid 'lng_ui_k_2ab15a00fe'
+msgstr '禁用 HDR'
+
+msgid 'lng_ui_k_2adc6ca451'
+msgstr '系统版本低于 Windows 10 2004，Overlay 已禁用'
+
+msgid 'lng_ui_k_2b3abf4408'
+msgstr '若再次卡住仍尝试脱困'
+
+msgid 'lng_ui_k_2b6bc0f293'
+msgstr '操作'
+
+msgid 'lng_ui_k_2ba0a3956c'
+msgstr '运行依赖安装成功'
+
+msgid 'lng_ui_k_2bad16643d'
+msgstr '截图助手'
+
+msgid 'lng_ui_k_2c509530bf'
+msgstr '开发工具'
+
+msgid 'lng_ui_k_2c708b7047'
+msgstr '网络代理设置'
+
+msgid 'lng_ui_k_2c9c0d1726'
+msgstr '应用 Secret'
+
+msgid 'lng_ui_k_2d672ba3a7'
+msgstr '自建应用 Secret'
+
+msgid 'lng_ui_k_2d6d095fb6'
+msgstr '手动更改yml文件后 需要触发更新生效'
+
+msgid 'lng_ui_k_2d711b09bd'
+msgstr '内容'
+
+msgid 'lng_ui_k_2dc10981cd'
+msgstr '按优先级将剩余小队派遣'
+
+msgid 'lng_ui_k_2dd255cc58'
+msgstr '完整模板'
+
+msgid 'lng_ui_k_2ebe2b9448'
+msgstr '顺序已更新'
+
+msgid 'lng_ui_k_2eeeb3035c'
+msgstr '企业 ID'
+
+msgid 'lng_ui_k_2f2814df6f'
+msgstr '优先选择NEW!藏品'
+
+msgid 'lng_ui_k_2fd99be22c'
+msgstr '自定义设置'
+
+msgid 'lng_ui_k_2fdab75790'
+msgstr '闪避检测'
+
+msgid 'lng_ui_k_2fdfa8368d'
+msgstr '点击模式'
+
+msgid 'lng_ui_k_305040d59b'
+msgstr '后台模式不可用'
+
+msgid 'lng_ui_k_3054e95c50'
+msgstr '战斗-硬币'
+
+msgid 'lng_ui_k_3198a367cf'
+msgstr '代价之间'
+
+msgid 'lng_ui_k_31d1c5653f'
+msgstr '流水线已重命名为'
+
+msgid 'lng_ui_k_31f33b7f81'
+msgstr '寻路方式'
+
+msgid 'lng_ui_k_320bfdb875'
+msgstr '未配置 UV'
+
+msgid 'lng_ui_k_327ce24e63'
+msgstr '流水线已另存为'
+
+msgid 'lng_ui_k_339b94e66f'
+msgstr '测试通知方式'
+
+msgid 'lng_ui_k_33da57577b'
+msgstr '手动调整'
+
+msgid 'lng_ui_k_341a60eae8'
+msgstr '派遣-时长'
+
+msgid 'lng_ui_k_348abda7dd'
+msgstr '应用 AgentId'
+
+msgid 'lng_ui_k_349e43521f'
+msgstr '路线名单'
+
+msgid 'lng_ui_k_34a686f996'
+msgstr '开启后，全部计划均达到计划次数后，已运行次数会清零并开始下一轮'
+
+msgid 'lng_ui_k_3534ee72e2'
+msgstr '接收者 ID'
+
+msgid 'lng_ui_k_3556718ebe'
+msgstr '初始化本地 Git 仓库'
+
+msgid 'lng_ui_k_35796746aa'
+msgstr '请求体 (Payload)'
+
+msgid 'lng_ui_k_35b2f5a67c'
+msgstr '启用 HDR'
+
+msgid 'lng_ui_k_35cde1e5d4'
+msgstr '启动后 Overlay 是否默认可见'
+
+msgid 'lng_ui_k_35d74d8a67'
+msgstr '显隐热键主键'
+
+msgid 'lng_ui_k_35d82a3965'
+msgstr '纵'
+
+msgid 'lng_ui_k_36607bf313'
+msgstr '执行颜色过滤'
+
+msgid 'lng_ui_k_369abff3bc'
+msgstr '截图'
+
+msgid 'lng_ui_k_36e2817c1a'
+msgstr 'S及以下'
+
+msgid 'lng_ui_k_36f8d5215a'
+msgstr '推送跳转URL'
+
+msgid 'lng_ui_k_37fc3b4f8e'
+msgstr '远程分支不存在'
+
+msgid 'lng_ui_k_3837abe638'
+msgstr '后台手柄类型'
+
+msgid 'lng_ui_k_38b18e1674'
+msgstr '选择截图'
+
+msgid 'lng_ui_k_38c5e8d01c'
+msgstr '发送渠道'
+
+msgid 'lng_ui_k_38ce27d846'
+msgstr '下一步'
+
+msgid 'lng_ui_k_38ec61c725'
+msgstr '对话选项优先级'
+
+msgid 'lng_ui_k_391d6ea1e7'
+msgstr '体力计划'
+
+msgid 'lng_ui_k_3931d2c647'
+msgstr '✓ 安装完成'
+
+msgid 'lng_ui_k_394e264409'
+msgstr '已复制版本号'
+
+msgid 'lng_ui_k_395c1ca17f'
+msgstr '已将方法代码复制到剪贴板'
+
+msgid 'lng_ui_k_3996ab72e3'
+msgstr '若再次卡住则跳过脱困'
+
+msgid 'lng_ui_k_39e2224036'
+msgstr '迷失之地配置'
+
+msgid 'lng_ui_k_3aed2c11e9'
+msgstr '自动'
+
+msgid 'lng_ui_k_3b962ceb2f'
+msgstr '优先体力计划'
+
+msgid 'lng_ui_k_3c85270b9e'
+msgstr 'Overlay 基础'
+
+msgid 'lng_ui_k_3dfb81776d'
+msgstr '仅运行当前'
+
+msgid 'lng_ui_k_3eba744730'
+msgstr '前往社区'
+
+msgid 'lng_ui_k_3ef6b08f81'
+msgstr '第二张图相对于底图的位置'
+
+msgid 'lng_ui_k_3ef92382b2'
+msgstr '获取commit'
+
+msgid 'lng_ui_k_3fc1315b4d'
+msgstr '定位(2)'
+
+msgid 'lng_ui_k_4006f45222'
+msgstr '应用设置'
+
+msgid 'lng_ui_k_40106d554a'
+msgstr '重置 Overlay 面板到默认位置与尺寸'
+
+msgid 'lng_ui_k_4049b8d8f1'
+msgstr '默认 _patched'
+
+msgid 'lng_ui_k_406c6c02a0'
+msgstr '刷新多少次数内 只购买第一优先级内的藏品'
+
+msgid 'lng_ui_k_407fd4f2fb'
+msgstr '删除步骤'
+
+msgid 'lng_ui_k_408a7abb86'
+msgstr '结束后'
+
+msgid 'lng_ui_k_40af36cdce'
+msgstr '推送分组'
+
+msgid 'lng_ui_k_4149c0a277'
+msgstr '创建环境失败'
+
+msgid 'lng_ui_k_4194133ba2'
+msgstr '2张卡片'
+
+msgid 'lng_ui_k_41c3d72b39'
+msgstr '预备编队使用游戏内配队时生效'
+
+msgid 'lng_ui_k_41e8e8b993'
+msgstr '深色'
+
+msgid 'lng_ui_k_424d74f919'
+msgstr '群组编码'
+
+msgid 'lng_ui_k_42861ce8c8'
+msgstr '设备码'
+
+msgid 'lng_ui_k_43bfe41699'
+msgstr '真·拿命验收'
+
+msgid 'lng_ui_k_43f149177a'
+msgstr '默认等级'
+
+msgid 'lng_ui_k_44870e6f12'
+msgstr '游戏画面掉帧的话 可以不启用'
+
+msgid 'lng_ui_k_449677aada'
+msgstr '默认显示'
+
+msgid 'lng_ui_k_44c24f4b4e'
+msgstr '节点通知为全部合并时，失败节点会额外立即推送'
+
+msgid 'lng_ui_k_4654665534'
+msgstr '使用说明 · 功能介绍'
+
+msgid 'lng_ui_k_465d205de8'
+msgstr '刷新4次(300硬币)'
+
+msgid 'lng_ui_k_470bcd19c6'
+msgstr '2层业绩后退出'
+
+msgid 'lng_ui_k_4793ea4315'
+msgstr '加载'
+
+msgid 'lng_ui_k_48d0a09bdd'
+msgstr '浅色'
+
+msgid 'lng_ui_k_48f2a7018a'
+msgstr '刷取目标'
+
+msgid 'lng_ui_k_496f897822'
+msgstr '丽都城募'
+
+msgid 'lng_ui_k_49b37c08fe'
+msgstr '只挑战体力计划'
+
+msgid 'lng_ui_k_49dd7eb887'
+msgstr '小地图朝向检测'
+
+msgid 'lng_ui_k_4a035dce9e'
+msgstr '正在使用 UV 安装依赖...'
+
+msgid 'lng_ui_k_4a46129391'
+msgstr '文件已成功删除'
+
+msgid 'lng_ui_k_4aa9d3c424'
+msgstr '枯萎之都'
+
+msgid 'lng_ui_k_4ab4fb95fb'
+msgstr '截图方法'
+
+msgid 'lng_ui_k_4b1758870a'
+msgstr '没法访问GitHub可以查看帮助文档'
+
+msgid 'lng_ui_k_4b5175782e'
+msgstr '一条龙中运行'
+
+msgid 'lng_ui_k_4bce926d0f'
+msgstr '跳过底部的低级商品'
+
+msgid 'lng_ui_k_4bdc2b6445'
+msgstr '十字键-左'
+
+msgid 'lng_ui_k_4c1e2fd306'
+msgstr '闪避截图'
+
+msgid 'lng_ui_k_4c3f9194d5'
+msgstr '目标配队'
+
+msgid 'lng_ui_k_4cad5aa7d2'
+msgstr '脚本环境'
+
+msgid 'lng_ui_k_4ccbdc5301'
+msgstr '菜单'
+
+msgid 'lng_ui_k_4cebc856a0'
+msgstr '解析提交ID失败'
+
+msgid 'lng_ui_k_4cf1864cfb'
+msgstr '获取失败时 可前往 https://ghproxy.link/ 查看自行更新'
+
+msgid 'lng_ui_k_4d2b1f6774'
+msgstr '代理设置'
+
+msgid 'lng_ui_k_4d554a901c'
+msgstr '另存为'
+
+msgid 'lng_ui_k_4d634eb6f5'
+msgstr '颜色空间'
+
+msgid 'lng_ui_k_4db7edc05f'
+msgstr '适应窗口'
+
+msgid 'lng_ui_k_4e01dfd412'
+msgstr '刷新1次(50硬币)'
+
+msgid 'lng_ui_k_4e291e8326'
+msgstr 'Gotify 地址'
+
+msgid 'lng_ui_k_4ede095c67'
+msgstr '挚交会谈'
+
+msgid 'lng_ui_k_4f1bd76ecf'
+msgstr '已完成刷取业绩 如错误可重置'
+
+msgid 'lng_ui_k_4f1e569317'
+msgstr '只购买第二优先级'
+
+msgid 'lng_ui_k_4f956dd889'
+msgstr '环境已同步'
+
+msgid 'lng_ui_k_4f9c16b32d'
+msgstr '下载已取消'
+
+msgid 'lng_ui_k_4fcf9f2216'
+msgstr '重置进度'
+
+msgid 'lng_ui_k_5001f374f3'
+msgstr '5张卡片'
+
+msgid 'lng_ui_k_509381bfd4'
+msgstr '合并模式失败节点立即通知'
+
+msgid 'lng_ui_k_50c7f861e6'
+msgstr '咖啡店'
+
+msgid 'lng_ui_k_5172b3459e'
+msgstr '丽都周纪 (领奖励)'
+
+msgid 'lng_ui_k_51e9501d7a'
+msgstr '官方社区'
+
+msgid 'lng_ui_k_5253b3734f'
+msgstr '检查工作区状态'
+
+msgid 'lng_ui_k_52c571ca3c'
+msgstr '开启时截图按键之前的画面，关闭时截图按键之后的画面'
+
+msgid 'lng_ui_k_52d2671d5e'
+msgstr '推送中断级别'
+
+msgid 'lng_ui_k_52f5e9771e'
+msgstr '完成悬赏委托'
+
+msgid 'lng_ui_k_54343d5da0'
+msgstr '代码已是最新'
+
+msgid 'lng_ui_k_54e63a4221'
+msgstr '浓缩咖啡'
+
+msgid 'lng_ui_k_550d31c7c1'
+msgstr '活跃度奖励'
+
+msgid 'lng_ui_k_5518e526da'
+msgstr '完成基础次数后，继续刷取'
+
+msgid 'lng_ui_k_55206faeee'
+msgstr '请输入兑换码'
+
+msgid 'lng_ui_k_562466c5c2'
+msgstr '等待剧情自动播放'
+
+msgid 'lng_ui_k_562d7476ab'
+msgstr '周日'
+
+msgid 'lng_ui_k_5639f70ca4'
+msgstr '入口'
+
+msgid 'lng_ui_k_565e12bc66'
+msgstr '请求头 (Headers)'
+
+msgid 'lng_ui_k_5660bcd256'
+msgstr '通知'
+
+msgid 'lng_ui_k_56a851859a'
+msgstr '更新完成'
+
+msgid 'lng_ui_k_5718b52b08'
+msgstr '✓ 已满足所有条件'
+
+msgid 'lng_ui_k_573c7a0c10'
+msgstr '代码更新失败'
+
+msgid 'lng_ui_k_5754d2f485'
+msgstr '设置颜色过滤的下限值 (R,G,B 或 H,S,V)'
+
+msgid 'lng_ui_k_577e9d5daa'
+msgstr '制造坊-最大下拉次数'
+
+msgid 'lng_ui_k_57b114bd7e'
+msgstr '图像匹配'
+
+msgid 'lng_ui_k_57ed1190d3'
+msgstr '不使用'
+
+msgid 'lng_ui_k_5804a0d026'
+msgstr '无法获取 Python 版本'
+
+msgid 'lng_ui_k_58fd75c1b6'
+msgstr '微调'
+
+msgid 'lng_ui_k_593d96e6b6'
+msgstr '按照自动战斗配置 选择角色位置'
+
+msgid 'lng_ui_k_59dd0ba6b6'
+msgstr '不进行'
+
+msgid 'lng_ui_k_59e26fbbdc'
+msgstr '进行测速'
+
+msgid 'lng_ui_k_5a4dd78e05'
+msgstr '一直刷新'
+
+msgid 'lng_ui_k_5a56acdbe5'
+msgstr '3层业绩后退出'
+
+msgid 'lng_ui_k_5a8a9ec02c'
+msgstr '等级Lv.60'
+
+msgid 'lng_ui_k_5a90844d33'
+msgstr '路线列表'
+
+msgid 'lng_ui_k_5aa7f9f44c'
+msgstr '重叠(3)'
+
+msgid 'lng_ui_k_5b0520a9bf'
+msgstr '应用'
+
+msgid 'lng_ui_k_5bedd4da6f'
+msgstr '正在检查环境同步状态...'
+
+msgid 'lng_ui_k_5bfff9a428'
+msgstr '无法连接服务器'
+
+msgid 'lng_ui_k_5cb2526873'
+msgstr '模板ID'
+
+msgid 'lng_ui_k_5cb5cd025f'
+msgstr '防截图保护'
+
+msgid 'lng_ui_k_5cc232620c'
+msgstr '已删除'
+
+msgid 'lng_ui_k_5d289074e5'
+msgstr '指令调试'
+
+msgid 'lng_ui_k_5e3ac457bc'
+msgstr '代理人模板生成'
+
+msgid 'lng_ui_k_5ed0ce2eae'
+msgstr '情报板'
+
+msgid 'lng_ui_k_5ee7f895d4'
+msgstr '缩放比例:'
+
+msgid 'lng_ui_k_5f24084433'
+msgstr '视觉层 Y 偏移'
+
+msgid 'lng_ui_k_5f411223ca'
+msgstr '返回'
+
+msgid 'lng_ui_k_5f4d71f977'
+msgstr '区域类型优先级'
+
+msgid 'lng_ui_k_5f7f083b30'
+msgstr '卦象集录'
+
+msgid 'lng_ui_k_5fa6de98a7'
+msgstr '开启后，某项计划因电量不足且无法恢复达标时，会依次尝试后续计划'
+
+msgid 'lng_ui_k_60233828b6'
+msgstr '前往'
+
+msgid 'lng_ui_k_60d8da8daa'
+msgstr '左摇杆-上'
+
+msgid 'lng_ui_k_6116c2049c'
+msgstr '添加移动(4)'
+
+msgid 'lng_ui_k_61432e8511'
+msgstr '免费代理仅能加速工具和模型下载，无法加速代码同步'
+
+msgid 'lng_ui_k_616a663a51'
+msgstr '图像加载'
+
+msgid 'lng_ui_k_623724750f'
+msgstr '用于开发，部分应用开始调试'
+
+msgid 'lng_ui_k_62cea74981'
+msgstr '作者'
+
+msgid 'lng_ui_k_62e33cea63'
+msgstr '开启后，每天首次运行体力计划前，会将所有体力计划已运行次数清零'
+
+msgid 'lng_ui_k_631cd22018'
+msgstr '确认删除'
+
+msgid 'lng_ui_k_643ad6f80f'
+msgstr '应用运行说明'
+
+msgid 'lng_ui_k_650afa9cd9'
+msgstr '恶名狩猎（周期挑战）开始日'
+
+msgid 'lng_ui_k_6556055b6a'
+msgstr '安装 UV 成功'
+
+msgid 'lng_ui_k_659c3b45a8'
+msgstr '检测当前代码是否最新'
+
+msgid 'lng_ui_k_65f471319a'
+msgstr '输入关键字进行搜索...'
+
+msgid 'lng_ui_k_666d11edfc'
+msgstr '添加应用'
+
+msgid 'lng_ui_k_667d1fc8f5'
+msgstr '项待配置'
+
+msgid 'lng_ui_k_667fa5f2ca'
+msgstr '完成次数'
+
+msgid 'lng_ui_k_6697e4f93d'
+msgstr '自动更新'
+
+msgid 'lng_ui_k_669e899523'
+msgstr '部分失败'
+
+msgid 'lng_ui_k_66a17f4b2d'
+msgstr '界面消失处理方式'
+
+msgid 'lng_ui_k_66be893114'
+msgstr '终结技一好就放'
+
+msgid 'lng_ui_k_66c09c4c62'
+msgstr '等级Lv.50'
+
+msgid 'lng_ui_k_66f5e225b7'
+msgstr '源'
+
+msgid 'lng_ui_k_674ce4a8be'
+msgstr '图片左上角为(0, 0)'
+
+msgid 'lng_ui_k_6789bc29c9'
+msgstr '已完成刷取周期性奖励 如错误可重置'
+
+msgid 'lng_ui_k_679b7ad9d2'
+msgstr '自动裁剪到有效区域'
+
+msgid 'lng_ui_k_679f3efd60'
+msgstr '显示 CV Pipeline'
+
+msgid 'lng_ui_k_67e20897e6'
+msgstr '按键前截图'
+
+msgid 'lng_ui_k_6801b1fbe0'
+msgstr '键盘按键'
+
+msgid 'lng_ui_k_68404fd864'
+msgstr '群号'
+
+msgid 'lng_ui_k_68d982a1cc'
+msgstr '移动'
+
+msgid 'lng_ui_k_69435ef8dc'
+msgstr '显示日志面板'
+
+msgid 'lng_ui_k_696f703b14'
+msgstr '克隆仓库成功'
+
+msgid 'lng_ui_k_697b07b971'
+msgstr '用户密码'
+
+msgid 'lng_ui_k_69a3551af3'
+msgstr '代码同步完成'
+
+msgid 'lng_ui_k_6a0fb0eef8'
+msgstr '请先输入角色ID'
+
+msgid 'lng_ui_k_6a46ec0dd1'
+msgstr '安装启动器失败'
+
+msgid 'lng_ui_k_6ad116a7be'
+msgstr '处理选项'
+
+msgid 'lng_ui_k_6ad7e35cdf'
+msgstr '终结技无视时机立刻释放'
+
+msgid 'lng_ui_k_6b1606d277'
+msgstr '锄地每日循环次数'
+
+msgid 'lng_ui_k_6b591cdd29'
+msgstr '每轮跑完：不足则补等到该秒数，超过则立即开始下一轮'
+
+msgid 'lng_ui_k_6bcaa39762'
+msgstr '画面信息'
+
+msgid 'lng_ui_k_6bed3dc501'
+msgstr '传送地点'
+
+msgid 'lng_ui_k_6bf1f392c0'
+msgstr '当前状态'
+
+msgid 'lng_ui_k_6c00efed06'
+msgstr '同步远程代码'
+
+msgid 'lng_ui_k_6c39bd9d9e'
+msgstr 'Overlay 面板位置已重置'
+
+msgid 'lng_ui_k_6c5aacbb1b'
+msgstr '商店-使用血量购买'
+
+msgid 'lng_ui_k_6d9083c9e9'
+msgstr '闪光识别模型未下载 - 请在「设置 → 资源下载」中下载'
+
+msgid 'lng_ui_k_6db60f70cc'
+msgstr '赞赏'
+
+msgid 'lng_ui_k_6e79a577b0'
+msgstr '切换到目标分支'
+
+msgid 'lng_ui_k_6f571cd08b'
+msgstr '运行实例'
+
+msgid 'lng_ui_k_6f5b5ee24a'
+msgstr '安装失败'
+
+msgid 'lng_ui_k_6f79d31a94'
+msgstr '本地代码已是最新'
+
+msgid 'lng_ui_k_6f9caffde0'
+msgstr '右摇杆-上'
+
+msgid 'lng_ui_k_6fc2694911'
+msgstr '选择或新建流水线'
+
+msgid 'lng_ui_k_6fe470dfa2'
+msgstr '刷新0次'
+
+msgid 'lng_ui_k_7090be1689'
+msgstr '安装失败！已自动打开排障文档'
+
+msgid 'lng_ui_k_70e7c98e26'
+msgstr '免费代理地址'
+
+msgid 'lng_ui_k_713ef4e0e7'
+msgstr '自动测速选择'
+
+msgid 'lng_ui_k_715b50f36b'
+msgstr '显示状态面板'
+
+msgid 'lng_ui_k_716e626d47'
+msgstr '图标匹配阈值'
+
+msgid 'lng_ui_k_71a49a2352'
+msgstr '重开游戏并重试路线'
+
+msgid 'lng_ui_k_71abfd4122'
+msgstr '阿里云'
+
+msgid 'lng_ui_k_71bbc726ac'
+msgstr '跟随系统'
+
+msgid 'lng_ui_k_71f3bbab98'
+msgstr '获取commit总数'
+
+msgid 'lng_ui_k_7248e4a509'
+msgstr '如果喜欢本项目，你也可以为作者赞助一点维护费用~'
+
+msgid 'lng_ui_k_728c7b93b3'
+msgstr '组合键固定 Ctrl+Alt，主键可自定义'
+
+msgid 'lng_ui_k_73aa3ec5eb'
+msgstr '移到顶部'
+
+msgid 'lng_ui_k_7434baf945'
+msgstr '自定义分支'
+
+msgid 'lng_ui_k_747edde210'
+msgstr '视觉层 X 偏移'
+
+msgid 'lng_ui_k_748a48377f'
+msgstr '通知设置'
+
+msgid 'lng_ui_k_756016ac5d'
+msgstr '未安装。可选择你自己的 uv.exe'
+
+msgid 'lng_ui_k_75a3d17074'
+msgstr '挑战-限时'
+
+msgid 'lng_ui_k_75f0fa966d'
+msgstr '点赞'
+
+msgid 'lng_ui_k_767e14c5d3'
+msgstr '显示 YOLO'
+
+msgid 'lng_ui_k_769d88e425'
+msgstr '完成'
+
+msgid 'lng_ui_k_76e00616c4'
+msgstr '点位'
+
+msgid 'lng_ui_k_7753f550a6'
+msgstr '以下配置项未就绪，可能影响正常运行：'
+
+msgid 'lng_ui_k_77e5b6821d'
+msgstr '循环执行'
+
+msgid 'lng_ui_k_7808a68ee1'
+msgstr '图像处理'
+
+msgid 'lng_ui_k_7810a7b0c1'
+msgstr '十字键-下'
+
+msgid 'lng_ui_k_785df77382'
+msgstr '未检测到 vgamepad / ViGEmBus，请先安装虚拟手柄驱动'
+
+msgid 'lng_ui_k_78abb3e7e1'
+msgstr '十字键-右'
+
+msgid 'lng_ui_k_790d108f2a'
+msgstr '下载失败 请尝试更改网络代理'
+
+msgid 'lng_ui_k_792c07c3d0'
+msgstr '区域选择'
+
+msgid 'lng_ui_k_795da1e3c2'
+msgstr '正在使用 UV 创建虚拟环境...'
+
+msgid 'lng_ui_k_7994b2a2bd'
+msgstr '安装日志'
+
+msgid 'lng_ui_k_79ae67a973'
+msgstr '左摇杆-右'
+
+msgid 'lng_ui_k_79b34e4687'
+msgstr '形状'
+
+msgid 'lng_ui_k_79d3abe929'
+msgstr '复制'
+
+msgid 'lng_ui_k_7a01c37427'
+msgstr '开启后可自定义主题色'
+
+msgid 'lng_ui_k_7a3f6a9efd'
+msgstr '添加步骤'
+
+msgid 'lng_ui_k_7a4bcfd71a'
+msgstr '机器人 Token'
+
+msgid 'lng_ui_k_7a5e0b28c5'
+msgstr '战斗-武备'
+
+msgid 'lng_ui_k_7aeb4b099f'
+msgstr '右摇杆-左'
+
+msgid 'lng_ui_k_7b92c5968f'
+msgstr '保存截图按键'
+
+msgid 'lng_ui_k_7ba23881ed'
+msgstr '速通'
+
+msgid 'lng_ui_k_7c73f56422'
+msgstr '奖励优先级'
+
+msgid 'lng_ui_k_7ca265cc8f'
+msgstr '使用 STARTTLS'
+
+msgid 'lng_ui_k_7dcb1e1984'
+msgstr '编辑操作'
+
+msgid 'lng_ui_k_7e32182437'
+msgstr '单条路线累计重试次数，超限后跳过该路线'
+
+msgid 'lng_ui_k_7e480952b9'
+msgstr '刷满经验'
+
+msgid 'lng_ui_k_7e9e162947'
+msgstr '模式:'
+
+msgid 'lng_ui_k_7ec907e705'
+msgstr '文字颜色'
+
+msgid 'lng_ui_k_7f1a6d4b12'
+msgstr '另存为失败'
+
+msgid 'lng_ui_k_800125c147'
+msgstr '拆解等级'
+
+msgid 'lng_ui_k_805cf39073'
+msgstr '跳过此步骤'
+
+msgid 'lng_ui_k_80b58375ab'
+msgstr '主分支'
+
+msgid 'lng_ui_k_811f543fd4'
+msgstr '安装成功'
+
+msgid 'lng_ui_k_819cc023c2'
+msgstr '打开图片文件'
+
+msgid 'lng_ui_k_81c1e83e1d'
+msgstr '测试版'
+
+msgid 'lng_ui_k_81e3dea063'
+msgstr '运行依赖安装失败'
+
+msgid 'lng_ui_k_823ea45c67'
+msgstr '地图'
+
+msgid 'lng_ui_k_82527044d4'
+msgstr '检测当前代码状态失败'
+
+msgid 'lng_ui_k_82b16c952f'
+msgstr '未设置游戏路径 - 请在「账户管理 → 多账户管理 → 当前账户设置」中配置'
+
+msgid 'lng_ui_k_82cc843bff'
+msgstr '重开游戏并跳过路线'
+
+msgid 'lng_ui_k_838660c039'
+msgstr '对话框测试已完成'
+
+msgid 'lng_ui_k_847652d1d8'
+msgstr '官网'
+
+msgid 'lng_ui_k_847c632577'
+msgstr '点击「开始」后将自动校准鼠标/手柄的转向灵敏度，用于视角转动'
+
+msgid 'lng_ui_k_84fdc17837'
+msgstr '脚本识别黄光红光时，自动截图，用于捕捉误判'
+
+msgid 'lng_ui_k_850257c5fa'
+msgstr '强制更新失败'
+
+msgid 'lng_ui_k_855a7d2a1a'
+msgstr '需下载'
+
+msgid 'lng_ui_k_855b76bea4'
+msgstr 'pip源'
+
+msgid 'lng_ui_k_86048b4fea'
+msgstr '移除'
+
+msgid 'lng_ui_k_860b874ad7'
+msgstr '海外'
+
+msgid 'lng_ui_k_860c3e0208'
+msgstr '合并(4)'
+
+msgid 'lng_ui_k_866b795eae'
+msgstr '加载失败'
+
+msgid 'lng_ui_k_86ebf9a041'
+msgstr '选择图片文件'
+
+msgid 'lng_ui_k_871e02150f'
+msgstr '挑战-收割'
+
+msgid 'lng_ui_k_872937322f'
+msgstr '第二个'
+
+msgid 'lng_ui_k_87378532ac'
+msgstr '应用通知'
+
+msgid 'lng_ui_k_87b89d2662'
+msgstr '仅影响自动战斗。如需使用手柄，请先安装虚拟手柄依赖。'
+
+msgid 'lng_ui_k_87c4375fc1'
+msgstr '中国 - GitHub 代理'
+
+msgid 'lng_ui_k_8858f55f79'
+msgstr '获取本地提交信息失败'
+
+msgid 'lng_ui_k_8a2209b580'
+msgstr '自动购买好物铺中的指定商品'
+
+msgid 'lng_ui_k_8a66a14347'
+msgstr '模板原图'
+
+msgid 'lng_ui_k_8a946de047'
+msgstr '已存在，是否覆盖？'
+
+msgid 'lng_ui_k_8b41b2d5c5'
+msgstr '休憩调息'
+
+msgid 'lng_ui_k_8b86e9cc16'
+msgstr 'HEAD 不存在且未开启强制更新'
+
+msgid 'lng_ui_k_8c1a80596c'
+msgstr '全部实例'
+
+msgid 'lng_ui_k_8c90720ffa'
+msgstr '邦布商人购买时只购买符合优先级的'
+
+msgid 'lng_ui_k_8c9985e5c3'
+msgstr '额外刷取'
+
+msgid 'lng_ui_k_8cac9e056a'
+msgstr '横'
+
+msgid 'lng_ui_k_8cebc4d777'
+msgstr '颜色上限'
+
+msgid 'lng_ui_k_8d63ef388e'
+msgstr '暂停'
+
+msgid 'lng_ui_k_8dc09ebe97'
+msgstr '获取'
+
+msgid 'lng_ui_k_8e50f41dcb'
+msgstr 'QQ 号'
+
+msgid 'lng_ui_k_8e7c6c3197'
+msgstr '模板掩码'
+
+msgid 'lng_ui_k_8f33fd0d6a'
+msgstr '重叠比例'
+
+msgid 'lng_ui_k_8f5420ae77'
+msgstr '安装 UV 失败'
+
+msgid 'lng_ui_k_8f5a0aeba2'
+msgstr '灵敏度校准'
+
+msgid 'lng_ui_k_8fad07cda8'
+msgstr '快进更新失败'
+
+msgid 'lng_ui_k_9011ee8093'
+msgstr '双倍活动'
+
+msgid 'lng_ui_k_904c7b0ff0'
+msgstr '战斗-鸣徽'
+
+msgid 'lng_ui_k_909034f917'
+msgstr '不断重复指令 确保可以连贯执行'
+
+msgid 'lng_ui_k_90cdd3efdc'
+msgstr '切换到目标分支失败'
+
+msgid 'lng_ui_k_91283e0814'
+msgstr '战斗助手'
+
+msgid 'lng_ui_k_91afb586ec'
+msgstr '按键后，进入/退出自动战斗'
+
+msgid 'lng_ui_k_924f67de61'
+msgstr '服务类型'
+
+msgid 'lng_ui_k_92bd9f8e45'
+msgstr '驱动盘拆解'
+
+msgid 'lng_ui_k_93a3735916'
+msgstr '汀曼特调'
+
+msgid 'lng_ui_k_93a37a521c'
+msgstr '想不买东西速刷时或在刷取成就:「空洞金融大亨」时关闭'
+
+msgid 'lng_ui_k_93a422508a'
+msgstr '取消中'
+
+msgid 'lng_ui_k_93a53eab4d'
+msgstr '额外刷取方式'
+
+msgid 'lng_ui_k_93d4adb5ad'
+msgstr '保留原截图与剪贴板行为，额外输出一张叠加 Overlay 的图片'
+
+msgid 'lng_ui_k_945b06d95c'
+msgstr 'B服请在『设置 - 脚本环境 - 基础』中设置截图方法为BitBit，否则可能无法识别登录框。'
+
+msgid 'lng_ui_k_947d983961'
+msgstr '温馨提示'
+
+msgid 'lng_ui_k_957fedf7f0'
+msgstr '预备编队角色识别'
+
+msgid 'lng_ui_k_95b351c862'
+msgstr '编辑'
+
+msgid 'lng_ui_k_9699000025'
+msgstr '添加路线'
+
+msgid 'lng_ui_k_96b36061b2'
+msgstr '集成启动器'
+
+msgid 'lng_ui_k_96ee49b8fc'
+msgstr '从应用列表中选择单个功能模块独立运行，无需跑完整的一条龙流程'
+
+msgid 'lng_ui_k_96f525d2cc'
+msgstr '启用视觉层'
+
+msgid 'lng_ui_k_9700bbe944'
+msgstr '启动器'
+
+msgid 'lng_ui_k_974e748456'
+msgstr '未知错误'
+
+msgid 'lng_ui_k_97d03d4621'
+msgstr '选择区域'
+
+msgid 'lng_ui_k_9813426f60'
+msgstr '复制方法'
+
+msgid 'lng_ui_k_9817e6772a'
+msgstr '选择运行模式'
+
+msgid 'lng_ui_k_98a4c5fa58'
+msgstr '中国 - Gitee'
+
+msgid 'lng_ui_k_98c186f81a'
+msgstr 'API 地址'
+
+msgid 'lng_ui_k_990bf9d9b8'
+msgstr '触发秒数'
+
+msgid 'lng_ui_k_998480d0fc'
+msgstr '操控方式'
+
+msgid 'lng_ui_k_9b601b8efa'
+msgstr '当前版本'
+
+msgid 'lng_ui_k_9b9afc9dee'
+msgstr '使用储蓄电量'
+
+msgid 'lng_ui_k_9bc58f2a7b'
+msgstr '商店-使用金币购买'
+
+msgid 'lng_ui_k_9bcbd65034'
+msgstr '自定义安装'
+
+msgid 'lng_ui_k_9bff7a874c'
+msgstr '兑换码'
+
+msgid 'lng_ui_k_9c094318bb'
+msgstr '额外刷取时，选择何时退出'
+
+msgid 'lng_ui_k_9d5bf2a10a'
+msgstr '已安装'
+
+msgid 'lng_ui_k_9daf5f4df2'
+msgstr '显示性能面板'
+
+msgid 'lng_ui_k_9e1bb02b03'
+msgstr '使用说明'
+
+msgid 'lng_ui_k_9e4ab3933a'
+msgstr '参数设置'
+
+msgid 'lng_ui_k_9e72b73e4f'
+msgstr '自建应用 App ID'
+
+msgid 'lng_ui_k_9ee12ca5dc'
+msgstr '关闭游戏'
+
+msgid 'lng_ui_k_9ee59efbc1'
+msgstr '检查运行环境兼容性'
+
+msgid 'lng_ui_k_9fbe696bc3'
+msgstr '键鼠'
+
+msgid 'lng_ui_k_9fd41bff57'
+msgstr '无可用模板'
+
+msgid 'lng_ui_k_a028f61b7c'
+msgstr '判定为疑似卡电梯后的处理方式'
+
+msgid 'lng_ui_k_a05128ed43'
+msgstr '总耗时'
+
+msgid 'lng_ui_k_a0faa7a934'
+msgstr '模式选择'
+
+msgid 'lng_ui_k_a175d12d29'
+msgstr '对话点击间隔(秒)'
+
+msgid 'lng_ui_k_a1c0119659'
+msgstr '需要在下框配置代理人 可用试用角色（矩阵行动无法保存默认配队）'
+
+msgid 'lng_ui_k_a1c72315e1'
+msgstr '顺序调整'
+
+msgid 'lng_ui_k_a1ca39d89a'
+msgstr '导入模板区域'
+
+msgid 'lng_ui_k_a2de3f052e'
+msgstr '请确保手动创建的虚拟环境目录为'
+
+msgid 'lng_ui_k_a2f719878a'
+msgstr '启用后可通过 Ctrl+Alt+O 切换显隐'
+
+msgid 'lng_ui_k_a31a617ee2'
+msgstr '4张卡片'
+
+msgid 'lng_ui_k_a3333c5d34'
+msgstr '访问GitHub指南'
+
+msgid 'lng_ui_k_a33f757ad5'
+msgstr 'GitHub主页右上角点一个星星是最简单直接的'
+
+msgid 'lng_ui_k_a3588867e4'
+msgstr '需要虚拟手柄驱动和 PrintWindow 截图方式。运行时会短暂抢占鼠标进行点击操作，无需游戏窗口置顶。请勿在前台玩支持手柄的游戏。'
+
+msgid 'lng_ui_k_a3fba140d3'
+msgstr '选择模板配置文件'
+
+msgid 'lng_ui_k_a4b23befb9'
+msgstr '初始化本地 Git 仓库失败'
+
+msgid 'lng_ui_k_a4c8147ede'
+msgstr '消息优先级'
+
+msgid 'lng_ui_k_a4dbd146cc'
+msgstr '路线'
+
+msgid 'lng_ui_k_a53d460de9'
+msgstr '窗口化'
+
+msgid 'lng_ui_k_a5d1c511d7'
+msgstr '模板名称'
+
+msgid 'lng_ui_k_a634510766'
+msgstr '有活动时自动添加对应任务'
+
+msgid 'lng_ui_k_a65c9c8721'
+msgstr '测速失败'
+
+msgid 'lng_ui_k_a65f5bb037'
+msgstr 'patched 文件后缀'
+
+msgid 'lng_ui_k_a6bd840a81'
+msgstr '检测当前代码是否有修改'
+
+msgid 'lng_ui_k_a6fa0f51ec'
+msgstr '应用运行'
+
+msgid 'lng_ui_k_a7392c9f64'
+msgstr '点击后自动追加移动'
+
+msgid 'lng_ui_k_a7dcd2ab5b'
+msgstr '用于校正识别框左右偏移（像素）'
+
+msgid 'lng_ui_k_a86047d96c'
+msgstr '刷新2次(100硬币)'
+
+msgid 'lng_ui_k_a87ad1f94c'
+msgstr '游戏路径、输入方式等基础设置，建议首次使用前检查一遍'
+
+msgid 'lng_ui_k_a87faac71a'
+msgstr '横移'
+
+msgid 'lng_ui_k_a884b733d9'
+msgstr '第三个BUFF'
+
+msgid 'lng_ui_k_a8a5d70e19'
+msgstr '添加单条路线'
+
+msgid 'lng_ui_k_a8b0c20416'
+msgstr '全部'
+
+msgid 'lng_ui_k_a8da52e1f9'
+msgstr '按键设置'
+
+msgid 'lng_ui_k_a8f1b2590b'
+msgstr '一般默认0.02，除非电脑很卡。优先通过设置游戏30帧和低画质给AI留算力'
+
+msgid 'lng_ui_k_a90100ae79'
+msgstr '刷新多少次数内 只购买第二优先级内的藏品'
+
+msgid 'lng_ui_k_a90228706b'
+msgstr 'B服'
+
+msgid 'lng_ui_k_a9284c598e'
+msgstr '过期日期'
+
+msgid 'lng_ui_k_a9b8d8f814'
+msgstr '测试分支'
+
+msgid 'lng_ui_k_a9f5cdd203'
+msgstr '本地配置'
+
+msgid 'lng_ui_k_aa05fd09a6'
+msgstr '通用'
+
+msgid 'lng_ui_k_aa0ba2bb3c'
+msgstr '模板保存失败'
+
+msgid 'lng_ui_k_aab3049804'
+msgstr '您确定要删除流水线'
+
+msgid 'lng_ui_k_aaf68ac571'
+msgstr '名单选择'
+
+msgid 'lng_ui_k_ab558285ee'
+msgstr '设置说明'
+
+msgid 'lng_ui_k_aba46da9b4'
+msgstr '模板抠图'
+
+msgid 'lng_ui_k_ac95d972c4'
+msgstr '保存操作'
+
+msgid 'lng_ui_k_acd8269403'
+msgstr '与远程分支不一致'
+
+msgid 'lng_ui_k_ad7d40213b'
+msgstr '当前区域可用路线'
+
+msgid 'lng_ui_k_ae0056a969'
+msgstr '闪切时长（秒）'
+
+msgid 'lng_ui_k_ae6889423a'
+msgstr '使用 WDA_EXCLUDEFROMCAPTURE 隐藏 Overlay'
+
+msgid 'lng_ui_k_ae8e02290b'
+msgstr '日志最大行数'
+
+msgid 'lng_ui_k_af0a77f431'
+msgstr '代码同步失败'
+
+msgid 'lng_ui_k_af97b420bf'
+msgstr '面板与刷新'
+
+msgid 'lng_ui_k_b000479a6a'
+msgstr '先看说明 再使用与提问'
+
+msgid 'lng_ui_k_b02b8bfbdc'
+msgstr '目标类型'
+
+msgid 'lng_ui_k_b037cf2e49'
+msgstr '完成周计划次数'
+
+msgid 'lng_ui_k_b0f94d05bf'
+msgstr 'UI完全消失持续到该秒数后判定为卡电梯'
+
+msgid 'lng_ui_k_b114290814'
+msgstr '点击启用后到各模块进行设置，各账户之间的设置是独立的。'
+
+msgid 'lng_ui_k_b1551d7f60'
+msgstr '持续时间(秒)'
+
+msgid 'lng_ui_k_b15d91274e'
+msgstr '关闭'
+
+msgid 'lng_ui_k_b168831c45'
+msgstr '锄地路线录制'
+
+msgid 'lng_ui_k_b18b5ade42'
+msgstr '自动点击'
+
+msgid 'lng_ui_k_b230156425'
+msgstr '藏品第二优先级 (无刷新时考虑)'
+
+msgid 'lng_ui_k_b2a549c8fe'
+msgstr '单条路线重试上限'
+
+msgid 'lng_ui_k_b37e836556'
+msgstr '一条龙安装向导'
+
+msgid 'lng_ui_k_b3e42b847b'
+msgstr '插入变量'
+
+msgid 'lng_ui_k_b3fbf5a2da'
+msgstr '发送测试消息验证通知配置'
+
+msgid 'lng_ui_k_b431fb8c3b'
+msgstr '默认配置复制后可修改'
+
+msgid 'lng_ui_k_b5429c69d2'
+msgstr '后台模式切换键鼠输入时的前台停留时长，过小可能切换失败'
+
+msgid 'lng_ui_k_b59dc0213e'
+msgstr '性能指标'
+
+msgid 'lng_ui_k_b5a6a07e48'
+msgstr '周二'
+
+msgid 'lng_ui_k_b5ea0b30c6'
+msgstr '免费代理'
+
+msgid 'lng_ui_k_b613b48f7b'
+msgstr 'Python 虚拟环境'
+
+msgid 'lng_ui_k_b642dad5ae'
+msgstr '邦巢-最低购买价格'
+
+msgid 'lng_ui_k_b6c1fccc1d'
+msgstr '加入官方交流频道'
+
+msgid 'lng_ui_k_b713b089a7'
+msgstr 'Overlay 不可用'
+
+msgid 'lng_ui_k_b751b5a6b8'
+msgstr '鼠标灵敏度检测'
+
+msgid 'lng_ui_k_b774ed1ff3'
+msgstr '宽度和高度的重叠区域大小'
+
+msgid 'lng_ui_k_b7b0ca8784'
+msgstr '扩展安装'
+
+msgid 'lng_ui_k_b8894f6910'
+msgstr '正在解压'
+
+msgid 'lng_ui_k_b902b1bf85'
+msgstr '共享配置'
+
+msgid 'lng_ui_k_b92a4ae5b6'
+msgstr '刷满业绩点'
+
+msgid 'lng_ui_k_b9324a67aa'
+msgstr '完整通关，用于完成委托任务'
+
+msgid 'lng_ui_k_ba3e9d08ee'
+msgstr '弹出表格'
+
+msgid 'lng_ui_k_ba4ee66e7c'
+msgstr '用于开发、提交bug。会自动对UID打码，保存在 .debug/images/ 文件夹中'
+
+msgid 'lng_ui_k_ba9dc6d2d4'
+msgstr '历史记录'
+
+msgid 'lng_ui_k_ba9fc45dd9'
+msgstr '选择图片'
+
+msgid 'lng_ui_k_bac205a626'
+msgstr '保存模板'
+
+msgid 'lng_ui_k_bb5ea0f3cf'
+msgstr '开始安装'
+
+msgid 'lng_ui_k_bb726d2562'
+msgstr 'PC 点击需 Alt'
+
+msgid 'lng_ui_k_bbb46f4905'
+msgstr '启动程序'
+
+msgid 'lng_ui_k_bc15bf0b06'
+msgstr '目标版本'
+
+msgid 'lng_ui_k_bc996e77a2'
+msgstr '枯萎之都配置'
+
+msgid 'lng_ui_k_bcbfe2f27b'
+msgstr '黑名单'
+
+msgid 'lng_ui_k_bd8000e2e2'
+msgstr '追新模式'
+
+msgid 'lng_ui_k_bd9fcf46b4'
+msgstr '撤销'
+
+msgid 'lng_ui_k_be0e8edb81'
+msgstr '未开启代码自动更新，跳过'
+
+msgid 'lng_ui_k_bf2fdfd2d1'
+msgstr '一键生成'
+
+msgid 'lng_ui_k_bf3c8a0150'
+msgstr '界面消失预警时间'
+
+msgid 'lng_ui_k_bf46f1b88d'
+msgstr '按键后，进入/退出自动闪避'
+
+msgid 'lng_ui_k_bf880e8e5c'
+msgstr '发送模板'
+
+msgid 'lng_ui_k_bfb948674f'
+msgstr '网络相关'
+
+msgid 'lng_ui_k_bfe68ca8a4'
+msgstr '安装失败！'
+
+msgid 'lng_ui_k_bff8d2c53f'
+msgstr '自行调整，过小可能按键被吞，过大可能影响操作'
+
+msgid 'lng_ui_k_c02800327f'
+msgstr '检测当前 Python 版本'
+
+msgid 'lng_ui_k_c02dab08d4'
+msgstr '当前代码有修改 请自行处理或开启强制更新'
+
+msgid 'lng_ui_k_c031965e90'
+msgstr '服务器返回的数据格式不正确'
+
+msgid 'lng_ui_k_c0335f14bf'
+msgstr '多账户管理'
+
+msgid 'lng_ui_k_c08df2320b'
+msgstr 'Python 安装成功'
+
+msgid 'lng_ui_k_c0d598a8ed'
+msgstr '即将删除该配置'
+
+msgid 'lng_ui_k_c15cae1134'
+msgstr '窗口跟随间隔(ms)'
+
+msgid 'lng_ui_k_c1aaa2d279'
+msgstr '右摇杆-右'
+
+msgid 'lng_ui_k_c1c051a5ac'
+msgstr '角色坐标'
+
+msgid 'lng_ui_k_c2aaffd89f'
+msgstr '练度低情况下 仅建议绝境武备开启'
+
+msgid 'lng_ui_k_c2bde70083'
+msgstr '原始启动器'
+
+msgid 'lng_ui_k_c2c7c6f442'
+msgstr '等级Lv.40'
+
+msgid 'lng_ui_k_c34d6b3981'
+msgstr '后台模式（测试版）'
+
+msgid 'lng_ui_k_c354f97359'
+msgstr '账户管理'
+
+msgid 'lng_ui_k_c357dc6ee7'
+msgstr '流水线保存失败'
+
+msgid 'lng_ui_k_c358a71c97'
+msgstr '调查战略'
+
+msgid 'lng_ui_k_c371412312'
+msgstr '请先选择截图或游戏截图'
+
+msgid 'lng_ui_k_c39ced2c54'
+msgstr '帮助文档'
+
+msgid 'lng_ui_k_c3a30d933d'
+msgstr '游戏助手'
+
+msgid 'lng_ui_k_c3cb48b69a'
+msgstr '回退'
+
+msgid 'lng_ui_k_c3d3debbf7'
+msgstr '删除体力计划'
+
+msgid 'lng_ui_k_c428ab1802'
+msgstr '获取远程提交信息失败'
+
+msgid 'lng_ui_k_c459208240'
+msgstr '重置到远程提交失败'
+
+msgid 'lng_ui_k_c49e6d962f'
+msgstr '每轮最少占用时长（敌人刷新时间）'
+
+msgid 'lng_ui_k_c4b521a6ce'
+msgstr '选择路线起始传送点'
+
+msgid 'lng_ui_k_c4de7e5950'
+msgstr '合理安排每日体力消耗，支持自定义优先级和循环执行'
+
+msgid 'lng_ui_k_c583c81d67'
+msgstr 'Webhook地址后缀'
+
+msgid 'lng_ui_k_c58f84ccce'
+msgstr 'B服用户名'
+
+msgid 'lng_ui_k_c5b04b3d75'
+msgstr '用于校正识别框上下偏移（像素）'
+
+msgid 'lng_ui_k_c6554293bd'
+msgstr '代码版本'
+
+msgid 'lng_ui_k_c67333e921'
+msgstr '操作方式'
+
+msgid 'lng_ui_k_c6cc4a59d9'
+msgstr '解压环境包成功，正在安装运行依赖...'
+
+msgid 'lng_ui_k_c6fe6add91'
+msgstr '机器人签名校验密钥'
+
+msgid 'lng_ui_k_c70a9b048f'
+msgstr '前往配置'
+
+msgid 'lng_ui_k_c7a675dff9'
+msgstr '已选择区域'
+
+msgid 'lng_ui_k_c7db6d4f1a'
+msgstr '恢复'
+
+msgid 'lng_ui_k_c7e142141f'
+msgstr '形状使用说明'
+
+msgid 'lng_ui_k_c8ce4b36cb'
+msgstr '重命名'
+
+msgid 'lng_ui_k_c905397f40'
+msgstr '我们匿名收集你的信息用于改进我们的产品，感谢您的参与！'
+
+msgid 'lng_ui_k_c91665bc97'
+msgstr '请选择主题色'
+
+msgid 'lng_ui_k_c91f01b8af'
+msgstr '可选择从第几步开始, 0代表需要传送，1代表已完成第1步'
+
+msgid 'lng_ui_k_c946b97ee3'
+msgstr '同时使用储蓄电量和以太电池'
+
+msgid 'lng_ui_k_c94ab0d24b'
+msgstr '邦巢-购买'
+
+msgid 'lng_ui_k_cb3e43e3d0'
+msgstr '矩阵行动 - 手动选择代理人'
+
+msgid 'lng_ui_k_cba73c8edc'
+msgstr '无内容时等待时间(秒)'
+
+msgid 'lng_ui_k_cbe6c15822'
+msgstr '锄大地'
+
+msgid 'lng_ui_k_cbed863851'
+msgstr '状态刷新间隔(ms)'
+
+msgid 'lng_ui_k_cc02f63f65'
+msgstr '国内无法访问GitHub则选择Gitee'
+
+msgid 'lng_ui_k_ccb5a53186'
+msgstr '选择空洞及难度等级'
+
+msgid 'lng_ui_k_cd02694dcc'
+msgstr '请先选择或创建模板'
+
+msgid 'lng_ui_k_cd33f8b38f'
+msgstr '获取远程代码'
+
+msgid 'lng_ui_k_cd3d612893'
+msgstr '请先打开一张图片'
+
+msgid 'lng_ui_k_cd82d2bb25'
+msgstr '通知类型'
+
+msgid 'lng_ui_k_cd91d89667'
+msgstr '每周基础次数'
+
+msgid 'lng_ui_k_cd9664d732'
+msgstr '发生了一个未知错误'
+
+msgid 'lng_ui_k_cde03990be'
+msgstr '节点通知'
+
+msgid 'lng_ui_k_ce0c704e00'
+msgstr '颜色下限'
+
+msgid 'lng_ui_k_ce0fcbb0ed'
+msgstr '显示 YOLO/OCR/Template/CV 绘制结果'
+
+msgid 'lng_ui_k_d00b485b26'
+msgstr '回滚'
+
+msgid 'lng_ui_k_d056c5f199'
+msgstr '使用exe启动时，自动检测并更新代码'
+
+msgid 'lng_ui_k_d06407e071'
+msgstr '✗ 安装失败'
+
+msgid 'lng_ui_k_d08ea6d6b5'
+msgstr '视觉绘制'
+
+msgid 'lng_ui_k_d0e63e39f7'
+msgstr '体力不足时按所选方式恢复。若提取后仍不足以触发挑战则会跳过提取'
+
+msgid 'lng_ui_k_d0f2813620'
+msgstr '个人代理'
+
+msgid 'lng_ui_k_d1071d9567'
+msgstr '新增体力计划'
+
+msgid 'lng_ui_k_d137f8dfbb'
+msgstr '失败模板'
+
+msgid 'lng_ui_k_d13f3e996d'
+msgstr 'QQ 配置'
+
+msgid 'lng_ui_k_d17352b2d3'
+msgstr '检测当前 UV 版本'
+
+msgid 'lng_ui_k_d19cffdaa2'
+msgstr '一次任务执行内总共执行的轮数'
+
+msgid 'lng_ui_k_d19fe76121'
+msgstr '全都挑战'
+
+msgid 'lng_ui_k_d1a294e572'
+msgstr '自定义窗口标题'
+
+msgid 'lng_ui_k_d1cd82cd80'
+msgstr '锄大地配置'
+
+msgid 'lng_ui_k_d1d55616f3'
+msgstr '兑换码已存在'
+
+msgid 'lng_ui_k_d2749074c9'
+msgstr '裁剪失败，请检查模板配置'
+
+msgid 'lng_ui_k_d3ce40d862'
+msgstr '区域'
+
+msgid 'lng_ui_k_d3ec501021'
+msgstr '网络代理'
+
+msgid 'lng_ui_k_d41b4f5085'
+msgstr '使用图标计算坐标'
+
+msgid 'lng_ui_k_d46c0510ef'
+msgstr '使用以太电池'
+
+msgid 'lng_ui_k_d48c905abe'
+msgstr '收发件人名称'
+
+msgid 'lng_ui_k_d4f326d922'
+msgstr 'B服使用提示'
+
+msgid 'lng_ui_k_d526e5f943'
+msgstr '调整图标识别的匹配阈值，默认0.7'
+
+msgid 'lng_ui_k_d568b83c5f'
+msgstr '调试按钮'
+
+msgid 'lng_ui_k_d57d8269ad'
+msgstr '为指定角色生成6个头像模板'
+
+msgid 'lng_ui_k_d5ce1ea6ee'
+msgstr '显示 OCR'
+
+msgid 'lng_ui_k_d688a3a4d0'
+msgstr '简体中文'
+
+msgid 'lng_ui_k_d71bf04549'
+msgstr '清除点位'
+
+msgid 'lng_ui_k_d73c4487db'
+msgstr '请输入流水线名称'
+
+msgid 'lng_ui_k_d748497cb5'
+msgstr '背景图片'
+
+msgid 'lng_ui_k_d7c4110adb'
+msgstr '截图间隔 (秒)'
+
+msgid 'lng_ui_k_d7ec2d3fea'
+msgstr '名称'
+
+msgid 'lng_ui_k_d7f0d336e0'
+msgstr '开始下载'
+
+msgid 'lng_ui_k_d81bb206a8'
+msgstr '无'
+
+msgid 'lng_ui_k_d8638d42b5'
+msgstr '未安装。可选择手动创建'
+
+msgid 'lng_ui_k_d86870f6d5'
+msgstr '选择你的'
+
+msgid 'lng_ui_k_d8cfe0855a'
+msgstr '安装进度'
+
+msgid 'lng_ui_k_d9106cce1c'
+msgstr 'Ctrl+Z 撤回，Ctrl+Shift+Z 恢复'
+
+msgid 'lng_ui_k_d9523e347c'
+msgstr '文件不存在'
+
+msgid 'lng_ui_k_d9885d19b8'
+msgstr '开启后可拖拽调整位置，并可在日志窗调整字体/透明度'
+
+msgid 'lng_ui_k_d98f5ff5a6'
+msgstr '每日重置'
+
+msgid 'lng_ui_k_d9b8e11082'
+msgstr '派遣-副本优先级'
+
+msgid 'lng_ui_k_d9d8b66635'
+msgstr '截图(1)'
+
+msgid 'lng_ui_k_db232e54e9'
+msgstr '安装启动器成功'
+
+msgid 'lng_ui_k_dd22bddccc'
+msgstr 'JSON 代码编辑器'
+
+msgid 'lng_ui_k_dd4971d3ba'
+msgstr '原始图像'
+
+msgid 'lng_ui_k_dd502c13f3'
+msgstr '触控板'
+
+msgid 'lng_ui_k_ddf8e84c81'
+msgstr '遇到问题？点这里找答案'
+
+msgid 'lng_ui_k_de88d67afa'
+msgstr '文件已存在'
+
+msgid 'lng_ui_k_de95ca7c0f'
+msgstr '大地图录制'
+
+msgid 'lng_ui_k_deccbcbf92'
+msgstr '挑战-无伤'
+
+msgid 'lng_ui_k_df9992b4b0'
+msgstr '藏品第一优先级'
+
+msgid 'lng_ui_k_dfa4e0bbad'
+msgstr '启用后选择游戏内自动托管经营随便观相关任务，随便观35级后可用'
+
+msgid 'lng_ui_k_dfb8d511c7'
+msgstr '用户名称'
+
+msgid 'lng_ui_k_dff6ccc16f'
+msgstr '录像店营业'
+
+msgid 'lng_ui_k_e0e052b066'
+msgstr '鼠标点击坐标'
+
+msgid 'lng_ui_k_e1227ced2f'
+msgstr '使用合并配置文件'
+
+msgid 'lng_ui_k_e1dc091971'
+msgstr '周期增益'
+
+msgid 'lng_ui_k_e1fa469c62'
+msgstr '获取远程代码失败'
+
+msgid 'lng_ui_k_e2eaf029b8'
+msgstr '自动闪避'
+
+msgid 'lng_ui_k_e2fb29cf31'
+msgstr '打开图片'
+
+msgid 'lng_ui_k_e34afd00a8'
+msgstr '左摇杆-下'
+
+msgid 'lng_ui_k_e360a4cb7c'
+msgstr '代码同步'
+
+msgid 'lng_ui_k_e3736f6de2'
+msgstr '传送点'
+
+msgid 'lng_ui_k_e3759bba44'
+msgstr '视觉层 X 缩放'
+
+msgid 'lng_ui_k_e3cf912fb3'
+msgstr '选择路径'
+
+msgid 'lng_ui_k_e3f8f93d04'
+msgstr '优先选择未满级的调查战略，开启后将禁用下方的调查战略选项'
+
+msgid 'lng_ui_k_e4090eb70c'
+msgstr '正在下载'
+
+msgid 'lng_ui_k_e459c63414'
+msgstr '功能导览'
+
+msgid 'lng_ui_k_e4e62348c9'
+msgstr '左摇杆-左'
+
+msgid 'lng_ui_k_e53376fa06'
+msgstr '用户 ID'
+
+msgid 'lng_ui_k_e55ee4af20'
+msgstr '启用 Overlay'
+
+msgid 'lng_ui_k_e565932db8'
+msgstr '挑战配置-枯'
+
+msgid 'lng_ui_k_e5a5a9ae7f'
+msgstr '游戏在后台时暂停'
+
+msgid 'lng_ui_k_e5f71fc31e'
+msgstr '搜索'
+
+msgid 'lng_ui_k_e60725e762'
+msgstr '周三'
+
+msgid 'lng_ui_k_e616b3c3c7'
+msgstr '反向抠图'
+
+msgid 'lng_ui_k_e65f1ae282'
+msgstr '如何让AI打得更好？'
+
+msgid 'lng_ui_k_e6cb5714bb'
+msgstr '重置面板位置'
+
+msgid 'lng_ui_k_e6de746ff2'
+msgstr '截图读取失败'
+
+msgid 'lng_ui_k_e6ebbe2da6'
+msgstr '虚拟手柄'
+
+msgid 'lng_ui_k_e712878ac6'
+msgstr '可选安装或配置'
+
+msgid 'lng_ui_k_e7ce08f54f'
+msgstr '图像扣图'
+
+msgid 'lng_ui_k_e83a014e26'
+msgstr '强制更新'
+
+msgid 'lng_ui_k_e86a50a9c9'
+msgstr '需要安装或配置'
+
+msgid 'lng_ui_k_e8d5a05f68'
+msgstr 'B服为选择已有登录记录的用户进行登录，需要先手动登录游戏'
+
+msgid 'lng_ui_k_e8f9190b28'
+msgstr '十字键-上'
+
+msgid 'lng_ui_k_e9665de0c1'
+msgstr '右摇杆-下'
+
+msgid 'lng_ui_k_e9be1e5ee6'
+msgstr '目标版本的运行环境与当前不兼容'
+
+msgid 'lng_ui_k_e9e8054f8b'
+msgstr '邮件'
+
+msgid 'lng_ui_k_e9eb4ed196'
+msgstr '自动获取免费代理地址'
+
+msgid 'lng_ui_k_e9fb7a8c54'
+msgstr 'GitHub 代理'
+
+msgid 'lng_ui_k_ea3bec89d5'
+msgstr '刷满周期奖励'
+
+msgid 'lng_ui_k_ea6698a6b1'
+msgstr '体力刷本'
+
+msgid 'lng_ui_k_eab0d841a2'
+msgstr '避免途经点'
+
+msgid 'lng_ui_k_eac29371f9'
+msgstr '同步远程分支'
+
+msgid 'lng_ui_k_eb79cea638'
+msgstr '周五'
+
+msgid 'lng_ui_k_eb8204c65d'
+msgstr '每日次数'
+
+msgid 'lng_ui_k_eb9b1b7e79'
+msgstr '获取系统环境变量中的 UV'
+
+msgid 'lng_ui_k_ebad1dc2ab'
+msgstr '性能分析'
+
+msgid 'lng_ui_k_ec0cbd918d'
+msgstr '选择区域: 未选择'
+
+msgid 'lng_ui_k_ece709e7c8'
+msgstr 'Webhook 编码'
+
+msgid 'lng_ui_k_ed4a903ad9'
+msgstr '更新本地代码成功'
+
+msgid 'lng_ui_k_ed752639f1'
+msgstr '保存配置'
+
+msgid 'lng_ui_k_edb1d57ad7'
+msgstr '清华大学'
+
+msgid 'lng_ui_k_edb9ba1366'
+msgstr '自定义主题色'
+
+msgid 'lng_ui_k_ede69da8db'
+msgstr '已恢复为初始任务列表'
+
+msgid 'lng_ui_k_eeb6908870'
+msgstr '上一步'
+
+msgid 'lng_ui_k_eec5e483df'
+msgstr '运行前检查'
+
+msgid 'lng_ui_k_ef4c316231'
+msgstr 'A及以下'
+
+msgid 'lng_ui_k_ef9b34e968'
+msgstr '需更新'
+
+msgid 'lng_ui_k_efb87d3783'
+msgstr '显示 Template'
+
+msgid 'lng_ui_k_efda06d72c'
+msgstr '没有可用的图像进行分析'
+
+msgid 'lng_ui_k_effc47a774'
+msgstr 'GPU运算'
+
+msgid 'lng_ui_k_f0a5532e8b'
+msgstr '关闭用于调试模板文件 正常开启即可'
+
+msgid 'lng_ui_k_f0af540e46'
+msgstr '配置运行通知的推送方式或渠道，所有已配置的渠道都会启用'
+
+msgid 'lng_ui_k_f0fe0322d0'
+msgstr '正在安装 UV...'
+
+msgid 'lng_ui_k_f10e132214'
+msgstr 'Hex 颜色，例如 #f2f2f2'
+
+msgid 'lng_ui_k_f1194d6206'
+msgstr '推送铃声'
+
+msgid 'lng_ui_k_f11f71187a'
+msgstr '当期UP代理人'
+
+msgid 'lng_ui_k_f16847f496'
+msgstr '日志显示'
+
+msgid 'lng_ui_k_f16d5ed2e8'
+msgstr '合并操作'
+
+msgid 'lng_ui_k_f176e4587a'
+msgstr '手柄操控不可用'
+
+msgid 'lng_ui_k_f19bc87366'
+msgstr '模板管理'
+
+msgid 'lng_ui_k_f1d385e254'
+msgstr '邦布商店'
+
+msgid 'lng_ui_k_f1d4ff50f3'
+msgstr '自定义'
+
+msgid 'lng_ui_k_f230a7d812'
+msgstr '路线重试处理方式'
+
+msgid 'lng_ui_k_f26ef91424'
+msgstr '下载'
+
+msgid 'lng_ui_k_f2cbfafa62'
+msgstr '战斗-终结之役'
+
+msgid 'lng_ui_k_f2eebd82ce'
+msgstr '关机'
+
+msgid 'lng_ui_k_f31cd83842'
+msgstr '推送 URL'
+
+msgid 'lng_ui_k_f339cb39e6'
+msgstr '血量 ≥ x% 时 才会进行购买'
+
+msgid 'lng_ui_k_f397e2dd2e'
+msgstr '新增恶名狩猎计划'
+
+msgid 'lng_ui_k_f45c4e6567'
+msgstr '未安装'
+
+msgid 'lng_ui_k_f4c48c9627'
+msgstr '环境未同步，请点击默认安装更新'
+
+msgid 'lng_ui_k_f51e40bafc'
+msgstr '触发中断'
+
+msgid 'lng_ui_k_f53a544af4'
+msgstr '咖啡店在体力计划后运行可开启'
+
+msgid 'lng_ui_k_f546255948'
+msgstr '框选模式'
+
+msgid 'lng_ui_k_f562f75c64'
+msgstr '服务地址'
+
+msgid 'lng_ui_k_f5c3795be5'
+msgstr '官方'
+
+msgid 'lng_ui_k_f6a99887bb'
+msgstr '可下载'
+
+msgid 'lng_ui_k_f6f18e0979'
+msgstr '白名单'
+
+msgid 'lng_ui_k_f6f5bd3aa9'
+msgstr '检测当前代码分支'
+
+msgid 'lng_ui_k_f7151c2789'
+msgstr '只购买第一优先级'
+
+msgid 'lng_ui_k_f71739fbd2'
+msgstr '区域表格编辑'
+
+msgid 'lng_ui_k_f72c6ffa92'
+msgstr '键'
+
+msgid 'lng_ui_k_f764dd0d77'
+msgstr '拼接方向'
+
+msgid 'lng_ui_k_f77124f06f'
+msgstr '输入代理人英文名'
+
+msgid 'lng_ui_k_f7ff842b51'
+msgstr '更新合并配置文件'
+
+msgid 'lng_ui_k_f807887ac8'
+msgstr '企业微信机器人 Key'
+
+msgid 'lng_ui_k_f80e7f371b'
+msgstr '默认数量'
+
+msgid 'lng_ui_k_f83127025e'
+msgstr '当前图像'
+
+msgid 'lng_ui_k_f8410135a6'
+msgstr '首次运行，正在同步代码仓库...'
+
+msgid 'lng_ui_k_f86fcd5793'
+msgstr '创建虚拟环境成功'
+
+msgid 'lng_ui_k_f88134e8b7'
+msgstr '分摊到每天运行'
+
+msgid 'lng_ui_k_f89f4c7674'
+msgstr '此操作无法撤销。'
+
+msgid 'lng_ui_k_f8dfedcd8a'
+msgstr '已保存'
+
+msgid 'lng_ui_k_f9544656c6'
+msgstr '停止正在运行的应用，不能恢复'
+
+msgid 'lng_ui_k_f9773a4eab'
+msgstr 'HTTP 方法'
+
+msgid 'lng_ui_k_f9ac8d4741'
+msgstr '快捷手册'
+
+msgid 'lng_ui_k_fa044880d1'
+msgstr '编辑图标'
+
+msgid 'lng_ui_k_fa35d0ab39'
+msgstr '仅购买优先级'
+
+msgid 'lng_ui_k_fa675d122a'
+msgstr '这是一条测试消息'
+
+msgid 'lng_ui_k_fab5ad9c2a'
+msgstr '已完成悬赏委托 如错误可重置'
+
+msgid 'lng_ui_k_fabbbb14c2'
+msgstr '面板透明度(%)'
+
+msgid 'lng_ui_k_fb321f7b22'
+msgstr '1张卡片'
+
+msgid 'lng_ui_k_fb3440850a'
+msgstr '将空洞分摊到每天运行'
+
+msgid 'lng_ui_k_fb43d5ffa2'
+msgstr '原图'
+
+msgid 'lng_ui_k_fbb8705762'
+msgstr '从开始日起才会自动运行。当日未完成会顺延到次日，直到当周完成/结束'
+
+msgid 'lng_ui_k_fbecd9e3d4'
+msgstr '服务异常'
+
+msgid 'lng_ui_k_fc1e5d6617'
+msgstr '跳过计划'
+
+msgid 'lng_ui_k_fc227d289b'
+msgstr '下载完成'
+
+msgid 'lng_ui_k_fca9203c3a'
+msgstr '推送 Key'
+
+msgid 'lng_ui_k_fce87240df'
+msgstr '选择颜色过滤的颜色空间'
+
+msgid 'lng_ui_k_fd4fd2ac16'
+msgstr '右摇杆-按下'
+
+msgid 'lng_ui_k_fdc5810a64'
+msgstr '推送是否存档'
+
+msgid 'lng_ui_k_fe7509e0ed'
+msgstr '值'
+
+msgid 'lng_ui_k_fe8b1f4f99'
+msgstr '⚠ 已跳过此步骤'
+
+msgid 'lng_ui_k_fefd445754'
+msgstr '显示时间轴面板'
+
+msgid 'lng_ui_k_ff1324d808'
+msgstr '图像分析'
+
+msgid 'lng_ui_k_ff3200cc5d'
+msgstr '清除选择'
+
+msgid 'lng_ui_k_ff72c5a9c3'
+msgstr '美服'
+
+msgid 'lng_ui_k_ff7b9e05bb'
+msgstr '回退(5)'
+
+msgid 'lng_ui_k_ff9b680f56'
+msgstr '解压失败 准备重试'
+
+msgid 'lng_ui_k_ffaa395f6a'
+msgstr '建议版本'
+
+msgid 'lng_ui_k_ffd468b317'
+msgstr '自动闪避开关'
+
+msgid 'lng_ui_language_changed_successfully_please_restart_the'
+msgstr '语言切换成功，需要重启应用程序以生效'
+
+msgid 'lng_ui_last_run'
+msgstr '上次运行'
+
+msgid 'lng_ui_launch_onedragon'
+msgstr '启动一条龙'
+
+msgid 'lng_ui_launch_parameters'
+msgstr '启动参数'
+
+msgid 'lng_ui_lock_enemy'
+msgstr '锁定敌人'
+
+msgid 'lng_ui_login'
+msgstr '登录'
+
+msgid 'lng_ui_loop_commands'
+msgstr '循环指令'
+
+msgid 'lng_ui_lost_void_recognition'
+msgstr '迷失之地识别'
+
+msgid 'lng_ui_message_receiver'
+msgstr '消息接收者'
+
+msgid 'lng_ui_monitor_index'
+msgstr '显示器序号'
+
+msgid 'lng_ui_move_backward'
+msgstr '移动-后'
+
+msgid 'lng_ui_move_forward'
+msgstr '移动-前'
+
+msgid 'lng_ui_move_left'
+msgstr '移动-左'
+
+msgid 'lng_ui_move_right'
+msgstr '移动-右'
+
+msgid 'lng_ui_no_auto_sync'
+msgstr '不自动同步'
+
+msgid 'lng_ui_normal_attack'
+msgstr '普通攻击'
+
+msgid 'lng_ui_normally_no_need_to_enable'
+msgstr '正常无需开启'
+
+msgid 'lng_ui_not_selected'
+msgstr '未选择'
+
+msgid 'lng_ui_notice'
+msgstr '提示'
+
+msgid 'lng_ui_notification_method'
+msgstr '通知方式'
+
+msgid 'lng_ui_notorious_hunt'
+msgstr '恶名狩猎计划'
+
+msgid 'lng_ui_ocr_recognition'
+msgstr 'OCR识别'
+
+msgid 'lng_ui_ok'
+msgstr '确定'
+
+msgid 'lng_ui_onedragon'
+msgstr '一条龙'
+
+msgid 'lng_ui_only_affects_manual_game_launch_onedragon_will_a'
+msgstr '仅影响手动启动游戏，一条龙启动游戏会自动禁用 HDR'
+
+msgid 'lng_ui_open_source'
+msgstr '开源地址'
+
+msgid 'lng_ui_password'
+msgstr '密码'
+
+msgid 'lng_ui_pip_source'
+msgstr 'Pip源'
+
+msgid 'lng_ui_planned_runs'
+msgstr '计划次数'
+
+msgid 'lng_ui_please_select_a_configuration_to_download'
+msgstr '请选择一条配置进行下载。'
+
+msgid 'lng_ui_predefined_team'
+msgstr '预备编队'
+
+msgid 'lng_ui_press_key'
+msgstr '请按键'
+
+msgid 'lng_ui_proxy_address'
+msgstr '代理地址'
+
+msgid 'lng_ui_proxy_type'
+msgstr '代理类型'
+
+msgid 'lng_ui_python_download_source'
+msgstr 'Python下载源'
+
+msgid 'lng_ui_recommended_branch'
+msgstr '建议分支'
+
+msgid 'lng_ui_region_selection'
+msgstr '地区选择'
+
+msgid 'lng_ui_reset'
+msgstr '重置'
+
+msgid 'lng_ui_resource_download'
+msgstr '资源下载'
+
+msgid 'lng_ui_restart_later'
+msgstr '稍后重启'
+
+msgid 'lng_ui_restart_now'
+msgstr '立即重启'
+
+msgid 'lng_ui_restart_required_after_update_if_unable_to_run_t'
+msgstr '更新后需重启脚本生效。如不能运行，尝试使用安装器更新运行依赖，或更新安装器'
+
+msgid 'lng_ui_run_records'
+msgstr '运行记录'
+
+msgid 'lng_ui_runs_completed'
+msgstr '已运行次数'
+
+msgid 'lng_ui_save'
+msgstr '保存'
+
+msgid 'lng_ui_script_keys'
+msgstr '脚本按键'
+
+msgid 'lng_ui_select'
+msgstr '选择'
+
+msgid 'lng_ui_settings'
+msgstr '设置'
+
+msgid 'lng_ui_single_key_duration_seconds'
+msgstr '单次按键持续时间(秒)'
+
+msgid 'lng_ui_source_configuration'
+msgstr '源配置'
+
+msgid 'lng_ui_special_attack'
+msgstr '特殊攻击'
+
+msgid 'lng_ui_start_running'
+msgstr '开始运行'
+
+msgid 'lng_ui_static_background'
+msgstr '静态背景'
+
+msgid 'lng_ui_switch_character_next'
+msgstr '角色切换-下一个'
+
+msgid 'lng_ui_switch_character_previous'
+msgstr '角色切换-上一个'
+
+msgid 'lng_ui_toggle_hdr_status'
+msgstr '切换 HDR 状态'
+
+msgid 'lng_ui_ui_language'
+msgstr '界面语言'
+
+msgid 'lng_ui_ui_theme'
+msgstr '界面主题'
+
+msgid 'lng_ui_ultimate'
+msgstr '终结技'
+
+msgid 'lng_ui_user_token'
+msgstr '用户令牌'
+
+msgid 'lng_ui_version_poster'
+msgstr '版本海报'
+
+msgid 'lng_ui_video_store_agent_1'
+msgstr '影像店代理人-1'
+
+msgid 'lng_ui_video_store_agent_2'
+msgstr '影像店代理人-2'
+
+msgid 'lng_ui_weekly_entry_count'
+msgstr '每周进入次数'
+
+msgid 'lng_ui_welcome_to_onedragon'
+msgstr '欢迎使用一条龙'
+
+msgid 'lng_ui_welcome_to_zenless_zone_zero_onedragon'
+msgstr '欢迎使用绝区零一条龙'
+
+msgid 'lng_ui_window_size'
+msgstr '窗口尺寸'
+
+msgid 'lng_ui_wrong_password'
+msgstr '密码不对哦~'
+

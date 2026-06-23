@@ -12,6 +12,7 @@ from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.event import hollow_event_utils, resonium_utils
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class BambooMerchant(ZOperation):
@@ -28,11 +29,11 @@ class BambooMerchant(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt('邦布商人', 'game')
+            op_name=gt(Lng.GAME_K_01F3DE6F8F, 'game')
         )
 
-    @node_from(from_name='购买后确定')
-    @operation_node(name='画面识别', is_start_node=True)
+    @node_from(from_name=Lng.OP_K_2B795B81F3)
+    @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True)
     def check_screen(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('零号空洞-商店', '二级标题')
         result = self.round_by_ocr(self.last_screenshot, '交易', area=area, lcs_percent=1)
@@ -75,8 +76,8 @@ class BambooMerchant(ZOperation):
 
         return self.round_retry('未知画面', wait=1)
 
-    @node_from(from_name='画面识别', status=STATUS_LEVEL_1)
-    @operation_node(name='鸣徽交易')
+    @node_from(from_name=Lng.OP_K_0508FF47CA, status=STATUS_LEVEL_1)
+    @operation_node(Lng.OP_K_E26FD0303F)
     def choose_buy(self) -> OperationRoundResult:
         area = hollow_event_utils.get_event_text_area(self.ctx)
 
@@ -90,9 +91,9 @@ class BambooMerchant(ZOperation):
 
         return self.round_retry(status=result.status, wait=1)
 
-    @node_from(from_name='画面识别', status=STATUS_LEVEL_2_BUY)
-    @node_from(from_name='鸣徽交易')
-    @operation_node(name='选择鸣徽')
+    @node_from(from_name=Lng.OP_K_0508FF47CA, status=STATUS_LEVEL_2_BUY)
+    @node_from(from_name=Lng.OP_K_E26FD0303F)
+    @operation_node(Lng.OP_K_199AB82C5A)
     def choose_item(self) -> OperationRoundResult:
         price_ocr_result_map = self._ocr_price_area(self.last_screenshot)
         price_pos_list = [i.center for mrl in price_ocr_result_map.values() for i in mrl]
@@ -100,7 +101,7 @@ class BambooMerchant(ZOperation):
         desc_ocr_result_map = self._ocr_desc_area(self.last_screenshot)
         item_list = []
         pos_list = []
-        # 只保留有价格的
+        # See code.
         for ocr_result, mrl in desc_ocr_result_map.items():
             item = self.ctx.withered_domain.data_service.match_resonium_by_ocr_full(ocr_result)
             log.info('%s 匹配鸣徽 %s' % (ocr_result, item.name if item is not None else 'none'))
@@ -149,13 +150,13 @@ class BambooMerchant(ZOperation):
         ocr_result_map = self.ctx.ocr.run_ocr(to_ocr)
         for ocr_result, mrl in ocr_result_map.items():
             digit = str_utils.get_positive_digits(ocr_result, None)
-            if digit is None:  # 忽略没有数字的
+            if digit is None:  # See code.
                 continue
             mrl.add_offset(area.left_top)
             result_result_map[ocr_result] = mrl
 
         if len(result_result_map) == 0:
-            # 没有识别的情况 可能是价格为0识别不到 额外再每个价格格子识别一次
+            # 0
             for i in range(2, 4):
                 for j in range(1, i+1):
                     area = self.ctx.screen_loader.get_area('零号空洞-商店', f'商品价格-{i}-{j}')
@@ -164,14 +165,14 @@ class BambooMerchant(ZOperation):
                     mask = cv2_utils.dilate(mask, 2)
                     to_ocr = cv2.cvtColor(mask, cv2.COLOR_GRAY2RGB)
                     # cv2_utils.show_image(to_ocr, wait=0)
-                    # 底层onnx的ocr 使用 run_ocr 会对只有一个0的情况识别不到 只能用这个方法
+                    # onnxocr  run_ocr 0
                     ocr_result = self.ctx.ocr.run_ocr_single_line(to_ocr)
-                    for special_char in ['.', '。', 'o', 'O']:  # 0 有可能被识别成其它字符 特殊处理
+                    for special_char in ['.', '。', 'o', 'O']:  # 0
                         ocr_result = ocr_result.replace(special_char, '0')
                     digit = str_utils.get_positive_digits(ocr_result, None)
                     if digit is None:
                         continue
-                    # 构造返回结果
+                    # See code.
                     digit_str = str(digit)
                     if digit_str not in result_result_map:
                         result_result_map[digit_str] = MatchResultList(only_best=False)
@@ -191,27 +192,27 @@ class BambooMerchant(ZOperation):
 
         return ocr_result_map
 
-    @node_from(from_name='选择鸣徽')
-    @operation_node(name='购买')
+    @node_from(from_name=Lng.OP_K_199AB82C5A)
+    @operation_node(Lng.GAME_K_BDC336339C)
     def buy(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-商店', '商品购买区域')
 
-    @node_from(from_name='购买')
-    @operation_node(name='购买后确定')
+    @node_from(from_name=Lng.GAME_K_BDC336339C)
+    @operation_node(Lng.OP_K_2B795B81F3)
     def confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-商店', '购买后确定',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='画面识别', status=STATUS_LEVEL_2_UPGRADE)
-    @operation_node(name='鸣徽催化')
+    @node_from(from_name=Lng.OP_K_0508FF47CA, status=STATUS_LEVEL_2_UPGRADE)
+    @operation_node(Lng.OP_K_C9EC594B98)
     def upgrade_resonium(self) -> OperationRoundResult:
         return self.round_success()
 
-    @node_from(from_name='画面识别', status=NOT_TO_BUY)
-    @node_from(from_name='选择鸣徽', status=NOT_TO_BUY)
-    @node_from(from_name='鸣徽催化')
-    @node_from(from_name='鸣徽交易', success=False)  # 在第一层找到选项 就退出
-    @operation_node(name='返回')
+    @node_from(from_name=Lng.OP_K_0508FF47CA, status=NOT_TO_BUY)
+    @node_from(from_name=Lng.OP_K_199AB82C5A, status=NOT_TO_BUY)
+    @node_from(from_name=Lng.OP_K_C9EC594B98)
+    @node_from(from_name=Lng.OP_K_E26FD0303F, success=False)  # See code.
+    @operation_node(Lng.UI_K_5F411223CA)
     def back(self) -> OperationRoundResult:
         result1 = self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-商店', '右上角-返回',
                                                     success_wait=1.5, retry_wait=1)

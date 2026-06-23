@@ -14,18 +14,25 @@ def detect_language():
         system_locale = locale.getdefaultlocale()[0]
         if system_locale and system_locale.startswith('zh'):
             return 'zh'
+        elif system_locale and system_locale.startswith('th'):
+            return 'th'
         else:
             return 'en'
     except Exception:
         return 'zh'
 
 
-def detect_and_set_default_language():
-    """
-    检测系统语言并设置为默认语言
-    :return:
-    """
+def detect_and_set_default_language() -> str:
+    """检测系统语言并设置为默认语言"""
     return update_default_lang(detect_language())
+
+
+def init_ui_language(ui_language: str) -> str:
+    """Apply UI language before any widgets call gt(). ui_language: auto|zh|en|th."""
+    if ui_language == 'auto':
+        return detect_and_set_default_language()
+    return update_default_lang(ui_language)
+
 
 def get_translations(model: str, lang: str):
     """
@@ -36,12 +43,12 @@ def get_translations(model: str, lang: str):
     """
     translate_path = os_utils.get_resource_path('assets', 'text', 'output')
     lang_dir = os.path.join(translate_path, lang, 'LC_MESSAGES', f'{model}.mo')
-    # 未有对应的文本mo文件
+    # mo
     if not os.path.exists(lang_dir):
         return None
     gettext.bindtextdomain(model, translate_path)
     translation = gettext.translation(model, localedir=translate_path, languages=[lang])
-    # 注册翻译函数为全局函数
+    # See code.
     translation.install()
     return translation
 
@@ -74,9 +81,11 @@ def coalesce_gt(msg: str | None, default: str, model: str = 'ui', lang: str | No
     return gt(msg if msg is not None else default, model, lang)
 
 
-def update_default_lang(lang: str):
+def update_default_lang(lang: str) -> str:
     global _default_lang
     _default_lang = lang
+    _gt.clear()
+    return lang
 
 
 def get_default_lang() -> str:

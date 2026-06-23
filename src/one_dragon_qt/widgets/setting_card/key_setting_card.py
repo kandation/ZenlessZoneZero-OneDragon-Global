@@ -13,6 +13,7 @@ from one_dragon_qt.utils.layout_utils import Margins, IconSize
 from one_dragon_qt.widgets.adapter_init_mixin import AdapterInitMixin
 from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAdapter
+from one_dragon.i18n import Lng
 
 
 class KeyEventWorker(QObject):
@@ -49,18 +50,18 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
         )
         AdapterInitMixin.__init__(self)
 
-        # 初始化 PushButton
+        # PushButton
         self.value: str = ''
         self.btn = PushButton(text='', parent=self)
         self.btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn.clicked.connect(self._on_btn_clicked)
 
-        # 初始化监听器和键盘事件工作者
-        self.button_listener = None  # 按键监听
+        # See code.
+        self.button_listener = None  # See code.
         self.key_worker = KeyEventWorker()
         self.key_worker.key_pressed.connect(self._on_key_signal)
 
-        # 布局处理
+        # See code.
         self.hBoxLayout.addWidget(self.btn, 1, Qt.AlignmentFlag.AlignRight)
         self.hBoxLayout.addSpacing(16)
 
@@ -73,7 +74,7 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
             self.button_listener = PcButtonListener(
                 self._on_key_press, listen_keyboard=True, listen_mouse=True
             )
-            self.btn.setText(gt('请按键'))
+            self.btn.setText(gt(Lng.UI_PRESS_KEY))
             self.button_listener.start()
         else:
             self._stop_listener()

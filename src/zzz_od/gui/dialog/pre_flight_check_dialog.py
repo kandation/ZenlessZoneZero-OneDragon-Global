@@ -5,20 +5,21 @@ from qfluentwidgets import BodyLabel, MessageBoxBase, SubtitleLabel
 
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class PreFlightCheckDialog(MessageBoxBase):
 
     def __init__(self, issues: list[str], parent: QWidget | None = None):
         MessageBoxBase.__init__(self, parent)
-        self.yesButton.setText(gt('前往配置'))
-        self.cancelButton.setText(gt('仍然继续'))
+        self.yesButton.setText(gt(Lng.UI_K_C70A9B048F))
+        self.cancelButton.setText(gt(Lng.UI_K_170A741A79))
 
-        self.titleLabel = SubtitleLabel(gt('运行前检查'))
+        self.titleLabel = SubtitleLabel(gt(Lng.UI_K_EEC5E483DF))
         self.viewLayout.addWidget(self.titleLabel)
         self.viewLayout.addSpacing(8)
 
-        self.viewLayout.addWidget(BodyLabel(gt('以下配置项未就绪，可能影响正常运行：')))
+        self.viewLayout.addWidget(BodyLabel(gt(Lng.UI_K_7753F550A6)))
         self.viewLayout.addSpacing(4)
 
         for issue in issues:
@@ -36,14 +37,14 @@ def check_pre_flight(ctx: ZContext) -> list[tuple[str, str, str | None]]:
 
     if not ctx.game_account_config.game_path:
         issues.append((
-            '未设置游戏路径 - 请在「账户管理 → 多账户管理 → 当前账户设置」中配置',
+            gt(Lng.UI_K_82B16C952F),
             'app_accounts_interface',
             None,
         ))
 
     if not yolo_config_utils.is_model_existed('flash_classifier', ctx.model_config.flash_classifier):
         issues.append((
-            '闪光识别模型未下载 - 请在「设置 → 资源下载」中下载',
+            gt(Lng.UI_K_6D9083C9E9),
             'app_setting_interface',
             'resource_download_interface',
         ))

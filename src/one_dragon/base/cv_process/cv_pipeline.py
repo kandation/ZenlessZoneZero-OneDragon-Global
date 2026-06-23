@@ -27,14 +27,14 @@ class CvPipeline:
         :return: 包含所有结果的上下文
         """
         context = CvPipelineContext(source_image, service=service, debug_mode=debug_mode, start_time=start_time, timeout=timeout)
-        pipeline_start_time = context.start_time  # 使用context的开始时间
+        pipeline_start_time = context.start_time  # context
 
         for _, step in enumerate(self.steps):
-            # 在每一步开始前检查超时
+            # See code.
             if context.check_timeout():
                 context.error_str = f"流水线执行超时 (限制 {context.timeout} 秒)"
                 context.success = False
-                break  # 超时则中断后续步骤
+                break  # See code.
 
             step_start_time = time.time()
             step.execute(context)

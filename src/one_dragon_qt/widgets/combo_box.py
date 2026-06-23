@@ -28,18 +28,18 @@ class ComboBox(qtComboBox, AdapterInitMixin):
         old_len, new_len = len(self.items), len(items)
         new_idx = -1
 
-        # 更新已有选项和查找当前选项索引
+        # See code.
         for i in range(min(old_len, new_len)):
             self.setItemText(i, items[i].ui_text)
             self.setItemData(i, items[i].value)
             if items[i].value == old_data:
                 new_idx = i
 
-        # 移除多余的选项
+        # See code.
         for i in range(new_len, old_len):
             self.removeItem(new_len)
 
-        # 添加新选项
+        # See code.
         for i in range(old_len, new_len):
             item = items[i]
             self.addItem(item.ui_text, userData=item.value)

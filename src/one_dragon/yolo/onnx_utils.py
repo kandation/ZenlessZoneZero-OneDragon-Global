@@ -16,15 +16,15 @@ def scale_input_image_u(image: MatLike, onnx_input_width: int, onnx_input_height
     """
     img_height, img_width = image.shape[:2]
 
-    # 将图像缩放到模型的输入尺寸中较短的一边
+    # See code.
     min_scale = min(onnx_input_height / img_height, onnx_input_width / img_width)
 
-    # 未进行padding之前的尺寸
+    # padding
     scale_height = int(round(img_height * min_scale))
     scale_width = int(round(img_width * min_scale))
 
-    # 缩放到目标尺寸
-    if onnx_input_height != img_height or onnx_input_width != img_width:  # 需要缩放
+    # See code.
+    if onnx_input_height != img_height or onnx_input_width != img_width:  # See code.
         input_img = np.full(shape=(onnx_input_height, onnx_input_width, 3),
                             fill_value=114, dtype=np.uint8)
         scale_img = cv2.resize(image, (scale_width, scale_height), interpolation=cv2.INTER_LINEAR)
@@ -32,7 +32,7 @@ def scale_input_image_u(image: MatLike, onnx_input_width: int, onnx_input_height
     else:
         input_img = image
 
-    # 缩放后最后的处理
+    # See code.
     input_img = input_img / 255.0
     input_img = input_img.transpose(2, 0, 1)
     input_tensor = input_img[np.newaxis, :, :, :].astype(np.float32)

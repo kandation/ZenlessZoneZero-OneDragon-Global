@@ -5,52 +5,53 @@ from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.enter_game.enter_game import EnterGame
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class SwitchAccount(ZOperation):
 
     def __init__(self, ctx: ZContext):
         self.ctx: ZContext = ctx
-        ZOperation.__init__(self, ctx, op_name=gt('切换账号'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_SWITCH_ACCOUNT))
 
-    @operation_node(name='打开菜单', is_start_node=True)
+    @operation_node(Lng.OP_K_5BF7867E33, is_start_node=True)
     def open_menu(self) -> OperationRoundResult:
         return self.round_by_goto_screen(screen_name='菜单')
 
-    @node_from(from_name='打开菜单')
-    @operation_node(name='点击更多')
+    @node_from(from_name=Lng.OP_K_5BF7867E33)
+    @operation_node(Lng.OP_K_D308EC249F)
     def click_more(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('菜单', '底部列表')
         return self.round_by_ocr_and_click(self.last_screenshot, '更多', area=area,
                                            success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击更多')
-    @operation_node(name='更多选择登出')
+    @node_from(from_name=Lng.OP_K_D308EC249F)
+    @operation_node(Lng.OP_K_FDA947AE04)
     def more_click_logout(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('菜单', '更多功能')
         return self.round_by_ocr_and_click(self.last_screenshot, '登出', area=area,
                                            success_wait=1, retry_wait=1)
 
-    @node_from(from_name='更多选择登出')
-    @operation_node(name='更多登出确认')
+    @node_from(from_name=Lng.OP_K_FDA947AE04)
+    @operation_node(Lng.OP_K_FF3D400D56)
     def more_logout_confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '菜单', '更多登出确认',
                                                  success_wait=10, retry_wait=1)
 
-    @node_from(from_name='更多登出确认')
-    @operation_node(name='等待切换账号可按', node_max_retry_times=20)
+    @node_from(from_name=Lng.OP_K_FF3D400D56)
+    @operation_node(Lng.OP_K_BD846A5596, node_max_retry_times=20)
     def wait_switch_can_click(self) -> OperationRoundResult:
-        # 国服
+        # See code.
         result = self.round_by_find_area(self.last_screenshot, '打开游戏', '点击进入游戏',
                                          retry_wait=1)
-        # B服
+        # B
         if not result.is_success:
             result = self.round_by_find_area(self.last_screenshot, '打开游戏', 'B服新-登录记录',
                                              retry_wait=1)
         return result
 
-    @node_from(from_name='等待切换账号可按')
-    @operation_node(name='进入游戏')
+    @node_from(from_name=Lng.OP_K_BD846A5596)
+    @operation_node(Lng.OP_ENTER_GAME)
     def enter_game(self) -> OperationRoundResult:
         op = EnterGame(self.ctx, switch=True)
         return self.round_by_op_result(op.execute())

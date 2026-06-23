@@ -48,8 +48,8 @@ class GdiScreencapperBase(ScreencapperBase):
         self.cleanup()
 
         try:
-            # 使用屏幕 DC 来创建兼容 DC，这样可以避免窗口跨屏幕移动导致 DC 不兼容的问题
-            # 同时也解决了共享模式下 mfcDC 与实时获取的 hwndDC 可能不匹配的问题
+            # DC  DC， DC
+            # mfcDC  hwndDC
             temp_dc = ctypes.windll.user32.GetDC(0)
             if not temp_dc:
                 raise Exception('无法获取屏幕设备上下文')
@@ -62,7 +62,7 @@ class GdiScreencapperBase(ScreencapperBase):
                 self.ctx.mfcDC = mfcDC
                 return True
             finally:
-                # 立即释放临时 DC
+                # DC
                 ctypes.windll.user32.ReleaseDC(0, temp_dc)
         except Exception:
             log.debug(f"初始化 {self.__class__.__name__} 失败", exc_info=True)
@@ -72,19 +72,19 @@ class GdiScreencapperBase(ScreencapperBase):
     def cleanup(self):
         """清理 GDI 相关资源"""
         with self._lock:
-            # 如果没有任何资源，直接清理字段并返回
+            # ，
             if not (self.ctx.mfcDC or self.ctx.saveBitMap):
                 self._clear_fields()
                 return
 
-            # 删除位图
+            # See code.
             if self.ctx.saveBitMap:
                 try:
                     ctypes.windll.gdi32.DeleteObject(self.ctx.saveBitMap)
                 except Exception:
                     log.debug("删除 saveBitMap 失败", exc_info=True)
 
-            # 删除兼容 DC
+            # DC
             if self.ctx.mfcDC:
                 try:
                     ctypes.windll.gdi32.DeleteDC(self.ctx.mfcDC)
@@ -129,13 +129,13 @@ class GdiScreencapperBase(ScreencapperBase):
                 return None
 
             try:
-                # 更新 context 中的临时参数
+                # context
                 self.ctx.hwnd = hwnd
                 self.ctx.hwndDC = hwndDC
                 self.ctx.src_x = src_x
                 self.ctx.src_y = src_y
 
-                # 检查是否需要重新创建位图资源
+                # See code.
                 if (
                     self.ctx.saveBitMap == 0
                     or self.ctx.width != width
@@ -162,17 +162,17 @@ class GdiScreencapperBase(ScreencapperBase):
         Returns:
             截图数组，失败返回 None
         """
-        # 第一次尝试截图
+        # See code.
         screenshot = self._capture_and_convert_bitmap(self.ctx)
 
         if screenshot is not None:
             return screenshot
 
-        # 如果失败，尝试重新初始化 mfcDC 并重试
+        # ， mfcDC
         if not self.init():
             return None
 
-        # 重新初始化后重建位图资源
+        # See code.
         recreate_success = self._recreate_bitmap_resources(width, height)
         if not recreate_success:
             return None
@@ -192,7 +192,7 @@ class GdiScreencapperBase(ScreencapperBase):
         if width <= 0 or height <= 0:
             return False
 
-        # 删除旧位图，并先清空上下文里的位图/指针，避免悬挂引用
+        # ，/，
         if self.ctx.saveBitMap:
             try:
                 ctypes.windll.gdi32.DeleteObject(self.ctx.saveBitMap)
@@ -204,8 +204,8 @@ class GdiScreencapperBase(ScreencapperBase):
         self.ctx.width = 0
         self.ctx.height = 0
 
-        # 使用屏幕 DC 创建位图，确保与 mfcDC (也是基于屏幕 DC 创建) 兼容
-        # 避免因为 hwndDC 与 mfcDC 不兼容导致 SelectObject 失败
+        # DC ， mfcDC ( DC )
+        # hwndDC  mfcDC  SelectObject
         screen_dc = ctypes.windll.user32.GetDC(0)
         if not screen_dc:
             log.error("无法获取屏幕 DC")
@@ -237,7 +237,7 @@ class GdiScreencapperBase(ScreencapperBase):
         Returns:
             (saveBitMap, buffer, bmpinfo_buffer) 元组
         """
-        # 创建位图信息结构
+        # See code.
         bmpinfo_buffer = ctypes.create_string_buffer(40)
         ctypes.c_uint32.from_address(ctypes.addressof(bmpinfo_buffer)).value = 40
         ctypes.c_int32.from_address(ctypes.addressof(bmpinfo_buffer) + 4).value = width
@@ -286,11 +286,11 @@ class GdiScreencapperBase(ScreencapperBase):
         try:
             prev_obj = ctypes.windll.gdi32.SelectObject(ctx.mfcDC, ctx.saveBitMap)
 
-            # 调用具体的截图方法（由子类实现）
+            # （）
             if not self._do_capture(ctx):
                 return None
 
-            # 直接从 DIBSection 内存构建 numpy 数组
+            # DIBSection  numpy
             size = ctx.width * ctx.height * 4
             array_type = ctypes.c_ubyte * size
             buffer_array = ctypes.cast(ctx.buffer, ctypes.POINTER(array_type)).contents

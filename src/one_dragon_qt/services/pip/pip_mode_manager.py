@@ -105,15 +105,15 @@ class PipModeManager:
     def _do_poll(self) -> None:
         controller = self.ctx.controller
 
-        # 阶段 1: controller 还不存在，继续等待
+        # 1: controller ，
         if controller is None:
             return
 
-        # controller 发生了更换，重置资源重新等待
+        # controller ，
         if self._controller is not None and self._controller is not controller:
             self._release_resources()
 
-        # 阶段 2: 绑定 controller 并初始化截图控制器
+        # 2:  controller
         if self._controller is None:
             if not controller.is_game_window_ready:
                 return
@@ -127,7 +127,7 @@ class PipModeManager:
         if not game_win.is_win_valid:
             return
 
-        # 阶段 3: 前台/后台切换
+        # 3: /
         if game_win.is_win_active:
             self._dismissed = False
             if self._pip_window is not None and self._pip_window.isVisible():

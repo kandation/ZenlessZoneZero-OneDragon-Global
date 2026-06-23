@@ -11,13 +11,13 @@ class ZContext(OneDragonContext):
 
         OneDragonContext.__init__(self)
 
-        # 后续所有用到自动战斗的 都统一设置到这个里面
+        # See code.
         from zzz_od.auto_battle.auto_battle_context import AutoBattleContext
         self.auto_battle_context: AutoBattleContext = AutoBattleContext(self)
 
-    #------------------- 需要懒加载的都使用 @cached_property -------------------#
+    # -------------------  @cached_property -------------------#
 
-    #------------------- 以下是 游戏/脚本级别的 -------------------#
+    # -------------------  / -------------------#
 
     @cached_property
     def model_config(self):
@@ -60,7 +60,7 @@ class ZContext(OneDragonContext):
         )
         return WitheredDomainContext(self)
 
-    #------------------- 以下是 账号实例级别的 需要在 reload_instance_config 中刷新 -------------------#
+    # -------------------    reload_instance_config  -------------------#
 
     @cached_property
     def game_config(self):
@@ -122,16 +122,16 @@ class ZContext(OneDragonContext):
                 standard_width=self.project_config.screen_standard_width,
                 standard_height=self.project_config.screen_standard_height
             )
-            # 初始化窗口标题
+            # See code.
             self.controller.set_window_title(self._get_win_title())
 
     def init_for_application(self) -> None:
-        self.map_service.reload()  # 传送需要用的数据
-        self.compendium_service.reload()  # 快捷手册
-        self.auto_battle_context.init_screen_area()  # 自动战斗相关的区域 依赖 ScreenLoader
+        self.map_service.reload()  # See code.
+        self.compendium_service.reload()  # See code.
+        self.auto_battle_context.init_screen_area()  # ScreenLoader
 
     def init_others(self) -> None:
-        self.telemetry.initialize()  # 遥测
+        self.telemetry.initialize()  # See code.
 
     def after_app_shutdown(self) -> None:
         """
@@ -140,7 +140,7 @@ class ZContext(OneDragonContext):
         if hasattr(self, 'telemetry') and self.telemetry:
             self.telemetry.shutdown()
 
-        # 上层清理依赖框架服务(如 StateRecordService)，必须先于框架清理
+        # ( StateRecordService)，
         self.withered_domain.after_app_shutdown()
         self.auto_battle_context.after_app_shutdown()
 

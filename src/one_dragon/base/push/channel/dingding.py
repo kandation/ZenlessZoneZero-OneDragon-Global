@@ -85,23 +85,23 @@ class DingDingBot(PushChannel):
             if not ok:
                 return False, msg
 
-            # 生成时间戳和签名
+            # See code.
             timestamp = str(round(time.time() * 1000))
             sign = self._generate_sign(secret, timestamp)
-            # 构建消息内容
+            # See code.
             message_data = {
                 "msgtype": "markdown",
                 "markdown": {
                     "title": f"{title}\n{content}",
-                    #需要在"title"中添加消息具体内容{content},否则钉钉在系统通知栏只显示{title}部分无法识别对应的具体步骤
+                    # "title"{content},{title}
                     "text": f"## {title}\n\n{content}"
                 }
             }
 
-            # 发送请求
+            # See code.
             headers = {'Content-Type': 'application/json'}
 
-            # 构建请求URL与查询参数（由 requests 进行 URL 编码）
+            # URL（ requests  URL ）
             webhook_base = "https://oapi.dingtalk.com/robot/send"
             params = {
                 "access_token": token,

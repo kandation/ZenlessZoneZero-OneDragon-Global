@@ -17,16 +17,16 @@ class RedemptionCodeConfig:
     """
 
     def __init__(self) -> None:
-        # 用户配置
+        # See code.
         self.user_config = YamlConfig('redemption_codes')
-        # 示例配置 - 使用 read_sample_only 始终读取 sample 文件
+        # -  read_sample_only  sample
         self.sample_config = YamlConfig('redemption_codes', read_sample_only=True)
 
     def _get_codes_from_config(self, config: YamlConfig) -> dict[str, int]:
         """从配置中获取兑换码字典 {code: end_dt}，返回副本"""
         codes = config.get('codes', {})
         if isinstance(codes, dict):
-            # 返回副本，避免直接修改原数据
+            # ，
             return dict(codes)
         return {}
 
@@ -45,10 +45,10 @@ class RedemptionCodeConfig:
         """获取合并后的兑换码字典（用户配置优先）"""
         merged: dict[str, int] = {}
 
-        # 先从 sample 配置读取
+        # sample
         merged.update(self._get_codes_from_config(self.sample_config))
 
-        # 再用用户配置覆盖（用户配置优先）
+        # （）
         merged.update(self._get_codes_from_config(self.user_config))
 
         return merged
@@ -69,7 +69,7 @@ class RedemptionCodeConfig:
         if not code:
             return
 
-        # 获取当前用户配置的兑换码
+        # See code.
         user_codes = self._get_codes_from_config(self.user_config)
         user_codes[code] = end_dt
         self.user_config.update('codes', user_codes)
@@ -84,11 +84,11 @@ class RedemptionCodeConfig:
         """
         user_codes = self._get_codes_from_config(self.user_config)
 
-        # 如果是修改兑换码名称，先删除旧的
+        # ，
         if old_code != new_code and old_code in user_codes:
             del user_codes[old_code]
 
-        # 添加/更新新的
+        # /
         new_code = new_code.strip()
         if new_code:
             user_codes[new_code] = end_dt

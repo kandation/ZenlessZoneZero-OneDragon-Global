@@ -41,6 +41,7 @@ from zzz_od.config.game_config import (
     GamepadTypeEnum,
 )
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class SettingGameInterface(VerticalScrollInterface):
@@ -52,7 +53,7 @@ class SettingGameInterface(VerticalScrollInterface):
             self,
             object_name='setting_game_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='游戏设置'
+            nav_text_cn=Lng.UI_GAME_SETTINGS
         )
         self.ctx: ZContext = ctx
 
@@ -61,8 +62,8 @@ class SettingGameInterface(VerticalScrollInterface):
 
         self.help_opt = HelpCard(
             url='https://one-dragon.com/zzz/zh/setting_game.html',
-            title='设置说明',
-            content='游戏路径、输入方式等基础设置，建议首次使用前检查一遍',
+            title=gt(Lng.UI_K_AB558285EE),
+            content=gt(Lng.UI_K_A87AD1F94C),
         )
         content_widget.add_widget(self.help_opt)
 
@@ -73,20 +74,20 @@ class SettingGameInterface(VerticalScrollInterface):
         return content_widget
 
     def _get_basic_group(self) -> QWidget:
-        basic_group = SettingCardGroup(gt('游戏基础'))
+        basic_group = SettingCardGroup(gt(Lng.UI_GAME_BASIC))
 
-        self.input_way_opt = ComboBoxSettingCard(icon=FluentIcon.CLIPPING_TOOL, title='输入方式',
+        self.input_way_opt = ComboBoxSettingCard(icon=FluentIcon.CLIPPING_TOOL, title=gt(Lng.UI_INPUT_METHOD),
                                                  options_enum=TypeInputWay)
         basic_group.addSettingCard(self.input_way_opt)
 
         basic_group.addSettingCard(self._get_background_mode_group())
 
-        self.hdr_btn_enable = PushButton(text=gt('启用 HDR'), icon=FluentIcon.SETTING, parent=self)
+        self.hdr_btn_enable = PushButton(text=gt(Lng.UI_K_35B2F5A67C), icon=FluentIcon.SETTING, parent=self)
         self.hdr_btn_enable.clicked.connect(self._on_hdr_enable_clicked)
-        self.hdr_btn_disable = PushButton(text=gt('禁用 HDR'), icon=FluentIcon.SETTING, parent=self)
+        self.hdr_btn_disable = PushButton(text=gt(Lng.UI_K_2AB15A00FE), icon=FluentIcon.SETTING, parent=self)
         self.hdr_btn_disable.clicked.connect(self._on_hdr_disable_clicked)
-        self.hdr_btn = MultiPushSettingCard(icon=FluentIcon.SETTING, title='切换 HDR 状态',
-                                            content='仅影响手动启动游戏，一条龙启动游戏会自动禁用 HDR',
+        self.hdr_btn = MultiPushSettingCard(icon=FluentIcon.SETTING, title=gt(Lng.UI_TOGGLE_HDR_STATUS),
+                                            content=gt(Lng.UI_ONLY_AFFECTS_MANUAL_GAME_LAUNCH_ONEDRAGON_WILL_A),
                                             btn_list=[self.hdr_btn_disable, self.hdr_btn_enable])
         basic_group.addSettingCard(self.hdr_btn)
 
@@ -98,31 +99,31 @@ class SettingGameInterface(VerticalScrollInterface):
         """后台模式开关 + 手柄动作键配置组（Xbox 和 DS4 各一套）。"""
         background_group = ExpandSettingCardGroup(
             icon=FluentIcon.ROBOT,
-            title='后台模式（测试版）',
-            content='需要虚拟手柄驱动和 PrintWindow 截图方式。运行时会短暂抢占鼠标进行点击操作，无需游戏窗口置顶。请勿在前台玩支持手柄的游戏。',
+            title=gt(Lng.UI_K_C34D6B3981),
+            content=gt(Lng.UI_K_A3588867E4),
         )
 
         self.background_mode_switch = SwitchSettingCard(
-            icon=FluentIcon.ROBOT, title='后台模式（测试版）',
+            icon=FluentIcon.ROBOT, title=gt(Lng.UI_K_C34D6B3981),
         )
         self.background_mode_switch.value_changed.connect(self._on_background_mode_changed)
         background_group.addHeaderWidget(self.background_mode_switch.btn)
 
         self.background_gamepad_type_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GAME, title='后台手柄类型',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_3837ABE638),
             options_enum=GamepadTypeEnum,
         )
         self.background_gamepad_type_opt.value_changed.connect(self._toggle_action_cards)
         background_group.addHeaderWidget(self.background_gamepad_type_opt.combo_box)
 
         self.mouse_flash_duration_opt = DoubleSpinBoxSettingCard(
-            icon=FluentIcon.SPEED_HIGH, title='闪切时长（秒）',
-            content='后台模式切换键鼠输入时的前台停留时长，过小可能切换失败',
+            icon=FluentIcon.SPEED_HIGH, title=gt(Lng.UI_K_AE0056A969),
+            content=gt(Lng.UI_K_B5429C69D2),
             minimum=0.01, maximum=0.2, step=0.01,
         )
         background_group.addSettingCard(self.mouse_flash_duration_opt)
 
-        # Xbox 动作键卡片
+        # Xbox
         self._xbox_action_cards: dict[str, GamepadActionKeyCard] = {}
         for action in GamepadActionEnum:
             action_name: str = action.value.value
@@ -137,7 +138,7 @@ class SettingGameInterface(VerticalScrollInterface):
             self._xbox_action_cards[action_name] = card
             background_group.addSettingCard(card)
 
-        # DS4 动作键卡片
+        # DS4
         self._ds4_action_cards: dict[str, GamepadActionKeyCard] = {}
         for action in GamepadActionEnum:
             action_name: str = action.value.value
@@ -155,26 +156,26 @@ class SettingGameInterface(VerticalScrollInterface):
         return background_group
 
     def _get_launch_argument_group(self) -> QWidget:
-        launch_argument_group = ExpandSettingCardGroup(icon=FluentIcon.SETTING, title='启动参数')
+        launch_argument_group = ExpandSettingCardGroup(icon=FluentIcon.SETTING, title=gt(Lng.UI_LAUNCH_PARAMETERS))
 
-        self.launch_argument_switch = SwitchSettingCard(icon=FluentIcon.SETTING, title='启动参数')
+        self.launch_argument_switch = SwitchSettingCard(icon=FluentIcon.SETTING, title=gt(Lng.UI_LAUNCH_PARAMETERS))
         launch_argument_group.addHeaderWidget(self.launch_argument_switch.btn)
 
-        self.screen_size_opt = ComboBoxSettingCard(icon=FluentIcon.FIT_PAGE, title='窗口尺寸', options_enum=ScreenSizeEnum)
+        self.screen_size_opt = ComboBoxSettingCard(icon=FluentIcon.FIT_PAGE, title=gt(Lng.UI_WINDOW_SIZE), options_enum=ScreenSizeEnum)
         launch_argument_group.addSettingCard(self.screen_size_opt)
 
-        self.full_screen_opt = ComboBoxSettingCard(icon=FluentIcon.FULL_SCREEN, title='全屏', options_enum=FullScreenEnum)
+        self.full_screen_opt = ComboBoxSettingCard(icon=FluentIcon.FULL_SCREEN, title=gt(Lng.UI_FULLSCREEN), options_enum=FullScreenEnum)
         launch_argument_group.addSettingCard(self.full_screen_opt)
 
-        self.popup_window_switch = SwitchSettingCard(icon=FluentIcon.LAYOUT, title='无边框窗口')
+        self.popup_window_switch = SwitchSettingCard(icon=FluentIcon.LAYOUT, title=gt(Lng.UI_BORDERLESS_WINDOW))
         launch_argument_group.addSettingCard(self.popup_window_switch)
 
-        self.monitor_opt = ComboBoxSettingCard(icon=FluentIcon.COPY, title='显示器序号', options_enum=MonitorEnum)
+        self.monitor_opt = ComboBoxSettingCard(icon=FluentIcon.COPY, title=gt(Lng.UI_MONITOR_INDEX), options_enum=MonitorEnum)
         launch_argument_group.addSettingCard(self.monitor_opt)
 
         self.launch_argument_advance = TextSettingCard(
             icon=FluentIcon.COMMAND_PROMPT,
-            title='高级参数',
+            title=gt(Lng.UI_ADVANCED_PARAMETERS),
             input_placeholder='如果你不知道这是做什么的 请不要填写'
         )
         launch_argument_group.addSettingCard(self.launch_argument_advance)
@@ -182,10 +183,10 @@ class SettingGameInterface(VerticalScrollInterface):
         return launch_argument_group
 
     def _get_key_settings_group(self) -> QWidget:
-        key_settings_group = SettingCardGroup(gt('按键设置'))
+        key_settings_group = SettingCardGroup(gt(Lng.UI_K_A8DA52E1F9))
 
-        self.control_method_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='操控方式',
-                                                      content='仅影响自动战斗。如需使用手柄，请先安装虚拟手柄依赖。',
+        self.control_method_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_998480D0FC),
+                                                      content=gt(Lng.UI_K_87B89D2662),
                                                       options_enum=ControlMethodEnum)
         self.control_method_opt.value_changed.connect(self._on_control_method_changed)
         key_settings_group.addSettingCard(self.control_method_opt)
@@ -198,7 +199,7 @@ class SettingGameInterface(VerticalScrollInterface):
         return key_settings_group
 
     def _get_keyboard_group(self) -> ExpandSettingCardGroup:
-        key_group = ExpandSettingCardGroup(icon=FluentIcon.GAME, title='键盘按键')
+        key_group = ExpandSettingCardGroup(icon=FluentIcon.GAME, title=gt(Lng.UI_K_6801B1FBE0))
 
         self._key_cards: dict[GameKeyAction, KeySettingCard] = {}
         for action in GameKeyAction:
@@ -209,7 +210,7 @@ class SettingGameInterface(VerticalScrollInterface):
         return key_group
 
     def _get_gamepad_group(self) -> ExpandSettingCardGroup:
-        gamepad_group = ExpandSettingCardGroup(icon=FluentIcon.GAME, title='手柄按键')
+        gamepad_group = ExpandSettingCardGroup(icon=FluentIcon.GAME, title=gt(Lng.UI_GAMEPAD_KEYS))
 
         gamepad_display_combo = ComboBox()
         gamepad_display_combo.set_items([GamepadTypeEnum.XBOX.value, GamepadTypeEnum.DS4.value])
@@ -217,8 +218,8 @@ class SettingGameInterface(VerticalScrollInterface):
         gamepad_group.addHeaderWidget(gamepad_display_combo)
 
         # xbox
-        self.xbox_key_press_time_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.GAME, title='单次按键持续时间(秒)',
-                                                                content='自行调整，过小可能按键被吞，过大可能影响操作')
+        self.xbox_key_press_time_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_SINGLE_KEY_DURATION_SECONDS),
+                                                                content=gt(Lng.UI_K_BFF8D2C53F))
         gamepad_group.addSettingCard(self.xbox_key_press_time_opt)
 
         self._xbox_cards: dict[GameKeyAction, ComboBoxSettingCard] = {}
@@ -228,8 +229,8 @@ class SettingGameInterface(VerticalScrollInterface):
             self._xbox_cards[action] = card
 
         # ds4
-        self.ds4_key_press_time_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.GAME, title='单次按键持续时间(秒)',
-                                                               content='自行调整，过小可能按键被吞，过大可能影响操作')
+        self.ds4_key_press_time_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_SINGLE_KEY_DURATION_SECONDS),
+                                                               content=gt(Lng.UI_K_BFF8D2C53F))
         gamepad_group.addSettingCard(self.ds4_key_press_time_opt)
 
         self._ds4_cards: dict[GameKeyAction, ComboBoxSettingCard] = {}
@@ -302,8 +303,8 @@ class SettingGameInterface(VerticalScrollInterface):
             self.background_mode_switch.setValue(False, emit_signal=False)
             self.ctx.game_config.background_mode = False
             InfoBar.warning(
-                title='后台模式不可用',
-                content='未检测到 vgamepad / ViGEmBus，请先安装虚拟手柄驱动',
+                title=gt(Lng.UI_K_305040D59B),
+                content=gt(Lng.UI_K_785DF77382),
                 parent=self, duration=5000,
             )
 
@@ -313,8 +314,8 @@ class SettingGameInterface(VerticalScrollInterface):
             self.control_method_opt.setValue(ControlMethodEnum.KEYBOARD.value.value, emit_signal=False)
             self.ctx.game_config.control_method = ControlMethodEnum.KEYBOARD.value.value
             InfoBar.warning(
-                title='手柄操控不可用',
-                content='未检测到 vgamepad / ViGEmBus，请先安装虚拟手柄驱动',
+                title=gt(Lng.UI_K_F176E4587A),
+                content=gt(Lng.UI_K_785DF77382),
                 parent=self, duration=5000,
             )
 

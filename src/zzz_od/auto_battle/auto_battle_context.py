@@ -45,39 +45,39 @@ class AutoBattleContext:
         self.state_record_service: AutoBattleStateRecordService = AutoBattleStateRecordService()
 
         self.auto_op: AutoBattleOperator | None = None
-        self._op_cache: dict[str, AutoBattleOperator] = {}  # 缓存自动战斗配置
+        self._op_cache: dict[str, AutoBattleOperator] = {}  # See code.
 
-        # 识别区域
+        # See code.
         self._check_distance_area: ScreenArea | None = None
 
-        # 识别锁 保证每种类型只有1实例在进行识别
+        # 1
         self._check_chain_lock = threading.Lock()
         self._check_quick_lock = threading.Lock()
         self._check_end_lock = threading.Lock()
         self._check_distance_lock = threading.Lock()
 
-        # 识别间隔
+        # See code.
         self._check_chain_interval: float | list[float] = 0
         self._check_quick_interval: float | list[float] = 0
         self._check_end_interval: float | list[float] = 5
         self._check_distance_interval: float | list[float] = 5
 
-        # 上一次识别的时间
+        # See code.
         self._last_check_chain_time: float = 0
         self._last_check_quick_time: float = 0
         self._last_check_end_time: float = 0
         self._last_check_distance_time: float = 0
-        self._last_chain_front_correction_time: float = 0  # 上一次连携前台角色修正的时间
+        self._last_chain_front_correction_time: float = 0  # See code.
 
-        # 识别结果
-        self.last_check_in_battle: bool = False  # 是否在战斗画面
-        self.last_check_end_result: str | None = None  # 最后一次识别的结束结果
-        self.last_check_distance: float = -1  # 最后一次识别的距离
-        self.without_distance_times: int = 0  # 没有显示距离的次数
-        self.with_distance_times: int = 0  # 有显示距离的次数
+        # See code.
+        self.last_check_in_battle: bool = False  # See code.
+        self.last_check_end_result: str | None = None  # See code.
+        self.last_check_distance: float = -1  # See code.
+        self.without_distance_times: int = 0  # See code.
+        self.with_distance_times: int = 0  # See code.
 
-        # 自动释放终结技开关
-        self.auto_ultimate_enabled: bool = True  # 是否在终结技可用时自动释放
+        # See code.
+        self.auto_ultimate_enabled: bool = True  # See code.
 
     def init_auto_op(
         self,
@@ -91,11 +91,11 @@ class AutoBattleContext:
             sub_dir: 子文件夹
             op_name: 模板名称
         """
-        # 先设置为空 防止中途错误又保留了旧的值
+        # See code.
         self.auto_op = None
 
         key = f'{sub_dir}-{op_name}'
-        # 只有是从合并文件读取 才使用缓存
+        # See code.
         read_from_merged = self.ctx.battle_assistant_config.use_merged_file
         if read_from_merged and key in self._op_cache:
             self.auto_op = self._op_cache[key]
@@ -113,13 +113,13 @@ class AutoBattleContext:
         if read_from_merged and key not in self._op_cache:
             self._op_cache[key] = self.auto_op
 
-        # 识别间隔
+        # See code.
         self._check_chain_interval = self.auto_op.check_chain_interval
         self._check_quick_interval = self.auto_op.check_quick_interval
         self._check_end_interval = self.auto_op.check_end_interval
         self._check_distance_interval = 5
 
-        # 初始化其它相关内容
+        # See code.
         self.agent_context.init_auto_op(auto_op=self.auto_op)
         self.dodge_context.init_auto_op(auto_op=self.auto_op)
         self.target_context.init_auto_op(auto_op=self.auto_op)
@@ -129,8 +129,8 @@ class AutoBattleContext:
         开始自动战斗
         """
         if self.auto_op is not None:
-            # 清空之前检测到的状态
-            self.auto_ultimate_enabled = True  # 默认每次开启自动战斗时 开启自动终结技
+            # See code.
+            self.auto_ultimate_enabled = True  # See code.
 
             self.init_battle_context()
             self.auto_op.start_running_async()
@@ -142,7 +142,7 @@ class AutoBattleContext:
         恢复自动战斗
         """
         if self.auto_op is not None:
-            # 清空之前检测到的状态
+            # See code.
 
             self.auto_op.start_running_async()
             self.start_context_async()
@@ -152,12 +152,12 @@ class AutoBattleContext:
         """
         清空所有之前检测到的状态
         """
-        # 获取当前策略实际使用的状态ID，而不是所有可能的状态
+        # ID，
         if self.auto_op is None:
             return
         usage_states = self.auto_op.usage_states
 
-        # 遍历所有当前策略使用的状态，并将其重置为初始状态
+        # ，
         log.info(f"正在清空 {len(usage_states)} 个状态...")
         for state_id in usage_states:
             recorder = self.state_record_service.get_state_recorder(state_id)
@@ -184,17 +184,17 @@ class AutoBattleContext:
         self.agent_context.init_battle_agent_context()
         self.dodge_context.init_battle_dodge_context()
 
-        # 上一次识别的时间
+        # See code.
         self._last_check_chain_time: float = 0
         self._last_check_quick_time: float = 0
         self._last_check_end_time: float = 0
         self._last_check_distance_time: float = 0
-        self._last_chain_front_correction_time: float = 0  # 上一次连携前台角色修正的时间
+        self._last_chain_front_correction_time: float = 0  # See code.
 
-        # 识别结果
-        self.last_check_end_result: str | None = None  # 识别战斗结束的结果
-        self.without_distance_times: int = 0  # 没有显示距离的次数
-        self.with_distance_times: int = 0  # 有显示距离的次数
+        # See code.
+        self.last_check_end_result: str | None = None  # See code.
+        self.without_distance_times: int = 0  # See code.
+        self.with_distance_times: int = 0  # See code.
         self.last_check_distance = -1
 
     def init_screen_area(self) -> None:
@@ -248,7 +248,7 @@ class AutoBattleContext:
             e = BattleStateEnum.BTN_SWITCH_NEXT.value
             update_agent = True
 
-        # 切换角色前先松开所有按键，避免按键冲突（系统只能同时按下3个按键）
+        # ，（3）
         if update_agent and not release:
             self._release_keys()
 
@@ -258,7 +258,7 @@ class AutoBattleContext:
         finish_time = time.time()
         state_records = [StateRecord(e, finish_time)]
         if update_agent:
-            # 切换角色的状态时间应该是按键开始时间
+            # See code.
             agent_records = self.agent_context.switch_next_agent(start_time, False, check_agent=True)
             for i in agent_records:
                 state_records.append(i)
@@ -276,7 +276,7 @@ class AutoBattleContext:
             e = BattleStateEnum.BTN_SWITCH_PREV.value
             update_agent = True
 
-        # 切换角色前先松开所有按键，避免按键冲突（系统只能同时按下3个按键）
+        # ，（3）
         if update_agent and not release:
             self._release_keys()
 
@@ -286,7 +286,7 @@ class AutoBattleContext:
         finish_time = time.time()
         state_records = [StateRecord(e, finish_time)]
         if update_agent:
-            # 切换角色的状态时间应该是按键开始时间
+            # See code.
             agent_records = self.agent_context.switch_prev_agent(start_time, False, check_agent=True)
             for i in agent_records:
                 state_records.append(i)
@@ -349,8 +349,8 @@ class AutoBattleContext:
         finish_time = time.time()
         state_records = [StateRecord(e, finish_time)]
         if update_agent:
-            # 切换角色的状态时间应该是按键开始时间
-            # 使用正确的连携技逻辑，而不是简单的切换到上一个角色
+            # See code.
+            # ，
             agent_records = self.agent_context.chain_left(start_time, False)
             for i in agent_records:
                 state_records.append(i)
@@ -374,8 +374,8 @@ class AutoBattleContext:
         finish_time = time.time()
         state_records = [StateRecord(e, finish_time)]
         if update_agent:
-            # 切换角色的状态时间应该是按键开始时间
-            # 使用正确的连携技逻辑，而不是简单的切换到下一个角色
+            # See code.
+            # ，
             agent_records = self.agent_context.chain_right(start_time, False)
             for i in agent_records:
                 state_records.append(i)
@@ -473,7 +473,7 @@ class AutoBattleContext:
         self.state_record_service.update_state(StateRecord(e, finish_time))
 
     def quick_assist(self):
-        # 切换角色的状态时间应该是按键开始时间
+        # See code.
         start_time = time.time()
         pos, state_records = self.agent_context.switch_quick_assist(start_time, False)
 
@@ -496,7 +496,7 @@ class AutoBattleContext:
         :param agent_name: 代理人名称
         :return:
         """
-        # 切换角色的状态时间应该是按键开始时间
+        # See code.
         start_time = time.time()
         pos, state_records = self.agent_context.switch_by_agent_name(agent_name, update_time=start_time, update_state=False)
 
@@ -532,9 +532,9 @@ class AutoBattleContext:
 
         future_list: list[Future] = []
 
-        # 统一提交检测任务
+        # See code.
         if in_battle:
-            # 闪避相关
+            # See code.
             audio_future = _battle_state_check_executor.submit(self.dodge_context.check_dodge_audio, screenshot_time)
             future_list.append(audio_future)
             if self.ctx.model_config.flash_classifier_gpu:
@@ -542,26 +542,26 @@ class AutoBattleContext:
             else:
                 future_list.append(_battle_state_check_executor.submit(self.dodge_context.check_dodge_flash, screen, screenshot_time, audio_future))
 
-            # 角色状态
+            # See code.
             future_list.append(_battle_state_check_executor.submit(self.agent_context.check_agent_related, screen, screenshot_time))
 
-            # 目标状态
+            # See code.
             future_list.append(_battle_state_check_executor.submit(self.target_context.run_all_checks, screen, screenshot_time))
 
-            # 快速支援
+            # See code.
             future_list.append(_battle_state_check_executor.submit(self.check_quick_assist, screen, screenshot_time))
 
-            # 距离
+            # See code.
             if check_distance:
                 if self.ctx.model_config.ocr_use_gpu:
                     future_list.append(gpu_executor.submit(self._check_distance_with_lock, screen, screenshot_time))
                 else:
                     future_list.append(_battle_state_check_executor.submit(self._check_distance_with_lock, screen, screenshot_time))
         else:
-            # 连携
+            # See code.
             future_list.append(_battle_state_check_executor.submit(self.check_chain_attack, screen, screenshot_time))
 
-            # 战斗结束
+            # See code.
             check_battle_end = check_battle_end_normal_result or check_battle_end_hollow_result or check_battle_end_defense_result
             if check_battle_end:
                 if self.ctx.model_config.ocr_use_gpu:
@@ -574,7 +574,7 @@ class AutoBattleContext:
                     check_battle_end_normal_result, check_battle_end_hollow_result, check_battle_end_defense_result
                 ))
 
-        # 统一处理结果
+        # See code.
         for future in future_list:
             future.add_done_callback(thread_utils.handle_future_result)
 
@@ -593,7 +593,7 @@ class AutoBattleContext:
 
         try:
             if screenshot_time - self._last_check_chain_time < cal_utils.random_in_range(self._check_chain_interval):
-                # 还没有达到识别间隔
+                # See code.
                 return
             self._last_check_chain_time = screenshot_time
 
@@ -612,13 +612,13 @@ class AutoBattleContext:
 
         possible_agents = self.agent_context.get_possible_agent_list()
 
-        # 连携技角色识别
+        # See code.
         result_agent_list: list[Agent | None] = []
         future_list: list[Future] = []
         future_list.append(_battle_state_check_executor.submit(self._match_chain_agent_in, c1, possible_agents))
         future_list.append(_battle_state_check_executor.submit(self._match_chain_agent_in, c2, possible_agents))
 
-        # 连携条检测（独立运行，结果在方法内部处理）
+        # （，）
         _battle_state_check_executor.submit(self._check_chain_bar, screen, screenshot_time)
 
         for future in future_list:
@@ -631,7 +631,7 @@ class AutoBattleContext:
                 result_agent_list.append(None)
 
         state_records: list[StateRecord] = []
-        chain_agent_names: set[str] = set()  # 连携技上的角色名称列表
+        chain_agent_names: set[str] = set()  # See code.
         for i in range(len(result_agent_list)):
             if result_agent_list[i] is None:
                 continue
@@ -640,7 +640,7 @@ class AutoBattleContext:
             chain_agent_names.add(result_agent_list[i].agent_name)
 
         if len(state_records) > 0:
-            # 有其中一个能识别时 另一个不能识别的就是邦布
+            # See code.
             for i in range(len(result_agent_list)):
                 if result_agent_list[i] is not None:
                     continue
@@ -649,14 +649,14 @@ class AutoBattleContext:
             state_records.append(StateRecord(BattleStateEnum.STATUS_CHAIN_READY.value, screenshot_time))
             self.state_record_service.batch_update_states(state_records)
 
-            # 检查连携前台角色修正冷却（避免切人过程中重复检测导致误判）
+            # （）
             if screenshot_time - self._last_chain_front_correction_time < 1.0:
                 return
 
-            # 记录本次检测时间，无论是否需要切换都进入冷却
+            # ，
             self._last_chain_front_correction_time = screenshot_time
 
-            # 从状态记录系统获取当前前台角色（与UI显示保持一致）
+            # （UI）
             front_agent_name = None
             for agent_enum in AgentEnum:
                 agent_name = agent_enum.value.agent_name
@@ -666,15 +666,15 @@ class AutoBattleContext:
                     front_agent_name = agent_name
                     break
 
-            # 检查前台角色是否在连携技列表中
+            # See code.
             if front_agent_name and front_agent_name in chain_agent_names:
-                # 前台角色在连携技列表中，找到第一个不在连携技列表中的后台角色
+                # ，
                 team_info = self.agent_context.team_info
                 if team_info.agent_list and len(team_info.agent_list) > 0:
                     for i in range(1, len(team_info.agent_list)):
                         back_agent = team_info.agent_list[i].agent
                         if back_agent and back_agent.agent_name not in chain_agent_names:
-                            # 切换到这个后台角色
+                            # See code.
                             log.info(f'前台角色 {front_agent_name} 在连携技中，切换到 {back_agent.agent_name}')
                             self.switch_by_name(back_agent.agent_name)
                             break
@@ -686,13 +686,13 @@ class AutoBattleContext:
         """
         prefix = 'avatar_chain_'
         for agent, specific_template_id in possible_agents:
-            # 上次识别过的模板 ID，接着用
+            # ID，
             if specific_template_id:
                 template_to_check = prefix + specific_template_id
                 mrl = self.ctx.tm.match_template(img, 'battle', template_to_check, threshold=0.8)
                 if mrl.max is not None:
                     return agent
-            # 没有上次识别过的模板 ID，匹配所有可能的模板 ID
+            # ID， ID
             else:
                 for template_id in agent.template_id_list:
                     template_to_check = prefix + template_id
@@ -708,7 +708,7 @@ class AutoBattleContext:
         :return: 是否检测到轮廓
         """
         try:
-            # 运行连携条的CV流水线
+            # CV
             cv_result = self.ctx.cv_service.run_pipeline(
                 '战斗-连携条',
                 screen,
@@ -717,15 +717,15 @@ class AutoBattleContext:
                 timeout=1.0
             )
 
-            # 检查是否有轮廓
+            # See code.
             if cv_result is not None and cv_result.is_success and len(cv_result.contours) > 0:
-                # 更新状态"连携技-准备"
+                # "-"
                 self.state_record_service.update_state(
                     StateRecord('连携技-准备', screenshot_time)
                 )
                 return True
             else:
-                # 没有检测到轮廓，不更新状态
+                # ，
                 return False
         except Exception:
             log.error('检测连携条轮廓失败', exc_info=True)
@@ -740,7 +740,7 @@ class AutoBattleContext:
 
         try:
             if screenshot_time - self._last_check_quick_time < cal_utils.random_in_range(self._check_quick_interval):
-                # 还没有达到识别间隔
+                # See code.
                 return
             self._last_check_quick_time = screenshot_time
 
@@ -769,13 +769,13 @@ class AutoBattleContext:
         """
         prefix = 'avatar_quick_'
         for agent, specific_template_id in possible_agents:
-            # 上次识别过的模板 ID，接着用
+            # ID，
             if specific_template_id:
                 template_to_check = prefix + specific_template_id
                 mrl = self.ctx.tm.match_template(img, 'battle', template_to_check, threshold=0.8)
                 if mrl.max is not None:
                     return agent
-            # 没有上次识别过的模板 ID，匹配所有可能的模板 ID
+            # ID， ID
             else:
                 for template_id in agent.template_id_list:
                     template_to_check = prefix + template_id
@@ -794,7 +794,7 @@ class AutoBattleContext:
 
         try:
             if screenshot_time - self._last_check_end_time < cal_utils.random_in_range(self._check_end_interval):
-                # 还没有达到识别间隔
+                # See code.
                 return
             self._last_check_end_time = screenshot_time
 
@@ -860,7 +860,7 @@ class AutoBattleContext:
 
         try:
             if screenshot_time - self._last_check_distance_time < cal_utils.random_in_range(self._check_distance_interval):
-                # 还没有达到识别间隔
+                # See code.
                 return
 
             self._last_check_distance_time = screenshot_time
@@ -905,23 +905,23 @@ class AutoBattleContext:
                 data=distance
             )
 
-            # 极少数情况下会出现多个距离
+            # See code.
             mid_x = self.ctx.project_config.screen_standard_width // 2
             if mr is None:
                 mr = tmp_mr
             elif last_distance is not None:
-                # 有上一次记录时 需要继续使用上一次的
+                # See code.
                 if abs(tmp_mr.data - last_distance) < abs(mr.data - last_distance):
                     mr = tmp_mr
             elif abs(tmp_mr.center.x - mid_x) < abs(mr.center.x - mid_x):
-                # 选离中间最近的
+                # See code.
                 mr = tmp_mr
 
         if mr is not None:
             self.without_distance_times = 0
             self.with_distance_times += 1
             self.last_check_distance = distance
-            self._check_distance_interval = 1  # 识别到距离的话 减少识别间隔
+            self._check_distance_interval = 1  # See code.
         else:
             self.without_distance_times += 1
             self.with_distance_times = 0

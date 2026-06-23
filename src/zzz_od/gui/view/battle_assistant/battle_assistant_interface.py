@@ -48,6 +48,7 @@ from zzz_od.gui.view.battle_assistant.battle_state_display import (
     BattleStateDisplay,
     TaskDisplay,
 )
+from one_dragon.i18n import Lng
 
 
 class BattleAssistantInterface(AppRunInterface):
@@ -59,17 +60,17 @@ class BattleAssistantInterface(AppRunInterface):
     MODE_DODGE_ASSISTANT = '闪避助手'
 
     def __init__(self, ctx: ZContext, parent=None):
-        # 只调 BaseInterface.__init__，跳过 VerticalScrollInterface / AppRunInterface 的 init
+        # BaseInterface.__init__， VerticalScrollInterface / AppRunInterface  init
         BaseInterface.__init__(
             self,
             object_name='battle_assistant_interface',
-            nav_text_cn='战斗助手',
+            nav_text_cn=Lng.UI_K_91283E0814,
             nav_icon=FluentIcon.GAME,
             parent=parent,
         )
         self.ctx: ZContext = ctx
         self.app_id: str = auto_battle_const.APP_ID
-        self._init = False  # VerticalScrollInterface 的 guard
+        self._init = False  # VerticalScrollInterface  guard
         self.auto_op_loaded_signal.connect(self._on_auto_op_loaded_signal)
 
     # ------------------------------------------------------------------
@@ -84,17 +85,17 @@ class BattleAssistantInterface(AppRunInterface):
         outer_layout = QVBoxLayout(self)
         outer_layout.setContentsMargins(11, 11, 11, 11)
 
-        # 内层左右分栏
+        # See code.
         content_hbox = QHBoxLayout()
         content_hbox.setContentsMargins(0, 0, 0, 0)
         content_hbox.setSpacing(12)
         outer_layout.addLayout(content_hbox, stretch=1)
 
-        # ---- 左侧 ----
+        # ----  ----
         left_content = self.get_content_widget()
         content_hbox.addWidget(left_content, stretch=1)
 
-        # ---- 右侧：状态面板 ----
+        # ---- ： ----
         right_widget = QWidget()
         right_widget.setMinimumWidth(350)
         right_widget.setMaximumWidth(400)
@@ -107,13 +108,13 @@ class BattleAssistantInterface(AppRunInterface):
         content_hbox.addWidget(right_widget, stretch=0)
 
     # ------------------------------------------------------------------
-    # 页面构建
+    # See code.
     # ------------------------------------------------------------------
 
     def get_widget_at_top(self) -> QWidget:
         top = Column()
 
-        # SegmentedWidget 模式切换
+        # SegmentedWidget
         self.mode_segment = SegmentedWidget()
         self.mode_segment.addItem(
             routeKey=self.MODE_AUTO_BATTLE, text=self.MODE_AUTO_BATTLE,
@@ -125,7 +126,7 @@ class BattleAssistantInterface(AppRunInterface):
         )
         top.add_widget(self.mode_segment)
 
-        # 整个配置区域 QStackedWidget（高度跟随当前页面）
+        # QStackedWidget（）
         self.mode_stacked = QStackedWidget()
         self.auto_battle_page = self._build_auto_battle_page()
         self.dodge_page = self._build_dodge_page()
@@ -134,22 +135,22 @@ class BattleAssistantInterface(AppRunInterface):
         self.mode_stacked.currentChanged.connect(self._on_stacked_page_changed)
         top.add_widget(self.mode_stacked)
 
-        # 共用设置（两种模式共享）
+        # （）
         self.gpu_opt = SwitchSettingCard(
-            icon=FluentIcon.GAME, title='GPU运算', content='游戏画面掉帧的话 可以不启用',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_EFFC47A774), content=gt(Lng.UI_K_44870E6F12),
         )
         top.add_widget(self.gpu_opt)
 
         self.screenshot_opt = DoubleSpinBoxSettingCard(
-            icon=FluentIcon.GAME, title='截图间隔 (秒)',
-            content='一般默认0.02，除非电脑很卡。优先通过设置游戏30帧和低画质给AI留算力',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_D7C4110ADB),
+            content=gt(Lng.UI_K_A8F1B2590B),
             minimum=0.02, maximum=0.1,
         )
         top.add_widget(self.screenshot_opt)
 
         self.gamepad_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GAME, title='操作方式',
-            content='仅影响自动战斗。如需使用手柄，请先安装虚拟手柄依赖。',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_C67333E921),
+            content=gt(Lng.UI_K_87B89D2662),
             options_enum=ControlMethodEnum,
         )
         top.add_widget(self.gamepad_opt)
@@ -161,32 +162,32 @@ class BattleAssistantInterface(AppRunInterface):
     def _build_auto_battle_page(self) -> QWidget:
         page = Column()
 
-        # 使用说明
-        desc_btn = PushButton(gt('如何让AI打得更好？'))
+        # See code.
+        desc_btn = PushButton(gt(Lng.UI_K_E65F1AE282))
         desc_btn.clicked.connect(self._on_desc_clicked)
 
         guide_btn = HyperlinkButton(
-            text=gt('查看指南'),
+            text=gt(Lng.UI_K_0618AA8525),
             url='https://one-dragon.com/zzz/zh/feat_game_assistant.html'
         )
 
         shared_btn = HyperlinkButton(
-            text=gt('前往社区'),
+            text=gt(Lng.UI_K_3EBA744730),
             url='https://pd.qq.com/g/onedrag00n'
         )
 
         help_card = MultiPushSettingCard(
             icon=FluentIcon.HELP,
-            title='使用说明',
-            content='先看说明 再使用与提问',
+            title=gt(Lng.UI_K_9E1BB02B03),
+            content=gt(Lng.UI_K_B000479A6A),
             btn_list=[desc_btn, guide_btn, shared_btn]
         )
         page.add_widget(help_card)
 
-        # 战斗配置
+        # See code.
         self.config_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GAME, title='战斗配置',
-            content='全配队通用会自动为您的队伍匹配专属配队，遇到问题请反馈。',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_1F64FC6B93),
+            content=gt(Lng.UI_K_27A04A1AAA),
         )
         self.config_del_btn = ToolButton(FluentIcon.DELETE)
         self.config_del_btn.clicked.connect(self._on_auto_battle_del_clicked)
@@ -194,14 +195,14 @@ class BattleAssistantInterface(AppRunInterface):
         self.config_opt.hBoxLayout.addSpacing(16)
         page.add_widget(self.config_opt)
 
-        # 自动战斗独有
+        # See code.
         self.auto_ultimate_opt = SwitchSettingCard(
-            icon=FluentIcon.GAME, title='终结技一好就放', content='终结技无视时机立刻释放',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_66BE893114), content=gt(Lng.UI_K_6AD7E35CDF),
         )
         page.add_widget(self.auto_ultimate_opt)
 
         self.merged_opt = SwitchSettingCard(
-            icon=FluentIcon.GAME, title='使用合并配置文件', content='关闭用于调试模板文件 正常开启即可',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_E1227CED2F), content=gt(Lng.UI_K_F0A5532E8B),
         )
         page.add_widget(self.merged_opt)
 
@@ -210,8 +211,8 @@ class BattleAssistantInterface(AppRunInterface):
     def _build_dodge_page(self) -> QWidget:
         page = Column()
 
-        # 闪避方式
-        self.dodge_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='闪避方式')
+        # See code.
+        self.dodge_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_11B269EE98))
         self.dodge_del_btn = ToolButton(FluentIcon.DELETE)
         self.dodge_opt.hBoxLayout.addWidget(self.dodge_del_btn, alignment=Qt.AlignmentFlag.AlignRight)
         self.dodge_opt.hBoxLayout.addSpacing(16)
@@ -331,9 +332,9 @@ class BattleAssistantInterface(AppRunInterface):
             '同时，请确保游戏画面没有被其他窗口遮挡，让 AI 能看清全局。\n\n'
             '祝您游戏愉快！'
         )
-        w = MessageBox(gt("使用说明"), content, self.window())
+        w = MessageBox(gt(Lng.UI_K_9E1BB02B03), content, self.window())
         w.cancelButton.hide()
-        w.yesButton.setText(gt("确认"))
+        w.yesButton.setText(gt(Lng.OP_CONFIRM))
         w.exec()
 
     # ------------------------------------------------------------------

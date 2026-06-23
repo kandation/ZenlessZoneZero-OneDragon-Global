@@ -7,24 +7,24 @@ from zzz_od.game_data.agent import DmgTypeEnum
 @dataclass
 class MultiRoomNodeConfig:
     """多间模式节点配置"""
-    room_count: int  # 房间数量
-    screen_template: str  # 屏幕模板名称
-    node_area: str  # 节点点击区域名称
+    room_count: int  # See code.
+    screen_template: str  # See code.
+    node_area: str  # See code.
 
 
-# 多间模式节点配置字典
-# key: 节点索引, value: 节点配置
+# See code.
+# key: , value:
 MULTI_ROOM_NODES: dict[int, MultiRoomNodeConfig] = {
     5: MultiRoomNodeConfig(
         room_count=3,
         screen_template='新式舆防卫战',
         node_area='节点-05'
     ),
-    # 未来可以添加更多节点
+    # See code.
     # 6: MultiRoomNodeConfig(
     #     room_count=3,
-    #     screen_template='新式舆防卫战',
-    #     node_area='节点-06'
+    # screen_template='',
+    # node_area='-06'
     # ),
 }
 
@@ -48,8 +48,8 @@ class ShiyuDefenseTeamConfig:
         @param weakness_list:
         """
         self.team_idx: int = team_idx
-        self.for_critical: bool = for_critical  # 参与剧变节点
-        self.weakness_list: list[DmgTypeEnum] = weakness_list  # 应付弱点
+        self.for_critical: bool = for_critical  # See code.
+        self.weakness_list: list[DmgTypeEnum] = weakness_list  # See code.
 
 
 class ShiyuDefenseConfig(ApplicationConfig):
@@ -123,7 +123,7 @@ class ShiyuDefenseConfig(ApplicationConfig):
         if team_config is None:
             return
 
-        if dmg_type in team_config.weakness_list:  # 已经存在 就不变更了
+        if dmg_type in team_config.weakness_list:  # See code.
             return
 
         team_config.weakness_list.append(dmg_type)
@@ -137,7 +137,7 @@ class ShiyuDefenseConfig(ApplicationConfig):
         if team_config is None:
             return
 
-        if dmg_type not in team_config.weakness_list:  # 不存在 就不变更了
+        if dmg_type not in team_config.weakness_list:  # See code.
             return
 
         team_config.weakness_list.remove(dmg_type)

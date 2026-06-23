@@ -5,7 +5,7 @@ import math
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 
-# 获取当前文件所在的目录
+# See code.
 module_dir = Path(__file__).resolve().parent
 
 
