@@ -65,6 +65,9 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
         self.hBoxLayout.addWidget(self.btn, 1, Qt.AlignmentFlag.AlignRight)
         self.hBoxLayout.addSpacing(16)
 
+    def _display_key(self, value: str) -> str:
+        return gt(value.upper())
+
     def _on_btn_clicked(self) -> None:
         """
         点击按钮后 开始监听按键事件
@@ -78,7 +81,7 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
             self.button_listener.start()
         else:
             self._stop_listener()
-            self.btn.setText(self.value.upper())
+            self.btn.setText(self._display_key(self.value))
 
     def _on_key_press(self, key):
         """
@@ -115,7 +118,7 @@ class KeySettingCard(SettingCardBase, AdapterInitMixin):
         :return:
         """
         self.value = value
-        self.btn.setText(value.upper())
+        self.btn.setText(self._display_key(value))
         if emit_signal:
             self.value_changed.emit(value)
 

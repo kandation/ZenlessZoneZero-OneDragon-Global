@@ -11,6 +11,7 @@ from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField, FieldTypeEnum
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class QMsg(PushChannel):

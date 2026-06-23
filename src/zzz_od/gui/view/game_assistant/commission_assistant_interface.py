@@ -27,6 +27,7 @@ from zzz_od.application.commission_assistant.commission_assistant_config import 
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class CommissionAssistantRunInterface(AppRunInterface):

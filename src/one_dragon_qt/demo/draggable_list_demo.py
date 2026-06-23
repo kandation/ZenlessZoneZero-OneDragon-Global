@@ -30,6 +30,7 @@ from qfluentwidgets import (
 
 from one_dragon_qt.widgets.draggable_list import DraggableList
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class TaskItem:

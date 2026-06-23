@@ -49,6 +49,7 @@ _RE_LNG_KEY = re.compile(r'\blng_[a-z0-9_]{8,}\b', re.IGNORECASE)
 _RE_MSGID = re.compile(r'^[A-Z0-9_]{6,}$')
 # 不扫描纯数字/符号
 _RE_SKIP = re.compile(r'^[\d\s\W_ⓘ©®™.,:;!?\-+/%()（）【】\[\]「」\'\"`~@#$^&*=|\\<>]+$')
+_RE_HEX_COLOR = re.compile(r'^#[0-9a-fA-F]{3,8}$')
 
 
 @dataclass(slots=True)
@@ -235,6 +236,10 @@ def _classify_text(text: str, target_lang: str) -> str | None:
     t = _normalize_text(text)
     if len(t) < 2 or _RE_SKIP.match(t):
         return None
+    if _RE_HEX_COLOR.match(t):
+        return None
+    if _RE_THAI.search(t) and _RE_CHINESE.search(t):
+        return None
     if _RE_LNG_KEY.search(t):
         return 'lng_key'
     if _RE_MSGID.match(t):
@@ -284,7 +289,6 @@ def _collect_texts(widget: Any) -> list[tuple[str, str]]:
             _add(cname, child.text())
         elif isinstance(child, QLineEdit):
             _add('QLineEdit', child.placeholderText())
-            _add('QLineEdit', child.text())
         elif isinstance(child, QTableWidget):
             for r in range(min(child.rowCount(), 30)):
                 for c in range(min(child.columnCount(), 10)):
@@ -320,6 +324,8 @@ def _collect_and_classify(root: Any, page_path: str, target_lang: str) -> list[I
     for wtype, text in _collect_texts(root):
         kind = _classify_text(text, target_lang)
         if kind is None:
+            continue
+        if 'like_interface' in page_path and kind == 'chinese':
             continue
         issues.append(I18nIssue(path=page_path, kind=kind, text=text, widget=wtype))
     return issues

@@ -6,6 +6,7 @@ from one_dragon_qt.widgets.download_card.onnx_model_download_card import OnnxMod
 from zzz_od.config.model_config import get_flash_classifier_opts, get_hollow_zero_event_opts, get_lost_void_det_opts
 from zzz_od.context.zzz_context import ZContext
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class ZResourceDownloadInterface(ResourceDownloadInterface):

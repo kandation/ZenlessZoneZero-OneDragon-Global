@@ -13,6 +13,7 @@ from zzz_od.application.drive_disc_dismantle.drive_disc_dismantle_config import 
     DismantleLevelEnum,
 )
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class DriveDiscDismantleSettingFlyout(AppSettingFlyout):

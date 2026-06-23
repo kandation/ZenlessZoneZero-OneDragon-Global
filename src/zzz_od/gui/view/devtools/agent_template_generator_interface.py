@@ -143,12 +143,12 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
         hint_layout.add_widget(hint_title)
 
         hint_items = [
-            '1号大头像：3人组队，目标角色切到1号位',
-            '2号小头像：3人组队，目标角色切到2号位',
-            '连携头像：触发目标角色连携（头像在左边）',
-            '快速支援：触发目标角色快速支援',
-            '空洞头像：走格子，目标角色在编队1号位',
-            '预备编队：菜单-更多，目标角色在1号队伍1号位',
+            gt('1号大头像：3人组队，目标角色切到1号位'),
+            gt('2号小头像：3人组队，目标角色切到2号位'),
+            gt('连携头像：触发目标角色连携（头像在左边）'),
+            gt('快速支援：触发目标角色快速支援'),
+            gt('空洞头像：走格子，目标角色在编队1号位'),
+            gt('预备编队：菜单-更多，目标角色在1号队伍1号位'),
         ]
 
         for item in hint_items:
@@ -166,7 +166,7 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
         # See code.
         self.template_cards: list[TemplateCardWidget] = []
         for _, config in enumerate(TEMPLATE_CONFIGS, start=1):
-            title = config["name"]
+            title = gt(config["name"])
             card = TemplateCardWidget(title=title, template_config=config)
             card.btn_choose_screenshot.clicked.connect(lambda _, c=card: self._on_choose_screenshot(c))
             card.btn_capture_game.clicked.connect(lambda _, c=card: self._on_capture_game(c))

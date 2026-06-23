@@ -17,6 +17,7 @@ from zzz_od.application.random_play.random_play_config import (
 )
 from zzz_od.game_data.agent import AgentEnum
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class RandomPlaySettingFlyout(AppSettingFlyout):

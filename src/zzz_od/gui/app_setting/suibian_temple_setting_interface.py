@@ -27,6 +27,7 @@ from zzz_od.application.suibian_temple.suibian_temple_config import (
 )
 from zzz_od.context.zzz_context import ZContext
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):

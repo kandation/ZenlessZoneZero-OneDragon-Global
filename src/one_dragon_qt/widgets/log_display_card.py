@@ -87,13 +87,13 @@ class LogDisplayCard(PlainTextEdit):
         self.setMaximumBlockCount(192)
 
     def init_color(self):
-        """根据主题设置颜色"""
+        """Set log highlight colors for the current theme."""
         if isDarkTheme():
-            self._color = '# ()
-            self._error_color = '# ()
+            self._color = '#00D9A3'  # bracket content (dark)
+            self._error_color = '#FF6B6B'  # error keywords (dark)
         else:
-            self._color = '# ()
-            self._error_color = '# ()
+            self._color = '#00A064'  # bracket content (light)
+            self._error_color = '#E74C3C'  # error keywords (light)
 
     def start(self, clear_log: bool = False):
         """启动日志显示"""

@@ -43,7 +43,11 @@ class PipelineNameDialog(MessageBoxBase):
 
 
 class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
-    _CREATE_NEW_PIPELINE_TEXT = '[ 新建流水线... ]'
+    _CREATE_NEW_PIPELINE_TEXT = '[ New Pipeline... ]'
+
+    @classmethod
+    def _create_new_pipeline_label(cls) -> str:
+        return gt(cls._CREATE_NEW_PIPELINE_TEXT)
 
     def __init__(self, ctx: OneDragonContext, parent=None):
         self.ctx: OneDragonContext = ctx
@@ -828,10 +832,10 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
         self.pipeline_combo.clear()
 
         pipelines = self.logic.get_pipeline_names()
-        all_items = [self._CREATE_NEW_PIPELINE_TEXT] + pipelines
+        all_items = [self._create_new_pipeline_label()] + pipelines
         self.pipeline_combo.addItems(all_items)
 
-        if current_text in all_items:
+        if current_text in all_items or current_text == self._CREATE_NEW_PIPELINE_TEXT:
             self.pipeline_combo.setCurrentText(current_text)
         else:
             self.pipeline_combo.setCurrentIndex(0)
@@ -856,7 +860,7 @@ class DevtoolsImageAnalysisInterface(VerticalScrollInterface):
             return
 
         pipeline_name = self.pipeline_combo.itemText(index)
-        if pipeline_name == self._CREATE_NEW_PIPELINE_TEXT:
+        if pipeline_name == self._create_new_pipeline_label():
             self.logic.active_pipeline_name = None
             self.logic.pipeline.steps.clear()
         else:

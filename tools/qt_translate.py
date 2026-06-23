@@ -116,12 +116,9 @@ def _write_empty_ts(path: Path, lang: str) -> None:
 
 
 def _build_ui_th_map(existing_th: dict[str, str]) -> dict[str, str]:
-    """Merge AI, bulk, manual Thai UI strings with any existing th.po translations."""
+    """Merge existing th.po with manual overrides; audit fixes win over stale entries."""
     merged = dict(existing_th)
     merged.update(get_merged_ui_th())
-    for msgid, msgstr in existing_th.items():
-        if msgstr and msgstr != msgid:
-            merged[msgid] = msgstr
     return merged
 
 

@@ -2,6 +2,7 @@ from PySide6.QtCore import Qt, QTimer, QPropertyAnimation, QPoint, Property, QEa
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QScrollArea, QFrame
 from qfluentwidgets import qconfig, Theme, isDarkTheme
 from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
+from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from one_dragon.utils import os_utils, yaml_utils
 import os
@@ -35,9 +36,9 @@ class ScrollCreditsWidget(QWidget):
         """
         self.setMinimumHeight(400)
         
-        # See code.
-        bg_color = "# ()  ()
-        text_color = "# ()  ()
+        # Theme-aware background and text colors
+        bg_color = "#000000" if isDarkTheme() else "#ffffff"
+        text_color = "#ffffff" if isDarkTheme() else "#000000"
         
         self.setStyleSheet(f"""
             ScrollCreditsWidget {{
@@ -89,7 +90,7 @@ class ScrollCreditsWidget(QWidget):
         self.content_layout.addWidget(self.title_label)
 
         # See code.
-        self.subtitle_label = QLabel("特别鸣谢")
+        self.subtitle_label = QLabel(gt("特别鸣谢"))
         self.subtitle_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.subtitle_label.setStyleSheet(f"""
             QLabel {{
@@ -111,7 +112,7 @@ class ScrollCreditsWidget(QWidget):
         self.content_layout.addWidget(self.credits_container)
 
         # See code.
-        self.end_label = QLabel("感谢您的支持与陪伴")
+        self.end_label = QLabel(gt("感谢您的支持与陪伴"))
         self.end_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.end_label.setStyleSheet(f"""
             QLabel {{
@@ -180,7 +181,7 @@ class ScrollCreditsWidget(QWidget):
                 if category_key in contributors_data:
                     # See code.
                     all_contributors.append({
-                        'name': display_name,
+                        'name': gt(display_name),
                         'category': category_type,
                         'is_category_header': True
                     })
@@ -213,7 +214,7 @@ class ScrollCreditsWidget(QWidget):
                 if category_key in contributors_data:
                     # See code.
                     all_contributors.append({
-                        'name': display_name,
+                        'name': gt(display_name),
                         'category': category_type,
                         'is_category_header': True
                     })
@@ -250,7 +251,7 @@ class ScrollCreditsWidget(QWidget):
 
             # ，
             if not all_contributors:
-                no_data_label = QLabel("未获取到贡献者信息")
+                no_data_label = QLabel(gt("未获取到贡献者信息"))
                 no_data_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 no_data_label.setStyleSheet("""
                     QLabel {
@@ -318,9 +319,9 @@ class ScrollCreditsWidget(QWidget):
             return widget
 
         # See code.
-        main_text_color = "# See code.
-        secondary_text_color = "# See code.
-        light_text_color = "# See code.
+        main_text_color = "#ffffff" if isDarkTheme() else "#000000"
+        secondary_text_color = "#cccccc" if isDarkTheme() else "#333333"
+        light_text_color = "#aaaaaa" if isDarkTheme() else "#666666"
         
         # /
         title_text = contributor.get('name', '')

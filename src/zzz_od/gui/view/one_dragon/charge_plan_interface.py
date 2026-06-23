@@ -329,7 +329,7 @@ class DoubleRewardEventConfigCard(MultiLineSettingCard):
         MultiLineSettingCard.__init__(
             self,
             icon=FluentIcon.CALENDAR,
-            title=self.category_name,
+            title=gt(self.category_name),
             line_list=[
                 [
                     self.category_combo_box,
@@ -474,12 +474,12 @@ class ChargePlanInterface(VerticalScrollInterface, GroupIdMixin):
         self.cancel_btn.clicked.connect(self._on_cancel_clicked)
 
         self.remove_all_completed_btn = PushButton(
-            icon=FluentIcon.DELETE, text='删除已完成'
+            icon=FluentIcon.DELETE, text=gt('删除已完成')
         )
         self.remove_all_completed_btn.clicked.connect(self._on_remove_all_completed_clicked)
 
         self.remove_all_btn = PushButton(
-            icon=FluentIcon.DELETE, text='删除所有'
+            icon=FluentIcon.DELETE, text=gt('删除所有')
         )
         self.remove_all_btn.clicked.connect(self._on_remove_all_clicked)
 

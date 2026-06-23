@@ -67,7 +67,7 @@ class SettingPushInterface(VerticalScrollInterface):
         self.title_opt = TextSettingCard(
             icon=FluentIcon.MESSAGE,
             title=gt(Lng.UI_CUSTOM_NOTIFICATION_TITLE),
-            input_placeholder='一条龙运行通知'
+            input_placeholder=gt('一条龙运行通知')
         )
         content_widget.add_widget(self.title_opt)
 
@@ -88,9 +88,9 @@ class SettingPushInterface(VerticalScrollInterface):
         )
         content_widget.add_widget(self.proxy_input_opt)
 
-        self.test_current_btn = PushButton(text='测试当前方式', icon=FluentIcon.SEND, parent=self)
+        self.test_current_btn = PushButton(text=gt('测试当前方式'), icon=FluentIcon.SEND, parent=self)
         self.test_current_btn.clicked.connect(self._send_test_message)
-        self.test_all_btn = PushButton(text='测试全部', icon=FluentIcon.SEND_FILL, parent=self)
+        self.test_all_btn = PushButton(text=gt('测试全部'), icon=FluentIcon.SEND_FILL, parent=self)
         self.test_all_btn.clicked.connect(self._send_test_all_message)
 
         self.test_notification_card = MultiPushSettingCard(

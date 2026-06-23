@@ -7,6 +7,7 @@ from one_dragon_qt.view.standalone_app_run_interface import StandaloneRunInterfa
 from one_dragon_qt.widgets.setting_card.help_card import HelpCard
 from zzz_od.context.zzz_context import ZContext
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class ZStandaloneAppRunInterface(StandaloneRunInterface):

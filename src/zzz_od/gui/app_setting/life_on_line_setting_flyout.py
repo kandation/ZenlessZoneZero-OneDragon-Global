@@ -12,6 +12,7 @@ from one_dragon_qt.widgets.setting_card.setting_card_base import SettingCardBase
 from one_dragon_qt.widgets.setting_card.spin_box_setting_card import SpinBoxSettingCard
 from zzz_od.application.life_on_line import life_on_line_const
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class LifeOnLineSettingFlyout(AppSettingFlyout):

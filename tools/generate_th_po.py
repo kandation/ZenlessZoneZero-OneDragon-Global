@@ -25,6 +25,7 @@ from one_dragon.utils import os_utils
 from tools.ai_th_cache import load_ai_ui_th
 from tools.extract_i18n_strings import extract_i18n_strings
 from tools.manual_ui_th_bulk import MANUAL_UI_TH_BULK
+from tools.manual_ui_th_report_fixes import LITERAL_TH, MSGID_TH
 
 # Hand-reviewed Thai UI strings (override en.po)
 MANUAL_UI_TH: dict[str, str] = {
@@ -324,11 +325,13 @@ MANUAL_UI_TH: dict[str, str] = {
 
 
 def get_merged_ui_th() -> dict[str, str]:
-    """Priority: hand-reviewed > bulk > AI cache."""
+    """Priority: audit report fixes > hand-reviewed > bulk > AI cache."""
     merged: dict[str, str] = {}
     merged.update(load_ai_ui_th())
     merged.update(MANUAL_UI_TH_BULK)
     merged.update(MANUAL_UI_TH)
+    merged.update(LITERAL_TH)
+    merged.update(MSGID_TH)
     return merged
 
 

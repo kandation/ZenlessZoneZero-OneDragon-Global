@@ -168,7 +168,7 @@ class DevtoolsScreenManageInterface(VerticalScrollInterface, HistoryMixin):
             icon=FluentIcon.SETTING,
             title=gt(Lng.UI_K_F7FF842B51),
             content=gt(Lng.UI_K_2D6D095FB6),
-            text='更新',
+            text=gt('更新'),
         )
         self.merge_opt.clicked.connect(self._on_merge_clicked)
         control_layout.addWidget(self.merge_opt)

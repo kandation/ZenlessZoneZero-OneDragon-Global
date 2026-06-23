@@ -113,7 +113,7 @@ class TeamSettingCard(SettingCardBase):
 
             self.auto_battle_btn.set_items(auto_battle_list, team.auto_battle)
 
-        agent_opts = ([ConfigItem(label='代理人', value='unknown')]
+        agent_opts = ([ConfigItem(label=gt('代理人'), value='unknown')]
                       + [ConfigItem(label=i.value.agent_name, value=i.value.agent_id) for i in AgentEnum])
 
         self.agent_1_btn.set_items(agent_opts, team.agent_id_list[0])
@@ -186,7 +186,7 @@ class PredefinedTeamInterface(SplitAppRunInterface):
         help_card = PushSettingCard(
             icon=FluentIcon.HELP,
             title=gt(Lng.UI_K_06DAF1CA5B),
-            text='使用说明',
+            text=gt(Lng.UI_K_9E1BB02B03),
         )
         help_card.clicked.connect(self._on_help_clicked)
         top.add_widget(help_card)

@@ -526,17 +526,15 @@ class JsonHighlighter(QSyntaxHighlighter):
         self.highlighting_rules = []
 
         if isDarkTheme():
-            # See code.
-            keyword_color = "# See code.
-            key_color = "# See code.
-            string_color = "# See code.
-            number_color = "# See code.
+            keyword_color = "#d19ad1"
+            key_color = "#9cdcfe"
+            string_color = "#ce9178"
+            number_color = "#b5cea8"
         else:
-            # （）
-            keyword_color = "# See code.
-            key_color = "# See code.
-            string_color = "# See code.
-            number_color = "# See code.
+            keyword_color = "#c586c0"
+            key_color = "#9cdcfe"
+            string_color = "#ce9178"
+            number_color = "#b5cea8"
 
         # (true, false, null)
         keyword_format = QTextCharFormat()

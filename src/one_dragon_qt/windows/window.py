@@ -24,6 +24,7 @@ from qfluentwidgets.window.stacked_widget import StackedWidget
 
 from one_dragon_qt.utils.layout_utils import apply_shadow
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 # ( FluentWindowBase )
@@ -124,7 +125,7 @@ class PhosTitleBar(SplitTitleBar):
         btn_layout = QHBoxLayout()
         btn_layout.setContentsMargins(0, 0, 0, 0)
 
-        self.launcherVersionButton = QPushButton("ⓘ 启动器版本 未知")
+        self.launcherVersionButton = QPushButton(f"ⓘ {gt('启动器版本')} {gt('未知')}")
         self.launcherVersionButton.setObjectName("launcherVersionButton")
         self.launcherVersionButton.clicked.connect(lambda: self.copy_version(self.launcher_version))
         self.launcherVersionButton.setVisible(False)
@@ -134,7 +135,7 @@ class PhosTitleBar(SplitTitleBar):
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom,
         )
 
-        self.codeVersionButton = QPushButton("ⓘ 代码版本 未知")
+        self.codeVersionButton = QPushButton(f"ⓘ {gt('代码版本')} {gt('未知')}")
         self.codeVersionButton.setObjectName("codeVersionButton")
         self.codeVersionButton.clicked.connect(lambda: self.copy_version(self.code_version))
         self.codeVersionButton.setVisible(False)
@@ -144,7 +145,7 @@ class PhosTitleBar(SplitTitleBar):
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom,
         )
 
-        self.questionButton = QPushButton("ⓘ 问题反馈")
+        self.questionButton = QPushButton(f"ⓘ {gt('问题反馈')}")
         self.questionButton.setObjectName("questionButton")
         self.questionButton.clicked.connect(self.open_github)
         btn_layout.addWidget(
@@ -186,7 +187,7 @@ class PhosTitleBar(SplitTitleBar):
         @return:
         """
         self.launcher_version = version
-        self.launcherVersionButton.setText(f"ⓘ 启动器版本 {version}")
+        self.launcherVersionButton.setText(f"ⓘ {gt('启动器版本')} {version}")
         if version:
             self.launcherVersionButton.setVisible(True)
 
@@ -197,7 +198,7 @@ class PhosTitleBar(SplitTitleBar):
         @return:
         """
         self.code_version = version
-        self.codeVersionButton.setText(f"ⓘ 代码版本 {version}")
+        self.codeVersionButton.setText(f"ⓘ {gt('代码版本')} {version}")
         if version:
             self.codeVersionButton.setVisible(True)
 
@@ -208,7 +209,7 @@ class PhosTitleBar(SplitTitleBar):
         @return:
         """
         self.launcher_version = version
-        self.launcherVersionButton.setText(f"ⓘ 安装器版本 {version}")
+        self.launcherVersionButton.setText(f"ⓘ {gt('安装器版本')} {version}")
         if version:
             self.launcherVersionButton.setVisible(True)
 

@@ -27,6 +27,7 @@ from zzz_od.application.devtools.operation_debug.operation_debug_config import (
 from zzz_od.config.game_config import ControlMethodEnum
 from zzz_od.context.zzz_context import ZContext
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class OperationDebugInterface(AppRunInterface):

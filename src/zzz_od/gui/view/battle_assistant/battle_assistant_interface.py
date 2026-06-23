@@ -56,8 +56,8 @@ class BattleAssistantInterface(AppRunInterface):
 
     auto_op_loaded_signal = Signal()
 
-    MODE_AUTO_BATTLE = '自动战斗'
-    MODE_DODGE_ASSISTANT = '闪避助手'
+    MODE_AUTO_BATTLE = Lng.UI_AUTO_BATTLE
+    MODE_DODGE_ASSISTANT = Lng.UI_K_0B9ECD534C
 
     def __init__(self, ctx: ZContext, parent=None):
         # BaseInterface.__init__， VerticalScrollInterface / AppRunInterface  init
@@ -117,11 +117,11 @@ class BattleAssistantInterface(AppRunInterface):
         # SegmentedWidget
         self.mode_segment = SegmentedWidget()
         self.mode_segment.addItem(
-            routeKey=self.MODE_AUTO_BATTLE, text=self.MODE_AUTO_BATTLE,
+            routeKey=self.MODE_AUTO_BATTLE, text=gt(self.MODE_AUTO_BATTLE),
             onClick=lambda: self._apply_mode(self.MODE_AUTO_BATTLE),
         )
         self.mode_segment.addItem(
-            routeKey=self.MODE_DODGE_ASSISTANT, text=self.MODE_DODGE_ASSISTANT,
+            routeKey=self.MODE_DODGE_ASSISTANT, text=gt(self.MODE_DODGE_ASSISTANT),
             onClick=lambda: self._apply_mode(self.MODE_DODGE_ASSISTANT),
         )
         top.add_widget(self.mode_segment)

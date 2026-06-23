@@ -8,6 +8,7 @@ from zzz_od.application.game_config_checker.mouse_sensitivity_checker import (
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class MouseSensitivityCheckerInterface(AppRunInterface):

@@ -1,15 +1,23 @@
 from qfluentwidgets import FluentIcon, HyperlinkCard
+from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
 
 
 class HelpCard(HyperlinkCard):
     def __init__(self,
                  url: str = '',
-                 text: str = '点此查看指南',
-                 title: str = '使用说明',
-                 content: str = '先看说明 再使用与提问',
+                 text: str = '',
+                 title: str = '',
+                 content: str = '',
                  parent=None):
-        super().__init__(url, text, FluentIcon.HELP, gt(title), gt(content), parent)
+        super().__init__(
+            url,
+            text or gt('点此查看指南'),
+            FluentIcon.HELP,
+            gt(title or Lng.UI_K_9E1BB02B03),
+            gt(content or Lng.UI_K_B000479A6A),
+            parent,
+        )
         self.setFixedHeight(50)
         if not url:
             self.linkButton.setVisible(False)

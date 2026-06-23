@@ -26,7 +26,7 @@ class CodeInstallCard(BaseInstallCard):
             title_cn=Lng.UI_K_C6554293BD,
             install_method=ctx.git_service.fetch_latest_code,
             install_btn_icon=FluentIcon.SYNC,
-            install_btn_text_cn='代码同步',
+            install_btn_text_cn=Lng.UI_K_E360A4CB7C,
             parent=parent,
             left_widgets=[self.git_branch_opt]
         )

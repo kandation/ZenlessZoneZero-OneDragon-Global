@@ -11,6 +11,7 @@ from one_dragon_qt.widgets.image_viewer_widget import ImageViewerWidget
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import MultiPushSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class ImageStitchingInterface(VerticalScrollInterface):

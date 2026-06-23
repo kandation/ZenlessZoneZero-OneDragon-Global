@@ -193,6 +193,20 @@ class BattleStateDisplay(QWidget):
 
 
 class TaskDisplay(TableWidget):
+    _ROW_LABELS: tuple[str, str, str] = ('[触发器]', '[条件集]', '[持续时间]')
+
+    @classmethod
+    def _default_rows(cls) -> list[list[str]]:
+        return [[gt(label), '/'] for label in cls._ROW_LABELS]
+
+    @classmethod
+    def _data_rows(cls, trigger: str, states: str, past_time: str) -> list[list[str]]:
+        labels = [gt(label) for label in cls._ROW_LABELS]
+        return [
+            [labels[0], trigger],
+            [labels[1], states],
+            [labels[2], past_time],
+        ]
 
     def __init__(self, ctx: ZContext, parent=None):
         TableWidget.__init__(self, parent=parent)
@@ -217,11 +231,7 @@ class TaskDisplay(TableWidget):
         self.verticalScrollBar().setVisible(False)
         self.horizontalScrollBar().setVisible(False)
 
-        data = [
-            ["[触发器]", "/"],
-            ["[条件集]", "/"],
-            ["[持续时间]", "/"]
-        ]
+        data = self._default_rows()
 
         for i, row in enumerate(data):
             for col in range(2):
@@ -242,11 +252,7 @@ class TaskDisplay(TableWidget):
     def _update_display(self) -> None:
         auto_op = self.ctx.auto_battle_context.auto_op
         if auto_op is None or not auto_op.is_running:
-            data = [
-                ["[触发器]", "/"],
-                ["[条件集]", "/"],
-                ["[持续时间]", "/"]
-            ]
+            data = self._default_rows()
 
             for i, row in enumerate(data):
                 for col in range(2):
@@ -266,11 +272,7 @@ class TaskDisplay(TableWidget):
         past_time = str(round(now - trigger_time, 4))
         states = info.expr_display
 
-        data = [
-            ["[触发器]", info.trigger_display],
-            ["[条件集]", states],
-            ["[持续时间]", past_time]
-        ]
+        data = self._data_rows(info.trigger_display, states, past_time)
 
         for i, row in enumerate(data):
             for col in range(2):

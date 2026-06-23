@@ -25,6 +25,7 @@ from zzz_od.hollow_zero.hollow_zero_challenge_config import (
     get_all_hollow_zero_challenge_config,
 )
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 if TYPE_CHECKING:
     from zzz_od.context.zzz_context import ZContext

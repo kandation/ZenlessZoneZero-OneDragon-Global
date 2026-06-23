@@ -22,6 +22,7 @@ from zzz_od.application.world_patrol import world_patrol_const
 from zzz_od.application.world_patrol.world_patrol_config import WorldPatrolConfig
 from zzz_od.application.world_patrol.world_patrol_run_record import WorldPatrolRunRecord
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 if TYPE_CHECKING:
     from zzz_od.context.zzz_context import ZContext

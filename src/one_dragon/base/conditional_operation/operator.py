@@ -19,6 +19,7 @@ from one_dragon.thread.atomic_int import AtomicInt
 from one_dragon.utils import thread_utils
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 # See code.
 _od_conditional_op_executor = ThreadPoolExecutor(thread_name_prefix='od_conditional_op', max_workers=4)

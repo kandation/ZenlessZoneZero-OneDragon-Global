@@ -292,7 +292,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
         self.reset_geometry_opt = PushSettingCard(
             icon=FluentIcon.SYNC,
             title=gt(Lng.UI_K_E6CB5714BB),
-            text="重置",
+            text=gt(Lng.UI_RESET),
             content=gt(Lng.UI_K_40106D554A),
         )
         self.reset_geometry_opt.clicked.connect(self._on_reset_geometry_clicked)
@@ -306,7 +306,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
         for title, metric_key in self._PERF_CORE_METRICS:
             card = SwitchSettingCard(
                 icon=FluentIcon.ZOOM,
-                title=f"显示 {title}",
+                title=gt(f'显示 {title}'),
             )
             card.value_changed.connect(
                 lambda enabled, metric=metric_key: self._on_perf_metric_changed(metric, enabled)
