@@ -11,6 +11,7 @@ from zzz_od.hollow_zero.event import hollow_event_utils
 from zzz_od.hollow_zero.hollow_exit_by_menu import HollowExitByMenu
 from zzz_od.operation.map_transport import MapTransport
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class BackToNormalWorld(ZOperation):
@@ -25,7 +26,7 @@ class BackToNormalWorld(ZOperation):
             allow_battle (bool): 是否允许在战斗状态直接返回成功（锄大地传送后用，让调用方处理战斗）。
                 启用时调用方必须处理返回的 status='大世界-战斗'，否则角色将卡在战斗画面。
         """
-        ZOperation.__init__(self, ctx, op_name=gt('返回大世界'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_RETURN_TO_WORLD))
 
         self.ensure_normal_world: bool = ensure_normal_world  # 是否回到普通大世界
         self.allow_battle: bool = allow_battle  # 是否允许战斗状态直接返回

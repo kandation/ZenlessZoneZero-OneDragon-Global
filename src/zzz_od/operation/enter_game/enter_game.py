@@ -22,6 +22,7 @@ from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class EnterGame(ZOperation):
@@ -33,7 +34,7 @@ class EnterGame(ZOperation):
     MAX_RESOURCE_DOWNLOAD_SECONDS: ClassVar[float] = 1200
 
     def __init__(self, ctx: ZContext, switch: bool = False):
-        ZOperation.__init__(self, ctx, op_name=gt('进入游戏'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_ENTER_GAME))
 
         self.force_login: bool = (
             (self.ctx.one_dragon_config.instance_run == InstanceRun.ALL.value.value

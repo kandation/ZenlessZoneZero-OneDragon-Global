@@ -30,11 +30,11 @@ class LostVoidDetector(Yolov8Detector):
                  keep_result_seconds: float = 2
                  ):
         """
-        崩铁用的YOLO模型 参考自 https://github.com/ibaiGorordo/ONNX-YOLOv8-Object-Detection
-        :param model_name: 模型名称 在根目录下会有一个以模型名称创建的子文件夹
-        :param backup_model_name: 放置所有模型的根目录
-        :param gpu: 是否启用GPU运算
-        :param keep_result_seconds: 保留多长时间的识别结果
+        YOLO  https://github.com/ibaiGorordo/ONNX-YOLOv8-Object-Detection
+        :param model_name:  
+        :param backup_model_name: 
+        :param gpu: GPU
+        :param keep_result_seconds:
         """
         Yolov8Detector.__init__(
             self,
@@ -84,9 +84,9 @@ class LostVoidDetector(Yolov8Detector):
 
     def is_frame_with_all(self, frame_result: DetectFrameResult | None = None) -> tuple[bool, bool, bool]:
         """
-        判断某帧的识别结果里 是否存在 感叹号、距离、入口
-        @param frame_result: 帧识别结果 不传入时使用最后一帧
-        @return: 三个bool 是否存在 感叹号、距离、入口
+        Check if the recognition result of a frame contains exclamation mark, distance, entrance
+        @param frame_result: frame recognition result; if not passed, use the last frame
+        @return: three bools: whether exclamation mark, distance, entrance exist
         """
         if frame_result is None:
             frame_result = self.last_run_result
@@ -109,10 +109,9 @@ class LostVoidDetector(Yolov8Detector):
     def is_frame_with(self, frame_result: DetectFrameResult | None = None,
                       target_type: list[str] | str = None) -> bool:
         """
-        判断某帧的识别结果里 是否存在特定的类别
-        @param frame_result: 帧识别结果 不传入时使用最后一帧
-        @param target_type: 特定的类别 可一个或多个
-        @return: 是否存在
+        @param frame_result:  
+        @param target_type:  
+        @return:
         """
         if frame_result is None:
             frame_result = self.last_run_result
@@ -131,11 +130,10 @@ class LostVoidDetector(Yolov8Detector):
     def get_result_by_x(self, frame_result: DetectFrameResult | None = None,
                         target_type: str = None, by_max_x: bool = True) -> DetectObjectResult | None:
         """
-        获取某帧的识别结果里 特定类别的最右方结果
-        @param frame_result: 帧识别结果 不传入时使用最后一帧
-        @param target_type: 特定的类别
-        @param by_max_x: 选择最大的x
-        @return: 最右方的结果
+        @param frame_result:  
+        @param target_type: 
+        @param by_max_x: x
+        @return:
         """
         if frame_result is None:
             frame_result = self.last_run_result

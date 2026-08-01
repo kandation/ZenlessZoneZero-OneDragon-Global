@@ -10,6 +10,7 @@ from zzz_od.application.charge_plan.charge_plan_config import ChargePlanConfig
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.restore_charge import RestoreCharge
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class ChooseNextOrFinishAfterBattle(ZOperation):
@@ -23,7 +24,7 @@ class ChooseNextOrFinishAfterBattle(ZOperation):
         :param try_next: 是否尝试点击下一次
         :param is_agent_plan: 当前是否特训目标(代理人方案培养) 用于判断是否已达成
         """
-        ZOperation.__init__(self, ctx, op_name=gt('战斗后选择'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_K_308E6C59D1))
         self.try_next: bool = try_next
         self.is_agent_plan: bool = is_agent_plan
 

@@ -15,6 +15,8 @@ from one_dragon.i18n import Lng
 
 class DodgeAssistantApp(ZApplication):
 
+    """闪避助手:辅助工具,战斗中自动闪避。非玩法、无独立消耗。"""
+
     def __init__(self, ctx: ZContext):
         """
         Dodge after recognition

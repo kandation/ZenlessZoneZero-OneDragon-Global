@@ -9,13 +9,14 @@ from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.enter_game.auto_hdr import DisableAutoHDR, EnableAutoHDR
+from one_dragon.i18n import Lng
 
 
 class OpenGame(Operation):
 
     def __init__(self, ctx: ZContext):
         self.ctx: ZContext = ctx
-        Operation.__init__(self, ctx, op_name=gt('打开游戏'),
+        Operation.__init__(self, ctx, op_name=gt(Lng.OP_OPEN_GAME),
                            need_check_game_win=False)
 
     @operation_node(name='打开游戏', is_start_node=True, screenshot_before_round=False)

@@ -34,6 +34,7 @@ from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.choose_predefined_team import ChoosePredefinedTeam
 from zzz_od.operation.compendium.tp_by_compendium import TransportByCompendium
 from zzz_od.operation.deploy import Deploy
+from one_dragon.i18n import Lng
 
 
 class LostVoidApp(ZApplication):
@@ -604,7 +605,7 @@ class LostVoidApp(ZApplication):
         """
         ocr_result_map = self.ctx.ocr.run_ocr(self.last_screenshot)
         ocr_word_list = list(ocr_result_map.keys())
-        idx = str_utils.find_best_match_by_difflib(gt('确定', 'game'), ocr_word_list)
+        idx = str_utils.find_best_match_by_difflib(gt(Lng.UI_OK, 'game'), ocr_word_list)
         if idx is None or idx < 0:
             return self.round_retry(status='未识别到确定按钮', wait=1)
 

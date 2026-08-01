@@ -4,11 +4,9 @@ from cv2.typing import MatLike
 
 from one_dragon.base.operation.application import application_const
 from one_dragon.base.screen.screen_area import ScreenArea
-from one_dragon.utils import cv2_utils
 from one_dragon.utils.i18_utils import gt
 from zzz_od.application.shiyu_defense import shiyu_defense_const
 from zzz_od.application.shiyu_defense.shiyu_defense_config import (
-    MultiRoomNodeConfig,
     ShiyuDefenseConfig,
     ShiyuDefenseTeamConfig,
 )
@@ -22,23 +20,25 @@ class DefensePhaseTeamInfo:
     def __init__(self,
                  phase_weakness: list[DmgTypeEnum], phase_resistance: list[DmgTypeEnum]):
         """
-        @param phase_weakness: 
-        @param phase_resistance:
+        每阶段的队伍信息
+        @param phase_weakness: 弱点
+        @param phase_resistance: 抗性
         """
         self.phase_weakness: list[DmgTypeEnum] = phase_weakness
         self.phase_resistance: list[DmgTypeEnum] = phase_resistance
-        self.team_idx: int = -1  # See code.
+        self.team_idx: int = -1  # 最终使用的队伍下标
 
-        self.same_as_weakness: int = 0  # See code.
-        self.same_as_resistance: int = 0  # See code.
+        self.same_as_weakness: int = 0  # 是否与弱点一致
+        self.same_as_resistance: int = 0  # 是否与抗性一致
 
     def cal_score(self, defense_team_config: ShiyuDefenseTeamConfig | None) -> None:
         """
-        @param defense_team_config:  
+        计算得分
+        @param defense_team_config: 预备编队 设置的对应弱点
         @return:
         """
         if defense_team_config is None:
-            # See code.
+            # 非法的下标 用最差的评分
             self.same_as_weakness = 0
             self.same_as_resistance = 1
             return
@@ -59,8 +59,9 @@ class DefenseTeamSearcher:
 
     def __init__(self, ctx: ZContext, team_list: list[DefensePhaseTeamInfo]):
         """
-        @param ctx: 
-        @param team_list:
+        队伍搜索器
+        @param ctx: 上下文
+        @param team_list: 初始化的队伍 用于提供属性
         """
         self.ctx: ZContext = ctx
 
@@ -73,8 +74,8 @@ class DefenseTeamSearcher:
         self.team_list: list[DefensePhaseTeamInfo] = team_list
         self.best_team_list: list[DefensePhaseTeamInfo] = []
 
-        self.phase_cnt: int = len(team_list)  # See code.
-        self.predefined_team_list: list[PredefinedTeamInfo] = self.ctx.team_config.team_list  # See code.
+        self.phase_cnt: int = len(team_list)  # 阶段数量
+        self.predefined_team_list: list[PredefinedTeamInfo] = self.ctx.team_config.team_list  # 预备编队
         self.defense_team_config: dict[int, ShiyuDefenseTeamConfig] = {}
 
         for team in self.predefined_team_list:
@@ -84,6 +85,7 @@ class DefenseTeamSearcher:
 
     def search(self) -> list[DefensePhaseTeamInfo]:
         """
+        搜索 返回最佳配队
         @return:
         """
         self.chosen_idx = set()
@@ -92,7 +94,8 @@ class DefenseTeamSearcher:
 
     def dfs(self, phase_idx: int):
         """
-        @param phase_idx: 
+        递归搜索
+        @param phase_idx: 阶段下标
         @return:
         """
         if phase_idx >= self.phase_cnt:
@@ -100,7 +103,7 @@ class DefenseTeamSearcher:
             return
 
         if self.no_way_better(phase_idx):
-            # See code.
+            # 剪枝
             return
 
         current_phase_team = self.team_list[phase_idx]
@@ -110,7 +113,7 @@ class DefenseTeamSearcher:
         normal_idx_list: list[int] = []
 
         for predefined_team in self.predefined_team_list:
-            # See code.
+            # 之前已经选过了
             if predefined_team.idx in self.chosen_idx:
                 continue
 
@@ -133,11 +136,11 @@ class DefenseTeamSearcher:
             else:
                 normal_idx_list.append(predefined_team.idx)
 
-        # See code.
+        # 优先考虑弱点 迫不得已再选逆抗性
         candidate_idx_list = weakness_idx_list + normal_idx_list + resistance_idx_list
         for idx in candidate_idx_list:
             new_team = self.predefined_team_list[idx]
-            conflict: bool = False  # See code.
+            conflict: bool = False  # 是否与现有配队有代理人冲突
             for old_idx in self.chosen_idx:
                 if self.is_team_conflict(new_team, self.predefined_team_list[old_idx]):
                     conflict = True
@@ -159,8 +162,8 @@ class DefenseTeamSearcher:
 
     def compare_and_save_best(self) -> bool:
         """
-        Compare current result with best result and save
-        @return: whether saved to best result
+        对比当前结果和最佳结果 并保存
+        @return: 是否保存到最佳结果
         """
         new_score: int = 0
         for team in self.team_list:
@@ -184,10 +187,11 @@ class DefenseTeamSearcher:
 
     def no_way_better(self, next_phase_idx: int) -> bool:
         """
-        @param next_phase_idx: 
+        当前搜索是否无可能更优
+        @param next_phase_idx: 下一个搜索的阶段下标
         @return:
         """
-        # See code.
+        # 剩余还有多少个阶段没选
         phase_left = self.phase_cnt - next_phase_idx
 
         new_score: int = 0
@@ -198,11 +202,12 @@ class DefenseTeamSearcher:
         for team in self.best_team_list:
             old_score += team.score
 
-        # 1
+        # 剩余阶段都符合弱点拿1分 依然不能比现在更高分
         return new_score + phase_left <= old_score
 
     def is_team_conflict(self, team_1: PredefinedTeamInfo, team_2: PredefinedTeamInfo) -> bool:
         """
+        两队的代理人是否冲突
         @param team_1:
         @param team_2:
         @return:
@@ -220,14 +225,15 @@ def calc_teams(
     screen_name: str = '式舆防卫战'
 ) -> list[DefensePhaseTeamInfo]:
     """
-    @param ctx: 
-    @param screen: 
-    @param phase_cnt: 
-    @param type_cnt: 
-    @param screen_name: 
+    计算配队
+    @param ctx: 上下文
+    @param screen: 游戏画面
+    @param phase_cnt: 阶段数量
+    @param type_cnt: 属性数量
+    @param screen_name: 屏幕模板名称
     @return:
     """
-    # See code.
+    # 先识别弱点和数量
     team_list = []
 
     for phase_idx in range(phase_cnt):
@@ -250,27 +256,110 @@ def calc_teams(
 def calc_teams_for_multi_room(
     ctx: ZContext,
     screen: MatLike,
-    config: MultiRoomNodeConfig
+    screen_template: str,
+    room_count: int,
 ) -> list[DefensePhaseTeamInfo]:
     """
-    @param ctx: 
-    @param screen: 
-    @param config: 
-    @return:
+    计算多间模式节点的最佳编队
+    对每间房间右半区域 OCR，按 y 坐标分组弱点(上)和抗性(下)
     """
-    return calc_teams(
-        ctx, screen,
-        phase_cnt=config.room_count,
-        type_cnt=2,
-        screen_name=config.screen_template
-    )
+    team_list = []
+    room_names = ['第一间', '第二间', '第三间']
+
+    for room_idx in range(room_count):
+        room_name = room_names[room_idx]
+        area = ctx.screen_loader.get_area(screen_template, room_name)
+        ocr_result = ctx.ocr.crop_and_run_ocr(screen, area.rect)
+
+        # 检查得分：OCR 结果为 "0" 或空（识别不到也算0分）才打
+        all_text = ' '.join(ocr_result.keys()).strip()
+        has_unfinished = all_text == '0' or all_text == ''
+        if not has_unfinished:
+            team_info = DefensePhaseTeamInfo([DmgTypeEnum.UNKNOWN, DmgTypeEnum.UNKNOWN],
+                                              [DmgTypeEnum.UNKNOWN, DmgTypeEnum.UNKNOWN])
+            team_info.team_idx = -1  # 标记跳过
+            team_list.append(team_info)
+            continue
+
+        # 属性识别：用"第一间属性"等区域
+        attr_name = f'{room_name}属性'
+        area = ctx.screen_loader.get_area(screen_template, attr_name)
+        if area is None:
+            # 没有属性区域，保留未知属性，不标记已完成跳过
+            team_info = DefensePhaseTeamInfo([DmgTypeEnum.UNKNOWN, DmgTypeEnum.UNKNOWN],
+                                              [DmgTypeEnum.UNKNOWN, DmgTypeEnum.UNKNOWN])
+            team_info.team_idx = 0  # 保持待配队占位，不标记跳过
+            team_list.append(team_info)
+            continue
+        ocr_result = ctx.ocr.crop_and_run_ocr(screen, area.rect)
+
+        # 收集所有包含"属性"的文本及 y 坐标
+        items: list[tuple[int, str]] = []
+        boundary_y: int | None = None
+        for text, match_list in ocr_result.items():
+            if '强敌抗性' in text:
+                for match in match_list:
+                    boundary_y = match.y
+            elif '属性' in text:
+                for match in match_list:
+                    items.append((match.y, text))
+
+        if len(items) == 0 or boundary_y is None:
+            # 属性识别失败，保留未知属性，不标记已完成跳过
+            team_list.append(DefensePhaseTeamInfo([DmgTypeEnum.UNKNOWN, DmgTypeEnum.UNKNOWN],
+                                                  [DmgTypeEnum.UNKNOWN, DmgTypeEnum.UNKNOWN]))
+            continue
+
+        weakness_texts = [t for y, t in items if y < boundary_y]
+        resistance_texts = [t for y, t in items if y >= boundary_y]
+
+        weakness_list = _extract_dmg_types(weakness_texts)
+        resistance_list = _extract_dmg_types(resistance_texts)
+
+        # 补齐到2个
+        while len(weakness_list) < 2:
+            weakness_list.append(DmgTypeEnum.UNKNOWN)
+        while len(resistance_list) < 2:
+            resistance_list.append(DmgTypeEnum.UNKNOWN)
+
+        team_list.append(DefensePhaseTeamInfo(weakness_list[:2], resistance_list[:2]))
+        team_list[-1].team_idx = 0  # 标记待配队，searcher 会覆盖
+
+    # 只传需要配队的房间给搜索器，跳过已通关（team_idx == -1）的房间
+    scored_indices = [i for i, t in enumerate(team_list) if t.team_idx != -1]
+    scored_teams = [team_list[i] for i in scored_indices]
+    if len(scored_teams) > 0:
+        searcher = DefenseTeamSearcher(ctx, scored_teams)
+        search_result = searcher.search()
+        for orig_idx, result_team in zip(scored_indices, search_result):
+            team_list[orig_idx] = result_team
+    return team_list
+
+
+def _extract_dmg_types(texts: list[str]) -> list[DmgTypeEnum]:
+    """
+    从 OCR 文本列表中提取伤害类型
+    """
+    result: list[DmgTypeEnum] = []
+    full_text = ' '.join(texts)
+
+    type_list = [i for i in DmgTypeEnum if i != DmgTypeEnum.UNKNOWN]
+    target_list = [gt(i.value, 'game') for i in DmgTypeEnum if i != DmgTypeEnum.UNKNOWN]
+
+    for target in target_list:
+        if target in full_text:
+            idx = target_list.index(target)
+            result.append(type_list[idx])
+
+    return result
 
 
 def check_type_by_area(ctx: ZContext, screen: MatLike, area: ScreenArea) -> DmgTypeEnum:
     """
-    @param ctx: 
-    @param screen: 
-    @param area: 
+    识别一个属性
+    @param ctx: 上下文
+    @param screen: 游戏画面
+    @param area: 识别区域
     @return:
     """
     ocr_map = ctx.ocr.crop_and_run_ocr(screen, area.rect)

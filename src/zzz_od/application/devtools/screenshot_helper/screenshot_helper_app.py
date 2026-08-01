@@ -23,6 +23,8 @@ from one_dragon.i18n import Lng
 
 class ScreenshotHelperApp(ZApplication):
 
+    """闪避截图:开发工具,战斗中持续截图(用于训练闪避识别样本)。非玩法。"""
+
     def __init__(self, ctx: ZContext):
         """
         Auto screenshot when dodging, for saving material to train models

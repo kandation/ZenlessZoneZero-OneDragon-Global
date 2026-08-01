@@ -14,6 +14,7 @@ from one_dragon.utils.log_utils import log
 from one_dragon.yolo.detect_utils import DetectFrameResult
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class NotoriousHuntMove(ZOperation):
@@ -33,7 +34,7 @@ class NotoriousHuntMove(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt('恶名狩猎战斗', 'game'),
+            op_name=gt(Lng.GAME_INFAMOUS_HUNT_BATTLE, 'game'),
         )
         self.buff_num: int = buff_num
         self.move_times: int = 0
@@ -139,7 +140,7 @@ class NotoriousHuntMove(ZOperation):
         choose_mr_list: list[MatchResult] = []
 
         for ocr_result, mrl in ocr_result_map.items():
-            if str_utils.find_by_lcs(gt('选择', 'game'), ocr_result, percent=1):
+            if str_utils.find_by_lcs(gt(Lng.UI_SELECT, 'game'), ocr_result, percent=1):
                 for mr in mrl:
                     choose_mr_list.append(mr)
 

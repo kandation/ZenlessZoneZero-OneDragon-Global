@@ -98,7 +98,7 @@ class ControllerBase:
         """
         return screen
 
-    def scroll(self, down: int, pos: Point = None):
+    def scroll(self, down: int, pos: Point | None = None):
         """
         :param down: 
         :param pos:  
@@ -106,7 +106,7 @@ class ControllerBase:
         """
         pass
 
-    def drag_to(self, end: Point, start: Point = None, duration: float = 0.5):
+    def drag_to(self, end: Point, start: Point | None = None, duration: float = 0.5):
         """
         :param end: 
         :param start: 

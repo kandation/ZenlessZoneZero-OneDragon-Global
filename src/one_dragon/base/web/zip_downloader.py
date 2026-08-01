@@ -6,7 +6,6 @@ from one_dragon.base.web.common_downloader import (
     CommonDownloaderParam,
 )
 from one_dragon.utils import file_utils
-from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 
 
@@ -17,10 +16,10 @@ class ZipDownloader(CommonDownloader):
             param: CommonDownloaderParam,
             ) -> None:
         """
-        Zip 3   
+        一个Zip的通用下载器 可提供3个下载源 并检查文件是否存在 如果存在则不进行下载 下载后进行文件解压
 
         Args:
-            param (CommonDownloaderParam):
+            param (CommonDownloaderParam): 下载参数
         """
         CommonDownloader.__init__(
             self,
@@ -46,7 +45,7 @@ class ZipDownloader(CommonDownloader):
                 download_by_mirror_chan=download_by_mirror_chan,
                 proxy_url=proxy_url,
                 ghproxy_url=ghproxy_url,
-                skip_if_existed=skip_if_existed if i == 0 else False,  # 2
+                skip_if_existed=skip_if_existed if i == 0 else False,  # 第2次重试时必定重新下载
                 progress_signal=progress_signal,
                 progress_callback=progress_callback,
             )
@@ -57,18 +56,18 @@ class ZipDownloader(CommonDownloader):
             unzip_result = self.unzip()
             if unzip_result:
                 break
-            else:  # See code.
-                log.warning(*log_nt('Suspected archive corruption, re-downloading'))
+            else:  # 可能压缩包下载不完整 解压不成功 重新下载
+                log.warning('疑似压缩包损毁 重新下载')
                 continue
 
-        # See code.
-        return self.is_file_existed()
+        # 解压有可能失败 最后再判断一次解压产物是否已经存在
+        return CommonDownloader.is_file_existed(self)
 
     def unzip(self) -> bool:
         """
-        Unzip the target archive.
+        对目标压缩包进行解压
         """
-        # See code.
+        # 文件已存在则不解压
         exists = CommonDownloader.is_file_existed(self)
         if exists:
             return True
@@ -77,19 +76,19 @@ class ZipDownloader(CommonDownloader):
         if not os.path.exists(zip_file_path):
             return False
 
-        # ，save_file_path
+        # 使用指定的解压路径，如果没有指定则使用save_file_path
         unzip_dir = self.param.unzip_dir_path or self.param.save_file_path
         os.makedirs(unzip_dir, exist_ok=True)
         file_utils.unzip_file(zip_file_path=zip_file_path, unzip_dir_path=unzip_dir)
-        log.info(*log_pt('Extracted %(p0)s to %(p1)s', zip_file_path, unzip_dir))
+        log.info(f"解压完成 {zip_file_path} 到 {unzip_dir}")
 
-        # See code.
+        # 最后判断压缩包以外的文件是否完整了 完整了才说明解压成功
         return CommonDownloader.is_file_existed(self)
 
     def is_file_existed(self) -> bool:
         """
-        Check if the file exists.
-        Additionally, check if the archive already exists.
+        检查文件是否存在
+        额外判断压缩包是否已经存在了
         """
         exists = CommonDownloader.is_file_existed(self)
         if exists:

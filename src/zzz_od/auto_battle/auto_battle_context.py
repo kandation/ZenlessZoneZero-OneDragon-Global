@@ -5,6 +5,8 @@ import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from typing import TYPE_CHECKING
 
+import cv2
+import numpy as np
 from cv2.typing import MatLike
 
 from one_dragon.base.conditional_operation.state_recorder import StateRecord
@@ -54,18 +56,21 @@ class AutoBattleContext:
         # 1
         self._check_chain_lock = threading.Lock()
         self._check_quick_lock = threading.Lock()
+        self._check_switch_backup_lock = threading.Lock()
         self._check_end_lock = threading.Lock()
         self._check_distance_lock = threading.Lock()
 
         # See code.
         self._check_chain_interval: float | list[float] = 0
         self._check_quick_interval: float | list[float] = 0
+        self._check_switch_backup_interval: float | list[float] = 1
         self._check_end_interval: float | list[float] = 5
         self._check_distance_interval: float | list[float] = 5
 
         # See code.
         self._last_check_chain_time: float = 0
         self._last_check_quick_time: float = 0
+        self._last_check_switch_backup_time: float = 0
         self._last_check_end_time: float = 0
         self._last_check_distance_time: float = 0
         self._last_chain_front_correction_time: float = 0  # See code.
@@ -115,6 +120,7 @@ class AutoBattleContext:
         # See code.
         self._check_chain_interval = self.auto_op.check_chain_interval
         self._check_quick_interval = self.auto_op.check_quick_interval
+        self._check_switch_backup_interval = 1
         self._check_end_interval = self.auto_op.check_end_interval
         self._check_distance_interval = 5
 
@@ -185,6 +191,7 @@ class AutoBattleContext:
         # See code.
         self._last_check_chain_time: float = 0
         self._last_check_quick_time: float = 0
+        self._last_check_switch_backup_time: float = 0
         self._last_check_end_time: float = 0
         self._last_check_distance_time: float = 0
         self._last_chain_front_correction_time: float = 0  # See code.
@@ -205,6 +212,8 @@ class AutoBattleContext:
         self.area_btn_special: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '按键-特殊攻击')
         self.area_btn_ultimate: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '按键-终结技')
         self.area_btn_switch: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '按键-切换角色')
+        self.area_btn_switch_backup_mark: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '按键-切换后援标记')
+        self.area_btn_switch_backup_gray: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '按键-切换后援灰度区域')
 
         self.area_chain_1: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '连携技-1')
         self.area_chain_2: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '连携技-2')
@@ -289,6 +298,19 @@ class AutoBattleContext:
             for i in agent_records:
                 state_records.append(i)
         self.state_record_service.batch_update_states(state_records)
+        self._emit_overlay_action(e)
+
+    def switch_backup(self, press: bool = False, press_time: float | None = None, release: bool = False):
+        if press:
+            e = BattleStateEnum.BTN_SWITCH_BACKUP.value + '-按下'
+        elif release:
+            e = BattleStateEnum.BTN_SWITCH_BACKUP.value + '-松开'
+        else:
+            e = BattleStateEnum.BTN_SWITCH_BACKUP.value
+
+        self.ctx.controller.switch_backup(press=press, press_time=press_time, release=release)
+        finish_time = time.time()
+        self.state_record_service.update_state(StateRecord(e, finish_time))
         self._emit_overlay_action(e)
 
     def normal_attack(self, press: bool = False, press_time: float | None = None, release: bool = False):
@@ -526,6 +548,14 @@ class AutoBattleContext:
         """
         in_battle = self.is_normal_attack_btn_available(screen)
         self.last_check_in_battle = in_battle
+        if in_battle:
+            self.state_record_service.update_state(
+                StateRecord(BattleStateEnum.STATUS_NORMAL_ATTACK_READY.value, screenshot_time))
+        else:
+            # 离开战斗(普攻按钮消失):立即清状态,不依赖默认时间窗口在战后自然失效,
+            # 避免战后残留的"按键可用"让 速切模板-通用 兜底继续发普攻(#2157)
+            self.state_record_service.update_state(
+                StateRecord(BattleStateEnum.STATUS_NORMAL_ATTACK_READY.value, is_clear=True))
 
         future_list: list[Future] = []
 
@@ -547,6 +577,7 @@ class AutoBattleContext:
 
             # See code.
             future_list.append(_battle_state_check_executor.submit(self.check_quick_assist, screen, screenshot_time))
+            future_list.append(_battle_state_check_executor.submit(self.check_switch_backup, screen, screenshot_time))
 
             # See code.
             if check_distance:
@@ -759,6 +790,76 @@ class AutoBattleContext:
         finally:
             self._check_quick_lock.release()
 
+    def check_switch_backup(self, screen: MatLike, screenshot_time: float) -> None:
+        """
+        识别切换后援按键是否可用
+        """
+        if not self._check_switch_backup_lock.acquire(blocking=False):
+            return
+
+        try:
+            if screenshot_time - self._last_check_switch_backup_time < cal_utils.random_in_range(self._check_switch_backup_interval):
+                # 还没有达到识别间隔
+                return
+            self._last_check_switch_backup_time = screenshot_time
+
+            if self._is_switch_backup_ready(screen):
+                self.state_record_service.update_state(
+                    StateRecord(BattleStateEnum.STATUS_SWITCH_BACKUP_READY.value, screenshot_time)
+                )
+        except Exception:
+            log.error('识别切换后援失败', exc_info=True)
+        finally:
+            self._check_switch_backup_lock.release()
+
+    def _is_switch_backup_ready(self, screen: MatLike) -> bool:
+        """
+        通过后援按钮标记与灰度区域的颜色特征，判断当前是否可切换后援。
+        """
+        mark_part = cv2_utils.crop_image_only(screen, self.area_btn_switch_backup_mark.rect)
+        gray_part = cv2_utils.crop_image_only(screen, self.area_btn_switch_backup_gray.rect)
+
+        return self._is_switch_backup_mark_black(mark_part) and self._is_switch_backup_gray_area_colorful(gray_part)
+
+    @staticmethod
+    def _is_switch_backup_mark_black(part: MatLike) -> bool:
+        """
+        判断后援标记内部是否基本全黑。
+        """
+        if part is None or part.size == 0:
+            return False
+
+        hsv = cv2.cvtColor(part, cv2.COLOR_RGB2HSV)
+        saturation = hsv[:, :, 1]
+        value = hsv[:, :, 2]
+
+        black_mask = (saturation <= 10) & (value <= 20)
+        black_ratio = float(np.mean(black_mask))
+        return black_ratio >= 0.9
+
+    @staticmethod
+    def _is_switch_backup_gray_area_colorful(part: MatLike) -> bool:
+        """
+        判断后援按钮灰度区域是否已经明显变成彩色。
+        """
+        if part is None or part.size == 0:
+            return False
+
+        hsv = cv2.cvtColor(part, cv2.COLOR_RGB2HSV)
+        saturation = hsv[:, :, 1]
+        value = hsv[:, :, 2]
+
+        colorful_mask = (saturation >= 40) & (value >= 90)
+        gray_mask = (saturation <= 10) & (np.abs(value.astype(np.int16) - 150) <= 20)
+
+        colorful_ratio = float(np.mean(colorful_mask))
+        gray_ratio = float(np.mean(gray_mask))
+
+        if colorful_ratio < 0.5:
+            return False
+
+        return gray_ratio <= 0.2
+
     def _match_quick_assist_agent_in(self, img: MatLike, possible_agents: list[tuple[Agent, str | None]] | None) -> Agent | None:
         """
         Re-match agents in the candidate list
@@ -955,6 +1056,7 @@ class AutoBattleContext:
         self._release_keys()
         self.switch_next(release=True)
         self.switch_prev(release=True)
+        self.switch_backup(release=True)
         self.lock(release=True)
         self.ultimate(release=True)
         self.chain_cancel(release=True)

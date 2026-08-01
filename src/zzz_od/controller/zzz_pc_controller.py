@@ -27,26 +27,34 @@ class ZPcController(PcControllerBase):
         self.game_config: GameConfig = game_config
         self.action_keys = self.game_config.get_action_keys('keyboard')
         self.gamepad_action_keys = self.game_config.get_gamepad_action_keys()
-        self.mouse_flash_duration: float = game_config.mouse_flash_duration
 
-        self.is_moving: bool = False  # See code.
-        self.turn_dx: float = game_config.turn_dx
-        self.gamepad_turn_speed: float = game_config.gamepad_turn_speed
+        self.is_moving: bool = False  # 是否正在移动
 
-    def init_before_context_run(self) -> bool:
-        """Before execution, enable background/foreground mode based on configuration and refresh snapshot configuration."""
+    def sync_game_config(self, game_config: GameConfig) -> None:
+        """切换实例后同步控制器持有的账号级配置"""
+        self.game_config = game_config
+
         if self.game_config.background_mode:
             self.enable_background_mode(self.game_config.background_gamepad_type)
         else:
             self.enable_foreground_mode()
-        self.turn_dx = self.game_config.turn_dx
-        self.gamepad_turn_speed = self.game_config.gamepad_turn_speed
-        self.mouse_flash_duration = self.game_config.mouse_flash_duration
+            self.active_window()
+
+    def init_before_context_run(self) -> bool:
+        """运行前根据配置启用后台/前台模式"""
+        if self.game_config.background_mode:
+            self.enable_background_mode(self.game_config.background_gamepad_type)
+        else:
+            self.enable_foreground_mode()
         return PcControllerBase.init_before_context_run(self)
+
+    def get_mouse_flash_duration(self) -> float:
+        """从当前实例配置获取闪切键鼠模式时的单步等待时长"""
+        return self.game_config.mouse_flash_duration
 
     def fill_uid_black(self, screen: MatLike) -> MatLike:
         """
-        UID
+        遮挡UID 由子类实现
         """
         rect = ScreenNormalWorldEnum.UID.value.rect
 
@@ -61,6 +69,16 @@ class ZPcController(PcControllerBase):
         PcControllerBase.enable_keyboard(self)
         self.action_keys = self.game_config.get_action_keys('keyboard')
 
+    def enable_background_mode(self, gamepad_type: str = 'xbox') -> None:
+        """启用后台模式并应用当前实例的按键时长配置"""
+        PcControllerBase.enable_background_mode(self, gamepad_type)
+        if not self.background_mode:
+            return
+        if gamepad_type == 'ds4':
+            self.btn_controller.set_key_press_time(self.game_config.ds4_key_press_time)
+        else:
+            self.btn_controller.set_key_press_time(self.game_config.xbox_key_press_time)
+
     def enable_xbox(self):
         PcControllerBase.enable_xbox(self)
         self.action_keys = self.game_config.get_action_keys('xbox')
@@ -72,7 +90,7 @@ class ZPcController(PcControllerBase):
         self.gamepad_action_keys = self.game_config.get_gamepad_action_keys('ds4')
 
     def _action_btn(self, key: str, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """General key action: press/release/click."""
+        """通用按键动作：按下/释放/点按"""
         if press:
             self.btn_press(key, press_time)
         elif release:
@@ -81,68 +99,72 @@ class ZPcController(PcControllerBase):
             self.btn_tap(key)
 
     def dodge(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Dodge"""
+        """闪避"""
         self._action_btn(self.action_keys['dodge'], press, press_time, release)
 
     def switch_next(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """-"""
+        """切换角色-下一个"""
         self._action_btn(self.action_keys['switch_next'], press, press_time, release)
 
     def switch_prev(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """-"""
+        """切换角色-上一个"""
         self._action_btn(self.action_keys['switch_prev'], press, press_time, release)
 
+    def switch_backup(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
+        """切换后援"""
+        self._action_btn(self.action_keys['switch_backup'], press, press_time, release)
+
     def normal_attack(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Normal attack"""
+        """普通攻击"""
         self._action_btn(self.action_keys['normal_attack'], press, press_time, release)
 
     def special_attack(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Special attack"""
+        """特殊攻击"""
         self._action_btn(self.action_keys['special_attack'], press, press_time, release)
 
     def ultimate(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Ultimate"""
+        """终结技"""
         self._action_btn(self.action_keys['ultimate'], press, press_time, release)
 
     def chain_left(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """-"""
+        """连携技-左"""
         self._action_btn(self.action_keys['chain_left'], press, press_time, release)
 
     def chain_right(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """-"""
+        """连携技-右"""
         self._action_btn(self.action_keys['chain_right'], press, press_time, release)
 
     def move_w(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Move forward"""
+        """向前移动"""
         self._action_btn(self.action_keys['move_w'], press, press_time, release)
 
     def move_s(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Move backward"""
+        """向后移动"""
         self._action_btn(self.action_keys['move_s'], press, press_time, release)
 
     def move_a(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Move left"""
+        """向左移动"""
         self._action_btn(self.action_keys['move_a'], press, press_time, release)
 
     def move_d(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Move right"""
+        """向右移动"""
         self._action_btn(self.action_keys['move_d'], press, press_time, release)
 
     def interact(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Interact"""
+        """交互"""
         self._action_btn(self.action_keys['interact'], press, press_time, release)
 
     def lock(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Lock target"""
+        """锁定敌人"""
         self._action_btn(self.action_keys['lock'], press, press_time, release)
 
     def chain_cancel(self, press: bool = False, press_time: float | None = None, release: bool = False) -> None:
-        """Cancel chain attack"""
+        """取消连携"""
         self._action_btn(self.action_keys['chain_cancel'], press, press_time, release)
 
     def start_moving_forward(self) -> None:
         """
-        Start moving forward
+        开始向前移动
         """
         if self.is_moving:
             return
@@ -151,42 +173,48 @@ class ZPcController(PcControllerBase):
 
     def stop_moving_forward(self) -> None:
         """
-        Stop moving forward
+        停止向前移动
         """
         self.is_moving = False
         self.move_w(release=True)
 
     def turn_by_distance(self, d: float):
         """
+        横向转向 按距离转
+
         Args:
-            d:
+            d: 正数往右转 负数往左转
         """
         self.move_mouse_relative(d, 0)
 
     def turn_by_angle_diff(self, angle_diff: float) -> None:
         """
+        按照给定角度偏移进行转向
+
         Args:
-            angle_diff:  
+            angle_diff: 角度偏移 逆时针为正
 
         Returns:
             None
         """
-        self.turn_by_distance(self.turn_dx * angle_diff)
+        self.turn_by_distance(self.game_config.turn_dx * angle_diff)
 
     def turn_vertical_by_distance(self, d: float):
         """
+        纵向转向 按距离转
+
         Args:
-            d:
+            d: 正数往下转 负数往上转
         """
         self.move_mouse_relative(0, d)
 
     def move_mouse_relative(self, dx: float, dy: float):
         """
-        Move mouse relatively.
+        相对移动鼠标
 
         Args:
-            dx: Horizontal movement distance, positive to the right.
-            dy: Vertical movement distance, positive downwards.
+            dx: 横向移动距离，正数向右
+            dy: 纵向移动距离，正数向下
         """
         if dx == 0 and dy == 0:
             return
@@ -198,27 +226,28 @@ class ZPcController(PcControllerBase):
 
     def _gamepad_turn(self, dx: float, dy: float) -> None:
         """
-        Right analog stick simulates mouse turning.
+        手柄右摇杆模拟鼠标转向
 
-        Converts mouse pixel distance into right stick full deflection duration.
-        Y-axis inverted: mouse down (+dy) corresponds to stick down (-y).
+        将鼠标像素距离换算为右摇杆满偏转持续时间。
+        Y 轴取反：鼠标向下(+dy)对应摇杆向下(-y)。
 
         Args:
-            dx: Horizontal pixel distance, positive to the right.
-            dy: Vertical pixel distance, positive downwards.
+            dx: 水平像素距离，正数向右
+            dy: 垂直像素距离，正数向下
         """
         if dx == 0 and dy == 0:
             return
-        if self.gamepad_turn_speed <= 0:
+        gamepad_turn_speed = self.game_config.gamepad_turn_speed
+        if gamepad_turn_speed <= 0:
             return
 
         self._ensure_gamepad_mode()
 
         max_d = max(abs(dx), abs(dy))
         stick_x = dx / max_d
-        stick_y = -dy / max_d  # (+) → (-y)
+        stick_y = -dy / max_d  # 鼠标下(+) → 摇杆下(-y)
 
-        duration = max_d / self.gamepad_turn_speed
+        duration = max_d / gamepad_turn_speed
 
         pad = self.btn_controller.pad
         try:

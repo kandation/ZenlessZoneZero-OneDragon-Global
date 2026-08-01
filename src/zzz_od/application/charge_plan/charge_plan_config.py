@@ -1,28 +1,31 @@
 import uuid
 from dataclasses import dataclass, field, fields
 from enum import Enum
+from typing import TYPE_CHECKING, ClassVar
+
+if TYPE_CHECKING:
+    from zzz_od.context.zzz_context import ZContext
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.base.operation.application.application_config import ApplicationConfig
 from zzz_od.application.charge_plan import charge_plan_const
-from one_dragon.i18n import Lng
 
 
 class CardNumEnum(Enum):
-    DEFAULT = ConfigItem(Lng.UI_K_F80E7F371B)
-    NUM_1 = ConfigItem(Lng.UI_K_FB321F7B22, '1')
-    NUM_2 = ConfigItem(Lng.UI_K_4194133BA2, '2')
-    NUM_3 = ConfigItem(Lng.UI_K_1FCBB1D60C, '3')
-    NUM_4 = ConfigItem(Lng.UI_K_A31A617EE2, '4')
-    NUM_5 = ConfigItem(Lng.UI_K_5001F374F3, '5')
+    DEFAULT = ConfigItem('默认数量')
+    NUM_1 = ConfigItem('1张卡片', '1')
+    NUM_2 = ConfigItem('2张卡片', '2')
+    NUM_3 = ConfigItem('3张卡片', '3')
+    NUM_4 = ConfigItem('4张卡片', '4')
+    NUM_5 = ConfigItem('5张卡片', '5')
 
 
 class RestoreChargeEnum(Enum):
-    NONE = ConfigItem(Lng.UI_K_57ED1190D3)
-    BACKUP_ONLY = ConfigItem(Lng.UI_K_9B9AFC9DEE)
-    ETHER_ONLY = ConfigItem(Lng.UI_K_D46C0510EF)
-    BOTH = ConfigItem(Lng.UI_K_C946B97EE3)
+    NONE = ConfigItem('不使用')
+    BACKUP_ONLY = ConfigItem('使用储蓄电量')
+    ETHER_ONLY = ConfigItem('使用以太电池')
+    BOTH = ConfigItem('同时使用储蓄电量和以太电池')
 
 
 @dataclass
@@ -35,11 +38,11 @@ class ChargePlanItem:
     auto_battle_config: str = '全配队通用'
     run_times: int = 0
     plan_times: int = 1
-    card_num: str = CardNumEnum.DEFAULT.value.value  # See code.
-    predefined_team_idx: int = -1  # -1
-    notorious_hunt_buff_num: int = 1  # buff
-    plan_id: str | None = None  # See code.
-    skipped: bool = field(default=False, repr=False, metadata={'persist': False})  # See code.
+    card_num: str = CardNumEnum.DEFAULT.value.value  # 实战模拟室的卡片数量
+    predefined_team_idx: int = -1  # 预备配队下标 -1为使用当前配队
+    notorious_hunt_buff_num: int = 1  # 恶名狩猎 选择的buff
+    plan_id: str | None = None  # 计划的唯一标识符
+    skipped: bool = field(default=False, repr=False, metadata={'persist': False})  # 单次运行中是否跳过
 
     def __post_init__(self) -> None:
         if self.plan_id is None:
@@ -59,7 +62,7 @@ class ChargePlanItem:
 
     @property
     def estimated_charge_power(self) -> int:
-        # ；
+        # 进本前只做体力预估；未知类型交给副本内流程再检查真实消耗
         if self.category_name == '实战模拟室':
             if self.card_num == CardNumEnum.DEFAULT.value.value:
                 return 20
@@ -70,18 +73,16 @@ class ChargePlanItem:
             return 40
         if self.category_name == '恶名狩猎':
             return 60
-        return 0  # ，
+        if self.category_name == '合成电池':
+            return 60
+        return 0  # 未知类型，在副本内检查
 
-    def to_dict(self, *, include_plan_id: bool = True) -> dict[str, str | int | None]:
+    def to_dict(self) -> dict[str, str | int | None]:
         return {
             item.name: getattr(self, item.name)
             for item in fields(self)
             if item.metadata.get('persist', True)
-            and (include_plan_id or item.name != 'plan_id')
         }
-
-    def to_history_dict(self) -> dict[str, str | int | None]:
-        return self.to_dict(include_plan_id=False)
 
     @classmethod
     def from_dict(cls, data: dict) -> 'ChargePlanItem':
@@ -106,29 +107,11 @@ class ChargePlanConfig(ApplicationConfig):
     def save(self):
         plan_list = []
 
-        new_history_list = []
-
         for plan_item in self.plan_list:
             plan_data = plan_item.to_dict()
-            history_data = plan_item.to_history_dict()
-
-            new_history_list.append(history_data)
             plan_list.append(plan_data)
 
-        old_history_list = self.history_list
-        for old_history_data in old_history_list:
-            old_history = ChargePlanItem(**old_history_data)
-            with_new = False
-            for plan in self.plan_list:
-                if self._is_same_plan(plan, old_history, compare_plan_id=False):
-                    with_new = True
-                    break
-
-            if not with_new:
-                new_history_list.append(old_history.to_history_dict())
-
         self.data['plan_list'] = plan_list
-        self.data['history_list'] = new_history_list
 
         YamlConfig.save(self)
 
@@ -170,7 +153,7 @@ class ChargePlanConfig(ApplicationConfig):
 
     def reset_plans(self) -> None:
         """
-        Reset the execution plan based on the number of runs (skip skipped plans).
+        根据运行次数 重置运行计划（跳过 skipped 的计划）
         """
         if len(self.plan_list) == 0:
             return
@@ -190,10 +173,13 @@ class ChargePlanConfig(ApplicationConfig):
 
     def try_reset_plan_times_by_dt(self, current_dt: str) -> bool:
         """
+        按游戏刷新日清零已运行次数
+
         Args:
-            current_dt: 
+            current_dt: 当前游戏刷新日
 
         Returns:
+            是否执行了清零
         """
         if not self.daily_reset_plan_times:
             return False
@@ -210,18 +196,18 @@ class ChargePlanConfig(ApplicationConfig):
         self, last_tried_plan: ChargePlanItem | None = None
     ) -> ChargePlanItem | None:
         """
-        Get the next unfinished plan task (skip skipped plans).
-        If last_tried_plan is provided, start searching after that task.
-        If not provided, start searching from the beginning of the list for the first unfinished task.
+        获取下一个未完成的计划任务（跳过 skipped 的计划）。
+        如果提供了 last_tried_plan，则从该任务之后开始查找。
+        如果未提供，则从列表的开头查找第一个未完成任务。
         Args:
-            last_tried_plan: The last plan that was tried.
+            last_tried_plan: 上次尝试的计划
         """
         if len(self.plan_list) == 0:
             return None
 
         start_index = 0
         if last_tried_plan is not None:
-            # 1.
+            # 1. 从上次尝试的计划之后开始查找
             last_tried_index = -1
             for i, plan in enumerate(self.plan_list):
                 if self._is_same_plan(plan, last_tried_plan):
@@ -230,14 +216,14 @@ class ChargePlanConfig(ApplicationConfig):
 
             if last_tried_index != -1:
                 start_index = last_tried_index + 1
-                # ， None
+                # 如果已到达列表末尾，返回 None
                 if start_index >= len(self.plan_list):
                     return None
             else:
-                # 2.
+                # 2. 找不到上次计划则从头开始
                 start_index = 0
 
-        # 3.
+        # 3. 从指定位置开始遍历查找符合条件的计划
         for i in range(start_index, len(self.plan_list)):
             plan = self.plan_list[i]
             if plan.skipped:
@@ -245,12 +231,12 @@ class ChargePlanConfig(ApplicationConfig):
             if plan.run_times < plan.plan_times:
                 return plan
 
-        # 4.
+        # 4. 检查完一轮都没找到合适的计划
         return None
 
     def all_plan_finished(self) -> bool:
         """
-        Whether all plans are finished (skip skipped plans).
+        是否全部计划已完成（跳过 skipped 的计划）
         """
         if self.plan_list is None:
             return True
@@ -264,9 +250,9 @@ class ChargePlanConfig(ApplicationConfig):
 
     def add_plan_run_times(self, to_add: ChargePlanItem) -> None:
         """
-        Find a suitable plan and increase the run count by one
+        找到一个合适的计划 增加有一次运行次数
         """
-        # See code.
+        # 第一次 先找还没有完成的
         for plan in self.plan_list:
             if not self._is_same_plan(plan, to_add):
                 continue
@@ -276,7 +262,7 @@ class ChargePlanConfig(ApplicationConfig):
             self.save()
             return
 
-        # See code.
+        # 第二次 就随便加一个
         for plan in self.plan_list:
             if not self._is_same_plan(plan, to_add):
                 continue
@@ -290,22 +276,11 @@ class ChargePlanConfig(ApplicationConfig):
         if x is None or y is None:
             return False
 
-        # ID，ID
+        # 如果两个计划都有ID，直接比较ID
         if compare_plan_id and x.plan_id and y.plan_id:
             return x.plan_id == y.plan_id
 
         return x == y
-
-    @property
-    def history_list(self) -> list[dict]:
-        return self.get('history_list', [])
-
-    def get_history_by_uid(self, plan: ChargePlanItem) -> ChargePlanItem | None:
-        history_list = self.history_list
-        for history_data in history_list:
-            history = ChargePlanItem(**history_data)
-            if self._is_same_plan(history, plan, compare_plan_id=False):
-                return history
 
     @property
     def loop(self) -> bool:
@@ -367,3 +342,30 @@ class ChargePlanConfig(ApplicationConfig):
     @property
     def is_restore_charge_enabled(self) -> bool:
         return self.restore_charge != RestoreChargeEnum.NONE.value.value
+
+    # 运行态/身份字段(set_config 拒绝;详见 spec v5 _RO_FIELDS)
+    _RO_FIELDS: ClassVar[set[str]] = {'plan_id', 'last_daily_reset_dt', 'skip_plan'}
+
+    @classmethod
+    def validate_item(cls, ctx: 'ZContext', item: 'ChargePlanItem') -> str | None:
+        """校验 plan item 业务合法性:category / mission_type / mission_name 在 compendium 合法。
+
+        合法返 None,非法返原因(含合法值)。供 MCP config 工具写入前校验。
+        """
+        categories = [c.value for c in ctx.compendium_service.get_charge_plan_category_list()]
+        if item.category_name not in categories:
+            return f'category {item.category_name} 不合法(合法: {categories})'
+        mission_types = [m.value for m in ctx.compendium_service.get_charge_plan_mission_type_list(item.category_name)]
+        if mission_types:
+            # category 有 mission_type(常规副本):必须合法
+            if item.mission_type_name not in mission_types:
+                return f'mission_type {item.mission_type_name} 不合法(合法: {mission_types})'
+        elif item.mission_type_name:
+            # category 无 mission_type(合成电池等):必须为空
+            return f'{item.category_name} 无 mission_type,mission_type_name 应为空(当前: {item.mission_type_name})'
+        missions = [m.value for m in ctx.compendium_service.get_charge_plan_mission_list(item.category_name, item.mission_type_name)] if mission_types else []
+        if missions and item.mission_name is None:
+            return f'mission_name 必填(合法: {missions})'
+        if item.mission_name is not None and item.mission_name not in missions:
+            return f'mission {item.mission_name} 不合法(合法: {missions})'
+        return None

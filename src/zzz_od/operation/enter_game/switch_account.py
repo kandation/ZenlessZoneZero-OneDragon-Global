@@ -3,6 +3,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.enter_game.enter_game import EnterGame
 from zzz_od.operation.zzz_operation import ZOperation
@@ -16,6 +17,8 @@ class SwitchAccount(ZOperation):
 
     @operation_node(Lng.OP_K_5BF7867E33, is_start_node=True)
     def open_menu(self) -> OperationRoundResult:
+        if not self.ctx.game_account_config.has_login_info:
+            log.warning('多账户切换未配置完整登录信息，后续登录可能失败')
         return self.round_by_goto_screen(screen_name='菜单')
 
     @node_from(from_name=Lng.OP_K_5BF7867E33)

@@ -13,6 +13,8 @@ from one_dragon.i18n import Lng
 
 class RiduWeeklyApp(ZApplication):
 
+    """丽都周纪:领取周纪的积分/奖励。周限、无体力消耗。"""
+
     def __init__(self, ctx: ZContext):
         ZApplication.__init__(
             self,

@@ -1,12 +1,11 @@
 from PySide6.QtGui import QIcon
 from qfluentwidgets import FluentIcon, FluentThemeColor
-from typing import Tuple
 
 from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 from one_dragon.envs.env_config import GitBranchEnum
+from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.widgets.combo_box import ComboBox
 from one_dragon_qt.widgets.install_card.base_install_card import BaseInstallCard
-from one_dragon.utils.i18_utils import gt
 from one_dragon.i18n import Lng
 
 
@@ -23,15 +22,15 @@ class CodeInstallCard(BaseInstallCard):
         BaseInstallCard.__init__(
             self,
             ctx=ctx,
-            title_cn=Lng.UI_K_C6554293BD,
+            title_cn='代码版本',
             install_method=ctx.git_service.fetch_latest_code,
             install_btn_icon=FluentIcon.SYNC,
-            install_btn_text_cn=Lng.UI_K_E360A4CB7C,
+            install_btn_text_cn='代码同步',
             parent=parent,
             left_widgets=[self.git_branch_opt]
         )
 
-        self.updated: bool = False  # See code.
+        self.updated: bool = False  # 是否已经更新了
 
     def on_git_branch_changed(self, index: int) -> None:
         self.ctx.env_config.git_branch = self.git_branches[index].value
@@ -39,22 +38,22 @@ class CodeInstallCard(BaseInstallCard):
 
     def after_progress_done(self, success: bool, msg: str) -> None:
         """
-        Callback for installation completion, implemented by subclasses
-:param success: Whether successful
-:param msg: Information message
-:return:
+        安装结束的回调，由子类自行实现
+        :param success: 是否成功
+        :param msg: 提示信息
+        :return:
         """
         if success:
             self.check_and_update_display()
             self.updated = True
         else:
-            msg = msg + ' 可考虑设置-脚本环境-代码源选择Gitee 但不能保证是最新版本'
+            msg = msg + ' 请检查网络连接，必要时切换网络环境（例如使用手机热点）后重试'
             self.update_display(FluentIcon.INFO.icon(color=FluentThemeColor.RED.value), gt(msg))
 
-    def get_display_content(self) -> Tuple[QIcon, str]:
+    def get_display_content(self) -> tuple[QIcon, str]:
         """
-        Get the status to display, implemented by subclasses
-:return: Icon and text to display
+        获取需要显示的状态，由子类自行实现
+        :return: 显示的图标、文本
         """
         current_branch = self.ctx.git_service.get_current_branch()
         if current_branch is None:
@@ -67,7 +66,7 @@ class CodeInstallCard(BaseInstallCard):
             latest, msg = self.ctx.git_service.is_current_branch_latest()
             if latest:
                 icon = FluentIcon.INFO.icon(color=FluentThemeColor.DEFAULT_BLUE.value)
-                msg = f"{gt(Lng.UI_CODE_SYNCED)}" + ' ' + current_branch
+                msg = f"{gt('代码已同步')}" + ' ' + current_branch
             else:
                 icon = FluentIcon.INFO.icon(color=FluentThemeColor.GOLD.value)
 

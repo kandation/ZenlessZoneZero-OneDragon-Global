@@ -12,23 +12,24 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cv2_utils, cal_utils
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.hollow_zero.lost_void.context.lost_void_artifact import LostVoidArtifact
 from zzz_od.application.hollow_zero.lost_void.operation.interact.lost_void_artifact_pos import LostVoidArtifactPos
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class LostVoidChooseGear(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        入口处 人物武备和通用武备的选择
         :param ctx:
         """
         ZOperation.__init__(self, ctx, op_name='迷失之地-武备选择')
 
-    @operation_node(name='选择武备', is_start_node=True)
+    @operation_node(Lng.OP_K_630483D214, is_start_node=True)
     def choose_gear(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('迷失之地-通用选择', '文本-详情')
         self.ctx.controller.mouse_move(area.center + Point(0, 100))
@@ -36,17 +37,17 @@ class LostVoidChooseGear(ZOperation):
 
         screen_name = self.check_and_update_current_screen(self.last_screenshot)
         if screen_name != '迷失之地-武备选择':
-            # 进入本指令之前 有可能识别错画面
+            # See code.
             return self.round_retry(status=f'当前画面 {screen_name}', wait=1)
 
         choose_new: bool = False
         gear_contours, gear_context = self._find_gears_with_status()
         if not gear_contours:
-            return self.round_retry(status='无法识别武备槽位')
+            return self.round_retry(status=Lng.STATUS_K_38204A9258)
 
         gear_list, has_level_list = self.get_gear_pos_by_click_ocr(gear_contours, gear_context)
         if len(gear_list) == 0:
-            return self.round_retry(status='无法识别武备名称')
+            return self.round_retry(status=Lng.STATUS_K_40F10EBAAA)
 
         if self.ctx.lost_void.challenge_config.chase_new_mode:
             unlocked_gears: list[LostVoidArtifactPos] = [
@@ -60,15 +61,15 @@ class LostVoidChooseGear(ZOperation):
                 self.ctx.controller.click(target.rect.center)
                 time.sleep(0.5)
 
-                # 将选择的武备类型鸣徽添加至第一优先级
+                # See code.
                 text = target.artifact.category
                 self.ctx.lost_void.challenge_config.artifact_priority_in_battle.append(text)
-                log.info('【武备追新】添加开局选择的武备属性至第一优先级: [' + text + ']')
+                log.info(*log_nt('[Gear chase] Added opening gear to top priority: [%(p0)s]', p0=text))
 
                 choose_new = True
-                log.info(f'【武备追新】当前可选未获取武备 {",".join([i.artifact.display_name for i in unlocked_gears])}')
+                log.info(*log_pt('[Weapon Chase] Current selectable unobtained weapons: %(p0)s', ",".join([i.artifact.display_name for i in unlocked_gears])))
             else:
-                log.info('【武备追新】所有武备都已获取，回退至优先级')
+                log.info(*log_nt('[Weapon Chase] All weapons obtained, fall back to priority'))
 
         if not choose_new:
             priority_list: list[LostVoidArtifactPos] = self.ctx.lost_void.get_artifact_by_priority(gear_list, 1)
@@ -80,11 +81,11 @@ class LostVoidChooseGear(ZOperation):
 
     def _find_gears_with_status(self) -> tuple[list[tuple[Any, bool]], Any]:
         """
-        使用CV流水线查找武备及其状态
-        :return: (武备轮廓, 是否有等级)
+        CV
+        :return: (, )
         """
 
-        # 经常截错图，等1秒
+        # ，1
         time.sleep(1)
         gear_context = self.ctx.cv_service.run_pipeline('迷失之地-武备列表检测', self.last_screenshot)
         level_context = self.ctx.cv_service.run_pipeline('迷失之地-武备等级检测', self.last_screenshot)
@@ -92,32 +93,32 @@ class LostVoidChooseGear(ZOperation):
         if not gear_context.is_success or not gear_context.contours:
             return [], gear_context
 
-        # 1. 预处理：获取所有武备框和等级框的绝对坐标
+        # 1. ：
         gear_rects = gear_context.get_absolute_rect_pairs()
-        # 按x1坐标排序武备框
-        gear_rects.sort(key=lambda item: item[1][0])  # item[1][0] 是 x1 坐标
+        # x1
+        gear_rects.sort(key=lambda item: item[1][0])  # item[1][0]  x1
 
-        level_rects = []  # [(轮廓, 绝对矩形坐标)]
+        level_rects = []  # [(, )]
         if level_context.is_success and level_context.contours:
             level_rects = level_context.get_absolute_rect_pairs()
-            # 按x1坐标排序等级框
-            level_rects.sort(key=lambda item: item[1][0])  # item[1][0] 是 x1 坐标
+            # x1
+            level_rects.sort(key=lambda item: item[1][0])  # item[1][0]  x1
 
-        # 按x1坐标排序等级框
+        # x1
         if level_rects:
-            level_rects.sort(key=lambda item: item[1][0])  # item[1][0] 是 x1 坐标
+            level_rects.sort(key=lambda item: item[1][0])  # item[1][0]  x1
 
-        # 2. 生成用于显示的框
+        # 2.
         # debug_rects = []
-        # 添加所有矩形框
+        # See code.
         # for _, (x1, y1, x2, y2) in gear_rects:
         #     debug_rects.append(Rect(x1, y1, x2, y2))
         # for _, (x1, y1, x2, y2) in level_rects:
         #     debug_rects.append(Rect(x1, y1, x2, y2))
 
-        # 3. 匹配武备和等级
+        # 3.
         gear_with_status = []
-        remaining_levels = list(level_rects)  # 创建一个副本用于迭代和删除
+        remaining_levels = list(level_rects)  # See code.
 
         for i, (gear_contour, (gear_x1, gear_y1, gear_x2, gear_y2)) in enumerate(gear_rects):
             has_level = False
@@ -127,15 +128,14 @@ class LostVoidChooseGear(ZOperation):
                                       gear_y2 < level_y1 or level_y2 < gear_y1)
 
                 if is_overlapping:
-                    log.debug(f"  !!! 发现重叠: 武备[{i}] ({gear_x1},{gear_y1},{gear_x2},{gear_y2}) "
-                              f"与 等级[{j}] ({level_x1},{level_y1},{level_x2},{level_y2}) 匹配成功 !!!")
+                    log.debug(*log_pt('Overlap found: Equipment[%(p0)s] (%(p1)s,%(p2)s,%(p3)s,%(p4)s) matches Level[%(p5)s] (%(p6)s,%(p7)s,%(p8)s,%(p9)s) !!!', i, gear_x1, gear_y1, gear_x2, gear_y2, j, level_x1, level_y1, level_x2, level_y2))
                     has_level = True
-                    remaining_levels.pop(j)  # 直接移除匹配的等级
+                    remaining_levels.pop(j)  # See code.
                     break
 
             gear_with_status.append((gear_contour, has_level))
 
-        # 4. 显示debug信息
+        # 4. debug
         # cv2_utils.show_image(self.last_screenshot, debug_rects, wait=0)
         return gear_with_status, gear_context
 
@@ -145,8 +145,8 @@ class LostVoidChooseGear(ZOperation):
             gear_context: Any,
     ) -> tuple[list[LostVoidArtifactPos], list[bool]]:
         """
-        逐个点击武备，等待1秒截图，裁剪“武备名称”区域，按实际数量纵向拼图后统一OCR。
-        按从上到下的OCR结果回填到从左到右的武备槽位。
+        Click each gear one by one, wait 1 second, screenshot, crop "gear name" area, vertically stitch by actual count, then OCR as a whole.
+Map the top-to-bottom OCR results back to left-to-right gear slots.
         """
         if len(gear_with_status) == 0:
             return [], []
@@ -204,7 +204,7 @@ class LostVoidChooseGear(ZOperation):
             )
 
         display_text = ','.join([i.artifact.display_name for i in result_list]) if len(result_list) > 0 else '无'
-        log.info(f'当前识别武备 {display_text}')
+        log.info(*log_pt('Current weapon %(p0)s', display_text))
         return result_list, has_level_list
 
     def _extract_names_from_stitched_ocr(
@@ -249,22 +249,22 @@ class LostVoidChooseGear(ZOperation):
                 category = raw_category
             return LostVoidArtifact(category=category, name=raw_name, level='?', is_gear=True), True
 
-        # 武备选择仅接受 [分类]名称 结构，其他OCR结果直接丢弃。
+        # [] ，OCR。
         return None, False
 
-    @node_from(from_name='选择武备')
-    @operation_node(name='点击携带')
+    @node_from(from_name=Lng.OP_K_630483D214)
+    @operation_node(Lng.OP_K_70F8E5A03C)
     def click_equip(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(screen_name='迷失之地-武备选择', area_name='按钮-携带',
                                                    success_wait=1, retry_wait=1)
         if result.is_success:
             self.ctx.lost_void.priority_updated = False
-            log.info("武备选择成功，已设置优先级更新标志")
+            log.info(*log_nt('Equipment selection succeeded, priority update flag set'))
         return result
 
-    @node_from(from_name='选择武备', success=False)
-    @node_from(from_name='点击携带')
-    @operation_node(name='点击返回')
+    @node_from(from_name=Lng.OP_K_630483D214, success=False)
+    @node_from(from_name=Lng.OP_K_70F8E5A03C)
+    @operation_node(Lng.OP_K_00CC1111F7)
     def click_back(self) -> OperationRoundResult:
         # 先尝试点击返回
         result = self.round_by_find_and_click_area(screen_name='迷失之地-武备选择', area_name='按钮-返回',

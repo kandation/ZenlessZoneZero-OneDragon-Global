@@ -36,6 +36,7 @@ from zzz_od.application.hollow_zero.lost_void.operation.lost_void_move_by_det im
 from zzz_od.auto_battle.auto_battle_dodge_context import YoloStateEventEnum
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.game_data.agent import CommonAgentStateEnum
+from one_dragon.i18n import Lng
 
 
 class LostVoidContext:
@@ -353,9 +354,9 @@ class LostVoidContext:
         """
         # 识别其它标识
         title_word_list = [
-            gt('有同流派武备', 'game'),
-            gt('已选择', 'game'),
-            gt('齿轮硬币不足', 'game'),
+            gt(Lng.GAME_SAME_SCHOOL_WEAPON, 'game'),
+            gt(Lng.STATUS_SELECTED, 'game'),
+            gt(Lng.STATUS_GEAR_COIN_INSUFFICIENT, 'game'),
             gt('NEW!', 'game')
         ]
 

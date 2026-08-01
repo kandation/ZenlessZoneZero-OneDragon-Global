@@ -6,13 +6,14 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.enter_game.open_game import OpenGame
+from one_dragon.i18n import Lng
 
 
 class OpenAndEnterGame(Operation):
 
     def __init__(self, ctx: ZContext):
         self.ctx: ZContext = ctx
-        Operation.__init__(self, ctx, op_name=gt('打开并登录游戏'),
+        Operation.__init__(self, ctx, op_name=gt(Lng.OP_OPEN_AND_LOGIN_GAME),
                            need_check_game_win=False)
 
     @operation_node(name='打开游戏', is_start_node=True, screenshot_before_round=False)

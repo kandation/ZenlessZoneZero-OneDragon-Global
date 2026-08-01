@@ -27,6 +27,7 @@ from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.event import hollow_event_utils
 from zzz_od.operation.wait_normal_world import WaitNormalWorld
+from one_dragon.i18n import Lng
 
 
 class CommissionAssistantApp(ZApplication):
@@ -373,7 +374,7 @@ class CommissionAssistantApp(ZApplication):
             rect=area.rect
         )
         ocr_word_list = [i.data for i in ocr_result_list]
-        if str_utils.find_best_match_by_difflib(gt('点击按键抛竿', 'game'), ocr_word_list) is None:
+        if str_utils.find_best_match_by_difflib(gt(Lng.OP_CLICK_CAST_ROD, 'game'), ocr_word_list) is None:
             return None
 
         self.fishing_done = False
@@ -508,11 +509,11 @@ class CommissionAssistantApp(ZApplication):
         ocr_result_list = list(ocr_result_map.keys())
 
         target_command_list = [
-            gt('点击按键抛竿', 'game'),
-            gt('等待上鱼', 'game'),
-            gt('正确时机点击按键上鱼', 'game'),
-            gt('连点', 'game'),
-            gt('长按', 'game'),
+            gt(Lng.OP_CLICK_CAST_ROD, 'game'),
+            gt(Lng.GAME_WAIT_FOR_FISH, 'game'),
+            gt(Lng.GAME_FISHING_TIMING_CLICK, 'game'),
+            gt(Lng.OP_CONTINUOUS_CLICK, 'game'),
+            gt(Lng.OP_LONG_PRESS, 'game'),
         ]
         command_idx, _ = str_utils.find_most_similar(target_command_list, ocr_result_list)
 

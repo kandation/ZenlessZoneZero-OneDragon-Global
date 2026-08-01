@@ -10,7 +10,10 @@ from qfluentwidgets import (
     SettingCardGroup,
 )
 
-from one_dragon.base.config.one_dragon_config import AfterDoneOpEnum, InstanceRun
+from one_dragon.base.config.one_dragon_config import (
+    AfterDoneOpEnum,
+    InstanceRun,
+)
 from one_dragon.base.operation.application import application_const
 from one_dragon.base.operation.application.application_group_config import (
     ApplicationGroupConfig,
@@ -21,9 +24,12 @@ from one_dragon.base.operation.one_dragon_context import (
     ContextInstanceEventEnum,
     OneDragonContext,
 )
+from one_dragon.base.operation.one_dragon_finalizer import (
+    AfterDoneRequest,
+    execute_after_done,
+)
 from one_dragon.utils import cmd_utils
 from one_dragon.utils.i18_utils import gt
-from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.view.app_run_interface import SplitAppRunInterface
 from one_dragon_qt.view.context_event_signal import ContextEventSignal
@@ -46,13 +52,12 @@ class OneDragonRunInterface(SplitAppRunInterface):
                  nav_text_cn: str = '一条龙运行',
                  object_name: str = 'one_dragon_run_interface',
                  need_multiple_instance: bool = True,
-                 need_after_done_opt: bool = True,
                  help_url: str | None = None, parent=None):
         self.config: ApplicationGroupConfig | None = None
         self._context_event_signal = ContextEventSignal()
         self.help_url: str = help_url
         self.need_multiple_instance: bool = need_multiple_instance
-        self.need_after_done_opt: bool = need_after_done_opt
+        self._runner_finished_connected: bool = False
 
         SplitAppRunInterface.__init__(
             self,
@@ -82,19 +87,19 @@ class OneDragonRunInterface(SplitAppRunInterface):
             self.help_opt = HelpCard(url=self.help_url)
             run_group.addSettingCard(self.help_opt)
 
-        self.notify_switch = SwitchSettingCard(icon=FluentIcon.INFO, title=gt(Lng.UI_K_87378532AC))
+        self.notify_switch = SwitchSettingCard(icon=FluentIcon.INFO, title='应用通知')
         self.notify_btn = PushButton(text=gt(Lng.UI_SETTINGS), icon=FluentIcon.SETTING)
         self.notify_btn.clicked.connect(self._on_notify_setting_clicked)
         self.notify_switch.hBoxLayout.addWidget(self.notify_btn, 0, Qt.AlignmentFlag.AlignRight)
         self.notify_switch.hBoxLayout.addSpacing(16)
         run_group.addSettingCard(self.notify_switch)
 
-        self.instance_run_opt = ComboBoxSettingCard(icon=FluentIcon.PEOPLE, title=gt(Lng.UI_K_6F571CD08B),
+        self.instance_run_opt = ComboBoxSettingCard(icon=FluentIcon.PEOPLE, title='运行实例',
                                                     options_enum=InstanceRun)
         self.instance_run_opt.value_changed.connect(self._on_instance_run_changed)
         run_group.addSettingCard(self.instance_run_opt)
 
-        self.after_done_opt = ComboBoxSettingCard(icon=FluentIcon.CALENDAR, title=gt(Lng.UI_K_408A7ABB86),
+        self.after_done_opt = ComboBoxSettingCard(icon=FluentIcon.CALENDAR, title='结束后',
                                                   options_enum=AfterDoneOpEnum)
         self.after_done_opt.value_changed.connect(self._on_after_done_changed)
         run_group.addSettingCard(self.after_done_opt)
@@ -103,7 +108,7 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
     def _init_app_list(self) -> None:
         """
-        Initialize app list
+        初始化应用列表
         :return:
         """
         self.app_run_list.set_app_list(
@@ -111,12 +116,18 @@ class OneDragonRunInterface(SplitAppRunInterface):
             instance_idx=self.ctx.current_instance_idx
         )
 
-    def on_interface_shown(self) -> None:
-        SplitAppRunInterface.on_interface_shown(self)
+    def _refresh_app_config(self) -> None:
         self.config = self.ctx.app_group_manager.get_one_dragon_group_config(
             instance_idx=self.ctx.current_instance_idx,
         )
         self._init_app_list()
+
+    def on_interface_shown(self) -> None:
+        SplitAppRunInterface.on_interface_shown(self)
+        if not self._runner_finished_connected:
+            self.app_runner.finished.connect(self._on_app_runner_finished)
+            self._runner_finished_connected = True
+        self._refresh_app_config()
         self.notify_switch.init_with_adapter(self.ctx.notify_config.get_prop_adapter('enable_notify'))
 
         self.ctx.listen_event(ApplicationEventId.APPLICATION_START.value, self._on_app_state_changed)
@@ -129,7 +140,6 @@ class OneDragonRunInterface(SplitAppRunInterface):
         self.instance_run_opt.blockSignals(False)
 
         self.after_done_opt.setValue(self.ctx.one_dragon_config.after_done)
-        self.after_done_opt.setVisible(self.need_after_done_opt)
 
         self._context_event_signal.instance_changed.connect(self._on_instance_changed)
         self.run_all_apps_signal.connect(self.run_app)
@@ -140,10 +150,10 @@ class OneDragonRunInterface(SplitAppRunInterface):
 
         self._update_setting_btn_visibility()
 
-        # AppSettingManager ，
+        # AppSettingManager 可能尚未就绪，监听信号以在就绪后刷新
         window = self.window()
         if isinstance(window, MainAppWindowBase):
-            window.app_setting_manager.ready.connect(self._update_setting_btn_visibility)
+            window.app_setting_manager.ready.connect(self._on_app_setting_manager_ready)
 
     def on_interface_hidden(self) -> None:
         SplitAppRunInterface.on_interface_hidden(self)
@@ -152,21 +162,46 @@ class OneDragonRunInterface(SplitAppRunInterface):
         window = self.window()
         if isinstance(window, MainAppWindowBase):
             with contextlib.suppress(RuntimeError):
-                window.app_setting_manager.ready.disconnect(self._update_setting_btn_visibility)
+                window.app_setting_manager.ready.disconnect(self._on_app_setting_manager_ready)
 
     def _on_after_done_changed(self, idx: int, value: str) -> None:
         """
+        结束后的操作
         :param value:
         :return:
         """
         self.ctx.one_dragon_config.after_done = value
         if value != AfterDoneOpEnum.SHUTDOWN.value.value:
-            log.info(*log_nt('Cancelled shutdown plan'))
+            log.info('已取消关机计划')
             cmd_utils.cancel_shutdown_sys()
+
+    def _on_app_runner_finished(self) -> None:
+        if self.app_runner.app_id != self.app_id:
+            return
+        after_done = self.ctx.one_dragon_config.after_done
+        if after_done == AfterDoneOpEnum.NONE.value.value:
+            return
+        execute_after_done(
+            self.ctx,
+            self.app_runner.run_result,
+            AfterDoneRequest(
+                close_game=after_done == AfterDoneOpEnum.CLOSE_GAME.value.value,
+                shutdown_seconds=(
+                    60 if after_done == AfterDoneOpEnum.SHUTDOWN.value.value else None
+                ),
+            ),
+        )
+
+    def run_app(self) -> None:
+        if self.app_runner.isRunning():
+            log.error('已有应用在运行中')
+            return
+        self.app_runner.app_id = self.app_id
+        self.app_runner.start()
 
     def run_app_by_item(self, app: ApplicationGroupConfigItem) -> None:
         if self.app_runner.isRunning():
-            log.error(*log_nt('Another application is already running'))
+            log.error('已有应用在运行中')
             return
         self.app_runner.app_id = app.app_id
         self.app_runner.start()
@@ -175,56 +210,64 @@ class OneDragonRunInterface(SplitAppRunInterface):
         SplitAppRunInterface.on_context_state_changed(self)
         self.app_run_list.update_cards_display()
 
-        if self.ctx.run_context.is_context_stop and self.need_after_done_opt:
-            if self.ctx.one_dragon_config.after_done == AfterDoneOpEnum.SHUTDOWN.value.value:
-                cmd_utils.shutdown_sys(60)
-            elif self.ctx.one_dragon_config.after_done == AfterDoneOpEnum.CLOSE_GAME.value.value:
-                self.ctx.controller.close_game()
-
     def _on_app_state_changed(self, event) -> None:
         self.app_run_list.update_cards_display()
 
     def _on_app_list_changed(self, new_app_list: list[ApplicationGroupConfigItem]) -> None:
         """
-        Callback after app list changes (drag to sort or pin)
+        应用列表改变后的回调（拖拽排序或置顶）
 
         Args:
-            new_app_list: App list in new order
+            new_app_list: 新顺序的应用列表
         """
-        # app_list
-        self.config.app_list = new_app_list
-        self.config.save_app_list()
+        # 更新配置中的 app_list 顺序；用户主动调整顺序时一并保存临时应用
+        self.config.set_app_order([item.app_id for item in new_app_list])
 
     def _on_app_card_run(self, app_id: str) -> None:
         """
+        运行某个特殊的应用
         :param app_id:
         :return:
         """
         for app in self.config.app_list:
             if app.app_id == app_id:
+                self.config.persist_app(app_id)
                 self.run_app_by_item(app)
+                break
 
     def on_app_switch_run(self, app_id: str, value: bool) -> None:
         """
+        应用运行状态切换
         :param app_id:
         :param value:
         :return:
         """
-        self.config.set_app_enable(app_id, value)
+        removed = self.ctx.app_group_manager.set_one_dragon_app_enable(
+            config=self.config,
+            app_id=app_id,
+            enabled=value,
+        )
+        if removed:
+            self._init_app_list()
 
     def _on_instance_event(self, event) -> None:
         """
-        context UI
+        实例变更 这是context的事件 不能改UI
         :return:
         """
         self._context_event_signal.instance_changed.emit()
 
     def _on_instance_changed(self) -> None:
         """
-        signal ui
+        实例变更 这是signal 可以改ui
         :return:
         """
-        self._init_app_list()
+        self._refresh_app_config()
+
+    def _on_app_setting_manager_ready(self) -> None:
+        self.ctx.app_group_manager.clear_config_cache()
+        self._refresh_app_config()
+        self._update_setting_btn_visibility()
 
     def _on_instance_run_changed(self, idx: int, value: str) -> None:
         self.ctx.one_dragon_config.instance_run = value
@@ -233,14 +276,14 @@ class OneDragonRunInterface(SplitAppRunInterface):
         pass
 
     def _on_notify_setting_clicked(self) -> None:
-        """Handle notification setting button click, delegate to app_setting_manager."""
+        """处理通知设置按钮被点击，委托给 app_setting_manager。"""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
         window.app_setting_manager.show_notify_setting(parent=self)
 
     def on_app_setting_clicked(self, app_id: str) -> None:
-        """Handle app setting button click, delegate to app_setting_manager."""
+        """处理应用设置按钮被点击，委托给 app_setting_manager"""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
@@ -255,7 +298,7 @@ class OneDragonRunInterface(SplitAppRunInterface):
         )
 
     def on_app_notify_clicked(self, app_id: str) -> None:
-        """Handle app notification setting button click, delegate to app_setting_manager."""
+        """处理应用通知设置按钮被点击，委托给 app_setting_manager。"""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
@@ -269,7 +312,7 @@ class OneDragonRunInterface(SplitAppRunInterface):
         )
 
     def _update_setting_btn_visibility(self) -> None:
-        """Show or hide the card's setting button based on the registration info of app_setting_manager."""
+        """根据 app_setting_manager 的注册信息，显示或隐藏卡片的设置按钮"""
         window = self.window()
         if not isinstance(window, MainAppWindowBase):
             return
@@ -279,14 +322,14 @@ class OneDragonRunInterface(SplitAppRunInterface):
             card.set_notify_visible(card.app.app_id in self.ctx.notify_config.app_map)
 
     def _find_app_card_setting_btn(self, app_id: str):
-        """Find the setting button of the card corresponding to the given app_id."""
+        """找到对应 app_id 的卡片的设置按钮"""
         for card in self.app_run_list._app_cards:
             if card.app.app_id == app_id:
                 return card.setting_btn
         return None
 
     def _find_app_card_notify_btn(self, app_id: str):
-        """Find the notification setting button of the card corresponding to the given app_id."""
+        """找到对应 app_id 的卡片的通知设置按钮"""
         for card in self.app_run_list._app_cards:
             if card.app.app_id == app_id:
                 return card.more_btn

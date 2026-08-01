@@ -4,45 +4,26 @@ from enum import Enum
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
+from one_dragon.envs.repo_config import RepoConfig
 from one_dragon.utils import os_utils
-from one_dragon.i18n import Lng
 
 DEFAULT_ENV_PATH = os_utils.get_path_under_work_dir('.install')
-DEFAULT_UV_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'uv')  # uv
-DEFAULT_UV_PATH = os.path.join(DEFAULT_UV_DIR_PATH, 'uv.exe')  # uv.exe
-DEFAULT_PYTHON_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'python')  # python
-DEFAULT_WHEELS_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'wheels')  # wheels
-DEFAULT_VENV_DIR_PATH = os_utils.get_path_under_work_dir('.venv')  # See code.
-DEFAULT_VENV_PYTHON_PATH = os.path.join(DEFAULT_VENV_DIR_PATH, 'Scripts', 'python.exe')  # python.exe
+DEFAULT_UV_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'uv')  # 默认的uv文件夹路径
+DEFAULT_UV_PATH = os.path.join(DEFAULT_UV_DIR_PATH, 'uv.exe')  # 默认的uv.exe文件路径
+DEFAULT_PYTHON_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'python')  # 默认的python文件夹路径
+DEFAULT_WHEELS_DIR_PATH = os.path.join(DEFAULT_ENV_PATH, 'wheels')  # 默认的wheels文件夹路径
+DEFAULT_VENV_DIR_PATH = os_utils.get_path_under_work_dir('.venv')  # 默认的虚拟环境文件夹路径
+DEFAULT_VENV_PYTHON_PATH = os.path.join(DEFAULT_VENV_DIR_PATH, 'Scripts', 'python.exe')  # 默认的虚拟环境中python.exe的路径
 
-GH_PROXY_URL = 'https://ghfast.top'  # See code.
+GH_PROXY_URL = 'https://ghfast.top'  # 免费代理的路径
 
 
 class ProxyTypeEnum(Enum):
 
-    NONE = ConfigItem(Lng.UI_K_D81BB206A8, 'None')
-    PERSONAL = ConfigItem(Lng.UI_K_D0F2813620, 'personal')
-    GHPROXY = ConfigItem(Lng.UI_K_E9FB7A8C54, 'ghproxy')
+    NONE = ConfigItem('无', 'None')
+    PERSONAL = ConfigItem('个人代理', 'personal')
+    GHPROXY = ConfigItem('GitHub 代理', 'ghproxy')
 
-
-class RepositoryTypeEnum(Enum):
-
-    GITHUB = ConfigItem('GitHub')
-    GITEE = ConfigItem('Gitee')
-
-
-class RegionEnum(Enum):
-
-    CHINA_GITEE = ConfigItem(Lng.UI_K_98A4C5FA58, 'china_gitee')
-    CHINA_GHPROXY = ConfigItem(Lng.UI_K_87C4375FC1, 'china_ghproxy')
-    OVERSEA = ConfigItem(Lng.UI_K_860B874AD7, 'oversea')
-
-
-class PipSourceEnum(Enum):
-
-    PYPI = ConfigItem(Lng.UI_K_F5C3795BE5, 'https://pypi.org/simple')
-    TSING_HUA = ConfigItem(Lng.UI_K_EDB1D57AD7, 'https://pypi.tuna.tsinghua.edu.cn/simple')
-    ALIBABA = ConfigItem(Lng.UI_K_71ABFD4122, 'https://mirrors.aliyun.com/pypi/simple')
 
 class GitRemoteEnum(Enum):
 
@@ -52,25 +33,13 @@ class GitRemoteEnum(Enum):
 
 class GitBranchEnum(Enum):
 
-    MAIN = ConfigItem(Lng.UI_K_80B58375AB, 'main', desc='选择后请点击同步最新代码')
-    TEST = ConfigItem(Lng.UI_K_A9B8D8F814, 'test', desc='选择后请点击同步最新代码')
-
-
-class CpythonSourceEnum(Enum):
-
-    GITHUB = ConfigItem('GitHub', 'https://github.com/astral-sh/python-build-standalone/releases/download')
-    GITEE = ConfigItem('Gitee', 'https://gitee.com/OneDragon-Anything/python-build-standalone/releases/download')
-
-
-class EnvSourceEnum(Enum):
-
-    GITHUB = ConfigItem('GitHub', 'https://github.com/OneDragon-Anything/OneDragon-Env/releases/download')
-    GITEE = ConfigItem('Gitee', 'https://gitee.com/OneDragon-Anything/OneDragon-Env/releases/download')
+    MAIN = ConfigItem('主分支', 'main', desc='选择后请点击同步最新代码')
+    TEST = ConfigItem('测试分支', 'test', desc='选择后请点击同步最新代码')
 
 
 class ScreenshotMethodEnum(Enum):
 
-    AUTO = ConfigItem(Lng.UI_K_3AED2C11E9, 'auto')
+    AUTO = ConfigItem('自动', 'auto')
     PRINT_WINDOW = ConfigItem('Print Window', 'print_window')
     BITBLT = ConfigItem('BitBlt', 'bitblt')
     MSS = ConfigItem('MSS', 'mss')
@@ -79,34 +48,35 @@ class ScreenshotMethodEnum(Enum):
 
 class EnvConfig(YamlConfig):
 
-    def __init__(self):
+    def __init__(self, repo_config: RepoConfig) -> None:
         YamlConfig.__init__(self, module_name='env')
+        self.repo_config: RepoConfig = repo_config
 
     @property
     def uv_path(self) -> str:
         """
-        uv
+        uv的路径
         """
         return self.get('uv_path', '')
 
     @uv_path.setter
     def uv_path(self, new_value: str) -> None:
         """
-        uv
+        更新uv的路径
         """
         self.update('uv_path', new_value)
 
     @property
     def python_path(self) -> str:
         """
-        :return: python
+        :return: python的路径
         """
         return self.get('python_path', '')
 
     @python_path.setter
     def python_path(self, new_value: str) -> None:
         """
-        python 
+        更新 python的路径 正常不需要调用
         :param new_value:
         :return:
         """
@@ -116,22 +86,22 @@ class EnvConfig(YamlConfig):
     @property
     def pythonw_path(self) -> str:
         """
-        :return: pythonw.exe
+        :return: pythonw.exe的路径
         """
         return os.path.join(os.path.dirname(self.python_path), 'pythonw.exe')
 
     @property
     def proxy_type(self) -> str:
         """
-        Proxy type
+        代理类型
         :return:
         """
-        return self.get('proxy_type', ProxyTypeEnum.GHPROXY.value.value)
+        return self.get('proxy_type', ProxyTypeEnum.NONE.value.value)
 
     @proxy_type.setter
     def proxy_type(self, new_value: str) -> None:
         """
-        Update proxy type
+        更新代理类型
         :return:
         """
         self.update('proxy_type', new_value)
@@ -147,7 +117,7 @@ class EnvConfig(YamlConfig):
     @property
     def personal_proxy(self) -> str:
         """
-        Proxy type
+        代理类型
         :return:
         """
         return self.get('personal_proxy', '')
@@ -155,31 +125,36 @@ class EnvConfig(YamlConfig):
     @personal_proxy.setter
     def personal_proxy(self, new_value: str) -> None:
         """
-        Update proxy type
+        更新代理类型
         :return:
         """
         self.update('personal_proxy', new_value)
 
     @property
-    def repository_type(self) -> str:
-        """
-        GitHub / Gitee
-        :return:
-        """
-        return self.get('repository_type', RepositoryTypeEnum.GITEE.value.value)
+    def repository_url(self) -> str:
+        """代码源选择，自动模式由 GitService 记录并优先使用上次成功源。"""
+        value = self.get('repository_url', RepoConfig.AUTO_REPOSITORY_VALUE)
+        return value if isinstance(value, str) and value else RepoConfig.AUTO_REPOSITORY_VALUE
 
-    @repository_type.setter
-    def repository_type(self, new_value: str) -> None:
-        """
-        GitHub / Gitee
-        :return:
-        """
-        self.update('repository_type', new_value)
+    @repository_url.setter
+    def repository_url(self, new_value: str) -> None:
+        """更新代码源选择。"""
+        self.update('repository_url', new_value)
+
+    @property
+    def last_repository_url(self) -> str:
+        """最近一次成功 fetch 使用的原始仓库 URL。"""
+        return self.get('last_repository_url', '')
+
+    @last_repository_url.setter
+    def last_repository_url(self, new_value: str) -> None:
+        """记录最近一次成功 fetch 使用的原始仓库 URL。"""
+        self.update('last_repository_url', new_value)
 
     @property
     def force_update(self) -> bool:
         """
-        Whether code force update discarding existing changes
+        代码是否强制更新 会直接丢弃现有的改动
         :return:
         """
         return self.get('force_update', True)
@@ -187,7 +162,7 @@ class EnvConfig(YamlConfig):
     @force_update.setter
     def force_update(self, new_value: bool) -> None:
         """
-        Whether code force update discarding existing changes
+        代码是否强制更新 会直接丢弃现有的改动
         :return:
         """
         self.update('force_update', new_value)
@@ -195,7 +170,7 @@ class EnvConfig(YamlConfig):
     @property
     def auto_update_code(self) -> bool:
         """
-        Auto update
+        自动更新
         :return:
         """
         return self.get('auto_update_code', True)
@@ -207,15 +182,15 @@ class EnvConfig(YamlConfig):
     @property
     def cpython_source(self) -> str:
         """
-        cpython-build-standalone 
+        cpython-build-standalone 源
         :return:
         """
-        return self.get('cpython_source', CpythonSourceEnum.GITEE.value.value)
+        return self.get('cpython_source', self.repo_config.get_source_default('cpython_source'))
 
     @cpython_source.setter
     def cpython_source(self, new_value: str) -> None:
         """
-        cpython-build-standalone 
+        cpython-build-standalone 源
         :return:
         """
         self.update('cpython_source', new_value)
@@ -223,15 +198,15 @@ class EnvConfig(YamlConfig):
     @property
     def pip_source(self) -> str:
         """
-        pip
+        pip源
         :return:
         """
-        return self.get('pip_source', PipSourceEnum.ALIBABA.value.value)
+        return self.get('pip_source', self.repo_config.get_source_default('pip_source'))
 
     @pip_source.setter
     def pip_source(self, new_value: str) -> None:
         """
-        pip
+        pip源
         :return:
         """
         self.update('pip_source', new_value)
@@ -239,15 +214,15 @@ class EnvConfig(YamlConfig):
     @property
     def env_source(self) -> str:
         """
-        Environment download source
+        环境下载源
         :return:
         """
-        return self.get('env_source', EnvSourceEnum.GITEE.value.value)
+        return self.get('env_source', self.repo_config.get_source_default('env_source'))
 
     @env_source.setter
     def env_source(self, new_value: str) -> None:
         """
-        Environment download source
+        环境下载源
         :return:
         """
         self.update('env_source', new_value)
@@ -255,7 +230,7 @@ class EnvConfig(YamlConfig):
     @property
     def pip_trusted_host(self) -> str:
         """
-        pip
+        pip源的可信主机
         :return:
         """
         return urllib.parse.urlparse(self.pip_source).netloc
@@ -263,7 +238,7 @@ class EnvConfig(YamlConfig):
     @property
     def git_remote(self) -> str:
         """
-        Remote
+        远程
         :return:
         """
         return self.get('git_remote', GitRemoteEnum.ORIGIN.value.value)
@@ -271,7 +246,7 @@ class EnvConfig(YamlConfig):
     @git_remote.setter
     def git_remote(self, new_value: str) -> None:
         """
-        Remote
+        远程
         :return:
         """
         self.update('git_remote', new_value)
@@ -279,7 +254,7 @@ class EnvConfig(YamlConfig):
     @property
     def git_branch(self) -> str:
         """
-        Branch
+        分支
         :return:
         """
         return self.get('git_branch', GitBranchEnum.MAIN.value.value)
@@ -287,7 +262,7 @@ class EnvConfig(YamlConfig):
     @git_branch.setter
     def git_branch(self, new_value: str) -> None:
         """
-        Branch
+        分支
         :return:
         """
         self.update('git_branch', new_value)
@@ -295,7 +270,7 @@ class EnvConfig(YamlConfig):
     @property
     def custom_git_branch(self) -> bool:
         """
-        Branch
+        分支
         :return:
         """
         return self.get('custom_git_branch', False)
@@ -303,7 +278,7 @@ class EnvConfig(YamlConfig):
     @custom_git_branch.setter
     def custom_git_branch(self, new_value: bool) -> None:
         """
-        Branch
+        分支
         :return:
         """
         self.update('custom_git_branch', new_value)
@@ -311,7 +286,7 @@ class EnvConfig(YamlConfig):
     @property
     def gh_proxy_url(self) -> str:
         """
-        url
+        免费代理的url
         :return:
         """
         return self.get('gh_proxy_url', GH_PROXY_URL)
@@ -319,7 +294,7 @@ class EnvConfig(YamlConfig):
     @gh_proxy_url.setter
     def gh_proxy_url(self, new_value: str) -> None:
         """
-        url
+        免费代理的url
         :return:
         """
         self.update('gh_proxy_url', new_value)
@@ -327,7 +302,7 @@ class EnvConfig(YamlConfig):
     @property
     def auto_fetch_gh_proxy_url(self) -> bool:
         """
-        url
+        自动获取免费代理的url
         :return:
         """
         return self.get('auto_fetch_gh_proxy_url', True)
@@ -338,7 +313,7 @@ class EnvConfig(YamlConfig):
 
     def write_env_bat(self) -> None:
         """
-        bat
+        写入环境变量的bat
         :return:
         """
         env_path = os.path.join(os_utils.get_work_dir(), 'env.bat')
@@ -349,7 +324,7 @@ class EnvConfig(YamlConfig):
     @property
     def is_debug(self) -> bool:
         """
-        Debug mode
+        调试模式
         :return:
         """
         return self.get('is_debug', False)
@@ -357,7 +332,7 @@ class EnvConfig(YamlConfig):
     @is_debug.setter
     def is_debug(self, new_value: bool):
         """
-        Update debug mode
+        更新调试模式
         :return:
         """
         self.update('is_debug', new_value)
@@ -365,7 +340,7 @@ class EnvConfig(YamlConfig):
     @property
     def copy_screenshot(self) -> bool:
         """
-        Whether to copy screenshot to clipboard after taking it
+        截图后是否复制到剪贴板
         :return:
         """
         return self.get('copy_screenshot', True)
@@ -373,7 +348,7 @@ class EnvConfig(YamlConfig):
     @copy_screenshot.setter
     def copy_screenshot(self, new_value: bool) -> None:
         """
-        Whether to copy screenshot to clipboard after taking it
+        截图后是否复制到剪贴板
         :return:
         """
         self.update('copy_screenshot', new_value)
@@ -381,7 +356,7 @@ class EnvConfig(YamlConfig):
     @property
     def screenshot_method(self) -> str:
         """
-        Screenshot method.
+        截图方法
         """
         return self.get('screenshot_method', ScreenshotMethodEnum.AUTO.value.value)
 
@@ -392,14 +367,14 @@ class EnvConfig(YamlConfig):
     @property
     def key_start_running(self) -> str:
         """
-        Key to start, pause, and resume running
+        开始、暂停、恢复运行的按键
         """
         return self.get('key_start_running', 'f9')
 
     @key_start_running.setter
     def key_start_running(self, new_value: str) -> None:
         """
-        Key to start, pause, and resume running
+        开始、暂停、恢复运行的按键
         :return:
         """
         self.update('key_start_running', new_value)
@@ -407,14 +382,14 @@ class EnvConfig(YamlConfig):
     @property
     def key_stop_running(self) -> str:
         """
-        Key to stop running.
+        停止运行的按键
         """
         return self.get('key_stop_running', 'f10')
 
     @key_stop_running.setter
     def key_stop_running(self, new_value: str) -> None:
         """
-        Key to stop running
+        停止运行的按键
         :return:
         """
         self.update('key_stop_running', new_value)
@@ -422,14 +397,14 @@ class EnvConfig(YamlConfig):
     @property
     def key_screenshot(self) -> str:
         """
-        Screenshot key.
+        截图的按钮
         """
         return self.get('key_screenshot', 'f11')
 
     @key_screenshot.setter
     def key_screenshot(self, new_value: str) -> None:
         """
-        Key for screenshot
+        截图的按钮
         :return:
         """
         self.update('key_screenshot', new_value)
@@ -437,14 +412,14 @@ class EnvConfig(YamlConfig):
     @property
     def key_debug(self) -> str:
         """
-        Debug key.
+        调试的按钮
         """
         return self.get('key_debug', 'f12')
 
     @key_debug.setter
     def key_debug(self, new_value: str) -> None:
         """
-        Debug key
+        调试的按钮
         :return:
         """
         self.update('key_debug', new_value)
@@ -452,20 +427,20 @@ class EnvConfig(YamlConfig):
     @property
     def is_first_run(self) -> bool:
         """
-        Whether it is the first run.
+        是否第一次运行
         """
         return self.get('is_first_run', True)
 
     @is_first_run.setter
     def is_first_run(self, new_value: bool) -> None:
         """
-        Whether it is the first run.
+        是否第一次运行
         """
         self.update('is_first_run', new_value)
 
     def init_system_proxy(self):
         """
-        Initialize system proxy settings.
+        初始化系统代理设置
         """
         if self.is_personal_proxy:
             os.environ['HTTP_PROXY'] = self.personal_proxy

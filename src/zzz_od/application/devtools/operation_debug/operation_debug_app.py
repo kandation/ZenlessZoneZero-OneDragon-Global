@@ -21,6 +21,8 @@ from one_dragon.i18n import Lng
 
 class OperationDebugApp(ZApplication):
 
+    """指令调试:开发工具,加载并执行指令序列用于调试。非玩法。"""
+
     def __init__(self, ctx: ZContext):
         """
         Dodge after recognition

@@ -21,6 +21,7 @@ from zzz_od.application.hollow_zero.lost_void.operation.interact.lost_void_choos
 )
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class LostVoidBangbooStore(ZOperation):
@@ -165,7 +166,7 @@ class LostVoidBangbooStore(ZOperation):
         to_ocr = cv2.bitwise_and(part, part, mask=mask)
         ocr_result_map = self.ctx.ocr.run_ocr(to_ocr)
         for ocr_result, mrl in ocr_result_map.items():
-            if not str_utils.find_by_lcs(gt('购买', 'game'), ocr_result):
+            if not str_utils.find_by_lcs(gt(Lng.OP_BUY, 'game'), ocr_result):
                 continue
 
             for mr in mrl:

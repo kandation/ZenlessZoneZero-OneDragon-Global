@@ -112,6 +112,14 @@ class ApplicationFactoryManager:
             non_default_factories.extend(non_default)
             default_factories.extend(default)
 
+        default_factories.sort(
+            key=lambda factory: (
+                factory.priority is None,
+                factory.priority if factory.priority is not None else 0,
+                factory.app_id,
+            )
+        )
+
         log.info(
             gt(Lng.OP_K_D5A27D4963)
             % (len(non_default_factories), len(default_factories), len(self._scan_failures))

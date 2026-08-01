@@ -1,21 +1,32 @@
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QWidget, QHBoxLayout
-from qfluentwidgets import FluentIcon, SettingCardGroup, TitleLabel, PrimaryPushButton, PushButton
 import webbrowser
 
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import QHBoxLayout, QWidget
+from qfluentwidgets import (
+    FluentIcon,
+    PrimaryPushButton,
+    PushButton,
+    SettingCardGroup,
+    TitleLabel,
+)
+
 from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
-from one_dragon.envs.env_config import CpythonSourceEnum, EnvSourceEnum, ProxyTypeEnum, PipSourceEnum, RegionEnum, RepositoryTypeEnum
+from one_dragon.envs.env_config import ProxyTypeEnum
 from one_dragon.utils.i18_utils import gt
-from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from one_dragon_qt.widgets.column import Column
-from one_dragon_qt.widgets.horizontal_setting_card_group import HorizontalSettingCardGroup
-from one_dragon_qt.widgets.setting_card.combo_box_setting_card import ComboBoxSettingCard
+from one_dragon_qt.widgets.horizontal_setting_card_group import (
+    HorizontalSettingCardGroup,
+)
+from one_dragon_qt.widgets.setting_card.combo_box_setting_card import (
+    ComboBoxSettingCard,
+)
 from one_dragon_qt.widgets.setting_card.text_setting_card import TextSettingCard
+from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from one_dragon.i18n import Lng
 
 
 class SourceConfigInterface(VerticalScrollInterface):
-    """Source configuration interface"""
+    """源配置界面"""
 
     finished = Signal(bool)
 
@@ -25,22 +36,22 @@ class SourceConfigInterface(VerticalScrollInterface):
             content_widget=None,
             object_name='source_config_interface',
             parent=parent,
-            nav_text_cn=Lng.UI_SOURCE_CONFIGURATION,
+            nav_text_cn='源配置',
             nav_icon=FluentIcon.GLOBE
         )
         self.ctx = ctx
 
     def get_content_widget(self) -> QWidget:
-        """Get the content widget"""
+        """获取内容组件"""
         content_widget = Column()
         content_widget.v_layout.setContentsMargins(40, 40, 40, 40)
         content_widget.v_layout.setSpacing(10)
 
-        # See code.
+        # 标题
         title_label = TitleLabel(gt(Lng.UI_CONFIGURATION_SOURCE))
         content_widget.add_widget(title_label, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        # See code.
+        # 地区选择和确认按钮的水平布局
         region_confirm_widget = QWidget()
         region_confirm_layout = QHBoxLayout(region_confirm_widget)
         region_confirm_layout.setContentsMargins(0, 0, 0, 0)
@@ -48,8 +59,8 @@ class SourceConfigInterface(VerticalScrollInterface):
 
         self.region_opt = ComboBoxSettingCard(
             icon=FluentIcon.GLOBE,
-            title=gt(Lng.UI_REGION_SELECTION),
-            options_enum=RegionEnum
+            title='地区选择',
+            options_list=self.ctx.repo_config.region_options
         )
         self.region_opt.value_changed.connect(self._on_region_changed)
 
@@ -63,11 +74,11 @@ class SourceConfigInterface(VerticalScrollInterface):
 
         content_widget.add_widget(region_confirm_widget, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        # See code.
+        # 高级配置组
         self.advanced_group = self.get_advanced_group()
         content_widget.add_widget(self.advanced_group)
 
-        # See code.
+        # 链接按钮行
         self.links_widget = self.get_links_widget()
         content_widget.add_widget(self.links_widget, alignment=Qt.AlignmentFlag.AlignCenter)
 
@@ -77,54 +88,55 @@ class SourceConfigInterface(VerticalScrollInterface):
         advanced_group = SettingCardGroup(gt(Lng.UI_CONFIGURATION_SOURCE))
         advanced_group.titleLabel.setVisible(False)
 
-        # See code.
+        # 源
         source_group = SettingCardGroup(gt(Lng.UI_K_66F5E225B7))
 
-        self.repository_type_opt = ComboBoxSettingCard(
+        self.repository_url_opt = ComboBoxSettingCard(
             icon=FluentIcon.CODE,
-            title=gt(Lng.UI_CODE_REPOSITORY),
-            options_enum=RepositoryTypeEnum
+            title='代码仓库',
+            content='自动模式优先使用上次成功源',
+            options_list=self.ctx.repo_config.repository_options,
         )
-        self.repository_type_opt.value_changed.connect(lambda: self.ctx.git_service.update_remote())
+        self.repository_url_opt.value_changed.connect(lambda: self.ctx.git_service.update_remote())
 
         self.env_source_opt = ComboBoxSettingCard(
             icon=FluentIcon.CLOUD_DOWNLOAD,
-            title=gt(Lng.UI_ENVIRONMENT_DOWNLOAD_SOURCE),
-            options_enum=EnvSourceEnum
+            title='环境下载源',
+            options_list=self.ctx.repo_config.get_source_options('env_source'),
         )
 
         self.cpython_source_opt = ComboBoxSettingCard(
             icon=FluentIcon.DOWNLOAD,
-            title=gt(Lng.UI_PYTHON_DOWNLOAD_SOURCE),
-            options_enum=CpythonSourceEnum
+            title='Python下载源',
+            options_list=self.ctx.repo_config.get_source_options('cpython_source'),
         )
 
         self.pip_source_opt = ComboBoxSettingCard(
             icon=FluentIcon.APPLICATION,
-            title=gt(Lng.UI_PIP_SOURCE),
-            options_enum=PipSourceEnum
+            title='Pip源',
+            options_list=self.ctx.repo_config.get_source_options('pip_source'),
         )
 
-        # See code.
-        first_row = HorizontalSettingCardGroup([self.repository_type_opt, self.cpython_source_opt])
+        # 创建横向布局组件
+        first_row = HorizontalSettingCardGroup([self.repository_url_opt, self.cpython_source_opt])
         second_row = HorizontalSettingCardGroup([self.env_source_opt, self.pip_source_opt])
 
-        # See code.
+        # 将横向布局组件添加到源组
         source_group.addSettingCard(first_row)
         source_group.addSettingCard(second_row)
         advanced_group.addSettingCard(source_group)
 
-        # See code.
+        # 网络代理设置
         proxy_group = SettingCardGroup(gt(Lng.UI_K_2C708B7047))
 
         self.proxy_type_opt = ComboBoxSettingCard(
             icon=FluentIcon.GLOBE,
-            title=gt(Lng.UI_PROXY_TYPE),
+            title='代理类型',
             options_enum=ProxyTypeEnum
         )
         self.proxy_type_opt.value_changed.connect(self._update_proxy_ui)
 
-        self.proxy_url_input = TextSettingCard(icon=FluentIcon.WIFI, title=gt(Lng.UI_PROXY_ADDRESS))
+        self.proxy_url_input = TextSettingCard(icon=FluentIcon.WIFI, title='代理地址')
 
         proxy_group.addSettingCards([self.proxy_type_opt, self.proxy_url_input])
         advanced_group.addSettingCard(proxy_group)
@@ -132,31 +144,31 @@ class SourceConfigInterface(VerticalScrollInterface):
         return advanced_group
 
     def get_links_widget(self) -> QWidget:
-        """Create and return the bottom horizontal link button row (without title)"""
+        """创建并返回底部的横向链接按钮行（不带标题）"""
         links_widget = QWidget()
         links_layout = QHBoxLayout(links_widget)
         links_layout.setContentsMargins(0, 0, 0, 0)
         links_layout.setSpacing(60)
 
-        # See code.
+        # 官网按钮
         self.website_btn = PushButton(gt(Lng.UI_K_847652D1D8), icon=FluentIcon.HOME)
         self.website_btn.setFixedSize(140, 35)
         self.website_btn.clicked.connect(self._on_website_clicked)
         links_layout.addWidget(self.website_btn)
 
-        # GitHub
+        # GitHub仓库按钮
         self.github_btn = PushButton(gt(Lng.UI_OPEN_SOURCE), icon=FluentIcon.GITHUB)
         self.github_btn.setFixedSize(140, 35)
         self.github_btn.clicked.connect(self._on_github_clicked)
         links_layout.addWidget(self.github_btn)
 
-        # See code.
+        # 帮助文档按钮
         self.help_btn = PushButton(gt(Lng.UI_K_C39CED2C54), icon=FluentIcon.DICTIONARY)
         self.help_btn.setFixedSize(140, 35)
         self.help_btn.clicked.connect(self._on_help_clicked)
         links_layout.addWidget(self.help_btn)
 
-        # See code.
+        # 官方社区按钮
         self.qq_channel_btn = PushButton(gt(Lng.UI_K_51E9501D7A), icon=FluentIcon.CHAT)
         self.qq_channel_btn.setFixedSize(140, 35)
         self.qq_channel_btn.clicked.connect(self._on_qq_channel_clicked)
@@ -164,30 +176,21 @@ class SourceConfigInterface(VerticalScrollInterface):
 
         return links_widget
 
-    def _on_region_changed(self, index: int, value: str):
-        if index == 0:  # - Gitee
-            self.ctx.env_config.repository_type = RepositoryTypeEnum.GITEE.value.value
-            self.ctx.env_config.env_source = EnvSourceEnum.GITEE.value.value
-            self.ctx.env_config.cpython_source = CpythonSourceEnum.GITEE.value.value
-            self.ctx.env_config.pip_source = PipSourceEnum.ALIBABA.value.value
-            self.ctx.env_config.proxy_type = ProxyTypeEnum.GHPROXY.value.value
-        elif index == 1:  # - GitHub
-            self.ctx.env_config.repository_type = RepositoryTypeEnum.GITHUB.value.value
-            self.ctx.env_config.env_source = EnvSourceEnum.GITHUB.value.value
-            self.ctx.env_config.cpython_source = CpythonSourceEnum.GITHUB.value.value
-            self.ctx.env_config.pip_source = PipSourceEnum.ALIBABA.value.value
-            self.ctx.env_config.proxy_type = ProxyTypeEnum.GHPROXY.value.value
-        elif index == 2:  # See code.
-            self.ctx.env_config.repository_type = RepositoryTypeEnum.GITHUB.value.value
-            self.ctx.env_config.env_source = EnvSourceEnum.GITHUB.value.value
-            self.ctx.env_config.cpython_source = CpythonSourceEnum.GITHUB.value.value
-            self.ctx.env_config.pip_source = PipSourceEnum.PYPI.value.value
-            self.ctx.env_config.proxy_type = ProxyTypeEnum.NONE.value.value
+    def _on_region_changed(self, _index: int, value: str):
+        region = self.ctx.repo_config.get_region_preset(value)
+        if region is None:
+            return
+
+        repository = self.ctx.repo_config.find_repository(region.repository_id)
+        if repository is not None:
+            self.ctx.env_config.repository_url = repository.url
+        for property_name, property_value in region.values.items():
+            self.ctx.env_config.update(property_name, property_value)
         self._init_config_values()
 
     def _init_config_values(self):
-        """Initialize configuration value display"""
-        self.repository_type_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('repository_type'))
+        """初始化配置值显示"""
+        self.repository_url_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('repository_url'))
         self.env_source_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('env_source'))
         self.cpython_source_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('cpython_source'))
         self.pip_source_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('pip_source'))
@@ -196,12 +199,12 @@ class SourceConfigInterface(VerticalScrollInterface):
         self._update_proxy_ui()
 
     def _update_proxy_ui(self):
-        """Update the proxy interface display"""
+        """更新代理界面显示"""
         current_proxy_type = self.ctx.env_config.proxy_type
         if current_proxy_type == ProxyTypeEnum.PERSONAL.value.value:
             self.proxy_url_input.init_with_adapter(self.ctx.env_config.get_prop_adapter('personal_proxy'))
             self.proxy_url_input.titleLabel.setText(gt(Lng.UI_K_079E1F3123))
-            self.proxy_url_input.line_edit.setPlaceholderText('http://127.0.0.1:8080')
+            self.proxy_url_input.line_edit.setPlaceholderText('http://127.0.0.1:7890')
             self.proxy_url_input.setVisible(True)
         elif current_proxy_type == ProxyTypeEnum.GHPROXY.value.value:
             self.proxy_url_input.init_with_adapter(self.ctx.env_config.get_prop_adapter('gh_proxy_url'))
@@ -212,24 +215,24 @@ class SourceConfigInterface(VerticalScrollInterface):
             self.proxy_url_input.setVisible(False)
 
     def _init_proxy(self):
-        """Initialize proxy settings"""
+        """初始化代理设置"""
         self.ctx.env_config.init_system_proxy()
 
     def on_interface_shown(self):
         VerticalScrollInterface.on_interface_shown(self)
         self._init_config_values()
     def _on_website_clicked(self):
-        """Open the official website when the website button is clicked"""
+        """点击官网按钮时打开官网"""
         webbrowser.open(self.ctx.project_config.home_page_link)
 
     def _on_github_clicked(self):
-        """GitHubGitHub"""
+        """点击GitHub按钮时打开GitHub仓库"""
         webbrowser.open(self.ctx.project_config.github_homepage)
 
     def _on_help_clicked(self):
-        """Open troubleshooting documentation when the help button is clicked"""
+        """点击帮助按钮时打开排障文档"""
         webbrowser.open(self.ctx.project_config.doc_link)
 
     def _on_qq_channel_clicked(self):
-        """Open the official community when the QQ channel button is clicked"""
+        """点击官方社区按钮时打开官方社区"""
         webbrowser.open(self.ctx.project_config.qq_link)

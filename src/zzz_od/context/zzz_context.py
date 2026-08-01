@@ -11,13 +11,13 @@ class ZContext(OneDragonContext):
 
         OneDragonContext.__init__(self)
 
-        # See code.
+        # 后续所有用到自动战斗的 都统一设置到这个里面
         from zzz_od.auto_battle.auto_battle_context import AutoBattleContext
         self.auto_battle_context: AutoBattleContext = AutoBattleContext(self)
 
-    # -------------------  @cached_property -------------------#
+    #------------------- 需要懒加载的都使用 @cached_property -------------------#
 
-    # -------------------  / -------------------#
+    #------------------- 以下是 游戏/脚本级别的 -------------------#
 
     @cached_property
     def model_config(self):
@@ -60,7 +60,7 @@ class ZContext(OneDragonContext):
         )
         return WitheredDomainContext(self)
 
-    # -------------------    reload_instance_config  -------------------#
+    #------------------- 以下是 账号实例级别的 需要在 reload_instance_config 中刷新 -------------------#
 
     @cached_property
     def game_config(self):
@@ -92,7 +92,7 @@ class ZContext(OneDragonContext):
                 del self.__dict__[prop]
 
     def _get_win_title(self) -> str:
-        """Get the window title for the current configuration"""
+        """获取当前配置对应的窗口标题"""
         if self.game_account_config.use_custom_win_title:
             return self.game_account_config.custom_win_title
         from one_dragon.base.config.game_account_config import GameRegionEnum
@@ -104,11 +104,17 @@ class ZContext(OneDragonContext):
 
     def on_switch_instance(self) -> None:
         """
-        controller
+        切换实例后更新 controller 的窗口标题和账号配置
         """
-        if self.controller is not None:
-            new_win_title = self._get_win_title()
-            self.controller.set_window_title(new_win_title)
+        from zzz_od.controller.zzz_pc_controller import ZPcController
+
+        controller = self.controller
+        if not isinstance(controller, ZPcController):
+            return
+
+        new_win_title = self._get_win_title()
+        controller.set_window_title(new_win_title)
+        controller.sync_game_config(self.game_config)
 
     def init_controller(self) -> None:
         from one_dragon.base.config.game_account_config import GamePlatformEnum
@@ -122,25 +128,25 @@ class ZContext(OneDragonContext):
                 standard_width=self.project_config.screen_standard_width,
                 standard_height=self.project_config.screen_standard_height
             )
-            # See code.
+            # 初始化窗口标题
             self.controller.set_window_title(self._get_win_title())
 
     def init_for_application(self) -> None:
-        self.map_service.reload()  # See code.
-        self.compendium_service.reload()  # See code.
-        self.auto_battle_context.init_screen_area()  # ScreenLoader
+        self.map_service.reload()  # 传送需要用的数据
+        self.compendium_service.reload()  # 快捷手册
+        self.auto_battle_context.init_screen_area()  # 自动战斗相关的区域 依赖 ScreenLoader
 
     def init_others(self) -> None:
-        self.telemetry.initialize()  # See code.
+        self.telemetry.initialize()  # 遥测
 
     def after_app_shutdown(self) -> None:
         """
-        Operations after app shutdown: close all possible resource operations
+        App关闭后进行的操作 关闭一切可能资源操作
         """
         if hasattr(self, 'telemetry') and self.telemetry:
             self.telemetry.shutdown()
 
-        # ( StateRecordService)，
+        # 上层清理依赖框架服务(如 StateRecordService)，必须先于框架清理
         self.withered_domain.after_app_shutdown()
         self.auto_battle_context.after_app_shutdown()
 

@@ -18,6 +18,7 @@ class TransportByCompendium(ZOperation):
 
     def __init__(self, ctx: ZContext, tab_name: str, category_name: str, mission_type_name: str | None = None):
         """
+        使用快捷手册传送 最后不会等待加载完毕
         :param ctx:
         """
         ZOperation.__init__(
@@ -32,29 +33,32 @@ class TransportByCompendium(ZOperation):
         self.tab_name: str = tab_name
         self.category_name: str = category_name
         self.mission_type_name: str | None = mission_type_name
-
-        if self.mission_type_name == '自定义模板':  # See code.
+        if self.mission_type_name == '自定义模板':  # 没法直接传送到自定义
             self.mission_type_name = '基础材料'
 
-    @operation_node(Lng.OP_RETURN_TO_WORLD, is_start_node=True)
+    @operation_node(name='返回大世界', is_start_node=True)
     def back_to_world(self) -> OperationRoundResult:
-        # See code.
+        _, can_go = self.check_screen_with_can_go(self.last_screenshot, f'快捷手册-{self.tab_name}')
+        if can_go:
+            return self.round_success()
+
+        # 先回到大世界
         op = BackToNormalWorld(self.ctx, ensure_normal_world=True)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name=Lng.OP_RETURN_TO_WORLD)
-    @operation_node(Lng.UI_K_F9AC8D4741)
+    @node_from(from_name='返回大世界')
+    @operation_node(name='快捷手册')
     def choose_tab(self) -> OperationRoundResult:
         return self.round_by_goto_screen(screen_name=f'快捷手册-{self.tab_name}')
 
-    @node_from(from_name=Lng.UI_K_F9AC8D4741)
-    @operation_node(Lng.OP_SELECT_CATEGORY)
+    @node_from(from_name='快捷手册')
+    @operation_node(name='选择分类')
     def choose_category(self) -> OperationRoundResult:
         op = CompendiumChooseCategory(self.ctx, self.category_name)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name=Lng.OP_SELECT_CATEGORY)
-    @operation_node(Lng.OP_K_9E7448A02E)
+    @node_from(from_name='选择分类')
+    @operation_node(name='选择副本分类')
     def choose_mission_type(self) -> OperationRoundResult:
         mission_type = self.ctx.compendium_service.get_mission_type_data(
             self.tab_name, self.category_name, self.mission_type_name or ''
@@ -64,7 +68,8 @@ class TransportByCompendium(ZOperation):
             op = CompendiumChooseMissionType(self.ctx, mission_type)
             return self.round_by_op_result(op.execute())
 
-        return self.round_success(status=Lng.STATUS_K_B7EA7A6A81)
+        return self.round_success(status='无需选择副本')
+
 
 def __debug():
     ctx = ZContext()

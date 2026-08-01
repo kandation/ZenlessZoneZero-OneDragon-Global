@@ -34,6 +34,7 @@ from zzz_od.operation.compendium.notorious_hunt_move import NotoriousHuntMove
 from zzz_od.operation.restore_charge import RestoreCharge
 from zzz_od.operation.zzz_operation import ZOperation
 from zzz_od.screen_area.screen_normal_world import ScreenNormalWorldEnum
+from one_dragon.i18n import Lng
 
 
 class NotoriousHunt(ZOperation):
@@ -54,7 +55,7 @@ class NotoriousHunt(ZOperation):
         ZOperation.__init__(
             self, ctx,
             op_name='{} {}'.format(
-                gt('恶名狩猎', 'game'),
+                gt(Lng.OP_K_2EA890D436, 'game'),
                 gt(plan.mission_type_name, 'game')
             )
         )

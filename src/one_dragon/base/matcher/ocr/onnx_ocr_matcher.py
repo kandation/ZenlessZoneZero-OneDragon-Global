@@ -4,6 +4,7 @@ import threading
 import time
 from collections.abc import Callable
 from logging import DEBUG
+from typing import Any
 
 from cv2.typing import MatLike
 
@@ -19,6 +20,7 @@ from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 DEFAULT_OCR_MODEL_NAME: str = 'ppocrv5'
+PPOCRV6_MODEL_NAME: str = 'ppocrv6'
 TH_OCR_MODEL_NAME: str = 'ppocrv5_th'
 THAI_REC_ONNX_URL: str = (
     'https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/thai/rec.onnx'
@@ -26,17 +28,6 @@ THAI_REC_ONNX_URL: str = (
 THAI_DICT_URL: str = (
     'https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/thai/dict.txt'
 )
-
-
-def _log_ocr_debug(summary: str, elapsed_s: float) -> None:
-    """Log OCR at DEBUG only when text was recognized (skip empty scans)."""
-    if not log.isEnabledFor(DEBUG) or not summary:
-        return
-    log.debug(*log_nt(
-        'OCR result %(texts)s in %(seconds).2f s',
-        texts=summary,
-        seconds=elapsed_s,
-    ))
 GITHUB_DOWNLOAD_URL: str = 'https://github.com/OneDragon-Anything/OneDragon-Env/releases/download'
 GITEE_DOWNLOAD_URL: str = 'https://gitee.com/OneDragon-Anything/OneDragon-Env/releases/download'
 
@@ -57,20 +48,38 @@ def get_ocr_download_url(website: str, ocr_model_name: str) -> str:
     return f'{website}/{ocr_model_name}/{ocr_model_name}.zip'
 
 
+def get_ocr_model_dict_name(ocr_model_name: str) -> str | None:
+    """
+    获取模型对应的字典文件名。直接扫描本地文件夹中的字典文件。
+    """
+    base_dir = get_ocr_model_dir(ocr_model_name)
+    if os.path.exists(base_dir):
+        for f in os.listdir(base_dir):
+            if f.endswith('_dict.txt'):
+                return f
+    return None
+
+
 def get_final_file_list(ocr_model_name: str) -> list[str]:
     """
-    :param ocr_model_name: 
+    下载成功后 整个模型的所有文件
+    :param ocr_model_name: 模型名称
     :return:
     """
     base_dir = get_ocr_model_dir(ocr_model_name)
-    dict_name = 'ppocrv5_th_dict.txt' if ocr_model_name == TH_OCR_MODEL_NAME else 'ppocrv5_dict.txt'
-    return [
+    files = [
         os.path.join(base_dir, 'det.onnx'),
         os.path.join(base_dir, 'rec.onnx'),
         os.path.join(base_dir, 'cls.onnx'),
-        os.path.join(base_dir, dict_name),
         os.path.join(base_dir, 'simfang.ttf'),
     ]
+    if ocr_model_name == TH_OCR_MODEL_NAME:
+        files.append(os.path.join(base_dir, 'ppocrv5_th_dict.txt'))
+    else:
+        dict_name = get_ocr_model_dict_name(ocr_model_name)
+        if dict_name is not None:
+            files.append(os.path.join(base_dir, dict_name))
+    return files
 
 
 def ocr_model_for_game_language(game_language: str | None) -> str:
@@ -146,8 +155,8 @@ def ensure_thai_ocr_model_files(
 
 class OnnxOcrParam:
     """
-    OCR configuration entity class, containing various parameter settings of the OCR engine
-    Default values see onnxocr.utils
+    OCR配置实体类，包含OCR引擎的各项参数设置
+    默认值见 onnxocr.utils
     """
 
     def __init__(
@@ -156,40 +165,49 @@ class OnnxOcrParam:
             det_model_name: str = 'det.onnx',
             rec_model_name: str = 'rec.onnx',
             cls_model_name: str = 'cls.onnx',
-            dict_name: str = 'ppocrv5_dict.txt',
+            dict_name: str | None = None,
             font_name: str = 'simfang.ttf',
             use_gpu: bool = False,
             use_angle_cls: bool = False,
             det_limit_side_len: float = 960.0,
+            ocr_model_size: str | None = None,
     ):
         self.ocr_model_name: str = ocr_model_name
         self.models_dir: str = get_ocr_model_dir(ocr_model_name)
+        if dict_name is None:
+            dict_name = get_ocr_model_dict_name(ocr_model_name)
+            if dict_name is None:
+                # 首次运行未下载时，根据模型名推导一个默认的字典文件名，避免崩溃
+                dict_name = f"{self.ocr_model_name}_dict.txt"
         # ===================================================================
-        # I.  (Device & Performance)
+        # I. 设备与性能 (Device & Performance)
         # ===================================================================
-        self.use_gpu = use_gpu  # GPU
+        self.use_gpu = use_gpu  # 是否使用GPU进行计算
 
         # ===================================================================
-        # II.  (Model Paths)
+        # II. 模型路径 (Model Paths)
         # ===================================================================
-        self.det_model_dir = os.path.join(self.models_dir, det_model_name)  # See code.
-        self.rec_model_dir = os.path.join(self.models_dir, rec_model_name)  # See code.
-        self.cls_model_dir = os.path.join(self.models_dir, cls_model_name)  # See code.
-        self.rec_char_dict_path = os.path.join(self.models_dir, dict_name)  # See code.
-        self.vis_font_path = os.path.join(self.models_dir, font_name)  # See code.
+        self.det_model_dir = os.path.join(self.models_dir, det_model_name)  # 文字检测模型文件路径
+        self.rec_model_dir = os.path.join(self.models_dir, rec_model_name)  # 文字识别模型文件路径
+        self.cls_model_dir = os.path.join(self.models_dir, cls_model_name)  # 方向分类模型文件路径
+        self.rec_char_dict_path = os.path.join(self.models_dir, dict_name)  # 字符字典文件路径
+        self.vis_font_path = os.path.join(self.models_dir, font_name)  # 可视化字体文件路径
 
         # ===================================================================
-        # III.  (Core Feature Switches)
+        # III. 核心功能开关 (Core Feature Switches)
         # ===================================================================
-        self.use_angle_cls = use_angle_cls  # See code.
+        self.use_angle_cls = use_angle_cls  # 是否加载并使用方向分类模型
+        if self.ocr_model_name == PPOCRV6_MODEL_NAME or ocr_model_size is None:
+            ocr_model_size = 'small'
+        self.ocr_model_size: str | None = ocr_model_size
 
         # ===================================================================
-        # IV.  (Detection Hyperparameters)
+        # IV. 文字检测超参数 (Detection Hyperparameters)
         # ===================================================================
-        self.det_limit_side_len = det_limit_side_len  # See code.
+        self.det_limit_side_len = det_limit_side_len  # 输入图像的长边限制
 
-    def to_dict(self):
-        """Convert OCR configuration to dictionary format."""
+    def to_dict(self) -> dict[str, Any]:
+        """将OCR配置转换为字典格式"""
         return {
             'use_gpu': self.use_gpu,
             'det_model_dir': self.det_model_dir,
@@ -199,6 +217,7 @@ class OnnxOcrParam:
             'vis_font_path': self.vis_font_path,
             'use_angle_cls': self.use_angle_cls,
             'det_limit_side_len': self.det_limit_side_len,
+            'ocr_model_size': self.ocr_model_size,
         }
 
 
@@ -207,10 +226,10 @@ def build_ocr_param_for_game_language(
     *,
     use_gpu: bool,
     det_limit_side_len: float,
+    ocr_model_name: str | None = None,
 ) -> OnnxOcrParam:
-    """Build OCR params; Thai clients use ``ppocrv5_th`` (Thai+English rec model)."""
-    model_name = ocr_model_for_game_language(game_language)
-    if model_name == TH_OCR_MODEL_NAME:
+    """Build OCR params; Thai clients use ``ppocrv5_th``, others use configured model."""
+    if game_language == 'th':
         return OnnxOcrParam(
             ocr_model_name=TH_OCR_MODEL_NAME,
             dict_name='ppocrv5_th_dict.txt',
@@ -218,6 +237,7 @@ def build_ocr_param_for_game_language(
             det_limit_side_len=det_limit_side_len,
         )
     return OnnxOcrParam(
+        ocr_model_name=ocr_model_name or DEFAULT_OCR_MODEL_NAME,
         use_gpu=use_gpu,
         det_limit_side_len=det_limit_side_len,
     )
@@ -225,7 +245,7 @@ def build_ocr_param_for_game_language(
 
 class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
     """
-    Use ONNX OCR model for faster speed
+    使用onnx的ocr模型 速度更快
     """
 
     def __init__(self, ocr_param: OnnxOcrParam | None =  None):
@@ -292,10 +312,10 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             progress_callback: Callable[[float, str], None] | None = None
             ) -> bool:
         with self._init_lock:
-            log.info(*log_nt('Loading OCR model'))
+            log.info('正在加载OCR模型')
 
             if self._model is not None:
-                log.info(*log_nt('OCR model loaded'))
+                log.info('加载OCR模型完毕')
                 return True
 
             if self._ocr_param.ocr_model_name == TH_OCR_MODEL_NAME:
@@ -323,6 +343,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
                     log.error(*log_nt('Failed to prepare Thai OCR model'))
                     return False
             else:
+                # 先检查模型文件和下载模型
                 done: bool = self.download(
                     download_by_github=download_by_github,
                     download_by_gitee=download_by_gitee,
@@ -333,27 +354,36 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
                     progress_callback=progress_callback
                 )
                 if not done:
-                    log.error(*log_nt('Failed to download OCR model'))
+                    log.error('下载OCR模型失败')
                     return False
 
-            # See code.
+            # 加载模型
             from onnxocr.onnx_paddleocr import ONNXPaddleOcr
 
             try:
                 args = self._ocr_param.to_dict()
                 self._model = ONNXPaddleOcr(**args)
-                log.info(*log_nt('OCR model loaded'))
+                log.info('加载OCR模型完毕')
                 return True
             except Exception:
-                log.error(*log_nt('OCR model loading error'), exc_info=True)
+                log.error('OCR模型加载出错', exc_info=True)
                 return False
+
+    def cleanup(self) -> None:
+        """
+        释放底层模型实例资源，协助 GC 回收 ONNX 会话
+        """
+        with self._init_lock:
+            if self._model is not None:
+                del self._model
+                self._model = None
 
     def update_use_gpu(self, use_gpu: bool) -> None:
         """
-        GPU
+        更新是否使用GPU
 
         Args:
-            use_gpu: GPU
+            use_gpu: 是否使用GPU
         """
         if self._ocr_param.use_gpu == use_gpu:
             return
@@ -367,9 +397,11 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
 
     def run_ocr_single_line(self, image: MatLike, threshold: float = 0, strict_one_line: bool = True) -> str:
         """
-        :param image: 
-        :param threshold: 
-        :param strict_one_line: True False
+        单行文本识别 手动合成一行 按匹配结果从左到右 从上到下
+        理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
+        :param image: 图片
+        :param threshold: 阈值
+        :param strict_one_line: True时认为当前只有单行文本 False时依赖程序合并成一行
         :return:
         """
         if strict_one_line:
@@ -382,14 +414,14 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
     def run_ocr(self, image: MatLike, threshold: float | None = 0,
                 merge_line_distance: float = -1) -> dict[str, MatchResultList]:
         """
-        OCR 
-        :param image: 
-        :param threshold: 
-        :param merge_line_distance:  -1  
+        对图片进行OCR 返回所有匹配结果
+        :param image: 图片
+        :param threshold: 匹配阈值
+        :param merge_line_distance: 多少行距内合并结果 -1为不合并 理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
         :return: {key_word: []}
         """
         if image is None:
-            log.warning(*log_nt('OCR input image is None'))
+            log.warning('OCR输入的图片为None')
             return {}
         if self._model is None and not self.init_model():
             return {}
@@ -402,6 +434,8 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             cls=self._ocr_param.use_angle_cls
         )
         if len(scan_result_list) == 0:
+            if log.isEnabledFor(DEBUG):
+                log.debug('OCR结果 %s 耗时 %.2f', result_map.keys(), time.time() - start_time)
             return result_map
 
         scan_result = scan_result_list[0]
@@ -435,17 +469,17 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         self._emit_overlay_vision(result_map)
         self._emit_overlay_perf_and_timeline(elapsed_ms, len(result_map))
 
-        if result_map:
-            _log_ocr_debug(', '.join(result_map.keys()), time.time() - start_time)
+        if log.isEnabledFor(DEBUG):
+            log.debug('OCR结果 %s 耗时 %.2f', result_map.keys(), time.time() - start_time)
         return result_map
 
     def _run_ocr_without_det(self, image: MatLike, threshold: float = 0) -> str:
         """
-        Do not use detection model to analyze text distribution in the image
-        The input image is assumed to contain only text information by default
-        :param image: Image
-        :param threshold: Matching threshold
-        :return: [[("text", "score"),]] Since spaces are disabled, you can directly take the first element
+        不使用检测模型分析图片内文字的分布
+        默认传入的图片仅有文字信息
+        :param image: 图片
+        :param threshold: 匹配阈值
+        :return: [[("text", "score"),]] 由于禁用了空格，可以直接取第一个元素
         """
         if self._model is None and not self.init_model():
             return ""
@@ -456,14 +490,15 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             rec=True,
             cls=self._ocr_param.use_angle_cls
         )
-        img_result = scan_result[0]  # See code.
+        img_result = scan_result[0]  # 取第一张图片
         if len(img_result) > 1:
-            log.debug(*log_nt('Disabled OCR model returned multiple recognition results'))  # See code.
+            log.debug("禁检测的OCR模型返回多个识别结果")  # 目前没有出现这种情况
 
         if img_result[0][1] < threshold:
-            log.debug(*log_nt('OCR model recognition confidence below threshold'))
+            log.debug("OCR模型返回的识别结果置信度低于阈值")
             return ""
-        _log_ocr_debug(img_result[0][0], time.time() - start_time)
+        if log.isEnabledFor(DEBUG):
+            log.debug('OCR结果 %s 耗时 %.2f', scan_result, time.time() - start_time)
         return img_result[0][0]
 
     def match_words(
@@ -476,18 +511,19 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             merge_line_distance: float = -1,
     ) -> dict[str, MatchResultList]:
         """
-        :param image: 
-        :param words: 
-        :param threshold: 
-        :param same_word: 
-        :param ignore_case: 
-        :param lcs_percent:  -1 same_word=True
-        :param merge_line_distance:  -1
+        在图片中查找关键词 返回所有词对应的位置
+        :param image: 图片
+        :param words: 关键词
+        :param threshold: 匹配阈值
+        :param same_word: 要求整个词一样
+        :param ignore_case: 忽略大小写
+        :param lcs_percent: 最长公共子序列长度百分比 -1代表不使用 same_word=True时不生效
+        :param merge_line_distance: 多少行距内合并结果 -1为不合并
         :return: {key_word: []}
         """
         all_match_result: dict = self.run_ocr(image, threshold, merge_line_distance=merge_line_distance)
         match_key = set()
-        for k in all_match_result.keys():
+        for k in all_match_result:
             for w in words:
                 ocr_result: str = k
                 ocr_target = gt(w, 'ocr')
@@ -515,15 +551,15 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             merge_line_distance: float = -1,
     ) -> list[OcrMatchResult]:
         """
-        OCR 
+        对图片进行OCR 返回所有识别结果
 
         Args:
-            image: 
-            threshold: 
-            merge_line_distance:  -1  
+            image: 图片
+            threshold: 匹配阈值
+            merge_line_distance: 多少行距内合并结果 -1为不合并 理论中文情况不会出现过长分行的 这里只是为了兼容英语的情况
 
         Returns:
-            ocr_result_list:
+            ocr_result_list: 识别结果列表
         """
         start_time = time.time()
         ocr_result_list: list[OcrMatchResult] = []
@@ -531,10 +567,10 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         scan_result_list: list = self._model.ocr(image, cls=False)
         if len(scan_result_list) == 0:
             if log.isEnabledFor(DEBUG):
-                log.debug(*log_pt('OCR result [] took %.2f seconds', time.time() - start_time))
+                log.debug('OCR结果 [] 耗时 %.2f', time.time() - start_time)
             return ocr_result_list
 
-        scan_result = scan_result_list[0]  # See code.
+        scan_result = scan_result_list[0]  # 只取第一张图片
         for anchor in scan_result:
             anchor_position = anchor[0]
             anchor_text = anchor[1][0]
@@ -561,11 +597,8 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
         self._emit_overlay_vision_from_ocr_results(ocr_result_list)
         self._emit_overlay_perf_and_timeline(elapsed_ms, len(ocr_result_list))
 
-        if ocr_result_list:
-            _log_ocr_debug(
-                ', '.join(i.data for i in ocr_result_list),
-                time.time() - start_time,
-            )
+        if log.isEnabledFor(DEBUG):
+            log.debug('OCR结果 %s 耗时 %.2f', [i.data for i in ocr_result_list], time.time() - start_time)
 
         return ocr_result_list
 
@@ -623,7 +656,7 @@ class OnnxOcrMatcher(OcrMatcher, ZipDownloader):
             return
 
         offset_x, offset_y = bus.crop_offset
-        for i, result in enumerate(ocr_results[:60]):
+        for result in ocr_results[:60]:
             label = str(result.data or "").strip()
             if len(label) > 32:
                 label = label[:29] + "..."

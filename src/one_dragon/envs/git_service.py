@@ -1,7 +1,13 @@
 import contextlib
+import queue
+import shutil
+import stat
 import sys
+import tempfile
+import threading
 import time
-from collections.abc import Callable
+import uuid
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -11,6 +17,7 @@ from pygit2 import (
     Blob,
     Oid,
     Remote,
+    RemoteCallbacks,
     Repository,
     Walker,
     discover_repository,
@@ -19,29 +26,346 @@ from pygit2 import (
 )
 from pygit2.enums import CheckoutStrategy, ConfigLevel, ResetMode, SortMode
 
-from one_dragon.envs.env_config import EnvConfig, RepositoryTypeEnum
+from one_dragon.base.config.config_item import ConfigItem
+from one_dragon.envs.env_config import EnvConfig
 from one_dragon.envs.project_config import ProjectConfig
+from one_dragon.envs.repo_config import RepoConfig, RepositoryItem
 from one_dragon.utils import os_utils
 from one_dragon.utils.i18_utils import gt
-from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from one_dragon.i18n import Lng
+
+REMOTE_FETCH_INITIAL_TIMEOUT = 10.0
+REMOTE_FETCH_IDLE_TIMEOUT = 30.0
+REMOTE_FETCH_TIMEOUT = 120.0
+
+
+_FETCH_TIMEOUT_SETTING_NAMES = ('server_connect_timeout', 'server_timeout')
+_fetch_timeout_settings_lock = threading.Lock()
+_fetch_timeout_settings_configured = False
+
+
+def _get_repository_objects_path(repo: Repository) -> Path:
+    """获取仓库实际使用的 Git 对象目录，兼容 linked worktree。"""
+    repo_path = Path(repo.path)
+    commondir_path = repo_path / 'commondir'
+    if commondir_path.is_file():
+        common_dir_value = commondir_path.read_text(encoding='utf-8').strip()
+        common_dir = Path(common_dir_value)
+        if not common_dir.is_absolute():
+            common_dir = repo_path / common_dir
+        return common_dir.resolve() / 'objects'
+    return repo_path / 'objects'
+
+
+def _sync_shallow_file(repo: Repository, temp_repo_dir: str) -> None:
+    """将临时仓库的浅克隆边界(shallow 文件)同步到正式仓库。
+
+    临时仓库以 depth=1 拉取时会生成 shallow 文件标记历史边界；导入正式仓库后若不同步，
+    正式仓库会误以为历史完整，后续遍历提交历史时越过边界即报 object not found。
+    """
+    source_shallow = Path(temp_repo_dir) / 'shallow'
+    if not source_shallow.is_file():
+        return
+    target_shallow = _get_repository_objects_path(repo).parent / 'shallow'
+    target_shallow.write_bytes(source_shallow.read_bytes())
+
+
+def _configure_alternate_objects(temp_repo: Repository, source_objects_dir: str | None) -> bool:
+    """让临时仓库只读复用正式仓库的 Git 对象。"""
+    if not source_objects_dir:
+        return False
+
+    source_path = Path(source_objects_dir).resolve()
+    if not source_path.is_dir():
+        return False
+
+    alternates_path = Path(temp_repo.path) / 'objects' / 'info' / 'alternates'
+    alternates_path.parent.mkdir(parents=True, exist_ok=True)
+    alternates_path.write_text(f'{source_path}\n', encoding='utf-8')
+    return True
+
+
+@contextlib.contextmanager
+def _temporary_fetch_timeout_context() -> Iterator[None]:
+    """设置 pygit2 的连接和网络读写超时，只设置一次且不恢复。"""
+    global _fetch_timeout_settings_configured
+    with _fetch_timeout_settings_lock:
+        if not _fetch_timeout_settings_configured:
+            timeout_ms = int(REMOTE_FETCH_IDLE_TIMEOUT * 1000)
+            effective_values: dict[str, int] = {}
+            for setting_name in _FETCH_TIMEOUT_SETTING_NAMES:
+                if hasattr(settings, setting_name):
+                    setattr(settings, setting_name, timeout_ms)
+                    effective_values[setting_name] = int(getattr(settings, setting_name))
+            log.info(
+                'Git fetch 超时设置: server_connect_timeout=%sms, server_timeout=%sms',
+                effective_values.get('server_connect_timeout', '不可用'),
+                effective_values.get('server_timeout', '不可用'),
+            )
+            _fetch_timeout_settings_configured = True
+    yield
+
+
+def _remove_temp_repo(temp_repo_dir: str) -> None:
+    """删除 fetch 临时仓库，兼容 Windows 下只读的 pack 文件。"""
+    def remove_readonly(
+        func: Callable[[str], object],
+        path: str,
+        _exc_info: object,
+    ) -> None:
+        Path(path).chmod(stat.S_IWRITE)
+        func(path)
+
+    try:
+        shutil.rmtree(temp_repo_dir, onerror=remove_readonly)
+    except FileNotFoundError:
+        return
+    except Exception:
+        log.warning(f'清理 Git fetch 临时仓库失败: {temp_repo_dir}', exc_info=True)
+
+
+def _send_fetch_worker_message(
+    message_callback: Callable[[dict[str, object]], None],
+    message: dict[str, object],
+) -> None:
+    """向 fetch worker 的线程消息队列发送消息。"""
+    message_callback(message)
+
+
+def _fetch_remote_worker(
+    temp_repo_dir: str,
+    source_objects_dir: str | None,
+    remote_url: str,
+    branch_name: str,
+    depth: int,
+    proxy: str | None,
+    message_callback: Callable[[dict[str, object]], None],
+    abandoned: threading.Event,
+) -> None:
+    """在线程中执行网络 fetch，作废后只清理自己的临时仓库。"""
+    try:
+        GitService._ensure_config_search_path()
+        temp_repo = init_repository(temp_repo_dir, bare=True)
+        refspec = f'+refs/heads/{branch_name}:refs/heads/{branch_name}'
+        actual_depth = depth
+
+        if depth == 0 and not _configure_alternate_objects(temp_repo, source_objects_dir):
+            actual_depth = 1
+            log.warning('正式仓库对象目录不可用，降级为 shallow fetch')
+
+        remote = temp_repo.remotes.create('origin', remote_url)
+
+        def report_progress(progress: float, message: str) -> None:
+            _send_fetch_worker_message(
+                message_callback,
+                {'type': 'progress', 'progress': progress, 'message': message},
+            )
+
+        callbacks = _FetchProgressRemoteCallbacks(report_progress)
+
+        try:
+            log.info(
+                f'worker 开始 Git fetch: branch={branch_name}, '
+                f'depth={actual_depth}, proxy={bool(proxy)}'
+            )
+            with _temporary_fetch_timeout_context():
+                remote.fetch(
+                    refspecs=[refspec],
+                    proxy=proxy,
+                    depth=actual_depth,
+                    callbacks=callbacks,
+                )
+            callbacks.flush_sideband_progress()
+            log.info(f'worker Git fetch 已返回: branch={branch_name}, depth={actual_depth}')
+        except KeyError as error:
+            if 'object not found' not in str(error) or actual_depth != 0:
+                raise
+            callbacks = _FetchProgressRemoteCallbacks(report_progress)
+            with _temporary_fetch_timeout_context():
+                remote.fetch(
+                    refspecs=[refspec],
+                    proxy=proxy,
+                    depth=1,
+                    callbacks=callbacks,
+                )
+            callbacks.flush_sideband_progress()
+            actual_depth = 1
+
+        _send_fetch_worker_message(
+            message_callback,
+            {'type': 'result', 'success': True, 'depth': actual_depth},
+        )
+    except Exception as error:
+        _send_fetch_worker_message(
+            message_callback,
+            {'type': 'result', 'success': False, 'error': repr(error)},
+        )
+    finally:
+        if abandoned.is_set():
+            _remove_temp_repo(temp_repo_dir)
 
 
 @dataclass
 class GitLog:
-    """Git"""
+    """Git 提交日志"""
     commit_id: str
     author: str
     commit_time: str
     commit_message: str
 
 
+class _FetchProgressRemoteCallbacks(RemoteCallbacks):
+    """转发 Git 传输进度、服务端消息和引用更新信息。"""
+
+    def __init__(
+        self,
+        progress_callback: Callable[[float, str], None] | None,
+        timeout: float | None = REMOTE_FETCH_TIMEOUT,
+    ) -> None:
+        super().__init__()
+        self._progress_callback: Callable[[float, str], None] | None = progress_callback
+        self._timeout: float | None = timeout
+        self._started_at: float = time.monotonic()
+        self._progress: float = 0.0
+        self._last_transfer_messages: dict[str, str] = {}
+        self._last_transfer_log_at: dict[str, float] = {}
+        self._last_sideband_message: str | None = None
+        self._sideband_buffer: str = ''
+
+    def _check_timeout(self) -> None:
+        if self._timeout is not None and time.monotonic() - self._started_at >= self._timeout:
+            raise TimeoutError(f'Git 远程拉取超过 {self._timeout:g} 秒')
+
+    def _emit(self, message: str, progress: float | None = None) -> None:
+        if self._progress_callback is not None:
+            self._progress_callback(self._progress if progress is None else progress, message)
+        else:
+            log.info(message)
+
+    def _report_transfer_progress(
+        self,
+        stage: str,
+        label: str,
+        current: int,
+        total: int,
+    ) -> None:
+        progress = min(max(current / total, 0.0), 1.0)
+        is_final = current >= total
+        message = f'{label} {current}/{total} ({round(progress * 100)}%)'
+        if is_final:
+            message = f'{message}, done.'
+
+        self._progress = progress
+        if message == self._last_transfer_messages.get(stage):
+            return
+
+        now = time.monotonic()
+        last_log_at = self._last_transfer_log_at.get(stage)
+        if not is_final and last_log_at is not None and now - last_log_at < 0.2:
+            return
+
+        self._last_transfer_log_at[stage] = now
+        self._last_transfer_messages[stage] = message
+        self._emit(message, progress)
+
+    def _report_received_bytes(self, received_bytes: int) -> None:
+        progress = 0.0
+        received_mb = received_bytes / 1024 / 1024
+        message = f'{gt("拉取对象")} {received_mb:.2f} MB'
+        self._progress = progress
+        if message == self._last_transfer_messages.get('objects'):
+            return
+
+        now = time.monotonic()
+        last_log_at = self._last_transfer_log_at.get('objects')
+        if last_log_at is not None and now - last_log_at < 0.2:
+            return
+
+        self._last_transfer_log_at['objects'] = now
+        self._last_transfer_messages['objects'] = message
+        self._emit(message, progress)
+
+    def transfer_progress(self, stats: object) -> None:
+        self._check_timeout()
+        total_objects = int(getattr(stats, 'total_objects', 0) or 0)
+        received_objects = int(getattr(stats, 'received_objects', 0) or 0)
+        total_deltas = int(getattr(stats, 'total_deltas', 0) or 0)
+        indexed_deltas = int(getattr(stats, 'indexed_deltas', 0) or 0)
+        received_bytes = int(getattr(stats, 'received_bytes', 0) or 0)
+
+        if total_objects > 0:
+            self._report_transfer_progress(
+                'objects',
+                gt('拉取对象'),
+                received_objects,
+                total_objects,
+            )
+        else:
+            self._report_received_bytes(received_bytes)
+
+        if total_objects > 0 and received_objects >= total_objects and total_deltas > 0:
+            self._report_transfer_progress(
+                'deltas',
+                gt('处理增量'),
+                indexed_deltas,
+                total_deltas,
+            )
+
+    def _emit_sideband_message(self, message: str) -> None:
+        if not message.strip():
+            return
+
+        progress_prefixes = (
+            ('Enumerating objects:', gt('枚举对象:')),
+            ('Counting objects:', gt('统计对象:')),
+            ('Compressing objects:', gt('压缩对象:')),
+        )
+        for original_prefix, translated_prefix in progress_prefixes:
+            if message.startswith(original_prefix):
+                message = f'{translated_prefix}{message[len(original_prefix):]}'
+                break
+
+        if message == self._last_sideband_message:
+            return
+        self._last_sideband_message = message
+        self._emit(f'远程消息: {message}')
+
+    def sideband_progress(self, string: str) -> None:
+        self._check_timeout()
+        buffer = f'{self._sideband_buffer}{string}'
+        message_start = 0
+        for index, character in enumerate(buffer):
+            if character not in ('\r', '\n'):
+                continue
+            self._emit_sideband_message(buffer[message_start:index])
+            message_start = index + 1
+        self._sideband_buffer = buffer[message_start:]
+
+    def flush_sideband_progress(self) -> None:
+        """输出 fetch 退出时仍未带行尾的远端文本。"""
+        message = self._sideband_buffer
+        self._sideband_buffer = ''
+        self._emit_sideband_message(message)
+
+    def update_tips(self, refname: str, old: Oid, new: Oid) -> None:
+        self._check_timeout()
+        self.flush_sideband_progress()
+        self._emit(f'更新引用: {refname}')
+
+
 class GitService:
 
-    def __init__(self, project_config: ProjectConfig, env_config: EnvConfig, repo_dir: str | None = None):
+    def __init__(
+        self,
+        project_config: ProjectConfig,
+        env_config: EnvConfig,
+        repo_config: RepoConfig,
+        repo_dir: str | None = None,
+    ):
         self.project_config: ProjectConfig = project_config
         self.env_config: EnvConfig = env_config
+        self.repo_config: RepoConfig = repo_config
 
         if repo_dir:
             if not Path(repo_dir).is_absolute():
@@ -51,30 +375,31 @@ class GitService:
         self.repo_dir: str = repo_dir
 
         self._repo: Repository | None = None
+        self._rebuilding_repository: bool = False
         self._ensure_config_search_path()
 
-    # ==================  ==================
+    # ================== 私有辅助方法 ==================
 
     @staticmethod
     def _ensure_config_search_path() -> None:
         """
-        Ignore user's system-level and global git configuration by setting the config search path to an empty string.
-        This prevents the user's global configuration (such as http.proxy, user.name, SSL certificate path, etc.) from affecting the program's git operations.
-        Also ignore any residual invalid SSL certificate configuration, allowing libgit2 to use the system's default certificate verification mechanism to avoid SSL certificate issues.
+        通过设置配置搜索路径为空字符串，忽略用户的系统级和全局级 git 配置。
+        这可以避免用户的全局配置（如 http.proxy、user.name、SSL 证书路径等）影响程序的 git 操作。
+        同时忽略用户可能残留的无效 SSL 证书配置，让 libgit2 使用系统默认的证书验证机制，避免 SSL 证书问题。
         """
-        settings.search_path[ConfigLevel.PROGRAMDATA] = ''  # (C:\ProgramData\Git\config)
-        settings.search_path[ConfigLevel.SYSTEM] = ''       # ( C:\Program Files\Git\mingw64\etc\gitconfig)
-        settings.search_path[ConfigLevel.GLOBAL] = ''       # (%USERPROFILE%\.gitconfig)
-        settings.search_path[ConfigLevel.XDG] = ''          # XDG  (%USERPROFILE%\.config\git\config)
-        settings.owner_validation = False                   # See code.
+        settings.search_path[ConfigLevel.PROGRAMDATA] = ''  # 机器范围 (C:\ProgramData\Git\config)
+        settings.search_path[ConfigLevel.SYSTEM] = ''       # 系统级 (如 C:\Program Files\Git\mingw64\etc\gitconfig)
+        settings.search_path[ConfigLevel.GLOBAL] = ''       # 用户全局 (%USERPROFILE%\.gitconfig)
+        settings.search_path[ConfigLevel.XDG] = ''          # XDG 配置 (%USERPROFILE%\.config\git\config)
+        settings.owner_validation = False                   # 禁用仓库所有权验证
 
     def _open_repo(self, refresh: bool = False) -> Repository:
-        """Open repository (with cache)"""
+        """打开仓库（带缓存）"""
         if refresh:
             self._repo = None
 
         if self._repo is None:
-            # git
+            # 检查是否是有效的 git 仓库
             git_dir = discover_repository(self.repo_dir)
             if not git_dir:
                 raise ValueError(f'目录 {self.repo_dir} 不是有效的 Git 仓库')
@@ -82,53 +407,89 @@ class GitService:
 
         return self._repo
 
-    def _ensure_remote(self) -> Remote:
-        """
-        Returns:
-            Remote
-        """
-        remote_url = self._get_git_repository()
+    def _ensure_remote(self, remote_url: str | None = None) -> Remote:
+        """确保指定远程仓库地址配置到当前本地 remote。"""
+        if remote_url is None:
+            remote_url = self._get_git_repository()
         if not remote_url:
             raise ValueError('未能获取有效的远程仓库地址')
 
         repo = self._open_repo()
         remote_name = self.env_config.git_remote
 
-        # See code.
         if remote_name in repo.remotes.names():
             remote = repo.remotes[remote_name]
-
-            # URL，
             if remote.url == remote_url:
                 return remote
 
-            # URL，
-            log.info(*log_pt('Update remote repository URL: %(p0)s -> %(p1)s', remote.url, remote_url))
+            log.info(f'更新远程仓库地址: {remote.url} -> {remote_url}')
             repo.remotes.set_url(remote_name, remote_url)
             return repo.remotes[remote_name]
 
-        # ，
-        log.info(*log_pt('Create remote repository: %(p0)s -> %(p1)s', remote_name, remote_url))
+        log.info(f'创建远程仓库: {remote_name} -> {remote_url}')
         repo.remotes.create(remote_name, remote_url)
         return repo.remotes[remote_name]
 
+    def _get_repository_item(self, repository: RepositoryItem) -> ConfigItem:
+        """获取代码源配置项。"""
+        return repository.config_item
+
+    def _find_repository(self, value: str) -> RepositoryItem | None:
+        """按仓库 ID、显示标题或 URL 查找代码源。"""
+        return self.repo_config.find_repository(value)
+
+    def _get_repository_url(self, repository: RepositoryItem, use_gh_proxy: bool = True) -> str:
+        """获取指定代码源的 HTTPS 地址。"""
+        repository_url = repository.url
+        if use_gh_proxy and repository.use_proxy and self.env_config.is_gh_proxy:
+            return f'{self.env_config.gh_proxy_url.rstrip("/")}/{repository_url}'
+        return repository_url
+
+    def _get_repository_candidates(self) -> list[tuple[RepositoryItem, str]]:
+        """按用户选择、上次成功源和 YAML 声明顺序生成候选列表。"""
+        repository_url = self.env_config.repository_url
+        preferred_repository = self._find_repository(repository_url)
+        if preferred_repository is None and repository_url != RepoConfig.AUTO_REPOSITORY_VALUE:
+            self.env_config.repository_url = RepoConfig.AUTO_REPOSITORY_VALUE
+        if preferred_repository is None:
+            preferred_repository = self._find_repository(self.env_config.last_repository_url)
+
+        candidates: list[tuple[RepositoryItem, str]] = []
+        for repository in [preferred_repository, *self.repo_config.repositories]:
+            if repository is None or any(candidate[0] is repository for candidate in candidates):
+                continue
+            repository_url = self._get_repository_url(repository)
+            if repository_url:
+                candidates.append((repository, repository_url))
+        return candidates
+
     def _get_git_repository(self) -> str:
-        """Get repository URL."""
-        repo_type = self.env_config.repository_type
+        """获取当前选择模式下首个候选代码源地址。"""
+        candidates = self._get_repository_candidates()
+        if not candidates:
+            raise ValueError('未能获取有效的远程仓库地址')
+        return candidates[0][1]
 
-        if repo_type == RepositoryTypeEnum.GITHUB.value.value:
-            repo = self.project_config.github_https_repository
-            if self.env_config.is_gh_proxy:
-                return f'{self.env_config.gh_proxy_url}/{repo}'
-            return repo
+    def _restore_origin(self) -> bool:
+        """将当前本地 remote 恢复为项目主仓库 HTTPS 地址。"""
+        primary_url = self._get_repository_url(self.repo_config.primary_repository, use_gh_proxy=False)
+        if not primary_url:
+            return False
+        try:
+            self._ensure_remote(primary_url)
+            return True
+        except Exception:
+            log.error('恢复主仓库远程地址失败', exc_info=True)
+            return False
 
-        elif repo_type == RepositoryTypeEnum.GITEE.value.value:
-            return self.project_config.gitee_https_repository
-
-        return ''
+    @contextlib.contextmanager
+    def _temporary_fetch_timeout(self) -> Iterator[None]:
+        """设置 pygit2 的连接和网络读写超时，只设置一次且不恢复。"""
+        with _temporary_fetch_timeout_context():
+            yield
 
     def _get_proxy_address(self) -> str | None:
-        """Get proxy address."""
+        """获取代理地址"""
         if not self.env_config.is_personal_proxy:
             return None
 
@@ -141,70 +502,290 @@ class GitService:
 
         return f'http://{proxy}'
 
-    def _fetch_remote(self) -> bool:
-        """
-        Fetch remote code
+    def _create_fetch_callbacks(
+        self,
+        progress_callback: Callable[[float, str], None] | None,
+        stage_start: float,
+        stage_end: float,
+    ) -> RemoteCallbacks:
+        """创建远程拉取回调。"""
+        def stage_progress_callback(progress: float, message: str) -> None:
+            mapped_progress = stage_start + (stage_end - stage_start) * progress
+            if progress_callback is not None:
+                progress_callback(mapped_progress, message)
 
-        Determine fetch depth based on whether a local branch with the same name exists and has content:
-        - If the branch does not exist locally or is empty, use depth 1 (fetch latest 1 commit)
-        - If the branch exists locally and has commit history, use depth 0 (incremental fetch)
+        return _FetchProgressRemoteCallbacks(stage_progress_callback, REMOTE_FETCH_TIMEOUT)
 
-        Returns:
-            Whether successful
-        """
-        log.info(gt(Lng.UI_K_CD33F8B38F))
+    def _import_fetch_result(
+        self,
+        temp_repo_dir: str,
+        progress_callback: Callable[[float, str], None] | None,
+        stage_start: float,
+        stage_end: float,
+    ) -> None:
+        """将临时 bare 仓库中的目标分支导入正式仓库。"""
+        repo = self._open_repo()
+        branch_name = self.env_config.git_branch
+        remote_name = f'one-dragon-fetch-{uuid.uuid4().hex}'
+        remote_url = Path(temp_repo_dir).resolve().as_uri()
+        refspec = f'+refs/heads/{branch_name}:refs/remotes/{self.env_config.git_remote}/{branch_name}'
+        def report_progress(progress: float, message: str) -> None:
+            if progress_callback is not None:
+                progress_callback(
+                    stage_start + (stage_end - stage_start) * progress,
+                    message,
+                )
+
+        callbacks = _FetchProgressRemoteCallbacks(report_progress, timeout=None)
 
         try:
-            repo = self._open_repo()
-            remote = self._ensure_remote()
-            branch_name = self.env_config.git_branch
-            refspecs = [f'+refs/heads/{branch_name}:refs/remotes/{remote.name}/{branch_name}']
-            proxy = self._get_proxy_address()
+            log.info(f'开始导入临时 Git 仓库: {remote_url}')
+            remote = repo.remotes.create(remote_name, remote_url)
+            remote.fetch(refspecs=[refspec], depth=0, callbacks=callbacks)
+            callbacks.flush_sideband_progress()
+            _sync_shallow_file(repo, temp_repo_dir)
+            log.info(f'临时 Git 仓库导入完成: branch={branch_name}')
+        finally:
+            with contextlib.suppress(Exception):
+                repo.remotes.delete(remote_name)
 
-            # See code.
-            depth = 1  # 1
-            local_ref = f'refs/heads/{branch_name}'
-            if local_ref in repo.references:
-                # ，
-                branch_target = repo.references[local_ref].target
-                if branch_target is not None:
-                    # ，
-                    depth = 0
+    def _fetch_remote_once(
+        self,
+        remote_url: str,
+        progress_callback: Callable[[float, str], None] | None,
+        stage_start: float,
+        stage_end: float,
+    ) -> None:
+        """在线程中拉取单个代码源，超时后作废本次尝试。"""
+        repo = self._open_repo()
+        branch_name = self.env_config.git_branch
+        local_ref = f'refs/heads/{branch_name}'
+        depth = 0 if local_ref in repo.references and repo.references[local_ref].target is not None else 1
+        proxy = self._get_proxy_address()
+        temp_root = Path(os_utils.get_path_under_work_dir('.install', 'git_fetch_tmp'))
+        temp_root.mkdir(parents=True, exist_ok=True)
+        temp_repo_dir = tempfile.mkdtemp(prefix='fetch_', dir=temp_root)
+        source_objects_dir = (
+            str(_get_repository_objects_path(repo))
+            if depth == 0
+            else None
+        )
+        messages: queue.Queue[dict[str, object]] = queue.Queue()
+        abandoned = threading.Event()
+        worker = threading.Thread(
+            target=_fetch_remote_worker,
+            args=(
+                temp_repo_dir,
+                source_objects_dir,
+                remote_url,
+                branch_name,
+                depth,
+                proxy,
+                messages.put,
+                abandoned,
+            ),
+            daemon=True,
+            name='git-fetch-worker',
+        )
+        result: dict[str, object] | None = None
+        has_message = False
+        last_message_at: float | None = None
 
-            try:
-                remote.fetch(refspecs=refspecs, proxy=proxy, depth=depth)
-            except KeyError as e:
-                # ， depth=1
-                if 'object not found' in str(e) and depth == 0:
-                    log.warning(*log_pt('Incremental pull failed (%(p0)s), retrying with depth=1', e))
-                    remote.fetch(refspecs=refspecs, proxy=proxy, depth=1)
+        def handle_message(message: dict[str, object]) -> None:
+            nonlocal has_message, last_message_at, result
+            has_message = True
+            last_message_at = time.monotonic()
+            message_type = message.get('type')
+            if message_type == 'progress':
+                progress = float(message.get('progress', 0.0))
+                mapped_progress = stage_start + (stage_end - stage_start) * progress
+                if progress_callback is not None:
+                    progress_callback(mapped_progress, str(message.get('message', '')))
+            elif message_type == 'result':
+                result = message
+
+        try:
+            log.info(
+                f'启动 Git fetch worker: branch={branch_name}, depth={depth}, '
+                f'proxy={bool(proxy)}, timeout={REMOTE_FETCH_TIMEOUT:g}s'
+            )
+            worker.start()
+            started_at = time.monotonic()
+
+            while result is None:
+                if not worker.is_alive() and messages.empty():
+                    break
+
+                now = time.monotonic()
+                total_remaining = REMOTE_FETCH_TIMEOUT - (now - started_at)
+                if has_message:
+                    assert last_message_at is not None
+                    activity_remaining = REMOTE_FETCH_IDLE_TIMEOUT - (now - last_message_at)
+                    activity_timeout_message = (
+                        f'Git 远程拉取消息空闲超过 {REMOTE_FETCH_IDLE_TIMEOUT:g} 秒'
+                    )
                 else:
-                    raise
+                    activity_remaining = REMOTE_FETCH_INITIAL_TIMEOUT - (now - started_at)
+                    activity_timeout_message = (
+                        f'Git 远程拉取首条消息超过 {REMOTE_FETCH_INITIAL_TIMEOUT:g} 秒'
+                    )
 
-            log.info(gt(Lng.UI_K_21C89D70EE))
+                if total_remaining <= 0:
+                    timeout_message = f'Git 远程拉取超过 {REMOTE_FETCH_TIMEOUT:g} 秒'
+                elif activity_remaining <= 0:
+                    timeout_message = activity_timeout_message
+                else:
+                    timeout_message = ''
+
+                if timeout_message:
+                    abandoned.set()
+                    log.warning(
+                        f'Git fetch worker 超时，作废本次尝试: url={remote_url}, {timeout_message}'
+                    )
+                    raise TimeoutError(timeout_message)
+
+                wait_timeout = min(total_remaining, activity_remaining, 0.1)
+                with contextlib.suppress(queue.Empty):
+                    handle_message(messages.get(timeout=max(wait_timeout, 0.001)))
+
+            while not messages.empty():
+                handle_message(messages.get_nowait())
+
+            if result is None:
+                raise RuntimeError('Git fetch worker 异常退出，未返回结果')
+            if not bool(result.get('success')):
+                raise RuntimeError(str(result.get('error', '未知错误')))
+
+            worker.join(timeout=2)
+            if worker.is_alive():
+                abandoned.set()
+                raise RuntimeError('Git fetch worker 返回结果后未能退出')
+
+            self._import_fetch_result(temp_repo_dir, progress_callback, stage_start, stage_end)
+        except BaseException:
+            if worker.is_alive():
+                abandoned.set()
+            raise
+        finally:
+            if not worker.is_alive():
+                _remove_temp_repo(temp_repo_dir)
+
+    @staticmethod
+    def _is_missing_object_error(error: BaseException) -> bool:
+        """判断异常是否明确表示本地 Git 对象缺失。"""
+        return isinstance(error, KeyError) and 'object not found' in str(error)
+
+    def _rebuild_repository(
+        self,
+        progress_callback: Callable[[float, str], None] | None,
+    ) -> bool:
+        """备份损坏的 Git 目录并重新克隆仓库。"""
+        try:
+            repo = self._open_repo()
+            git_dir = Path(repo.path).resolve()
+            if (git_dir / 'commondir').is_file():
+                log.error('检测到 linked worktree，暂不自动重建本地 Git 仓库')
+                return False
+            if not git_dir.is_dir():
+                log.error(f'本地 Git 目录不存在，无法备份: {git_dir}')
+                return False
+
+            timestamp = time.strftime('%Y%m%d_%H%M%S')
+            backup_dir = git_dir.with_name(f'{git_dir.name}.corrupted.{timestamp}')
+            if backup_dir.exists():
+                backup_dir = git_dir.with_name(f'{git_dir.name}.corrupted.{timestamp}.{uuid.uuid4().hex[:8]}')
+
+            log.warning(f'检测到本地 Git 对象缺失，备份旧 Git 目录: {git_dir} -> {backup_dir}')
+            self._repo = None
+            repo.free()
+            git_dir.rename(backup_dir)
+            self._rebuilding_repository = True
+            try:
+                success, message = self._clone_repository(progress_callback)
+            finally:
+                self._rebuilding_repository = False
+
+            if not success:
+                log.error(f'本地 Git 仓库重建失败，旧目录已保留: {message}')
+                return False
+            log.info(f'本地 Git 仓库重建完成，旧目录备份于: {backup_dir}')
             return True
         except Exception:
-            log.error(*log_nt('Failed to get remote code'), exc_info=True)
+            log.error('备份或重建本地 Git 仓库失败，保留现场', exc_info=True)
             return False
 
+    def _fetch_remote(
+        self,
+        progress_callback: Callable[[float, str], None] | None = None,
+        stage_start: float = 0.0,
+        stage_end: float = 1.0,
+    ) -> bool:
+        """按候选代码源顺序拉取远程代码，失败后自动回退。"""
+        log.info(gt('拉取远程代码...'))
+        success = False
+        used_repository: RepositoryItem | None = None
+        failure_is_missing_object: list[bool] = []
+
+        try:
+            for repository, repository_url in self._get_repository_candidates():
+                repository_name = self._get_repository_item(repository).ui_text
+                log.info(f'尝试代码源: {repository_name}')
+                if progress_callback is not None:
+                    progress_callback(stage_start, f'尝试代码源: {repository_name}')
+                try:
+                    self._fetch_remote_once(repository_url, progress_callback, stage_start, stage_end)
+                    success = True
+                    used_repository = repository
+                    break
+                except Exception as error:
+                    failure_is_missing_object.append(self._is_missing_object_error(error))
+                    log.warning(f'代码源 {repository_name} 拉取失败，尝试下一个代码源', exc_info=True)
+        finally:
+            restored = self._restore_origin()
+
+        if not restored:
+            log.error('拉取结束后无法恢复主仓库远程地址')
+            return False
+        if not success:
+            if (
+                not self._rebuilding_repository
+                and failure_is_missing_object
+                and all(failure_is_missing_object)
+            ):
+                log.warning('所有候选代码源均因对象缺失失败，开始自动备份并重建本地 Git 仓库')
+                return self._rebuild_repository(progress_callback)
+            log.error('所有代码源均拉取失败')
+            return False
+
+        if used_repository is not None:
+            try:
+                self.env_config.last_repository_url = used_repository.url
+            except Exception:
+                log.warning('记录上次成功代码源失败', exc_info=True)
+
+        used_repository_name = self._get_repository_item(used_repository).ui_text if used_repository else ''
+        log.info(f'远程代码拉取成功，实际代码源: {used_repository_name}')
+        if progress_callback is not None:
+            progress_callback(stage_end, gt('拉取远程代码成功'))
+        return True
+
     def _reset_hard(self, target_id: str | Oid) -> bool:
-        """
-        Hard reset repository to specified commit
-        Discards all modifications in working directory and staging area
+        """硬重置仓库到指定提交
+        会丢弃工作区和暂存区的所有修改
 
         Args:
-            target_id: Target commit ID, supports the following formats:
-                - OID object: pygit2.Oid instance
-                - Commit hash: full or short format commit hash (e.g. 'abc123' or 'abc123def456...')
-                - Reference name: branch name, tag name, etc. (e.g. 'main', 'v1.0.0')
-                - Relative reference: HEAD~1, HEAD^, origin/main, etc.
+            target_id: 目标提交ID，支持以下格式:
+                - OID 对象: pygit2.Oid 实例
+                - 提交哈希: 完整或短格式的 commit hash (如 'abc123' 或 'abc123def456...')
+                - 引用名称: 分支名、标签名等 (如 'main', 'v1.0.0')
+                - 相对引用: HEAD~1, HEAD^, origin/main 等
 
         Returns:
-            Whether successful
+            是否成功
         """
         try:
             repo = self._open_repo()
-            # ，OID
+            # 如果是字符串，需要先解析为OID对象
             if isinstance(target_id, str):
                 obj = repo.revparse_single(target_id)
                 target_oid = obj.id
@@ -214,15 +795,14 @@ class GitService:
             repo.reset(target_oid, ResetMode.HARD)
             return True
         except Exception:
-            log.error(*log_pt('Reset to commit %(p0)s failed', target_id), exc_info=True)
+            log.error(f'重置到提交 {target_id} 失败', exc_info=True)
             return False
 
     def _get_local_and_remote_oid(self) -> tuple[str | None, str | None, str]:
-        """
-        HEADID
+        """获取本地HEAD和远程分支的提交ID
 
         Returns:
-            (ID, ID, ) - IDNone
+            (本地提交ID, 远程提交ID, 错误消息) - 远程提交ID为None时表示失败
         """
         try:
             repo = self._open_repo()
@@ -233,7 +813,7 @@ class GitService:
             log.error(msg, exc_info=True)
             return local_oid, None, msg
 
-        # See code.
+        # 检查远程分支是否存在
         remote_branch_name = f'{self.env_config.git_remote}/{self.env_config.git_branch}'
         remote_ref = f'refs/remotes/{remote_branch_name}'
         if remote_ref not in repo.references:
@@ -251,16 +831,17 @@ class GitService:
         return local_oid, remote_oid, ''
 
     def _validate_working_directory(self) -> tuple[bool, str]:
-        """
+        """验证工作区状态
+
         Returns:
-            (, )
+            (是否可以继续, 错误消息)
         """
         log.info(gt(Lng.UI_K_A6BD840A81))
         try:
             repo = self._open_repo()
             is_clean = len(repo.status()) == 0
         except Exception:
-            log.error(*log_nt('Failed to detect if current code has changes'), exc_info=True)
+            log.error('检测当前代码是否有修改失败', exc_info=True)
             return False, gt(Lng.UI_K_82527044D4)
 
         if not is_clean and not self.env_config.force_update:
@@ -269,33 +850,31 @@ class GitService:
         return True, ''
 
     def _get_commit_walker(self, sort_mode: SortMode = SortMode.TOPOLOGICAL) -> Walker | None:
-        """
-        Get commit walker
+        """获取commit遍历器
 
         Args:
-            sort_mode: Sort mode
+            sort_mode: 排序模式
 
         Returns:
-            Commit walker, returns None on failure
+            commit遍历器，失败时返回None
         """
         try:
             repo = self._open_repo()
             head_target = repo.head.target
             return repo.walk(head_target, sort_mode)
         except Exception:
-            log.error(*log_nt('Failed to get commit iterator'), exc_info=True)
+            log.error('获取commit遍历器失败', exc_info=True)
             return None
 
     def _get_file_at_commit(self, commit_oid: Oid, file_path: str) -> bytes | None:
-        """
-        Get content of a file at a specified commit
+        """获取指定 commit 中某文件的内容
 
         Args:
-            commit_oid: Commit OID
-            file_path: File path relative to repository root (e.g. 'deploy/module_manifest.py')
+            commit_oid: 提交 OID
+            file_path: 相对于仓库根目录的文件路径（如 'deploy/module_manifest.py'）
 
         Returns:
-            Bytes of file content, returns None if file does not exist
+            文件内容的字节，文件不存在时返回 None
         """
         try:
             repo = self._open_repo()
@@ -306,26 +885,25 @@ class GitService:
         except (KeyError, ValueError):
             return None
 
-    # ==================  ==================
+    # ================== 模块清单检查 ==================
 
     def _check_manifest_compatible(self, target_oid: Oid) -> tuple[bool, str]:
-        """
-        Check if module manifest is compatible with current runtime environment
+        """检查模块清单是否与当前运行环境兼容
 
-        Local manifest is read from .runtime/module_manifest.py (written at packaging),
-        remote manifest path is obtained from the 'manifest_path' field of the target commit's project.yml.
-        Only performs check in frozen environment (after PyInstaller packaging).
+        本地清单从 .runtime/module_manifest.py 读取（打包时写入），
+        远程清单路径从目标 commit 的 project.yml 的 manifest_path 字段获取。
+        仅在 frozen 环境（PyInstaller 打包后）下执行检查。
 
         Args:
-            target_oid: Target commit OID
+            target_oid: 目标提交 OID
 
         Returns:
-            (Whether compatible, hint message)
+            (是否兼容, 提示消息)
         """
         if not getattr(sys, 'frozen', False):
             return True, ''
 
-        # manifest（ .runtime/ ）
+        # 读取本地 manifest（打包进 .runtime/ 的文件）
         runtime_dir = Path(getattr(sys, '_MEIPASS', ''))
         local_manifest_path = runtime_dir / 'module_manifest.py'
         if not local_manifest_path.is_file():
@@ -334,15 +912,15 @@ class GitService:
         try:
             local_manifest = local_manifest_path.read_bytes()
         except Exception:
-            log.warning(*log_nt('Failed to read local module manifest, skipping check'), exc_info=True)
+            log.warning('读取本地模块清单失败，跳过检查', exc_info=True)
             return True, ''
 
-        # commit  project.yml
+        # 从目标 commit 的 project.yml 获取清单路径
         manifest_git_path = self._get_manifest_path_from_commit(target_oid)
         if not manifest_git_path:
             return True, ''
 
-        # commit  manifest
+        # 读取目标 commit 中的 manifest
         remote_manifest = self._get_file_at_commit(target_oid, manifest_git_path)
         if remote_manifest is None:
             return True, ''
@@ -350,19 +928,25 @@ class GitService:
         if local_manifest == remote_manifest:
             return True, ''
 
+        # 兼容旧打包产物的 CRLF；先走 raw bytes 快路径，仅不一致时再归一化。
+        if b'\r' in local_manifest or b'\r' in remote_manifest:
+            normalized_local_manifest = local_manifest.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+            normalized_remote_manifest = remote_manifest.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+            if normalized_local_manifest == normalized_remote_manifest:
+                return True, ''
+
         msg = gt(Lng.UI_K_E9BE1E5EE6)
-        log.warning(*log_pt('Module list changed, blocking code update. Target: %(p0)s', str(target_oid)[:7]))
+        log.warning(f'模块清单已变更，阻止代码更新。目标: {str(target_oid)[:7]}')
         return False, msg
 
     def _get_manifest_path_from_commit(self, commit_oid: Oid) -> str | None:
-        """
-        Read manifest_path from project.yml of the specified commit
+        """从指定 commit 的 project.yml 中读取 manifest_path
 
         Args:
-            commit_oid: Target commit OID
+            commit_oid: 目标提交 OID
 
         Returns:
-            Repository path of manifest file, returns None on read failure
+            清单文件的仓库路径，读取失败时返回 None
         """
         raw = self._get_file_at_commit(commit_oid, 'config/project.yml')
         if raw is None:
@@ -375,13 +959,12 @@ class GitService:
             return None
 
     def _check_remote_manifest_compatible(self) -> tuple[bool, str]:
-        """
-        Check if remote branch's module manifest is compatible with current runtime environment
+        """检查远程分支的模块清单是否与当前运行环境兼容
 
-        Wraps remote OID resolution + manifest comparison, skips check on exception.
+        封装远程 OID 解析 + 清单比对，异常时跳过检查。
 
         Returns:
-            (Whether compatible, hint message)
+            (是否兼容, 提示消息)
         """
         remote_ref = f'refs/remotes/{self.env_config.git_remote}/{self.env_config.git_branch}'
         try:
@@ -391,20 +974,19 @@ class GitService:
             remote_oid = repo.references[remote_ref].target
             return self._check_manifest_compatible(remote_oid)
         except Exception:
-            log.warning(*log_nt('Error checking module list, skip check'), exc_info=True)
+            log.warning('检查模块清单时出错，跳过检查', exc_info=True)
             return True, ''
 
     def _checkout_branch(self) -> bool:
-        """
-        Switch to specified branch
+        """切换到指定分支
 
         Returns:
-            Whether successful
+            是否成功
         """
         try:
             repo = self._open_repo()
         except Exception:
-            log.error(*log_nt('Failed to open local repository'), exc_info=True)
+            log.error('打开本地仓库失败', exc_info=True)
             return False
 
         remote_name = self.env_config.git_remote
@@ -413,103 +995,104 @@ class GitService:
         local_ref = f'refs/heads/{branch_name}'
         remote_ref = f'refs/remotes/{remote_branch_name}'
 
-        # See code.
+        # 确保本地分支存在
         if local_ref not in repo.references:
-            # See code.
+            # 尝试从远程分支创建
             if remote_ref in repo.references:
                 try:
                     remote_commit = repo.get(repo.references[remote_ref].target)
                     repo.create_branch(branch_name, remote_commit)
-                    log.debug(*log_pt('Created local branch from remote branch: %(p0)s', branch_name))
+                    log.debug(f'从远程分支创建本地分支: {branch_name}')
                 except Exception:
-                    log.error(*log_pt('Create local branch %(p0)s failed', branch_name), exc_info=True)
+                    log.error(f'创建本地分支 {branch_name} 失败', exc_info=True)
                     return False
             else:
-                log.error(*log_pt('Branch %(p0)s does not exist locally or remotely', branch_name))
+                log.error(f'本地和远程都不存在分支 {branch_name}')
                 return False
 
-        # See code.
+        # 切换到分支
         try:
             repo.checkout(local_ref, strategy=CheckoutStrategy.FORCE)
             repo.set_head(local_ref)
-            log.info(*log_pt('Successfully switched to branch %(p0)s', branch_name))
+            log.info(f'成功切换到分支 {branch_name}')
             return True
         except Exception:
-            log.error(*log_pt('Switch to branch %(p0)s failed', branch_name), exc_info=True)
+            log.error(f'切换到分支 {branch_name} 失败', exc_info=True)
             return False
 
     def _sync_with_remote(self, force: bool) -> tuple[bool, str]:
-        """
-        Sync remote branch to local
+        """同步本地代码到远程分支状态
 
         Args:
-            force: Whether to force update (reset local changes)
+            force: 是否强制更新（重置本地修改）
 
         Returns:
-            (Whether successful, message)
+            (是否成功, 消息)
         """
-        # ID
+        # 获取本地和远程的提交ID
         local_oid, remote_oid, msg = self._get_local_and_remote_oid()
         if remote_oid is None:
             return False, msg
 
-        # HEAD ，
+        # HEAD 不存在，直接重置
         if local_oid is None:
             if force:
                 if self._reset_hard(remote_oid):
                     msg = gt(Lng.UI_K_ED4A903AD9)
-                    log.debug(*log_pt('Reset to remote commit succeeded: %(p0)s', str(remote_oid)[:7]))
+                    log.debug(f'重置到远程提交成功: {str(remote_oid)[:7]}')
                     return True, msg
 
                 msg = gt(Lng.UI_K_C459208240)
-                log.error(*log_pt('%(p0)s: %(p1)s', msg, str(remote_oid)[:7]))
+                log.error(f'{msg}: {str(remote_oid)[:7]}')
                 return False, msg
 
             msg = gt(Lng.UI_K_8B86E9CC16)
             log.error(msg)
             return False, msg
 
-        # See code.
+        # 如果相同则无需更新
         if local_oid == remote_oid:
-            log.info(*log_pt('Local code is up to date: %(p0)s', str(local_oid)[:7]))
-            return True, gt(Lng.UI_K_6F79D31A94)  # See code.
+            log.info(f'本地代码已是最新: {str(local_oid)[:7]}')
+            return True, gt(Lng.UI_K_6F79D31A94)
+
+        # 检查是否可以快进
         can_fast_forward = False
         with contextlib.suppress(Exception):
             repo = self._open_repo()
             can_fast_forward = repo.descendant_of(remote_oid, local_oid) and len(repo.status()) == 0
 
-        # See code.
+        # 快进更新
         if can_fast_forward:
             if self._reset_hard(remote_oid):
                 msg = gt(Lng.UI_K_ED4A903AD9)
-                log.debug(*log_pt('Fast forward update success: %(p0)s -> %(p1)s', str(local_oid)[:7], str(remote_oid)[:7]))
+                log.debug(f'快进更新成功: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
                 return True, msg
 
             msg = gt(Lng.UI_K_8FAD07CDA8)
-            log.error(*log_pt('%(p0)s: %(p1)s -> %(p2)s', msg, str(local_oid)[:7], str(remote_oid)[:7]))
+            log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
             return False, msg
 
-        # See code.
+        # 强制更新
         if force:
             if self._reset_hard(remote_oid):
                 msg = gt(Lng.UI_K_ED4A903AD9)
-                log.debug(*log_pt('Force update succeeded: %(p0)s -> %(p1)s', str(local_oid)[:7], str(remote_oid)[:7]))
+                log.debug(f'强制更新成功: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
                 return True, msg
 
             msg = gt(Lng.UI_K_850257C5FA)
-            log.error(*log_pt('%(p0)s: %(p1)s -> %(p2)s', msg, str(local_oid)[:7], str(remote_oid)[:7]))
+            log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
             return False, msg
 
-        # See code.
+        # 需要手动处理
         msg = gt(Lng.UI_K_29F279588C)
-        log.error(*log_pt('%(p0)s: %(p1)s -> %(p2)s', msg, str(local_oid)[:7], str(remote_oid)[:7]))
+        log.error(f'{msg}: {str(local_oid)[:7]} -> {str(remote_oid)[:7]}')
         return False, msg
 
     def _clone_repository(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[bool, str]:
         """
-        Initialize the local repository and sync the remote target branch.
+        初始化本地仓库并同步远程目标分支
         """
-        # See code.
+        # 初始化仓库
         if progress_callback:
             progress_callback(1/5, gt(Lng.UI_K_3556718EBE))
 
@@ -520,19 +1103,23 @@ class GitService:
             log.error(msg, exc_info=True)
             return False, msg
 
-        # See code.
+        # 拉取远程代码
         if progress_callback:
-            progress_callback(2/5, gt(Lng.UI_K_CD33F8B38F))
+            progress_callback(2/5, gt('拉取远程代码'))
 
-        if not self._fetch_remote():
-            return False, gt(Lng.UI_K_E1FA469C62)  # See code.
+        if not self._fetch_remote(progress_callback, 2 / 5, 3 / 5):
+            return False, gt('拉取远程代码失败')
+
+        # 切换到目标分支
         if progress_callback:
             progress_callback(3/5, gt(Lng.UI_K_6E79A577B0))
 
         if not self._checkout_branch():
-            return False, gt(Lng.UI_K_90CDD3EFDC)  # See code.
+            return False, gt(Lng.UI_K_90CDD3EFDC)
+
+        # 同步本地代码
         if progress_callback:
-            progress_callback(4/5, gt(Lng.UI_K_6C00EFED06))
+            progress_callback(4/5, gt('同步本地代码'))
 
         success, message = self._sync_with_remote(force=True)
         if not success:
@@ -545,14 +1132,18 @@ class GitService:
 
     def _fetch_and_checkout_latest_branch(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[bool, str]:
         """
-        Switch to the latest target branch and update code.
+        切换到最新的目标分支并更新代码
         """
-        log.info(gt(Lng.UI_K_0CC9FB9151))  # See code.
-        if progress_callback:
-            progress_callback(1/6, gt(Lng.UI_K_CD33F8B38F))
+        log.info(gt(Lng.UI_K_0CC9FB9151))
 
-        if not self._fetch_remote():
-            return False, gt(Lng.UI_K_E1FA469C62)  # （ frozen ）
+        # 拉取远程代码
+        if progress_callback:
+            progress_callback(1/6, gt('拉取远程代码'))
+
+        if not self._fetch_remote(progress_callback, 1 / 6, 2 / 6):
+            return False, gt('拉取远程代码失败')
+
+        # 检查模块清单兼容性（仅 frozen 环境）
         if progress_callback:
             progress_callback(2/6, gt(Lng.UI_K_9EE59EFBC1))
 
@@ -560,7 +1151,7 @@ class GitService:
         if not compatible:
             return False, msg
 
-        # See code.
+        # 检查工作区状态
         if progress_callback:
             progress_callback(3/6, gt(Lng.UI_K_5253B3734F))
 
@@ -568,14 +1159,16 @@ class GitService:
         if not success:
             return False, message
 
-        # See code.
+        # 切换到目标分支
         if progress_callback:
             progress_callback(4/6, gt(Lng.UI_K_6E79A577B0))
 
         if not self._checkout_branch():
-            return False, gt(Lng.UI_K_90CDD3EFDC)  # See code.
+            return False, gt(Lng.UI_K_90CDD3EFDC)
+
+        # 同步本地代码
         if progress_callback:
-            progress_callback(5/6, gt(Lng.UI_K_EAC29371F9))
+            progress_callback(5/6, gt('同步本地代码'))
 
         success, message = self._sync_with_remote(self.env_config.force_update)
         if not success:
@@ -586,17 +1179,20 @@ class GitService:
 
         return True, message
 
-    # ==================  API ==================
+    # ================== 公共 API ==================
 
     def check_repo_exists(self) -> bool:
         """
-        Check if the local repository exists.
+        检查本地仓库是否存在
         """
         return discover_repository(self.repo_dir) is not None
 
-    def fetch_latest_code(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[bool, str]:
+    def fetch_latest_code(
+        self,
+        progress_callback: Callable[[float, str], None] | None = None,
+    ) -> tuple[bool, str]:
         """
-        Update to latest code: clone if .git does not exist, otherwise pull and update branch
+        更新最新的代码：不存在 .git 则克隆，存在则拉取并更新分支
         """
         if not self.check_repo_exists():
             return self._clone_repository(progress_callback)
@@ -605,7 +1201,7 @@ class GitService:
 
     def get_current_branch(self) -> str | None:
         """
-        Get the current branch name.
+        获取当前分支名称
         """
         log.info(gt(Lng.UI_K_F6F5BD3AA9))
         try:
@@ -613,11 +1209,11 @@ class GitService:
             head = repo.head
             return head.shorthand if head else None
         except Exception:
-            log.error(*log_nt('Failed to get current branch'), exc_info=True)
+            log.error('获取当前分支失败', exc_info=True)
             return None
 
     def get_head_commit_id(self, short: bool = False) -> str | None:
-        """HEAD  commit hash"""
+        """获取当前 HEAD 的 commit hash"""
         try:
             repo = self._open_repo()
             oid = str(repo.head.target)
@@ -627,18 +1223,20 @@ class GitService:
 
     def is_current_branch_latest(self) -> tuple[bool, str]:
         """
-        Whether the current branch is up to date with the remote branch.
+        当前分支是否已经最新 与远程分支一致
         """
         log.info(gt(Lng.UI_K_659C3B45A8))
 
         if not self._fetch_remote():
-            return False, gt(Lng.UI_K_E1FA469C62)  # ID
+            return False, gt('拉取远程代码失败')
+
+        # 获取本地和远程的提交ID
         local_oid, remote_oid, msg = self._get_local_and_remote_oid()
         if local_oid is None or remote_oid is None:
             log.error(msg)
             return False, msg
 
-        # See code.
+        # 比较提交是否相同
         if local_oid == remote_oid:
             return True, ''
 
@@ -646,24 +1244,23 @@ class GitService:
 
     def fetch_total_commit(self) -> int:
         """
-        Get total number of commits. Returns 0 on failure.
+        获取commit的总数。获取失败时返回0
         """
         log.info(gt(Lng.UI_K_71F3BBAB98))
         walker = self._get_commit_walker()
         return sum(1 for _ in walker) if walker else 0
 
     def fetch_page_commit(self, page_num: int, page_size: int) -> list[GitLog]:
-        """
-        Get paginated commits
+        """获取分页commit
 
         Args:
-            page_num: Page number (starting from 0)
-            page_size: Number of items per page
+            page_num: 页码（从0开始）
+            page_size: 每页数量
 
         Returns:
-            List of GitLog
+            GitLog列表
         """
-        log.info(*log_pt('%(p0)s page %(p1)s', gt(Lng.UI_K_3EF92382B2), page_num + 1))
+        log.info(f"{gt(Lng.UI_K_3EF92382B2)} 第{page_num + 1}页")
         walker = self._get_commit_walker()
         if not walker:
             return []
@@ -686,7 +1283,7 @@ class GitService:
 
     def update_remote(self) -> None:
         """
-        remote
+        更新remote
         """
         if not self.check_repo_exists():
             return
@@ -694,21 +1291,21 @@ class GitService:
         try:
             self._ensure_remote()
         except Exception:
-            log.error(*log_nt('Failed to update remote repository URL'), exc_info=True)
+            log.error('更新远程仓库地址失败', exc_info=True)
 
     def reset_to_commit(self, commit_id: str) -> tuple[bool, str]:
         """
-        Rollback to a specific commit, first checks module manifest compatibility
+        回滚到特定commit，会先检查模块清单兼容性
 
         Returns:
-            (Whether successful, hint message)
+            (是否成功, 提示消息)
         """
         try:
             repo = self._open_repo()
             obj = repo.revparse_single(commit_id)
             target_oid = obj.id
         except Exception:
-            log.error(*log_pt('Failed to parse submission ID: %(p0)s', commit_id), exc_info=True)
+            log.error(f'解析提交ID失败: {commit_id}', exc_info=True)
             return False, gt(Lng.UI_K_4CEBC856A0)
 
         compatible, msg = self._check_manifest_compatible(target_oid)
@@ -721,43 +1318,55 @@ class GitService:
 
     def get_current_version(self) -> str | None:
         """
-        Get the current code version.
+        获取当前代码版本
         """
         logs = self.fetch_page_commit(0, 1)
         return logs[0].commit_id if logs else None
 
     def get_latest_tag(self) -> tuple[str, str]:
-        """
-        Get latest tags, returns empty string if not found
+        """获取最新tag，未找到时返回空字符串
 
         Returns:
-            (Latest stable version, latest beta version)
+            (最新稳定版, 最新测试版)
         """
-        # ，
+        # 如果不存在本地仓库，返回空
         if not self.check_repo_exists():
             return '', ''
 
+        heads = None
         try:
-            remote = self._ensure_remote()
-            heads = remote.list_heads(proxy=self._get_proxy_address())
-        except Exception:
-            log.error(*log_nt('Failed to get latest tag'), exc_info=True)
+            for repository, repository_url in self._get_repository_candidates():
+                repository_name = self._get_repository_item(repository).ui_text
+                try:
+                    remote = self._ensure_remote(repository_url)
+                    callbacks = self._create_fetch_callbacks(None, 0.0, 1.0)
+                    with self._temporary_fetch_timeout():
+                        heads = remote.list_heads(callbacks=callbacks, proxy=self._get_proxy_address())
+                    log.info(f'标签查询使用代码源: {repository_name}')
+                    break
+                except Exception:
+                    log.warning(f'代码源 {repository_name} 获取标签失败，尝试下一个代码源', exc_info=True)
+        finally:
+            restored = self._restore_origin()
+
+        if heads is None or not restored:
+            log.error('获取最新标签失败')
             return '', ''
 
-        # Version
+        # 提取标签名称并解析为 Version 对象
         tags: dict[str, version.Version] = {}
         for h in heads:
             if h.name.startswith("refs/tags/"):
                 tag = h.name[len("refs/tags/"):]
-                # See code.
+                # 验证是否为有效版本
                 with contextlib.suppress(version.InvalidVersion):
                     parsed = version.parse(tag)
                     tags[tag] = parsed
 
-        # Version
+        # 按 Version 对象排序
         versions = sorted(tags.items(), key=lambda x: x[1], reverse=True)
 
-        # See code.
+        # 找出最新的稳定版和测试版
         latest_stable = ''
         latest_beta = ''
 
@@ -771,13 +1380,3 @@ class GitService:
                     break
 
         return latest_stable, latest_beta
-
-
-def __fetch_latest_code():
-    project_config = ProjectConfig()
-    env_config = EnvConfig()
-    git_service = GitService(project_config, env_config)
-    return git_service.fetch_latest_code(progress_callback=None)
-
-if __name__ == '__main__':
-    __fetch_latest_code()

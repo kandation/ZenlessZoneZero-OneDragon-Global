@@ -18,6 +18,8 @@ from one_dragon.i18n import Lng
 
 class RedemptionCodeApp(ZApplication):
 
+    """兑换码:逐个输入并领取兑换码奖励。无消耗。"""
+
     def __init__(self, ctx: ZContext):
         """
         Redemption code redemption

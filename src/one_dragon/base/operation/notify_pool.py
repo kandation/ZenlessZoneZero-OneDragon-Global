@@ -22,10 +22,13 @@ class NotifyPool:
     The last_image property traverses from the end of items and is used to attach screenshots when APP-level notifications end.
     """
 
+    DEFAULT_MAX_ITEMS: int = 200
+    DEFAULT_MAX_IMAGES: int = 10
+
     def __init__(self) -> None:
         self.items: list[NotifyPoolItem] = []
-        self.max_items: int = 200
-        self.max_images: int = 10
+        self.max_items: int = self.DEFAULT_MAX_ITEMS
+        self.max_images: int = self.DEFAULT_MAX_IMAGES
         self._image_count: int = 0
 
     def add(self, content: str, image: MatLike | None = None) -> None:
@@ -63,4 +66,6 @@ class NotifyPool:
 
     def clear(self) -> None:
         self.items.clear()
+        self.max_items = self.DEFAULT_MAX_ITEMS
+        self.max_images = self.DEFAULT_MAX_IMAGES
         self._image_count = 0

@@ -12,6 +12,8 @@ from one_dragon.i18n import Lng
 
 class NotifyApp(ZApplication):
 
+    """通知服务:应用运行结果通知发送(非玩法,无消耗)。"""
+
     def __init__(self, ctx: ZContext):
         ZApplication.__init__(
             self,

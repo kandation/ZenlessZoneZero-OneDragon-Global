@@ -12,6 +12,8 @@ from one_dragon.i18n import Lng
 
 class CityFundApp(ZApplication):
 
+    """丽都城募:领取成长任务/等级回馈奖励(随版本周期开放,含每日刷新任务)。无消耗。"""
+
     def __init__(self, ctx: ZContext):
         """
         Claim the big battle pass

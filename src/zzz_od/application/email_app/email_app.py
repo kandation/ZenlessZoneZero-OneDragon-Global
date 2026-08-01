@@ -11,6 +11,8 @@ from one_dragon.i18n import Lng
 
 class EmailApp(ZApplication):
 
+    """邮件:自动领取游戏内未读邮件奖励(菲林/材料)。无消耗。"""
+
     def __init__(self, ctx: ZContext):
         """
         Automatically receive mail rewards every day

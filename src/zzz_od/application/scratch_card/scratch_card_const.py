@@ -1,5 +1,5 @@
-from one_dragon.i18n import Lng
 APP_ID = "scratch_card"
-APP_NAME = Lng.STATUS_K_D77D2990F3
-DEFAULT_GROUP = True
+APP_NAME = "刮刮卡"
+DEFAULT_GROUP = False
+PRIORITY = 310
 NEED_NOTIFY = True
