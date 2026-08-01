@@ -8,13 +8,13 @@ from zzz_od.hollow_zero.event import hollow_event_utils
 from zzz_od.hollow_zero.event.event_ocr_result_handler import EventOcrResultHandler
 from zzz_od.hollow_zero.game_data.hollow_zero_event import HallowZeroEvent
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class NormalEventHandler(ZOperation):
 
     def __init__(self, ctx: ZContext, event: HallowZeroEvent):
         """
-        确定出现事件后调用
         :param ctx:
         """
         event_name = event.event_name
@@ -36,14 +36,14 @@ class NormalEventHandler(ZOperation):
             EventOcrResultHandler(event_name, is_event_mark=True)
         )
 
-    @operation_node(name='画面识别', is_start_node=True)
+    @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True)
     def check_screen(self) -> OperationRoundResult:
         return hollow_event_utils.check_event_text_and_run(self, self.last_screenshot, self._handlers)
 
 
 def __debug_opts():
     """
-    识别图片输出选项
+    Image recognition output options
     :return:
     """
     from zzz_od.context.zzz_context import ZContext

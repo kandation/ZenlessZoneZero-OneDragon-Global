@@ -2,14 +2,15 @@ from enum import Enum
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.operation.application.application_config import ApplicationConfig
+from one_dragon.i18n import Lng
 
 
 class LostVoidTaskEnum(Enum):
 
-    BOUNTY_COMMISSION = ConfigItem('完成悬赏委托', desc='完成每周8000积分奖励')
-    EVAL_POINT = ConfigItem('刷满业绩点', desc='刷满每周业绩点')
-    PERIOD_REWARD = ConfigItem('刷满周期奖励', desc='刷满每周丁尼')
-    WEEKLY_PLAN_TIMES = ConfigItem('完成周计划次数', desc='完成配置的每周计划次数')
+    BOUNTY_COMMISSION = ConfigItem(Lng.UI_K_52F5E9771E, desc='完成每周8000积分奖励')
+    EVAL_POINT = ConfigItem(Lng.UI_K_B92A4AE5B6, desc='刷满每周业绩点')
+    PERIOD_REWARD = ConfigItem(Lng.UI_K_EA3BEC89D5, desc='刷满每周丁尼')
+    WEEKLY_PLAN_TIMES = ConfigItem(Lng.UI_K_B037CF2E49, desc='完成配置的每周计划次数')
 
 
 class LostVoidConfig(ApplicationConfig):

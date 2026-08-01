@@ -6,42 +6,38 @@ from one_dragon.utils import os_utils
 
 class ApplicationGroupConfigItem:
 
-    def __init__(self, app_id: str, enabled: bool, is_persisted: bool = True):
+    def __init__(self, app_id: str, enabled: bool):
         """
-        应用组配置项
-
         Args:
-            app_id: 应用ID
-            enabled: 是否启用
-            is_persisted: 是否已进入用户保存的应用顺序
+            app_id: ID
+            enabled:
         """
         self.app_id: str = app_id
         self.enabled: bool = enabled
-        self.is_persisted: bool = is_persisted
-        self.app_name: str = ''  # 不需要保存 每次注入
+        self.app_name: str = ''  # See code.
 
 
 class ApplicationGroupConfig(YamlOperator):
 
     def __init__(self, instance_idx: int, group_id: str):
         """
-        应用组配置，保存在 config/{instance_idx}/{group_id}/_group.yml 文件中
+        Application group configuration, saved in the config/{instance_idx}/{group_id}/_group.yml file
 
         Args:
-            instance_idx: 账号实例下标
-            group_id: 应用组ID
+            instance_idx: Account instance index
+            group_id: Application group ID
         """
         file_path = os.path.join(
             os_utils.get_path_under_work_dir(
-                "config", f"{instance_idx:02d}", group_id
+                "config", ("%02d" % instance_idx), group_id
             ),
             "_group.yml",
         )
         YamlOperator.__init__(self, file_path=file_path)
 
         self.group_id: str = group_id
-        self._all_apps: list[ApplicationGroupConfigItem] = []  # 完整有序列表（含未注册的）
-        self.app_list: list[ApplicationGroupConfigItem] = []   # 已注册的应用（过滤视图）
+        self._all_apps: list[ApplicationGroupConfigItem] = []  # （）
+        self.app_list: list[ApplicationGroupConfigItem] = []   # （）
 
         self._init_app_list()
 
@@ -56,13 +52,11 @@ class ApplicationGroupConfig(YamlOperator):
             )
 
     def save_app_list(self) -> None:
-        """保存已持久化的应用列表，并同步其显示顺序。"""
-        persisted_apps = [item for item in self.app_list if item.is_persisted]
-
-        # 将已持久化应用的排序同步回 _all_apps，未注册的应用保持原位
-        active_set = {item.app_id for item in persisted_apps}
+        """Save the application list, synchronize the app_list sort order to _all_apps and write to file"""
+        # app_list  _all_apps，
+        active_set = {item.app_id for item in self.app_list}
         active_indices = [i for i, item in enumerate(self._all_apps) if item.app_id in active_set]
-        for idx, item in zip(active_indices, persisted_apps, strict=True):
+        for idx, item in zip(active_indices, self.app_list, strict=True):
             self._all_apps[idx] = item
 
         self.update("app_list", [
@@ -75,76 +69,42 @@ class ApplicationGroupConfig(YamlOperator):
 
     def update_full_app_list(self, app_id_list: list[str]) -> None:
         """
-        更新完整的应用ID列表
-        只应该被默认组使用 用于填充一条龙默认应用
+        Update the complete application ID list
+        Should only be used by the default group to populate the default applications for the OneDragon
 
-        在 _all_apps 中保留所有已保存配置项（含未注册的），保持原有顺序。
-        新注册的应用按默认顺序显示在头部，初始为禁用状态，但不立即保存。
-        app_list 包含已注册的已保存项和未保存新项。
+        Keep all configuration items (including unregistered ones) in _all_apps, preserving the original order.
+        Newly registered applications are appended to the end. app_list only contains registered applications.
 
         Args:
-            app_id_list: 当前已注册的应用ID列表
+            app_id_list: List of currently registered application IDs
         """
         registered_set = set(app_id_list)
-        persisted_ids = {item.app_id for item in self._all_apps}
-        transient_map = {
-            item.app_id: item
-            for item in self.app_list
-            if not item.is_persisted
-        }
+        seen: set[str] = {item.app_id for item in self._all_apps}
 
-        transient_items: list[ApplicationGroupConfigItem] = []
+        # See code.
+        changed = False
         for app_id in app_id_list:
-            if app_id not in persisted_ids:
-                transient_items.append(
-                    transient_map.get(app_id)
-                    or ApplicationGroupConfigItem(
-                        app_id=app_id,
-                        enabled=False,
-                        is_persisted=False,
-                    )
-                )
+            if app_id not in seen:
+                seen.add(app_id)
+                self._all_apps.append(ApplicationGroupConfigItem(app_id=app_id, enabled=False))
+                changed = True
 
-        persisted_items = [
-            item for item in self._all_apps if item.app_id in registered_set
-        ]
-        self.app_list = transient_items + persisted_items
+        # _all_apps
+        self.app_list = [item for item in self._all_apps if item.app_id in registered_set]
 
-    def _persist_app_item(self, item: ApplicationGroupConfigItem) -> bool:
-        """将运行时临时应用加入用户保存顺序。"""
-        if item.is_persisted:
-            return False
-
-        item.is_persisted = True
-        self._all_apps.append(item)
-        return True
-
-    def persist_app(self, app_id: str) -> None:
-        """
-        持久化指定应用当前的显示位置。
-
-        Args:
-            app_id: 应用ID
-        """
-        for item in self.app_list:
-            if item.app_id == app_id and self._persist_app_item(item):
-                self.save_app_list()
-                return
+        if changed:
+            self.save_app_list()
 
     def set_app_enable(self, app_id: str, enabled: bool) -> None:
         """
-        设置应用是否启用
-
         Args:
-            app_id: 应用ID
-            enabled: 是否启用
+            app_id: ID
+            enabled:
         """
         changed = False
         app_list = self.app_list
         for item in app_list:
             if item.app_id == app_id:
-                if enabled:
-                    changed = self._persist_app_item(item) or changed
                 if item.enabled != enabled:
                     changed = True
                     item.enabled = enabled
@@ -153,21 +113,10 @@ class ApplicationGroupConfig(YamlOperator):
         if changed:
             self.save_app_list()
 
-    def remove_app(self, app_id: str) -> None:
-        """从应用组配置中永久移除应用。"""
-        old_all_apps = self._all_apps
-        self._all_apps = [item for item in old_all_apps if item.app_id != app_id]
-        self.app_list = [item for item in self.app_list if item.app_id != app_id]
-
-        if len(self._all_apps) != len(old_all_apps):
-            self.save_app_list()
-
     def set_app_order(self, app_id_list: list[str]) -> None:
         """
-        设置应用运行顺序，并将当前列表中的临时应用纳入保存顺序。
-
         Args:
-            app_id_list: 应用ID列表
+            app_id_list: ID
         """
         old_list = self.app_list
         app_map: dict[str, ApplicationGroupConfigItem] = {}
@@ -184,15 +133,13 @@ class ApplicationGroupConfig(YamlOperator):
                 new_list.append(item)
 
         self.app_list = new_list
-        for item in self.app_list:
-            self._persist_app_item(item)
         self.save_app_list()
 
     def move_up_app(self, app_id: str) -> None:
         """
-        将一个app的执行顺序往前调一位
+        app
         Args:
-            app_id: 应用ID
+            app_id: ID
         """
         idx = -1
 
@@ -201,7 +148,7 @@ class ApplicationGroupConfig(YamlOperator):
                 idx = i
                 break
 
-        if idx <= 0:  # 无法交换
+        if idx <= 0:  # See code.
             return
 
         temp = self.app_list[idx - 1]
@@ -212,9 +159,9 @@ class ApplicationGroupConfig(YamlOperator):
 
     def move_top_app(self, app_id: str) -> None:
         """
-        将一个app的执行顺序置顶（移到最前面）
+        Move an app's execution order to the top (move to the front)
         Args:
-            app_id: 应用ID
+            app_id: Application ID
         """
         idx = -1
 
@@ -223,10 +170,10 @@ class ApplicationGroupConfig(YamlOperator):
                 idx = i
                 break
 
-        if idx <= 0:  # 已经在第一位
+        if idx <= 0:  # See code.
             return
 
-        # 移除并插入到开头
+        # See code.
         app = self.app_list.pop(idx)
         self.app_list.insert(0, app)
 

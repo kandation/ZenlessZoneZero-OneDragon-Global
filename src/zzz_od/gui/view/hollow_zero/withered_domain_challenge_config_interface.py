@@ -37,6 +37,7 @@ from zzz_od.hollow_zero.hollow_zero_challenge_config import (
     get_all_hollow_zero_challenge_config,
     get_hollow_zero_challenge_new_name,
 )
+from one_dragon.i18n import Lng
 
 
 class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
@@ -47,7 +48,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
             object_name='withered_domain_challenge_config_interface',
             parent=parent,
             content_widget=None,
-            nav_text_cn='挑战配置-枯'
+            nav_text_cn=Lng.UI_K_E565932DB8
         )
 
         self.ctx: ZContext = ctx
@@ -68,15 +69,15 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
         widget.add_widget(btn_row)
 
         self.existed_yml_btn = ComboBox()
-        self.existed_yml_btn.setPlaceholderText(gt('选择已有'))
+        self.existed_yml_btn.setPlaceholderText(gt(Lng.UI_K_02ED03D509))
         self.existed_yml_btn.currentIndexChanged.connect(self._on_choose_existed_yml)
         btn_row.add_widget(self.existed_yml_btn)
 
-        self.create_btn = PushButton(text=gt('新建'))
+        self.create_btn = PushButton(text=gt(Lng.UI_K_26BB841878))
         self.create_btn.clicked.connect(self._on_create_clicked)
         btn_row.add_widget(self.create_btn)
 
-        self.copy_btn = PushButton(text=gt('复制'))
+        self.copy_btn = PushButton(text=gt(Lng.UI_K_79D3ABE929))
         self.copy_btn.clicked.connect(self._on_copy_clicked)
         btn_row.add_widget(self.copy_btn)
 
@@ -84,7 +85,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
         self.delete_btn.clicked.connect(self._on_delete_clicked)
         btn_row.add_widget(self.delete_btn)
 
-        self.cancel_btn = PushButton(text=gt('关闭'))
+        self.cancel_btn = PushButton(text=gt(Lng.UI_K_B15D91274E))
         self.cancel_btn.clicked.connect(self._on_cancel_clicked)
         btn_row.add_widget(self.cancel_btn)
 
@@ -94,7 +95,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
         self.error_message.setTextColor(FluentThemeColor.RED.value)
         widget.add_widget(self.error_message)
 
-        self.name_opt = TextSettingCard(icon=FluentIcon.GAME, title='配置名称', content='默认配置复制后可修改')
+        self.name_opt = TextSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_CONFIGURATION_NAME), content=gt(Lng.UI_K_B431FB8C3B))
         self.name_opt.value_changed.connect(self._on_name_changed)
         widget.add_widget(self.name_opt)
 
@@ -105,39 +106,39 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
             self.agent_btn_list.append(agent_btn)
 
         self.agents_opt = MultiPushSettingCard(btn_list=self.agent_btn_list, icon=FluentIcon.PEOPLE,
-                                               title='目标配队', content='按照自动战斗配置 选择角色位置')
+                                               title=gt(Lng.UI_K_4C3F9194D5), content=gt(Lng.UI_K_593D96E6B6))
         widget.add_widget(self.agents_opt)
 
         self.buy_only_priority_opt = SwitchSettingCard(icon=FluentIcon.BROOM,
-                                                       title='仅购买优先级', content='邦布商人购买时只购买符合优先级的')
+                                                       title=gt(Lng.UI_K_FA35D0AB39), content=gt(Lng.UI_K_8C90720FFA))
         self.buy_only_priority_opt.value_changed.connect(self._on_buy_only_priority_changed)
         widget.add_widget(self.buy_only_priority_opt)
 
-        self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='自动战斗')
+        self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_AUTO_BATTLE))
         self.auto_battle_opt.value_changed.connect(self._on_auto_battle_config_changed)
         widget.add_widget(self.auto_battle_opt)
 
-        self.path_finding_opt = ComboBoxSettingCard(icon=FluentIcon.MARKET, title='寻路方式',
+        self.path_finding_opt = ComboBoxSettingCard(icon=FluentIcon.MARKET, title=gt(Lng.UI_K_31F33B7F81),
                                                     options_enum=HollowZeroChallengePathFinding)
         self.path_finding_opt.value_changed.connect(self._on_path_finding_changed)
         widget.add_widget(self.path_finding_opt)
 
         go_in_1_step_widget = Column()
-        go_in_1_step_title = SubtitleLabel(text=gt('一步可达时前往'))
+        go_in_1_step_title = SubtitleLabel(text=gt(Lng.UI_K_1BEC0C7B30))
         go_in_1_step_widget.v_layout.addWidget(go_in_1_step_title)
         self.go_in_1_step_input = PlainTextEdit()
         self.go_in_1_step_input.textChanged.connect(self._on_go_in_1_step_changed)
         go_in_1_step_widget.v_layout.addWidget(self.go_in_1_step_input)
 
         waypoint_widget = Column()
-        waypoint_title = SubtitleLabel(text=gt('优先途经点'))
+        waypoint_title = SubtitleLabel(text=gt(Lng.UI_K_21831168BA))
         waypoint_widget.v_layout.addWidget(waypoint_title)
         self.waypoint_input = PlainTextEdit()
         self.waypoint_input.textChanged.connect(self._on_waypoint_changed)
         waypoint_widget.v_layout.addWidget(self.waypoint_input)
 
         avoid_widget = Column()
-        avoid_title = SubtitleLabel(text=gt('避免途经点'))
+        avoid_title = SubtitleLabel(text=gt(Lng.UI_K_EAB0D841A2))
         avoid_widget.v_layout.addWidget(avoid_title)
         self.avoid_input = PlainTextEdit()
         self.avoid_input.textChanged.connect(self._on_avoid_changed)
@@ -156,13 +157,13 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
     def _init_right_part(self) -> QWidget:
         widget = Column()
 
-        resonium_title = TitleLabel(text=gt('奖励优先级'))
+        resonium_title = TitleLabel(text=gt(Lng.UI_K_7C73F56422))
         widget.add_widget(resonium_title)
         self.resonium_priority_input = PlainTextEdit()
         self.resonium_priority_input.textChanged.connect(self._on_resonium_priority_changed)
         widget.add_widget(self.resonium_priority_input)
 
-        event_priority_title = TitleLabel(text=gt('选项优先级'))
+        event_priority_title = TitleLabel(text=gt(Lng.UI_K_1C467B1A33))
         event_priority_title.setVisible(False)
         widget.add_widget(event_priority_title)
         self.event_priority_input = PlainTextEdit()
@@ -176,7 +177,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         VerticalScrollInterface.on_interface_shown(self)
@@ -185,7 +186,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _update_whole_display(self) -> None:
         """
-        根据画面图片，统一更新界面的显示
+        Update the overall display based on the screen image.
         :return:
         """
         chosen = self.chosen_config is not None
@@ -239,7 +240,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _update_existed_yml_options(self) -> None:
         """
-        更新已有的yml选项
+        yml
         :return:
         """
         self.existed_yml_btn.blockSignals(True)
@@ -248,20 +249,18 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
         for config in config_list:
             self.existed_yml_btn.addItem(text=config.module_name, icon=None, userData=config)
         self.existed_yml_btn.setCurrentIndex(-1)
-        self.existed_yml_btn.setPlaceholderText(gt('选择已有'))
+        self.existed_yml_btn.setPlaceholderText(gt(Lng.UI_K_02ED03D509))
         self.existed_yml_btn.blockSignals(False)
 
     def _update_auto_battle_opts(self) -> None:
         """
-        自动战斗的配置下拉框
-        :return:
+        Auto battle configuration dropdown :return:
         """
         self.auto_battle_opt.set_options_by_list(get_auto_battle_op_config_list('auto_battle'))
 
     def _update_pathfinding_input_display(self) -> None:
         """
-        寻路相关的显示
-        :return:
+        Pathfinding related display :return:
         """
         chosen = self.chosen_config is not None
         is_sample = self.chosen_config is None or self.chosen_config.is_sample
@@ -282,7 +281,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_choose_existed_yml(self, idx: int):
         """
-        选择了已有的yml
+        yml
         :param idx:
         :return:
         """
@@ -291,7 +290,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_create_clicked(self):
         """
-        创建一个新的
+        Create a new one
         :return:
         """
         if self.chosen_config is not None:
@@ -304,7 +303,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_copy_clicked(self):
         """
-        复制一个
+        Copy one
         :return:
         """
         if self.chosen_config is None:
@@ -315,7 +314,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_save_clicked(self) -> None:
         """
-        保存配置
+        Save configuration
         :return:
         """
         if self.chosen_config is None:
@@ -326,14 +325,14 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_delete_clicked(self) -> None:
         """
-        删除
+        Delete
         :return:
         """
         _title = '删除确认'
-        _content = '即将删除该配置'
+        _content = Lng.UI_K_C0D598A8ED
         _mb = MessageBox(gt(_title), gt(_content), self)
-        _mb.yesButton.setText(gt("确定"))
-        _mb.cancelButton.setText(gt("取消"))
+        _mb.yesButton.setText(gt(Lng.UI_OK))
+        _mb.cancelButton.setText(gt(Lng.UI_CANCEL))
 
         if not _mb.exec():
             return
@@ -345,7 +344,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
 
     def _on_cancel_clicked(self) -> None:
         """
-        取消编辑
+        Cancel editing
         :return:
         """
         if self.chosen_config is None:

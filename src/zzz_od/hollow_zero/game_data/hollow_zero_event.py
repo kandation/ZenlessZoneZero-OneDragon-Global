@@ -7,20 +7,20 @@ class HollowZeroEntry:
     def __init__(self, entry_name: str, is_benefit: bool = True, need_step: int = 1,
                  is_base: bool = False, can_go: bool = True, is_tp: bool = False,
                  move_afterwards: bool = False, can_visited_times: int = 2):
-        # TODO 要将这里改成不可改
+        # TODO
         self.entry_id: str = entry_name[:4]
         self.entry_name: str = entry_name[5:]
-        self.is_benefit: bool = is_benefit  # 是否完全有益的事件
+        self.is_benefit: bool = is_benefit  # See code.
         self.need_step: int = need_step
-        self.is_base: bool = is_base  # 是否电视机底座
-        self.can_go: bool = can_go  # 是否可通行
-        self.is_tp: bool = is_tp  # 是否传送点
-        self.move_afterwards: bool = move_afterwards  # 进入后会触发额外移动 轨道、弹射等
+        self.is_base: bool = is_base  # See code.
+        self.can_go: bool = can_go  # See code.
+        self.is_tp: bool = is_tp  # See code.
+        self.move_afterwards: bool = move_afterwards  # 、
 
-        # 可被前往的次数
-        # 由于地图大的时候有可能移动时间较长 导致还没有走到目标格子就进行下一轮操作 又走向了其它格子
-        # 因此大部分格子允许前往2次
-        # 但少部分不会消失的格子 例如商人 银行 为了避免重复进入浪费时间 只允许前往1次
+        # See code.
+        # See code.
+        # 2
+        # 1
         self.can_visited_times: int = can_visited_times
 
 
@@ -36,7 +36,7 @@ class HallowZeroNormalEventOption:
 
         self.option_name: str = option_name
         self.desc: str = desc
-        self.wait: float = wait  # 选择后等待
+        self.wait: float = wait  # See code.
         self.ocr_word: str = ocr_word if ocr_word is not None else option_name
         self.lcs_percent: float = lcs_percent
 
@@ -59,8 +59,8 @@ class HallowZeroEvent:
         else:
             self.options: List[HallowZeroNormalEventOption] = []
 
-        self.on_the_right: bool = on_the_right  # 在右边显示
-        self.is_entry_opt: bool = is_entry_opt  # 是否用于进入格子的选项 例如 进入商店
+        self.on_the_right: bool = on_the_right  # See code.
+        self.is_entry_opt: bool = is_entry_opt  # See code.
 
 
 class HollowZeroSpecialEvent(Enum):

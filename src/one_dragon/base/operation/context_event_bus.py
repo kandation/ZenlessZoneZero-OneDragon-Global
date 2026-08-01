@@ -1,30 +1,28 @@
-from collections.abc import Callable
-from concurrent.futures import Future, ThreadPoolExecutor
-from contextlib import suppress
-from dataclasses import dataclass
-from typing import Any
+from concurrent.futures import ThreadPoolExecutor, Future
+
+from typing import Callable, Any, List
 
 from one_dragon.utils import thread_utils
 
 _od_event_bus_executor = ThreadPoolExecutor(thread_name_prefix='od_event_bus', max_workers=32)
 
 
-@dataclass
 class ContextEventItem:
-    event_id: str
-    data: Any
+
+    def __init__(self, event_id: str, data: Any):
+        self.event_id: str = event_id
+        self.data: Any = data
 
 
 class ContextEventBus:
 
     def __init__(self):
-        self.callbacks: dict[str, list[Callable[[Any], None]]] = {}
+        self.callbacks: dict[str, List[Callable[[Any], None]]] = {}
 
     def dispatch_event(self, event_id: str, event_obj: Any = None):
         """
-        下发事件
-        :param event_id: 事件ID
-        :param event_obj: 事件体
+        :param event_id: ID
+        :param event_obj: 
         :return:
         """
         if event_id not in self.callbacks:
@@ -35,8 +33,8 @@ class ContextEventBus:
 
     def listen_event(self, event_id: str, callback: Callable[[ContextEventItem], None]):
         """
-        新增监听事件
-        监听的回调，如果耗时过长，应该在自己的线程池的工作，避免阻塞
+        Add a new event listener
+        If the callback is time-consuming, it should work in its own thread pool to avoid blocking
         :param event_id:
         :param callback:
         :return:
@@ -49,19 +47,19 @@ class ContextEventBus:
 
     def unlisten_event(self, event_id: str, callback: Callable[[Any], None]):
         """
-        解除一个事件的监听
         :param event_id:
         :param callback:
         :return:
         """
         if event_id not in self.callbacks:
             return
-        with suppress(Exception):
+        try:
             self.callbacks[event_id].remove(callback)
+        except Exception as e:
+            pass
 
     def unlisten_all_event(self, obj: Any):
         """
-        解除一个对象的所有监听
         :param obj:
         :return:
         """
@@ -78,7 +76,7 @@ class ContextEventBus:
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        App 
         @return:
         """
         _od_event_bus_executor.shutdown(wait=False, cancel_futures=True)

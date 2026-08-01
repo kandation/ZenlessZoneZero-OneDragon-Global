@@ -12,15 +12,13 @@ def cal_pos(
         last_pos: Point | None = None,
 ) -> MatchResult | None:
     """
-    计算小地图在大地图上的坐标
-
     Args:
-        large_map: 大地图
-        mini_map: 小地图
-        last_pos: 上一次的坐标
+        large_map: 
+        mini_map: 
+        last_pos: 
 
     Returns:
-        MatchResult: 计算坐标
+        MatchResult:
     """
     if last_pos is None:
         source = large_map

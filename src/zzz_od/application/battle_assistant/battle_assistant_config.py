@@ -41,7 +41,7 @@ class BattleAssistantConfig(YamlConfig):
 
     @property
     def use_merged_file(self) -> bool:
-        """使用合并后的单文件"""
+        """Use merged single file"""
         return self.get('use_merged_file', True)
 
     @use_merged_file.setter
@@ -50,7 +50,7 @@ class BattleAssistantConfig(YamlConfig):
 
     @property
     def auto_ultimate_enabled(self) -> bool:
-        """自动释放终结技开关"""
+        """Auto ultimate switch"""
         return self.get('auto_ultimate_enabled', False)
 
     @auto_ultimate_enabled.setter

@@ -7,6 +7,7 @@ from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterf
 from one_dragon_qt.widgets.log_display_card import LogDisplayCard
 from one_dragon.utils.i18_utils import gt
 from zzz_od.gui.view.installer.gamepad_install_card import GamepadInstallCard
+from one_dragon.i18n import Lng
 
 
 class ExtendInstallInterface(VerticalScrollInterface):
@@ -14,7 +15,7 @@ class ExtendInstallInterface(VerticalScrollInterface):
     def __init__(self, ctx: OneDragonEnvContext, parent=None):
         VerticalScrollInterface.__init__(self, object_name='extend_install_interface',
                                          parent=parent, content_widget=None,
-                                         nav_text_cn='扩展安装', nav_icon=FluentIcon.DEVELOPER_TOOLS)
+                                         nav_text_cn=Lng.UI_K_B7B0CA8784, nav_icon=FluentIcon.DEVELOPER_TOOLS)
         self.ctx: OneDragonEnvContext = ctx
 
     def get_content_widget(self) -> QWidget:
@@ -32,12 +33,12 @@ class ExtendInstallInterface(VerticalScrollInterface):
 
         self.gamepad_opt = GamepadInstallCard(self.ctx)
 
-        update_group = SettingCardGroup(gt('运行环境'))
+        update_group = SettingCardGroup(gt(Lng.UI_K_158744A80F))
         update_group.addSettingCard(self.gamepad_opt)
 
         v_layout.addWidget(update_group)
 
-        log_group = SettingCardGroup(gt('安装日志'))
+        log_group = SettingCardGroup(gt(Lng.UI_K_7994B2A2BD))
         self.log_card = LogDisplayCard()
         log_group.addSettingCard(self.log_card)
         v_layout.addWidget(log_group)
@@ -46,8 +47,8 @@ class ExtendInstallInterface(VerticalScrollInterface):
 
     def on_interface_shown(self) -> None:
         """
-        页面加载完成后 检测各个组件状态并更新显示
-        :return:
+        After page loads, detect component states and update display
+:return:
         """
         VerticalScrollInterface.on_interface_shown(self)
         self.gamepad_opt.check_and_update_display()
@@ -55,7 +56,7 @@ class ExtendInstallInterface(VerticalScrollInterface):
 
     def on_interface_hidden(self) -> None:
         """
-        子界面隐藏时的回调
+        Callback when a child interface is hidden
         :return:
         """
         VerticalScrollInterface.on_interface_hidden(self)
@@ -63,9 +64,8 @@ class ExtendInstallInterface(VerticalScrollInterface):
 
     def update_progress(self, progress: float, message: str) -> None:
         """
-        进度回调更新
-        :param progress: 进度 0~1
-        :param message: 当前信息
+        :param progress:  0~1
+        :param message: 
         :return:
         """
         if progress == -1:

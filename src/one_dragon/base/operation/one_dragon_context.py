@@ -14,7 +14,11 @@ from one_dragon.base.controller.controller_base import ControllerBase
 from one_dragon.base.controller.pc_button.pc_button_listener import PcButtonListener
 from one_dragon.base.matcher.ocr.ocr_matcher import OcrMatcher
 from one_dragon.base.matcher.ocr.ocr_service import OcrService
-from one_dragon.base.matcher.ocr.onnx_ocr_matcher import OnnxOcrMatcher, OnnxOcrParam
+from one_dragon.base.matcher.ocr.onnx_ocr_matcher import (
+    OnnxOcrMatcher,
+    OnnxOcrParam,
+    build_ocr_param_for_game_language,
+)
 from one_dragon.base.matcher.template_matcher import TemplateMatcher
 from one_dragon.base.operation.application.application_factory_manager import (
     ApplicationFactoryManager,
@@ -28,15 +32,16 @@ from one_dragon.base.operation.application.application_run_context import (
 from one_dragon.base.operation.application.plugin_info import PluginSource
 from one_dragon.base.operation.context_event_bus import ContextEventBus
 from one_dragon.base.operation.context_lazy_signal import ContextLazySignal
+from one_dragon.base.operation.overlay_debug_bus import OverlayDebugBus
 from one_dragon.base.operation.one_dragon_env_context import (
     ONE_DRAGON_CONTEXT_EXECUTOR,
     OneDragonEnvContext,
 )
-from one_dragon.base.operation.overlay_debug_bus import OverlayDebugBus
 from one_dragon.base.push.push_service import PushService
 from one_dragon.base.screen.screen_loader import ScreenContext
 from one_dragon.base.screen.template_loader import TemplateLoader
 from one_dragon.utils import debug_utils, file_utils, i18_utils, log_utils, thread_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -68,12 +73,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         self.tm: TemplateMatcher = TemplateMatcher(self.template_loader)
         self.tm.overlay_debug_bus = self.overlay_debug_bus
 
-        self.ocr: OcrMatcher = OnnxOcrMatcher(
-            OnnxOcrParam(
-                use_gpu=self.model_config.ocr_use_gpu,
-                det_limit_side_len=max(self.project_config.screen_standard_width, self.project_config.screen_standard_height),
-            )
-        )
+        self.ocr = self._create_ocr_matcher()
         self.ocr.overlay_debug_bus = self.overlay_debug_bus
         self.ocr_service: OcrService = OcrService(ocr_matcher=self.ocr)
         self.controller: ControllerBase | None = None
@@ -82,51 +82,51 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         self.btn_listener = PcButtonListener(on_button_tap=self._on_key_press, listen_keyboard=True, listen_mouse=True)
         self.btn_listener.start()
 
-        # 注册应用
+        # See code.
         self.run_context: ApplicationRunContext = ApplicationRunContext(self)
         self.app_group_manager: ApplicationGroupManager = ApplicationGroupManager(self)
 
         self.push_service: PushService = PushService(self)
 
-        # 初始化相关
+        # See code.
         self._init_lock = threading.Lock()
-        self._application_registered: bool = False  # 应用是否注册完毕
-        self.ready_for_application: bool = False  # 初始化完成 可以运行应用了
+        self._application_registered: bool = False  # See code.
+        self.ready_for_application: bool = False  # See code.
 
-    #------------------- 需要懒加载的都使用 @cached_property -------------------#
+    # -------------------  @cached_property -------------------#
 
-    #------------------- 以下是 应用工厂相关 -------------------#
+    # -------------------   -------------------#
 
     @cached_property
     def application_plugin_dirs(self) -> list[tuple[Path, PluginSource]]:
         """
-        应用插件目录列表
+        Application plugin directory list
 
-        默认返回：
-        1. 子类所在目录的同级 'application' 目录（内置应用）
-        2. 项目根目录下的 'plugins' 目录（外部插件，支持相对导入）
+        Default returns:
+        1. The 'application' directory at the same level as the subclass's directory (built-in applications)
+        2. The 'plugins' directory under the project root (external plugins, supports relative imports)
 
-        例如：如果子类在 zzz_od/context/zzz_context.py，则返回：
+        For example: if the subclass is in zzz_od/context/zzz_context.py, returns:
         - (zzz_od/application, BUILTIN)
         - ({project_root}/plugins, THIRD_PARTY)
 
         Returns:
-            list[tuple[Path, PluginSource]]: 应用插件目录列表
+            list[tuple[Path, PluginSource]]: Application plugin directory list
         """
         dirs: list[tuple[Path, PluginSource]] = []
 
-        # 获取实际子类的定义文件
+        # See code.
         cls_file = inspect.getfile(self.__class__)
         parent_dir = Path(cls_file).parent.parent
 
-        # 计算 application 目录：子类文件所在目录的上级目录下的 application 目录
-        # 例如：zzz_od/context/zzz_context.py -> zzz_od/application
+        # application ： application
+        # ：zzz_od/context/zzz_context.py -> zzz_od/application
         application_dir = parent_dir / 'application'
         if application_dir.is_dir():
             dirs.append((application_dir, PluginSource.BUILTIN))
 
-        # 计算项目根目录下的 plugins 目录（外部插件）
-        # 从 src 目录往上一级就是项目根目录
+        # plugins （）
+        # src
         src_dir = file_utils.find_src_dir(cls_file)
         if src_dir is not None:
             project_root = src_dir.parent
@@ -138,10 +138,10 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     @cached_property
     def factory_manager(self) -> ApplicationFactoryManager:
-        """应用工厂管理器"""
+        """Application factory manager"""
         return ApplicationFactoryManager(self, self.application_plugin_dirs)
 
-    #------------------- 以下是 游戏/脚本级别的 -------------------#
+    # -------------------  / -------------------#
 
     @cached_property
     def one_dragon_config(self):
@@ -167,7 +167,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
     def model_config(self) -> BasicModelConfig:
         return BasicModelConfig()
 
-    #------------------- 以下是 账号实例级别的 需要在 reload_instance_config 中刷新 -------------------#
+    # -------------------    reload_instance_config  -------------------#
 
     @cached_property
     def game_account_config(self):
@@ -181,18 +181,19 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     @cached_property
     def standalone_app_config(self):
-        """应用运行界面的配置（保存用户添加的应用列表）"""
+        """Configuration for the application running interface (stores the user's added application list)"""
         from one_dragon.base.config.standalone_app_config import StandaloneAppConfig
         return StandaloneAppConfig(self.current_instance_idx)
 
-    #------------------- 以下是 应用注册相关 -------------------#
+    # -------------------   -------------------#
 
     def register_application_factory(self) -> None:
-        """注册应用
-
-        使用工厂管理器自动扫描和注册应用工厂。
         """
-        # 发现并注册应用
+        Register application
+
+        Use the factory manager to automatically scan and register application factories.
+        """
+        # See code.
         non_default_factories, default_factories = self.factory_manager.discover_factories()
 
         if non_default_factories:
@@ -202,11 +203,12 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             self.run_context.registry_application(default_factories, default_group=True)
 
     def _load_plugin_screens(self) -> None:
-        """加载插件的 screen_info
+        """
+        Load plugin screen_info
 
-        遍历所有已注册插件，从其 screen_info/ 子目录加载 screen YAML。
-        未设 app_id 的 screen 自动使用插件的 app_id。
-        应在 screen_loader.reload() 之后调用。
+        Traverse all registered plugins and load screen YAML from their screen_info/ subdirectory.
+        Screens without an app_id automatically use the plugin's app_id.
+        Should be called after screen_loader.reload().
         """
         for plugin_info in self.factory_manager.plugin_infos:
             if plugin_info.plugin_dir is None:
@@ -217,17 +219,18 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             )
 
     def refresh_application_registration(self) -> None:
-        """刷新应用注册
-
-        重新扫描插件目录，刷新所有应用的注册。
-        可在运行时调用以加载新的应用或更新已有应用。
         """
-        log.info("开始刷新应用注册...")
+        Refresh application registration
 
-        # 清空现有注册
+        Rescan the plugin directory to refresh the registration of all applications.
+        Can be called at runtime to load new applications or update existing ones.
+        """
+        log.info(*log_nt('Refreshing application registration...'))
+
+        # See code.
         self.run_context.clear_applications()
 
-        # 重新发现并注册
+        # See code.
         non_default_factories, default_factories = self.factory_manager.discover_factories(reload_modules=True)
 
         if non_default_factories:
@@ -236,23 +239,23 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
         if default_factories:
             self.run_context.registry_application(default_factories, default_group=True)
 
-        # 重新加载插件 screen
+        # screen
         self.screen_loader.reload()
         self._load_plugin_screens()
 
-        # 更新默认应用组
+        # See code.
         self.app_group_manager.set_default_apps(self.run_context.default_group_apps)
 
-        # 清除应用组配置缓存，使其重新加载
+        # ，
         self.app_group_manager.clear_config_cache()
 
-        # 刷新通知配置中的应用映射
+        # See code.
         if 'notify_config' in self.__dict__:
             del self.__dict__['notify_config']
 
-        log.info("应用注册刷新完成")
+        log.info(*log_nt('Application registration refresh complete'))
 
-    #------------------- 以下是 初始化相关 -------------------#
+    # -------------------   -------------------#
 
     def init(self) -> None:
         if not self._init_lock.acquire(blocking=False):
@@ -264,24 +267,24 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             if self.custom_config.ui_language == UILanguageEnum.AUTO.value.value:
                 i18_utils.detect_and_set_default_language()
             else:
-                i18_utils.update_default_lang(self.custom_config.ui_language)
+                i18_utils.init_ui_language(self.custom_config.ui_language)
 
             log_utils.set_log_level(logging.DEBUG if self.env_config.is_debug else logging.INFO)
 
-            if not self._application_registered:  # 只需要注册一次
+            if not self._application_registered:  # See code.
                 self.register_application_factory()
                 self.app_group_manager.set_default_apps(self.run_context.default_group_apps)
                 self._application_registered = True
 
-            self.init_ocr()
-
             self.screen_loader.reload()
             self._load_plugin_screens()
 
-            # 账号实例层级的配置 不是应用特有的配置
+            # See code.
             self.reload_instance_config()
 
-            # 初始化控制器
+            self.init_ocr()
+
+            # See code.
             self.init_controller()
 
             self.init_for_application()
@@ -292,52 +295,52 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
             self.push_service.init_push_channels()
 
-            # 只有在配置了 ghproxy 代理时才更新代理地址
+            # ghproxy
             if self.env_config.is_gh_proxy:
                 self.gh_proxy_service.update_proxy_url()
 
             self.init_others()
         except Exception:
-            log.error('初始化出错', exc_info=True)
+            log.error(*log_nt('Initialization error'), exc_info=True)
         finally:
             self._init_lock.release()
 
     def init_controller(self) -> None:
         """
-        初始化控制器
-        由子类自行实现
+        Initialize controller
+        Implemented by subclasses
         """
         pass
 
     def init_for_application(self) -> None:
         """
-        执行应用前 还需要做的初始化
-        应该加载游戏级别
-        由子类自行实现
+        Additional initialization needed before executing the application
+        Should load game level
+        Implemented by subclasses
         """
         pass
 
     def init_others(self) -> None:
         """
-        其他非必要的初始化
-        由子类自行实现
+        Other non-essential initialization
+        Implemented by subclasses
         """
         pass
 
     def init_async(self) -> None:
         """
-        异步初始化
+        Asynchronous initialization
         """
         f = ONE_DRAGON_CONTEXT_EXECUTOR.submit(self.init)
         f.add_done_callback(thread_utils.handle_future_result)
 
     def _on_key_press(self, key: str):
         """
-        按键时触发 抛出事件，事件体为按键
-        :param key: 按键
+        Triggered on key press, emits an event with the key as event body
+        :param key: key pressed
         :return:
         """
-        # log.info('按键 %s' % key)
+        # log.info(' %s' % key)
         if key == self.key_start_running:
             self.run_context.switch_context_pause_and_run()
         elif key == self.key_stop_running:
@@ -350,7 +353,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
     @property
     def is_game_window_ready(self) -> bool:
         """
-        游戏窗口是否已经出现
+        Whether the game window has appeared
         :return:
         """
         return self.controller is not None and self.controller.is_game_window_ready
@@ -373,7 +376,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def screenshot_and_save_debug(self, copy_screenshot: bool) -> None:
         """
-        截图 保存到debug
+        debug
         """
         if self.controller is None or not self.controller.is_game_window_ready:
             return
@@ -426,7 +429,7 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             )
 
         overlay_rgb = overlay_rgba[:, :, :3].astype("float32")
-        overlay_bgr = overlay_rgb[:, :, ::-1]  # RGBA -> BGR 通道顺序
+        overlay_bgr = overlay_rgb[:, :, ::-1]  # RGBA -> BGR
         alpha = (overlay_rgba[:, :, 3:4].astype("float32") / 255.0).clip(0.0, 1.0)
         base_rgb = base_image.astype("float32")
         patched = base_rgb * (1.0 - alpha) + overlay_bgr * alpha
@@ -445,7 +448,6 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def switch_instance(self, instance_idx: int) -> None:
         """
-        切换实例
         :param instance_idx:
         :return:
         """
@@ -457,18 +459,18 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def on_switch_instance(self) -> None:
         """
-        切换实例后的回调，用于更新 controller 配置
-        由子类实现具体逻辑
+        Callback after switching instances, used to update controller configuration
+        Implemented by subclasses for specific logic
         """
         pass
 
     def reload_instance_config(self):
         """
-        重新加载账号实例相关的配置，不是单个应用特有的配置
-        注意如果有缓存需要清理缓存
-        子类需要继承加载更多的配置
+        Reload configuration related to account instances, not application-specific configuration
+        Note: if there is a cache, it needs to be cleared
+        Subclasses need to inherit and load more configurations
         """
-        log.info('开始加载实例配置 %d', self.current_instance_idx)
+        log.info(*log_nt('Loading instance config %(instance)d', instance=self.current_instance_idx))
 
         to_clear_props = [
             'game_account_config',
@@ -479,27 +481,75 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
             if prop in self.__dict__:
                 del self.__dict__[prop]
 
+        self.sync_ocr_text_language()
+        self.sync_ocr_engine()
+
+    def _ocr_det_limit_side_len(self) -> float:
+        return float(max(
+            self.project_config.screen_standard_width,
+            self.project_config.screen_standard_height,
+        ))
+
+    def _game_language_for_ocr(self) -> str | None:
+        try:
+            return self.game_account_config.game_language
+        except Exception:
+            return None
+
+    def _create_ocr_matcher(self) -> OnnxOcrMatcher:
+        param = build_ocr_param_for_game_language(
+            self._game_language_for_ocr(),
+            use_gpu=self.model_config.ocr_use_gpu,
+            det_limit_side_len=self._ocr_det_limit_side_len(),
+        )
+        matcher = OnnxOcrMatcher(param)
+        matcher.overlay_debug_bus = self.overlay_debug_bus
+        return matcher
+
+    def sync_ocr_engine(self) -> None:
+        """Recreate OCR matcher when game client language changes (e.g. cn → th model)."""
+        new_param = build_ocr_param_for_game_language(
+            self._game_language_for_ocr(),
+            use_gpu=self.model_config.ocr_use_gpu,
+            det_limit_side_len=self._ocr_det_limit_side_len(),
+        )
+        if isinstance(self.ocr, OnnxOcrMatcher):
+            old = self.ocr._ocr_param
+            if (
+                old.ocr_model_name == new_param.ocr_model_name
+                and old.rec_char_dict_path == new_param.rec_char_dict_path
+                and old.use_gpu == new_param.use_gpu
+                and old.det_limit_side_len == new_param.det_limit_side_len
+            ):
+                return
+        log.info(*log_nt(
+            'Switching OCR model to %(model)s for game language',
+            model=new_param.ocr_model_name,
+        ))
+        self.ocr = OnnxOcrMatcher(new_param)
+        self.ocr.overlay_debug_bus = self.overlay_debug_bus
+        self.ocr_service = OcrService(ocr_matcher=self.ocr)
+
+    def sync_ocr_text_language(self) -> str:
+        """Align OCR catalog locale with game client language (not UI language)."""
+        from one_dragon.i18n.ocr_text import sync_ocr_locale_from_account
+
+        try:
+            game_language = self.game_account_config.game_language
+        except Exception:
+            game_language = None
+        return sync_ocr_locale_from_account(game_language)
+
+    def sync_game_text_language(self) -> str:
+        """Deprecated alias for :meth:`sync_ocr_text_language`."""
+        return self.sync_ocr_text_language()
+
     def init_ocr(self) -> None:
         """
-        初始化OCR
+        OCR
         :return:
         """
-        # 清理旧实例资源
-        if hasattr(self, 'ocr') and self.ocr is not None:
-            if hasattr(self.ocr, 'cleanup'):
-                self.ocr.cleanup()
-
-        self.ocr = OnnxOcrMatcher(
-            OnnxOcrParam(
-                ocr_model_name=self.model_config.ocr,
-                use_gpu=self.model_config.ocr_use_gpu,
-                det_limit_side_len=max(self.project_config.screen_standard_width, self.project_config.screen_standard_height),
-            )
-        )
-        self.ocr.overlay_debug_bus = self.overlay_debug_bus
-        self.ocr_service.ocr_matcher = self.ocr
-        if 'cv_service' in self.__dict__:
-            self.cv_service.ocr = self.ocr
+        self.ocr.update_use_gpu(self.model_config.ocr_use_gpu)
         self.ocr.init_model(
             ghproxy_url=self.env_config.gh_proxy_url if self.env_config.is_gh_proxy else None,
             proxy_url=self.env_config.personal_proxy if self.env_config.is_personal_proxy else None,
@@ -507,29 +557,25 @@ class OneDragonContext(ContextEventBus, OneDragonEnvContext):
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        App 
         @return:
         """
         self.btn_listener.stop()
         if self.controller is not None:
             self.controller.cleanup_after_app_shutdown()
         self.one_dragon_config.clear_temp_instance_indices()
+        self.run_context.after_app_shutdown()
         ContextEventBus.after_app_shutdown(self)
         OneDragonEnvContext.after_app_shutdown(self)
         from one_dragon.base.conditional_operation.operator import ConditionalOperator
         ConditionalOperator.after_app_shutdown()
-        from one_dragon.base.conditional_operation.operation_executor import (
-            OperationExecutor,
-        )
+        from one_dragon.base.conditional_operation.operation_executor import OperationExecutor
         OperationExecutor.after_app_shutdown()
-        from one_dragon.base.conditional_operation.state_record_service import (
-            StateRecordService,
-        )
+        from one_dragon.base.conditional_operation.state_record_service import StateRecordService
         StateRecordService.after_app_shutdown()
         from one_dragon.utils import gpu_executor
         gpu_executor.shutdown(wait=False)
         from one_dragon.base.operation.application_base import Application
         Application.after_app_shutdown()
-        self.run_context.after_app_shutdown()
         self.push_service.after_app_shutdown()
         self.overlay_debug_bus.clear()

@@ -9,12 +9,14 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.hollow_zero.withered_domain import withered_domain_const
 from zzz_od.application.hollow_zero.withered_domain.withered_domain_run_record import WitheredDomainRunRecord
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.game_data.hollow_zero_event import HollowZeroSpecialEvent
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class HollowBattle(ZOperation):
@@ -25,8 +27,8 @@ class HollowBattle(ZOperation):
 
     def __init__(self, ctx: ZContext, is_critical_stage: bool = False):
         """
-        确定进入战斗后调用
-        战斗后的按钮点击退出交由外层实现
+        Called after confirming entry into battle
+        Clicking the button after battle to exit is handled by the outer layer
         :param ctx:
         """
         event_name = HollowZeroSpecialEvent.IN_BATTLE.value.event_name
@@ -40,18 +42,18 @@ class HollowBattle(ZOperation):
             app_id=withered_domain_const.APP_ID,
         )
 
-        self.is_critical_stage: bool = is_critical_stage  # 是否关键进展
-        self.move_times: int = 0  # 向前移动的次数
-        self.turn_times: int = 0  # 转动的次数
-        self.last_distance: Optional[float] = None  # 上次移动前的距离
-        self.last_stuck_distance: Optional[float] = None  # 上次受困显示的距离
-        self.stuck_move_direction: int = 0  # 受困时移动的方向
-        self.last_distance_to_turn: Optional[float] = None  # 上次转向的距离
+        self.is_critical_stage: bool = is_critical_stage  # See code.
+        self.move_times: int = 0  # See code.
+        self.turn_times: int = 0  # See code.
+        self.last_distance: Optional[float] = None  # See code.
+        self.last_stuck_distance: Optional[float] = None  # See code.
+        self.stuck_move_direction: int = 0  # See code.
+        self.last_distance_to_turn: Optional[float] = None  # See code.
 
     def handle_init(self):
-        self.distance_pos: Optional[Rect] = None  # 显示距离的区域
+        self.distance_pos: Optional[Rect] = None  # See code.
 
-    @operation_node(name='加载自动战斗指令', is_start_node=True)
+    @operation_node(Lng.OP_K_F7FF5E031D, is_start_node=True)
     def load_auto_op(self) -> OperationRoundResult:
         self.ctx.auto_battle_context.init_auto_op(
             sub_dir='auto_battle',
@@ -59,14 +61,14 @@ class HollowBattle(ZOperation):
         )
         return self.round_success()
 
-    @node_from(from_name='加载自动战斗指令')
-    @operation_node(name='等待战斗画面加载', node_max_retry_times=60)
+    @node_from(from_name=Lng.OP_K_F7FF5E031D)
+    @operation_node(Lng.OP_K_5833503D4F, node_max_retry_times=60)
     def wait_battle_screen(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-普通攻击', retry_wait_round=1)
         return result
 
-    @node_from(from_name='等待战斗画面加载')
-    @operation_node(name='识别特殊移动')
+    @node_from(from_name=Lng.OP_K_5833503D4F)
+    @operation_node(Lng.OP_K_AFC09C80C9)
     def check_special_move(self):
         self.check_distance_to_move(self.last_screenshot)
 
@@ -78,8 +80,8 @@ class HollowBattle(ZOperation):
 
         return self.round_wait()
 
-    @node_from(from_name='识别特殊移动', status=STATUS_NEED_SPECIAL_MOVE)
-    @operation_node(name='副本特殊移动')
+    @node_from(from_name=Lng.OP_K_AFC09C80C9, status=STATUS_NEED_SPECIAL_MOVE)
+    @operation_node(Lng.OP_K_4DCD3EB2F7)
     def special_move(self):
         if (self.ctx.withered_domain.level_info.is_mission_type('旧都列车', 2)
             and self.ctx.withered_domain.level_info.level == 2):
@@ -89,9 +91,9 @@ class HollowBattle(ZOperation):
 
         return self.round_success()
 
-    @node_from(from_name='副本特殊移动')
-    @node_from(from_name='自动战斗', status=STATUS_NEED_SPECIAL_MOVE)
-    @operation_node(name='向前移动准备战斗')
+    @node_from(from_name=Lng.OP_K_4DCD3EB2F7)
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, status=STATUS_NEED_SPECIAL_MOVE)
+    @operation_node(Lng.OP_K_9B813E3119)
     def move_to_battle(self) -> OperationRoundResult:
         self.check_distance_to_move(self.last_screenshot)
 
@@ -103,15 +105,15 @@ class HollowBattle(ZOperation):
                 return self.round_wait(wait=0.02)
 
         if self.move_times >= 20 or self.turn_times >= 60:
-            # 移动比较久也没到 就自动退出了
+            # See code.
             return self.round_fail(HollowBattle.STATUS_FAIL_TO_MOVE)
 
         current_distance = self.ctx.auto_battle_context.last_check_distance
         if self.last_distance is not None and abs(self.last_distance - current_distance) < 0.5:
-            log.info('上次移动后距离没有发生变化 尝试脱困')
+            log.info(*log_nt('Distance unchanged since last move, trying to escape'))
             if self.last_stuck_distance is not None and abs(self.last_stuck_distance - current_distance) < 0.5:
-                # 困的时候显示的距离跟上次困住的一样 代表脱困方向不对 换一个
-                log.info('上次脱困后距离没有发生变化 更换脱困方向')
+                # See code.
+                log.info(*log_nt('Distance unchanged since last escape, change escape direction'))
                 self.stuck_move_direction += 1
                 if self.stuck_move_direction >= 6:
                     self.stuck_move_direction = 0
@@ -134,38 +136,38 @@ class HollowBattle(ZOperation):
             return self.round_wait(wait=0.5)
         else:
             self.last_distance = current_distance
-            press_time = self.ctx.auto_battle_context.last_check_distance / 7.2  # 朱鸢测出来的速度
+            press_time = self.ctx.auto_battle_context.last_check_distance / 7.2  # See code.
             self.ctx.controller.move_w(press=True, press_time=press_time, release=True)
             self.move_times += 1
-            self.last_distance_to_turn = None  # 移动完后重新识别
+            self.last_distance_to_turn = None  # See code.
             return self.round_wait(wait=0.5)
 
     def _get_rid_of_stuck(self):
-        log.info('本次脱困方向 %s' % self.stuck_move_direction)
-        if self.stuck_move_direction == 0:  # 向左走
+        log.info(*log_nt('This escape direction %(p0)s', p0=self.stuck_move_direction))
+        if self.stuck_move_direction == 0:  # See code.
             self.ctx.controller.move_a(press=True, press_time=1, release=True)
-        elif self.stuck_move_direction == 1:  # 向右走
+        elif self.stuck_move_direction == 1:  # See code.
             self.ctx.controller.move_d(press=True, press_time=1, release=True)
-        elif self.stuck_move_direction == 2:  # 后左前 1秒
+        elif self.stuck_move_direction == 2:  # 1
             self.ctx.controller.move_s(press=True, press_time=1, release=True)
             self.ctx.controller.move_a(press=True, press_time=1, release=True)
             self.ctx.controller.move_w(press=True, press_time=1, release=True)
-        elif self.stuck_move_direction == 3:  # 后右前 1秒
+        elif self.stuck_move_direction == 3:  # 1
             self.ctx.controller.move_s(press=True, press_time=1, release=True)
             self.ctx.controller.move_d(press=True, press_time=1, release=True)
             self.ctx.controller.move_w(press=True, press_time=1, release=True)
-        elif self.stuck_move_direction == 4:  # 后左前 2秒
+        elif self.stuck_move_direction == 4:  # 2
             self.ctx.controller.move_s(press=True, press_time=2, release=True)
             self.ctx.controller.move_a(press=True, press_time=2, release=True)
             self.ctx.controller.move_w(press=True, press_time=2, release=True)
-        elif self.stuck_move_direction == 5:  # 后右前 2秒
+        elif self.stuck_move_direction == 5:  # 2
             self.ctx.controller.move_s(press=True, press_time=2, release=True)
             self.ctx.controller.move_d(press=True, press_time=2, release=True)
             self.ctx.controller.move_w(press=True, press_time=2, release=True)
 
-    @node_from(from_name='识别特殊移动', status=STATUS_NO_NEED_SPECIAL_MOVE)
-    @node_from(from_name='向前移动准备战斗')
-    @operation_node(name='自动战斗', timeout_seconds=600, mute=True)
+    @node_from(from_name=Lng.OP_K_AFC09C80C9, status=STATUS_NO_NEED_SPECIAL_MOVE)
+    @node_from(from_name=Lng.OP_K_9B813E3119)
+    @operation_node(Lng.UI_AUTO_BATTLE, timeout_seconds=600, mute=True)
     def auto_battle(self) -> OperationRoundResult:
         self.move_times = 0
         self.turn_times = 0
@@ -186,96 +188,96 @@ class HollowBattle(ZOperation):
 
         return self.round_wait(wait=self.ctx.battle_assistant_config.screenshot_interval)
 
-    @node_from(from_name='自动战斗', status='零号空洞-结算周期上限')
-    @operation_node(name='结算周期上限')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, status=Lng.STATUS_K_B683F1E5C8)
+    @operation_node(Lng.OP_K_E1098BD174)
     def period_reward_full(self) -> OperationRoundResult:
-        time.sleep(1)  # 第一次稍等等一段时间 避免按键还不能响应
+        time.sleep(1)  # See code.
         self.run_record.period_reward_complete = True
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-战斗', '结算周期上限-确认',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='结算周期上限')
-    @node_from(from_name='自动战斗', status='零号空洞-挑战结果')
-    @operation_node(name='战斗结果-确定')
+    @node_from(from_name=Lng.OP_K_E1098BD174)
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, status=Lng.STATUS_K_1D12221D50)
+    @operation_node(Lng.OP_K_87F56F17EF)
     def after_battle(self) -> OperationRoundResult:
-        # 找到后稍微等待: 1.按钮刚出来的时候按不会有响应 2. 奖励列表可能还没有出现
+        # : 1. 2.
         time.sleep(2)
 
-        # 有时候可能会识别到背景上的挑战结果 这时候也尝试点
+        # See code.
         result = self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-战斗', '结算周期上限-确认')
         if result.is_success:
-            return self.round_wait()  # 每次开始都有等待 这里就不等了
+            return self.round_wait()  # See code.
 
         area = self.ctx.screen_loader.get_area('零号空洞-战斗', '战斗结果-确定')
         result = self.round_by_ocr_and_click(self.last_screenshot, '确定', area=area)
         if result.is_success:
             return self.round_success(result.status, wait=1)
 
-        # 匹配不到的时候 随便点击 防止有一些新的对话框出现没有处理到
+        # See code.
         self.round_by_click_area('零号空洞-战斗', '战斗结果-确定')
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='自动战斗', status='普通战斗-完成')
-    @operation_node(name='普通战斗-完成')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, status=Lng.STATUS_K_03D54467D2)
+    @operation_node(Lng.STATUS_K_03D54467D2)
     def mission_complete(self) -> OperationRoundResult:
-        # 在battle_context里会判断这个的出现
-        # 找到后稍微等待: 1.按钮刚出来的时候按不会有响应 2. 奖励列表可能还没有出现
+        # battle_context
+        # : 1. 2.
         time.sleep(2)
         screen = self.screenshot()
 
         result = self.round_by_find_area(screen, '零号空洞-战斗', '通关-丁尼奖励')
         if not result.is_success:
-            # 领满奖励了
+            # See code.
             self.run_record.period_reward_complete = True
             self.save_screenshot()
         else:
-            # 防止因为动画效果 奖励还没有出现 就出现了按钮
+            # See code.
             self.run_record.period_reward_complete = False
 
-        return self.round_success(status='普通战斗-完成')
+        return self.round_success(status=Lng.STATUS_K_03D54467D2)
 
-    @node_from(from_name='战斗结果-确定')
-    @operation_node(name='更新楼层信息')
+    @node_from(from_name=Lng.OP_K_87F56F17EF)
+    @operation_node(Lng.OP_K_536D0E8136)
     def update_level_info(self) -> OperationRoundResult:
         self.ctx.withered_domain.update_to_next_level()
         return self.round_success()
 
-    @node_from(from_name='自动战斗', status='普通战斗-撤退')
-    @operation_node(name='战斗撤退')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, status=Lng.STATUS_K_11F77CC205)
+    @operation_node(Lng.OP_K_45D4EB1375)
     def battle_fail(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '战斗画面', '战斗结果-撤退',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='自动战斗', success=False, status=Operation.STATUS_TIMEOUT)
-    @node_from(from_name='向前移动准备战斗', success=False, status=STATUS_FAIL_TO_MOVE)
-    @operation_node(name='移动失败')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE, success=False, status=Operation.STATUS_TIMEOUT)
+    @node_from(from_name=Lng.OP_K_9B813E3119, success=False, status=STATUS_FAIL_TO_MOVE)
+    @operation_node(Lng.STATUS_K_2AD676A008)
     def move_fail(self) -> OperationRoundResult:
         self.ctx.auto_battle_context.stop_auto_battle()
 
         result = self.round_by_find_area(self.last_screenshot, '零号空洞-战斗', '退出战斗')
         if result.is_success:
-            return self.round_success(wait=0.5)  # 稍微等一下让按钮可按
+            return self.round_success(wait=0.5)  # See code.
 
         return self.round_by_click_area('战斗画面', '菜单',
                                         success_wait=1, retry_wait=1)
 
-    @node_from(from_name='移动失败')
-    @operation_node(name='点击退出')
+    @node_from(from_name=Lng.STATUS_K_2AD676A008)
+    @operation_node(Lng.OP_K_01B880E65D)
     def click_exit(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-战斗', '退出战斗',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击退出')
-    @operation_node(name='点击退出确认')
+    @node_from(from_name=Lng.OP_K_01B880E65D)
+    @operation_node(Lng.OP_K_BA46AFC342)
     def click_exit_confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-战斗', '退出战斗-确认',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击退出确认')
-    @operation_node(name='等待退出', node_max_retry_times=20)
+    @node_from(from_name=Lng.OP_K_BA46AFC342)
+    @operation_node(Lng.OP_K_426E2DAEDF, node_max_retry_times=20)
     def wait_exit(self) -> OperationRoundResult:
         return self.round_by_find_area(self.last_screenshot, '零号空洞-事件', '通关-完成',
-                                       success_wait=2, retry_wait=1)  # 找到后稍微等待 按钮刚出来的时候按没有用
+                                       success_wait=2, retry_wait=1)  # See code.
 
     def check_distance_to_move(self, screen: MatLike) -> None:
         mr = self.ctx.auto_battle_context.check_battle_distance(screen, self.last_distance_to_turn)
@@ -305,4 +307,3 @@ def __debug():
 
 if __name__ == '__main__':
     __debug()
-

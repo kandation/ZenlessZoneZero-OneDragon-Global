@@ -17,10 +17,10 @@ from zzz_od.application.world_patrol.mini_map_wrapper import MiniMapWrapper
 def get_mini_map_circle_mask(d: int) -> MatLike:
     """
     Args:
-        d: 直径
+        d: 
 
     Returns:
-        MatLike: 圆形区域的掩码
+        MatLike:
     """
     r = d // 2
     circle_mask: MatLike = np.zeros((d, d), dtype=np.uint8)
@@ -31,19 +31,17 @@ def get_mini_map_circle_mask(d: int) -> MatLike:
 
 def get_mini_map_in_circle(mini_map: MiniMapSnapshot) -> MiniMapSnapshot:
     """
-    获取圆形区域的小地图
-
     Args:
-        mini_map: 小地图
+        mini_map: 
 
     Returns:
-        MiniMapSnapshot: 裁剪后的小地图
+        MiniMapSnapshot:
     """
     road_mask = mini_map.road_mask
     circle_mask: MatLike = get_mini_map_circle_mask(road_mask.shape[0])
     road_mask = cv2.bitwise_and(road_mask, circle_mask)
-    road_mask = cv2_utils.connection_erase(road_mask, erase_white=False)  # 填补一些小黑点
-    road_mask = cv2_utils.connection_erase(road_mask, erase_white=True)  # 清除小白点
+    road_mask = cv2_utils.connection_erase(road_mask, erase_white=False)  # See code.
+    road_mask = cv2_utils.connection_erase(road_mask, erase_white=True)  # See code.
 
     return MiniMapSnapshot(
         road_mask,
@@ -56,31 +54,29 @@ def merge_large_map(
         pos_mr: MatchResult,
 ) -> LargeMapSnapshot:
     """
-    将图标合并到现有的大地图上
-
     Args:
-        large_map: 大地图
-        mini_map: 当前的道路掩码
-        pos_mr: 坐标
+        large_map: 
+        mini_map: 
+        pos_mr: 
 
     Returns:
-        MatLike: 合并后的大地图
-        Point: 拓展产生左上方的偏移量
+        MatLike: 
+        Point:
     """
     to_use: MiniMapSnapshot = get_mini_map_in_circle(mini_map)
 
-    # 如果大地图为空，初始化一个3x3小地图大小的大地图，将第一张小地图放在中心
+    # ，3x3，
     if large_map is None:
         return _initialize_large_map(to_use)
 
-    # 没有传入匹配位置 不合并
+    # See code.
     if pos_mr is None:
         return large_map
 
-    # 将道路掩码合并到大地图上
+    # See code.
     merged_map = _merge_at_position(large_map, to_use, pos_mr)
 
-    # 检查并扩展边缘
+    # See code.
     final_map = _expand_edges_if_needed(merged_map, (to_use.road_mask.shape[0], to_use.road_mask.shape[1]))
 
     return final_map
@@ -88,26 +84,26 @@ def merge_large_map(
 
 def _initialize_large_map(mini_map: MiniMapSnapshot) -> LargeMapSnapshot:
     """
-    初始化大地图，创建3x3小地图大小的空间，将第一张小地图放在中心
+    Initialize large map, create a space of 3x3 mini-map size, place the first mini map at center
 
     Args:
-        mini_map: 小地图
+        mini_map: mini map
 
     Returns:
-        LargeMapSnapshot: 初始化的大地图
+        LargeMapSnapshot: initialized large map
     """
     mask_height, mask_width = mini_map.road_mask.shape[:2]
 
-    # 创建3x3大小的大地图
+    # 3x3
     large_height = mask_height * 3
     large_width = mask_width * 3
 
-    # 初始化为全黑（0值）
+    # （0）
     large_map = np.zeros((large_height, large_width), dtype=np.uint8)
 
-    # 将第一张小地图放在中心位置
-    center_y = mask_height  # 中心位置的y坐标
-    center_x = mask_width   # 中心位置的x坐标
+    # See code.
+    center_y = mask_height  # y
+    center_x = mask_width   # x
 
     large_map[center_y:center_y + mask_height, center_x:center_x + mask_width] = mini_map.road_mask
 
@@ -141,27 +137,25 @@ def _merge_at_position(
         copy_road: bool = False,
 ) -> LargeMapSnapshot:
     """
-    将道路掩码合并到大地图的指定位置
-
     Args:
-        large_map: 大地图
-        mini_map: 小地图
-        pos_mr: 合并位置 (x, y)
-        copy_road: 是否要复制道路
+        large_map: 
+        mini_map: 
+        pos_mr:  (x, y)
+        copy_road: 
 
     Returns:
-        LargeMapSnapshot: 合并后的大地图
+        LargeMapSnapshot:
     """
     x = pos_mr.x
     y = pos_mr.y
 
-    # 创建大地图的副本
+    # See code.
     merged_road_mask = large_map.road_mask.copy()
 
     if copy_road:
         mask_height, mask_width = mini_map.road_mask.shape[:2]
 
-        # 使用按位或操作合并掩码，这样可以保留两个掩码的所有道路信息
+        # ，
         merged_road_mask[y:y + mask_height, x:x + mask_width] = cv2.bitwise_or(
             merged_road_mask[y:y + mask_height, x:x + mask_width],
             mini_map.road_mask,
@@ -214,54 +208,54 @@ def _expand_edges_if_needed(
         mask_shape: tuple[int, int]
 ) -> LargeMapSnapshot:
     """
-    检查大地图边缘，如果边缘区域被占用，则扩展大地图以保持边缘有一个小地图长度的空白
+    Check large map edges, if edge area is occupied, expand the large map to keep a blank area of one mini-map length at the edge
 
     Args:
-        large_map: 大地图
-        mask_shape: 小地图的形状 (height, width)
+        large_map: large map
+        mask_shape: shape of mini map (height, width)
 
     Returns:
-        LargeMapSnapshot: 可能扩展后的大地图
+        LargeMapSnapshot: possibly expanded large map
     """
     road_mask = large_map.road_mask
     mask_height, mask_width = mask_shape
     large_height, large_width = road_mask.shape[0], road_mask.shape[1]
 
-    # 检查边缘是否需要扩展，使用更精确的检测
+    # ，
     expand_top = expand_bottom = expand_left = expand_right = 0
 
-    # 定义边缘检测的厚度（比一个小地图稍小，避免过度扩展）
+    # （，）
     edge_thickness_h = mask_height // 2
     edge_thickness_w = mask_width // 2
 
-    # 检查顶部边缘
+    # See code.
     if np.any(road_mask[:edge_thickness_h, :] > 0):
         expand_top = mask_height
 
-    # 检查底部边缘
+    # See code.
     if np.any(road_mask[-edge_thickness_h:, :] > 0):
         expand_bottom = mask_height
 
-    # 检查左侧边缘
+    # See code.
     if np.any(road_mask[:, :edge_thickness_w] > 0):
         expand_left = mask_width
 
-    # 检查右侧边缘
+    # See code.
     if np.any(road_mask[:, -edge_thickness_w:] > 0):
         expand_right = mask_width
 
-    # 如果不需要扩展，直接返回原地图
+    # ，
     if expand_top == 0 and expand_bottom == 0 and expand_left == 0 and expand_right == 0:
         return large_map
 
-    # 计算新的地图尺寸
+    # See code.
     new_height = large_height + expand_top + expand_bottom
     new_width = large_width + expand_left + expand_right
 
-    # 创建扩展后的地图
+    # See code.
     expanded_map = np.zeros((new_height, new_width), dtype=np.uint8)
 
-    # 将原地图复制到新位置
+    # See code.
     expanded_map[expand_top:expand_top + large_height,
                  expand_left:expand_left + large_width] = road_mask
 
@@ -294,14 +288,14 @@ def get_large_map_display(
         large_map: LargeMapSnapshot | None,
 ) -> MatLike:
     """
-    获取用于展示的小地图图片 RGB 包含图标
+    RGB 
 
     Args:
-        ctx: 上下文
-        large_map: 大地图
+        ctx: 
+        large_map: 
 
     Returns:
-        MatLike: 用于展示的图片
+        MatLike:
     """
     if large_map is None:
         return None
@@ -311,19 +305,19 @@ def get_large_map_display(
         if template is None:
             continue
 
-        # 将中心点坐标转换为左上角坐标进行渲染
+        # See code.
         left_top_x = icon.lm_pos.x - template.raw.shape[1] // 2
         left_top_y = icon.lm_pos.y - template.raw.shape[0] // 2
 
-        # 定义目标图像中的感兴趣区域 (ROI)
+        # (ROI)
         y_start, y_end = left_top_y, left_top_y + template.raw.shape[0]
         x_start, x_end = left_top_x, left_top_x + template.raw.shape[1]
         roi = to_display[y_start:y_end, x_start:x_end]
 
         mask_condition = template.mask > 0
 
-        # 使用布尔索引，只将模板中掩码为 True 的像素复制到 ROI。
-        # NumPy 会自动将这个二维的布尔掩码应用到三维的彩色图像上。
+        # ， True  ROI。
+        # NumPy 。
         roi[mask_condition] = template.raw[mask_condition]
 
     return to_display
@@ -335,15 +329,15 @@ def create_mini_map_snapshot(
         icon_threshold: float = 0.7,
 ) -> MiniMapSnapshot:
     """
-    创建一个小地图快照
+    Create a mini map snapshot
 
     Args:
-        ctx: 上下文
-        new_mini_map: 小地图截图
-        icon_threshold: 图标匹配阈值，默认0.7
+        ctx: context
+        new_mini_map: mini map screenshot
+        icon_threshold: icon matching threshold, default 0.7
 
     Returns:
-        MiniMapSnapshot: 小地图快照
+        MiniMapSnapshot: mini map snapshot
     """
     icon_list: list[tuple[str, Point]] = []
     all_mrl = MatchResultList(only_best=False)
@@ -365,7 +359,7 @@ def create_mini_map_snapshot(
             all_mrl.append(mr)
 
     for mr in all_mrl:
-        # 计算图标中心点坐标
+        # See code.
         icon_list.append((mr.data, mr.rect.center))
 
     return MiniMapSnapshot(
@@ -379,14 +373,14 @@ def merge_mini_map(
         new_mini_map: MiniMapSnapshot,
 ) -> MiniMapSnapshot:
     """
-    合并两个小地图，需要是同一个位置里转动视角获取的
+    Merge two mini maps, need to be obtained by rotating the view at the same location
 
     Args:
-        merge: 原来已经合并的结果
-        new_mini_map: 新的小地图截图
+        merge: previously merged result
+        new_mini_map: new mini map screenshot
 
     Returns:
-        MiniMapSnapshot: 合并后的小地图
+        MiniMapSnapshot: merged mini map
     """
     icon_list: list[tuple[str, Point]] = []
     for new_icon_name, new_icon_point in (new_mini_map.icon_list + merge.icon_list):
@@ -415,14 +409,14 @@ def get_mini_map_display(
         mini_map: MiniMapSnapshot,
 ) -> MatLike:
     """
-    获取用于展示的小地图图片 RGB 包含图标
+    RGB 
 
     Args:
-        ctx: 上下文
-        mini_map: 小地图
+        ctx: 
+        mini_map: 
 
     Returns:
-        MatLike: 用于展示的图片
+        MatLike:
     """
     to_display = cv2.cvtColor(mini_map.road_mask, cv2.COLOR_GRAY2RGB)
     for icon_name, icon_point in mini_map.icon_list:
@@ -430,19 +424,19 @@ def get_mini_map_display(
         if template is None:
             continue
 
-        # 将中心点坐标转换为左上角坐标进行渲染
+        # See code.
         left_top_x = icon_point.x - template.raw.shape[1] // 2
         left_top_y = icon_point.y - template.raw.shape[0] // 2
 
-        # 定义目标图像中的感兴趣区域 (ROI)
+        # (ROI)
         y_start, y_end = left_top_y, left_top_y + template.raw.shape[0]
         x_start, x_end = left_top_x, left_top_x + template.raw.shape[1]
         roi = to_display[y_start:y_end, x_start:x_end]
 
         mask_condition = template.mask > 0
 
-        # 使用布尔索引，只将模板中掩码为 True 的像素复制到 ROI。
-        # NumPy 会自动将这个二维的布尔掩码应用到三维的彩色图像上。
+        # ， True  ROI。
+        # NumPy 。
         roi[mask_condition] = template.raw[mask_condition]
 
     return to_display
@@ -456,17 +450,15 @@ def cal_pos(
         use_icon: bool,
 ) -> MatchResult | None:
     """
-    计算小地图在大地图上的坐标
-
     Args:
-        ctx: 上下文
-        large_map: 大地图
-        mini_map: 小地图
-        last_pos: 上次所在的位置
-        use_icon: 是否使用图标进行计算
+        ctx: 
+        large_map: 
+        mini_map: 
+        last_pos: 
+        use_icon: 
 
     Returns:
-        MatchResult: 匹配结果
+        MatchResult:
     """
     if use_icon:
         result = cal_pos_by_icon(ctx, large_map, mini_map, last_pos)
@@ -482,16 +474,14 @@ def cal_pos_by_icon(
         last_pos: Point,
 ) -> MatchResult | None:
     """
-    通过图标计算小地图在大地图上的坐标
-
     Args:
-        ctx: 上下文
-        large_map: 大地图
-        mini_map: 小地图
-        last_pos: 上次所在的位置
+        ctx: 
+        large_map: 
+        mini_map: 
+        last_pos: 
 
     Returns:
-        MatchResult: 匹配结果
+        MatchResult:
     """
     x1 = last_pos.x - mini_map.road_mask.shape[1] * 2
     x2 = last_pos.x + mini_map.road_mask.shape[1] * 2
@@ -534,17 +524,17 @@ def cal_pos_by_icon(
     if len(max_confidence_list) == 1:
         return max_confidence_list[0]
 
-    # 多个候选结果时 比较和原图的相似度
+    # See code.
     template = get_mini_map_in_circle(mini_map)
     for mr in max_confidence_list:
         source_part = large_map.road_mask[
                    mr.left_top.y:mr.left_top.y + template.road_mask.shape[0],
                    mr.left_top.x:mr.left_top.x + template.road_mask.shape[1]
                    ]
-        # 置信度=差异的负数
+        # =
         mr.confidence = -cv2.absdiff(source_part, template.road_mask).sum()
 
-    # 返回置信度最高的
+    # See code.
     return max(max_confidence_list, key=lambda x: x.confidence)
 
 
@@ -555,16 +545,14 @@ def cal_pos_by_road(
         last_pos: Point,
 ) -> MatchResult | None:
     """
-    通过图标计算小地图在大地图上的坐标
-
     Args:
-        ctx: 上下文
-        large_map: 大地图
-        mini_map: 小地图
-        last_pos: 上次所在的位置
+        ctx: 
+        large_map: 
+        mini_map: 
+        last_pos: 
 
     Returns:
-        MatchResult: 匹配结果
+        MatchResult:
     """
     return cal_pos_utils.cal_pos(
         large_map.road_mask,

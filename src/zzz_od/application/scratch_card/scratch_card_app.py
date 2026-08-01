@@ -10,11 +10,10 @@ from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.transport import Transport
 from zzz_od.operation.wait_normal_world import WaitNormalWorld
+from one_dragon.i18n import Lng
 
 
 class ScratchCardApp(ZApplication):
-
-    """刮刮卡:每日签到刮刮卡玩法(与卦象集录/吼吼饼铺共享每日一次,三选一)。无消耗。"""
 
     def __init__(self, ctx: ZContext):
         ZApplication.__init__(
@@ -24,13 +23,13 @@ class ScratchCardApp(ZApplication):
             op_name=scratch_card_const.APP_NAME,
         )
 
-    @operation_node(name='传送', is_start_node=True)
+    @operation_node(Lng.OP_TELEPORT, is_start_node=True)
     def transport(self) -> OperationRoundResult:
         op = Transport(self.ctx, '六分街', '报刊亭', wait_at_last=False)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='传送')
-    @operation_node(name='等待加载', node_max_retry_times=60)
+    @node_from(from_name=Lng.OP_TELEPORT)
+    @operation_node(Lng.OP_K_B7B8AC1874, node_max_retry_times=60)
     def wait_world(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '报刊亭', '刮刮卡')
         if result.is_success:
@@ -43,23 +42,24 @@ class ScratchCardApp(ZApplication):
 
         return self.round_retry(status=result.status, wait=1)
 
-    @node_from(from_name='等待加载')
-    @operation_node(name='移动交互')
+    @node_from(from_name=Lng.OP_K_B7B8AC1874)
+    @operation_node(Lng.OP_K_FD8EA6ACC4)
     def move_and_interact(self) -> OperationRoundResult:
         """
-        传送之后 往前移动一下 方便交互
+        After teleporting, move forward a bit to facilitate interaction
         :return:
         """
         self.ctx.controller.move_w(press=True, press_time=1, release=True)
+        time.sleep(1)
 
-        time.sleep(1) # 防止交互无效 issue #2405 #2395 #2328
         self.ctx.controller.interact(press=True, press_time=0.2, release=True)
+        time.sleep(3)
 
-        return self.round_success(wait=3)
+        return self.round_success()
 
-    @node_from(from_name='等待加载', status='刮刮卡')
-    @node_from(from_name='移动交互')
-    @operation_node(name='点击刮刮卡', node_max_retry_times=20)
+    @node_from(from_name=Lng.OP_K_B7B8AC1874, status=Lng.STATUS_K_D77D2990F3)
+    @node_from(from_name=Lng.OP_K_FD8EA6ACC4)
+    @operation_node(Lng.OP_K_2498AF2C1F, node_max_retry_times=20)
     def click_scratch_card(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '报刊亭', '每日可刮取一次')
         if result.is_success:
@@ -95,15 +95,15 @@ class ScratchCardApp(ZApplication):
 
         return self.round_retry(status=result.status, wait=1)
 
-    @node_from(from_name='点击刮刮卡')
-    @operation_node(name='刮刮')
+    @node_from(from_name=Lng.OP_K_2498AF2C1F)
+    @operation_node(Lng.OP_K_321DE86119)
     def scratch(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '报刊亭', '每日可刮取一次')
         if not result.is_success:
             return self.round_retry(status=result.status, wait=1)
 
         areas = [
-            self.ctx.screen_loader.get_area('报刊亭', f'刮层-{i}')
+            self.ctx.screen_loader.get_area('报刊亭', '刮层-%d' % i)
             for i in range(1, 4)
         ]
 
@@ -115,10 +115,10 @@ class ScratchCardApp(ZApplication):
 
         return self.round_success()
 
-    @node_from(from_name='点击刮刮卡', status='按钮-同类型确认')
-    @node_from(from_name='刮刮')
+    @node_from(from_name=Lng.OP_K_2498AF2C1F, status=Lng.STATUS_K_8D438FB61B)
+    @node_from(from_name=Lng.OP_K_321DE86119)
     @node_notify(when=NotifyTiming.PREVIOUS_DONE)
-    @operation_node(name='返回大世界')
+    @operation_node(Lng.OP_RETURN_TO_WORLD)
     def back_to_world(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
@@ -126,7 +126,7 @@ class ScratchCardApp(ZApplication):
 
 def __debug():
     ctx = ZContext()
-    ctx.init()
+    ctx.init_by_config()
     app = ScratchCardApp(ctx)
     app.execute()
 

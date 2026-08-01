@@ -9,7 +9,7 @@ from one_dragon_qt.widgets.page_stack_wrapper import PageStackWrapper
 
 class PivotNavigatorInterface(BaseInterface):
 
-    # 当二级页面状态变化时发射：True=有二级页面, False=无
+    # ：True=, False=
     secondary_state_changed = Signal(bool)
 
     def __init__(self,
@@ -59,7 +59,7 @@ class PivotNavigatorInterface(BaseInterface):
 
     def create_sub_interface(self):
         """
-        创建下面的子页面
+        Create sub-pages below.
         :return:
         """
         pass
@@ -75,7 +75,7 @@ class PivotNavigatorInterface(BaseInterface):
         self.pivot.setCurrentItem(current_widget.objectName())
         qrouter.push(self.stacked_widget, current_widget.objectName())
 
-        # 通知二级页面状态
+        # See code.
         if isinstance(current_widget, PageStackWrapper):
             self.secondary_state_changed.emit(current_widget.is_secondary_shown)
         else:
@@ -85,27 +85,47 @@ class PivotNavigatorInterface(BaseInterface):
             current_widget.on_interface_shown()
 
     def on_interface_shown(self) -> None:
-        """子界面显示时 进行初始化"""
+        """Initialize when child interface is shown"""
         current_widget = self.stacked_widget.currentWidget()
         if isinstance(current_widget, PageStackWrapper | BaseInterface):
             current_widget.on_interface_shown()
 
     def on_interface_hidden(self) -> None:
-        """子界面隐藏时的回调"""
+        """Callback when child interface is hidden"""
         current_widget = self.stacked_widget.currentWidget()
         if isinstance(current_widget, PageStackWrapper | BaseInterface):
             current_widget.on_interface_hidden()
 
-    def push_setting_interface(self, title: str, content: QWidget) -> None:
-        """在当前子页面的 PageStackWrapper 中推入二级设置界面。"""
-        current_widget = self.stacked_widget.currentWidget()
-        if isinstance(current_widget, PageStackWrapper):
-            current_widget.push_setting(title, content)
+    def push_setting_interface(
+        self,
+        title: str,
+        content: QWidget,
+        target_wrapper: PageStackWrapper | None = None,
+    ) -> None:
+        """Push a secondary settings interface into a PageStackWrapper."""
+        wrapper = target_wrapper
+        if wrapper is None:
+            current_widget = self.stacked_widget.currentWidget()
+            if isinstance(current_widget, PageStackWrapper):
+                wrapper = current_widget
+        if wrapper is not None:
+            wrapper.push_setting(title, content)
             self.secondary_state_changed.emit(True)
 
     def pop_setting_interface(self) -> None:
-        """重置当前子页面的 PageStackWrapper 到根页面。"""
-        current_widget = self.stacked_widget.currentWidget()
-        if isinstance(current_widget, PageStackWrapper):
-            current_widget.reset_to_root()
+        """Reset any PageStackWrapper on this pivot that is showing secondary settings."""
+        popped = False
+        for index in range(self.stacked_widget.count()):
+            widget = self.stacked_widget.widget(index)
+            if isinstance(widget, PageStackWrapper) and widget.is_secondary_shown:
+                widget.reset_to_root()
+                popped = True
+        if popped:
             self.secondary_state_changed.emit(False)
+
+    def has_secondary_setting(self) -> bool:
+        for index in range(self.stacked_widget.count()):
+            widget = self.stacked_widget.widget(index)
+            if isinstance(widget, PageStackWrapper) and widget.is_secondary_shown:
+                return True
+        return False

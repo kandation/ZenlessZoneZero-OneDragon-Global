@@ -5,6 +5,7 @@ from zzz_od.context.zzz_context import ZContext
 from zzz_od.gui.view.standalone.zzz_standalone_app_run_interface import (
     ZStandaloneAppRunInterface,
 )
+from one_dragon.i18n import Lng
 
 
 class ZStandaloneAppInterface(PivotNavigatorInterface):
@@ -14,7 +15,7 @@ class ZStandaloneAppInterface(PivotNavigatorInterface):
         PivotNavigatorInterface.__init__(
             self,
             object_name='standalone_interface',
-            nav_text_cn='应用运行',
+            nav_text_cn=Lng.UI_K_A6FA0F51EC,
             nav_icon=FluentIcon.APPLICATION,
             parent=parent,
         )

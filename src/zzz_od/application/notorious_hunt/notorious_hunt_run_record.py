@@ -56,7 +56,7 @@ class NotoriousHuntRunRecord(AppRunRecord):
     @property
     def run_status_under_now(self):
         """
-        基于当前时间显示的运行状态
+        Run status based on current time display
         :return:
         """
         if self._should_reset_by_dt():

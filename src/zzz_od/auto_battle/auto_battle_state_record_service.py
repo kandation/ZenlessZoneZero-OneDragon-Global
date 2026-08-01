@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from one_dragon.base.conditional_operation.state_record_service import StateRecordService
 from one_dragon.base.conditional_operation.state_recorder import StateRecorder
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.auto_battle.auto_battle_dodge_context import YoloStateEventEnum
 from zzz_od.auto_battle.auto_battle_state import BattleStateEnum
@@ -24,30 +25,25 @@ class AutoBattleStateRecordService(StateRecordService):
     @lru_cache(maxsize=None)
     def get_state_recorder(self, state_name: str) -> Optional[StateRecorder]:
         """
-        获取状态记录器
-
         Args:
-            state_name: 状态名称
+            state_name: 
 
         Returns:
-            状态记录器
         """
         if self.is_valid_state(state_name):
             return StateRecorder(state_name, mutex_list=self.mutex_list.get(state_name, None))
         else:
-            log.error(f'使用了不合法的状态 {state_name}')
+            log.error(*log_pt('Used illegal state %(p0)s', state_name))
             return None
 
     @lru_cache(maxsize=None)
     def is_valid_state(self, state_name: str) -> bool:
         """
-        判断一个状态是否合法
-
         Args:
-            state_name: 状态名称
+            state_name: 
 
         Returns:
-            bool: 是否合法
+            bool:
         """
         if state_name in self.all_state_event_ids:
             return True
@@ -59,7 +55,7 @@ class AutoBattleStateRecordService(StateRecordService):
     @cached_property
     def all_state_event_ids(self) -> list[str]:
         """
-        目前可用的状态事件ID
+        ID
         """
         event_ids = []
 
@@ -106,14 +102,14 @@ class AutoBattleStateRecordService(StateRecordService):
             if common_agent_state.state_name not in event_ids:
                 event_ids.append(common_agent_state.state_name)
 
-        # 特殊处理邦布
+        # See code.
         for i in range(1, 3):
             event_ids.append(f'连携技-{i}-邦布')
 
-        # 添加连携条状态
+        # See code.
         event_ids.append('连携技-准备')
 
-        # 添加目标状态 (V10: 从数据定义中动态获取)
+        # (V10: )
         for task in DETECTION_TASKS:
             if not task.enabled:
                 continue
@@ -121,8 +117,8 @@ class AutoBattleStateRecordService(StateRecordService):
                 if state_def.state_name not in event_ids:
                     event_ids.append(state_def.state_name)
 
-        # 这是一个旧的状态 等待后续删除或者恢复识别
-        # 完全不知道这个注册器有有什么作用，实测根本不影响状态运转
+        # See code.
+        # ，
         event_ids.append('格挡-破碎')
         event_ids.append('切人-冷却')
 
@@ -131,7 +127,7 @@ class AutoBattleStateRecordService(StateRecordService):
     @cached_property
     def mutex_list(self) -> dict[str, list[str]]:
         """
-        初始化状态互斥列表
+        Initialize state mutex list
         """
         all_mutex_list: dict[str, list[str]] = {}
 
@@ -171,7 +167,7 @@ class AutoBattleStateRecordService(StateRecordService):
             all_mutex_list['快速支援-' + agent_type_enum.value] = ['快速支援-' + i for i in mutex_list]
             all_mutex_list['切换角色-' + agent_type_enum.value] = ['切换角色-' + i for i in mutex_list]
 
-        # 特殊处理连携技的互斥
+        # See code.
         for i in range(1, 3):
             all_mutex_list[f'连携技-{i}-邦布'] = [f'连携技-{i}-{agent_enum.value.agent_name}' for agent_enum in AgentEnum]
 

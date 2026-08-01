@@ -3,6 +3,7 @@ from typing import List, Optional
 
 from cv2.typing import MatLike
 
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.hollow_map import hollow_map_utils
@@ -35,9 +36,8 @@ class HollowZeroMapService:
 
     def cal_current_map_by_screen(self, screen: MatLike, screenshot_time: float) -> Optional[HollowZeroMap]:
         """
-        根据当前的游戏画面 计算对应的空洞地图
-        :param screen: 游戏画面
-        :param screenshot_time: 截图时间
+        :param screen: 
+        :param screenshot_time: 
         :return:
         """
         if self.event_model is None:
@@ -52,24 +52,22 @@ class HollowZeroMapService:
 
     def cal_map_by_screen(self, screen: MatLike, screenshot_time: float) -> Optional[HollowZeroMap]:
         """
-        根据游戏画面 计算空洞地图
-        会与过去一段时间识别到的地图进行合并
-        :param screen: 游戏画面
-        :param screenshot_time: 截图时间
+        :param screen: 
+        :param screenshot_time: 
         :return:
         """
         start_time = time.time()
-        # 当前帧的地图
+        # See code.
         current_map = self.cal_current_map_by_screen(screen, screenshot_time)
         if current_map is None:
             return None
 
-        # 尝试与过去识别的结果合并
+        # See code.
         merge_idx: int = -1
         merge_map: HollowZeroMap = current_map
         for i in range(len(self.map_list)):
             old_map = self.map_list[i]
-            # 判断是一样的地图 才有可能进行合并
+            # See code.
             if not hollow_map_utils.is_same_map(current_map, old_map):
                 continue
 
@@ -89,12 +87,12 @@ class HollowZeroMapService:
 
         self.map_list = [x for x in self.map_list if x.not_current_map_times <= 10]
 
-        log.debug('空洞地图识别 耗时 %.2f 秒', time.time() - start_time)
+        log.debug(*log_pt('Hollow map recognition took %.2f seconds', time.time() - start_time))
         return merge_map
 
     def clear_map_result(self) -> None:
         """
-        清除所有识别结果
+        Clear all recognition results
         :return:
         """
         self.map_list.clear()
@@ -125,7 +123,7 @@ def __debug_cal_current_map_by_screen():
     cv2_utils.show_image(result_img, wait=0)
     import cv2
     cv2.destroyAllWindows()
-    # print(current_map.contains_entry('业绩考察点'))
+    # print(current_map.contains_entry(''))
     print(next_node_to_move.pos)
     print(to_click)
 

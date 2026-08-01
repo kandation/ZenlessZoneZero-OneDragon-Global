@@ -1,0 +1,602 @@
+{
+  "# 输入 Python 脚本": {
+    "en": "Enter Python script",
+    "th": "ป้อนสคริปต์ Python"
+  },
+  "1号大头像：3人组队，目标角色切到1号位": {
+    "en": "Avatar 1: 3-player team, switch target to slot 1",
+    "th": "อวาตาร์ที่ 1: ทีม 3 คน สลับเป้าหมายไปที่ช่อง 1"
+  },
+  "2号小头像：3人组队，目标角色切到2号位": {
+    "en": "Avatar 2: 3-player team, switch target to slot 2",
+    "th": "อวาตาร์ที่ 2: ทีม 3 คน สลับเป้าหมายไปที่ช่อง 2"
+  },
+  "Discord API 地址 (默认使用官方地址)": {
+    "en": "Discord API URL (default uses official URL)",
+    "th": "URL API Discord (ค่าเริ่มต้นใช้ URL ทางการ)"
+  },
+  "DraggableList 对话框测试": {
+    "en": "DraggableList dialog test",
+    "th": "ทดสอบกล่องโต้ตอบ DraggableList"
+  },
+  "Gotify 的 App Token": {
+    "en": "Gotify App Token",
+    "th": "โทเค็นแอป Gotify"
+  },
+  "PowerShell 风格": {
+    "en": "PowerShell style",
+    "th": "สไตล์ PowerShell"
+  },
+  "SMTP 登录密码，也可能为特殊口令": {
+    "en": "SMTP login password, may be special token",
+    "th": "รหัสผ่านเข้าสู่ระบบ SMTP อาจเป็นโทเค็นพิเศษ"
+  },
+  "Unix 风格": {
+    "en": "Unix style",
+    "th": "สไตล์ Unix"
+  },
+  "X偏移": {
+    "en": "X offset",
+    "th": "ระยะแกน X"
+  },
+  "Y偏移": {
+    "en": "Y offset",
+    "th": "ระยะแกน Y"
+  },
+  "ntfy 应用 Topic": {
+    "en": "ntfy app topic",
+    "th": "หัวข้อแอป ntfy"
+  },
+  "ntfy 应用 token": {
+    "en": "ntfy app token",
+    "th": "โทเค็นแอป ntfy"
+  },
+  "ntfy 应用密码": {
+    "en": "ntfy app password",
+    "th": "รหัสผ่านแอป ntfy"
+  },
+  "ntfy 应用用户名": {
+    "en": "ntfy app username",
+    "th": "ชื่อผู้ใช้แอป ntfy"
+  },
+  "ntfy 用户动作，最多三个": {
+    "en": "ntfy user actions, max three",
+    "th": "การกระทำผู้ใช้ ntfy สูงสุดสามรายการ"
+  },
+  "ntfy服务器": {
+    "en": "ntfy server",
+    "th": "เซิร์ฟเวอร์ ntfy"
+  },
+  "一条龙 正在启动中，大约 3+ 秒...": {
+    "en": "One-click task is starting, about 3+ seconds...",
+    "th": "กำลังเริ่มงานอัตโนมัติ ประมาณ 3+ วินาที..."
+  },
+  "一条龙运行": {
+    "en": "One-click task running",
+    "th": "กำลังทำงานอัตโนมัติ"
+  },
+  "一条龙运行通知": {
+    "en": "One-click task notification",
+    "th": "การแจ้งเตือนการทำงานอัตโนมัติ"
+  },
+  "不启用": {
+    "en": "Disabled",
+    "th": "ปิดใช้งาน"
+  },
+  "个人代理": {
+    "en": "Personal Proxy",
+    "th": "พร็อกซีส่วนตัว"
+  },
+  "中等长度文本": {
+    "en": "Medium Length Text",
+    "th": "ข้อความความยาวปานกลาง"
+  },
+  "二者至少配置其中之一": {
+    "en": "Configure at Least One",
+    "th": "กำหนดค่าอย่างน้อยหนึ่งรายการ"
+  },
+  "仅失败": {
+    "en": "On Failure Only",
+    "th": "เฉพาะเมื่อล้มเหลว"
+  },
+  "仅结束": {
+    "en": "On Completion Only",
+    "th": "เฉพาะเมื่อเสร็จสิ้น"
+  },
+  "代理人": {
+    "en": "Proxy",
+    "th": "ตัวแทน"
+  },
+  "代码已是最新版本": {
+    "en": "Code is Up to Date",
+    "th": "โค้ดเป็นเวอร์ชันล่าสุด"
+  },
+  "代码版本": {
+    "en": "Code Version",
+    "th": "เวอร์ชันโค้ด"
+  },
+  "企业微信后台 -> 应用管理 -> 自建应用 -> 你的应用 -> AgentId": {
+    "en": "WeCom Admin -> App Management -> Custom Apps -> Your App -> AgentId",
+    "th": "WeCom แอดมิน -> การจัดการแอป -> แอปที่สร้างเอง -> แอปของคุณ -> AgentId"
+  },
+  "企业微信后台 -> 应用管理 -> 自建应用 -> 你的应用 -> Secret": {
+    "en": "WeCom Admin -> App Management -> Custom Apps -> Your App -> Secret",
+    "th": "WeCom แอดมิน -> การจัดการแอป -> แอปที่สร้างเอง -> แอปของคุณ -> Secret"
+  },
+  "企业微信后台 -> 我的企业 -> 企业信息 -> 企业 ID": {
+    "en": "WeCom Admin -> My Company -> Company Info -> Corp ID",
+    "th": "WeCom แอดมิน -> บริษัทของฉัน -> ข้อมูลบริษัท -> Corp ID"
+  },
+  "休息": {
+    "en": "Rest",
+    "th": "พักผ่อน"
+  },
+  "会把推送最终结果通知到这个地址上": {
+    "en": "Final results will be pushed to this address",
+    "th": "ผลลัพธ์สุดท้ายจะถูกส่งไปยังที่อยู่นี้"
+  },
+  "保存结果": {
+    "en": "Save Results",
+    "th": "บันทึกผลลัพธ์"
+  },
+  "公告要闻": {
+    "en": "Announcements",
+    "th": "ประกาศ"
+  },
+  "关闭": {
+    "en": "Close",
+    "th": "ปิด"
+  },
+  "冥想放松": {
+    "en": "Meditation Relaxation",
+    "th": "การทำสมาธิผ่อนคลาย"
+  },
+  "创作设计": {
+    "en": "Creative Design",
+    "th": "การออกแบบสร้างสรรค์"
+  },
+  "创建机器人时勾选签名校验显示的密钥": {
+    "en": "Secret displayed when creating a bot with signature verification enabled",
+    "th": "คีย์ลับที่แสดงเมื่อสร้างบอทโดยเปิดใช้งานการตรวจสอบลายเซ็น"
+  },
+  "删除已完成": {
+    "en": "Delete completed",
+    "th": "ลบที่เสร็จแล้ว"
+  },
+  "删除所有": {
+    "en": "Delete all",
+    "th": "ลบทั้งหมด"
+  },
+  "加载底图": {
+    "en": "Load base map",
+    "th": "โหลดแผนที่ฐาน"
+  },
+  "加载第二张图": {
+    "en": "Load second image",
+    "th": "โหลดภาพที่สอง"
+  },
+  "原图": {
+    "en": "Original image",
+    "th": "ภาพต้นฉบับ"
+  },
+  "发送群名或者好友昵称，和 type 要对应": {
+    "en": "Send group name or friend nickname, must match type",
+    "th": "ส่งชื่อกลุ่มหรือชื่อเล่นเพื่อน ต้องตรงกับ type"
+  },
+  "只填 Key": {
+    "en": "Fill only Key",
+    "th": "กรอกเฉพาะ Key"
+  },
+  "可在公众号上扩展配置出更多渠道": {
+    "en": "Can extend configuration on official account for more channels",
+    "th": "สามารถขยายการกำหนดค่าบนบัญชีทางการเพื่อเพิ่มช่องทาง"
+  },
+  "可选": {
+    "en": "Optional",
+    "th": "ไม่บังคับ"
+  },
+  "可随意填写": {
+    "en": "Can fill arbitrarily",
+    "th": "สามารถกรอกตามต้องการ"
+  },
+  "合并": {
+    "en": "Merge",
+    "th": "รวม"
+  },
+  "合并图像": {
+    "en": "Merge images",
+    "th": "รวมภาพ"
+  },
+  "启动器版本": {
+    "en": "Launcher version",
+    "th": "เวอร์ชันตัวเปิด"
+  },
+  "四边形": {
+    "en": "Quadrilateral",
+    "th": "สี่เหลี่ยม"
+  },
+  "圆形": {
+    "en": "Circle",
+    "th": "วงกลม"
+  },
+  "填写在CHRONOCAT文件生成的访问密钥": {
+    "en": "Fill in the access key generated in CHRONOCAT file",
+    "th": "กรอกคีย์การเข้าถึงที่สร้างในไฟล์ CHRONOCAT"
+  },
+  "多个用英文分号;分隔": {
+    "en": "Separate multiple with semicolon ;",
+    "th": "คั่นหลายรายการด้วยเครื่องหมาย ;"
+  },
+  "多个矩形": {
+    "en": "Multiple rectangles",
+    "th": "สี่เหลี่ยมหลายอัน"
+  },
+  "多边形": {
+    "en": "Polygon",
+    "th": "รูปหลายเหลี่ยม"
+  },
+  "娱乐休闲放松": {
+    "en": "Entertainment, leisure, relaxation",
+    "th": "ความบันเทิง พักผ่อน ผ่อนคลาย"
+  },
+  "学习": {
+    "en": "Learn",
+    "th": "เรียนรู้"
+  },
+  "安装器版本": {
+    "en": "Installer Version",
+    "th": "เวอร์ชันตัวติดตั้ง"
+  },
+  "将由自己发给自己": {
+    "en": "Will send from self to self",
+    "th": "จะส่งจากตัวเองไปยังตัวเอง"
+  },
+  "工作": {
+    "en": "Work",
+    "th": "ทำงาน"
+  },
+  "开始和结束": {
+    "en": "Start and End",
+    "th": "เริ่มต้นและสิ้นสุด"
+  },
+  "开始获取最新代码...": {
+    "en": "Start fetching latest code...",
+    "th": "กำลังดึงโค้ดล่าสุด..."
+  },
+  "开始配置环境变量...": {
+    "en": "Start configuring environment variables...",
+    "th": "กำลังกำหนดค่าตัวแปรสภาพแวดล้อม..."
+  },
+  "当前没有可用的计算坐标": {
+    "en": "No calculation coordinates available",
+    "th": "ไม่มีพิกัดการคำนวณที่พร้อมใช้งาน"
+  },
+  "微信公众号：好友令牌；企业微信：用户ID": {
+    "en": "WeChat Official Account: Friend Token; WeCom: User ID",
+    "th": "บัญชีทางการ WeChat: Friend Token; WeCom: ID ผู้ใช้"
+  },
+  "快速支援：触发目标角色快速支援": {
+    "en": "Quick Support: Trigger target character quick support",
+    "th": "สนับสนุนด่วน: เรียกใช้การสนับสนุนด่วนของตัวละครเป้าหมาย"
+  },
+  "感谢您的支持与陪伴": {
+    "en": "Thank you for your support and companionship",
+    "th": "ขอบคุณสำหรับการสนับสนุนและความเป็นเพื่อนของคุณ"
+  },
+  "成员ID，多个用 '|' 分隔。默认 @all": {
+    "en": "Member IDs, separate multiple with '|'. Default @all",
+    "th": "ID สมาชิก, คั่นหลายรายการด้วย '|' ค่าเริ่มต้น @all"
+  },
+  "无法获取主窗口坐标": {
+    "en": "Cannot get main window coordinates",
+    "th": "ไม่สามารถรับพิกัดหน้าต่างหลัก"
+  },
+  "显示版本号": {
+    "en": "Show version number",
+    "th": "แสดงหมายเลขเวอร์ชัน"
+  },
+  "更新": {
+    "en": "Update",
+    "th": "อัปเดต"
+  },
+  "最新代码获取成功": {
+    "en": "Latest code fetched successfully",
+    "th": "ดึงโค้ดล่าสุดสำเร็จ"
+  },
+  "未开启代码自动更新 跳过": {
+    "en": "Auto code update not enabled, skipping",
+    "th": "ไม่ได้เปิดอัปเดตโค้ดอัตโนมัติ ข้าม"
+  },
+  "未找到合适的中文字体，将使用英文标题": {
+    "en": "No suitable Chinese font found, using English title",
+    "th": "ไม่พบฟอนต์จีนที่เหมาะสม จะใช้ชื่อเป็นภาษาอังกฤษ"
+  },
+  "未知": {
+    "en": "Unknown",
+    "th": "ไม่ทราบ"
+  },
+  "未获取到贡献者信息": {
+    "en": "Failed to get contributor information",
+    "th": "ไม่สามารถรับข้อมูลผู้มีส่วนร่วม"
+  },
+  "测试全部": {
+    "en": "Test All",
+    "th": "ทดสอบทั้งหมด"
+  },
+  "测试当前方式": {
+    "en": "Test Current Method",
+    "th": "ทดสอบวิธีปัจจุบัน"
+  },
+  "清空图像": {
+    "en": "Clear Image",
+    "th": "ล้างภาพ"
+  },
+  "游戏": {
+    "en": "Game",
+    "th": "เกม"
+  },
+  "游戏攻略": {
+    "en": "Game Guide",
+    "th": "คู่มือเกม"
+  },
+  "点此查看指南": {
+    "en": "Click to View Guide",
+    "th": "คลิกเพื่อดูคู่มือ"
+  },
+  "特别鸣谢": {
+    "en": "Special Thanks",
+    "th": "ขอบคุณพิเศษ"
+  },
+  "画中画": {
+    "en": "Picture-in-Picture",
+    "th": "ภาพซ้อนภาพ"
+  },
+  "目录核验通过": {
+    "en": "Directory Verification Passed",
+    "th": "การตรวจสอบไดเรกทอรีผ่าน"
+  },
+  "矩形": {
+    "en": "Rectangle",
+    "th": "สี่เหลี่ยมผืนผ้า"
+  },
+  "短": {
+    "en": "Short",
+    "th": "สั้น"
+  },
+  "社交互动": {
+    "en": "Social Interaction",
+    "th": "ปฏิสัมพันธ์ทางสังคม"
+  },
+  "空洞头像：走格子，目标角色在编队1号位": {
+    "en": "Hollow Avatar: Move on grid, target character in team slot 1",
+    "th": "อวาตาร์กลวง: เดินบนกริด ตัวละครเป้าหมายอยู่ในช่องที่ 1 ของทีม"
+  },
+  "自动匹配": {
+    "en": "Auto Match",
+    "th": "จับคู่อัตโนมัติ"
+  },
+  "获取 UV 路径失败，请运行安装程序。": {
+    "en": "Failed to get UV path, please run the installer.",
+    "th": "ไม่สามารถรับเส้นทาง UV ได้ โปรดรันโปรแกรมติดตั้ง"
+  },
+  "请填写图标的URL": {
+    "en": "Please enter the icon URL",
+    "th": "โปรดป้อน URL ของไอคอน"
+  },
+  "请填写推送分组": {
+    "en": "Please enter the push group",
+    "th": "โปรดป้อนกลุ่มการแจ้งเตือน"
+  },
+  "请填写推送跳转URL": {
+    "en": "Please enter the push redirect URL",
+    "th": "โปรดป้อน URL เปลี่ยนเส้นทางการแจ้งเตือน"
+  },
+  "请填写设备码": {
+    "en": "Please enter the device code",
+    "th": "โปรดป้อนรหัสอุปกรณ์"
+  },
+  "请填写铃声名称": {
+    "en": "Please enter the ringtone name",
+    "th": "โปรดป้อนชื่อเสียงเรียกเข้า"
+  },
+  "请输入 Bark 推送地址或 Key": {
+    "en": "Enter Bark push address or Key",
+    "th": "กรุณาใส่ที่อยู่หรือคีย์ของ Bark"
+  },
+  "请输入 Discord 机器人的 Token": {
+    "en": "Enter Discord bot token",
+    "th": "กรุณาใส่ Token ของบอท Discord"
+  },
+  "请输入 OneBot 的 Token": {
+    "en": "Enter OneBot token",
+    "th": "กรุณาใส่ Token ของ OneBot"
+  },
+  "请输入 PushDeer 的 KEY": {
+    "en": "Enter PushDeer key",
+    "th": "กรุณาใส่คีย์ของ PushDeer"
+  },
+  "请输入 PushDeer 的 推送URL": {
+    "en": "Enter PushDeer push URL",
+    "th": "กรุณาใส่ URL สำหรับ PushDeer"
+  },
+  "请输入 PushMe 的 KEY": {
+    "en": "Enter PushMe key",
+    "th": "กรุณาใส่คีย์ของ PushMe"
+  },
+  "请输入 PushMe 的 URL": {
+    "en": "Enter PushMe URL",
+    "th": "กรุณาใส่ URL ของ PushMe"
+  },
+  "请输入 Qmsg 酱的 KEY": {
+    "en": "Enter Qmsg key",
+    "th": "กรุณาใส่คีย์ของ Qmsg"
+  },
+  "请输入 Server酱 的 PUSH_KEY": {
+    "en": "Enter ServerChan push key",
+    "th": "กรุณาใส่ PUSH_KEY ของ ServerChan"
+  },
+  "请输入 Synology Chat 的 Token": {
+    "en": "Enter Synology Chat token",
+    "th": "กรุณาใส่ Token ของ Synology Chat"
+  },
+  "请输入 Synology Chat 的 URL": {
+    "en": "Enter Synology Chat URL",
+    "th": "กรุณาใส่ URL ของ Synology Chat"
+  },
+  "请输入 Webhook URL": {
+    "en": "Enter webhook URL",
+    "th": "กรุณาใส่ URL Webhook"
+  },
+  "请输入 appToken": {
+    "en": "Enter appToken",
+    "th": "กรุณาใส่ appToken"
+  },
+  "请输入 iGot 的 推送 Key": {
+    "en": "Enter iGot push key",
+    "th": "กรุณาใส่คีย์การแจ้งเตือนของ iGot"
+  },
+  "请输入个人中心的 APIKEY": {
+    "en": "Enter personal center API key",
+    "th": "กรุณาใส่ APIKEY ของศูนย์ส่วนตัว"
+  },
+  "请输入消息接收者": {
+    "en": "Enter message recipient",
+    "th": "กรุณาใส่ผู้รับข้อความ"
+  },
+  "请输入用户令牌": {
+    "en": "Enter user token",
+    "th": "กรุณาใส่โทเคนผู้ใช้"
+  },
+  "请输入目标 QQ 号": {
+    "en": "Enter target QQ number",
+    "th": "กรุณาใส่หมายเลข QQ เป้าหมาย"
+  },
+  "请输入目标群号": {
+    "en": "Enter target group number",
+    "th": "กรุณาใส่หมายเลขกลุ่มเป้าหมาย"
+  },
+  "请输入群组编码": {
+    "en": "Enter group code",
+    "th": "กรุณาใส่รหัสกลุ่ม"
+  },
+  "请输入要接收私信的用户 ID": {
+    "en": "Enter user ID for private message recipient",
+    "th": "กรุณากรอกรหัสผู้ใช้ที่จะรับข้อความส่วนตัว"
+  },
+  "请输入请求体内容": {
+    "en": "Enter request body content",
+    "th": "กรุณากรอกเนื้อหาคำขอ"
+  },
+  "请输入请求地址": {
+    "en": "Enter request URL",
+    "th": "กรุณากรอกที่อยู่คำขอ"
+  },
+  "请输入钉钉机器人的Secret密钥": {
+    "en": "Enter DingTalk robot secret",
+    "th": "กรุณากรอก Secret 密钥ของบอท DingTalk"
+  },
+  "请输入钉钉机器人的Token密钥": {
+    "en": "Enter DingTalk robot token",
+    "th": "กรุณากรอก Token 密钥ของบอท DingTalk"
+  },
+  "请输入飞书机器人的Webhook地址后缀": {
+    "en": "Enter Feishu robot webhook URL suffix",
+    "th": "กรุณากรอกส่วนต่อท้าย Webhook ของบอท Feishu"
+  },
+  "路径中存在空格": {
+    "en": "Spaces present in path",
+    "th": "มีช่องว่างในเส้นทาง"
+  },
+  "路径包含中文字符": {
+    "en": "Path contains Chinese characters",
+    "th": "เส้นทางมีอักขระภาษาจีน"
+  },
+  "程序版本": {
+    "en": "Program version",
+    "th": "เวอร์ชันโปรแกรม"
+  },
+  "软件科研": {
+    "en": "Software Research",
+    "th": "วิจัยซอฟต์แวร์"
+  },
+  "运动健身": {
+    "en": "Sports and Fitness",
+    "th": "กีฬาและการออกกำลังกาย"
+  },
+  "这是一个非常非常长的文本标签": {
+    "en": "This is a very very long text label",
+    "th": "ป้ายข้อความที่ยาวมากๆ"
+  },
+  "连携头像：触发目标角色连携（头像在左边）": {
+    "en": "Chain Avatar: Trigger target character chain (avatar on left)",
+    "th": "ไอคอนเชื่อมโยง: กระตุ้นการเชื่อมโยงตัวละครเป้าหมาย (ไอคอนอยู่ทางซ้าย)"
+  },
+  "逐条": {
+    "en": "One by one",
+    "th": "ทีละรายการ"
+  },
+  "重置": {
+    "en": "Reset",
+    "th": "รีเซ็ต"
+  },
+  "重置记录": {
+    "en": "Reset record",
+    "th": "บันทึกการรีเซ็ต"
+  },
+  "错误：参数 --close-game, --shutdown, --instance 只能在指定 --onedragon 时使用": {
+    "en": "Error: Parameters --close-game, --shutdown, --instance can only be used when specifying --onedragon",
+    "th": "ข้อผิดพลาด: พารามิเตอร์ --close-game, --shutdown, --instance สามารถใช้ได้เฉพาะเมื่อระบุ --onedragon"
+  },
+  "问题反馈": {
+    "en": "Feedback",
+    "th": "ข้อเสนอแนะ"
+  },
+  "阅读书籍": {
+    "en": "Read books",
+    "th": "อ่านหนังสือ"
+  },
+  "非必填，填写则用于发送图片": {
+    "en": "Optional, fill to send image",
+    "th": "ไม่บังคับ กรอกเพื่อส่งรูปภาพ"
+  },
+  "预备编队：菜单-更多，目标角色在1号队伍1号位": {
+    "en": "Preset formation: Menu-More, target character in Team 1 Slot 1",
+    "th": "การจัดรูปเตรียม: เมนู-เพิ่มเติม, ตัวละครเป้าหมายอยู่ในทีมที่ 1 ตำแหน่งที่ 1"
+  },
+  "嘻嘻~": {
+    "en": "Hehe~",
+    "th": "ฮี่ฮี่~"
+  },
+  "填写游戏中切换B服账号时显示的用户名": {
+    "en": "Fill in the username displayed when switching BiliBili accounts in-game",
+    "th": "กรอกชื่อผู้ใช้ที่แสดงเมื่อเปลี่ยนบัญชี BiliBili ในเกม"
+  },
+  "如果你不知道这是做什么的 请不要填写": {
+    "en": "If you don't know what this is for, leave it blank",
+    "th": "ถ้าคุณไม่รู้ว่าสิ่งนี้ใช้ทำอะไร กรุณาอย่ากรอก"
+  },
+  "官方频道": {
+    "en": "Official Channel",
+    "th": "ช่องทางทางการ"
+  },
+  "官网": {
+    "en": "Official Website",
+    "th": "เว็บไซต์ทางการ"
+  },
+  "帮助文档": {
+    "en": "Help Document",
+    "th": "เอกสารช่วยเหลือ"
+  },
+  "所有信息都明文保存在本地": {
+    "en": "All information is stored locally in plain text",
+    "th": "ข้อมูลทั้งหมดถูกเก็บไว้ในเครื่องในรูปแบบข้อความธรรมดา"
+  },
+  "请自行妥善管理": {
+    "en": "Please manage it properly yourself",
+    "th": "โปรดจัดการด้วยตนเองอย่างเหมาะสม"
+  },
+  "选择后自动填充相关配置": {
+    "en": "Auto-fill related configuration after selection",
+    "th": "เติมค่าการกำหนดค่าที่เกี่ยวข้องโดยอัตโนมัติหลังจากเลือก"
+  }
+}

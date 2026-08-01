@@ -9,6 +9,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import debug_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.devtools.screenshot_helper import screenshot_helper_const
 from zzz_od.application.devtools.screenshot_helper.screenshot_helper_config import (
@@ -17,15 +18,14 @@ from zzz_od.application.devtools.screenshot_helper.screenshot_helper_config impo
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.auto_battle import auto_battle_utils
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class ScreenshotHelperApp(ZApplication):
 
-    """闪避截图:开发工具,战斗中持续截图(用于训练闪避识别样本)。非玩法。"""
-
     def __init__(self, ctx: ZContext):
         """
-        按闪避的时候自动截图 用于保存素材训练模型
+        Auto screenshot when dodging, for saving material to train models
         """
         ZApplication.__init__(
             self,
@@ -39,17 +39,17 @@ class ScreenshotHelperApp(ZApplication):
             group_id=application_const.DEFAULT_GROUP_ID,
         )
 
-        self.to_save_screenshot: bool = False  # 去保存截图 由按键触发
-        self.last_save_screenshot_time: float = 0  # 上次保存截图时间
-        self.screenshot_cache: list = []  # 缓存所有截图
-        self.cache_start_time: Optional[float] = None  # 缓存开始时间
-        self.cache_max_count: int = 0  # 最大缓存数量
-        self.is_saving_after_key: bool = False  # 是否正在保存按键后的截图
+        self.to_save_screenshot: bool = False  # See code.
+        self.last_save_screenshot_time: float = 0  # See code.
+        self.screenshot_cache: list = []  # See code.
+        self.cache_start_time: Optional[float] = None  # See code.
+        self.cache_max_count: int = 0  # See code.
+        self.is_saving_after_key: bool = False  # See code.
 
     def handle_init(self) -> None:
         """
-        执行前的初始化 由子类实现
-        注意初始化要全面 方便一个指令重复使用
+        Initialization before execution, implemented by subclasses
+        Note that initialization should be comprehensive for easy reuse of a command
         """
         ZApplication.handle_init(self)
         length_second = self.config.length_second
@@ -61,7 +61,7 @@ class ScreenshotHelperApp(ZApplication):
         self.cache_start_time = time.time()
         self.ctx.listen_event(ContextKeyboardEventEnum.PRESS.value, self._on_key_press)
 
-    @operation_node(name='初始化上下文', is_start_node=True)
+    @operation_node(Lng.OP_K_79DFED63E2, is_start_node=True)
     def init_context(self) -> OperationRoundResult:
         self.ctx.auto_battle_context.init_auto_op(
             sub_dir='dodge',
@@ -69,14 +69,14 @@ class ScreenshotHelperApp(ZApplication):
         )
         return self.round_success()
 
-    @node_from(from_name='初始化上下文')
-    @node_from(from_name='保存截图')
-    @operation_node(name='持续截图', mute=True)
+    @node_from(from_name=Lng.OP_K_79DFED63E2)
+    @node_from(from_name=Lng.OP_K_596CC7E93F)
+    @operation_node(Lng.OP_K_5D4408583C, mute=True)
     def repeat_screenshot(self) -> OperationRoundResult:
         """
-        持续截图
+        Continuous screenshot
         """
-        # 缓存截图
+        # See code.
         if self.cache_start_time is None:
             self.cache_start_time = self.last_screenshot_time
         self.screenshot_cache.append(self.last_screenshot)
@@ -84,10 +84,10 @@ class ScreenshotHelperApp(ZApplication):
         if self.config.mini_map_angle_detect:
             mm = self.ctx.world_patrol_service.cut_mini_map(self.last_screenshot)
             angle = mm.view_angle
-            log.info(f'当前角度 {angle}')
+            log.info(*log_pt('Current angle %(p0)s', angle))
             if angle is None:
                 self.save_screenshot()
-        # 动态计算最大缓存数量
+        # See code.
         if len(self.screenshot_cache) > self.cache_max_count:
             self.screenshot_cache.pop(0)
 
@@ -99,36 +99,36 @@ class ScreenshotHelperApp(ZApplication):
 
         if self.to_save_screenshot:
             if not self.config.screenshot_before_key and self.is_saving_after_key:
-                # 在按键后截图模式下，保存当前截图
+                # ，
                 debug_utils.save_debug_image(self.last_screenshot, prefix='switch')
             return self.round_success()
         else:
-            # 确保每次截图间隔正确
+            # See code.
             next_time = self.config.frequency_second - (time.time() - self.last_screenshot_time)
             return self.round_wait(wait_round_time=max(0.01, next_time))
 
     def _on_key_press(self, event: ContextEventItem) -> None:
         """
-        按键监听
+        Key press listener
         """
-        if self.to_save_screenshot:  # 上轮截图还没有完成保存
+        if self.to_save_screenshot:  # See code.
             return
         key: str = event.data
-        if time.time() - self.last_save_screenshot_time <= 1:  # 每秒最多保持一次 防止战斗中按得太多
+        if time.time() - self.last_save_screenshot_time <= 1:  # See code.
             return
         if key != self.config.key_save:
             return
 
         self.to_save_screenshot = True
 
-    @node_from(from_name='持续截图')
-    @operation_node(name='保存截图')
+    @node_from(from_name=Lng.OP_K_5D4408583C)
+    @operation_node(Lng.OP_K_596CC7E93F)
     def do_save_screenshot(self) -> OperationRoundResult:
         """
-        保存截图
+        Save screenshot
         """
         if self.config.screenshot_before_key:
-            # 保存缓存中的截图
+            # See code.
             for screen in self.screenshot_cache:
                 debug_utils.save_debug_image(screen, prefix='switch')
             self.screenshot_cache = []
@@ -136,11 +136,11 @@ class ScreenshotHelperApp(ZApplication):
             self.to_save_screenshot = False
             self.last_save_screenshot_time = time.time()
         else:
-            # 清空缓存并开始保存按键后的截图
+            # See code.
             self.screenshot_cache = []
             self.cache_start_time = time.time()
             self.is_saving_after_key = True
-            # 等待一个截图周期后再关闭保存标志，以确保能够捕获按键后的截图
+            # ，
             next_time = self.config.frequency_second
             return self.round_wait(wait_round_time=next_time)
         return self.round_success()

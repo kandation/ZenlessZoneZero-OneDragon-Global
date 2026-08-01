@@ -26,6 +26,7 @@ from one_dragon_qt.widgets.column import Column
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.gui.view.devtools.template_card_widget import TemplateCardWidget
+from one_dragon.i18n import Lng
 
 TEMPLATE_CONFIGS = [
     {
@@ -74,7 +75,7 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
             self,
             content_widget=None,
             object_name='agent_template_generator_interface',
-            nav_text_cn='代理人模板生成',
+            nav_text_cn=Lng.UI_K_5E3AC457BC,
             nav_icon=FluentIcon.PEOPLE,
             parent=parent,
         )
@@ -85,69 +86,69 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
         self._agent_id_pattern = re.compile(r'^[a-z][a-z0-9_]*$')
 
     def get_content_widget(self) -> QWidget:
-        # 创建居中容器
+        # See code.
         center_widget = QWidget()
         center_layout = QHBoxLayout(center_widget)
         center_layout.setContentsMargins(0, 0, 0, 0)
 
-        # 左侧列：标题 + 输入
+        # ： +
         left_column = Column(spacing=16, margins=Margins(0, 0, 0, 0))
         left_column.setFixedWidth(300)
         center_layout.addWidget(left_column, alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
 
-        # 标题区域
+        # See code.
         title_card = SimpleCardWidget()
         title_layout = Column(spacing=8, margins=Margins(16, 16, 16, 16))
         title_card_layout = QVBoxLayout(title_card)
         title_card_layout.setContentsMargins(0, 0, 0, 0)
         title_card_layout.addWidget(title_layout)
 
-        title_label = SubtitleLabel(text=gt('代理人模板生成'))
+        title_label = SubtitleLabel(text=gt(Lng.UI_K_5E3AC457BC))
         title_layout.add_widget(title_label)
 
-        hint_label = CaptionLabel(text=gt('为指定角色生成6个头像模板'))
+        hint_label = CaptionLabel(text=gt(Lng.UI_K_D57D8269AD))
         hint_label.setWordWrap(True)
         title_layout.add_widget(hint_label)
 
         left_column.add_widget(title_card)
 
-        # 输入区域
+        # See code.
         input_card = SimpleCardWidget()
         input_layout = Column(spacing=16, margins=Margins(16, 16, 16, 16))
         input_card_layout = QVBoxLayout(input_card)
         input_card_layout.setContentsMargins(0, 0, 0, 0)
         input_card_layout.addWidget(input_layout)
 
-        # 输入框
+        # See code.
         self.agent_id_edit = LineEdit()
-        self.agent_id_edit.setPlaceholderText(gt('输入代理人英文名'))
+        self.agent_id_edit.setPlaceholderText(gt(Lng.UI_K_F77124F06F))
         self.agent_id_edit.textChanged.connect(self._on_agent_id_changed)
         input_layout.add_widget(self.agent_id_edit)
 
-        # 一键生成按钮
-        self.btn_generate_all = PrimaryPushButton(text=gt('一键生成'), icon=FluentIcon.PLAY)
+        # See code.
+        self.btn_generate_all = PrimaryPushButton(text=gt(Lng.UI_K_BF2FDFD2D1), icon=FluentIcon.PLAY)
         self.btn_generate_all.clicked.connect(self._on_generate_all_clicked)
         input_layout.add_widget(self.btn_generate_all)
 
         left_column.add_widget(input_card)
 
-        # 截图说明卡片（紧贴输入卡片）
+        # （）
         hint_card = SimpleCardWidget()
         hint_layout = Column(spacing=12, margins=Margins(16, 16, 16, 16))
         hint_card_layout = QVBoxLayout(hint_card)
         hint_card_layout.setContentsMargins(0, 0, 0, 0)
         hint_card_layout.addWidget(hint_layout)
 
-        hint_title = BodyLabel(text=gt('截图方法'))
+        hint_title = BodyLabel(text=gt(Lng.UI_K_4AB4FB95FB))
         hint_layout.add_widget(hint_title)
 
         hint_items = [
-            '1号大头像：3人组队，目标角色切到1号位',
-            '2号小头像：3人组队，目标角色切到2号位',
-            '连携头像：触发目标角色连携（头像在左边）',
-            '快速支援：触发目标角色快速支援',
-            '空洞头像：走格子，目标角色在编队1号位',
-            '预备编队：菜单-更多，目标角色在1号队伍1号位',
+            gt('Avatar 1: 3-player team, switch target to slot 1'),
+            gt('Avatar 2: 3-player team, switch target to slot 2'),
+            gt('Chain Avatar: Trigger target character chain (avatar on left)'),
+            gt('Quick Support: Trigger target character quick support'),
+            gt('Hollow Avatar: Move on grid, target character in team slot 1'),
+            gt('Preset formation: Menu-More, target character in Team 1 Slot 1'),
         ]
 
         for item in hint_items:
@@ -157,15 +158,15 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
         left_column.add_widget(hint_card)
         left_column.add_stretch(1)
 
-        # 右侧列：6个模板卡片 - 垂直排列
+        # ：6 -
         right_column = Column(spacing=16, margins=Margins(0, 0, 0, 16))
         right_column.setFixedWidth(650)
         center_layout.addWidget(right_column, alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
 
-        # 模板卡片
+        # See code.
         self.template_cards: list[TemplateCardWidget] = []
         for _, config in enumerate(TEMPLATE_CONFIGS, start=1):
-            title = config["name"]
+            title = gt(config["name"])
             card = TemplateCardWidget(title=title, template_config=config)
             card.btn_choose_screenshot.clicked.connect(lambda _, c=card: self._on_choose_screenshot(c))
             card.btn_capture_game.clicked.connect(lambda _, c=card: self._on_capture_game(c))
@@ -266,7 +267,7 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
 
         file_path, _ = QFileDialog.getOpenFileName(
             self,
-            gt('选择截图'),
+            gt(Lng.UI_K_38B18E1674),
             dir=default_dir,
             filter="PNG (*.png)",
         )
@@ -278,7 +279,7 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
 
     def _on_choose_screenshot(self, card: TemplateCardWidget) -> None:
         if self.agent_id is None:
-            self.show_info_bar(gt('提示'), gt('请先输入角色ID'), icon=InfoBarIcon.WARNING)
+            self.show_info_bar(gt(Lng.UI_NOTICE), gt(Lng.UI_K_6A0FB0EEF8), icon=InfoBarIcon.WARNING)
             return
 
         file_path = self._choose_screenshot()
@@ -287,25 +288,25 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
 
         screen_image = cv2_utils.read_image(file_path)
         if screen_image is None:
-            self.show_info_bar(gt('失败'), gt('截图读取失败'), icon=InfoBarIcon.ERROR)
+            self.show_info_bar(gt(Lng.OP_K_ACD5CB847A), gt(Lng.UI_K_E6DE746FF2), icon=InfoBarIcon.ERROR)
             return
         self._preview_and_update(card, screen_image)
 
     def _on_capture_game(self, card: TemplateCardWidget) -> None:
         if self.agent_id is None:
-            self.show_info_bar(gt('提示'), gt('请先输入角色ID'), icon=InfoBarIcon.WARNING)
+            self.show_info_bar(gt(Lng.UI_NOTICE), gt(Lng.UI_K_6A0FB0EEF8), icon=InfoBarIcon.WARNING)
             return
 
         _, screen = self.ctx.controller.screenshot()
         if screen is None:
-            self.show_info_bar(gt('失败'), gt('游戏截图失败'), icon=InfoBarIcon.ERROR)
+            self.show_info_bar(gt(Lng.OP_K_ACD5CB847A), gt(Lng.UI_K_1648A14E65), icon=InfoBarIcon.ERROR)
             return
         self._preview_and_update(card, screen)
 
     def _preview_and_update(self, card: TemplateCardWidget, screen_image: MatLike) -> None:
         preview_image = self._preview_template_crop(card.template_config['template_ref'], screen_image)
         if preview_image is None:
-            self.show_info_bar(gt('失败'), gt('裁剪失败，请检查模板配置'), icon=InfoBarIcon.ERROR)
+            self.show_info_bar(gt(Lng.OP_K_ACD5CB847A), gt(Lng.UI_K_D2749074C9), icon=InfoBarIcon.ERROR)
             return
 
         card.screen_image = screen_image
@@ -315,21 +316,21 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
 
     def _on_save_template(self, card: TemplateCardWidget) -> None:
         if self.agent_id is None:
-            self.show_info_bar(gt('提示'), gt('请先输入角色ID'), icon=InfoBarIcon.WARNING)
+            self.show_info_bar(gt(Lng.UI_NOTICE), gt(Lng.UI_K_6A0FB0EEF8), icon=InfoBarIcon.WARNING)
             return
         if card.screen_image is None:
-            self.show_info_bar(gt('提示'), gt('请先选择截图或游戏截图'), icon=InfoBarIcon.WARNING)
+            self.show_info_bar(gt(Lng.UI_NOTICE), gt(Lng.UI_K_C371412312), icon=InfoBarIcon.WARNING)
             return
 
         success = self._save_template(self.agent_id, card.template_config, card.screen_image)
         if success:
             card.set_saved(True)
         else:
-            self.show_info_bar(gt('失败'), gt('模板保存失败'), icon=InfoBarIcon.ERROR)
+            self.show_info_bar(gt(Lng.OP_K_ACD5CB847A), gt(Lng.UI_K_AA0BA2BB3C), icon=InfoBarIcon.ERROR)
 
     def _on_generate_all_clicked(self) -> None:
         if self.agent_id is None:
-            self.show_info_bar(gt('提示'), gt('请先输入角色ID'), icon=InfoBarIcon.WARNING)
+            self.show_info_bar(gt(Lng.UI_NOTICE), gt(Lng.UI_K_6A0FB0EEF8), icon=InfoBarIcon.WARNING)
             return
 
         failed: list[str] = []
@@ -351,6 +352,6 @@ class AgentTemplateGeneratorInterface(VerticalScrollInterface):
                 failed.append(card.template_config['name'])
 
         if failed:
-            self.show_info_bar(gt('部分失败'), f"{gt('失败模板')}: {', '.join(failed)}", icon=InfoBarIcon.WARNING)
+            self.show_info_bar(gt(Lng.UI_K_669E899523), f"{gt(Lng.UI_K_D137F8DFBB)}: {', '.join(failed)}", icon=InfoBarIcon.WARNING)
         else:
-            self.show_info_bar(gt('成功'), gt('全部模板已生成'), icon=InfoBarIcon.SUCCESS)
+            self.show_info_bar(gt(Lng.OP_SUCCESS), gt(Lng.UI_K_220469F7F3), icon=InfoBarIcon.SUCCESS)

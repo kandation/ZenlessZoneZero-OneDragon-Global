@@ -6,6 +6,7 @@ from one_dragon.base.operation.application import application_const
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.devtools.operation_debug import operation_debug_const
 from zzz_od.application.devtools.operation_debug.operation_debug_config import (
@@ -15,15 +16,14 @@ from zzz_od.application.zzz_application import ZApplication
 from zzz_od.auto_battle.auto_battle_operator import AutoBattleOperator
 from zzz_od.config.game_config import ControlMethodEnum
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class OperationDebugApp(ZApplication):
 
-    """指令调试:开发工具,加载并执行指令序列用于调试。非玩法。"""
-
     def __init__(self, ctx: ZContext):
         """
-        识别后进行闪避
+        Dodge after recognition
         """
         ZApplication.__init__(
             self,
@@ -46,52 +46,52 @@ class OperationDebugApp(ZApplication):
         )
         return self.config
 
-    @operation_node(name='手柄检测', is_start_node=True)
+    @operation_node(Lng.OP_K_32D63583BB, is_start_node=True)
     def check_gamepad(self) -> OperationRoundResult:
         """
-        检测手柄
+        Detect gamepad
         :return:
         """
         if self.ctx.battle_assistant_config.control_method == ControlMethodEnum.KEYBOARD.value.value:
             self.ctx.controller.enable_keyboard()
-            return self.round_success(status='无需手柄')
+            return self.round_success(status=Lng.STATUS_K_8420739F62)
         elif not pc_button_utils.is_vgamepad_installed():
             self.ctx.controller.enable_keyboard()
-            return self.round_fail(status='未安装虚拟手柄依赖')
+            return self.round_fail(status=Lng.STATUS_K_29931D1379)
         elif self.ctx.battle_assistant_config.control_method == ControlMethodEnum.XBOX.value.value:
             self.ctx.controller.enable_xbox()
             self.ctx.controller.btn_controller.set_key_press_time(self.ctx.game_config.xbox_key_press_time)
         elif self.ctx.battle_assistant_config.control_method == ControlMethodEnum.DS4.value.value:
             self.ctx.controller.enable_ds4()
             self.ctx.controller.btn_controller.set_key_press_time(self.ctx.game_config.ds4_key_press_time)
-        return self.round_success(status='已安装虚拟手柄依赖')
+        return self.round_success(status=Lng.STATUS_K_5CE8A3EACB)
 
-    @node_from(from_name='手柄检测')
-    @operation_node(name='加载动作指令')
+    @node_from(from_name=Lng.OP_K_32D63583BB)
+    @operation_node(Lng.OP_K_BD887C0B09)
     def load_op(self) -> OperationRoundResult:
         """
-        加载战斗指令
+        Load battle commands
         :return:
         """
         template_name = self._get_config().operation_template
 
         try:
-            # 直接加载操作模板文件
+            # See code.
             template_data = ConditionalOperatorLoader.load_yaml_config(
                 sub_dir=['auto_battle_operation'],
                 template_name=template_name,
                 read_from_merged=False
             )
 
-            # 创建一个临时的 AutoBattleOperator 实例来获取 atomic_op
+            # AutoBattleOperator  atomic_op
             op = AutoBattleOperator(self.ctx.auto_battle_context, 'auto_battle', '全配队通用')
 
-            # 从模板数据中提取操作
+            # See code.
             operations = template_data.get('operations', [])
             if len(operations) == 0:
                 return self.round_fail('操作模板中没有找到可执行的操作')
 
-            # 创建一个 ConditionalOperatorLoader 实例来处理模板展开
+            # ConditionalOperatorLoader
             loader = ConditionalOperatorLoader(
                 sub_dir=['auto_battle_operation'],
                 template_name=template_name,
@@ -103,7 +103,7 @@ class OperationDebugApp(ZApplication):
             self.ops = []
             for operation_data in operations:
                 operation_def = OperationDef(operation_data)
-                # 使用 load_template_for_operation 来递归展开所有模板引用
+                # load_template_for_operation
                 expanded_operations = loader.load_template_for_operation(
                     operation_def, set()
                 )
@@ -113,14 +113,14 @@ class OperationDebugApp(ZApplication):
             self.op_idx = 0
             return self.round_success()
         except Exception:
-            log.error('指令模板加载失败', exc_info=True)
+            log.error(*log_nt('Command template load failed'), exc_info=True)
             return self.round_fail()
 
-    @node_from(from_name='加载动作指令')
-    @operation_node(name='执行指令')
+    @node_from(from_name=Lng.OP_K_BD887C0B09)
+    @operation_node(Lng.OP_K_00DFA22140)
     def run_operations(self) -> OperationRoundResult:
         """
-        执行指令
+        Execute instructions
         :return:
         """
         self.ops[self.op_idx].execute()

@@ -4,11 +4,12 @@ from one_dragon.base.config.basic_game_config import BasicGameConfig
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.controller.pc_button.ds4_button_controller import Ds4ButtonEnum
 from one_dragon.base.controller.pc_button.xbox_button_controller import XboxButtonEnum
+from one_dragon.i18n import Lng
 
 
 class ControlMethodEnum(Enum):
 
-    KEYBOARD = ConfigItem('键鼠', 'keyboard')
+    KEYBOARD = ConfigItem(Lng.UI_K_9FBE696BC3, 'keyboard')
     XBOX = ConfigItem('Xbox', 'xbox')
     DS4 = ConfigItem('DS4', 'ds4')
 
@@ -20,41 +21,41 @@ class GamepadTypeEnum(Enum):
 
 
 class GamepadActionEnum(Enum):
-    """后台模式下用手柄按键替代点击的逻辑动作。
+    """
+    Logical action that replaces clicking with gamepad keys in background mode.
 
-    value 是 ConfigItem(显示名, 存储值)。
-    screen 区域的 gamepad_key 引用存储值。
+    value is ConfigItem(display_name, stored_value).
+    The gamepad_key in the screen area references the stored value.
     """
 
-    MENU = ConfigItem('菜单', 'menu')
-    MAP = ConfigItem('地图', 'map')
-    MINIMAP = ConfigItem('小地图', 'minimap')
-    COMPENDIUM = ConfigItem('快捷手册', 'compendium')
-    GUIDE = ConfigItem('功能导览', 'function_menu')
+    MENU = ConfigItem(Lng.UI_K_4CCBDC5301, 'menu')
+    MAP = ConfigItem(Lng.UI_K_823EA45C67, 'map')
+    MINIMAP = ConfigItem(Lng.UI_K_073E5D8107, 'minimap')
+    COMPENDIUM = ConfigItem(Lng.UI_K_F9AC8D4741, 'compendium')
+    GUIDE = ConfigItem(Lng.UI_K_E459C63414, 'function_menu')
 
 
 class GameKeyAction(Enum):
-    """游戏按键动作"""
+    """Game key action"""
 
-    INTERACT = ConfigItem('交互', 'interact')
-    NORMAL_ATTACK = ConfigItem('普通攻击', 'normal_attack')
-    DODGE = ConfigItem('闪避', 'dodge')
-    SWITCH_NEXT = ConfigItem('角色切换-下一个', 'switch_next')
-    SWITCH_PREV = ConfigItem('角色切换-上一个', 'switch_prev')
-    SWITCH_BACKUP = ConfigItem('切换后援', 'switch_backup')
-    SPECIAL_ATTACK = ConfigItem('特殊攻击', 'special_attack')
-    ULTIMATE = ConfigItem('终结技', 'ultimate')
-    CHAIN_LEFT = ConfigItem('连携技-左', 'chain_left')
-    CHAIN_RIGHT = ConfigItem('连携技-右', 'chain_right')
-    MOVE_W = ConfigItem('移动-前', 'move_w')
-    MOVE_S = ConfigItem('移动-后', 'move_s')
-    MOVE_A = ConfigItem('移动-左', 'move_a')
-    MOVE_D = ConfigItem('移动-右', 'move_d')
-    LOCK = ConfigItem('锁定敌人', 'lock')
-    CHAIN_CANCEL = ConfigItem('连携技-取消', 'chain_cancel')
+    INTERACT = ConfigItem(Lng.OP_INTERACT, 'interact')
+    NORMAL_ATTACK = ConfigItem(Lng.UI_NORMAL_ATTACK, 'normal_attack')
+    DODGE = ConfigItem(Lng.UI_DODGE, 'dodge')
+    SWITCH_NEXT = ConfigItem(Lng.UI_SWITCH_CHARACTER_NEXT, 'switch_next')
+    SWITCH_PREV = ConfigItem(Lng.UI_SWITCH_CHARACTER_PREVIOUS, 'switch_prev')
+    SPECIAL_ATTACK = ConfigItem(Lng.UI_SPECIAL_ATTACK, 'special_attack')
+    ULTIMATE = ConfigItem(Lng.UI_ULTIMATE, 'ultimate')
+    CHAIN_LEFT = ConfigItem(Lng.UI_CHAIN_ATTACK_LEFT, 'chain_left')
+    CHAIN_RIGHT = ConfigItem(Lng.UI_CHAIN_ATTACK_RIGHT, 'chain_right')
+    MOVE_W = ConfigItem(Lng.UI_MOVE_FORWARD, 'move_w')
+    MOVE_S = ConfigItem(Lng.UI_MOVE_BACKWARD, 'move_s')
+    MOVE_A = ConfigItem(Lng.UI_MOVE_LEFT, 'move_a')
+    MOVE_D = ConfigItem(Lng.UI_MOVE_RIGHT, 'move_d')
+    LOCK = ConfigItem(Lng.UI_LOCK_ENEMY, 'lock')
+    CHAIN_CANCEL = ConfigItem(Lng.UI_CHAIN_ATTACK_CANCEL, 'chain_cancel')
 
 
-# 按键默认值：{prefix: {action_value: default}}
+# ：{prefix: {action_value: default}}
 _KEY_DEFAULTS: dict[str, dict[str, str]] = {
     'key': {
         'interact': 'f',
@@ -62,7 +63,6 @@ _KEY_DEFAULTS: dict[str, dict[str, str]] = {
         'dodge': 'shift',
         'switch_next': 'space',
         'switch_prev': 'c',
-        'switch_backup': 'r',
         'special_attack': 'e',
         'ultimate': 'q',
         'chain_left': 'q',
@@ -80,7 +80,6 @@ _KEY_DEFAULTS: dict[str, dict[str, str]] = {
         'dodge': XboxButtonEnum.A.value.value,
         'switch_next': XboxButtonEnum.RB.value.value,
         'switch_prev': XboxButtonEnum.LB.value.value,
-        'switch_backup': XboxButtonEnum.B.value.value,
         'special_attack': XboxButtonEnum.Y.value.value,
         'ultimate': XboxButtonEnum.RT.value.value,
         'chain_left': XboxButtonEnum.LB.value.value,
@@ -98,7 +97,6 @@ _KEY_DEFAULTS: dict[str, dict[str, str]] = {
         'dodge': Ds4ButtonEnum.CROSS.value.value,
         'switch_next': Ds4ButtonEnum.R1.value.value,
         'switch_prev': Ds4ButtonEnum.L1.value.value,
-        'switch_backup': Ds4ButtonEnum.CIRCLE.value.value,
         'special_attack': Ds4ButtonEnum.TRIANGLE.value.value,
         'ultimate': Ds4ButtonEnum.R2.value.value,
         'chain_left': Ds4ButtonEnum.L1.value.value,
@@ -112,7 +110,7 @@ _KEY_DEFAULTS: dict[str, dict[str, str]] = {
     },
 }
 
-# 后台模式手柄动作键默认值：{prefix: {action_value: default}}
+# ：{prefix: {action_value: default}}
 _ACTION_KEY_DEFAULTS: dict[str, dict[str, list[str]]] = {
     'xbox_action': {
         'menu': [XboxButtonEnum.START.value.value],
@@ -132,7 +130,7 @@ _ACTION_KEY_DEFAULTS: dict[str, dict[str, list[str]]] = {
 
 
 def _with_key_properties(cls):
-    """根据 _KEY_DEFAULTS 和 _ACTION_KEY_DEFAULTS 动态生成按键 property"""
+    """_KEY_DEFAULTS  _ACTION_KEY_DEFAULTS  property"""
 
     def _create_getter(name: str, default_value: str):
         def getter(self) -> str:
@@ -164,7 +162,7 @@ def _with_key_properties(cls):
 @_with_key_properties
 class GameConfig(BasicGameConfig):
 
-    # 旧数字索引 → 新描述性键名映射（兼容旧版配置）
+    # → （）
     _LEGACY_GAMEPAD_KEYS: dict[str, str] = {
         **{f'xbox_{i}': k for i, k in enumerate([
             'xbox_a', 'xbox_b', 'xbox_x', 'xbox_y',
@@ -182,12 +180,12 @@ class GameConfig(BasicGameConfig):
 
     def __init__(self, instance_idx: int):
         BasicGameConfig.__init__(self, instance_idx)
-        # TODO 迁移旧配置 2026-9 删除
+        # TODO  2026-9
         self._migrate_legacy_keys()
         self._migrate_legacy_gamepad_keys()
 
     def _migrate_legacy_keys(self) -> None:
-        """迁移旧键名到新键名。"""
+        """Migrate legacy key names to new key names."""
         _RENAMES = {'gamepad_type': 'control_method'}
         for old_key, new_key in _RENAMES.items():
             old_val = self.get(old_key)
@@ -196,7 +194,7 @@ class GameConfig(BasicGameConfig):
                 self.update(old_key, None)
 
     def _migrate_legacy_gamepad_keys(self) -> None:
-        """初始化时一次性迁移所有旧数字格式的手柄按键配置。"""
+        """Migrate all legacy numeric format gamepad key configurations at once during initialization."""
         for prefix in ('xbox_key', 'ds4_key'):
             for action in GameKeyAction:
                 prop = f'{prefix}_{action.value.value}'
@@ -251,7 +249,7 @@ class GameConfig(BasicGameConfig):
 
     @property
     def mouse_flash_duration(self) -> float:
-        """后台模式闪切键鼠模式时每步等待时长（秒）"""
+        """Wait time per step (seconds) when switching between background mode and keyboard/mouse mode."""
         return self.get('mouse_flash_duration', 0.05)
 
     @mouse_flash_duration.setter
@@ -259,13 +257,14 @@ class GameConfig(BasicGameConfig):
         self.update('mouse_flash_duration', new_value)
 
     def get_action_keys(self, control_method: str) -> dict[str, str]:
-        """获取指定控制方式的所有按键映射。
+        """
+        Get key mappings for the specified control method.
 
         Args:
-            control_method: ControlMethodEnum 的值，如 'keyboard' / 'xbox' / 'ds4'。
+            control_method: ControlMethodEnum value, e.g. 'keyboard' / 'xbox' / 'ds4'.
 
         Returns:
-            {action_name: key_value}，如 {'dodge': 'shift', 'interact': 'f', ...}
+            {action_name: key_value}, e.g. {'dodge': 'shift', 'interact': 'f', ...}
         """
         prefix = 'key' if control_method == 'keyboard' else f'{control_method}_key'
         return {
@@ -274,11 +273,12 @@ class GameConfig(BasicGameConfig):
         }
 
     def get_gamepad_action_keys(self, gamepad_type: str | None = None) -> dict[str, list[str]]:
-        """获取指定手柄类型的后台模式动作 → 实际按键映射。
+        """
+        Get background mode action to actual key mapping for the specified gamepad type.
 
         Args:
-            gamepad_type: GamepadTypeEnum 的值，如 'xbox' / 'ds4'。
-                          为 None 时使用当前配置的 background_gamepad_type。
+            gamepad_type: GamepadTypeEnum value, e.g. 'xbox' / 'ds4'.
+                          If None, use the current configured background_gamepad_type.
 
         Returns:
             {action_name: [key, ...]}
@@ -306,8 +306,8 @@ class GameConfig(BasicGameConfig):
 
     @property
     def turn_dx(self) -> float:
-        """转向时 每度所需要移动的像素距离。"""
-        return self.get('turn_dx', -5.5)  # 游戏内镜头灵敏度（X轴）为默认值3时的经验兜底值
+        """Pixel distance to move per degree when turning."""
+        return self.get('turn_dx', -5.5)  # （X）3
 
     @turn_dx.setter
     def turn_dx(self, new_value: float):
@@ -315,7 +315,7 @@ class GameConfig(BasicGameConfig):
 
     @property
     def gamepad_turn_speed(self) -> float:
-        """后台手柄模式下，右摇杆满偏转对应的 每秒等效鼠标像素距离。"""
+        """Equivalent mouse pixel distance per second when right stick is fully deflected in background gamepad mode."""
         return self.get('gamepad_turn_speed', 1000)
 
     @gamepad_turn_speed.setter

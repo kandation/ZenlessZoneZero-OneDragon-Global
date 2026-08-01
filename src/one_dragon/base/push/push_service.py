@@ -37,6 +37,7 @@ from one_dragon.base.push.push_channel import PushChannel
 from one_dragon.base.push.push_channel_config import PushChannelConfigField
 from one_dragon.base.push.push_config import PushConfig, PushProxy
 from one_dragon.utils import thread_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 if TYPE_CHECKING:
@@ -60,7 +61,7 @@ class PushService:
 
     def init_push_channels(self) -> None:
         """
-        初始化推送渠道 由上层决定什么时候初始化
+        Initialize push channels. The upper layer decides when to initialize.
         """
         if not self._init_lock.acquire(blocking=False):
             return
@@ -100,10 +101,8 @@ class PushService:
 
     def _add_channel(self, channel: PushChannel) -> None:
         """
-        添加一个推送渠道
         Args:
-            channel: 推送渠道
-
+            channel:
         """
         self.channels.append(channel)
         self._id_2_channels[channel.channel_id] = channel
@@ -131,16 +130,16 @@ class PushService:
         channel_id: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送消息
+        Push message
 
-        Args:
-            title: 标题
-            content: 内容
-            image: 图片
-            channel_id: 推送渠道ID 未传入时使用所有能通过配置校验的渠道
+Args:
+    title: title
+    content: content
+    image: image
+    channel_id: push channel ID; if not provided, uses all channels that pass configuration validation
 
-        Returns:
-            tuple[bool, str]: 是否成功、错误信息
+Returns:
+    tuple[bool, str]: success status, error message
         """
         if not self.push_config.send_image:
             image = None
@@ -165,12 +164,12 @@ class PushService:
                     proxy_url=self.get_proxy(),
                 )
                 if not ok:
-                    log.error(f'推送失败: {channel_id} {msg}')
+                    log.error(*log_pt('Push failed: %(p0)s %(p1)s', channel_id, msg))
                     err_msg += f'{channel_id} {msg}\n'
                     continue
 
                 any_ok = True
-                log.info(f'推送成功: {channel_id}')
+                log.info(*log_pt('Push succeeded: %(p0)s', channel_id))
 
             if not any_push:
                 return False, '没有可用的推送渠道'
@@ -194,13 +193,11 @@ class PushService:
 
     def get_channel_config(self, channel_id: str) -> dict[str, str]:
         """
-        提取推送渠道配置
-
         Args:
-            channel_id: 推送渠道ID
+            channel_id: ID
 
         Returns:
-            dict[str, str]: 推送渠道配置 key是schema中定义的var_suffix
+            dict[str, str]:  keyschemavar_suffix
         """
         config: dict[str, str] = {}
 
@@ -215,8 +212,7 @@ class PushService:
                 field_name=field.var_suffix,
                 default_value=field.default,
             )
-            # 未配置的渠道字段可能来自 YAML/env 的 None；统一成字符串交给渠道校验。
-            config[field.var_suffix] = '' if value is None else str(value)
+            config[field.var_suffix] = value
 
         return config
 
@@ -228,13 +224,11 @@ class PushService:
         channel_id: str | None = None,
     ) -> None:
         """
-        异步推送消息
-
         Args:
-            title: 标题
-            content: 内容
-            image: 图片
-            channel_id: 推送渠道ID 未传入时使用所有能通过配置校验的渠道
+            title: 
+            content: 
+            image: 
+            channel_id: ID
         """
         future = self._executor.submit(
             self.push,
@@ -252,15 +246,15 @@ class PushService:
         channel_id: str | None = None,
     ) -> tuple[bool, str]:
         """
-        推送合并消息
+        Push merged message
 
-        Args:
-            title: 标题
-            items: 消息列表
-            channel_id: 推送渠道ID 未传入时使用所有能通过配置校验的渠道
+Args:
+    title: title
+    items: message list
+    channel_id: push channel ID; if not provided, uses all channels that pass configuration validation
 
-        Returns:
-            tuple[bool, str]: 是否成功、错误信息
+Returns:
+    tuple[bool, str]: success status, error message
         """
         if not self.push_config.send_image:
             items = [NotifyPoolItem(content=item.content) for item in items]
@@ -284,12 +278,12 @@ class PushService:
                     proxy_url=self.get_proxy(),
                 )
                 if not ok:
-                    log.error(f'合并推送失败: {cid} {msg}')
+                    log.error(*log_pt('Merge push failed: %(p0)s %(p1)s', cid, msg))
                     err_msg += f'{cid} {msg}\n'
                     continue
 
                 any_ok = True
-                log.info(f'合并推送成功: {cid}')
+                log.info(*log_pt('Merge push succeeded: %(p0)s', cid))
 
             if not any_push:
                 return False, '没有可用的推送渠道'
@@ -317,17 +311,15 @@ class PushService:
         channel_id: str | None = None,
     ) -> None:
         """
-        异步推送合并消息
-
         Args:
-            title: 标题
-            items: 消息列表
-            channel_id: 推送渠道ID 未传入时使用所有能通过配置校验的渠道
+            title: 
+            items: 
+            channel_id: ID
         """
         future = self._executor.submit(
             self.push_merged,
             title,
-            items[:],
+            items,
             channel_id,
         )
         future.add_done_callback(thread_utils.handle_future_result)
@@ -335,7 +327,6 @@ class PushService:
     def get_proxy(self) -> str | None:
         """
         Returns:
-            获取配置使用的代理地址
         """
         config = self.push_config
         if (config.proxy == PushProxy.PERSONAL.value.value
@@ -346,6 +337,6 @@ class PushService:
 
     def after_app_shutdown(self) -> None:
         """
-        整个脚本运行结束后的清理
+        Cleanup after the entire script finishes running
         """
         self._executor.shutdown(wait=True)

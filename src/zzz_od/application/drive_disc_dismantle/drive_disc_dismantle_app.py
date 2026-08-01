@@ -1,7 +1,7 @@
 from one_dragon.base.operation.application import application_const
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
-from one_dragon.base.operation.operation_notify import NotifyTiming, node_notify
+from one_dragon.base.operation.operation_notify import node_notify, NotifyTiming
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from zzz_od.application.drive_disc_dismantle import drive_disc_dismantle_const
 from zzz_od.application.drive_disc_dismantle.drive_disc_dismantle_config import (
@@ -13,11 +13,10 @@ from zzz_od.application.drive_disc_dismantle.drive_disc_dismantle_run_record imp
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
+from one_dragon.i18n import Lng
 
 
 class DriveDiscDismantleApp(ZApplication):
-
-    """驱动盘分解:按配置批量分解驱动盘。销毁道具(不可逆),务必核对配置。"""
 
     def __init__(self, ctx: ZContext):
         ZApplication.__init__(
@@ -37,32 +36,32 @@ class DriveDiscDismantleApp(ZApplication):
             app_id=drive_disc_dismantle_const.APP_ID,
         )
 
-    @operation_node(name='开始前返回', is_start_node=True)
+    @operation_node(Lng.OP_K_69086DE265, is_start_node=True)
     def back_at_first(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='开始前返回')
-    @operation_node(name='前往分解画面')
+    @node_from(from_name=Lng.OP_K_69086DE265)
+    @operation_node(Lng.OP_K_C15B667179)
     def goto_salvage(self) -> OperationRoundResult:
         return self.round_by_goto_screen(screen_name='仓库-驱动仓库-驱动盘拆解')
 
-    @node_from(from_name='前往分解画面')
-    @operation_node(name='快速选择')
+    @node_from(from_name=Lng.OP_K_C15B667179)
+    @operation_node(Lng.OP_K_1B054B196F)
     def click_filter(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '仓库-驱动仓库-驱动盘拆解', '按钮-快速选择',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='快速选择')
-    @operation_node(name='选择等级')
+    @node_from(from_name=Lng.OP_K_1B054B196F)
+    @operation_node(Lng.OP_K_8DFBF031D6)
     def choose_level(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(
             self.last_screenshot, '仓库-驱动仓库-驱动盘拆解', f'按钮-{self.config.dismantle_level}',
             success_wait=1, retry_wait=1
         )
 
-    @node_from(from_name='选择等级')
-    @operation_node(name='选择弃置')
+    @node_from(from_name=Lng.OP_K_8DFBF031D6)
+    @operation_node(Lng.OP_K_3B7DA24E8A)
     def choose_abandon(self) -> OperationRoundResult:
         if self.config.dismantle_abandon:
             return self.round_by_find_and_click_area(self.last_screenshot, '仓库-驱动仓库-驱动盘拆解', '按钮-全选已弃置',
@@ -70,30 +69,30 @@ class DriveDiscDismantleApp(ZApplication):
         else:
             return self.round_success('无需选择')
 
-    @node_from(from_name='选择等级', success=False)
-    @node_from(from_name='选择弃置')
-    @node_from(from_name='选择弃置', success=False)
-    @operation_node(name='快速选择确认')
+    @node_from(from_name=Lng.OP_K_8DFBF031D6, success=False)
+    @node_from(from_name=Lng.OP_K_3B7DA24E8A)
+    @node_from(from_name=Lng.OP_K_3B7DA24E8A, success=False)
+    @operation_node(Lng.OP_K_5002EE3571)
     def click_filter_confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '仓库-驱动仓库-驱动盘拆解', '按钮-快速选择-确认',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='快速选择确认')
+    @node_from(from_name=Lng.OP_K_5002EE3571)
     @node_notify(when=NotifyTiming.CURRENT_SUCCESS)
-    @operation_node(name='点击拆解')
+    @operation_node(Lng.OP_K_9D98742FE6)
     def click_salvage(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '仓库-驱动仓库-驱动盘拆解', '按钮-拆解',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击拆解')
-    @operation_node(name='点击拆解确认')
+    @node_from(from_name=Lng.OP_K_9D98742FE6)
+    @operation_node(Lng.OP_K_7E89017F51)
     def click_salvage_confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '仓库-驱动仓库-驱动盘拆解', '按钮-拆解-确认',
                                                  success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击拆解确认')
-    @node_from(from_name='点击拆解确认', success=False)  # 可能没有需要拆解的
-    @operation_node(name='完成后返回')
+    @node_from(from_name=Lng.OP_K_7E89017F51)
+    @node_from(from_name=Lng.OP_K_7E89017F51, success=False)  # See code.
+    @operation_node(Lng.OP_K_728FF4FC2F)
     def back_at_last(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
@@ -101,7 +100,7 @@ class DriveDiscDismantleApp(ZApplication):
 
 def __debug():
     ctx = ZContext()
-    ctx.init()
+    ctx.init_by_config()
     app = DriveDiscDismantleApp(ctx)
     app.execute()
 

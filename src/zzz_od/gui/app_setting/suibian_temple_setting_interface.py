@@ -26,6 +26,8 @@ from zzz_od.application.suibian_temple.suibian_temple_config import (
     SuibianTempleConfig,
 )
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):
@@ -37,7 +39,7 @@ class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):
             self,
             object_name='zzz_suibian_temple_setting_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='随便观'
+            nav_text_cn=Lng.GAME_CASUAL_VIEW
         )
 
         self.config: SuibianTempleConfig | None = None
@@ -47,20 +49,20 @@ class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.auto_manage_switch = SwitchSettingCard(
             icon=FluentIcon.GAME,
-            title='自动托管',
-            content='启用后选择游戏内自动托管经营随便观相关任务，随便观35级后可用'
+            title=gt(Lng.GAME_AUTO_MODE),
+            content=gt(Lng.UI_AUTO_ENTRUST_TASK)
         )
         self.auto_manage_switch.value_changed.connect(self._on_auto_manage_toggled)
         content_widget.add_widget(self.auto_manage_switch)
 
-        self.yum_cha_sin_switch = SwitchSettingCard(icon=FluentIcon.GAME, title='饮茶仙')
+        self.yum_cha_sin_switch = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.GAME_TEA_IMMORTAL))
         content_widget.add_widget(self.yum_cha_sin_switch)
 
-        self.yum_cha_sin_refresh_switch = SwitchSettingCard(icon=FluentIcon.GAME, title='饮茶仙-委托刷新')
+        self.yum_cha_sin_refresh_switch = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_1580A77649))
         content_widget.add_widget(self.yum_cha_sin_refresh_switch)
 
         self.adventure_duration_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GAME, title='派遣-时长',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_341A60EAE8),
             options_list=[
                 ConfigItem(label=i, value=i.name)
                 for i in SuibianTempleAdventureDispatchDuration
@@ -81,8 +83,8 @@ class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):
         self.adventure_mission_4_opt.set_items(adventure_mission_options_list)
 
         self.adventure_mission_opt = MultiPushSettingCard(
-            icon=FluentIcon.GAME, title='派遣-副本优先级',
-            content='按优先级将剩余小队派遣',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_D9B8E11082),
+            content=gt(Lng.UI_K_2DC10981CD),
             btn_list=[
                 self.adventure_mission_1_opt,
                 self.adventure_mission_2_opt,
@@ -94,21 +96,21 @@ class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.craft_drag_times = SpinBoxSettingCard(
             icon=FluentIcon.GAME,
-            title="制造坊-最大下拉次数",
-            content="跳过底部的低级商品",
+            title=gt(Lng.UI_K_577E9D5DAA),
+            content=gt(Lng.UI_K_4BCE926D0F),
         )
         content_widget.add_widget(self.craft_drag_times)
 
         self.good_goods_purchase_switch = SwitchSettingCard(
             icon=FluentIcon.SHOPPING_CART,
-            title='好物铺购买',
-            content='自动购买好物铺中的指定商品'
+            title=gt(Lng.UI_K_2052B6B1BE),
+            content=gt(Lng.UI_K_8A2209B580)
         )
         content_widget.add_widget(self.good_goods_purchase_switch)
 
         self.boo_box_purchase_switch = SwitchSettingCard(
-            icon=FluentIcon.VIDEO, title='邦巢-购买',
-            content='自动刷新购买S级别邦布。随便观25级后可用。'
+            icon=FluentIcon.VIDEO, title=gt(Lng.UI_K_C94AB0D24B),
+            content=gt(Lng.UI_K_1AE7100E5E)
         )
         content_widget.add_widget(self.boo_box_purchase_switch)
 
@@ -122,7 +124,7 @@ class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.boo_box_price = MultiPushSettingCard(
             icon=FluentIcon.VIDEO,
-            title="邦巢-最低购买价格",
+            title=gt(Lng.UI_K_B642DAD5AE),
             btn_list=[
                 QLabel('游历'),
                 self.boo_box_adventure_price,

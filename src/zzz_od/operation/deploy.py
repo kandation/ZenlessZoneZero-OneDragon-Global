@@ -5,19 +5,20 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class Deploy(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        在出战页面 点击出战
-        同时处理可能出现的对话框
+        Click 'Deploy' on the deployment page.
+        Also handle any dialog that may appear.
         :param ctx:
         """
-        ZOperation.__init__(self, ctx, op_name=gt('出战', 'game'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_K_8CBF72FF61, 'game'))
 
-    @operation_node(name='出战', is_start_node=True)
+    @operation_node(Lng.OP_K_8CBF72FF61, is_start_node=True)
     def deploy(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(
             self.last_screenshot, '通用-出战', '按钮-出战',
@@ -25,9 +26,9 @@ class Deploy(ZOperation):
             until_not_find_all=[('通用-出战', '按钮-出战')]
         )
 
-    @node_from(from_name='出战')
+    @node_from(from_name=Lng.OP_K_8CBF72FF61)
     @node_notify(when=NotifyTiming.CURRENT_FAIL, detail=True)
-    @operation_node(name='出战确认')
+    @operation_node(Lng.OP_K_306F5E1A67)
     def check_level(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '通用-出战', '标题-驱动盘数量已达到可拥有上限')
         if result.is_success:
@@ -42,7 +43,7 @@ class Deploy(ZOperation):
             return self.round_wait(result.status, wait=1)
 
         if self.node_retry_times == self.node_max_retry_times - 1:
-            # 这里返回成功, 从而不发送失败通知
+            # ,
             return self.round_success('无需确认', wait=1)
         return self.round_retry('无需确认', wait=1)
 

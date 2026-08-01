@@ -8,7 +8,6 @@ from one_dragon_qt.overlay.overlay_config import OverlayConfig
 from one_dragon_qt.overlay.overlay_manager import OverlayManager
 from one_dragon_qt.overlay.utils import win32_utils
 from one_dragon_qt.widgets.column import Column
-from one_dragon_qt.widgets.setting_card.help_card import HelpCard
 from one_dragon_qt.widgets.setting_card.key_setting_card import KeySettingCard
 from one_dragon_qt.widgets.setting_card.push_setting_card import PushSettingCard
 from one_dragon_qt.widgets.setting_card.spin_box_setting_card import (
@@ -19,6 +18,7 @@ from one_dragon_qt.widgets.setting_card.switch_setting_card import SwitchSetting
 from one_dragon_qt.widgets.setting_card.text_setting_card import TextSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class SettingOverlayInterface(VerticalScrollInterface):
@@ -45,12 +45,6 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
     def get_content_widget(self) -> QWidget:
         content_widget = Column()
-        self.help_opt = HelpCard(
-            url='https://one-dragon.com/zzz/zh/setting/setting_overlay.html',
-            title='设置说明',
-            content='Overlay 属于测试功能，显示异常或影响截图时请先查看说明',
-        )
-        content_widget.add_widget(self.help_opt)
         content_widget.add_widget(self._init_basic_group())
         content_widget.add_widget(self._init_visual_group())
         content_widget.add_widget(self._init_panel_group())
@@ -60,36 +54,36 @@ class SettingOverlayInterface(VerticalScrollInterface):
         return content_widget
 
     def _init_basic_group(self) -> SettingCardGroup:
-        group = SettingCardGroup(gt("Overlay 基础"))
+        group = SettingCardGroup(gt(Lng.UI_K_3C85270B9E))
 
         self.enabled_opt = SwitchSettingCard(
             icon=FluentIcon.PLAY,
-            title="启用 Overlay",
-            content="启用后可通过 Ctrl+Alt+O 切换显隐",
+            title=gt(Lng.UI_K_E55EE4AF20),
+            content=gt(Lng.UI_K_A2F719878A),
         )
         self.enabled_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.enabled_opt)
 
         self.toggle_hotkey_opt = KeySettingCard(
             icon=FluentIcon.SETTING,
-            title="显隐热键主键",
-            content="组合键固定 Ctrl+Alt，主键可自定义",
+            title=gt(Lng.UI_K_35D74D8A67),
+            content=gt(Lng.UI_K_728C7B93B3),
         )
         self.toggle_hotkey_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.toggle_hotkey_opt)
 
         self.visible_opt = SwitchSettingCard(
             icon=FluentIcon.VIEW,
-            title="默认显示",
-            content="启动后 Overlay 是否默认可见",
+            title=gt(Lng.UI_K_449677AADA),
+            content=gt(Lng.UI_K_35CDE1E5D4),
         )
         self.visible_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.visible_opt)
 
         self.anti_capture_opt = SwitchSettingCard(
             icon=FluentIcon.CAMERA,
-            title="防截图保护",
-            content="使用 WDA_EXCLUDEFROMCAPTURE 隐藏 Overlay",
+            title=gt(Lng.UI_K_5CB5CD025F),
+            content=gt(Lng.UI_K_AE6889423A),
         )
         self.anti_capture_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.anti_capture_opt)
@@ -97,48 +91,48 @@ class SettingOverlayInterface(VerticalScrollInterface):
         return group
 
     def _init_visual_group(self) -> SettingCardGroup:
-        group = SettingCardGroup(gt("视觉绘制"))
+        group = SettingCardGroup(gt(Lng.UI_K_D08EA6D6B5))
 
         self.vision_layer_opt = SwitchSettingCard(
             icon=FluentIcon.VIEW,
-            title="启用视觉层",
-            content="显示 YOLO/OCR/Template/CV 绘制结果",
+            title=gt(Lng.UI_K_96F525D2CC),
+            content=gt(Lng.UI_K_CE0FCBB0ED),
         )
         self.vision_layer_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.vision_layer_opt)
 
         self.vision_yolo_opt = SwitchSettingCard(
             icon=FluentIcon.DOCUMENT,
-            title="显示 YOLO",
+            title=gt(Lng.UI_K_767E14C5D3),
         )
         self.vision_yolo_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.vision_yolo_opt)
 
         self.vision_ocr_opt = SwitchSettingCard(
             icon=FluentIcon.EDIT,
-            title="显示 OCR",
+            title=gt(Lng.UI_K_D5CE1EA6EE),
         )
         self.vision_ocr_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.vision_ocr_opt)
 
         self.vision_template_opt = SwitchSettingCard(
             icon=FluentIcon.COPY,
-            title="显示 Template",
+            title=gt(Lng.UI_K_EFB87D3783),
         )
         self.vision_template_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.vision_template_opt)
 
         self.vision_cv_opt = SwitchSettingCard(
             icon=FluentIcon.VIDEO,
-            title="显示 CV Pipeline",
+            title=gt(Lng.UI_K_679F3EFD60),
         )
         self.vision_cv_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.vision_cv_opt)
 
         self.vision_offset_x_opt = SpinBoxSettingCard(
             icon=FluentIcon.MOVE,
-            title="视觉层 X 偏移",
-            content="用于校正识别框左右偏移（像素）",
+            title=gt(Lng.UI_K_747EDDE210),
+            content=gt(Lng.UI_K_A7DCD2AB5B),
             minimum=-400,
             maximum=400,
             step=1,
@@ -148,8 +142,8 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.vision_offset_y_opt = SpinBoxSettingCard(
             icon=FluentIcon.MOVE,
-            title="视觉层 Y 偏移",
-            content="用于校正识别框上下偏移（像素）",
+            title=gt(Lng.UI_K_5F24084433),
+            content=gt(Lng.UI_K_C5B04B3D75),
             minimum=-400,
             maximum=400,
             step=1,
@@ -159,7 +153,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.vision_scale_x_opt = DoubleSpinBoxSettingCard(
             icon=FluentIcon.ZOOM,
-            title="视觉层 X 缩放",
+            title=gt(Lng.UI_K_E3759BBA44),
             minimum=0.50,
             maximum=1.50,
             step=0.01,
@@ -169,7 +163,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.vision_scale_y_opt = DoubleSpinBoxSettingCard(
             icon=FluentIcon.ZOOM,
-            title="视觉层 Y 缩放",
+            title=gt(Lng.UI_K_14469FDECB),
             minimum=0.50,
             maximum=1.50,
             step=0.01,
@@ -180,54 +174,54 @@ class SettingOverlayInterface(VerticalScrollInterface):
         return group
 
     def _init_panel_group(self) -> SettingCardGroup:
-        group = SettingCardGroup(gt("面板与刷新"))
+        group = SettingCardGroup(gt(Lng.UI_K_AF97B420BF))
 
         self.log_panel_opt = SwitchSettingCard(
             icon=FluentIcon.DOCUMENT,
-            title="显示日志面板",
+            title=gt(Lng.UI_K_69435EF8DC),
         )
         self.log_panel_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.log_panel_opt)
 
         self.state_panel_opt = SwitchSettingCard(
             icon=FluentIcon.SETTING,
-            title="显示状态面板",
+            title=gt(Lng.UI_K_715B50F36B),
         )
         self.state_panel_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.state_panel_opt)
 
         self.decision_panel_opt = SwitchSettingCard(
             icon=FluentIcon.DOCUMENT,
-            title="显示决策链路面板",
+            title=gt(Lng.UI_K_235A168365),
         )
         self.decision_panel_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.decision_panel_opt)
 
         self.timeline_panel_opt = SwitchSettingCard(
             icon=FluentIcon.HISTORY,
-            title="显示时间轴面板",
+            title=gt(Lng.UI_K_FEFD445754),
         )
         self.timeline_panel_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.timeline_panel_opt)
 
         self.performance_panel_opt = SwitchSettingCard(
             icon=FluentIcon.ZOOM,
-            title="显示性能面板",
+            title=gt(Lng.UI_K_9DAF5F4DF2),
         )
         self.performance_panel_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.performance_panel_opt)
 
         self.panel_edit_mode_opt = SwitchSettingCard(
             icon=FluentIcon.EDIT,
-            title="面板编辑模式",
-            content="开启后可拖拽调整位置，并可在日志窗调整字体/透明度",
+            title=gt(Lng.UI_K_062DB28D8E),
+            content=gt(Lng.UI_K_D9885D19B8),
         )
         self.panel_edit_mode_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.panel_edit_mode_opt)
 
         self.font_size_opt = SpinBoxSettingCard(
             icon=FluentIcon.SETTING,
-            title="面板字体大小",
+            title=gt(Lng.UI_K_0DDE457804),
             minimum=10,
             maximum=28,
             step=1,
@@ -237,8 +231,8 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.panel_text_color_opt = TextSettingCard(
             icon=FluentIcon.EDIT,
-            title="文字颜色",
-            content="Hex 颜色，例如 #f2f2f2",
+            title=gt(Lng.UI_K_7EC907E705),
+            content=gt(Lng.UI_K_F10E132214),
             input_placeholder="#f2f2f2",
             input_max_width=180,
         )
@@ -247,7 +241,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.log_max_lines_opt = SpinBoxSettingCard(
             icon=FluentIcon.SETTING,
-            title="日志最大行数",
+            title=gt(Lng.UI_K_AE8E02290B),
             minimum=20,
             maximum=500,
             step=10,
@@ -257,7 +251,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.log_fade_seconds_opt = SpinBoxSettingCard(
             icon=FluentIcon.SETTING,
-            title="日志过期秒数",
+            title=gt(Lng.UI_K_05F2EDDEA5),
             minimum=3,
             maximum=120,
             step=1,
@@ -267,7 +261,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.follow_interval_opt = SpinBoxSettingCard(
             icon=FluentIcon.ZOOM,
-            title="窗口跟随间隔(ms)",
+            title=gt(Lng.UI_K_C15CAE1134),
             minimum=30,
             maximum=500,
             step=10,
@@ -277,7 +271,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.state_interval_opt = SpinBoxSettingCard(
             icon=FluentIcon.SYNC,
-            title="状态刷新间隔(ms)",
+            title=gt(Lng.UI_K_CBED863851),
             minimum=80,
             maximum=1000,
             step=20,
@@ -287,7 +281,7 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.panel_opacity_opt = SpinBoxSettingCard(
             icon=FluentIcon.SETTING,
-            title="面板透明度(%)",
+            title=gt(Lng.UI_K_FABBBB14C2),
             minimum=5,
             maximum=100,
             step=1,
@@ -297,9 +291,9 @@ class SettingOverlayInterface(VerticalScrollInterface):
 
         self.reset_geometry_opt = PushSettingCard(
             icon=FluentIcon.SYNC,
-            title="重置面板位置",
-            text="重置",
-            content="重置 Overlay 面板到默认位置与尺寸",
+            title=gt(Lng.UI_K_E6CB5714BB),
+            text=gt(Lng.UI_RESET),
+            content=gt(Lng.UI_K_40106D554A),
         )
         self.reset_geometry_opt.clicked.connect(self._on_reset_geometry_clicked)
         group.addSettingCard(self.reset_geometry_opt)
@@ -307,12 +301,12 @@ class SettingOverlayInterface(VerticalScrollInterface):
         return group
 
     def _init_perf_group(self) -> SettingCardGroup:
-        group = SettingCardGroup(gt("性能指标"))
+        group = SettingCardGroup(gt(Lng.UI_K_B59DC0213E))
         self.perf_metric_cards: dict[str, SwitchSettingCard] = {}
         for title, metric_key in self._PERF_CORE_METRICS:
             card = SwitchSettingCard(
                 icon=FluentIcon.ZOOM,
-                title=f"显示 {title}",
+                title=gt(f'显示 {title}'),
             )
             card.value_changed.connect(
                 lambda enabled, metric=metric_key: self._on_perf_metric_changed(metric, enabled)
@@ -322,20 +316,20 @@ class SettingOverlayInterface(VerticalScrollInterface):
         return group
 
     def _init_capture_group(self) -> SettingCardGroup:
-        group = SettingCardGroup(gt("截图"))
+        group = SettingCardGroup(gt(Lng.UI_K_369ABFF3BC))
 
         self.patched_capture_opt = SwitchSettingCard(
             icon=FluentIcon.CAMERA,
-            title="保存 patched 合成图",
-            content="保留原截图与剪贴板行为，额外输出一张叠加 Overlay 的图片",
+            title=gt(Lng.UI_K_21BE079E04),
+            content=gt(Lng.UI_K_93D4ADB5AD),
         )
         self.patched_capture_opt.value_changed.connect(self._on_config_changed)
         group.addSettingCard(self.patched_capture_opt)
 
         self.patched_suffix_opt = TextSettingCard(
             icon=FluentIcon.TAG,
-            title="patched 文件后缀",
-            content="默认 _patched",
+            title=gt(Lng.UI_K_A65F5BB037),
+            content=gt(Lng.UI_K_4049B8D8F1),
             input_placeholder="_patched",
             input_max_width=180,
         )
@@ -386,8 +380,8 @@ class SettingOverlayInterface(VerticalScrollInterface):
             self.anti_capture_opt.setDisabled(True)
             self.enabled_opt.setDisabled(True)
             self.show_info_bar(
-                title=gt("Overlay 不可用"),
-                content=gt("系统版本低于 Windows 10 2004，Overlay 已禁用"),
+                title=gt(Lng.UI_K_B713B089A7),
+                content=gt(Lng.UI_K_2ADC6CA451),
                 duration=4000,
             )
         else:
@@ -411,8 +405,8 @@ class SettingOverlayInterface(VerticalScrollInterface):
         if manager is not None:
             manager.reset_panel_geometry()
         self.show_info_bar(
-            title=gt("已重置"),
-            content=gt("Overlay 面板位置已重置"),
+            title=gt(Lng.UI_K_0642B7B090),
+            content=gt(Lng.UI_K_6C39BD9D9E),
             duration=2500,
         )
 

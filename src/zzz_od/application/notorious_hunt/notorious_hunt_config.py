@@ -1,42 +1,39 @@
 from enum import Enum
-from typing import TYPE_CHECKING, ClassVar
-
-if TYPE_CHECKING:
-    from zzz_od.context.zzz_context import ZContext
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.base.operation.application.application_config import ApplicationConfig
 from zzz_od.application.charge_plan.charge_plan_config import ChargePlanItem
 from zzz_od.application.notorious_hunt import notorious_hunt_const
+from one_dragon.i18n import Lng
 
 
 class NotoriousHuntLevelEnum(Enum):
 
-    DEFAULT = ConfigItem('默认等级')
-    LEVEL_65 = ConfigItem('等级Lv.65')
-    LEVEL_60 = ConfigItem('等级Lv.60')
-    LEVEL_50 = ConfigItem('等级Lv.50')
-    LEVEL_40 = ConfigItem('等级Lv.40')
-    LEVEL_30 = ConfigItem('等级Lv.30')
+    DEFAULT = ConfigItem(Lng.UI_K_43F149177A)
+    LEVEL_65 = ConfigItem(Lng.UI_K_165FEE17E9)
+    LEVEL_60 = ConfigItem(Lng.UI_K_5A8A9EC02C)
+    LEVEL_50 = ConfigItem(Lng.UI_K_66C09C4C62)
+    LEVEL_40 = ConfigItem(Lng.UI_K_C2C7C6F442)
+    LEVEL_30 = ConfigItem(Lng.UI_K_09D285948C)
 
 
 class NotoriousHuntBuffEnum(Enum):
 
-    BUFF_1 = ConfigItem('第一个BUFF', 1)
-    BUFF_2 = ConfigItem('第二个BUFF', 2)
-    BUFF_3 = ConfigItem('第三个BUFF', 3)
+    BUFF_1 = ConfigItem(Lng.UI_K_125D9C2FC8, 1)
+    BUFF_2 = ConfigItem(Lng.UI_K_2A525CF066, 2)
+    BUFF_3 = ConfigItem(Lng.UI_K_A884B733D9, 3)
 
 
 class NotoriousHuntWeekdayEnum(Enum):
 
-    MONDAY = ConfigItem('周一', 1)
-    TUESDAY = ConfigItem('周二', 2)
-    WEDNESDAY = ConfigItem('周三', 3)
-    THURSDAY = ConfigItem('周四', 4)
-    FRIDAY = ConfigItem('周五', 5)
-    SATURDAY = ConfigItem('周六', 6)
-    SUNDAY = ConfigItem('周日', 7)
+    MONDAY = ConfigItem(Lng.UI_K_1603B069C2, 1)
+    TUESDAY = ConfigItem(Lng.UI_K_B5A6A07E48, 2)
+    WEDNESDAY = ConfigItem(Lng.UI_K_E60725E762, 3)
+    THURSDAY = ConfigItem(Lng.UI_K_170FC8E27C, 4)
+    FRIDAY = ConfigItem(Lng.UI_K_EB79CEA638, 5)
+    SATURDAY = ConfigItem(Lng.UI_K_2457513054, 6)
+    SUNDAY = ConfigItem(Lng.UI_K_562D7476AB, 7)
 
 
 class NotoriousHuntConfig(ApplicationConfig):
@@ -54,11 +51,11 @@ class NotoriousHuntConfig(ApplicationConfig):
         for plan_item in self.data.get('plan_list', []):
             self.plan_list.append(ChargePlanItem(**plan_item))
 
-        # 旧配置迁移，2026-09-21 可删除
+        # ，2026-09-21
         self._migrate_legacy_config()
 
     def _migrate_legacy_config(self) -> None:
-        """迁移旧配置，2026-09-21 可删除。"""
+        """Migrate legacy config, can be deleted after 2026-09-21."""
         migrated: bool = False
         for plan_item in self.plan_list:
             if plan_item.tab_name == '挑战' or (
@@ -124,7 +121,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         self.save()
 
     def move_top(self, idx: int) -> None:
-        """移动到顶部"""
+        """Move to top"""
         if idx <= 0 or idx >= len(self.plan_list):
             return
 
@@ -133,7 +130,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         self.save()
 
     def reset_plans(self) -> None:
-        """根据运行次数重置运行计划，仅未被 skipped 的计划项参与判定与扣减"""
+        """Reset operation plans based on run count; only plans not skipped participate in judgment and deduction."""
         if len(self.plan_list) == 0:
             return
 
@@ -161,18 +158,18 @@ class NotoriousHuntConfig(ApplicationConfig):
 
     def get_next_plan(self, last_tried_plan: ChargePlanItem | None = None) -> ChargePlanItem | None:
         """
-        获取下一个未完成且未被跳过的计划。
+        Get the next unfinished and not skipped plan.
 
         Args:
-            last_tried_plan: 上次尝试的计划。为 None 时从列表开头查找；
-                否则从该计划之后的位置起查找，到列表末尾返回 None（不回卷）。
+            last_tried_plan: The last tried plan. If None, search from the beginning of the list;
+                otherwise search from after that plan, return None at the end (no wrap-around).
         """
         if len(self.plan_list) == 0:
             return None
 
         start_index = 0
         if last_tried_plan is not None:
-            # 定位上次尝试的计划，从其后一位开始查找
+            # ，
             last_tried_index = -1
             for i, plan in enumerate(self.plan_list):
                 if self._is_same_plan(plan, last_tried_plan):
@@ -183,7 +180,7 @@ class NotoriousHuntConfig(ApplicationConfig):
                 start_index = last_tried_index + 1
                 if start_index >= len(self.plan_list):
                     return None
-            # 失配时 start_index 保持 0，回退为从开头查找
+            # start_index  0，
 
         for i in range(start_index, len(self.plan_list)):
             plan = self.plan_list[i]
@@ -195,7 +192,7 @@ class NotoriousHuntConfig(ApplicationConfig):
         return None
 
     def all_plan_finished(self) -> bool:
-        """全部计划是否均已完成（跳过 skipped 的计划）"""
+        """Whether all plans are completed (skip skipped plans)."""
         for plan in self.plan_list:
             if plan.skipped:
                 continue
@@ -205,9 +202,9 @@ class NotoriousHuntConfig(ApplicationConfig):
 
     def add_plan_run_times(self, to_add: ChargePlanItem) -> None:
         """
-        找到一个合适的计划 增加有一次运行次数
+        Find a suitable plan and increase the run count by one
         """
-        # 第一次 先找还没有完成的
+        # See code.
         for plan in self.plan_list:
             if not self._is_same_plan(plan, to_add):
                 continue
@@ -217,7 +214,7 @@ class NotoriousHuntConfig(ApplicationConfig):
             self.save()
             return
 
-        # 第二次 就随便加一个
+        # See code.
         for plan in self.plan_list:
             if not self._is_same_plan(plan, to_add):
                 continue
@@ -229,28 +226,13 @@ class NotoriousHuntConfig(ApplicationConfig):
         if x is None or y is None:
             return False
 
-        # 优先按 plan_id 比较：恶名狩猎计划项 mission_name 多为 None，
-        # 同副本类型的多条计划无法靠字段区分
+        # plan_id ： mission_name  None，
+        # See code.
         if x.plan_id and y.plan_id:
             return x.plan_id == y.plan_id
 
-        # 缺少 plan_id 的旧数据回退到字段比较
+        # plan_id
         return (x.tab_name == y.tab_name
                 and x.category_name == y.category_name
                 and x.mission_type_name == y.mission_type_name
                 and x.mission_name == y.mission_name)
-
-    # 运行态/身份字段(set_config 拒绝;详见 spec v5 _RO_FIELDS)
-    _RO_FIELDS: ClassVar[set[str]] = {'plan_id'}
-
-    @classmethod
-    def validate_item(cls, ctx: 'ZContext', item: ChargePlanItem) -> str | None:
-        """校验 plan item 业务合法性:mission_type 在 compendium 合法(恶名狩猎域)。
-
-        mission_name 常为 None(恶名狩猎按 plan_id 区分),不校验 mission 层级。
-        合法返 None,非法返原因(含合法值)。
-        """
-        mission_types = [m.value for m in ctx.compendium_service.get_notorious_hunt_plan_mission_type_list(item.category_name)]
-        if item.mission_type_name not in mission_types:
-            return f'mission_type {item.mission_type_name} 不合法(合法: {mission_types})'
-        return None

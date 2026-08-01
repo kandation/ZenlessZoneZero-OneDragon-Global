@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 from qfluentwidgets import FluentIcon, PushSettingCard
 
 from one_dragon.base.config.config_item import ConfigItem
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.services.app_setting.app_setting_provider import GroupIdMixin
 from one_dragon_qt.utils.config_utils import get_prop_adapter
@@ -27,6 +28,8 @@ from zzz_od.application.hollow_zero.lost_void.lost_void_config import (
 from zzz_od.application.hollow_zero.lost_void.lost_void_run_record import (
     LostVoidRunRecord,
 )
+from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 if TYPE_CHECKING:
     from zzz_od.context.zzz_context import ZContext
@@ -38,52 +41,52 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
         super().__init__(
             content_widget=None,
             object_name="lost_void_setting_interface",
-            nav_text_cn="迷失之地配置",
+            nav_text_cn=Lng.UI_K_39E2224036,
         )
 
         self.ctx: ZContext = ctx
 
     def get_content_widget(self) -> QWidget:
-        # 创建一个容器 widget 用于水平排列
+        # widget
         col_widget = QWidget(self)
         col_layout = QHBoxLayout(col_widget)
         col_layout.setContentsMargins(0, 0, 0, 0)
         col_widget.setLayout(col_layout)
 
-        # 将左侧和右侧的 widget 添加到主布局中，并均分空间
+        # widget ，
         col_layout.addWidget(self._get_left_opts(), stretch=1)
         col_layout.addWidget(self._get_right_opts(), stretch=1)
 
         return col_widget
 
     def _get_left_opts(self) -> QWidget:
-        # 创建左侧的垂直布局容器
+        # See code.
         left_widget = QWidget(self)
         left_layout = QVBoxLayout(left_widget)
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_widget.setLayout(left_layout)
 
-        self.help_opt = HelpCard(url='https://one-dragon.com/zzz/zh/feat/feat_one_dragon/hollow_zero.html')
+        self.help_opt = HelpCard(url='https://one-dragon.com/zzz/zh/feat_one_dragon/hollow_zero.html')
         left_layout.addWidget(self.help_opt)
 
         self.mission_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GAME,  # 选择与挑战相关的图标
-            title='挑战副本',
-            content='选择副本',
+            icon=FluentIcon.GAME,  # See code.
+            title=gt(Lng.UI_CHALLENGE_DUNGEON),
+            content=gt(Lng.OP_K_98C426B4C2),
         )
         left_layout.addWidget(self.mission_opt)
 
         self.task_type_opt = ComboBoxSettingCard(
-            icon=FluentIcon.CALENDAR,  # 选择与时间相关的图标
-            title='刷取目标',
+            icon=FluentIcon.CALENDAR,  # See code.
+            title=gt(Lng.UI_K_48F2A7018A),
             options_enum=LostVoidTaskEnum
         )
         self.task_type_opt.value_changed.connect(self._update_run_record_display)
         left_layout.addWidget(self.task_type_opt)
 
         self.weekly_plan_times_opt = SpinBoxSettingCard(
-            icon=FluentIcon.CALENDAR,  # 选择与时间相关的图标
-            title='每周进入次数',
+            icon=FluentIcon.CALENDAR,  # See code.
+            title=gt(Lng.UI_WEEKLY_ENTRY_COUNT),
         )
         self.weekly_plan_times_opt.setVisible(False)
         left_layout.addWidget(self.weekly_plan_times_opt)
@@ -92,7 +95,7 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
         return left_widget
 
     def _get_right_opts(self) -> QWidget:
-        # 创建右侧的垂直布局容器
+        # See code.
         right_widget = QWidget(self)
         right_layout = QVBoxLayout(right_widget)
         right_layout.setContentsMargins(0, 0, 0, 0)
@@ -100,22 +103,22 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.run_record_opt = PushSettingCard(
             icon=FluentIcon.SYNC,
-            title='运行记录',
-            text='重置记录'
+            title=gt(Lng.UI_RUN_RECORDS),
+            text=gt('Reset record')
         )
         self.run_record_opt.clicked.connect(self._on_reset_record_clicked)
         right_layout.addWidget(self.run_record_opt)
 
         self.challenge_config_opt = ComboBoxSettingCard(
-            icon=FluentIcon.SETTING,  # 选择与设置相关的图标
-            title='挑战配置', content='选择角色、鸣徽和事件',
+            icon=FluentIcon.SETTING,  # See code.
+            title=gt(Lng.UI_CHALLENGE_CONFIG), content=gt(Lng.UI_K_263ED11D89),
         )
         right_layout.addWidget(self.challenge_config_opt)
 
         self.daily_plan_times_opt = SpinBoxSettingCard(
             icon=FluentIcon.CALENDAR,
-            title='每天进入次数',
-            content='分摊到每天运行',
+            title=gt(Lng.UI_DAILY_ENTRY_COUNT),
+            content=gt(Lng.UI_K_F88134E8B7),
         )
         right_layout.addWidget(self.daily_plan_times_opt)
 
@@ -124,7 +127,7 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         super().on_interface_shown()
@@ -151,11 +154,11 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def _update_run_record_display(self) -> None:
         if self.run_record.bounty_commission_complete:
-            content = '已完成悬赏委托 如错误可重置'
+            content = Lng.UI_K_FAB5AD9C2A
         elif self.run_record.period_reward_complete:
-            content = '已完成刷取周期奖励 如错误可重置'
+            content = Lng.UI_K_07448C8CD7
         elif self.run_record.eval_point_complete:
-            content = '已完成刷取业绩 如错误可重置'
+            content = Lng.UI_K_4F1BD76ECF
         else:
             content = f'通关次数 本日: {self.run_record.daily_run_times}, 本周: {self.run_record.weekly_run_times}'
         self.run_record_opt.setContent(content)
@@ -173,7 +176,7 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def _update_challenge_config_options(self) -> None:
         """
-        更新已有的yml选项
+        yml
         :return:
         """
         config_list: list[LostVoidChallengeConfig] = get_all_lost_void_challenge_config()
@@ -186,5 +189,5 @@ class LostVoidSettingInterface(VerticalScrollInterface, GroupIdMixin):
     def _on_reset_record_clicked(self) -> None:
         self.run_record.reset_record()
         self.run_record.reset_for_weekly()
-        log.info('重置成功')
+        log.info(*log_nt('Reset succeeded'))
         self._update_run_record_display()

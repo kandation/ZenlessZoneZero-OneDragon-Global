@@ -2,6 +2,7 @@ import os
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.utils import os_utils, yaml_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 
@@ -91,7 +92,7 @@ class Coffee:
         self.category: CompendiumCategory | None = category
         self.mission_type: CompendiumMissionType | None = mission_type
         self.mission: CompendiumMission | None = mission
-        self.extra: bool = extra  # 可额外喝 不占用次数的
+        self.extra: bool = extra  # See code.
 
     @property
     def display_name(self) -> str:
@@ -105,7 +106,7 @@ class Coffee:
     @property
     def without_benefit(self) -> bool:
         """
-        这种咖啡没有增益
+        This coffee has no benefit
         :return:
         """
         return self.mission_type is None
@@ -121,7 +122,7 @@ class CompendiumService:
 
     def reload(self) -> None:
         """
-        重新加载数据
+        Reload data
         :return:
         """
         self._load_all_compendium()
@@ -129,7 +130,7 @@ class CompendiumService:
 
     def _load_all_compendium(self) -> None:
         """
-        加载副本
+        Load compendium
         :return:
         """
         file_path = os.path.join(
@@ -145,7 +146,7 @@ class CompendiumService:
                 tab_list: list[dict] = yaml_utils.safe_load(file)
                 self.data = CompendiumData(tab_list)
         except Exception:
-            log.error(f'文件读取失败 {file_path}', exc_info=True)
+            log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def get_tab_data(self, tab_name: str) -> CompendiumTab | None:
         for tab_item in self.data.tab_list:
@@ -208,7 +209,7 @@ class CompendiumService:
         for category_item in category_list:
             label = category_item.category_name
             if category_item.category_name == '恶名狩猎':
-                # 普通恶名狩猎走独立 app，体力计划里只保留深度追猎入口。
+                # app，。
                 label = f'{category_item.category_name} 深度追猎'
             category_config_list.append(ConfigItem(
                 label=label,
@@ -243,7 +244,7 @@ class CompendiumService:
 
     def get_same_category_mission_type_list(self, mission_type_name: str) -> list[CompendiumMissionType] | None:
         """
-        获取与副本相同分类的全部列表
+        Get the full list of mission types in the same category as the instance
         """
         for tab in self.data.tab_list:
             for category in tab.category_list:
@@ -276,7 +277,7 @@ class CompendiumService:
 
     def _load_coffee(self) -> None:
         """
-        加载咖啡相关数据
+        Load coffee-related data
         :return:
         """
         file_path = os.path.join(
@@ -306,7 +307,7 @@ class CompendiumService:
 
 
         except Exception:
-            log.error(f'文件读取失败 {file_path}', exc_info=True)
+            log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def _construct_coffee(self, coffee_name: str,
                           tab_name: str | None = None,
@@ -330,7 +331,7 @@ class CompendiumService:
 
     def get_lost_void_mission_name_list(self) -> list[str]:
         """
-        迷失之地的关卡名称列表
+        List of mission names in Lost Void
         :return:
         """
         mission_name_list: list[str] = []

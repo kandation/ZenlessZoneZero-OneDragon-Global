@@ -5,6 +5,8 @@ from one_dragon_qt.view.setting.resource_download_interface import ResourceDownl
 from one_dragon_qt.widgets.download_card.onnx_model_download_card import OnnxModelDownloadCard
 from zzz_od.config.model_config import get_flash_classifier_opts, get_hollow_zero_event_opts, get_lost_void_det_opts
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class ZResourceDownloadInterface(ResourceDownloadInterface):
@@ -15,21 +17,21 @@ class ZResourceDownloadInterface(ResourceDownloadInterface):
 
     def _add_model_cards(self, group: SettingCardGroup) -> None:
 
-        self.flash_classifier_opt = OnnxModelDownloadCard(ctx=self.ctx, icon=FluentIcon.GLOBE, title='闪光识别')
+        self.flash_classifier_opt = OnnxModelDownloadCard(ctx=self.ctx, icon=FluentIcon.GLOBE, title=gt(Lng.UI_FLASH_RECOGNITION))
         self.flash_classifier_opt.set_options_by_list(get_flash_classifier_opts())
         self.flash_classifier_opt.set_value_by_save_file_name(f'{self.ctx.model_config.flash_classifier}.zip')
         self.flash_classifier_opt.value_changed.connect(self.on_flash_classifier_changed)
         self.flash_classifier_opt.gpu_changed.connect(self.on_flash_classifier_gpu_changed)
         group.addSettingCard(self.flash_classifier_opt)
 
-        self.hollow_zero_event_opt = OnnxModelDownloadCard(ctx=self.ctx, icon=FluentIcon.GLOBE, title='空洞格子识别')
+        self.hollow_zero_event_opt = OnnxModelDownloadCard(ctx=self.ctx, icon=FluentIcon.GLOBE, title=gt(Lng.UI_HOLLOW_GRID_RECOGNITION))
         self.hollow_zero_event_opt.set_options_by_list(get_hollow_zero_event_opts())
         self.hollow_zero_event_opt.set_value_by_save_file_name(f'{self.ctx.model_config.hollow_zero_event}.zip')
         self.hollow_zero_event_opt.value_changed.connect(self.on_hollow_zero_event_changed)
         self.hollow_zero_event_opt.gpu_changed.connect(self.on_hollow_zero_event_gpu_changed)
         group.addSettingCard(self.hollow_zero_event_opt)
 
-        self.lost_void_det_opt = OnnxModelDownloadCard(ctx=self.ctx, icon=FluentIcon.GLOBE, title='迷失之地识别')
+        self.lost_void_det_opt = OnnxModelDownloadCard(ctx=self.ctx, icon=FluentIcon.GLOBE, title=gt(Lng.UI_LOST_VOID_RECOGNITION))
         self.lost_void_det_opt.set_options_by_list(get_lost_void_det_opts())
         self.lost_void_det_opt.set_value_by_save_file_name(f'{self.ctx.model_config.lost_void_det}.zip')
         self.lost_void_det_opt.value_changed.connect(self.on_lost_void_det_changed)

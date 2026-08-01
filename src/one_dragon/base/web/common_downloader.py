@@ -2,6 +2,7 @@ import os
 from collections.abc import Callable
 
 from one_dragon.utils import http_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 
 
@@ -18,16 +19,16 @@ class CommonDownloaderParam:
             unzip_dir_path: str | None = None,
     ):
         """
-        一个通用下载器 可提供3个下载源 并检查文件是否存在 如果存在则不进行下载
+        3  
 
         Args:
-            save_file_path (str): 文件保存的路径
-            save_file_name (str): 文件保存的名称
-            github_release_download_url (Optional[str], optional): Github Release下载地址. Defaults to None.
-            gitee_release_download_url (Optional[str], optional): Gitee Release下载地址. Defaults to None.
-            mirror_chan_download_url (Optional[str], optional): Mirror酱下载地址. Defaults to None.
-            check_existed_list (Optional[list[str]], optional): 需要检查文件是否存在的列表 完整路径的列表. Defaults to None.
-            unzip_dir_path (Optional[str], optional): 解压目录路径，如果为None则解压到save_file_path. Defaults to None.
+            save_file_path (str): 
+            save_file_name (str): 
+            github_release_download_url (Optional[str], optional): Github Release. Defaults to None.
+            gitee_release_download_url (Optional[str], optional): Gitee Release. Defaults to None.
+            mirror_chan_download_url (Optional[str], optional): Mirror. Defaults to None.
+            check_existed_list (Optional[list[str]], optional):  . Defaults to None.
+            unzip_dir_path (Optional[str], optional): ，Nonesave_file_path. Defaults to None.
         """
         self.save_file_path: str = save_file_path
         self.save_file_name: str = save_file_name
@@ -45,10 +46,10 @@ class CommonDownloader:
             param: CommonDownloaderParam,
             ) -> None:
         """
-        一个通用下载器 可提供3个下载源 并检查文件是否存在 如果存在则不进行下载
+        3  
 
         Args:
-            param (CommonDownloaderParam): 下载参数
+            param (CommonDownloaderParam):
         """
         self.param: CommonDownloaderParam = param
 
@@ -78,7 +79,7 @@ class CommonDownloader:
             download_url = self.param.mirror_chan_download_url
 
         if download_url == '':
-            log.error('没有指定下载方法或对应的下载地址')
+            log.error(*log_nt('Download method or URL not specified'))
             return False
 
         return http_utils.download_file(
@@ -90,13 +91,9 @@ class CommonDownloader:
 
     def is_file_existed(self) -> bool:
         """
-        判断所需文件是否都已经存在了
-
         Returns:
-            bool: 是否都存在
+            bool:
         """
-        if not self.param.check_existed_list:
-            return False
         all_existed: bool = True
         for file_name in self.param.check_existed_list:
             if not os.path.exists(file_name):

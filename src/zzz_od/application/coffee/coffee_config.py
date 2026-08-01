@@ -4,31 +4,31 @@ from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.operation.application.application_config import ApplicationConfig
 from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAdapter
 from zzz_od.game_data.map_area import TransportPoint
+from one_dragon.i18n import Lng
 
 
 class CoffeeTransportPoint(Enum):
 
     POINT_1 = TransportPoint('六分街', '咖啡店')
     POINT_2 = TransportPoint('澄辉坪', '汀曼咖啡')
-    POINT_3 = TransportPoint('布亚斯特城区', '片刻闲')
 
 
 class CoffeeChooseWay(Enum):
 
-    PLAN_PRIORITY = ConfigItem('优先体力计划', desc='优先选择符合体力计划的咖啡，实战模拟室计划会选浓缩咖啡，没有匹配时选择汀曼特调')
-    TINMAN_ONLY = ConfigItem('汀曼特调', desc='只选择汀曼特调')
-    ESPRESSO_ONLY = ConfigItem('浓缩咖啡', desc='只选择浓缩咖啡')
+    PLAN_PRIORITY = ConfigItem(Lng.UI_K_3B962CEB2F, desc='优先选择符合体力计划的咖啡，实战模拟室计划会选浓缩咖啡，没有匹配时选择汀曼特调')
+    TINMAN_ONLY = ConfigItem(Lng.UI_K_93A3735916, desc='只选择汀曼特调')
+    ESPRESSO_ONLY = ConfigItem(Lng.UI_K_54E63A4221, desc='只选择浓缩咖啡')
 
 
 class CoffeeChallengeWay(Enum):
 
-    ALL = ConfigItem('全都挑战')
-    ONLY_PLAN = ConfigItem('只挑战体力计划')
-    NONE = ConfigItem('不挑战')
+    ALL = ConfigItem(Lng.UI_K_D19FE76121)
+    ONLY_PLAN = ConfigItem(Lng.UI_K_49B37C08FE)
+    NONE = ConfigItem(Lng.UI_K_25DD8A1E65)
 
 class CoffeeCardNumEnum(Enum):
-    # 注意需要跟charge_plan_config.CardNumEnum一致
-    DEFAULT = ConfigItem('默认数量', desc='挑战体力计划外的副本时，按游戏内设数量')
+    # charge_plan_config.CardNumEnum
+    DEFAULT = ConfigItem(Lng.UI_K_F80E7F371B, desc='挑战体力计划外的副本时，按游戏内设数量')
     NUM_1 = ConfigItem('1', desc='挑战体力计划外的副本时，选择最少数量')
 
 
@@ -140,7 +140,6 @@ class CoffeeConfig(ApplicationConfig):
 
     def get_coffee_by_day(self, day: int) -> str:
         """
-        根据星期几获取对应的咖啡名称
         :param day: 1~7
         :return:
         """
@@ -162,7 +161,7 @@ class CoffeeConfig(ApplicationConfig):
     @property
     def predefined_team_idx(self) -> int:
         """
-        预备编队 -1代表游戏内默认
+        -1
         @return:
         """
         return self.get('predefined_team_idx', -1)
@@ -174,7 +173,6 @@ class CoffeeConfig(ApplicationConfig):
     @property
     def run_charge_plan_afterwards(self) -> bool:
         """
-        咖啡后 再次挑战体力计划
         @return:
         """
         return self.get('run_charge_plan_afterwards', False)

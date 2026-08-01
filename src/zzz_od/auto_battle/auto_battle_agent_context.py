@@ -9,6 +9,7 @@ from cv2.typing import MatLike
 from one_dragon.base.conditional_operation.state_recorder import StateRecord, StateRecorder
 from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.utils import cv2_utils, cal_utils
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.auto_battle.agent_state import agent_state_checker
 from zzz_od.auto_battle.auto_battle_state import BattleStateEnum
@@ -39,10 +40,10 @@ class AgentInfo:
                  ultimate_ready: bool = False,
                  matched_template_id: Optional[str] = None):
         self.agent: Agent = agent
-        self.matched_template_id: Optional[str] = matched_template_id  # 上次成功匹配的模板ID
-        self.energy: int = energy  # 能量
-        self.special_ready: bool = special_ready  # 特殊技
-        self.ultimate_ready: bool = ultimate_ready  # 终结技
+        self.matched_template_id: Optional[str] = matched_template_id  # ID
+        self.energy: int = energy  # See code.
+        self.special_ready: bool = special_ready  # See code.
+        self.ultimate_ready: bool = ultimate_ready  # See code.
 
 
 class TeamInfo:
@@ -50,11 +51,11 @@ class TeamInfo:
     def __init__(self, agent_names: Optional[List[str]] = None):
         self.agent_list: List[AgentInfo] = []
 
-        self.should_check_all_agents: bool = agent_names is None  # 是否应该检查所有角色
-        self.check_agent_same_times: int = 0  # 识别角色的相同次数
-        self.check_agent_diff_times: int = 0  # 识别角色的不同次数
+        self.should_check_all_agents: bool = agent_names is None  # See code.
+        self.check_agent_same_times: int = 0  # See code.
+        self.check_agent_diff_times: int = 0  # See code.
         self.update_agent_lock = threading.Lock()
-        self.agent_update_time: float = 0  # 识别角色的更新时间
+        self.agent_update_time: float = 0  # See code.
 
         if agent_names is not None:
             for agent_name in agent_names:
@@ -70,13 +71,12 @@ class TeamInfo:
                           ultimate_list: List[int],
                           update_time: float,) -> bool:
         """
-        更新角色列表
-        :param current_agent_list: 新的角色列表及匹配的模板ID
-        :param energy_list: 能量列表
-        :param special_list: 特殊技列表
-        :param ultimate_list: 终结技列表
-        :param update_time: 更新时间
-        :return: 本次是否更新了
+        :param current_agent_list: ID
+        :param energy_list: 
+        :param special_list: 
+        :param ultimate_list: 
+        :param update_time: 
+        :return:
         """
         with self.update_agent_lock:
 
@@ -85,9 +85,9 @@ class TeamInfo:
                     self.check_agent_diff_times = 0
                     self.check_agent_same_times += 1
 
-                    if self.check_agent_same_times >= 5:  # 连续5次一致时 就不验证了
+                    if self.check_agent_same_times >= 5:  # 5
                         self.should_check_all_agents = False
-                        log.debug("停止识别新角色")
+                        log.debug(*log_nt('Stop recognizing new characters'))
                 else:
                     self.check_agent_diff_times += 1
                     self.check_agent_same_times = 0
@@ -96,16 +96,16 @@ class TeamInfo:
                     self.check_agent_diff_times += 1
                     self.check_agent_same_times = 0
 
-                    if self.check_agent_diff_times >= 250:  # 0.02秒1次 大概5s不一致就重新识别 除了减员情况外基本不可能出现
+                    if self.check_agent_diff_times >= 250:  # 0.021 5s
                         self.should_check_all_agents = True
-                        log.debug("重新识别新角色")
+                        log.debug(*log_nt('Re-identify new character'))
                 else:
                     self.check_agent_diff_times = 0
                     self.check_agent_same_times += 0
 
             if not self.should_check_all_agents and not self.is_same_agent_list(current_agent_list):
-                # 如果已经确定角色列表了 那识别出来的应该是一样的
-                # 不一样的话 就不更新了
+                # See code.
+                # See code.
                 return False
 
             all_none: bool = True
@@ -113,15 +113,15 @@ class TeamInfo:
                 if agent is not None:
                     all_none = False
                     break
-            # 没有一个能识别到的话 也不更新
+            # See code.
             if all_none:
                 return False
 
-            if update_time < self.agent_update_time:  # 可能是过时的截图 这时候不更新
+            if update_time < self.agent_update_time:  # See code.
                 return False
             self.agent_update_time = update_time
 
-            # log.debug('当前角色列表 %s', [
+            # log.debug(' %s', [
             #     i.agent.agent_name if i.agent is not None else 'none'
             #     for i in self.agent_list
             # ])
@@ -134,7 +134,7 @@ class TeamInfo:
                 ultimate_ready = (ultimate_list[i] if i < len(ultimate_list) else 0) > 0
                 self.agent_list.append(AgentInfo(agent, energy, special_ready, ultimate_ready, matched_template_id))
 
-            # log.debug('更新后角色列表 %s 更新时间 %.4f',
+            # log.debug(' %s  %.4f',
             #           [i.agent.agent_name if i.agent is not None else 'none' for i in self.agent_list],
             #           update_time)
 
@@ -142,7 +142,6 @@ class TeamInfo:
 
     def is_same_agent_list(self, current_agent_list: List[Tuple[Optional[Agent], Optional[str]]]) -> bool:
         """
-        是否跟原来的角色列表一致 忽略顺序
         :param current_agent_list:
         :return:
         """
@@ -161,20 +160,10 @@ class TeamInfo:
 
         return True
 
-    def request_check_all_agents(self) -> None:
-        """
-        请求下一次识别时重新全量匹配所有角色
-        """
-        with self.update_agent_lock:
-            self.should_check_all_agents = True
-            self.check_agent_same_times = 0
-            self.check_agent_diff_times = 0
-
     def switch_next_agent(self, update_time: float) -> bool:
         """
-        切换到下一个代理人
-        :param update_time: 更新时间
-        :return: 是否更新了代理人列表
+        :param update_time: 
+        :return:
         """
         with self.update_agent_lock:
             if update_time < self.agent_update_time:
@@ -203,7 +192,7 @@ class TeamInfo:
 
             self.agent_list = next_agent_list
 
-            # log.debug('切换下一个 更新后角色列表 %s 更新时间 %.4f',
+            # log.debug('  %s  %.4f',
             #           [ i.agent.agent_name if i.agent is not None else 'none' for i in self.agent_list],
             #           update_time)
 
@@ -211,9 +200,8 @@ class TeamInfo:
 
     def switch_prev_agent(self, update_time: float) -> bool:
         """
-        切换到上一个代理人
-        :param update_time: 更新时间
-        :return: 是否更新了代理人列表
+        :param update_time: 
+        :return:
         """
         with self.update_agent_lock:
             if update_time < self.agent_update_time:
@@ -241,7 +229,7 @@ class TeamInfo:
                 next_agent_list.append(AgentInfo(None, 0))
             self.agent_list = next_agent_list
 
-            # log.debug('切换上一个 更新后角色列表 %s 更新时间 %.4f',
+            # log.debug('  %s  %.4f',
             #           [ i.agent.agent_name if i.agent is not None else 'none' for i in self.agent_list],
             #           update_time)
 
@@ -249,8 +237,7 @@ class TeamInfo:
 
     def get_agent_pos(self, agent: Agent) -> int:
         """
-        获取指定代理人在队伍当前的位置
-        :return: 如果存在就返回1~3 不存在就返回0
+        :return: 1~3 0
         """
         for i in range(len(self.agent_list)):
             if self.agent_list[i].agent is None:
@@ -261,8 +248,7 @@ class TeamInfo:
 
     def get_agent_pos_by_name(self, agent_name: str) -> int:
         """
-        根据代理人名称 获取指定代理人在队伍当前的位置
-        :return: 如果存在就返回1~3 不存在就返回0
+        :return: 1~3 0
         """
         switch_agent = None
         for agent_enum in AgentEnum:
@@ -289,25 +275,25 @@ class AutoBattleAgentContext:
         self.ctx: ZContext = ctx
         self.team_info: TeamInfo = TeamInfo()
 
-        # 识别锁 保证每种类型只有1实例在进行识别
+        # 1
         self._check_agent_lock = threading.Lock()
 
-        # 识别区域 先读取出来 不要每次用的时候再读取
+        # See code.
         self.area_agent_3_1: ScreenArea | None = None
         self.area_agent_3_2: ScreenArea | None = None
         self.area_agent_3_3: ScreenArea | None = None
         self.area_agent_2_2: ScreenArea | None = None
 
-        # 识别间隔
+        # See code.
         self._check_agent_interval: float = 0.5
 
-        # 上一次识别的时间
+        # See code.
         self._last_check_agent_time: float = 0
         self._last_switch_agent_time: float = 0
-        self._last_ultimate_time: float = 0  # 上次释放终结技的时间
+        self._last_ultimate_time: float = 0  # See code.
 
     def init_screen_area(self) -> None:
-        # 识别区域 先读取出来 不要每次用的时候再读取
+        # See code.
         self.area_agent_3_1: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '头像-3-1')
         self.area_agent_3_2: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '头像-3-2')
         self.area_agent_3_3: ScreenArea = self.ctx.screen_loader.get_area('战斗画面', '头像-3-3')
@@ -318,7 +304,7 @@ class AutoBattleAgentContext:
             auto_op: AutoBattleOperator,
     ) -> None:
         """
-        加载自动战斗操作器时的动作
+        Action when loading the auto-battle operator
         """
         self._check_agent_interval = auto_op.check_agent_interval
 
@@ -326,16 +312,16 @@ class AutoBattleAgentContext:
             self,
     ) -> None:
         """
-        自动战斗前的初始化
+        Initialization before auto battle
         """
         self.team_info: TeamInfo = TeamInfo()
-        # 上一次识别的时间
+        # See code.
         self._last_check_agent_time: float = 0
         self._last_switch_agent_time: float = 0
 
     def get_possible_agent_list(self) -> Optional[List[Tuple[Agent, Optional[str]]]]:
         """
-        获取用于匹配的候选角色列表
+        Get candidate agent list for matching
         """
         check_all: bool = False
         if self.team_info.should_check_all_agents:
@@ -354,7 +340,7 @@ class AutoBattleAgentContext:
 
     def check_agent_related(self, screen: MatLike, screenshot_time: float) -> None:
         """
-        判断角色相关内容 并发送事件
+        Determine agent-related content and send events
         :return:
         """
         if not self._check_agent_lock.acquire(blocking=False):
@@ -362,19 +348,15 @@ class AutoBattleAgentContext:
 
         try:
             if screenshot_time - self._last_check_agent_time < cal_utils.random_in_range(self._check_agent_interval):
-                # 还没有达到识别间隔
+                # See code.
                 return
             self._last_check_agent_time = screenshot_time
 
             screen_agent_list = self._check_agent_in_parallel(screen)
-            if self._should_force_check_all_agents(screen_agent_list):
-                self.team_info.request_check_all_agents()
-                self._last_check_agent_time = 0
-
             energy_state_list, special_state_list, ultimate_state_list, other_state_list = self._check_all_agent_state(screen, screenshot_time, screen_agent_list)
 
             update_state_record_list = []
-            # 尝试更新代理人列表 成功的话 更新状态记录
+            # See code.
             if self.team_info.update_agent_list(
                     screen_agent_list,
                     [(i.value if i is not None else 0) for i in energy_state_list],
@@ -385,34 +367,19 @@ class AutoBattleAgentContext:
                 for i in self._get_agent_state_records(screenshot_time):
                     update_state_record_list.append(i)
 
-                # 只有代理人列表更新成功 本次识别的状态才可用
+                # See code.
                 for i in other_state_list:
                     update_state_record_list.append(i)
 
             self.ctx.auto_battle_context.state_record_service.batch_update_states(update_state_record_list)
         except Exception:
-            log.error('识别画面角色失败', exc_info=True)
+            log.error(*log_nt('Recognize screen character failed'), exc_info=True)
         finally:
             self._check_agent_lock.release()
 
-    def _should_force_check_all_agents(self, screen_agent_list: List[Tuple[Agent | None, str | None]]) -> bool:
-        """
-        当前处于战斗画面，但一个角色都识别不到时，下一次强制重新全量识别。
-        这样可以兼容战斗内队伍循环切换的新模式，同时避免常驻全量识别带来的性能压力。
-        """
-        if self.team_info.should_check_all_agents:
-            return False
-
-        for agent, _ in screen_agent_list:
-            if agent is not None:
-                return False
-
-        log.debug('当前识别不到任何角色，下一次截图强制重新识别所有角色')
-        return True
-
     def _check_agent_in_parallel(self, screen: MatLike) -> List[Tuple[Agent, Optional[str]]]:
         """
-        并发识别角色
+        Concurrently identify agents
         :return:
         """
         area_rect = [
@@ -453,14 +420,14 @@ class AutoBattleAgentContext:
                 result_agent, result_template_id = future.result()
                 result_agent_list.append((result_agent, result_template_id))
             except Exception:
-                log.error('识别角色头像失败', exc_info=True)
+                log.error(*log_nt('Recognize character avatar failed'), exc_info=True)
                 result_agent_list.append((None, None))
 
-        if result_agent_list[1][0] is not None and result_agent_list[2][0] is not None:  # 3人
+        if result_agent_list[1][0] is not None and result_agent_list[2][0] is not None:  # 3
             current_agent_list = result_agent_list[:3]
-        elif result_agent_list[3][0] is not None:  # 2人
+        elif result_agent_list[3][0] is not None:  # 2
             current_agent_list = [result_agent_list[0], result_agent_list[3]]
-        else:  # 1人
+        else:  # 1
             current_agent_list = [result_agent_list[0]]
 
         return current_agent_list
@@ -472,24 +439,22 @@ class AutoBattleAgentContext:
         possible_agents: List[Tuple[Agent, Optional[str]]],
     ) -> Tuple[Optional[Agent], Optional[str]]:
         """
-        在候选列表中匹配角色
         Args:
-            img: 裁剪好的头像图片
-            is_front: 识别的是否前台角色
-            possible_agents: 需要识别的代理人列表
+            img: 
+            is_front: 
+            possible_agents: 
 
         Returns:
-            匹配命中的代理人和对应的皮肤模板
         """
-        # 代理人和皮肤多了之后 容易有头像相似度高 因此需要匹配度最高的 见 issue #1695
+        # issue #1695
         best_agent: Agent | None = None
         best_template_id: str | None = None
         best_confidence: float = 0
 
         prefix = "avatar_1_" if is_front else "avatar_2_"
-        # 构造待匹配的模板列表
-        # 1. 优先使用上次成功匹配的ID
-        # 2. 其他所有可用的模板
+        # See code.
+        # 1. ID
+        # 2.
         priority_list: list[list[tuple[Agent, str]]] = [[], []]
         for agent, specific_template_id in possible_agents:
             for t_id in agent.template_id_list:
@@ -498,7 +463,7 @@ class AutoBattleAgentContext:
                 else:
                     priority_list[1].append((agent, t_id))
 
-        # 按优先级进行匹配
+        # See code.
         for agent_template_list in priority_list:
             for agent, template_id in agent_template_list:
                 template_name = prefix + template_id
@@ -519,10 +484,9 @@ class AutoBattleAgentContext:
 
     def _check_agent_state_in_parallel(self, screen: MatLike, screenshot_time: float, agent_state_list: List[CheckAgentState]) -> List[StateRecord]:
         """
-        并行识别多个角色状态
-        :param screen: 游戏画面
-        :param screenshot_time: 截图时间
-        :param agent_state_list: 需要识别的状态列表
+        :param screen: 
+        :param screenshot_time: 
+        :param agent_state_list: 
         :return:
         """
         future_list: List[Future] = []
@@ -536,16 +500,15 @@ class AutoBattleAgentContext:
                 if record is not None:
                     result_list.append(record)
             except Exception:
-                log.error('识别角色状态失败', exc_info=True)
+                log.error(*log_nt('Recognize character status failed'), exc_info=True)
 
         return result_list
 
     def _check_agent_state(self, screen: MatLike, screenshot_time: float, to_check: CheckAgentState) -> Optional[StateRecord]:
         """
-        识别一个角色状态
         :param screen:
         :param screenshot_time:
-        :param to_check: 需要识别的状态
+        :param to_check: 
         :return:
         """
         value: int = -1
@@ -554,7 +517,7 @@ class AutoBattleAgentContext:
         value = check_method(ctx=self.ctx, screen=screen, state_def=state, total=to_check.total, pos=to_check.pos)
 
         if value > -1 and value >= state.min_value_trigger_state:
-            # 对于切人-冷却和格挡破碎，值为0时视为清除信号
+            # -，0
             should_clear = False
             if state.state_name in [CommonAgentStateEnum.SWITCH_BAN.value.state_name,
                                     CommonAgentStateEnum.GUARD_BREAK.value.state_name]:
@@ -567,14 +530,14 @@ class AutoBattleAgentContext:
                                screen_agent_list: List[Tuple[Agent, Optional[str]]]
                                ) -> Tuple[List[StateRecord], List[StateRecord], List[StateRecord], List[StateRecord]]:
         """
-        识别所有需要的角色状态
-        - 能量条
-        - 角色独有状态
-        - 血量扣减
-        :param screen: 游戏画面
-        :param screenshot_time: 截图时间
-        :param screen_agent_list: 当前截图的角色列表
-        :return: 三个状态记录 能量、终结技、角色状态
+        Identify all required agent states
+        - Energy bar
+        - Agent-specific state
+        - HP reduction
+        :param screen: game screen
+        :param screenshot_time: screenshot timestamp
+        :param screen_agent_list: agent list from current screenshot
+        :return: three state records: energy, ultimate, agent state
         """
 
         if screen_agent_list is None or len(screen_agent_list) == 0:
@@ -583,7 +546,7 @@ class AutoBattleAgentContext:
         total = len(screen_agent_list)
         to_check_list: List[CheckAgentState] = []
 
-        # 能量、特殊技、终结技
+        # 、、
         if total == 3:
             energy_state_list = [
                 CommonAgentStateEnum.ENERGY_31.value,
@@ -627,7 +590,7 @@ class AutoBattleAgentContext:
         for ultimate_state in ultimate_state_list:
             to_check_list.append(CheckAgentState(ultimate_state))
 
-        # 角色独有状态
+        # See code.
         for idx in range(total):
             agent, _ = screen_agent_list[idx]
             if agent is None:
@@ -637,12 +600,12 @@ class AutoBattleAgentContext:
             for state in agent.state_list:
                 to_check_list.append(CheckAgentState(state, total, idx + 1))
 
-        # 格挡破碎
+        # See code.
         to_check_list.append(CheckAgentState(CommonAgentStateEnum.GUARD_BREAK.value))
-        # 切人-冷却
+        # -
         to_check_list.append(CheckAgentState(CommonAgentStateEnum.SWITCH_BAN.value))
 
-        # 血量扣减
+        # See code.
         if len(screen_agent_list) == 3:
             state = CommonAgentStateEnum.LIFE_DEDUCTION_31.value
         else:
@@ -663,10 +626,10 @@ class AutoBattleAgentContext:
 
     def switch_next_agent(self, update_time: float, update_state: bool = True, check_agent: bool = False) -> List[StateRecord]:
         """
-        代理人列表 切换下一个
-        :param update_time: 更新时间
-        :param update_state: 是否更新状态
-        :param check_agent: 下一次截图是否需要识别代理人。普通切人场景可能会切错人（目标代理人还没有离场 没法再次切上场） 需要尽量快识别截图来更正代理人
+        Switch to the next agent in the agent list
+        :param update_time: update time
+        :param update_state: whether to update state
+        :param check_agent: whether the next screenshot needs to identify the agent. In normal switching scenarios, the wrong agent might be switched (the target agent hasn't left the field yet and cannot be switched back), so the screenshot needs to be identified as quickly as possible to correct the agent.
         """
         if self.team_info.switch_next_agent(update_time):
             if check_agent:
@@ -679,10 +642,10 @@ class AutoBattleAgentContext:
 
     def switch_prev_agent(self, update_time: float, update_state: bool = True, check_agent: bool = False) -> List[StateRecord]:
         """
-        代理人列表 切换上一个
-        :param update_time: 更新时间
-        :param update_state: 是否更新状态
-        :param check_agent: 下一次截图是否需要识别代理人。普通切人场景可能会切错人（目标代理人还没有离场 没法再次切上场） 需要尽量快识别截图来更正代理人
+        Switch to the previous agent in the agent list
+        :param update_time: update time
+        :param update_state: whether to update state
+        :param check_agent: whether the next screenshot needs to identify the agent. In normal switching scenarios, the wrong agent might be switched (the target agent hasn't left the field yet and cannot be switched back), so the screenshot needs to be identified as quickly as possible to correct the agent.
         """
         if self.team_info.switch_prev_agent(update_time):
             if check_agent:
@@ -695,12 +658,11 @@ class AutoBattleAgentContext:
 
     def switch_quick_assist(self, update_time: float, update_state: bool = True) -> Tuple[int, List[StateRecord]]:
         """
-        切换到快速支援的角色
-        :param update_time: 更新时间
-        :param update_state: 是否更新状态
+        :param update_time: 
+        :param update_state: 
         :return:
         """
-        # 由于快速支援没法固定是上一个或者下一个 因此要靠快速支援的识别结果来判断是哪个角色
+        # See code.
         switch_agent: Optional[Agent] = None
         latest_recorder: Optional[StateRecorder] = None
         for agent_enum in AgentEnum:
@@ -718,22 +680,22 @@ class AutoBattleAgentContext:
             return 0, []
 
         target_agent_pos = self.team_info.get_agent_pos(switch_agent)
-        if target_agent_pos == 2:  # 在下一个
+        if target_agent_pos == 2:  # See code.
             return target_agent_pos, self.switch_next_agent(update_time, update_state=update_state)
-        elif target_agent_pos == 3:  # 在上一个
+        elif target_agent_pos == 3:  # See code.
             return target_agent_pos, self.switch_prev_agent(update_time, update_state=update_state)
         else:
             return 0, []
 
     def chain_left(self, update_time: float, update_state: bool = True) -> List[StateRecord]:
         """
-        连携技-左
+        -
         :return:
         """
-        # 由于连携有邦布的存在 因此要特殊判断切换的角色
+        # See code.
         chain_name_list = self.get_chain_name()
 
-        # 没有识别到的情况 就默认使用上一个
+        # See code.
         if len(chain_name_list) < 1:
             return self.switch_prev_agent(update_time, update_state=update_state)
 
@@ -742,7 +704,7 @@ class AutoBattleAgentContext:
         else:
             agent_name = chain_name_list[0]
 
-        # 通过状态重构逻辑强制设置正确的角色状态
+        # See code.
         states = self._force_reconstruct_agent_states(agent_name, update_time)
 
         if update_state:
@@ -752,13 +714,13 @@ class AutoBattleAgentContext:
 
     def chain_right(self, update_time: float, update_state: bool = True) -> List[StateRecord]:
         """
-        连携技-右
+        -
         :return:
         """
-        # 由于连携有邦布的存在 因此要特殊判断切换的角色
+        # See code.
         chain_name_list = self.get_chain_name()
 
-        # 有识别到的情况 就默认使用上一个
+        # See code.
         if len(chain_name_list) < 2:
             return self.switch_next_agent(update_time, update_state=update_state)
 
@@ -767,7 +729,7 @@ class AutoBattleAgentContext:
         else:
             agent_name = chain_name_list[1]
 
-        # 通过状态重构逻辑强制设置正确的角色状态
+        # See code.
         states = self._force_reconstruct_agent_states(agent_name, update_time)
 
         if update_state:
@@ -777,7 +739,7 @@ class AutoBattleAgentContext:
 
     def get_chain_name(self) -> List[str]:
         """
-        获取连携的名称
+        Get the chain attack name
         :return:
         """
         result = []
@@ -801,11 +763,10 @@ class AutoBattleAgentContext:
 
     def switch_by_agent_name(self, agent_name: str, update_time: float, update_state: bool = True) -> Tuple[int, List[StateRecord]]:
         """
-        根据代理人名称进行切换
         :param agent_name:
         :param update_time:
         :param update_state:
-        :return: 目标代理人的位置 切换导致的状态更新
+        :return:
         """
         switch_agent = None
         for agent_enum in AgentEnum:
@@ -816,55 +777,54 @@ class AutoBattleAgentContext:
             return 0, []
 
         target_agent_pos = self.team_info.get_agent_pos(switch_agent)
-        if target_agent_pos == 2:  # 在下一个
+        if target_agent_pos == 2:  # See code.
             return target_agent_pos, self.switch_next_agent(update_time, update_state=update_state, check_agent=True)
-        elif target_agent_pos == 3:  # 在上一个
+        elif target_agent_pos == 3:  # See code.
             return target_agent_pos, self.switch_prev_agent(update_time, update_state=update_state, check_agent=True)
         else:
             return 0, []
 
     def _force_reconstruct_agent_states(self, new_front_agent_name: str, update_time: float) -> List[StateRecord]:
         """
-        强制重构所有角色状态，确保前台角色状态绝对正确。
-        这个方法会重排队伍列表，然后生成所有角色的状态。
-        :param new_front_agent_name: 新前台角色的名称
-        :param update_time: 更新时间
-        :return: 需要应用的状态记录列表
+        Forcefully reconstruct all agent states to ensure the front agent state is absolutely correct.
+        This method rearranges the team list and then generates states for all agents.
+        :param new_front_agent_name: name of the new front agent
+        :param update_time: update time
+        :return: list of state records to apply
         """
         with self.team_info.update_agent_lock:
             if not self.team_info.agent_list:
                 return []
 
-            # 如果目标已经是前台角色，则不进行任何操作
+            # ，
             if (self.team_info.agent_list[0].agent and
                     self.team_info.agent_list[0].agent.agent_name == new_front_agent_name):
                 return []
 
             target_agent_info = None
             other_agent_infos = []
-            # 找到目标角色，并将其余角色放入另一个列表
+            # ，
             for agent_info in self.team_info.agent_list:
                 if agent_info.agent and agent_info.agent.agent_name == new_front_agent_name:
                     target_agent_info = agent_info
                 else:
                     other_agent_infos.append(agent_info)
 
-            # 如果没在队伍里找到目标角色，则不进行任何操作
+            # ，
             if target_agent_info is None:
                 return []
 
-            # 构建新的列表，目标角色在第一位
+            # ，
             self.team_info.agent_list = [target_agent_info] + other_agent_infos
             self.team_info.agent_update_time = update_time
 
-        # 使用通用的状态生成函数来创建所有更新记录
+        # See code.
         return self._get_agent_state_records(update_time, switch=True)
 
     def _get_agent_state_records(self, update_time: float, switch: bool = False) -> List[StateRecord]:
         """
-        获取代理人相关的状态
         :param update_time:
-        :param switch: 是否切换角色
+        :param switch: 
         :return:
         """
         state_records = []
@@ -872,7 +832,7 @@ class AutoBattleAgentContext:
             prefix = '前台-' if i == 0 else ('后台-%d-' % i)
             agent_info = self.team_info.agent_list[i]
 
-            # 需要识别到角色的状态
+            # See code.
             agent = agent_info.agent
             if agent is not None:
                 state_records.append(StateRecord(prefix + agent.agent_name, update_time))
@@ -887,24 +847,24 @@ class AutoBattleAgentContext:
 
                 state_records.append(StateRecord(f'{agent.agent_name}-能量', update_time, agent_info.energy))
 
-                # 只有距离上次切换超过0.3秒才更新终结技和特殊技状态，防止丢失
+                # 0.3，
                 if update_time - self._last_switch_agent_time >= 0.1:
                     state_records.append(StateRecord(f'{agent.agent_name}-终结技可用', update_time, is_clear=not agent_info.ultimate_ready))
                     state_records.append(StateRecord(f'{agent.agent_name}-特殊技可用', update_time, is_clear=not agent_info.special_ready))
 
-            # 特殊技和终结技的按钮
+            # See code.
             if i == 0:
                 state_records.append(StateRecord(BattleStateEnum.STATUS_SPECIAL_READY.value, update_time, is_clear=not agent_info.special_ready))
                 state_records.append(StateRecord(BattleStateEnum.STATUS_ULTIMATE_READY.value, update_time, is_clear=not agent_info.ultimate_ready))
 
-                # 自动释放终结技逻辑
+                # See code.
                 if (agent_info.ultimate_ready and
                     self.ctx.auto_battle_context.auto_ultimate_enabled and
                     self.ctx.auto_battle_context.auto_op is not None and
                     self.ctx.auto_battle_context.auto_op.is_running):
-                    # 前台角色终结技可用，且配置已开启，且自动战斗正在运行
-                    if update_time - self._last_ultimate_time > 2.0:  # 冷却时间2秒，防止重复释放
-                        log.info(f'检测到前台角色 {agent.agent_name} 终结技可用，增加状态[自定义-终结技被强制释放]')
+                    # ，，
+                    if update_time - self._last_ultimate_time > 2.0:  # 2，
+                        log.info(*log_pt('Detected front character %(p0)s ultimate available, add state [Custom-Ultimate forced release]', agent.agent_name))
                         state_records.append(StateRecord('自定义-终结技被强制释放', update_time, is_clear=False))
                         self._last_ultimate_time = update_time
 
@@ -916,7 +876,7 @@ class AutoBattleAgentContext:
 
     def after_app_shutdown(self) -> None:
         """
-        App关闭后进行的操作 关闭一切可能资源操作
+        Operations after app shutdown: close all possible resource operations
         """
         _battle_agent_context_executor.shutdown(wait=False, cancel_futures=True)
 

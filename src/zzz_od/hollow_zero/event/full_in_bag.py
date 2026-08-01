@@ -4,13 +4,13 @@ from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.game_data.hollow_zero_event import HollowZeroSpecialEvent
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class FullInBag(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        确定出现事件后调用
         :param ctx:
         """
         ZOperation.__init__(
@@ -18,7 +18,7 @@ class FullInBag(ZOperation):
             op_name=gt(HollowZeroSpecialEvent.FULL_IN_BAG.value.event_name, 'game')
         )
 
-    @operation_node(name='丢弃', is_start_node=True)
+    @operation_node(Lng.OP_K_B0EF904897, is_start_node=True)
     def drop(self) -> OperationRoundResult:
         return self.round_by_ocr_and_click(self.last_screenshot, '丢弃',
                                            success_wait=1, retry_wait=1)

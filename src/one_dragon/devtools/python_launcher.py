@@ -14,101 +14,52 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from colorama import Fore, Style, init
-
 from one_dragon.utils.i18_utils import gt
-from one_dragon.utils.log_utils import (
-    LoggerConfig,
-    configure_logger,
-    get_log_file_path,
-)
-from one_dragon.utils.log_utils import (
-    log as framework_log,
-)
 
 if TYPE_CHECKING:
     from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
 
-PYTHON_LAUNCHER_FRAMEWORK_LOG_FILE_NAME = 'python_launcher_framework.log'
-
-# 初始化 colorama
+# colorama
 init(autoreset=True)
 
-
-def print_message(message: str, level: str = "INFO", flush: bool = False) -> None:
-    # 打印消息，带有时间戳和日志级别
+def print_message(message, level="INFO"):
+    # ，
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S,%f")[:-3]
-    colors = {
-        "DEBUG": Fore.WHITE,
-        "INFO": Fore.CYAN,
-        "WARNING": Fore.YELLOW,
-        "ERROR": Fore.YELLOW + Style.BRIGHT,
-        "PASS": Fore.GREEN,
-    }
+    colors = {"INFO": Fore.CYAN, "ERROR": Fore.YELLOW + Style.BRIGHT, "PASS": Fore.GREEN}
     color = colors.get(level, Fore.WHITE)
-    if flush:
-        print(f"{timestamp} | {color}{level}{Style.RESET_ALL} | {message}", end='\r', flush=True)
-    else:
-        print(f"{timestamp} | {color}{level}{Style.RESET_ALL} | {message}")
+    print(f"{timestamp} | {color}{level}{Style.RESET_ALL} | {message}")
 
-
-def create_git_progress_callback():
-    def _report(_progress: float, message: str) -> None:
-        refresh = '%' in message and 'done' not in message.lower()
-        print_message(message, 'INFO', flush=refresh)
-
-    return _report
-
-
-def _configure_runtime_logger() -> None:
+def verify_working_directory():
+    # See code.
     if getattr(sys, 'frozen', False):
-        log_dir = Path(sys.executable).resolve().parent / '.log'
-        log_dir.mkdir(parents=True, exist_ok=True)
-        log_file_path = str(log_dir / PYTHON_LAUNCHER_FRAMEWORK_LOG_FILE_NAME)
-    else:
-        log_file_path = get_log_file_path(default_name=PYTHON_LAUNCHER_FRAMEWORK_LOG_FILE_NAME)
+        cwd = os.path.dirname(sys.executable)
 
-    configure_logger(
-        framework_log,
-        LoggerConfig(
-            log_file_path=log_file_path,
-            add_console_handler=False,
-            propagate=False,
-        ),
-    )
-
-def verify_working_directory() -> str:
-    """切换并校验启动器工作目录。
-
-    Returns:
-        启动器使用的工作目录。
-    """
-    if getattr(sys, 'frozen', False):
-        cwd = str(Path(sys.executable).resolve().parent)
-    else:
+    # ，
+    if not cwd:
         cwd = os.getcwd()
 
     os.chdir(cwd)
     print_message(f"当前工作目录：{cwd}", "INFO")
 
-    # 验证路径是否存在问题
+    # See code.
     if any('\u4e00' <= char <= '\u9fff' for char in cwd):
-        print_message("路径包含中文字符", "ERROR")
+        print_message(gt('Path contains Chinese characters'), "ERROR")
         sys.exit(1)
     if ' ' in cwd:
-        print_message("路径中存在空格", "ERROR")
+        print_message(gt('Spaces present in path'), "ERROR")
         sys.exit(1)
-    print_message("目录核验通过", "PASS")
+    print_message(gt('Directory Verification Passed'), "PASS")
 
     return cwd
 
 def configure_environment(ctx: OneDragonEnvContext, cwd):
     uv_path = ctx.env_config.uv_path
     if not uv_path or not os.path.exists(uv_path):
-        print_message("获取 UV 路径失败，请运行安装程序。", "ERROR")
+        print_message(gt('Failed to get UV path, please run the installer.'), "ERROR")
         sys.exit(1)
 
-    # 配置环境变量
-    print_message("开始配置环境变量...", "INFO")
+    # See code.
+    print_message(gt('Start configuring environment variables...'), "INFO")
     os.environ.update({
         'PYTHONPATH': os.path.join(cwd, "src"),
         'UV_DEFAULT_INDEX': ctx.env_config.pip_source,
@@ -143,15 +94,15 @@ def execute_python_script(
         print_message(f"PYTHONPATH 设置错误，无法找到 {app_file_path}", "ERROR")
         sys.exit(1)
 
-    # 构建 uv run 命令参数
+    # uv run
     run_args = ['run', '--frozen', '-m', app_module]
     if args:
         run_args.extend(args)
         print_message(f"传递参数：{' '.join(args)}", "INFO")
 
-    # 构建 PowerShell 命令参数列表
+    # PowerShell
     def escape_powershell_arg(arg):
-        # 转义 PowerShell 中的特殊字符
+        # PowerShell
         return arg.replace("'", "''").replace('"', '""')
 
     escaped_args = [escape_powershell_arg(arg) for arg in run_args]
@@ -159,10 +110,10 @@ def execute_python_script(
 
     if piped and os.name == 'nt':
 
-        # 创建Job对象
-        # 用于管理进程组，解决 `taskkill /f /im OneDragon-Launcher.exe` 后Python.exe进程仍然存活的问题
-        # 设置JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE后， OneDragon-Launcher.exe 退出后将会kill掉所有分配进Job对象的子进程
-        # （若希望进程从中jobobject逃离，则需要设置 JOB_OBJECT_LIMIT_BREAKAWAY_OK，并设置创建进程时使用 creationflags=subprocess.CREATE_BREAKAWAY_FROM_JOB）
+        # Job
+        # ， `taskkill /f /im OneDragon-Launcher.exe` Python.exe
+        # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE， OneDragon-Launcher.exe killJob
+        # （jobobject， JOB_OBJECT_LIMIT_BREAKAWAY_OK， creationflags=subprocess.CREATE_BREAKAWAY_FROM_JOB）
         # https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects
         # https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information
         kernel32 = ctypes.windll.kernel32
@@ -216,8 +167,8 @@ def execute_python_script(
         ):
             kernel32.CloseHandle(job_handle)
             raise OSError("SetInformationJobObject failed")
-        # 创建进程
-        # stdout, stderr 设置为 None 将会输出到当前程序相应的管道中
+        # See code.
+        # stdout, stderr  None
 
         process = subprocess.Popen(
             [uv_path] + run_args,
@@ -229,7 +180,7 @@ def execute_python_script(
             encoding='utf-8'
         )
 
-        # 将进程加入Job对象
+        # Job
         if not kernel32.AssignProcessToJobObject(job_handle, process._handle):
             try:
                 process.terminate()
@@ -237,14 +188,14 @@ def execute_python_script(
                 kernel32.CloseHandle(job_handle)
             raise OSError("AssignProcessToJobObject failed")
 
-        # 注册退出处理函数，当前程序退出时，尝试主动关闭Job对象
+        # ，，Job
         def _cleanup():
             with contextlib.suppress(Exception):
                 kernel32.CloseHandle(job_handle)
         atexit.register(_cleanup)
 
-        # 注册信号处理，当前程序收到CTRL+C信号时，将信号传递给python子进程，这会使得 `process.wait()` 退出, 并得到返回值
-        # 此时控制台打印的错误信息是子进程输出的
+        # ，CTRL+C，python， `process.wait()` ,
+        # See code.
         def _on_signal(signum, frame):
             try:
                 process.send_signal(signal.CTRL_BREAK_EVENT)
@@ -254,17 +205,17 @@ def execute_python_script(
         with contextlib.suppress(Exception):
             signal.signal(signal.SIGTERM, _on_signal)
 
-        # 等待进程结束
+        # See code.
         exit_code = 0
         try:
             exit_code = process.wait()
         finally:
             ctypes.windll.kernel32.CloseHandle(job_handle)
-        # 如果子进程退出码不为0，则以同样的退出码退出当前程序
+        # 0，
         if exit_code != 0:
             sys.exit(exit_code)
     else:
-        # 构建 PowerShell 命令
+        # PowerShell
         powershell_command = [
             "Start-Process",
             f"'{escape_powershell_arg(uv_path)}'",
@@ -274,56 +225,39 @@ def execute_python_script(
             "-PassThru"
         ]
         full_command = " ".join(powershell_command)
-        # 使用 subprocess.Popen 启动新的 PowerShell 窗口并执行命令
+        # subprocess.Popen  PowerShell
         subprocess.Popen(
             ["powershell", "-Command", full_command],
             creationflags=subprocess.CREATE_NO_WINDOW if no_windows else 0
         )
-        print_message("等待主界面弹出...", "INFO")
+        print_message(gt('One-click task is starting, about 3+ seconds...'), "INFO")
 
 def fetch_latest_code(ctx: OneDragonEnvContext) -> None:
     """
-    获取最新代码
+    Fetch the latest code.
     """
     if not ctx.env_config.auto_update_code:
-        print_message(gt('未开启代码自动更新，跳过'), "INFO")
+        print_message(gt('Auto code update not enabled, skipping'), "INFO")
         return
-    _configure_runtime_logger()
-    progress_callback = create_git_progress_callback()
-    success, msg = ctx.git_service.fetch_latest_code(progress_callback=progress_callback)
+    print_message(gt('Start fetching latest code...'), "INFO")
+    success, msg = ctx.git_service.fetch_latest_code()
     if success:
-        print_message(gt('代码更新完成'), "PASS")
+        print_message(gt('Latest code fetched successfully'), "PASS")
     else:
-        print_message(f"{gt('代码更新失败')}: {msg}", "ERROR")
+        print_message(f'代码更新失败 {msg}', "ERROR")
 
-
-def sync_dependencies(ctx: OneDragonEnvContext) -> None:
-    """按需同步运行依赖。"""
-    print_message("开始检查运行环境...", "INFO")
-    success, msg = ctx.python_service.uv_sync_runtime_dependencies()
-    print_message(msg, "PASS" if success else "ERROR")
-    if not success:
-        with contextlib.suppress(EOFError):
-            input("请重新启动程序；若问题仍然存在，请下载最新安装器重新配置运行环境。按回车键退出...")
-        sys.exit(1)
-
-
-def run_python(app_path, no_windows: bool = True, args: list[str] | None = None, piped: bool = False) -> None:
-    # 主函数
+def run_python(app_path, no_windows: bool = True, args: list | None = None, piped: bool = False):
+    # See code.
     try:
-        from one_dragon.version import __version__
-        print_message(f"OneDragon 启动器 {__version__}", "INFO")
         cwd = verify_working_directory()
         from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
         ctx = OneDragonEnvContext()
         configure_environment(ctx, cwd)
         fetch_latest_code(ctx)
-        sync_dependencies(ctx)
         execute_python_script(ctx, app_path, no_windows, args, piped)
     except SystemExit as e:
         print_message(f"程序已退出，状态码：{e.code}", "ERROR")
-        raise
     except Exception as e:
         print_message(f"出现未处理的异常：{e}", "ERROR")
     finally:
-        time.sleep(5)
+        time.sleep(3)

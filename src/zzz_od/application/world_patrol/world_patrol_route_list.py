@@ -2,13 +2,13 @@ from enum import StrEnum
 
 
 class RouteListType(StrEnum):
-    """路线列表类型"""
-    WHITELIST = 'whitelist'  # 白名单
-    BLACKLIST = 'blacklist'  # 黑名单
+    """Route list type"""
+    WHITELIST = 'whitelist'  # See code.
+    BLACKLIST = 'blacklist'  # See code.
 
 
 class WorldPatrolRouteList:
-    """世界巡逻路线列表"""
+    """World patrol route list"""
     
     def __init__(
             self,
@@ -21,15 +21,15 @@ class WorldPatrolRouteList:
         self.route_items: list[str] = [] if route_items is None else route_items
         
     def add_route(self, route_full_id: str):
-        """添加单条路线"""
+        """Add a single route"""
         self.route_items.append(route_full_id)
             
     def remove_route(self, route_full_id: str):
-        """移除路线"""
+        """Remove a route"""
         self.route_items.remove(route_full_id)
             
     def move_route(self, from_index: int, to_index: int):
-        """移动路线顺序"""
+        """Move route order"""
         if 0 <= from_index < len(self.route_items) and 0 <= to_index < len(self.route_items):
             item = self.route_items.pop(from_index)
             self.route_items.insert(to_index, item)

@@ -1,95 +1,65 @@
 import ctypes
 import importlib
 import sys
-from pathlib import Path
 
 from one_dragon.launcher.exe_launcher import ExeLauncher
+from one_dragon.i18n import Lng
+from one_dragon.utils.log_i18n import log_pt
+from one_dragon.utils.log_utils import log
 
 
 class RuntimeLauncher(ExeLauncher):
-    """集成启动器基类
+    """
+    Integrated launcher base class
 
-    将 Python 运行时嵌入到应用目录中的启动器。
-    提供代码同步、控制台隐藏等通用功能。
+    Launcher that embeds Python runtime into the application directory.
+    Provides common features such as code synchronization and console hiding.
     """
 
     def __init__(self, description: str, version: str) -> None:
         ExeLauncher.__init__(self, description, version)
 
     def _sync_code(self) -> None:
-        """同步代码：首次运行时克隆，后续运行时自动更新"""
+        """Sync code: clone on first run, auto-update on subsequent runs"""
         pre_modules = set(sys.modules)
 
-        from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
+        from one_dragon.envs.env_config import EnvConfig
+        from one_dragon.envs.git_service import GitService
+        from one_dragon.envs.project_config import ProjectConfig
         from one_dragon.utils.i18_utils import gt
-        from one_dragon.utils.log_utils import log
-        from one_dragon.version import __version__
-        log.info(f"OneDragon 集成启动器 {__version__}")
 
-        env_context = OneDragonEnvContext()
-        env_config = env_context.env_config
-        git_service = env_context.git_service
+        env_config = EnvConfig()
+        git_service = GitService(ProjectConfig(), env_config)
         first_run = not git_service.check_repo_exists()
 
         if not first_run and not env_config.auto_update_code:
-            log.info(gt('未开启代码自动更新，跳过'))
+            log.info(gt(Lng.UI_K_BE0E8EDB81))
             return
 
-        last_progress_printed = False
-
-        def log_progress(_progress: float, message: str) -> None:
-            nonlocal last_progress_printed
-            refresh = '%' in message and 'done' not in message.lower()
-            if refresh:
-                print(message, end='\r', flush=True)
-                last_progress_printed = True
-                return
-
-            if last_progress_printed:
-                print(' ' * 120, end='\r', flush=True)
-                last_progress_printed = False
-
-            log.info(message)
-
-        log.info(gt('首次运行，正在同步代码仓库...') if first_run else gt('正在检查代码更新...'))
-        success, msg = git_service.fetch_latest_code(log_progress)
+        log.info(gt(Lng.UI_K_F8410135A6) if first_run else gt(Lng.UI_K_0A846F5305))
+        success, msg = git_service.fetch_latest_code()
 
         if success:
-            log.info(gt('代码仓库同步完成') if first_run else gt('代码更新检查完成'))
-            # 清除同步过程中加载的源码模块，避免主程序使用旧版本
-            self._clear_src_modules(pre_modules)
+            log.info(gt(Lng.UI_K_69A3551AF3) if first_run else gt(Lng.UI_K_54343D5DA0))  # ，
+            for name in set(sys.modules) - pre_modules:
+                del sys.modules[name]
             importlib.invalidate_caches()
         elif first_run:
-            log.info(f"{gt('代码仓库同步失败')}: {msg}")
+            log.info(*log_pt('%(p0)s: %(p1)s', gt(Lng.UI_K_AF0A77F431), msg))
             sys.exit(1)
         else:
-            log.info(f"{gt('代码更新失败')}: {msg}")
-
-    @staticmethod
-    def _clear_src_modules(pre_modules: set[str]) -> None:
-        """清除同步期间加载的源码模块，不清除运行时和第三方模块。"""
-        src_dir = (Path(sys.executable).parent / 'src').resolve()
-        if not src_dir.is_dir():
-            return
-
-        for name in set(sys.modules) - pre_modules:
-            module = sys.modules.get(name)
-            module_file = getattr(module, '__file__', None)
-            if module_file is None or not Path(module_file).resolve().is_relative_to(src_dir):
-                continue
-
-            del sys.modules[name]
+            log.info(*log_pt('%(p0)s: %(p1)s', gt(Lng.UI_K_573C7A0C10), msg))
 
     @staticmethod
     def _hide_console() -> None:
-        """隐藏控制台窗口，用于 GUI 模式"""
+        """Hide console window, used for GUI mode"""
         hwnd = ctypes.windll.kernel32.GetConsoleWindow()
         if hwnd:
             ctypes.windll.user32.ShowWindow(hwnd, 0)  # SW_HIDE
 
     @staticmethod
     def _show_fatal_error(error_info: str) -> None:
-        """显示致命错误对话框并退出"""
+        """Show fatal error dialog and exit"""
         ctypes.windll.user32.MessageBoxW(
             None,
             f"启动失败，报错信息如下:\n{error_info}",
@@ -116,9 +86,9 @@ class RuntimeLauncher(ExeLauncher):
             self._show_fatal_error(traceback.format_exc())
 
     def _do_run_onedragon(self, launch_args: list[str]) -> None:
-        """运行一条龙模式，子类实现"""
+        """Run OneDragon mode, subclass implementation"""
         pass
 
     def _do_run_gui(self) -> None:
-        """运行GUI模式，子类实现"""
+        """Run GUI mode, subclass implementation"""
         pass

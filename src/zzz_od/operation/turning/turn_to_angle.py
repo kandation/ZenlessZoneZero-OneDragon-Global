@@ -1,6 +1,7 @@
 from one_dragon.base.operation.operation import Operation
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cal_utils
+from one_dragon.i18n import Lng
 
 
 def turn_to_angle(
@@ -10,17 +11,18 @@ def turn_to_angle(
     angle_threshold: float = 2.0,
     turn_wait: float = 0.5,
 ) -> OperationRoundResult:
-    """转向到目标角度，未到位时返回 retry 让节点重入。
+    """
+    Turn to target angle, return retry if not yet in position for node re-entry.
 
-    返回 success 仅意味着朝向已就绪，前移、交互等后续动作由调用方自行决定。
+    Returning success only means heading is ready; subsequent actions like moving forward or interacting are decided by the caller.
     """
     mini_map = operation.ctx.world_patrol_service.cut_mini_map(operation.last_screenshot)
     if not mini_map.play_mask_found:
-        return operation.round_retry(status='未识别到小地图', wait=1)
+        return operation.round_retry(status=Lng.STATUS_K_FE72DA43E8, wait=1)
 
     current_angle = mini_map.view_angle
     if current_angle is None:
-        return operation.round_retry(status='识别朝向失败', wait=1)
+        return operation.round_retry(status=Lng.STATUS_K_242CFC5F9E, wait=1)
 
     angle_diff = cal_utils.angle_delta(current_angle, target_angle)
     if abs(angle_diff) > angle_threshold:

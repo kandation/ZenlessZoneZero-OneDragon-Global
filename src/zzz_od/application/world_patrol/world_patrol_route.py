@@ -32,8 +32,8 @@ class WorldPatrolRoute:
     def __init__(
             self,
             tp_area: WorldPatrolArea,
-            tp_name: str,  # 对应 map_icon_01 的 icon_name
-            idx: int = 0,  # 唯一标识
+            tp_name: str,  # map_icon_01  icon_name
+            idx: int = 0,  # See code.
             op_list: list[WorldPatrolOperation] = None,
     ):
         self.tp_area: WorldPatrolArea = tp_area
@@ -42,7 +42,7 @@ class WorldPatrolRoute:
         self.op_list: list[WorldPatrolOperation] = op_list or []
 
     def add_move_operation(self, pos: Point):
-        """添加移动操作"""
+        """Add move operation"""
         move_op = WorldPatrolOperation(
             op_type=WorldPatrolOpType.MOVE,
             data=[str(pos.x), str(pos.y)]

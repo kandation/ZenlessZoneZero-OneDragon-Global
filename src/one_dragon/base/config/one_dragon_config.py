@@ -5,35 +5,35 @@ from enum import Enum
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.utils import os_utils
+from one_dragon.i18n import Lng
 
 
 class RunInOneDragonApp(Enum):
 
-    RUN = ConfigItem('一条龙中运行', value=True)
-    DONT_RUN = ConfigItem('一条龙中不运行', value=False)
+    RUN = ConfigItem(Lng.UI_K_4B5175782E, value=True)
+    DONT_RUN = ConfigItem(Lng.UI_K_1452FF77D0, value=False)
 
 
 class OneDragonInstance:
 
-    def __init__(self, idx: int, name: str, active: bool, active_in_od: bool, force_login_before_run: bool = False):
+    def __init__(self, idx: int, name: str, active: bool, active_in_od: bool):
         self.idx: int = idx
         self.name: str = name
         self.active: bool = active
         self.active_in_od: bool = active_in_od
-        self.force_login_before_run: bool = force_login_before_run
 
 
 class AfterDoneOpEnum(Enum):
 
-    NONE = ConfigItem('无')
-    CLOSE_GAME = ConfigItem('关闭游戏')
-    SHUTDOWN = ConfigItem('关机')
+    NONE = ConfigItem(Lng.UI_K_D81BB206A8)
+    CLOSE_GAME = ConfigItem(Lng.UI_K_9EE12CA5DC)
+    SHUTDOWN = ConfigItem(Lng.UI_K_F2EEBD82CE)
 
 
 class InstanceRun(Enum):
 
-    ALL = ConfigItem('全部实例')
-    CURRENT = ConfigItem('仅运行当前')
+    ALL = ConfigItem(Lng.UI_K_8C1A80596C)
+    CURRENT = ConfigItem(Lng.UI_K_3DFB81776D)
 
 
 class OneDragonConfig(YamlConfig):
@@ -45,16 +45,16 @@ class OneDragonConfig(YamlConfig):
         self._init_instance_list()
 
     def set_temp_instance_indices(self, instance_indices: list[int] | None):
-        """设置临时实例索引列表"""
+        """Set temporary instance indices list"""
         self._temp_instance_indices = instance_indices
 
     def clear_temp_instance_indices(self):
-        """清除临时实例索引列表"""
+        """Clear temporary instance indices list"""
         self._temp_instance_indices = None
 
     def _init_instance_list(self):
         """
-        初始化账号列表
+        Initialize account list
         :return:
         """
         instance_list = self.dict_instance_list
@@ -66,7 +66,6 @@ class OneDragonConfig(YamlConfig):
 
     def create_new_instance(self, first: bool) -> OneDragonInstance:
         """
-        创建一个新的脚本账号
         :param first:
         :return:
         """
@@ -81,7 +80,7 @@ class OneDragonConfig(YamlConfig):
             if not existed:
                 break
 
-        new_instance = OneDragonInstance(idx, f'{idx:02d}', first, True)
+        new_instance = OneDragonInstance(idx, '%02d' % idx, first, True)
         self.instance_list.append(new_instance)
 
         dict_instance_list = self.dict_instance_list
@@ -92,7 +91,6 @@ class OneDragonConfig(YamlConfig):
 
     def update_instance(self, to_update: OneDragonInstance):
         """
-        更新一个账号
         :param to_update:
         :return:
         """
@@ -108,7 +106,6 @@ class OneDragonConfig(YamlConfig):
 
     def active_instance(self, instance_idx: int):
         """
-        启用一个账号
         :param instance_idx:
         :return:
         """
@@ -122,7 +119,6 @@ class OneDragonConfig(YamlConfig):
 
     def delete_instance(self, instance_idx: int):
         """
-        删除一个账号
         :param instance_idx:
         :return:
         """
@@ -137,7 +133,7 @@ class OneDragonConfig(YamlConfig):
             dict_instance_list.pop(idx)
         self.dict_instance_list = dict_instance_list
 
-        instance_dir = os_utils.get_path_under_work_dir('config', f'{instance_idx:02d}')
+        instance_dir = os_utils.get_path_under_work_dir('config', ('%02d' % instance_idx))
         if os.path.exists(instance_dir):
             shutil.rmtree(instance_dir)
 
@@ -155,7 +151,7 @@ class OneDragonConfig(YamlConfig):
     @property
     def current_active_instance(self) -> OneDragonInstance | None:
         """
-        获取当前激活使用的账号
+        Get the currently active account
         :return:
         """
         for instance in self.instance_list:
@@ -164,22 +160,10 @@ class OneDragonConfig(YamlConfig):
         return None
 
     @property
-    def current_instance_force_login(self) -> bool:
-        instance = self.current_active_instance
-        return instance is not None and instance.force_login_before_run
-
-    def set_current_instance_force_login(self, new_value: bool) -> None:
-        instance = self.current_active_instance
-        if instance is None:
-            return
-        instance.force_login_before_run = new_value
-        self.dict_instance_list = [vars(instance) for instance in self.instance_list]
-
-    @property
     def instance_list_in_od(self) -> list[OneDragonInstance]:
         """
-        需要在一条龙中运行的实例列表
-        如果设置了临时实例索引，则使用临时配置
+        List of instances to run in OneDragon
+        If a temporary instance index is set, use the temporary configuration
         :return:
         """
         if self._temp_instance_indices is not None:

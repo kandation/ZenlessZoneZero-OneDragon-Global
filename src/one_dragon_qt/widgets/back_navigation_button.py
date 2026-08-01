@@ -2,11 +2,12 @@ from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QPainter
 from qfluentwidgets import FluentIcon, FluentIconBase, drawIcon, themeColor
 
+from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.widgets.navigation_button import NavigationToggleButton
 
 
 class BackNavigationButton(NavigationToggleButton):
-    """导航栏上的返回按钮。紧凑尺寸，平时禁用外观，激活时强调色背景 + 白色图标。"""
+    """Navigation bar back button. Compact size, normally disabled appearance, accent color background + white icon when active."""
 
     def __init__(self, on_click, parent=None) -> None:
         super().__init__(
@@ -14,8 +15,8 @@ class BackNavigationButton(NavigationToggleButton):
             text='',
             icon_off=FluentIcon.RETURN,
             icon_on=FluentIcon.RETURN,
-            tooltip_off='',
-            tooltip_on='返回',
+            tooltip_off=gt('lng_ui_k_back_nav'),
+            tooltip_on=gt('lng_ui_k_back_nav'),
             on_click=on_click,
             parent=parent,
         )
@@ -24,23 +25,23 @@ class BackNavigationButton(NavigationToggleButton):
 
     def _drawBackground(self, painter: QPainter) -> None:
         if self._active:
-            # 基础强调色背景
+            # See code.
             painter.setBrush(themeColor())
             painter.drawRoundedRect(self.rect(), 5, 5)
-            # 悬停/按下时叠加半透明层（仿 PrimaryPushButton）
+            # /（ PrimaryPushButton）
             if self.isPressed:
                 painter.setBrush(QColor(0, 0, 0, 30))
                 painter.drawRoundedRect(self.rect(), 5, 5)
             elif self.isEnter:
                 painter.setBrush(QColor(255, 255, 255, 30))
                 painter.drawRoundedRect(self.rect(), 5, 5)
-        # 非 active 视为禁用，不绘制任何背景
+        # active ，
 
     def _drawIcon(self, painter: QPainter) -> None:
         if not self._active:
             painter.setOpacity(0.4)
 
-        # 图标居中（无文字）
+        # （）
         icon_size = 20
         x = (self.width() - icon_size) / 2
         y = (self.height() - icon_size) / 2
@@ -48,7 +49,7 @@ class BackNavigationButton(NavigationToggleButton):
 
         icon = self._icon
         if self._active:
-            # active: 白色图标 on 强调色背景
+            # active:  on
             if isinstance(icon, FluentIconBase):
                 icon.render(painter, rect, fill='white')
             else:

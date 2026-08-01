@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 from qfluentwidgets import FluentIcon, PushSettingCard
 
 from one_dragon.base.config.config_item import ConfigItem
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.services.app_setting.app_setting_provider import GroupIdMixin
 from one_dragon_qt.utils.config_utils import get_prop_adapter
@@ -24,6 +25,8 @@ from zzz_od.hollow_zero.hollow_zero_challenge_config import (
     HollowZeroChallengeConfig,
     get_all_hollow_zero_challenge_config,
 )
+from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 if TYPE_CHECKING:
     from zzz_od.context.zzz_context import ZContext
@@ -35,54 +38,54 @@ class WitheredDomainSettingInterface(VerticalScrollInterface, GroupIdMixin):
         super().__init__(
             content_widget=None,
             object_name="withered_domain_setting_interface",
-            nav_text_cn="枯萎之都配置",
+            nav_text_cn=Lng.UI_K_BC996E77A2,
         )
 
         self.ctx: ZContext = ctx
 
     def get_content_widget(self) -> QWidget:
-        # 创建一个容器 widget 用于水平排列
+        # widget
         col_widget = QWidget(self)
         col_layout = QHBoxLayout(col_widget)
         col_layout.setContentsMargins(0, 0, 0, 0)
         col_widget.setLayout(col_layout)
 
-        # 将左侧和右侧的 widget 添加到主布局中，并均分空间
+        # widget ，
         col_layout.addWidget(self._get_left_opts(), stretch=1)
         col_layout.addWidget(self._get_right_opts(), stretch=1)
 
         return col_widget
 
     def _get_left_opts(self) -> QWidget:
-        # 创建左侧的垂直布局容器
+        # See code.
         left_widget = QWidget(self)
         left_layout = QVBoxLayout(left_widget)
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_widget.setLayout(left_layout)
 
-        self.help_opt = HelpCard(url='https://one-dragon.com/zzz/zh/feat/feat_one_dragon/hollow_zero.html')
+        self.help_opt = HelpCard(url='https://one-dragon.com/zzz/zh/feat_one_dragon/hollow_zero.html')
         left_layout.addWidget(self.help_opt)
 
-        # 创建一个组合框设置卡片，标题为“挑战副本”
+        # ，“”
         self.mission_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GAME,  # 选择与挑战相关的图标
-            title='挑战副本',
-            content='选择空洞及难度等级',
+            icon=FluentIcon.GAME,  # See code.
+            title=gt(Lng.UI_CHALLENGE_DUNGEON),
+            content=gt(Lng.UI_K_CCB5A53186),
         )
         left_layout.addWidget(self.mission_opt)
 
-        # 创建一个文本设置卡片
+        # See code.
         self.weekly_plan_times_opt = SpinBoxSettingCard(
-            icon=FluentIcon.CALENDAR,  # 选择与时间相关的图标
-            title='每周基础次数',
-            content='完整通关，用于完成委托任务'
+            icon=FluentIcon.CALENDAR,  # See code.
+            title=gt(Lng.UI_K_CD91D89667),
+            content=gt(Lng.UI_K_B9324A67AA)
         )
         left_layout.addWidget(self.weekly_plan_times_opt)
 
         self.extra_task_opt = ComboBoxSettingCard(
-            icon=FluentIcon.CALENDAR,  # 选择与时间相关的图标
-            title='额外刷取',
-            content='完成基础次数后，继续刷取',
+            icon=FluentIcon.CALENDAR,  # See code.
+            title=gt(Lng.UI_K_8C9985E5C3),
+            content=gt(Lng.UI_K_5518E526DA),
             options_enum=HollowZeroExtraTask
         )
         left_layout.addWidget(self.extra_task_opt)
@@ -91,7 +94,7 @@ class WitheredDomainSettingInterface(VerticalScrollInterface, GroupIdMixin):
         return left_widget
 
     def _get_right_opts(self) -> QWidget:
-        # 创建右侧的垂直布局容器
+        # See code.
         right_widget = QWidget(self)
         right_layout = QVBoxLayout(right_widget)
         right_layout.setContentsMargins(0, 0, 0, 0)
@@ -99,30 +102,30 @@ class WitheredDomainSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.run_record_opt = PushSettingCard(
             icon=FluentIcon.SYNC,
-            title='运行记录',
-            text='重置记录'
+            title=gt(Lng.UI_RUN_RECORDS),
+            text=gt('Reset record')
         )
         self.run_record_opt.clicked.connect(self._on_reset_record_clicked)
         right_layout.addWidget(self.run_record_opt)
 
-        # 创建一个组合框设置卡片，标题为“挑战配置”
+        # ，“”
         self.challenge_config_opt = ComboBoxSettingCard(
-            icon=FluentIcon.SETTING,  # 选择与设置相关的图标
-            title='挑战配置', content='选择角色、鸣徽和事件',
+            icon=FluentIcon.SETTING,  # See code.
+            title=gt(Lng.UI_CHALLENGE_CONFIG), content=gt(Lng.UI_K_263ED11D89),
         )
         right_layout.addWidget(self.challenge_config_opt)
 
         self.daily_plan_times_opt = SpinBoxSettingCard(
-            icon=FluentIcon.CALENDAR,  # 选择与时间相关的图标
-            title='每天进入次数',
-            content='将空洞分摊到每天运行',
+            icon=FluentIcon.CALENDAR,  # See code.
+            title=gt(Lng.UI_DAILY_ENTRY_COUNT),
+            content=gt(Lng.UI_K_FB3440850A),
         )
         right_layout.addWidget(self.daily_plan_times_opt)
 
         self.extra_exit_opt = ComboBoxSettingCard(
-            icon=FluentIcon.CALENDAR,  # 选择与时间相关的图标
-            title='额外刷取方式',
-            content='额外刷取时，选择何时退出',
+            icon=FluentIcon.CALENDAR,  # See code.
+            title=gt(Lng.UI_K_93A53EAB4D),
+            content=gt(Lng.UI_K_9C094318BB),
             options_enum=HollowZeroExtraExitEnum
         )
         right_layout.addWidget(self.extra_exit_opt)
@@ -132,7 +135,7 @@ class WitheredDomainSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         super().on_interface_shown()
@@ -162,9 +165,9 @@ class WitheredDomainSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def _update_run_record_display(self) -> None:
         if self.run_record.period_reward_complete:
-            content = '已完成刷取周期性奖励 如错误可重置'
+            content = Lng.UI_K_6789BC29C9
         elif self.run_record.no_eval_point:
-            content = '已完成刷取业绩 如错误可重置'
+            content = Lng.UI_K_4F1BD76ECF
         else:
             content = f'通关次数 本日: {self.run_record.daily_run_times}, 本周: {self.run_record.weekly_run_times}'
         self.run_record_opt.setContent(content)
@@ -181,7 +184,7 @@ class WitheredDomainSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def _update_challenge_config_options(self) -> None:
         """
-        更新已有的yml选项
+        yml
         :return:
         """
         config_list: list[HollowZeroChallengeConfig] = get_all_hollow_zero_challenge_config()
@@ -193,5 +196,5 @@ class WitheredDomainSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
     def _on_reset_record_clicked(self) -> None:
         self.run_record.reset_for_weekly()
-        log.info('重置成功')
+        log.info(*log_nt('Reset succeeded'))
         self._update_run_record_display()

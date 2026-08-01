@@ -25,13 +25,14 @@ from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterf
 from zzz_od.application.redemption_code.redemption_code_config import (
     RedemptionCodeConfig,
 )
+from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from zzz_od.context.zzz_context import ZContext
 
 
 class CodeCard(MultiLineSettingCard):
-    """单个兑换码的卡片"""
+    """Single redemption code card"""
 
     changed = Signal(str, str, int)  # old_code, new_code, end_dt
     deleted = Signal(str)  # code
@@ -41,12 +42,12 @@ class CodeCard(MultiLineSettingCard):
         self.is_new = False
         self.readonly = False
 
-        self.code_label = CaptionLabel(text=gt('兑换码'))
+        self.code_label = CaptionLabel(text=gt(Lng.UI_K_9BFF7A874C))
 
         self.code_input = LineEdit()
         self.code_input.setMinimumWidth(150)
 
-        self.end_dt_label = CaptionLabel(text=gt('过期日期'))
+        self.end_dt_label = CaptionLabel(text=gt(Lng.UI_K_A9284C598E))
 
         self.end_dt_input = LineEdit()
         self.end_dt_input.setValidator(QIntValidator())
@@ -70,7 +71,7 @@ class CodeCard(MultiLineSettingCard):
         self.end_dt_input.editingFinished.connect(self._on_changed)
 
     def update_display(self, code: str, end_dt: int, readonly: bool = False, is_new: bool = False) -> None:
-        """更新卡片显示内容"""
+        """Update card display content"""
         self.original_code = code
         self.is_new = is_new
         self.readonly = readonly
@@ -79,7 +80,7 @@ class CodeCard(MultiLineSettingCard):
         self.code_input.setText(code)
         self.code_input.setReadOnly(readonly)
         if is_new:
-            self.code_input.setPlaceholderText(gt('请输入兑换码'))
+            self.code_input.setPlaceholderText(gt(Lng.UI_K_55206FAEEE))
         else:
             self.code_input.setPlaceholderText('')
         self.code_input.blockSignals(False)
@@ -115,7 +116,7 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
             self,
             object_name='zzz_redemption_code_setting_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='兑换码'
+            nav_text_cn=Lng.UI_K_9BFF7A874C
         )
 
     def get_content_widget(self) -> QWidget:
@@ -126,7 +127,7 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
 
         self.card_list: list[CodeCard] = []
 
-        self.add_btn = PrimaryPushButton(text=gt('新增'))
+        self.add_btn = PrimaryPushButton(text=gt(Lng.UI_ADD_NEW))
         self.add_btn.clicked.connect(self._on_add_clicked)
         self.content_widget.add_widget(self.add_btn, stretch=1)
 
@@ -159,7 +160,7 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
             if sender_card and isinstance(sender_card, CodeCard):
                 sender_card.code_input.clear()
                 sender_card.code_input.setFocus()
-            self._show_warning_toast(gt('兑换码已存在'))
+            self._show_warning_toast(gt(Lng.UI_K_D1D55616F3))
             return
 
         self.config.add_code(new_code, end_dt)
@@ -191,7 +192,7 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
             sender_card = self.sender()
             if sender_card and isinstance(sender_card, CodeCard):
                 sender_card.code_input.setText(old_code)
-            self._show_warning_toast(gt('兑换码已存在'))
+            self._show_warning_toast(gt(Lng.UI_K_D1D55616F3))
             return
 
         self.config.update_code(old_code, new_code, end_dt)
@@ -204,7 +205,7 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
         self._update_card_list()
 
     def _build_display_list(self) -> list[tuple[str, int, bool]]:
-        """构建显示列表 [(code, end_dt, readonly), ...]"""
+        """[(code, end_dt, readonly), ...]"""
         result: list[tuple[str, int, bool]] = []
         sample_codes = self.config.sample_codes_dict
         user_codes = self.config.user_codes_dict
@@ -220,10 +221,10 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
         return result
 
     def _update_card_list(self) -> None:
-        """增量更新卡片列表，复用已有卡片实例"""
+        """Incrementally update the card list, reuse existing card instances"""
         display_list = self._build_display_list()
 
-        # 需要增加卡片
+        # See code.
         while len(self.card_list) < len(display_list):
             card = CodeCard(parent=self)
             card.changed.connect(self._on_code_changed)
@@ -231,13 +232,13 @@ class RedemptionCodeSettingInterface(VerticalScrollInterface):
             self.card_list.append(card)
             self.card_container.add_widget(card)
 
-        # 需要移除多余卡片
+        # See code.
         while len(self.card_list) > len(display_list):
             card = self.card_list.pop()
             self.card_container.remove_widget(card)
             card.deleteLater()
 
-        # 更新所有卡片的显示
+        # See code.
         for idx, (code, end_dt, readonly) in enumerate(display_list):
             self.card_list[idx].update_display(code, end_dt, readonly=readonly)
 

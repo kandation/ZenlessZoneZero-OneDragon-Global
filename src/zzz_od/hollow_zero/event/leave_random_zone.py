@@ -4,6 +4,7 @@ from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.event import hollow_event_utils
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class LeaveRandomZone(ZOperation):
@@ -11,10 +12,10 @@ class LeaveRandomZone(ZOperation):
     def __init__(self, ctx: ZContext):
         ZOperation.__init__(
             self, ctx,
-            op_name=gt('不宜久留', 'game')
+            op_name=gt(Lng.GAME_DO_NOT_STAY_LONG, 'game')
         )
 
-    @operation_node(name='画面识别', is_start_node=True)
+    @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True)
     def check_screen(self) -> OperationRoundResult:
         event = hollow_event_utils.check_screen(self.ctx, self.last_screenshot, set())
         if event == '特殊区域':
@@ -27,4 +28,3 @@ class LeaveRandomZone(ZOperation):
             return self.round_wait(result.status, wait=1)
 
         return self.round_retry(result.status, wait=1)
-

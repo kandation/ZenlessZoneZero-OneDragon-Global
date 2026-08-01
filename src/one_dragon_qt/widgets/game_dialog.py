@@ -4,13 +4,13 @@ from PySide6.QtWidgets import QLabel, QHBoxLayout
 from qfluentwidgets import MaskDialogBase, SimpleCardWidget
 
 from one_dragon_qt.services.styles_manager import OdQtStyleSheet
+from one_dragon_qt.utils.ui_font import make_ui_font
 
 
 class GameDialog(MaskDialogBase):
 
     def __init__(self, text: str, parent=None):
         """
-        等待游戏打开时候显示的对话框
         @param text:
         @param parent:
         """
@@ -30,7 +30,7 @@ class GameDialog(MaskDialogBase):
 
         for char in self.text:
             label = QLabel(char, self)
-            label.setFont(QFont("Microsoft YaHei", 12, QFont.Weight.Bold))
+            label.setFont(make_ui_font(12, QFont.Weight.Bold))
             label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self.viewLayout.addWidget(label)
             self.labels.append(label)
@@ -61,7 +61,7 @@ class GameDialog(MaskDialogBase):
         self.animation.setDuration(200)
         self.animation.setEasingCurve(QEasingCurve.Type.OutQuad)
 
-        self.animation.finished.connect(self.jump_end)  # 连接结束动画的槽
+        self.animation.finished.connect(self.jump_end)  # See code.
 
         for label in self.labels:
             label.setObjectName("normal")
@@ -80,7 +80,7 @@ class GameDialog(MaskDialogBase):
         self.animation.setDuration(200)
         self.animation.setEasingCurve(QEasingCurve.Type.OutQuad)
 
-        self.animation.finished.connect(self.update_index)  # 更新索引
+        self.animation.finished.connect(self.update_index)  # See code.
         self.animation.start()
 
     def update_index(self):
@@ -88,7 +88,7 @@ class GameDialog(MaskDialogBase):
         self.isAnimtioning = False
 
     def close_dialog(self):
-        # 停止定时器
+        # See code.
         self.timer.stop()
 
         self.close()

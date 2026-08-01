@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZZZ-OD i18n Tracker</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --border: #2d3a4f;
+      --text: #e7ecf3;
+      --muted: #8b9bb4;
+      --accent: #3d8bfd;
+      --ok: #3ecf8e;
+      --warn: #f0b429;
+      --danger: #f56565;
+      --mono: "Cascadia Code", "Consolas", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--panel);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 { font-size: 1.1rem; margin: 0 12px 0 0; }
+    button, input, select {
+      background: #243044;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.filter-active {
+      background: #1e4d3a;
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    #status { margin-left: auto; font-size: 12px; color: var(--muted); }
+    #status.ok { color: var(--ok); }
+    #status.warn { color: var(--warn); }
+    #status.err { color: var(--danger); }
+    #dsPanel {
+      flex: 1 1 100%;
+      display: none;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0 0;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+    #dsPanel.active { display: flex; flex-wrap: wrap; }
+    .progress-wrap {
+      flex: 1;
+      min-width: 200px;
+      height: 10px;
+      background: #121a26;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    #dsProgress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #6ea8fe);
+      transition: width 0.25s ease;
+    }
+    #dsLabel { font-size: 12px; color: var(--muted); min-width: 180px; }
+    .cache-badge {
+      display: block;
+      font-size: 10px;
+      color: var(--ok);
+      margin-top: 2px;
+    }
+    tr.has-cache td.raw-cell { box-shadow: inset 3px 0 0 #6ea8fe; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    #search { min-width: 220px; }
+    main { padding: 12px 16px 40px; }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-height: calc(100vh - 120px);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #1e2a3d;
+      z-index: 2;
+    }
+    tr:hover td { background: rgba(61, 139, 253, 0.06); }
+    tr.conflict td { background: rgba(245, 101, 101, 0.12); }
+    tr.po-th td.th-cell { box-shadow: inset 3px 0 0 var(--ok); }
+    td input, td textarea {
+      width: 100%;
+      min-width: 120px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 4px 6px;
+      color: inherit;
+      font: inherit;
+    }
+    td input:focus, td textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #121a26;
+    }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .muted { color: var(--muted); font-size: 11px; }
+    .sources { max-width: 200px; }
+    .src-link { color: var(--accent); text-decoration: none; display: block; }
+    .src-link:hover { text-decoration: underline; }
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--text);
+      padding: 16px 20px;
+      max-width: 520px;
+    }
+    dialog::backdrop { background: rgba(0,0,0,.55); }
+    .actions-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ZZZ-OD i18n Tracker</h1>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search const / raw / en / th…" />
+      <select id="classFilter">
+        <option value="">All classes</option>
+        <option value="op">op</option>
+        <option value="status">status</option>
+        <option value="ui">ui</option>
+        <option value="log">log</option>
+        <option value="game">game</option>
+        <option value="unknown">unknown</option>
+      </select>
+      <label><input type="checkbox" id="opsOnly" /> operation/ only</label>
+      <button type="button" id="btnThTranslated" title="Show only rows with Thai translation">Translated</button>
+      <button type="button" id="btnThUntranslated" title="Show only rows missing Thai">Untranslated</button>
+      <select id="thFilter" style="display:none" aria-hidden="true">
+        <option value="all">all</option>
+        <option value="done">done</option>
+        <option value="pending">pending</option>
+      </select>
+      <button id="btnScan">Scan zzz_od</button>
+      <button id="btnSyncPo">Sync from th.po</button>
+      <button id="btnEnrichCache">Link migration cache</button>
+      <button id="btnExportPo">Export th.po</button>
+      <button id="btnDeepSeek" class="primary">DeepSeek translate</button>
+      <button id="btnDeepSeekCancel" style="display:none">Cancel</button>
+    </div>
+    <div id="dsPanel">
+      <div id="dsLabel">DeepSeek idle</div>
+      <div class="progress-wrap"><div id="dsProgress"></div></div>
+    </div>
+    <div id="status">Loading…</div>
+  </header>
+  <main>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll" /></th>
+            <th>const</th>
+            <th>class</th>
+            <th>msgid</th>
+            <th>Raw (zh)</th>
+            <th>cache (migrate)</th>
+            <th>en</th>
+            <th>th</th>
+            <th>sources</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <dialog id="conflictDlg">
+    <h3>Conflict</h3>
+    <p id="conflictText"></p>
+    <div class="actions-row">
+      <button id="btnUseServer">Use server</button>
+      <button id="btnForceClient" class="primary">Overwrite server</button>
+      <button id="btnCancelConflict">Cancel</button>
+    </div>
+  </dialog>
+
+  <script>
+    const state = {
+      entries: [],
+      pending: new Map(),
+      saveTimers: new Map(),
+      conflict: null,
+      dsPoll: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const statusEl = $('status');
+
+    function setStatus(text, kind = '') {
+      statusEl.textContent = text;
+      statusEl.className = kind;
+    }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        headers: { 'Content-Type': 'application/json' },
+        ...opts,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || res.statusText);
+        err.status = res.status;
+        err.payload = data;
+        throw err;
+      }
+      return data;
+    }
+
+    function isTranslated(e) {
+      return Boolean((e.th || '').trim());
+    }
+
+    function thFilterMode() {
+      return $('thFilter').value;
+    }
+
+    function setThFilter(mode) {
+      $('thFilter').value = mode;
+      $('btnThTranslated').classList.toggle('filter-active', mode === 'done');
+      $('btnThUntranslated').classList.toggle('filter-active', mode === 'pending');
+      render();
+    }
+
+    function filteredEntries() {
+      const q = $('search').value.trim().toLowerCase();
+      const cls = $('classFilter').value;
+      const opsOnly = $('opsOnly').checked;
+      const thMode = thFilterMode();
+      return state.entries.filter((e) => {
+        if (cls && e.class !== cls) return false;
+        if (opsOnly && !((e.sources || []).some((s) => s.file.includes('operation/')))) {
+          if (e.class !== 'op') return false;
+        }
+        if (thMode === 'done' && !isTranslated(e)) return false;
+        if (thMode === 'pending' && isTranslated(e)) return false;
+        if (!q) return true;
+        const hay = [e.const, e.msgid, e.raw_zh, e.cache_zh, e.en, e.th, e.class].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function render() {
+      const rows = filteredEntries();
+      const tbody = $('tbody');
+      tbody.innerHTML = '';
+      for (const e of rows) {
+        const tr = document.createElement('tr');
+        if (e._conflict) tr.classList.add('conflict');
+        if (e.th_from_po) tr.classList.add('po-th');
+        if (e.cache_zh || e.migration_source) tr.classList.add('has-cache');
+
+        const cacheHint = e.cache_zh
+          ? `<span class="cache-badge" title="${esc(e.migration_source)}">📦 ${esc(e.cache_zh)}</span>`
+          : '<span class="muted">—</span>';
+
+        const sources = (e.sources || [])
+          .slice(0, 4)
+          .map((s) => {
+            const label = s.kind === 'migration_cache'
+              ? `${s.file} → ${s.snippet || e.cache_zh || ''}`
+              : `${s.file}:${s.line}`;
+            return `<a class="src-link mono" href="#" data-file="${s.file}" data-line="${s.line}" data-kind="${s.kind}">${esc(label)}</a>`;
+          })
+          .join('');
+
+        const displayRaw = e.raw_zh || e.cache_zh || '';
+
+        tr.innerHTML = `
+          <td><input type="checkbox" class="row-check" data-msgid="${esc(e.msgid)}" /></td>
+          <td><input class="mono field" data-field="const" data-msgid="${esc(e.msgid)}" value="${esc(e.const)}" /></td>
+          <td><input class="field" data-field="class" data-msgid="${esc(e.msgid)}" value="${esc(e.class)}" size="6" /></td>
+          <td class="mono muted">${esc(e.msgid)}</td>
+          <td class="raw-cell"><input class="field" data-field="raw_zh" data-msgid="${esc(e.msgid)}" value="${esc(displayRaw)}" /></td>
+          <td class="muted">${cacheHint}</td>
+          <td><input class="field" data-field="en" data-msgid="${esc(e.msgid)}" value="${esc(e.en)}" /></td>
+          <td class="th-cell"><input class="field" data-field="th" data-msgid="${esc(e.msgid)}" value="${esc(e.th)}" /></td>
+          <td class="sources muted">${sources}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+      bindInputs();
+      const mode = thFilterMode();
+      const total = state.entries.length;
+      const shown = rows.length;
+      const translated = state.entries.filter(isTranslated).length;
+      let suffix = `${shown}/${total} shown · ${translated} translated`;
+      if (mode === 'done') suffix += ' · filter: translated';
+      if (mode === 'pending') suffix += ' · filter: untranslated';
+      if (statusEl.className !== 'err' && statusEl.className !== 'warn') {
+        setStatus(suffix, 'ok');
+      }
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;');
+    }
+
+    function findEntry(msgid) {
+      return state.entries.find((e) => e.msgid === msgid);
+    }
+
+    function scheduleSave(msgid, field, value) {
+      const key = msgid + ':' + field;
+      if (state.saveTimers.has(key)) clearTimeout(state.saveTimers.get(key));
+      state.saveTimers.set(
+        key,
+        setTimeout(() => saveField(msgid, field, value), 450),
+      );
+    }
+
+    async function saveField(msgid, field, value, force = false) {
+      const entry = findEntry(msgid);
+      if (!entry) return;
+      if (field === 'const' && value && value !== entry.const) {
+        try {
+          setStatus('Applying const rename in code…');
+          await api(`/api/entries/${encodeURIComponent(msgid)}/apply-const`, {
+            method: 'POST',
+            body: JSON.stringify({ const: value }),
+          });
+          await loadRegistry();
+          setStatus('Const renamed in source', 'ok');
+        } catch (err) {
+          setStatus(err.message, 'err');
+        }
+        return;
+      }
+      const patch = { [field]: value };
+      const body = {
+        ...patch,
+        base_revision: force ? undefined : entry.revision,
+        base_hash: force ? undefined : entry.content_hash,
+      };
+      try {
+        setStatus('Saving…');
+        const updated = await api(`/api/entries/${encodeURIComponent(msgid)}`, {
+          method: 'PATCH',
+          body: JSON.stringify(body),
+        });
+        Object.assign(entry, updated);
+        entry._conflict = false;
+        setStatus('Saved ' + new Date().toLocaleTimeString(), 'ok');
+        render();
+      } catch (err) {
+        if (err.status === 409) {
+          entry._conflict = true;
+          state.conflict = { msgid, field, value, server: err.payload.server, client: patch };
+          $('conflictText').textContent =
+            `Entry ${msgid} changed on disk. Server revision differs.`;
+          $('conflictDlg').showModal();
+          setStatus('Conflict — resolve to continue', 'warn');
+          render();
+        } else {
+          setStatus(err.message, 'err');
+        }
+      }
+    }
+
+    function bindInputs() {
+      document.querySelectorAll('.field').forEach((el) => {
+        el.onchange = () => {
+          const msgid = el.dataset.msgid;
+          const field = el.dataset.field;
+          scheduleSave(msgid, field, el.value);
+        };
+        el.onblur = () => {
+          const msgid = el.dataset.msgid;
+          const field = el.dataset.field;
+          if (state.saveTimers.has(msgid + ':' + field)) {
+            clearTimeout(state.saveTimers.get(msgid + ':' + field));
+            saveField(msgid, field, el.value);
+          }
+        };
+      });
+      document.querySelectorAll('.src-link').forEach((a) => {
+        a.onclick = (ev) => {
+          ev.preventDefault();
+          const file = a.dataset.file;
+          const line = a.dataset.line;
+          navigator.clipboard.writeText(`${file}:${line}`);
+          setStatus(`Copied ${file}:${line}`, 'ok');
+        };
+      });
+    }
+
+    async function loadRegistry() {
+      setStatus('Loading registry…');
+      const data = await api('/api/registry');
+      state.entries = data.entries || [];
+      render();
+      const conflicts = await api('/api/conflicts');
+      if ((conflicts.files || []).length) {
+        setStatus(`${conflicts.files.length} external file change(s) — sync from PO?`, 'warn');
+      } else {
+        render();
+      }
+    }
+
+    $('btnScan').onclick = async () => {
+      setStatus('Scanning…');
+      const r = await api('/api/scan', { method: 'POST', body: '{}' });
+      await loadRegistry();
+      setStatus(`Scan done: +${r.added}, total ${r.total}`, 'ok');
+    };
+
+    $('btnSyncPo').onclick = async () => {
+      setStatus('Syncing from th.po…');
+      const r = await api('/api/sync-from-po', { method: 'POST', body: '{}' });
+      await loadRegistry();
+      setStatus(`PO sync: th=${r.th_updated} en=${r.en_updated}`, 'ok');
+    };
+
+    $('btnExportPo').onclick = async () => {
+      setStatus('Writing th.po…');
+      const r = await api('/api/export-th-po', { method: 'POST', body: '{}' });
+      setStatus(`Exported ${r.written} th strings`, 'ok');
+    };
+
+    $('btnEnrichCache').onclick = async () => {
+      setStatus('Linking migration cache…');
+      const r = await api('/api/enrich-migration-cache', { method: 'POST', body: '{}' });
+      await loadRegistry();
+      setStatus(`Cache hits: ${r.hits}, raw filled: ${r.raw_filled}`, 'ok');
+    };
+
+    function updateDeepSeekUi(job) {
+      const panel = $('dsPanel');
+      const bar = $('dsProgress');
+      const label = $('dsLabel');
+      const running = job && job.status === 'running';
+      panel.classList.toggle('active', running || (job && job.status === 'done'));
+      $('btnDeepSeek').disabled = running;
+      $('btnDeepSeekCancel').style.display = running ? 'inline-block' : 'none';
+      if (!job || job.status === 'idle') {
+        label.textContent = 'DeepSeek idle';
+        bar.style.width = '0%';
+        return;
+      }
+      const pct = job.percent || 0;
+      bar.style.width = `${pct}%`;
+      label.textContent = job.message || `${job.status} ${job.done}/${job.total}`;
+      if (job.status === 'done') {
+        setStatus(`DeepSeek done: ${job.translated} translated`, 'ok');
+        stopDsPoll();
+        loadRegistry();
+      } else if (job.status === 'error') {
+        setStatus(`DeepSeek error: ${job.message}`, 'err');
+        stopDsPoll();
+      } else if (job.status === 'cancelled') {
+        setStatus('DeepSeek cancelled', 'warn');
+        stopDsPoll();
+      }
+    }
+
+    function startDsPoll() {
+      stopDsPoll();
+      $('dsPanel').classList.add('active');
+      state.dsPoll = setInterval(async () => {
+        try {
+          const job = await api('/api/deepseek/status');
+          updateDeepSeekUi(job);
+        } catch (_) { /* ignore */ }
+      }, 600);
+    }
+
+    function stopDsPoll() {
+      if (state.dsPoll) {
+        clearInterval(state.dsPoll);
+        state.dsPoll = null;
+      }
+    }
+
+    $('btnDeepSeek').onclick = async () => {
+      const selected = [...document.querySelectorAll('.row-check:checked')].map((c) => c.dataset.msgid);
+      if (!selected.length) {
+        setStatus('Select rows first', 'warn');
+        return;
+      }
+      const suggestConst = confirm('Also suggest new constant names? (OK=yes, Cancel=translate only)');
+      setStatus('Starting DeepSeek batch job…');
+      startDsPoll();
+      try {
+        const r = await api('/api/deepseek/jobs/start', {
+          method: 'POST',
+          body: JSON.stringify({
+            msgids: selected,
+            batch_size: 50,
+            suggest_const: suggestConst,
+            only_missing_th: false,
+          }),
+        });
+        setStatus(`Queued ${r.queued} items in batches of ${r.batch_size}`, 'ok');
+      } catch (err) {
+        if (err.status === 409) {
+          updateDeepSeekUi(err.payload.job);
+          setStatus('DeepSeek already running', 'warn');
+        } else {
+          setStatus(err.message, 'err');
+          stopDsPoll();
+        }
+      }
+    };
+
+    $('btnDeepSeekCancel').onclick = async () => {
+      await api('/api/deepseek/jobs/cancel', { method: 'POST', body: '{}' });
+      setStatus('Cancelling…', 'warn');
+    };
+
+    $('selectAll').onchange = () => {
+      const on = $('selectAll').checked;
+      document.querySelectorAll('.row-check').forEach((c) => { c.checked = on; });
+    };
+
+    $('search').oninput = render;
+    $('classFilter').onchange = render;
+    $('opsOnly').onchange = render;
+
+    $('btnThTranslated').onclick = () => {
+      setThFilter(thFilterMode() === 'done' ? 'all' : 'done');
+    };
+    $('btnThUntranslated').onclick = () => {
+      setThFilter(thFilterMode() === 'pending' ? 'all' : 'pending');
+    };
+
+    $('btnUseServer').onclick = () => {
+      const c = state.conflict;
+      if (!c) return;
+      const entry = findEntry(c.msgid);
+      Object.assign(entry, c.server);
+      entry._conflict = false;
+      state.conflict = null;
+      $('conflictDlg').close();
+      render();
+    };
+
+    $('btnForceClient').onclick = async () => {
+      const c = state.conflict;
+      if (!c) return;
+      await saveField(c.msgid, c.field, c.value, true);
+      state.conflict = null;
+      $('conflictDlg').close();
+    };
+
+    $('btnCancelConflict').onclick = () => {
+      state.conflict = null;
+      $('conflictDlg').close();
+    };
+
+    loadRegistry()
+      .then(() => api('/api/deepseek/status'))
+      .then((job) => {
+        if (job.status === 'running') startDsPoll();
+        updateDeepSeekUi(job);
+      })
+      .catch((e) => setStatus(e.message, 'err'));
+  </script>
+</body>
+</html>

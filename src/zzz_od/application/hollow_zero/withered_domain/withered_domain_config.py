@@ -4,20 +4,21 @@ from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.operation.application.application_config import ApplicationConfig
 from one_dragon_qt.widgets.setting_card.yaml_config_adapter import YamlConfigAdapter
 from zzz_od.application.hollow_zero.withered_domain import withered_domain_const
+from one_dragon.i18n import Lng
 
 
 class HollowZeroExtraTask(Enum):
 
-    NONE = ConfigItem('不进行')
-    EVA_POINT = ConfigItem('刷满业绩点')
-    PERIOD_REWARD = ConfigItem('刷满周期奖励')
+    NONE = ConfigItem(Lng.UI_K_59DD0BA6B6)
+    EVA_POINT = ConfigItem(Lng.UI_K_B92A4AE5B6)
+    PERIOD_REWARD = ConfigItem(Lng.UI_K_EA3BEC89D5)
 
 
 class HollowZeroExtraExitEnum(Enum):
 
-    COMPLETE = ConfigItem('通关')
-    LEVEL_2_EVA = ConfigItem('2层业绩后退出')
-    LEVEL_3_EVA = ConfigItem('3层业绩后退出')
+    COMPLETE = ConfigItem(Lng.STATUS_K_7BEF77252D)
+    LEVEL_2_EVA = ConfigItem(Lng.UI_K_470BCD19C6)
+    LEVEL_3_EVA = ConfigItem(Lng.UI_K_5A56ACDBE5)
 
 
 class WitheredDomainConfig(ApplicationConfig):

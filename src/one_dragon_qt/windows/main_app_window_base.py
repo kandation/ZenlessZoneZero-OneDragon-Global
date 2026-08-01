@@ -3,13 +3,7 @@ from __future__ import annotations
 import contextlib
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import Signal
-from qfluentwidgets import InfoBar, InfoBarIcon, InfoBarPosition
-
-from one_dragon.base.operation.context_event_bus import ContextEventItem
-from one_dragon.base.operation.context_notify_event import ContextNotifyEvent
 from one_dragon.envs.project_config import ProjectConfig
-from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.services.app_setting.app_setting_manager import AppSettingManager
 from one_dragon_qt.widgets.back_navigation_button import BackNavigationButton
 from one_dragon_qt.widgets.base_interface import BaseInterface
@@ -21,15 +15,14 @@ if TYPE_CHECKING:
 
 
 class MainAppWindowBase(AppWindowBase):
-    """主应用窗口基类。
-
-    在 AppWindowBase 基础上增加：
-    - 接收 OneDragonContext
-    - 持有 AppSettingManager，ctx.init() 完成后执行设置发现
-    - 导航栏返回按钮
     """
+    Main application window base class.
 
-    context_notify_signal = Signal(object)
+    Based on AppWindowBase, adds:
+    - Receives OneDragonContext
+    - Holds AppSettingManager, performs setting discovery after ctx.init() completes
+    - Navigation bar back button
+    """
 
     def __init__(
         self,
@@ -39,7 +32,6 @@ class MainAppWindowBase(AppWindowBase):
         app_icon: str | None = None,
         parent=None,
     ):
-        self.ctx: OneDragonContext = ctx
         self.app_setting_manager = AppSettingManager(ctx)
         self._connected_pivot_navi: PivotNavigatorInterface | None = None
 
@@ -51,14 +43,11 @@ class MainAppWindowBase(AppWindowBase):
             parent=parent,
         )
 
-        self.context_notify_signal.connect(self._show_context_notify)
-        self.ctx.listen_event(ContextNotifyEvent.EVENT_ID, self._emit_context_notify)
-
     def create_sub_interface(self) -> None:
-        # 导航栏返回按钮（最上方，在子界面之前添加）
+        # （，）
         self._back_nav_btn = BackNavigationButton(on_click=self._on_back_nav_clicked, parent=self)
         self.add_nav_widget(self._back_nav_btn)
-        # 子类应 super().create_sub_interface() 后添加各自的界面
+        # super().create_sub_interface()
 
     def init_interface_on_shown(self, index: int) -> None:
         super().init_interface_on_shown(index)
@@ -66,17 +55,26 @@ class MainAppWindowBase(AppWindowBase):
         self._update_back_btn_for_interface(base_interface)
 
     def _on_back_nav_clicked(self) -> None:
-        """导航栏返回按钮的点击回调。"""
+        """Click callback for the navigation bar back button."""
         current = self.stackedWidget.currentWidget()
         if isinstance(current, PivotNavigatorInterface):
             current.pop_setting_interface()
+        self.sync_back_navigation_state()
 
-    def _on_secondary_state_changed(self, has_secondary: bool) -> None:
-        """二级页面状态变化时更新返回按钮。"""
+    def sync_back_navigation_state(self) -> None:
+        """Activate the back button when any pivot child shows secondary settings."""
+        current = self.stackedWidget.currentWidget()
+        has_secondary = False
+        if isinstance(current, PivotNavigatorInterface):
+            has_secondary = current.has_secondary_setting()
         self._back_nav_btn.set_active(has_secondary)
 
+    def _on_secondary_state_changed(self, has_secondary: bool) -> None:
+        """Update the back button when the secondary page state changes."""
+        self.sync_back_navigation_state()
+
     def _update_back_btn_for_interface(self, interface: BaseInterface) -> None:
-        """切换界面时，重新连接信号并更新返回按钮状态。"""
+        """When switching interfaces, reconnect signals and update back button state."""
         if self._connected_pivot_navi is not None:
             with contextlib.suppress(RuntimeError):
                 self._connected_pivot_navi.secondary_state_changed.disconnect(self._on_secondary_state_changed)
@@ -85,30 +83,10 @@ class MainAppWindowBase(AppWindowBase):
         if isinstance(interface, PivotNavigatorInterface):
             interface.secondary_state_changed.connect(self._on_secondary_state_changed)
             self._connected_pivot_navi = interface
-            from one_dragon_qt.widgets.page_stack_wrapper import PageStackWrapper
-            current_widget = interface.stacked_widget.currentWidget()
-            has_secondary = isinstance(current_widget, PageStackWrapper) and current_widget.is_secondary_shown
-            self._back_nav_btn.set_active(has_secondary)
+            self.sync_back_navigation_state()
         else:
             self._back_nav_btn.set_active(False)
 
-    def _emit_context_notify(self, event: ContextEventItem) -> None:
-        """将上下文通知事件通过信号传递到主线程。"""
-        if isinstance(event.data, ContextNotifyEvent):
-            self.context_notify_signal.emit(event.data)
-
-    def _show_context_notify(self, event: ContextNotifyEvent) -> None:
-        """在主窗口展示上下文通知。"""
-        InfoBar.new(
-            icon=InfoBarIcon[event.level.name],
-            title=gt(event.title),
-            content=gt(event.content),
-            isClosable=True,
-            duration=5000,
-            position=InfoBarPosition.TOP_RIGHT,
-            parent=self,
-        )
-
     def on_ctx_ready(self) -> None:
-        """在 ctx.init() 完成后调用，执行设置提供者扫描"""
+        """Called after ctx.init() completes, performs setting provider scan."""
         self.app_setting_manager.discover()

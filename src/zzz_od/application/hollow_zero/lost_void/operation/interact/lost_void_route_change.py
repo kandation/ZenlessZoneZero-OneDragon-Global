@@ -2,6 +2,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class LostVoidRouteChange(ZOperation):
@@ -9,7 +10,7 @@ class LostVoidRouteChange(ZOperation):
     def __init__(self, ctx: ZContext):
         ZOperation.__init__(self, ctx, op_name='迷失之地-路径迭换')
 
-    @operation_node(name='返回', is_start_node=True, node_max_retry_times=5)
+    @operation_node(Lng.UI_K_5F411223CA, is_start_node=True, node_max_retry_times=5)
     def back_to_world(self) -> OperationRoundResult:
         in_world = self.ctx.lost_void.in_normal_world(self.last_screenshot)
         if not in_world:

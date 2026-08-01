@@ -6,6 +6,7 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class SuibianTempleAdventureDispatchDuration(StrEnum):
@@ -22,33 +23,32 @@ class SuibianTempleAdventureDispatchDuration(StrEnum):
 class SuibianTempleAdventureDispatch(ZOperation):
 
     """
-    随便观-游历派遣
-    已经选择了副本之后使用
+    -
+    
 
-    1. 选择时间
-    2. 自动选择邦布
-    3. 派遣
-
+    1. 
+    2. 
+    3.
     """
 
     STATUS_CANT_DISPATCH: str = '无法完成派遣'
 
     def __init__(self, ctx: ZContext, duration: SuibianTempleAdventureDispatchDuration):
-        ZOperation.__init__(self, ctx, op_name=gt('随便观-游历派遣', 'game'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.GAME_CASUAL_VIEW_DISPATCH, 'game'))
 
         self.duration: SuibianTempleAdventureDispatchDuration = duration
         self.chosen_duration: bool = False
 
-    @operation_node(name='检查画面', is_start_node=True)
+    @operation_node(Lng.OP_K_02E91DED2D, is_start_node=True)
     def check_screen(self) -> OperationRoundResult:
         screen = self.check_and_update_current_screen(self.last_screenshot, screen_name_list=['随便观-游历'])
         if screen is None:
-            return self.round_retry(status='未识别当前画面', wait=1)
+            return self.round_retry(status=Lng.STATUS_K_5D77797D30, wait=1)
         else:
             return self.round_success()
 
-    @node_from(from_name='检查画面')
-    @operation_node(name='选择游历时间')
+    @node_from(from_name=Lng.OP_K_02E91DED2D)
+    @operation_node(Lng.OP_K_E018FADE89)
     def choose_period(self) -> OperationRoundResult:
         target_word_list = []
         ignore_word_list = []
@@ -81,12 +81,12 @@ class SuibianTempleAdventureDispatch(ZOperation):
         if result.is_success:
             return self.round_success(status=result.status, wait=1)
 
-        # 没有弹窗相关点击时 点击按钮显示弹窗
+        # See code.
         self.round_by_click_area('随便观-游历', '按钮-选择时间')
-        return self.round_retry(status='未识别弹窗', wait=2)
+        return self.round_retry(status=Lng.STATUS_K_078C9000C9, wait=2)
 
-    @node_from(from_name='选择游历时间', status='确认')
-    @operation_node(name='游历时间弹窗确认', node_max_retry_times=1)
+    @node_from(from_name=Lng.OP_K_E018FADE89, status=Lng.OP_CONFIRM)
+    @operation_node(Lng.OP_K_12536AE0C5, node_max_retry_times=1)
     def choose_period_confirm_dialog(self) -> OperationRoundResult:
         target_word_list = [
             '确认'
@@ -97,16 +97,16 @@ class SuibianTempleAdventureDispatch(ZOperation):
             retry_wait=0.3,
         )
 
-    @node_from(from_name='游历时间弹窗确认')
-    @node_from(from_name='游历时间弹窗确认', success=False)
-    @operation_node(name='点击自动选择邦布')
+    @node_from(from_name=Lng.OP_K_12536AE0C5)
+    @node_from(from_name=Lng.OP_K_12536AE0C5, success=False)
+    @operation_node(Lng.OP_K_AA7CFD746E)
     def click_auto_choose(self) -> OperationRoundResult:
-        # 邦布电量不足 会不显示自动选择邦布 因此直接点击图标 issue 1179
+        # issue 1179
         return self.round_by_click_area(screen_name='随便观-游历', area_name='按钮-自动选择邦布',
                                         success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击自动选择邦布')
-    @operation_node(name="点击派遣")
+    @node_from(from_name=Lng.OP_K_AA7CFD746E)
+    @operation_node(Lng.OP_K_1809FAAEDF)
     def click_dispatch(self) -> OperationRoundResult:
         target_word_list = [
             '邦布电量不足',
@@ -123,8 +123,8 @@ class SuibianTempleAdventureDispatch(ZOperation):
             retry_wait=1,
         )
 
-    @node_from(from_name='点击派遣', status='派遣')
-    @operation_node(name='点击派遣弹窗确认', node_max_retry_times=1)
+    @node_from(from_name=Lng.OP_K_1809FAAEDF, status=Lng.STATUS_K_91B6D1BFE6)
+    @operation_node(Lng.OP_K_BFE4D8D69E, node_max_retry_times=1)
     def click_dispatch_confirm_dialog(self) -> OperationRoundResult:
         target_word_list = [
             '确认'
@@ -135,21 +135,21 @@ class SuibianTempleAdventureDispatch(ZOperation):
             retry_wait=0.3,
         )
 
-    @node_from(from_name='选择游历时间', status='提前收获')
-    @operation_node(name='已派遣')
+    @node_from(from_name=Lng.OP_K_E018FADE89, status=Lng.STATUS_K_EE41363FF0)
+    @operation_node(Lng.OP_K_653EEFEB79)
     def already_dispatch(self) -> OperationRoundResult:
-        return self.round_success(status='已派遣')
+        return self.round_success(status=Lng.OP_K_653EEFEB79)
 
-    @node_from(from_name='点击派遣', status='邦布电量不足')
-    @node_from(from_name='点击派遣弹窗确认', status='确认')
-    @operation_node(name='无法派遣')
+    @node_from(from_name=Lng.OP_K_1809FAAEDF, status=Lng.STATUS_K_D142962CD9)
+    @node_from(from_name=Lng.OP_K_BFE4D8D69E, status=Lng.OP_CONFIRM)
+    @operation_node(Lng.OP_K_A42670BA6B)
     def cant_dispatch(self) -> OperationRoundResult:
         return self.round_success(status=SuibianTempleAdventureDispatch.STATUS_CANT_DISPATCH)
 
-    @node_from(from_name='点击派遣弹窗确认', success=False)  # 没有出现对话框的确认就是成功
-    @operation_node(name='派遣成功')
+    @node_from(from_name=Lng.OP_K_BFE4D8D69E, success=False)  # See code.
+    @operation_node(Lng.OP_K_E5E24DD167)
     def dispatch_success(self) -> OperationRoundResult:
-        return self.round_success(status='派遣成功')
+        return self.round_success(status=Lng.OP_K_E5E24DD167)
 
 
 def __debug() -> None:

@@ -1,0 +1,5100 @@
+#
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# game en
+msgid "lng_game_k_01f3de6f8f"
+msgstr "Bangboo Merchant"
+
+msgid "lng_game_k_11e7735d0a"
+msgstr "Press button at correct timing to catch fish"
+
+msgid "lng_game_k_184219e01b"
+msgstr "Craft"
+
+msgid "lng_game_k_1b3969e363"
+msgstr "Has Same Faction Gear"
+
+msgid "lng_game_k_1d410d8793"
+msgstr "Timely Supply"
+
+msgid "lng_game_k_254c9df741"
+msgstr "Swap Resonia"
+
+msgid "lng_game_k_292bca4d66"
+msgstr "Travel"
+
+msgid "lng_game_k_2b40493127"
+msgstr "Bangboo Nest"
+
+msgid "lng_game_k_2d8662f77a"
+msgstr "Auto Mode"
+
+msgid "lng_game_k_3466d5f4db"
+msgstr "Hold"
+
+msgid "lng_game_k_3eab44ee9a"
+msgstr "Press button to cast"
+
+msgid "lng_game_k_4ff67d888a"
+msgstr "Suibian Temple"
+
+msgid "lng_game_k_516b6b4606"
+msgstr "Suibian Temple - Expedition"
+
+msgid "lng_game_k_5c6d3364c9"
+msgstr "Confirm Resonia"
+
+msgid "lng_game_k_5f67c41f8f"
+msgstr "Leave Hollow"
+
+msgid "lng_game_k_633a4fb7a4"
+msgstr "Wait for fish to bite"
+
+msgid "lng_game_k_6fde4a2d24"
+msgstr "Dew Feng Pawnshop"
+
+msgid "lng_game_k_733f796445"
+msgstr "Don't Linger"
+
+msgid "lng_game_k_96d0694edb"
+msgstr "Insufficient Gear Coins"
+
+msgid "lng_game_k_9ce557018e"
+msgstr "Goods Shop"
+
+msgid "lng_game_k_a491b4e793"
+msgstr "Tea Master"
+
+msgid "lng_game_k_aed1cc6d25"
+msgstr "Rapid Tap"
+
+msgid "lng_game_k_b6b784a958"
+msgstr "Notorious Hunt Battle"
+
+msgid "lng_game_k_bdc336339c"
+msgstr "Purchase"
+
+msgid "lng_game_k_c4590777f8"
+msgstr "Key Progress"
+
+msgid "lng_game_k_cee6c599fd"
+msgstr "Vendor"
+
+msgid "lng_game_k_d08d1d4c89"
+msgstr "Discard Resonia"
+
+msgid "lng_game_k_d9c84462d3"
+msgstr "Clear Corruption Symptoms"
+
+msgid "lng_game_k_f08afd1f82"
+msgstr "Selected"
+
+msgid "lng_game_k_f98dca8909"
+msgstr "Hollow Operator"
+
+msgid "lng_game_shiyu_defense"
+msgstr "Shiyu Defense"
+
+msgid "lng_ocr_0001_start"
+msgstr "0001-Start"
+
+msgid "lng_ocr_0002_gear_coin_box"
+msgstr "0002-Gear Coin Box"
+
+msgid "lng_ocr_0003_crisis"
+msgstr "0003-Crisis"
+
+msgid "lng_ocr_0004_performance_checkpoint"
+msgstr "0004-Performance Checkpoint"
+
+msgid "lng_ocr_0006_timely_supply"
+msgstr "0006-Timely Supply"
+
+msgid "lng_ocr_0007_plugin_acquisition"
+msgstr "0007-Plugin Acquisition"
+
+msgid "lng_ocr_0008_gachapon_machine"
+msgstr "0008-Gachapon Machine"
+
+msgid "lng_ocr_0009_call_for_backup"
+msgstr "0009-Call for Backup"
+
+msgid "lng_ocr_0010_secret_path"
+msgstr "0010-Secret Path"
+
+msgid "lng_ocr_0011_joystick"
+msgstr "0011-Joystick"
+
+msgid "lng_ocr_0012_encounter"
+msgstr "0012-Encounter"
+
+msgid "lng_ocr_0013_corrupted_gachapon_machine"
+msgstr "0013-Corrupted Gachapon Machine"
+
+msgid "lng_ocr_0014_temporary_partner"
+msgstr "0014-Temporary Partner"
+
+msgid "lng_ocr_0015_masked_researcher"
+msgstr "0015-Masked Researcher"
+
+msgid "lng_ocr_0016_resonia_catalyst"
+msgstr "0016-Resonia Catalyst"
+
+msgid "lng_ocr_0017_investigator"
+msgstr "0017-Investigator"
+
+msgid "lng_ocr_0018_tunnel_digger"
+msgstr "0018-Tunnel Digger"
+
+msgid "lng_ocr_0019_bangboo_merchant"
+msgstr "0019-Bangboo Merchant"
+
+msgid "lng_ocr_0020_door_closed_wealth"
+msgstr "0020-Door Closed - Wealth"
+
+msgid "lng_ocr_0021_stubborn_obstacle"
+msgstr "0021-Stubborn Obstacle"
+
+msgid "lng_ocr_0022_door_closed_erosion"
+msgstr "0022-Door Closed - Erosion"
+
+msgid "lng_ocr_0023_broken_obstacle"
+msgstr "0023-Broken Obstacle"
+
+msgid "lng_ocr_0024_double_crisis"
+msgstr "0024-Double Crisis"
+
+msgid "lng_ocr_0025_door_closed_combat"
+msgstr "0025-Door Closed - Combat"
+
+msgid "lng_ocr_0026_open_door"
+msgstr "0026-Open Door"
+
+msgid "lng_ocr_0027_safe_zone"
+msgstr "0027-Safe Zone"
+
+msgid "lng_ocr_0028_rest_area"
+msgstr "0028-Rest Area"
+
+msgid "lng_ocr_0029_lost_contact"
+msgstr "0029-Lost Contact"
+
+msgid "lng_ocr_0030_erosion"
+msgstr "0030-Erosion"
+
+msgid "lng_ocr_0031_purification_room"
+msgstr "0031-Purification Room"
+
+msgid "lng_ocr_transfer_point"
+msgstr "Transfer Point"
+
+msgid "lng_ocr_truth"
+msgstr "Truth"
+
+msgid "lng_ocr_passage"
+msgstr "Passage"
+
+msgid "lng_ocr_behemoth"
+msgstr "Behemoth"
+
+msgid "lng_ocr_rare_goods"
+msgstr "Rare Goods"
+
+msgid "lng_ocr_blind_box_area"
+msgstr "Blind Box Area"
+
+msgid "lng_ocr_dont_linger"
+msgstr "Don't Linger"
+
+msgid "lng_ocr_strange_detective"
+msgstr "Strange Detective"
+
+msgid "lng_ocr_distress_signal"
+msgstr "Distress Signal"
+
+msgid "lng_ocr_investigation_association_supply_station"
+msgstr "Investigation Association Supply Station"
+
+msgid "lng_ocr_elite_bangboo_assistant"
+msgstr "Elite Bangboo Assistant"
+
+msgid "lng_ocr_officer_squad"
+msgstr "Officer Squad"
+
+msgid "lng_ocr_paid_rest_stop"
+msgstr "Paid Rest Stop"
+
+msgid "lng_ocr_pie_from_the_sky"
+msgstr "Pie from the Sky"
+
+msgid "lng_ocr_wista_society_research_station"
+msgstr "Wista Society Research Station"
+
+msgid "lng_ocr_activated_crystal"
+msgstr "Activated Crystal"
+
+msgid "lng_ocr_gatekeeper"
+msgstr "Gatekeeper"
+
+msgid "lng_ocr_fissure"
+msgstr "Fissure"
+
+msgid "lng_ocr_emergency_evacuation_point"
+msgstr "Emergency Evacuation Point"
+
+msgid "lng_ocr_defense_force_logistics_station"
+msgstr "Defense Force Logistics Station"
+
+msgid "lng_ocr_ace_bangboo_assistant"
+msgstr "Ace Bangboo Assistant"
+
+msgid "lng_ocr_unknown_area"
+msgstr "Unknown Area"
+
+msgid "lng_ocr_strange_student"
+msgstr "Strange Student"
+
+msgid "lng_ocr_zero_bank"
+msgstr "Zero Bank"
+
+msgid "lng_ocr_failed_node"
+msgstr "Failed Node"
+
+msgid "lng_ocr_resource_recovery_team"
+msgstr "Resource Recovery Team"
+
+msgid "lng_ocr_press_switch"
+msgstr "Press Switch"
+
+msgid "lng_ocr_launch_up"
+msgstr "Launch - Up"
+
+msgid "lng_ocr_orbit_up"
+msgstr "Orbit - Up"
+
+msgid "lng_ocr_companion"
+msgstr "Companion"
+
+msgid "lng_ocr_warp_down"
+msgstr "Warp - Down"
+
+msgid "lng_ocr_warp_left"
+msgstr "Warp - Left"
+
+msgid "lng_ocr_warp_right"
+msgstr "Warp - Right"
+
+msgid "lng_ocr_rail_down"
+msgstr "Rail - Down"
+
+msgid "lng_ocr_rail_left"
+msgstr "Rail - Left"
+
+msgid "lng_ocr_rail_right"
+msgstr "Rail - Right"
+
+msgid "lng_ocr_house_ruins"
+msgstr "House Ruins"
+
+msgid "lng_ocr_speculator"
+msgstr "Speculator"
+
+msgid "lng_ocr_mist"
+msgstr "Mist"
+
+msgid "lng_ocr_timed_battle"
+msgstr "Timed Battle"
+
+msgid "lng_ocr_performance_review_empty"
+msgstr "Performance Review (Empty)"
+
+msgid "lng_ocr_mysterious_doctor"
+msgstr "Mysterious Doctor"
+
+msgid "lng_ocr_medical_pod"
+msgstr "Medical Pod"
+
+msgid "lng_ocr_dangerous_target"
+msgstr "Dangerous Target"
+
+msgid "lng_ocr_soldier_11"
+msgstr "Soldier 11"
+
+msgid "lng_ocr_404_entrance"
+msgstr "404 Entrance"
+
+msgid "lng_ocr_404_studio"
+msgstr "404 Studio"
+
+msgid "lng_ocr_green_tv_base"
+msgstr "Green TV Base"
+
+msgid "lng_ocr_red_tv_base"
+msgstr "Red TV Base"
+
+msgid "lng_ocr_large_tv_base"
+msgstr "Large TV Base"
+
+msgid "lng_ocr_current"
+msgstr "Current"
+
+msgid "lng_ocr_blank_not_passed"
+msgstr "Blank (Not Passed)"
+
+msgid "lng_ocr_blank_passed"
+msgstr "Blank (Passed)"
+
+msgid "lng_ocr_blank_impassable"
+msgstr "Blank (Impassable)"
+
+msgid "lng_ocr_blank_not_passed_red"
+msgstr "Blank (Not Passed) Red"
+
+msgid "lng_ocr_unknown"
+msgstr "Unknown"
+
+msgid "lng_ocr_a_and_below"
+msgstr "A and below"
+
+msgid "lng_ocr_bug_shield"
+msgstr "BUG Shield"
+
+msgid "lng_ocr_emp_grenade"
+msgstr "EMP Grenade"
+
+msgid "lng_ocr_fairy_intervention"
+msgstr "Fairy Intervention"
+
+msgid "lng_ocr_fairy_broadcasting"
+msgstr "Fairy Broadcasting"
+
+msgid "lng_ocr_hand_plaza_entrance"
+msgstr "HAND Plaza Entrance"
+
+msgid "lng_ocr_hand_headquarters"
+msgstr "HAND Headquarters"
+
+msgid "lng_ocr_hia_club"
+msgstr "HIA Club"
+
+msgid "lng_ocr_rpg_warhead"
+msgstr "RPG Warhead"
+
+msgid "lng_ocr_s_and_below"
+msgstr "S and Below"
+
+msgid "lng_ocr_t_shaped_crowbar"
+msgstr "T-Shaped Crowbar"
+
+msgid "lng_ocr_mat_adventure"
+msgstr "[Mat.] Adventure-"
+
+msgid "lng_ocr_hollow_central_manufacturing_zone"
+msgstr "[Hollow] Central Manufacturing Zone"
+
+msgid "lng_ocr_hollow_old_building_complex"
+msgstr "[Hollow] Old Building Complex"
+
+msgid "lng_ocr_hollow_former_hill"
+msgstr "[Hollow] Former Hill"
+
+msgid "lng_ocr_hollow_old_port_factory"
+msgstr "[Hollow] Old Port Factory"
+
+msgid "lng_ocr_hollow_community_storage_station"
+msgstr "[Hollow] Community Storage Station"
+
+msgid "lng_ocr_hollow_old_research_institute"
+msgstr "[Hollow] Old Research Institute"
+
+msgid "lng_ocr_hollow_rough_processing_center"
+msgstr "[Hollow] Rough Processing Center"
+
+msgid "lng_ocr_hollow_old_worker_community"
+msgstr "[Hollow] Old Worker Community"
+
+msgid "lng_ocr_hollow_aerospace_city"
+msgstr "[Hollow] Aerospace City"
+
+msgid "lng_ocr_hollow_aerospace_science_station"
+msgstr "[Hollow] Aerospace Science Station"
+
+msgid "lng_ocr_hollow_relaxed_apartments"
+msgstr "[Hollow] Relaxed Apartments"
+
+msgid "lng_ocr_hollow_huiling_stone_quarry"
+msgstr "[Hollow] Huiling Stone Quarry"
+
+msgid "lng_ocr_hollow_huici_processing_base"
+msgstr "[Hollow] Huici Processing Base"
+
+msgid "lng_ocr_hollow_qingming_secret_realm"
+msgstr "[Hollow] Qingming Secret Realm"
+
+msgid "lng_ocr_acquire_business_manufacturing"
+msgstr "[Acquire] Business - Manufacturing"
+
+msgid "lng_ocr_bilibili_game_privacy_policy_notice"
+msgstr "bilibili Game Privacy Policy Notice"
+
+msgid "lng_ocr_immovable_mountainmarathon"
+msgstr "「Immovable Mountain」Marathon"
+
+msgid "lng_ocr_accomplicetacit_understanding"
+msgstr "「Accomplice」Tacit Understanding"
+
+msgid "lng_ocr_mortal_bodymarathon"
+msgstr "「Mortal Body」Marathon"
+
+msgid "lng_ocr_strong_windmarathon"
+msgstr "「Strong Wind」Marathon"
+
+msgid "lng_ocr_misermarathon"
+msgstr "「Miser」Marathon"
+
+msgid "lng_ocr_spendthriftmarathon"
+msgstr "「Spendthrift」Marathon"
+
+msgid "lng_ocr_typhon_heavy_striker_type"
+msgstr "「Typhon - Heavy Striker Type」"
+
+msgid "lng_ocr_semiotics_marathon"
+msgstr "「Semiotics Marathon」"
+
+msgid "lng_ocr_corrupted_overlord_pompeii"
+msgstr "「Corrupted Overlord - Pompeii」"
+
+msgid "lng_ocr_sound_of_wind_and_thunder"
+msgstr "「Sound of Wind and Thunder」"
+
+msgid "lng_ocr_sound_of_wind_and_thunder_a"
+msgstr "「Sound of Wind and Thunder-a」"
+
+msgid "lng_ocr_sound_of_wind_and_thunder_b"
+msgstr "「Sound of Wind and Thunder-b」"
+
+msgid "lng_ocr_a_medical_kit"
+msgstr "A Medical Kit"
+
+msgid "lng_ocr_a_damaged_bangboo_plug_in"
+msgstr "A Damaged Bangboo Plug-in"
+
+msgid "lng_ocr_a_string_of_dog_tags"
+msgstr "A String of Dog Tags"
+
+msgid "lng_ocr_cash_on_delivery"
+msgstr "Cash on Delivery"
+
+msgid "lng_ocr_a_mental_relaxant"
+msgstr "A Mental Relaxant"
+
+msgid "lng_ocr_disposable_gloves"
+msgstr "Disposable Gloves"
+
+msgid "lng_ocr_stingy"
+msgstr "Stingy"
+
+msgid "lng_ocr_dennies"
+msgstr "Dennies"
+
+msgid "lng_ocr_universal_catalyst"
+msgstr "Universal Catalyst"
+
+msgid "lng_ocr_3z_design_studio"
+msgstr "3Z Design Studio"
+
+msgid "lng_ocr_the_three_musketeers"
+msgstr "The Three Musketeers"
+
+msgid "lng_ocr_the_three_little_pigs"
+msgstr "The Three Little Pigs"
+
+msgid "lng_ocr_three_headed_toy_stethoscope"
+msgstr "Three-headed Toy Stethoscope"
+
+msgid "lng_ocr_three_glass_marbles"
+msgstr "Three Glass Marbles"
+
+msgid "lng_ocr_tri_phase_battle_top"
+msgstr "Tri-Phase Battle Top"
+
+msgid "lng_ocr_upper_zone"
+msgstr "Upper Zone"
+
+msgid "lng_ocr_list"
+msgstr "List"
+
+msgid "lng_ocr_list_filter"
+msgstr "List Filter"
+
+msgid "lng_ocr_play_together_next_time"
+msgstr "Play Together Next Time"
+
+msgid "lng_ocr_next"
+msgstr "Next"
+
+msgid "lng_ocr_next_defense"
+msgstr "Next Defense"
+
+msgid "lng_ocr_no_more_next_time"
+msgstr "No More Next Time"
+
+msgid "lng_ocr_lower_zone"
+msgstr "Lower Zone"
+
+msgid "lng_ocr_delist"
+msgstr "Delist"
+
+msgid "lng_ocr_lets_find_inspiration_together_next_time"
+msgstr "Let's find inspiration together next time"
+
+msgid "lng_ocr_ill_rely_on_you_next_time"
+msgstr "I'll rely on you next time"
+
+msgid "lng_ocr_ill_hire_you_next_time"
+msgstr "I'll hire you next time"
+
+msgid "lng_ocr_ill_request_you_next_time"
+msgstr "I'll request you next time"
+
+msgid "lng_ocr_use_for_free"
+msgstr "Use for free"
+
+msgid "lng_ocr_do_not_use"
+msgstr "Do Not Use"
+
+msgid "lng_ocr_dont_save"
+msgstr "Don't Save"
+
+msgid "lng_ocr_dont_linger_733f79"
+msgstr "Don't Linger"
+
+msgid "lng_ocr_unfortunate_laceration"
+msgstr "Unfortunate Laceration"
+
+msgid "lng_ocr_i_have_to_listen"
+msgstr "I have to listen..."
+
+msgid "lng_ocr_i_wont_disturb_your_work"
+msgstr "I won't disturb your work"
+
+msgid "lng_ocr_bunnys_shop"
+msgstr "Bunny's Shop"
+
+msgid "lng_ocr_im_not_playing_anymore"
+msgstr "I'm not playing anymore"
+
+msgid "lng_ocr_no_thanks"
+msgstr "No, thanks"
+
+msgid "lng_ocr_no_need_to_claim"
+msgstr "No Need to Claim"
+
+msgid "lng_ocr_not_to_be_underestimated"
+msgstr "Not to be underestimated"
+
+msgid "lng_ocr_bad_bangboo"
+msgstr "Bad Bangboo"
+
+msgid "lng_ocr_dont_pass_up_a_freebie"
+msgstr "Don't Pass Up a Freebie"
+
+msgid "lng_ocr_not_needed"
+msgstr "Not Needed"
+
+msgid "lng_ocr_no_need_to_borrow"
+msgstr "No Need to Borrow"
+
+msgid "lng_ocr_no_need_to_press_the_button"
+msgstr "No Need to Press the Button"
+
+msgid "lng_ocr_your_melody"
+msgstr "Your Melody"
+
+msgid "lng_ocr_professional_challenge_room"
+msgstr "Professional Challenge Room"
+
+msgid "lng_ocr_i_refuse"
+msgstr "I Refuse!"
+
+msgid "lng_ocr_critical_deduction"
+msgstr "Critical Deduction"
+
+msgid "lng_ocr_light_the_way_for_nicole"
+msgstr "Light the Way for Nicole"
+
+msgid "lng_ocr_rina"
+msgstr "Rina"
+
+msgid "lng_ocr_eridu_weekly"
+msgstr "Eridu Weekly"
+
+msgid "lng_ocr_a_small_favor"
+msgstr "A Small Favor"
+
+msgid "lng_ocr_lets_play_together_again_sometime"
+msgstr "Let's play together again sometime"
+
+msgid "lng_ocr_buy_1_supply_box"
+msgstr "Buy 1 Supply Box"
+
+msgid "lng_ocr_event_automatic_vending_machine"
+msgstr "Event: Automatic Vending Machine"
+
+msgid "lng_ocr_event_association_support_station"
+msgstr "Event: Association Support Station"
+
+msgid "lng_ocr_event_collapsed_house"
+msgstr "Event: Collapsed House"
+
+msgid "lng_ocr_event_ambush"
+msgstr "Event: Ambush"
+
+msgid "lng_ocr_event_safe_carriage"
+msgstr "Event: Safe Carriage"
+
+msgid "lng_ocr_event_hollow_raiders_task_force"
+msgstr "Event: Hollow Raiders Task Force"
+
+msgid "lng_ocr_event_emergency_evacuation_point"
+msgstr "Event: Emergency Evacuation Point"
+
+msgid "lng_ocr_event_hia_research_station"
+msgstr "Event: H.I.A. Research Station"
+
+msgid "lng_ocr_event_desperate_digger"
+msgstr "Event: Desperate Digger"
+
+msgid "lng_ocr_event_paid_rest_stop"
+msgstr "Event: Paid Rest Stop"
+
+msgid "lng_ocr_event_distress_signal"
+msgstr "Event: Distress Signal"
+
+msgid "lng_ocr_event_elite_bangboo_assistant"
+msgstr "Event: Elite Bangboo Assistant"
+
+msgid "lng_ocr_event_potion_instructions"
+msgstr "Event: Potion Instructions"
+
+msgid "lng_ocr_event_fissure"
+msgstr "Event: Fissure"
+
+msgid "lng_ocr_clouds_like_me_mountain_king"
+msgstr "Clouds Like Me, Mountain King"
+
+msgid "lng_ocr_cloud_emblem_cycle"
+msgstr "Cloud Emblem - Cycle"
+
+msgid "lng_ocr_reciprocity"
+msgstr "Reciprocity"
+
+msgid "lng_ocr_five_realms_talisman"
+msgstr "Five Realms Talisman"
+
+msgid "lng_ocr_dead_mans_dial"
+msgstr "Dead Man's Dial"
+
+msgid "lng_ocr_death_knell"
+msgstr "Death Knell"
+
+msgid "lng_ocr_death_knell_a"
+msgstr "Death Knell - A"
+
+msgid "lng_ocr_death_knell_b"
+msgstr "Death Knell - B"
+
+msgid "lng_ocr_exchange"
+msgstr "Exchange"
+
+msgid "lng_ocr_enjoy_more_help"
+msgstr "Enjoy More Help"
+
+msgid "lng_ocr_humans_die_for_wealth_bangboo_too"
+msgstr "Humans Die for Wealth, Bangboo Too"
+
+msgid "lng_ocr_daily_max_activity"
+msgstr "Daily Max Activity"
+
+msgid "lng_ocr_leave_from_the_collapse"
+msgstr "Leave from the Collapse"
+
+msgid "lng_ocr_storage_area"
+msgstr "Storage Area"
+
+msgid "lng_ocr_warehouse"
+msgstr "Warehouse"
+
+msgid "lng_ocr_w_engine_warehouse"
+msgstr "W-Engine Warehouse"
+
+msgid "lng_ocr_drive_disc_warehouse"
+msgstr "Drive Disc Warehouse"
+
+msgid "lng_ocr_drive_disc_disassembly"
+msgstr "Drive Disc Disassembly"
+
+msgid "lng_ocr_toll_road"
+msgstr "Toll Road"
+
+msgid "lng_ocr_agent_skills"
+msgstr "Agent Skills"
+
+msgid "lng_ocr_agent_training"
+msgstr "Agent Training"
+
+msgid "lng_ocr_agent_promotion"
+msgstr "Agent Promotion"
+
+msgid "lng_ocr_agent_experience"
+msgstr "Agent Experience"
+
+msgid "lng_ocr_ether"
+msgstr "Ether"
+
+msgid "lng_ocr_ether_reactor"
+msgstr "Ether Reactor"
+
+msgid "lng_ocr_ether_dewdrops"
+msgstr "Ether Dewdrops"
+
+msgid "lng_ocr_blood_for_blood"
+msgstr "Blood for Blood"
+
+msgid "lng_ocr_yixuan"
+msgstr "Yixuan"
+
+msgid "lng_ocr_penguinboo"
+msgstr "Penguinboo"
+
+msgid "lng_ocr_idythe"
+msgstr "Idythe"
+
+msgid "lng_ocr_evelyn"
+msgstr "Evelyn"
+
+msgid "lng_ocr_the_dragon_and_the_chariot"
+msgstr "The Dragon and the Chariot"
+
+msgid "lng_ocr_lumber_axe"
+msgstr "Lumber Axe"
+
+msgid "lng_ocr_the_lumberjack"
+msgstr "The Lumberjack"
+
+msgid "lng_ocr_rest_to_work_better"
+msgstr "Rest to Work Better"
+
+msgid "lng_ocr_leisure_area"
+msgstr "Leisure Area"
+
+msgid "lng_ocr_generous_dividends"
+msgstr "Generous Dividends"
+
+msgid "lng_ocr_generous_dividends_enhanced"
+msgstr "Generous Dividends (Enhanced)"
+
+msgid "lng_ocr_damage_risk"
+msgstr "Damage Risk"
+
+msgid "lng_ocr_best_man_bow_tie"
+msgstr "Best Man Bow Tie"
+
+msgid "lng_ocr_low_flash_point_coating"
+msgstr "Low Flash Point Coating"
+
+msgid "lng_ocr_strength_of_the_system"
+msgstr "Strength of the System"
+
+msgid "lng_ocr_echoing_dance_ring"
+msgstr "Echoing Dance Ring"
+
+msgid "lng_ocr_echoing_dance_ring_a"
+msgstr "Echoing Dance Ring A"
+
+msgid "lng_ocr_echoing_dance_ring_b"
+msgstr "Echoing Dance Ring B"
+
+msgid "lng_ocr_echoing_guzheng"
+msgstr "Echoing Guzheng"
+
+msgid "lng_ocr_combat"
+msgstr "Combat"
+
+msgid "lng_ocr_combat_boots"
+msgstr "Combat Boots"
+
+msgid "lng_ocr_what_do_you_want_to_play"
+msgstr "What do you want to play?"
+
+msgid "lng_ocr_put_down_the_saw_first"
+msgstr "Put down the saw first."
+
+msgid "lng_ocr_use"
+msgstr "Use"
+
+msgid "lng_ocr_use_accomplices_keychain"
+msgstr "Use Accomplice's Keychain"
+
+msgid "lng_ocr_use_anti_corruption_agent"
+msgstr "Use Anti-Corruption Agent"
+
+msgid "lng_ocr_corruption_capsule_machine"
+msgstr "Corruption Capsule Machine"
+
+msgid "lng_ocr_corruption_money_bag"
+msgstr "Corruption Money Bag"
+
+msgid "lng_ocr_portable_ice_maker"
+msgstr "Portable Ice Maker"
+
+msgid "lng_ocr_portable_medical_kit"
+msgstr "Portable Medical Kit"
+
+msgid "lng_ocr_portable_detonator"
+msgstr "Portable Detonator"
+
+msgid "lng_ocr_maintain_saber"
+msgstr "Maintain Saber"
+
+msgid "lng_ocr_save_plan"
+msgstr "Save Plan"
+
+msgid "lng_ocr_thermal_wristband"
+msgstr "Thermal Wristband"
+
+msgid "lng_ocr_moisturizing_mask"
+msgstr "Moisturizing Mask"
+
+msgid "lng_ocr_shura_path"
+msgstr "Shura Path"
+
+msgid "lng_ocr_shura_path_a"
+msgstr "Shura Path-a"
+
+msgid "lng_ocr_shura_path_b"
+msgstr "Shura Path-b"
+
+msgid "lng_ocr_cultivators_chronicle"
+msgstr "Cultivator's Chronicle"
+
+msgid "lng_ocr_haiku_swordplay"
+msgstr "Haiku Swordplay"
+
+msgid "lng_ocr_rewind"
+msgstr "Rewind"
+
+msgid "lng_ocr_borrow_1688_gear_coins"
+msgstr "Borrow 1688 Gear Coins"
+
+msgid "lng_ocr_borrow_1899_gear_coins"
+msgstr "Borrow 1899 Gear Coins"
+
+msgid "lng_ocr_borrow_2488_gear_coins"
+msgstr "Borrow 2488 Gear Coins"
+
+msgid "lng_ocr_borrow_2699_gear_coins"
+msgstr "Borrow 2699 Gear Coins"
+
+msgid "lng_ocr_borrow_888_gear_coins"
+msgstr "Borrow 888 Gear Coins"
+
+msgid "lng_ocr_borrow_999_gear_coins"
+msgstr "Borrow 999 Gear Coins"
+
+msgid "lng_ocr_listen_to_the_tide"
+msgstr "Listen to the Tide"
+
+msgid "lng_ocr_heartfelt_dream"
+msgstr "Heartfelt Dream"
+
+msgid "lng_ocr_heartfelt_dream_a"
+msgstr "Heartfelt Dream - A"
+
+msgid "lng_ocr_heartfelt_dream_b"
+msgstr "Heartfelt Dream - B"
+
+msgid "lng_ocr_masked_researcher"
+msgstr "Masked Researcher"
+
+msgid "lng_ocr_stop_tracking"
+msgstr "Stop Tracking"
+
+msgid "lng_ocr_limiter_stagnation"
+msgstr "Limiter Stagnation"
+
+msgid "lng_ocr_catalyst"
+msgstr "Catalyst"
+
+msgid "lng_ocr_hypnotic_pocket_watch"
+msgstr "Hypnotic Pocket Watch"
+
+msgid "lng_ocr_childrens_lunchbox"
+msgstr "Children's Lunchbox"
+
+msgid "lng_ocr_inflatable_swim_ring"
+msgstr "Inflatable Swim Ring"
+
+msgid "lng_ocr_inflatable_carapace"
+msgstr "Inflatable Carapace"
+
+msgid "lng_ocr_inflatable_hammer"
+msgstr "Inflatable Hammer"
+
+msgid "lng_ocr_resounding_thunder"
+msgstr "Resounding Thunder"
+
+msgid "lng_ocr_i_wont_trouble_qing_yi_for_now"
+msgstr "I won't trouble Qing Yi for now."
+
+msgid "lng_ocr_diplomacy_before_force"
+msgstr "Diplomacy Before Force"
+
+msgid "lng_ocr_advanced_chassis"
+msgstr "Advanced Chassis"
+
+msgid "lng_ocr_lumina_square"
+msgstr "Lumina Square"
+
+msgid "lng_ocr_lumina_station"
+msgstr "Lumina Station"
+
+msgid "lng_ocr_exchange_774e17"
+msgstr "Exchange"
+
+msgid "lng_ocr_redeem_code"
+msgstr "Redeem Code"
+
+msgid "lng_ocr_bunny_roly_poly"
+msgstr "Bunny Roly-Poly"
+
+msgid "lng_ocr_entrance_passage"
+msgstr "Entrance Passage"
+
+msgid "lng_ocr_holographic_decoy"
+msgstr "Holographic Decoy"
+
+msgid "lng_ocr_fully_automatic_medical_pod"
+msgstr "Fully Automatic Medical Pod"
+
+msgid "lng_ocr_select_all_discarded"
+msgstr "Select All Discarded"
+
+msgid "lng_ocr_catalyze_all"
+msgstr "Catalyze All"
+
+msgid "lng_ocr_repay_all"
+msgstr "Repay All"
+
+msgid "lng_ocr_claim_all"
+msgstr "Claim All"
+
+msgid "lng_ocr_fair_trade"
+msgstr "Fair Trade"
+
+msgid "lng_ocr_sixth_street"
+msgstr "Sixth Street"
+
+msgid "lng_ocr_sixth_street_station"
+msgstr "Sixth Street Station"
+
+msgid "lng_ocr_resonance_cloth"
+msgstr "Resonance Cloth"
+
+msgid "lng_ocr_resonance_test"
+msgstr "Resonance Test"
+
+msgid "lng_ocr_seal_of_revealed_apertures"
+msgstr "Seal of Revealed Apertures"
+
+msgid "lng_ocr_collectors_edition_card_pack"
+msgstr "Collector's Edition Card Pack"
+
+msgid "lng_ocr_qi_nourishing_sachet"
+msgstr "Qi-Nourishing Sachet"
+
+msgid "lng_ocr_give_me_more"
+msgstr "Give me more"
+
+msgid "lng_ocr_try_again"
+msgstr "Try Again"
+
+msgid "lng_ocr_risk_for_reward"
+msgstr "Risk for Reward"
+
+msgid "lng_ocr_military_canteen"
+msgstr "Military Canteen"
+
+msgid "lng_ocr_ming_nymph_gemini"
+msgstr "Ming Nymph · Gemini"
+
+msgid "lng_ocr_cold_expulsion_order"
+msgstr "Cold Expulsion Order"
+
+msgid "lng_ocr_ice_shard_gun"
+msgstr "Ice Shard Gun"
+
+msgid "lng_ocr_ice"
+msgstr "Ice"
+
+msgid "lng_ocr_icicle_launcher"
+msgstr "Icicle Launcher"
+
+msgid "lng_ocr_frozen_depths_hunt"
+msgstr "Frozen Depths Hunt"
+
+msgid "lng_ocr_frozen_depths_hunt_a"
+msgstr "Frozen Depths Hunt-A"
+
+msgid "lng_ocr_frozen_depths_hunt_b"
+msgstr "Frozen Depths Hunt-B"
+
+msgid "lng_ocr_ice_flask"
+msgstr "Ice Flask"
+
+msgid "lng_ocr_ice_ball_cell"
+msgstr "Ice Ball Cell"
+
+msgid "lng_ocr_freeze_test"
+msgstr "Freeze Test"
+
+msgid "lng_ocr_ice_pack"
+msgstr "Ice Pack"
+
+msgid "lng_ocr_ice_touch_gloves"
+msgstr "Ice Touch Gloves"
+
+msgid "lng_ocr_impact_drill"
+msgstr "Impact Drill"
+
+msgid "lng_ocr_impact_drill_57d484"
+msgstr "Impact Drill"
+
+msgid "lng_ocr_sprint_tunnel"
+msgstr "Sprint Tunnel"
+
+msgid "lng_ocr_impact_feedback_device"
+msgstr "Impact Feedback Device"
+
+msgid "lng_ocr_duel"
+msgstr "Duel"
+
+msgid "lng_ocr_duel_etiquette"
+msgstr "Duel Etiquette"
+
+msgid "lng_ocr_duel_etiquette_a"
+msgstr "Duel Etiquette-A"
+
+msgid "lng_ocr_duelling_etiquette_b"
+msgstr "Duelling Etiquette-b"
+
+msgid "lng_ocr_duelling_invitation"
+msgstr "Duelling Invitation"
+
+msgid "lng_ocr_cooler"
+msgstr "Cooler"
+
+msgid "lng_ocr_frostfire"
+msgstr "Frostfire"
+
+msgid "lng_ocr_freeze"
+msgstr "Freeze"
+
+msgid "lng_ocr_frostblade"
+msgstr "Frostblade"
+
+msgid "lng_ocr_chilling_glow"
+msgstr "Chilling Glow"
+
+msgid "lng_ocr_chilling_glow_a"
+msgstr "Chilling Glow-a"
+
+msgid "lng_ocr_chilling_glow_b"
+msgstr "Chilling Glow-b"
+
+msgid "lng_ocr_purify_corruption"
+msgstr "Purify Corruption"
+
+msgid "lng_ocr_moonlight"
+msgstr "Moonlight"
+
+msgid "lng_ocr_slow_corruption"
+msgstr "Slow Corruption"
+
+msgid "lng_ocr_biting_frost"
+msgstr "Biting Frost"
+
+msgid "lng_ocr_biting_frost_a"
+msgstr "Biting Frost-a"
+
+msgid "lng_ocr_biting_frost_b"
+msgstr "Biting Frost-b"
+
+msgid "lng_ocr_caesar_oh_no_someone_is_here_to_mess_with_the_so"
+msgstr "Caesar! Oh no! Someone is here to mess with the Sons of Calydon"
+
+msgid "lng_ocr_dangerous_bearing"
+msgstr "Dangerous Bearing"
+
+msgid "lng_ocr_blade"
+msgstr "Blade"
+
+msgid "lng_ocr_set_out"
+msgstr "Set Out"
+
+msgid "lng_ocr_stun"
+msgstr "Stun"
+
+msgid "lng_ocr_stun_tactical_communication"
+msgstr "Stun Tactical Communication"
+
+msgid "lng_ocr_stun_resonator_test"
+msgstr "Stun Resonator Test"
+
+msgid "lng_ocr_stun_drill"
+msgstr "Stun Drill"
+
+msgid "lng_ocr_analysis"
+msgstr "Analysis"
+
+msgid "lng_ocr_hmph_you_think_you_know_bangboo"
+msgstr "Hmph, you think you know Bangboo?"
+
+msgid "lng_ocr_rigidity_test"
+msgstr "Rigidity Test"
+
+msgid "lng_ocr_rookie_dead_end_butcher"
+msgstr "Rookie Dead End Butcher"
+
+msgid "lng_ocr_scratch_card"
+msgstr "Scratch Card"
+
+msgid "lng_ocr_make_into_healing_spray"
+msgstr "Make Into Healing Spray"
+
+msgid "lng_ocr_ice_maker"
+msgstr "Ice Maker"
+
+msgid "lng_ocr_workshop"
+msgstr "Workshop"
+
+msgid "lng_ocr_refresh"
+msgstr "Refresh"
+
+msgid "lng_ocr_previous_generations_treasure_future_generations"
+msgstr "Previous Generations' Treasure, Future Generations' Wealth"
+
+msgid "lng_ocr_outpost_area"
+msgstr "Outpost Area"
+
+msgid "lng_ocr_outpost_archives"
+msgstr "Outpost Archives"
+
+msgid "lng_ocr_go"
+msgstr "Go"
+
+msgid "lng_ocr_challenge"
+msgstr "Challenge"
+
+msgid "lng_ocr_previous_best_record"
+msgstr "Previous Best Record"
+
+msgid "lng_ocr_sword_of_azure_frost"
+msgstr "Sword of Azure Frost"
+
+msgid "lng_ocr_sword_of_azure_frost_a"
+msgstr "Sword of Azure Frost - A"
+
+msgid "lng_ocr_sword_of_azure_frost_b"
+msgstr "Sword of Azure Frost - B"
+
+msgid "lng_ocr_sword_of_the_lonely_heart"
+msgstr "Sword of the Lonely Heart"
+
+msgid "lng_ocr_cataclysm_node"
+msgstr "Cataclysm Node"
+
+msgid "lng_ocr_cataclysm_node_reward_claim"
+msgstr "Cataclysm Node Reward Claim"
+
+msgid "lng_ocr_remaining_reward_attempts"
+msgstr "Remaining Reward Attempts"
+
+msgid "lng_ocr_scissors"
+msgstr "Scissors"
+
+msgid "lng_ocr_craft_into_recovery_potion"
+msgstr "Craft into Recovery Potion"
+
+msgid "lng_ocr_craft_into_combat_supplies"
+msgstr "Craft into Combat Supplies"
+
+msgid "lng_ocr_craft_into_relaxation_items"
+msgstr "Craft into Relaxation Items"
+
+msgid "lng_ocr_gatling_gun"
+msgstr "Gatling Gun"
+
+msgid "lng_ocr_dynamic_sensor"
+msgstr "Dynamic Sensor"
+
+msgid "lng_ocr_dynamic_calibration_device"
+msgstr "Dynamic Calibration Device"
+
+msgid "lng_ocr_dynamic_stun_gun"
+msgstr "Dynamic Stun Gun"
+
+msgid "lng_ocr_balance_work_and_rest"
+msgstr "Balance Work and Rest"
+
+msgid "lng_ocr_heros_cape"
+msgstr "Hero's Cape"
+
+msgid "lng_ocr_let_me_bandage_your_wound_does_it_hurt"
+msgstr "Let me bandage your wound? Does it hurt?"
+
+msgid "lng_ocr_chemical_stimulant"
+msgstr "Chemical Stimulant"
+
+msgid "lng_ocr_box_and_ear_flash"
+msgstr "Box and Ear Flash"
+
+msgid "lng_ocr_box_and_ear_flash_a"
+msgstr "Box and Ear Flash - A"
+
+msgid "lng_ocr_box_and_ear_flash_b"
+msgstr "Box and Ear Flash - B"
+
+msgid "lng_ocr_zone_patrol"
+msgstr "Zone Patrol"
+
+msgid "lng_ocr_medical_clause"
+msgstr "Medical Clause"
+
+msgid "lng_ocr_medical_fund"
+msgstr "Medical Fund"
+
+msgid "lng_ocr_seventeen_checks"
+msgstr "Seventeen Checks"
+
+msgid "lng_ocr_heating_test"
+msgstr "Heating Test"
+
+msgid "lng_ocr_upgradeable_supply_pack"
+msgstr "Upgradeable Supply Pack"
+
+msgid "lng_ocr_upgrade_gear"
+msgstr "Upgrade Gear"
+
+msgid "lng_ocr_half_finger_gloves"
+msgstr "Half Finger Gloves"
+
+msgid "lng_ocr_ornate_staff"
+msgstr "Ornate Staff"
+
+msgid "lng_ocr_assist"
+msgstr "Assist"
+
+msgid "lng_ocr_portable_stove"
+msgstr "Portable Stove"
+
+msgid "lng_ocr_card"
+msgstr "Card"
+
+msgid "lng_ocr_lucia"
+msgstr "Lucia"
+
+msgid "lng_ocr_safe_ground"
+msgstr "Safe Ground"
+
+msgid "lng_ocr_deadly_assault"
+msgstr "Deadly Assault"
+
+msgid "lng_ocr_epis_port"
+msgstr "Epis Port"
+
+msgid "lng_ocr_misfortune_tetanus"
+msgstr "Misfortune Tetanus"
+
+msgid "lng_ocr_compressed_biscuit_and_red_bean_bun"
+msgstr "Compressed Biscuit and Red Bean Bun"
+
+msgid "lng_ocr_ginseng_black_coffee"
+msgstr "Ginseng Black Coffee"
+
+msgid "lng_ocr_double_lucky_rabbit_ears"
+msgstr "Double Lucky Rabbit Ears"
+
+msgid "lng_ocr_nunchucks"
+msgstr "Nunchucks"
+
+msgid "lng_ocr_double_sided_syringe"
+msgstr "Double-Sided Syringe"
+
+msgid "lng_ocr_double_sided_thorn_armor"
+msgstr "Double-Sided Thorn Armor"
+
+msgid "lng_ocr_checkmate_the_bandits"
+msgstr "Checkmate the Bandits"
+
+msgid "lng_ocr_ringing_bell"
+msgstr "Ringing Bell"
+
+msgid "lng_ocr_launch_ambush"
+msgstr "Launch Ambush"
+
+msgid "lng_ocr_cancel"
+msgstr "Cancel"
+
+msgid "lng_ocr_zoom_lens"
+msgstr "Zoom Lens"
+
+msgid "lng_ocr_words_and_arms"
+msgstr "Words and Arms"
+
+msgid "lng_ocr_strange_device"
+msgstr "Strange Device"
+
+msgid "lng_ocr_antique_pocket_watch"
+msgstr "Antique Pocket Watch"
+
+msgid "lng_ocr_wake_up"
+msgstr "Wake Up"
+
+msgid "lng_ocr_wake_up_awu"
+msgstr "Wake Up Awu"
+
+msgid "lng_ocr_repeatable_event"
+msgstr "Repeatable Event"
+
+msgid "lng_ocr_cute_ice_cushion"
+msgstr "Cute Ice Cushion"
+
+msgid "lng_ocr_corin"
+msgstr "Corin"
+
+msgid "lng_ocr_ye_shun_guang"
+msgstr "Ye Shun Guang"
+
+msgid "lng_ocr_alloy_knuckles"
+msgstr "Alloy Knuckles"
+
+msgid "lng_ocr_companion_e3d8a5"
+msgstr "Companion"
+
+msgid "lng_ocr_agree"
+msgstr "Agree"
+
+msgid "lng_ocr_agree_to_the_secret_doctor_drawing_sufficient_bl"
+msgstr "Agree to the Secret Doctor drawing sufficient blood"
+
+msgid "lng_ocr_agree_to_the_secret_doctor_drawing_a_small_amoun"
+msgstr "Agree to the Secret Doctor drawing a small amount of blood"
+
+msgid "lng_ocr_famous_sword_album"
+msgstr "Famous Sword Album"
+
+msgid "lng_ocr_logistics_store"
+msgstr "Logistics Store"
+
+msgid "lng_ocr_rain_fire_on_the_enemy"
+msgstr "Rain fire on the enemy"
+
+msgid "lng_ocr_you_scared_me"
+msgstr "You scared me!"
+
+msgid "lng_ocr_follow_anbys_advice_and_rest_a_while"
+msgstr "Follow Anby's advice and rest a while"
+
+msgid "lng_ocr_activate_medical_pod"
+msgstr "Activate Medical Pod"
+
+msgid "lng_ocr_uh_can_we_do_this_without_risk"
+msgstr "Uh... can we do this without risk?"
+
+msgid "lng_ocr_tell_caesar_the_cruel_truth"
+msgstr "Tell Caesar the cruel truth"
+
+msgid "lng_ocr_tell_the_truth"
+msgstr "Tell the truth"
+
+msgid "lng_ocr_cycle"
+msgstr "Cycle"
+
+msgid "lng_ocr_call_for_reinforcements"
+msgstr "Call for Reinforcements"
+
+msgid "lng_ocr_call_for_backup"
+msgstr "Call for Backup"
+
+msgid "lng_ocr_call_bangboo"
+msgstr "Call Bangboo"
+
+msgid "lng_ocr_howling_salon_dawn_chronicle"
+msgstr "Howling Salon: Dawn Chronicle"
+
+msgid "lng_ocr_fate_break"
+msgstr "Fate Break"
+
+msgid "lng_ocr_fate_break_resonance_test"
+msgstr "Fate Break Resonance Test"
+
+msgid "lng_ocr_fate_break_tactical_exchange"
+msgstr "Fate Break Tactical Exchange"
+
+msgid "lng_ocr_fate_break_drill"
+msgstr "Fate Break Drill"
+
+msgid "lng_ocr_echo_of_harmony"
+msgstr "Echo of Harmony"
+
+msgid "lng_ocr_coffee_shop"
+msgstr "Coffee Shop"
+
+msgid "lng_ocr_outpost_area_aa23d7"
+msgstr "Outpost Area"
+
+msgid "lng_ocr_vendor"
+msgstr "Vendor"
+
+msgid "lng_ocr_woodpecker_electro_soul_rock"
+msgstr "Woodpecker Electro: Soul Rock"
+
+msgid "lng_ocr_commercial_street"
+msgstr "Commercial Street"
+
+msgid "lng_ocr_officer_mewmew"
+msgstr "Officer Mewmew"
+
+msgid "lng_ocr_water_blaster"
+msgstr "Water Blaster"
+
+msgid "lng_ocr_rawr"
+msgstr "Rawr"
+
+msgid "lng_ocr_rawr_is_sleeping_soundly_should_we_wake_it"
+msgstr "Rawr is sleeping soundly. Should we wake it?"
+
+msgid "lng_ocr_rawr_was_awakened_by_you"
+msgstr "Rawr was awakened by you."
+
+msgid "lng_ocr_pixel_bar"
+msgstr "Pixel Bar"
+
+msgid "lng_ocr_echo_chamber"
+msgstr "Echo Chamber"
+
+msgid "lng_ocr_restore_hp"
+msgstr "Restore HP"
+
+msgid "lng_ocr_recycle"
+msgstr "Recycle"
+
+msgid "lng_ocr_correct"
+msgstr "Correct"
+
+msgid "lng_ocr_incorrect"
+msgstr "Incorrect"
+
+msgid "lng_ocr_fated_reunion"
+msgstr "Fated Reunion"
+
+msgid "lng_ocr_fated_encounter"
+msgstr "Fated Encounter"
+
+msgid "lng_ocr_garden_shears"
+msgstr "Garden Shears"
+
+msgid "lng_ocr_encircling_hunt"
+msgstr "Encircling Hunt"
+
+msgid "lng_ocr_encircling_hunt_a"
+msgstr "Encircling Hunt-a"
+
+msgid "lng_ocr_encircling_hunt_b"
+msgstr "Encircling Hunt-b"
+
+msgid "lng_ocr_solid_alcohol"
+msgstr "Solid Alcohol"
+
+msgid "lng_ocr_legend_details"
+msgstr "Legend Details"
+
+msgid "lng_ocr_rest_in_the_train"
+msgstr "Rest in the Train"
+
+msgid "lng_ocr_in_my_bgm"
+msgstr "In My BGM"
+
+msgid "lng_ocr_base_interior"
+msgstr "Base Interior"
+
+msgid "lng_ocr_base_perimeter"
+msgstr "Base Perimeter"
+
+msgid "lng_ocr_kitaburu"
+msgstr "Kitaburu"
+
+msgid "lng_ocr_basic_material"
+msgstr "Basic Material"
+
+msgid "lng_ocr_canned_food"
+msgstr "Canned Food"
+
+msgid "lng_ocr_amplifying_bracelet"
+msgstr "Amplifying Bracelet"
+
+msgid "lng_ocr_execution_command"
+msgstr "Execution Command"
+
+msgid "lng_ocr_spare_magazine"
+msgstr "Spare Magazine"
+
+msgid "lng_ocr_spare_shield_generator"
+msgstr "Spare Shield Generator"
+
+msgid "lng_ocr_quality_sleep_of_the_outer_ring"
+msgstr "Quality Sleep of the Outer Ring"
+
+msgid "lng_ocr_outer_ring_zone"
+msgstr "Outer Ring Zone"
+
+msgid "lng_ocr_exoskeleton_arm_guard"
+msgstr "Exoskeleton Arm Guard"
+
+msgid "lng_ocr_doppelganger_jane"
+msgstr "Doppelganger Jane"
+
+msgid "lng_ocr_multi_purpose_knife"
+msgstr "Multi-purpose Knife"
+
+msgid "lng_ocr_multicolor_flashlight"
+msgstr "Multicolor Flashlight"
+
+msgid "lng_ocr_nights_whisper"
+msgstr "Night's Whisper"
+
+msgid "lng_ocr_nights_whisper_a"
+msgstr "Night's Whisper-a"
+
+msgid "lng_ocr_nights_whisper_b"
+msgstr "Night's Whisper-b"
+
+msgid "lng_ocr_overworld"
+msgstr "Overworld"
+
+msgid "lng_ocr_overworld_normal"
+msgstr "Overworld - Normal"
+
+msgid "lng_ocr_grand_monopolist"
+msgstr "Grand Monopolist"
+
+msgid "lng_ocr_young_ladys_charge"
+msgstr "Young Lady's Charge"
+
+msgid "lng_ocr_east_side_of_the_building"
+msgstr "East Side of the Building"
+
+msgid "lng_ocr_west_side_of_the_building"
+msgstr "West Side of the Building"
+
+msgid "lng_ocr_large_bag_of_salt"
+msgstr "Large Bag of Salt"
+
+msgid "lng_ocr_mass_catalysis"
+msgstr "Mass Catalysis"
+
+msgid "lng_ocr_large_coin_insertion"
+msgstr "Large Coin Insertion"
+
+msgid "lng_ocr_big_transaction"
+msgstr "Big Transaction"
+
+msgid "lng_ocr_great_demon_phaethon"
+msgstr "Great Demon Phaethon"
+
+msgid "lng_ocr_lyra"
+msgstr "Lyra"
+
+msgid "lng_ocr_seamless"
+msgstr "Seamless"
+
+msgid "lng_ocr_windfall"
+msgstr "Windfall"
+
+msgid "lng_ocr_lose_1_b_rank_resonia_gain_1_a_rank_resonia"
+msgstr "Lose 1 B-Rank Resonia, gain 1 A-Rank Resonia"
+
+msgid "lng_ocr_lose_1_a_rank_resonia_gain_1_s_rank_resonia"
+msgstr "Lose 1 A-Rank Resonia, gain 1 S-Rank Resonia"
+
+msgid "lng_ocr_rampant_flame"
+msgstr "Rampant Flame"
+
+msgid "lng_ocr_rampant_flame_a"
+msgstr "Rampant Flame-a"
+
+msgid "lng_ocr_rampant_flame_b"
+msgstr "Rampant Flame-b"
+
+msgid "lng_ocr_sleepless_maid"
+msgstr "Sleepless Maid"
+
+msgid "lng_ocr_lost_mobile_fortress"
+msgstr "Lost Mobile Fortress"
+
+msgid "lng_ocr_mark_of_the_unbalanced_hunt"
+msgstr "Mark of the Unbalanced Hunt"
+
+msgid "lng_ocr_the_strange_detective"
+msgstr "The Strange Detective"
+
+msgid "lng_ocr_the_strange_student"
+msgstr "The Strange Student"
+
+msgid "lng_ocr_rare_goods_d40cb7"
+msgstr "Rare Goods"
+
+msgid "lng_ocr_miracle_starshine"
+msgstr "Miracle Starshine"
+
+msgid "lng_ocr_synergy"
+msgstr "Synergy"
+
+msgid "lng_ocr_rewards"
+msgstr "Rewards"
+
+msgid "lng_ocr_rewards_preview"
+msgstr "Rewards Preview"
+
+msgid "lng_ocr_luxury_lighter"
+msgstr "Luxury Lighter"
+
+msgid "lng_ocr_maids_light_steps"
+msgstr "Maid's Light Steps"
+
+msgid "lng_ocr_dairy_captain"
+msgstr "Dairy Captain"
+
+msgid "lng_ocr_alright_ill_take_you_to_a_safe_area_with_no_one_"
+msgstr "Alright, I'll take you to a safe area with no one around."
+
+msgid "lng_ocr_alright_lets_rest_for_a_bit"
+msgstr "Alright, let's rest for a bit."
+
+msgid "lng_ocr_alright_activating_mouse_repelling_ultimate"
+msgstr "Alright, activating 'Mouse Repelling Ultimate'!"
+
+msgid "lng_ocr_overwhelming_awe"
+msgstr "Overwhelming Awe"
+
+msgid "lng_ocr_goods_shop"
+msgstr "Goods Shop"
+
+msgid "lng_ocr_like_shadow_follow_song_of_phaethon"
+msgstr "Like Shadow, Follow: Song of Phaethon"
+
+msgid "lng_ocr_like_a_fish_in_water"
+msgstr "Like a Fish in Water"
+
+msgid "lng_ocr_nicole"
+msgstr "Nicole"
+
+msgid "lng_ocr_mighty_fists"
+msgstr "Mighty Fists"
+
+msgid "lng_ocr_deposit_gear_coins"
+msgstr "Deposit Gear Coins"
+
+msgid "lng_ocr_deposit"
+msgstr "Deposit"
+
+msgid "lng_ocr_guarding_the_solitary_flower"
+msgstr "Guarding the Solitary Flower"
+
+msgid "lng_ocr_anton"
+msgstr "Anton"
+
+msgid "lng_ocr_airbag"
+msgstr "Airbag"
+
+msgid "lng_ocr_anby_demara"
+msgstr "Anby Demara"
+
+msgid "lng_ocr_i_cant_tell_at_all"
+msgstr "I can't tell at all."
+
+msgid "lng_ocr_complete"
+msgstr "Complete"
+
+msgid "lng_ocr_perfect_save"
+msgstr "Perfect Save"
+
+msgid "lng_ocr_fate_card_combat"
+msgstr "Fate Card: Combat"
+
+msgid "lng_ocr_fate_card_adventure"
+msgstr "Fate Card: Adventure"
+
+msgid "lng_ocr_fate_card_curse"
+msgstr "Fate Card: Curse"
+
+msgid "lng_ocr_fate_card_shortcut"
+msgstr "Fate Card: Shortcut"
+
+msgid "lng_ocr_fate_card_wealth"
+msgstr "Fate Card: Wealth"
+
+msgid "lng_ocr_fate_card_fog"
+msgstr "Fate Card: Fog"
+
+msgid "lng_ocr_fate_card_index"
+msgstr "Fate Card: Index"
+
+msgid "lng_ocr_regular_procurement"
+msgstr "Regular Procurement"
+
+msgid "lng_ocr_lost_baby"
+msgstr "Lost Baby"
+
+msgid "lng_ocr_combat_simulation_room"
+msgstr "Combat Simulation Room"
+
+msgid "lng_ocr_experimental_byproduct"
+msgstr "Experimental \"Byproduct\""
+
+msgid "lng_ocr_judgment_hour"
+msgstr "Judgment Hour"
+
+msgid "lng_ocr_secret_open"
+msgstr "Secret Open"
+
+msgid "lng_ocr_fine_toothed_file"
+msgstr "Fine-toothed File"
+
+msgid "lng_ocr_sorry_sorry"
+msgstr "Sorry, sorry"
+
+msgid "lng_ocr_hostile_wake_up"
+msgstr "Hostile Wake-up"
+
+msgid "lng_ocr_section_6_office"
+msgstr "Section 6 Office"
+
+msgid "lng_ocr_hollow_special_operations_task_force"
+msgstr "Hollow Special Operations Task Force"
+
+msgid "lng_ocr_treasure_cloth"
+msgstr "Treasure Cloth"
+
+msgid "lng_ocr_search_for_survivors"
+msgstr "Search for Survivors"
+
+msgid "lng_ocr_bloodthirsty_fangs"
+msgstr "Bloodthirsty Fangs"
+
+msgid "lng_ocr_guide_flag"
+msgstr "Guide Flag"
+
+msgid "lng_ocr_conductive_coil"
+msgstr "Conductive Coil"
+
+msgid "lng_ocr_navigation_data_set"
+msgstr "Navigation Data Set"
+
+msgid "lng_ocr_injection_welding_torch"
+msgstr "Injection Welding Torch"
+
+msgid "lng_ocr_ether_dewdrop_storage"
+msgstr "Ether Dewdrop Storage"
+
+msgid "lng_ocr_maidens_parasol"
+msgstr "Maiden's Parasol"
+
+msgid "lng_ocr_minor_catalysis"
+msgstr "Minor Catalysis"
+
+msgid "lng_ocr_small_gear_coins"
+msgstr "Small Gear Coins"
+
+msgid "lng_ocr_pointed_spade"
+msgstr "Pointed Spade"
+
+msgid "lng_ocr_spike_poison_fang"
+msgstr "Spike Poison Fang"
+
+msgid "lng_ocr_piercing_laugh"
+msgstr "Piercing Laugh"
+
+msgid "lng_ocr_just_repair_the_gate"
+msgstr "Just Repair the Gate"
+
+msgid "lng_ocr_mountain_lords_exorcism"
+msgstr "Mountain Lord's Exorcism"
+
+msgid "lng_ocr_mountain_lords_exorcism_a"
+msgstr "Mountain Lord's Exorcism - A"
+
+msgid "lng_ocr_mountain_lords_exorcism_b"
+msgstr "Mountain Lord's Exorcism - B"
+
+msgid "lng_ocr_mist_frost_pounce"
+msgstr "Mist Frost Pounce"
+
+msgid "lng_ocr_mist_frost_pounce_a"
+msgstr "Mist Frost Pounce - A"
+
+msgid "lng_ocr_mist_frost_pounce_b"
+msgstr "Mist Frost Pounce - B"
+
+msgid "lng_ocr_peak_hunter"
+msgstr "Peak Hunter"
+
+msgid "lng_ocr_industrial_drive"
+msgstr "Industrial Drive"
+
+msgid "lng_ocr_industrial_discipline"
+msgstr "Industrial Discipline"
+
+msgid "lng_ocr_revolver_boo"
+msgstr "Revolver Boo"
+
+msgid "lng_ocr_grand_mansion_remains"
+msgstr "Grand Mansion Remains"
+
+msgid "lng_ocr_grand_mansion_remains_interior"
+msgstr "Grand Mansion Remains - Interior"
+
+msgid "lng_ocr_grand_mansion_remains_core"
+msgstr "Grand Mansion Remains - Core"
+
+msgid "lng_ocr_grand_mansion_remains_hinterland"
+msgstr "Grand Mansion Remains - Hinterland"
+
+msgid "lng_ocr_completed"
+msgstr "Completed"
+
+msgid "lng_ocr_butler"
+msgstr "Butler"
+
+msgid "lng_ocr_the_citizens_need_you_more"
+msgstr "The Citizens Need You More"
+
+msgid "lng_ocr_boo"
+msgstr "Boo"
+
+msgid "lng_ocr_power_of_hope"
+msgstr "Power of Hope"
+
+msgid "lng_ocr_normal"
+msgstr "Normal"
+
+msgid "lng_ocr_go_big"
+msgstr "Go Big"
+
+msgid "lng_ocr_paper_crane"
+msgstr "Paper Crane"
+
+msgid "lng_ocr_ethereal_coagulation"
+msgstr "Ethereal Coagulation"
+
+msgid "lng_ocr_ethereal_coagulation_a"
+msgstr "Ethereal Coagulation-a"
+
+msgid "lng_ocr_ethereal_coagulation_b"
+msgstr "Ethereal Coagulation-b"
+
+msgid "lng_ocr_plaza_walkway"
+msgstr "Plaza Walkway"
+
+msgid "lng_ocr_celebration_gong"
+msgstr "Celebration Gong"
+
+msgid "lng_ocr_emergency_reinforcement_device"
+msgstr "Emergency Reinforcement Device"
+
+msgid "lng_ocr_emergency_flashlight"
+msgstr "Emergency Flashlight"
+
+msgid "lng_ocr_emergency_barrier"
+msgstr "Emergency Barrier"
+
+msgid "lng_ocr_flower_on_the_ruins"
+msgstr "Flower on the Ruins"
+
+msgid "lng_ocr_scrap_amplifier"
+msgstr "Scrap Amplifier"
+
+msgid "lng_ocr_scrap_harpoon_gun"
+msgstr "Scrap Harpoon Gun"
+
+msgid "lng_ocr_resort_reception"
+msgstr "Resort Reception"
+
+msgid "lng_ocr_start_lidu_city_recruitment"
+msgstr "Start Lidu City Recruitment"
+
+msgid "lng_ocr_start"
+msgstr "Start"
+
+msgid "lng_ocr_lets_go_anton"
+msgstr "Let's Go, Anton"
+
+msgid "lng_ocr_start_challenge"
+msgstr "Start Challenge"
+
+msgid "lng_ocr_start_game"
+msgstr "Start Game"
+
+msgid "lng_ocr_start_business"
+msgstr "Start Business"
+
+msgid "lng_ocr_alienation_quarantine_gate"
+msgstr "Alienation Quarantine Gate"
+
+msgid "lng_ocr_anomaly"
+msgstr "Anomaly"
+
+msgid "lng_ocr_anomalybreak"
+msgstr "Anomaly·Break"
+
+msgid "lng_ocr_anomaly_sealing_stamp"
+msgstr "Anomaly Sealing Stamp"
+
+msgid "lng_ocr_anomaly_tactical_exchange"
+msgstr "Anomaly Tactical Exchange"
+
+msgid "lng_ocr_anomaly_drill"
+msgstr "Anomaly Drill"
+
+msgid "lng_ocr_anomaly_magnet_test"
+msgstr "Anomaly Magnet Test"
+
+msgid "lng_ocr_anomaly_breakthrough_seal"
+msgstr "Anomaly Breakthrough Seal"
+
+msgid "lng_ocr_shiyu_defense"
+msgstr "Shiyu Defense"
+
+msgid "lng_ocr_ignite"
+msgstr "Ignite"
+
+msgid "lng_ocr_guiding_light"
+msgstr "Guiding Light"
+
+msgid "lng_ocr_lightning_rod"
+msgstr "Lightning Rod"
+
+msgid "lng_ocr_bending_but_not_breaking"
+msgstr "Bending but Not Breaking"
+
+msgid "lng_ocr_knee_pads"
+msgstr "Knee Pads"
+
+msgid "lng_ocr_powerful_recovery"
+msgstr "Powerful Recovery"
+
+msgid "lng_ocr_assault"
+msgstr "Assault"
+
+msgid "lng_ocr_assault_tactical_exchange"
+msgstr "Assault Tactical Exchange"
+
+msgid "lng_ocr_assault_extreme_test"
+msgstr "Assault Extreme Test"
+
+msgid "lng_ocr_assault_drill"
+msgstr "Assault Drill"
+
+msgid "lng_ocr_potent_insecticide"
+msgstr "Potent Insecticide"
+
+msgid "lng_ocr_potent_dialyzer"
+msgstr "Potent Dialyzer"
+
+msgid "lng_ocr_forced_visit"
+msgstr "Forced Visit"
+
+msgid "lng_ocr_forced_entry_passage"
+msgstr "Forced Entry Passage"
+
+msgid "lng_ocr_assault_8b71af"
+msgstr "Assault"
+
+msgid "lng_ocr_remaining_reward_attempts_53f49d"
+msgstr "Remaining Reward Attempts"
+
+msgid "lng_ocr_random_play"
+msgstr "Random Play"
+
+msgid "lng_ocr_video_store_business_point"
+msgstr "Video Store Business Point"
+
+msgid "lng_ocr_paintball_round"
+msgstr "Paintball Round"
+
+msgid "lng_ocr_paintball_round_a"
+msgstr "Paintball Round-a"
+
+msgid "lng_ocr_paintball_round_b"
+msgstr "Paintball Round-b"
+
+msgid "lng_ocr_image_archive"
+msgstr "Image Archive"
+
+msgid "lng_ocr_wandering_hunter"
+msgstr "Wandering Hunter"
+
+msgid "lng_ocr_familiar_touch"
+msgstr "Familiar Touch"
+
+msgid "lng_ocr_rhythm_energy_saver"
+msgstr "Rhythm Energy Saver"
+
+msgid "lng_ocr_dew_feng_pawnshop"
+msgstr "Dew Feng Pawnshop"
+
+msgid "lng_ocr_spiritual_charging"
+msgstr "Spiritual Charging"
+
+msgid "lng_ocr_seal_of_spiritual_revival"
+msgstr "Seal of Spiritual Revival"
+
+msgid "lng_ocr_heartbeat_sparrow"
+msgstr "Heartbeat Sparrow"
+
+msgid "lng_ocr_just_buy_it"
+msgstr "Just Buy It"
+
+msgid "lng_ocr_happy_wheel"
+msgstr "Happy Wheel"
+
+msgid "lng_ocr_quick_use"
+msgstr "Quick Use"
+
+msgid "lng_ocr_quick_navigation"
+msgstr "Quick Navigation"
+
+msgid "lng_ocr_quick_handbook_combat"
+msgstr "Quick Handbook - Combat"
+
+msgid "lng_ocr_quick_handbook_tactics"
+msgstr "Quick Handbook - Tactics"
+
+msgid "lng_ocr_quick_handbook_daily"
+msgstr "Quick Handbook - Daily"
+
+msgid "lng_ocr_quick_handbook_goals"
+msgstr "Quick Handbook - Goals"
+
+msgid "lng_ocr_quick_handbook_training"
+msgstr "Quick Handbook - Training"
+
+msgid "lng_ocr_quick_select"
+msgstr "Quick Select"
+
+msgid "lng_ocr_hia_frontline_supply_point"
+msgstr "HIA Frontline Supply Point"
+
+msgid "lng_ocr_hia_assistance"
+msgstr "HIA Assistance"
+
+msgid "lng_ocr_hia_research_station"
+msgstr "HIA Research Station"
+
+msgid "lng_ocr_how_could_there_be_more_isnt_it_just_the_two_of_"
+msgstr "How could there be more! Isn't it just the two of you!"
+
+msgid "lng_ocr_how_could_i_let_you_work_overtime"
+msgstr "How could I let you work overtime!"
+
+msgid "lng_ocr_fury_quotation"
+msgstr "Fury Quotation"
+
+msgid "lng_ocr_fury_flame_sprayer"
+msgstr "Fury Flame Sprayer"
+
+msgid "lng_ocr_quick_freeze_spray"
+msgstr "Quick Freeze Spray"
+
+msgid "lng_ocr_monsters_and_freaks"
+msgstr "Monsters and Freaks"
+
+msgid "lng_ocr_monster_duet"
+msgstr "Monster Duet"
+
+msgid "lng_ocr_phantom_thiefs_magic"
+msgstr "Phantom Thief's Magic"
+
+msgid "lng_ocr_anyway_burn_it_to_ashes_first"
+msgstr "Anyway, burn it to ashes first."
+
+msgid "lng_ocr_scare_vending_machine"
+msgstr "Scare Vending Machine"
+
+msgid "lng_ocr_panic_detonator"
+msgstr "Panic Detonator"
+
+msgid "lng_ocr_restore_battery"
+msgstr "Restore Battery"
+
+msgid "lng_ocr_restore_body"
+msgstr "Restore Body"
+
+msgid "lng_ocr_better_to_obey_than_to_be_polite"
+msgstr "Better to obey than to be polite."
+
+msgid "lng_ocr_notorious_dullahan"
+msgstr "Notorious Dullahan"
+
+msgid "lng_ocr_notorious_armored_hati"
+msgstr "Notorious Armored Hati"
+
+msgid "lng_ocr_notorious_hunt"
+msgstr "Notorious Hunt"
+
+msgid "lng_ocr_malicious_pursuit_mark"
+msgstr "Malicious Pursuit Mark"
+
+msgid "lng_ocr_evil_fist_and_fierce_gun"
+msgstr "Evil Fist and Fierce Gun"
+
+msgid "lng_ocr_demon_cloth"
+msgstr "Demon Cloth"
+
+msgid "lng_ocr_bounty_commissions"
+msgstr "Bounty Commissions"
+
+msgid "lng_ocr_thunderous_moonlight"
+msgstr "Thunderous Moonlight"
+
+msgid "lng_ocr_thunderous_moonlight_a"
+msgstr "Thunderous Moonlight-a"
+
+msgid "lng_ocr_thunderous_moonlight_b"
+msgstr "Thunderous Moonlight-b"
+
+msgid "lng_ocr_i_want_a_catalyst"
+msgstr "I want a Catalyst."
+
+msgid "lng_ocr_i_want_to_copy_gear_coins"
+msgstr "I want to copy Gear Coins."
+
+msgid "lng_ocr_i_want_some_armament_supplies"
+msgstr "I want some Armament Supplies."
+
+msgid "lng_ocr_accidental_injury"
+msgstr "Accidental Injury"
+
+msgid "lng_ocr_psychic_poker"
+msgstr "Psychic Poker"
+
+msgid "lng_ocr_shock"
+msgstr "Shock"
+
+msgid "lng_ocr_thank_anby"
+msgstr "Thank Anby"
+
+msgid "lng_ocr_growth_tasks"
+msgstr "Growth Tasks"
+
+msgid "lng_ocr_growth_medium"
+msgstr "Growth Medium"
+
+msgid "lng_ocr_ill_use_it_carefully"
+msgstr "I'll use it carefully."
+
+msgid "lng_ocr_i_dont_like_cooperating"
+msgstr "I don't like cooperating."
+
+msgid "lng_ocr_ill_help_share_the_burden"
+msgstr "I'll help share the burden!"
+
+msgid "lng_ocr_i_can_only_repay_with_gear_coins"
+msgstr "I can only repay with Gear Coins."
+
+msgid "lng_ocr_im_looking_forward_to_it"
+msgstr "I'm looking forward to it."
+
+msgid "lng_ocr_i_i_remember_ill_go_drink_it_right_away"
+msgstr "I-I remember. I'll go drink it right away."
+
+msgid "lng_ocr_im_phaethon_send_me"
+msgstr "I'm Phaethon, send me!"
+
+msgid "lng_ocr_im_the_best_at_keeping_secrets"
+msgstr "I'm the best at keeping secrets!"
+
+msgid "lng_ocr_i_believe_you_grace"
+msgstr "I believe you, Grace."
+
+msgid "lng_ocr_i_want_to_shop"
+msgstr "I want to shop."
+
+msgid "lng_ocr_ill_go_with_you"
+msgstr "I'll go with you."
+
+msgid "lng_ocr_ill_help_you_look"
+msgstr "I'll help you look."
+
+msgid "lng_ocr_battle_status"
+msgstr "Battle Status"
+
+msgid "lng_ocr_combat_supplies"
+msgstr "Combat Supplies"
+
+msgid "lng_ocr_combat_survival_pack"
+msgstr "Combat Survival Pack"
+
+msgid "lng_ocr_battle_top"
+msgstr "Battle Top"
+
+msgid "lng_ocr_tactics"
+msgstr "Tactics"
+
+msgid "lng_ocr_tactical_analyzer"
+msgstr "Tactical Analyzer"
+
+msgid "lng_ocr_tactical_mask"
+msgstr "Tactical Mask"
+
+msgid "lng_ocr_tactical_goggles"
+msgstr "Tactical Goggles"
+
+msgid "lng_ocr_tactical_backpack"
+msgstr "Tactical Backpack"
+
+msgid "lng_ocr_frontline_clear"
+msgstr "Frontline Clear"
+
+msgid "lng_ocr_outdoor_battery"
+msgstr "Outdoor Battery"
+
+msgid "lng_ocr_house_ruins_f3d7f5"
+msgstr "House Ruins"
+
+msgid "lng_ocr_room"
+msgstr "Room"
+
+msgid "lng_ocr_hand_generator"
+msgstr "Hand Generator"
+
+msgid "lng_ocr_hand_cranked_ice_machine"
+msgstr "Hand-Cranked Ice Machine"
+
+msgid "lng_ocr_hand_cranked_generator"
+msgstr "Hand-Cranked Generator"
+
+msgid "lng_ocr_pounce_cloth"
+msgstr "Pounce Cloth"
+
+msgid "lng_ocr_open_1"
+msgstr "Open [1]"
+
+msgid "lng_ocr_open_valve"
+msgstr "Open Valve"
+
+msgid "lng_ocr_exchange_attempts_for_supplies"
+msgstr "Exchange Attempts for Supplies"
+
+msgid "lng_ocr_suppression_bracelet"
+msgstr "Suppression Bracelet"
+
+msgid "lng_ocr_speculator_f099de"
+msgstr "Speculator"
+
+msgid "lng_ocr_speculators_reminder"
+msgstr "Speculator's Reminder"
+
+msgid "lng_ocr_broken_branch_sword_song_listen_to_the_melody"
+msgstr "Broken Branch Sword Song: Listen to the Melody"
+
+msgid "lng_ocr_shield"
+msgstr "Shield"
+
+msgid "lng_ocr_newsstand"
+msgstr "Newsstand"
+
+msgid "lng_ocr_sorry_next_time"
+msgstr "Sorry, Next Time"
+
+msgid "lng_ocr_dawn_blossom_ode_to_the_moon_knight"
+msgstr "Dawn Blossom: Ode to the Moon Knight"
+
+msgid "lng_ocr_open_the_vending_machine_to_investigate"
+msgstr "Open the Vending Machine to Investigate"
+
+msgid "lng_ocr_defuser"
+msgstr "Defuser"
+
+msgid "lng_ocr_dismantle"
+msgstr "Dismantle"
+
+msgid "lng_ocr_pull_once"
+msgstr "Pull Once"
+
+msgid "lng_ocr_pull_four_times"
+msgstr "Pull Four Times"
+
+msgid "lng_ocr_ramen_shop"
+msgstr "Ramen Shop"
+
+msgid "lng_ocr_decline_his_kindness"
+msgstr "Decline His Kindness"
+
+msgid "lng_ocr_decline_invitation"
+msgstr "Decline Invitation"
+
+msgid "lng_ocr_nail_puller"
+msgstr "Nail Puller"
+
+msgid "lng_ocr_rest_with_squad"
+msgstr "Rest with Squad"
+
+msgid "lng_ocr_lucky_cloth"
+msgstr "Lucky Cloth"
+
+msgid "lng_ocr_lucky_cat"
+msgstr "Lucky Cat"
+
+msgid "lng_ocr_ask_no_1"
+msgstr "Ask No. 1"
+
+msgid "lng_ocr_ask_no_2"
+msgstr "Ask No. 2"
+
+msgid "lng_ocr_ask_no_3"
+msgstr "Ask No. 3"
+
+msgid "lng_ocr_please_corin"
+msgstr "Please, Corin!"
+
+msgid "lng_ocr_please_ben"
+msgstr "Please, Ben!"
+
+msgid "lng_ocr_simulated_battle_trial"
+msgstr "Simulated Battle Trial"
+
+msgid "lng_ocr_punch_mixed_fruit"
+msgstr "Punch: Mixed Fruit"
+
+msgid "lng_ocr_take_the_big_bag"
+msgstr "Take the Big Bag"
+
+msgid "lng_ocr_take_the_small_bag"
+msgstr "Take the Small Bag"
+
+msgid "lng_ocr_take_some_junk_supplies"
+msgstr "Take Some Junk Supplies"
+
+msgid "lng_ocr_take_a_large_basket_of_bombs"
+msgstr "Take a Large Basket of Bombs"
+
+msgid "lng_ocr_compass"
+msgstr "Compass"
+
+msgid "lng_ocr_spend_the_day_at_your_own_pace"
+msgstr "Spend the Day at Your Own Pace"
+
+msgid "lng_ocr_challenge_rewards"
+msgstr "Challenge Rewards"
+
+msgid "lng_ocr_challenge_level"
+msgstr "Challenge Level"
+
+msgid "lng_ocr_challenge_results"
+msgstr "Challenge Results"
+
+msgid "lng_ocr_capture_net_launcher"
+msgstr "Capture Net Launcher"
+
+msgid "lng_ocr_hunting_harvest"
+msgstr "Hunting Harvest"
+
+msgid "lng_ocr_hunting_game_high_score_tier"
+msgstr "Hunting Game High Score Tier"
+
+msgid "lng_ocr_swap_out"
+msgstr "Swap Out"
+
+msgid "lng_ocr_swap"
+msgstr "Swap"
+
+msgid "lng_ocr_seal_of_blood_and_heart"
+msgstr "Seal of Blood and Heart"
+
+msgid "lng_ocr_search_supplies"
+msgstr "Search Supplies"
+
+msgid "lng_ocr_scout_route"
+msgstr "Scout Route"
+
+msgid "lng_ocr_accept_his_kindness"
+msgstr "Accept His Kindness"
+
+msgid "lng_ocr_accept_pressure_debt"
+msgstr "Accept Pressure Debt"
+
+msgid "lng_ocr_submit_to_stress_test"
+msgstr "Submit to Stress Test"
+
+msgid "lng_ocr_accept_the_institutes_kindness"
+msgstr "Accept the Institute's Kindness"
+
+msgid "lng_ocr_accept_the_costly_gift"
+msgstr "Accept the Costly Gift"
+
+msgid "lng_ocr_accept_the_quarantine_scan"
+msgstr "Accept the Quarantine Scan"
+
+msgid "lng_ocr_accept_the_supply_package"
+msgstr "Accept the Supply Package"
+
+msgid "lng_ocr_accept_invitation"
+msgstr "Accept Invitation"
+
+msgid "lng_ocr_recommend_for_sale"
+msgstr "Recommend for Sale"
+
+msgid "lng_ocr_provide_sufficient_blood_sample"
+msgstr "Provide Sufficient Blood Sample"
+
+msgid "lng_ocr_provide_a_small_blood_sample"
+msgstr "Provide a Small Blood Sample"
+
+msgid "lng_ocr_hydration_reminder"
+msgstr "Hydration Reminder"
+
+msgid "lng_ocr_plugboo"
+msgstr "Plugboo"
+
+msgid "lng_ocr_loot_gear_coins_here"
+msgstr "Loot Gear Coins Here"
+
+msgid "lng_ocr_collect_medical_concentrate"
+msgstr "Collect Medical Concentrate"
+
+msgid "lng_ocr_funny_alarm_clock"
+msgstr "Funny Alarm Clock"
+
+msgid "lng_ocr_equip"
+msgstr "Equip"
+
+msgid "lng_ocr_hang_out"
+msgstr "Hang Out"
+
+msgid "lng_ocr_swing_jazz_chaotic_heavy_metal"
+msgstr "Swing Jazz, Chaotic Heavy Metal"
+
+msgid "lng_ocr_destroy_the_dilapidated_building"
+msgstr "Destroy the Dilapidated Building"
+
+msgid "lng_ocr_retreat"
+msgstr "Retreat"
+
+msgid "lng_ocr_pay_500_gear_coins"
+msgstr "Pay 500 Gear Coins"
+
+msgid "lng_ocr_support"
+msgstr "Support"
+
+msgid "lng_ocr_support_the_crossover_test"
+msgstr "Support the Crossover Test"
+
+msgid "lng_ocr_support_tactical_exchange"
+msgstr "Support Tactical Exchange"
+
+msgid "lng_ocr_support_drill"
+msgstr "Support Drill"
+
+msgid "lng_ocr_mod_shop"
+msgstr "Mod Shop"
+
+msgid "lng_ocr_attack_the_ethereal"
+msgstr "Attack the Ethereal"
+
+msgid "lng_ocr_give_up"
+msgstr "Give Up"
+
+msgid "lng_ocr_cease_struggling_embrace_the_abyss"
+msgstr "Cease Struggling, Embrace the Abyss"
+
+msgid "lng_ocr_give_up_on_treatment"
+msgstr "Give Up on Treatment"
+
+msgid "lng_ocr_go_ahead_and_take_care_of_jia_yin_ill_be_fine"
+msgstr "Go ahead and take care of Jia Yin, I'll be fine."
+
+msgid "lng_ocr_traces_of_an_old_friend"
+msgstr "Traces of an Old Friend"
+
+msgid "lng_ocr_glitch_jammer"
+msgstr "Glitch Jammer"
+
+msgid "lng_ocr_seal_of_steady_footing"
+msgstr "Seal of Steady Footing"
+
+msgid "lng_ocr_treat_the_most_injured_first"
+msgstr "Treat the Most Injured First"
+
+msgid "lng_ocr_treat_the_less_injured_first"
+msgstr "Treat the Less Injured First"
+
+msgid "lng_ocr_treat_the_wounded"
+msgstr "Treat the Wounded"
+
+msgid "lng_ocr_edict_mystic_banner"
+msgstr "Edict: Mystic Banner"
+
+msgid "lng_ocr_means_of_acquiring_wealth"
+msgstr "Means of Acquiring Wealth"
+
+msgid "lng_ocr_scattered_melody"
+msgstr "Scattered Melody"
+
+msgid "lng_ocr_civilized_construction"
+msgstr "Civilized Construction"
+
+msgid "lng_ocr_mystery_of_the_fault"
+msgstr "Mystery of the Fault"
+
+msgid "lng_ocr_severing_attachment"
+msgstr "Severing Attachment"
+
+msgid "lng_ocr_severing_attachment_a"
+msgstr "Severing Attachment-a"
+
+msgid "lng_ocr_severing_attachment_b"
+msgstr "Severing Attachment-b"
+
+msgid "lng_ocr_scott_outpost"
+msgstr "Scott Outpost"
+
+msgid "lng_ocr_new_eridu_special"
+msgstr "New Eridu Special"
+
+msgid "lng_ocr_construction_ruins"
+msgstr "Construction Ruins"
+
+msgid "lng_ocr_construction_ruins_interior"
+msgstr "Construction Ruins - Interior"
+
+msgid "lng_ocr_construction_ruins_frontline"
+msgstr "Construction Ruins - Frontline"
+
+msgid "lng_ocr_construction_ruins_core"
+msgstr "Construction Ruins - Core"
+
+msgid "lng_ocr_construction_ruins_hinterland"
+msgstr "Construction Ruins - Hinterland"
+
+msgid "lng_ocr_rotating_transmission"
+msgstr "Rotating Transmission"
+
+msgid "lng_ocr_carousel"
+msgstr "Carousel"
+
+msgid "lng_ocr_nameless_book"
+msgstr "Nameless Book"
+
+msgid "lng_ocr_no_pay_mode"
+msgstr "No Pay Mode"
+
+msgid "lng_ocr_invalid_adapter"
+msgstr "Invalid Adapter"
+
+msgid "lng_ocr_cannot_hire"
+msgstr "Cannot Hire"
+
+msgid "lng_ocr_fearless_torch"
+msgstr "Fearless Torch"
+
+msgid "lng_ocr_ignore_signal"
+msgstr "Ignore Signal"
+
+msgid "lng_ocr_no_details"
+msgstr "No Details"
+
+msgid "lng_ocr_endless_snowfall"
+msgstr "Endless Snowfall"
+
+msgid "lng_ocr_no_reinforcements_needed"
+msgstr "No Reinforcements Needed"
+
+msgid "lng_ocr_no_reinforcements_over"
+msgstr "No Reinforcements Over"
+
+msgid "lng_ocr_daily"
+msgstr "Daily"
+
+msgid "lng_ocr_aged_filter"
+msgstr "Aged Filter"
+
+msgid "lng_ocr_old_capital_train"
+msgstr "Old Capital Train"
+
+msgid "lng_ocr_old_capital_train_interior"
+msgstr "Old Capital Train - Interior"
+
+msgid "lng_ocr_old_capital_train_frontline"
+msgstr "Old Capital Train - Frontline"
+
+msgid "lng_ocr_old_capital_train_perimeter"
+msgstr "Old Capital Train - Perimeter"
+
+msgid "lng_ocr_old_capital_train_core"
+msgstr "Old Capital Train - Core"
+
+msgid "lng_ocr_old_capital_train_hinterland"
+msgstr "Old Capital Train - Hinterland"
+
+msgid "lng_ocr_strange_detective_of_old_capital_lost_items"
+msgstr "Strange Detective of Old Capital Lost Items"
+
+msgid "lng_ocr_strange_girl_of_old_capital_lost_items"
+msgstr "Strange Girl of Old Capital Lost Items"
+
+msgid "lng_ocr_insect_album"
+msgstr "Insect Album"
+
+msgid "lng_ocr_bright_awakening_seal"
+msgstr "Bright Awakening Seal"
+
+msgid "lng_ocr_come_back_tomorrow"
+msgstr "Come Back Tomorrow"
+
+msgid "lng_ocr_goodbye_star_knight"
+msgstr "Goodbye, Star Knight"
+
+msgid "lng_ocr_star_knight_maintenance"
+msgstr "Star Knight Maintenance"
+
+msgid "lng_ocr_star_knight_sales"
+msgstr "Star Knight Sales"
+
+msgid "lng_ocr_week"
+msgstr "Week"
+
+msgid "lng_ocr_stellar_sea_armor"
+msgstr "Stellar Sea Armor"
+
+msgid "lng_ocr_star_ring"
+msgstr "Star Ring"
+
+msgid "lng_ocr_star_ring_vip_booth"
+msgstr "Star Ring VIP Booth"
+
+msgid "lng_ocr_starfall_waltz"
+msgstr "Starfall Waltz"
+
+msgid "lng_ocr_starfall_waltz_a"
+msgstr "Starfall Waltz - A"
+
+msgid "lng_ocr_starfall_waltz_b"
+msgstr "Starfall Waltz - B"
+
+msgid "lng_ocr_star_gazer"
+msgstr "Star Gazer"
+
+msgid "lng_ocr_yesterdays_ledger"
+msgstr "Yesterday's Ledger"
+
+msgid "lng_ocr_ordinary_file"
+msgstr "Ordinary File"
+
+msgid "lng_ocr_standard_card_pack"
+msgstr "Standard Card Pack"
+
+msgid "lng_ocr_smart_buffer"
+msgstr "Smart Buffer"
+
+msgid "lng_ocr_no_support_needed"
+msgstr "No Support Needed"
+
+msgid "lng_ocr_leave_temporarily"
+msgstr "Leave Temporarily"
+
+msgid "lng_ocr_crit"
+msgstr "Crit"
+
+msgid "lng_ocr_more"
+msgstr "More"
+
+msgid "lng_ocr_more_features"
+msgstr "More Features"
+
+msgid "lng_ocr_best_symmetrical_partner"
+msgstr "Best Symmetrical Partner"
+
+msgid "lng_ocr_better_let_the_little_boars_rest_too"
+msgstr "Better let the little boars rest too."
+
+msgid "lng_ocr_maximum_emergency_plan"
+msgstr "Maximum Emergency Plan"
+
+msgid "lng_ocr_moonblade_shadow"
+msgstr "Moonblade Shadow"
+
+msgid "lng_ocr_moonblade_shadow_a"
+msgstr "Moonblade Shadow-a"
+
+msgid "lng_ocr_moonblade_shadow_b"
+msgstr "Moonblade Shadow-b"
+
+msgid "lng_ocr_yanagi"
+msgstr "Yanagi"
+
+msgid "lng_ocr_lunar_soil_mocha"
+msgstr "Lunar Soil Mocha"
+
+msgid "lng_ocr_lunar_soil_mocha_strong"
+msgstr "Lunar Soil Mocha (Strong)"
+
+msgid "lng_ocr_lunar_soil_mocha_light"
+msgstr "Lunar Soil Mocha (Light)"
+
+msgid "lng_ocr_moonlit_night_adventure"
+msgstr "Moonlit Night Adventure"
+
+msgid "lng_ocr_moon_illusion"
+msgstr "Moon Illusion"
+
+msgid "lng_ocr_moonlit_sky"
+msgstr "Moonlit Sky"
+
+msgid "lng_ocr_lunar_gloom"
+msgstr "Lunar Gloom"
+
+msgid "lng_ocr_lunar_gloom_a"
+msgstr "Lunar Gloom-a"
+
+msgid "lng_ocr_lunar_gloom_b"
+msgstr "Lunar Gloom-b"
+
+msgid "lng_ocr_costly_gear_coin"
+msgstr "Costly Gear Coin"
+
+msgid "lng_ocr_paid_rest_stop_308751"
+msgstr "Paid Rest Stop"
+
+msgid "lng_ocr_paid_experiment"
+msgstr "Paid Experiment"
+
+msgid "lng_ocr_rewarding_hp_loss"
+msgstr "Rewarding HP Loss"
+
+msgid "lng_ocr_preparedness"
+msgstr "Preparedness"
+
+msgid "lng_ocr_punk_belt"
+msgstr "Punk Belt"
+
+msgid "lng_ocr_catnip_ball"
+msgstr "Catnip Ball"
+
+msgid "lng_ocr_carpenters_hammer"
+msgstr "Carpenter's Hammer"
+
+msgid "lng_ocr_not_yet_at_the_summit"
+msgstr "Not Yet at the Summit"
+
+msgid "lng_ocr_incomplete"
+msgstr "Incomplete"
+
+msgid "lng_ocr_unknown_composite_erosion"
+msgstr "Unknown Composite Erosion"
+
+msgid "lng_ocr_ben"
+msgstr "Ben"
+
+msgid "lng_ocr_instinct_activation"
+msgstr "Instinct Activation"
+
+msgid "lng_ocr_zhu_yuan"
+msgstr "Zhu Yuan"
+
+msgid "lng_ocr_clockwork_pigeon"
+msgstr "Clockwork Pigeon"
+
+msgid "lng_ocr_pilot_and_the_traitor_armor"
+msgstr "Pilot and the Traitor Armor"
+
+msgid "lng_ocr_agile"
+msgstr "Agile"
+
+msgid "lng_ocr_agile_shift"
+msgstr "Agile Shift"
+
+msgid "lng_ocr_agile_charged_shield"
+msgstr "Agile Charged Shield"
+
+msgid "lng_ocr_mechanical_repair_area"
+msgstr "Mechanical Repair Area"
+
+msgid "lng_ocr_mechanical_massage"
+msgstr "Mechanical Massage"
+
+msgid "lng_ocr_kill_the_hollow_use_ellen"
+msgstr "Kill the Hollow, Use Ellen"
+
+msgid "lng_ocr_grocery_store"
+msgstr "Grocery Store"
+
+msgid "lng_ocr_geppetto"
+msgstr "Geppetto"
+
+msgid "lng_ocr_fruitwood_charcoal"
+msgstr "Fruitwood Charcoal"
+
+msgid "lng_ocr_fruitcore_cloth"
+msgstr "Fruitcore Cloth"
+
+msgid "lng_ocr_fruity_bubble_latte"
+msgstr "Fruity Bubble Latte"
+
+msgid "lng_ocr_fruity_bubble_latte_light"
+msgstr "Fruity Bubble Latte (Light)"
+
+msgid "lng_ocr_fruit_and_vegetable_peeler"
+msgstr "Fruit and Vegetable Peeler"
+
+msgid "lng_ocr_muzzle_compensator"
+msgstr "Muzzle Compensator"
+
+msgid "lng_ocr_gunner_time"
+msgstr "Gunner Time"
+
+msgid "lng_ocr_dead_branch_slingshot"
+msgstr "Dead Branch Slingshot"
+
+msgid "lng_ocr_the_withered_capital"
+msgstr "The Withered Capital"
+
+msgid "lng_ocr_pomelo_leaf"
+msgstr "Pomelo Leaf"
+
+msgid "lng_ocr_counter"
+msgstr "Counter"
+
+msgid "lng_ocr_lemon_punch_kid"
+msgstr "Lemon Punch Kid"
+
+msgid "lng_ocr_marker_filter"
+msgstr "Marker Filter"
+
+msgid "lng_ocr_fighting_technique"
+msgstr "Fighting Technique"
+
+msgid "lng_ocr_grace"
+msgstr "Grace"
+
+msgid "lng_ocr_table_manners"
+msgstr "Table Manners"
+
+msgid "lng_ocr_barrel_sage"
+msgstr "Barrel Sage"
+
+msgid "lng_ocr_baseball_bat"
+msgstr "Baseball Bat"
+
+msgid "lng_ocr_plant_album"
+msgstr "Plant Album"
+
+msgid "lng_ocr_plant_specimen_book"
+msgstr "Plant Specimen Book"
+
+msgid "lng_ocr_rugby"
+msgstr "Rugby"
+
+msgid "lng_ocr_orange_fufu"
+msgstr "Orange Fufu"
+
+msgid "lng_ocr_orange_cthulhu"
+msgstr "Orange Cthulhu"
+
+msgid "lng_ocr_attempts_exhausted"
+msgstr "Attempts Exhausted"
+
+msgid "lng_ocr_open_for_business"
+msgstr "Open for Business"
+
+msgid "lng_ocr_normal_coin"
+msgstr "Normal Coin"
+
+msgid "lng_ocr_normal_treatment"
+msgstr "Normal Treatment"
+
+msgid "lng_ocr_pedestrian_zone"
+msgstr "Pedestrian Zone"
+
+msgid "lng_ocr_weapon_box"
+msgstr "Weapon Box"
+
+msgid "lng_ocr_armament_upgrade"
+msgstr "Armament Upgrade"
+
+msgid "lng_ocr_mortal_fall"
+msgstr "Mortal Fall"
+
+msgid "lng_ocr_mortal_fall_a"
+msgstr "Mortal Fall-a"
+
+msgid "lng_ocr_mortal_fall_b"
+msgstr "Mortal Fall-b"
+
+msgid "lng_ocr_crimson_cup"
+msgstr "Crimson Cup"
+
+msgid "lng_ocr_scratch_once_per_day"
+msgstr "Scratch Once Per Day"
+
+msgid "lng_ocr_daily_monster_card_double_drop_count"
+msgstr "Daily Monster Card Double Drop Count"
+
+msgid "lng_ocr_billy"
+msgstr "Billy"
+
+msgid "lng_ocr_pressure_cloth"
+msgstr "Pressure Cloth"
+
+msgid "lng_ocr_cushioned_sneakers"
+msgstr "Cushioned Sneakers"
+
+msgid "lng_ocr_aqua_phantom_aquarium"
+msgstr "Aqua Phantom Aquarium"
+
+msgid "lng_ocr_eternal_winter_wind"
+msgstr "Eternal Winter Wind"
+
+msgid "lng_ocr_coffee_shop_5e73c8"
+msgstr "Coffee Shop"
+
+msgid "lng_ocr_master_tingman"
+msgstr "Master Tingman"
+
+msgid "lng_ocr_tingmans_special"
+msgstr "Tingman's Special"
+
+msgid "lng_ocr_dingmans_select_coffee"
+msgstr "Dingman's Select Coffee"
+
+msgid "lng_ocr_distress_signal_507b0a"
+msgstr "Distress Signal"
+
+msgid "lng_ocr_distress_radio"
+msgstr "Distress Radio"
+
+msgid "lng_ocr_distress_crate"
+msgstr "Distress Crate"
+
+msgid "lng_ocr_flame_of_survival"
+msgstr "Flame of Survival"
+
+msgid "lng_ocr_survival_toolbox"
+msgstr "Survival Toolbox"
+
+msgid "lng_ocr_hans_energy_storage_type"
+msgstr "Hans: Energy Storage Type"
+
+msgid "lng_ocr_saros_special"
+msgstr "Saro's Special"
+
+msgid "lng_ocr_saros_special_strong"
+msgstr "Saro's Special (Strong)"
+
+msgid "lng_ocr_saros_special_mild"
+msgstr "Saro's Special (Mild)"
+
+msgid "lng_ocr_no_way_corins_performance_is_first_in_the_team"
+msgstr "No Way: Corin's Performance is First in the Team"
+
+msgid "lng_ocr_the_roaming_tide_the_rhapsody_of_flowing_light"
+msgstr "The Roaming Tide & The Rhapsody of Flowing Light"
+
+msgid "lng_ocr_pufferfish_electronica_inferno_heavy_metal"
+msgstr "Pufferfish Electronica & Inferno Heavy Metal"
+
+msgid "lng_ocr_boiling_hunt"
+msgstr "Boiling Hunt"
+
+msgid "lng_ocr_peacekeeper_squad"
+msgstr "Peacekeeper Squad"
+
+msgid "lng_ocr_public_security_office"
+msgstr "Public Security Office"
+
+msgid "lng_ocr_public_security_reserve"
+msgstr "Public Security Reserve"
+
+msgid "lng_ocr_qiulong_wey"
+msgstr "Qiulong Wey"
+
+msgid "lng_ocr_bubble_gun"
+msgstr "Bubble Gun"
+
+msgid "lng_ocr_wave_catch_board"
+msgstr "Wave Catch Board"
+
+msgid "lng_ocr_tear_stained_cloth"
+msgstr "Tear-stained Cloth"
+
+msgid "lng_ocr_gold_flecked_ink_stick"
+msgstr "Gold-flecked Ink Stick"
+
+msgid "lng_ocr_activated_crystal_df6b48"
+msgstr "Activated Crystal"
+
+msgid "lng_ocr_active_transfer_device"
+msgstr "Active Transfer Device"
+
+msgid "lng_ocr_piper"
+msgstr "Piper"
+
+msgid "lng_ocr_deploy_bangboo"
+msgstr "Deploy Bangboo"
+
+msgid "lng_ocr_hall_of_flowing_light"
+msgstr "Hall of Flowing Light"
+
+msgid "lng_ocr_flowing_mirror"
+msgstr "Flowing Mirror"
+
+msgid "lng_ocr_unhindered_flow"
+msgstr "Unhindered Flow"
+
+msgid "lng_ocr_espresso"
+msgstr "Espresso"
+
+msgid "lng_ocr_calamity_token"
+msgstr "Calamity Token"
+
+msgid "lng_ocr_graffiti_spray"
+msgstr "Graffiti Spray"
+
+msgid "lng_ocr_cashback"
+msgstr "Cashback"
+
+msgid "lng_ocr_hydraulic_buffer"
+msgstr "Hydraulic Buffer"
+
+msgid "lng_ocr_hunyuan_pill"
+msgstr "Hunyuan Pill"
+
+msgid "lng_ocr_chaos_anomaly_visage"
+msgstr "Chaos Anomaly Visage"
+
+msgid "lng_ocr_chaos_jazz_original_punk"
+msgstr "Chaos Jazz: Original Punk"
+
+msgid "lng_ocr_chaos_measuring_cup"
+msgstr "Chaos Measuring Cup"
+
+msgid "lng_ocr_clearance_verdict"
+msgstr "Clearance Verdict"
+
+msgid "lng_ocr_clearing_envoy"
+msgstr "Clearing Envoy"
+
+msgid "lng_ocr_clear_pressure"
+msgstr "Clear Pressure"
+
+msgid "lng_ocr_ode_to_the_clear_wind"
+msgstr "Ode to the Clear Wind"
+
+msgid "lng_ocr_harbor_boardwalk"
+msgstr "Harbor Boardwalk"
+
+msgid "lng_ocr_ranger_and_guard"
+msgstr "Ranger and Guard"
+
+msgid "lng_ocr_handle_with_ease"
+msgstr "Handle with Ease"
+
+msgid "lng_ocr_travel"
+msgstr "Travel"
+
+msgid "lng_ocr_travel_squad"
+msgstr "Travel Squad"
+
+msgid "lng_ocr_game_rewards"
+msgstr "Game Rewards"
+
+msgid "lng_ocr_game_data_updated"
+msgstr "Game Data Updated"
+
+msgid "lng_ocr_game_time"
+msgstr "Game Time"
+
+msgid "lng_ocr_roller_skates"
+msgstr "Roller Skates"
+
+msgid "lng_ocr_dream_surge"
+msgstr "Dream Surge"
+
+msgid "lng_ocr_dream_surge_a"
+msgstr "Dream Surge-a"
+
+msgid "lng_ocr_dream_surge_b"
+msgstr "Dream Surge-b"
+
+msgid "lng_ocr_solvent_launcher"
+msgstr "Solvent Launcher"
+
+msgid "lng_ocr_snowboard"
+msgstr "Snowboard"
+
+msgid "lng_ocr_roller_brush"
+msgstr "Roller Brush"
+
+msgid "lng_ocr_pitch_black_cloak"
+msgstr "Pitch-Black Cloak"
+
+msgid "lng_ocr_tidal_pattern"
+msgstr "Tidal Pattern"
+
+msgid "lng_ocr_clear_glow_plateau"
+msgstr "Clear Glow Plateau"
+
+msgid "lng_ocr_laser_sight"
+msgstr "Laser Sight"
+
+msgid "lng_ocr_laser_pointer"
+msgstr "Laser Pointer"
+
+msgid "lng_ocr_hormone_punk_fanged_heavy_metal"
+msgstr "Hormone Punk: Fanged Heavy Metal"
+
+msgid "lng_ocr_radical_treatment"
+msgstr "Radical Treatment"
+
+msgid "lng_ocr_full_firepower"
+msgstr "Full Firepower"
+
+msgid "lng_ocr_suppressive_fire"
+msgstr "Suppressive Fire"
+
+msgid "lng_ocr_fire_attribute"
+msgstr "Fire Attribute"
+
+msgid "lng_ocr_flame_gun_blowtorch"
+msgstr "Flame Gun Blowtorch"
+
+msgid "lng_ocr_spirit_shamans_charm"
+msgstr "Spirit Shaman's Charm"
+
+msgid "lng_ocr_spirit_shamans_charm_a"
+msgstr "Spirit Shaman's Charm-a"
+
+msgid "lng_ocr_spirit_shamans_charm_b"
+msgstr "Spirit Shaman's Charm-b"
+
+msgid "lng_ocr_spirit_talisman_tiger_soul"
+msgstr "Spirit Talisman: Tiger Soul"
+
+msgid "lng_ocr_spirit_talisman_tiger_soul_a"
+msgstr "Spirit Talisman: Tiger Soul-a"
+
+msgid "lng_ocr_spirit_talisman_tiger_soul_b"
+msgstr "Spirit Talisman: Tiger Soul-b"
+
+msgid "lng_ocr_spirit_bead_harmony"
+msgstr "Spirit Bead Harmony"
+
+msgid "lng_ocr_spirit_bead_harmony_a"
+msgstr "Spirit Bead Harmony-a"
+
+msgid "lng_ocr_spirit_bead_harmony_b"
+msgstr "Spirit Bead Harmony-b"
+
+msgid "lng_ocr_scorching_body"
+msgstr "Scorching Body"
+
+msgid "lng_ocr_scorching_body_a"
+msgstr "Scorching Body-a"
+
+msgid "lng_ocr_scorching_body_b"
+msgstr "Scorching Body-b"
+
+msgid "lng_ocr_bomb_cola"
+msgstr "Bomb Cola"
+
+msgid "lng_ocr_frizzy_taurine"
+msgstr "Frizzy Taurine"
+
+msgid "lng_ocr_click_to_login"
+msgstr "Click to Login"
+
+msgid "lng_ocr_click_blank_to_close"
+msgstr "Click Blank to Close"
+
+msgid "lng_ocr_click_blank_to_continue"
+msgstr "Click Blank to Continue"
+
+msgid "lng_ocr_click_to_enter_game"
+msgstr "Click to Enter Game"
+
+msgid "lng_ocr_order"
+msgstr "Order"
+
+msgid "lng_ocr_point_exchange"
+msgstr "Point Exchange"
+
+msgid "lng_ocr_like_gun"
+msgstr "Like Gun"
+
+msgid "lng_ocr_fierce_hammer_sparks"
+msgstr "Fierce Hammer Sparks"
+
+msgid "lng_ocr_passionate_cleanup"
+msgstr "Passionate Cleanup"
+
+msgid "lng_ocr_passionately_praise_them_for_their_empty_handed_"
+msgstr "Passionately praise them for their empty-handed supplies"
+
+msgid "lng_ocr_heatwish_corner"
+msgstr "Heatwish Corner"
+
+msgid "lng_ocr_hot_water_bottle"
+msgstr "Hot Water Bottle"
+
+msgid "lng_ocr_blazing_surf"
+msgstr "Blazing Surf"
+
+msgid "lng_ocr_lively_rest_stop"
+msgstr "Lively Rest Stop"
+
+msgid "lng_ocr_kerosene_lamp"
+msgstr "Kerosene Lamp"
+
+msgid "lng_ocr_shine"
+msgstr "Shine"
+
+msgid "lng_ocr_boiling_pot_hotpot"
+msgstr "Boiling Pot Hotpot"
+
+msgid "lng_ocr_soup_alliance"
+msgstr "Soup Alliance"
+
+msgid "lng_ocr_blazing_rage"
+msgstr "Blazing Rage"
+
+msgid "lng_ocr_molten_gloves"
+msgstr "Molten Gloves"
+
+msgid "lng_ocr_fuel_drink_sharing_pack"
+msgstr "Fuel Drink Sharing Pack"
+
+msgid "lng_ocr_fuel_drink_feast"
+msgstr "Fuel Drink Feast"
+
+msgid "lng_ocr_burning_rose"
+msgstr "Burning Rose"
+
+msgid "lng_ocr_molotov_cocktail"
+msgstr "Molotov Cocktail"
+
+msgid "lng_ocr_explosive_bullets"
+msgstr "Explosive Bullets"
+
+msgid "lng_ocr_explosive_bullets_a"
+msgstr "Explosive Bullets-A"
+
+msgid "lng_ocr_explosive_bullets_b"
+msgstr "Explosive Bullets-B"
+
+msgid "lng_ocr_explosive_test_tube"
+msgstr "Explosive Test Tube"
+
+msgid "lng_ocr_alice"
+msgstr "Alice"
+
+msgid "lng_ocr_lost_item"
+msgstr "Lost Item"
+
+msgid "lng_ocr_logistics_storage_area"
+msgstr "Logistics Storage Area"
+
+msgid "lng_ocr_physical"
+msgstr "Physical"
+
+msgid "lng_ocr_supply_gift_pack"
+msgstr "Supply Gift Pack"
+
+msgid "lng_ocr_sacrificial_beast_fierce_fool"
+msgstr "Sacrificial Beast: Fierce Fool"
+
+msgid "lng_ocr_sacrificial_beast_weilu_envoy"
+msgstr "Sacrificial Beast: Weilu Envoy"
+
+msgid "lng_ocr_sacrificial_beast_bringer"
+msgstr "Sacrificial Beast: Bringer"
+
+msgid "lng_ocr_special_countermeasure"
+msgstr "Special Countermeasure"
+
+msgid "lng_ocr_special_assistance"
+msgstr "Special Assistance"
+
+msgid "lng_ocr_special_blower"
+msgstr "Special Blower"
+
+msgid "lng_ocr_tesla_ball"
+msgstr "Tesla Ball"
+
+msgid "lng_ocr_special_area"
+msgstr "Special Area"
+
+msgid "lng_ocr_special_area_report"
+msgstr "Special Area Report"
+
+msgid "lng_ocr_special_training_objective"
+msgstr "Special Training Objective"
+
+msgid "lng_ocr_special_blend_energy_drink"
+msgstr "Special Blend Energy Drink"
+
+msgid "lng_ocr_special_commission"
+msgstr "Special Commission"
+
+msgid "lng_ocr_special_investigation"
+msgstr "Special Investigation"
+
+msgid "lng_ocr_dog_frisbee"
+msgstr "Dog Frisbee"
+
+msgid "lng_ocr_sniper_scope"
+msgstr "Sniper Scope"
+
+msgid "lng_ocr_cunning_hares_agent_negotiates"
+msgstr "Cunning Hares Agent Negotiates"
+
+msgid "lng_ocr_cunning_hares_business"
+msgstr "Cunning Hares' Business"
+
+msgid "lng_ocr_cunning_hares_reverse_scale"
+msgstr "Cunning Hares' Reverse Scale"
+
+msgid "lng_ocr_hunting_dorsal_fin"
+msgstr "Hunting Dorsal Fin"
+
+msgid "lng_ocr_fox_shadows"
+msgstr "Fox Shadows"
+
+msgid "lng_ocr_fox_shadows_a"
+msgstr "Fox Shadows-a"
+
+msgid "lng_ocr_fox_shadows_b"
+msgstr "Fox Shadows-b"
+
+msgid "lng_ocr_hunter_and_loyal_dog"
+msgstr "Hunter and Loyal Dog"
+
+msgid "lng_ocr_hunter_and_beast"
+msgstr "Hunter and Beast"
+
+msgid "lng_ocr_blood_hunter_scavenger"
+msgstr "Blood Hunter Scavenger"
+
+msgid "lng_ocr_piggy_bank"
+msgstr "Piggy Bank"
+
+msgid "lng_ocr_nekomata"
+msgstr "Nekomata"
+
+msgid "lng_ocr_cat_hair_comb"
+msgstr "Cat Hair Comb"
+
+msgid "lng_ocr_cat_ear_headphones"
+msgstr "Cat Ear Headphones"
+
+msgid "lng_ocr_darkfeather_gold_talisman"
+msgstr "Darkfeather Gold Talisman"
+
+msgid "lng_ocr_darkfeather_gold_talisman_a"
+msgstr "Darkfeather Gold Talisman-a"
+
+msgid "lng_ocr_darkfeather_gold_talisman_b"
+msgstr "Darkfeather Gold Talisman-b"
+
+msgid "lng_ocr_jade_wheels_dew"
+msgstr "Jade Wheel's Dew"
+
+msgid "lng_ocr_jade_wheels_dew_a"
+msgstr "Jade Wheel's Dew-a"
+
+msgid "lng_ocr_jade_wheels_dew_b"
+msgstr "Jade Wheel's Dew-b"
+
+msgid "lng_ocr_toy_lightsaber"
+msgstr "Toy Lightsaber"
+
+msgid "lng_ocr_toy_stethoscope"
+msgstr "Toy Stethoscope"
+
+msgid "lng_ocr_toy_store"
+msgstr "Toy Store"
+
+msgid "lng_ocr_toy_ambulance"
+msgstr "Toy Ambulance"
+
+msgid "lng_ocr_rock_paper_scissors"
+msgstr "Rock Paper Scissors"
+
+msgid "lng_ocr_ring_shooting"
+msgstr "Ring Shooting"
+
+msgid "lng_ocr_chain_hammer"
+msgstr "Chain Hammer"
+
+msgid "lng_ocr_glass_marble"
+msgstr "Glass Marble"
+
+msgid "lng_ocr_koledas_demolition_hammer"
+msgstr "Koleda's Demolition Hammer"
+
+msgid "lng_ocr_koleda"
+msgstr "Koleda"
+
+msgid "lng_ocr_financial_terms"
+msgstr "Financial Terms"
+
+msgid "lng_ocr_ryūin"
+msgstr "Ryūin"
+
+msgid "lng_ocr_yoga_ball"
+msgstr "Yoga Ball"
+
+msgid "lng_ocr_brilliant_moment"
+msgstr "Brilliant Moment"
+
+msgid "lng_ocr_lucky_star_in_a_bottle"
+msgstr "Lucky Star in a Bottle"
+
+msgid "lng_ocr_reduce_hp_to_1_and_enter_combat"
+msgstr "Reduce HP to 1 and enter combat"
+
+msgid "lng_ocr_life_pacemaker"
+msgstr "Life Pacemaker"
+
+msgid "lng_ocr_exchange_1_s_rank_resonia_for_3_random_resonia"
+msgstr "Exchange 1 S-Rank Resonia for 3 Random Resonia"
+
+msgid "lng_ocr_exchange_all_resonia_for_an_equal_number_of_reso"
+msgstr "Exchange all Resonia for an equal number of Resonia"
+
+msgid "lng_ocr_electro_cloth"
+msgstr "Electro Cloth"
+
+msgid "lng_ocr_electronic_torch"
+msgstr "Electronic Torch"
+
+msgid "lng_ocr_electronic_grill"
+msgstr "Electronic Grill"
+
+msgid "lng_ocr_electric"
+msgstr "Electric"
+
+msgid "lng_ocr_cinema"
+msgstr "Cinema"
+
+msgid "lng_ocr_current_test"
+msgstr "Current Test"
+
+msgid "lng_ocr_electric_waterfall"
+msgstr "Electric Waterfall"
+
+msgid "lng_ocr_arcade"
+msgstr "Arcade"
+
+msgid "lng_ocr_electric_flyswatter"
+msgstr "Electric Flyswatter"
+
+msgid "lng_ocr_thunder_whip"
+msgstr "Thunder Whip"
+
+msgid "lng_ocr_drawing_a_cake_to_satisfy_hunger"
+msgstr "Drawing a Cake to Satisfy Hunger"
+
+msgid "lng_ocr_healing_harp"
+msgstr "Healing Harp"
+
+msgid "lng_ocr_the_madman_and_the_follower"
+msgstr "The Madman and the Follower"
+
+msgid "lng_ocr_mad_run_wheel"
+msgstr "Mad Run Wheel"
+
+msgid "lng_ocr_login"
+msgstr "Login"
+
+msgid "lng_ocr_login_register"
+msgstr "Login / Register"
+
+msgid "lng_ocr_login_records"
+msgstr "Login Records"
+
+msgid "lng_ocr_login_with_another_account"
+msgstr "Login with Another Account"
+
+msgid "lng_ocr_white_probiotics"
+msgstr "White Probiotics"
+
+msgid "lng_ocr_belobog_heavy_industries_agents_excel_at_picking"
+msgstr "Belobog Heavy Industries' Agents Excel at Picking Supplies"
+
+msgid "lng_ocr_tempered_heavy_blade"
+msgstr "Tempered Heavy Blade"
+
+msgid "lng_ocr_baitong_bao_cycle"
+msgstr "Baitong Bao - Cycle"
+
+msgid "lng_ocr_hollow_raiders"
+msgstr "Hollow Raiders"
+
+msgid "lng_ocr_hollow_raiders_gathering"
+msgstr "Hollow Raiders Gathering"
+
+msgid "lng_ocr_no_support_needed_right_now"
+msgstr "No Support Needed Right Now"
+
+msgid "lng_ocr_objective"
+msgstr "Objective"
+
+msgid "lng_ocr_blind_box_area_acca97"
+msgstr "Blind Box Area"
+
+msgid "lng_ocr_use_a_little"
+msgstr "Use a Little"
+
+msgid "lng_ocr_grab_a_supply_crate"
+msgstr "Grab a Supply Crate"
+
+msgid "lng_ocr_leave_directly"
+msgstr "Leave Directly"
+
+msgid "lng_ocr_buy_supplies_directly"
+msgstr "Buy Supplies Directly"
+
+msgid "lng_ocr_enter_directly"
+msgstr "Enter Directly"
+
+msgid "lng_ocr_face_the_fear"
+msgstr "Face the Fear"
+
+msgid "lng_ocr_look_at_nicole"
+msgstr "Look at Nicole"
+
+msgid "lng_ocr_truth_or_dare"
+msgstr "Truth or Dare"
+
+msgid "lng_ocr_truth_ec99a1"
+msgstr "Truth"
+
+msgid "lng_ocr_sincere_gift"
+msgstr "Sincere Gift"
+
+msgid "lng_ocr_matrix_operation"
+msgstr "Matrix Operation"
+
+msgid "lng_ocr_short_saw_shotgun"
+msgstr "Short Saw Shotgun"
+
+msgid "lng_ocr_rock"
+msgstr "Rock"
+
+msgid "lng_ocr_rock_paper_scissors_master"
+msgstr "Rock Paper Scissors Master"
+
+msgid "lng_ocr_ore_collection_zone"
+msgstr "Ore Collection Zone"
+
+msgid "lng_ocr_old_ore_ruins"
+msgstr "Old Ore Ruins"
+
+msgid "lng_ocr_research"
+msgstr "Research"
+
+msgid "lng_ocr_study_microscope"
+msgstr "Study Microscope"
+
+msgid "lng_ocr_through_thick_and_thin"
+msgstr "Through Thick and Thin"
+
+msgid "lng_ocr_bankruptcy_risk"
+msgstr "Bankruptcy Risk"
+
+msgid "lng_ocr_pojuns_bell"
+msgstr "Pojun's Bell"
+
+msgid "lng_ocr_sledgehammer"
+msgstr "Sledgehammer"
+
+msgid "lng_ocr_damaged_chip"
+msgstr "Damaged Chip"
+
+msgid "lng_ocr_window_breaker"
+msgstr "Window Breaker"
+
+msgid "lng_ocr_door_breacher"
+msgstr "Door Breacher"
+
+msgid "lng_ocr_confirm"
+msgstr "Confirm"
+
+msgid "lng_ocr_confirm_and_deploy"
+msgstr "Confirm and Deploy"
+
+msgid "lng_ocr_confirm_e83a25"
+msgstr "Confirm"
+
+msgid "lng_ocr_confirm_assignment"
+msgstr "Confirm Assignment"
+
+msgid "lng_ocr_confirm_to_continue"
+msgstr "Confirm to Continue"
+
+msgid "lng_ocr_carbon_card_bbq_flavor"
+msgstr "Carbon Card BBQ Flavor"
+
+msgid "lng_ocr_magnetic_cloth"
+msgstr "Magnetic Cloth"
+
+msgid "lng_ocr_magnetic_shuriken"
+msgstr "Magnetic Shuriken"
+
+msgid "lng_ocr_chew_toy"
+msgstr "Chew Toy"
+
+msgid "lng_ocr_magic_hat"
+msgstr "Magic Hat"
+
+msgid "lng_ocr_mysterious_transmogrifier"
+msgstr "Mysterious Transmogrifier"
+
+msgid "lng_ocr_culprit_wanted_thug"
+msgstr "Culprit: Wanted Thug"
+
+msgid "lng_ocr_fortunate_plum_cake"
+msgstr "Fortunate Plum Cake"
+
+msgid "lng_ocr_leave"
+msgstr "Leave"
+
+msgid "lng_ocr_trespassing_is_against_the_rules_right"
+msgstr "Trespassing is against the rules, right?"
+
+msgid "lng_ocr_autumn_water_echo"
+msgstr "Autumn Water Echo"
+
+msgid "lng_ocr_autumn_water_echo_a"
+msgstr "Autumn Water Echo-a"
+
+msgid "lng_ocr_autumn_water_echo_b"
+msgstr "Autumn Water Echo-b"
+
+msgid "lng_ocr_mystic_doctor"
+msgstr "Mystic Doctor"
+
+msgid "lng_ocr_secret_files"
+msgstr "Secret Files"
+
+msgid "lng_ocr_secret_skill_umbrella_hammer"
+msgstr "Secret Skill: Umbrella Hammer!"
+
+msgid "lng_ocr_secret_skill_umbrella_hammer_a"
+msgstr "Secret Skill: Umbrella Hammer! - A"
+
+msgid "lng_ocr_secret_skill_umbrella_hammer_b"
+msgstr "Secret Skill: Umbrella Hammer! - B"
+
+msgid "lng_ocr_block_castle"
+msgstr "Block Castle"
+
+msgid "lng_ocr_handy_brick"
+msgstr "Handy Brick"
+
+msgid "lng_ocr_defiled_priest"
+msgstr "Defiled Priest"
+
+msgid "lng_ocr_defiled_eroder_avarus"
+msgstr "Defiled Eroder Avarus"
+
+msgid "lng_ocr_defiled_walker_scorpion_remains"
+msgstr "Defiled Walker: Scorpion Remains"
+
+msgid "lng_ocr_corrupted_komano_masato"
+msgstr "Corrupted Komano Masato"
+
+msgid "lng_ocr_take_a_break"
+msgstr "Take a Break"
+
+msgid "lng_ocr_slightly_corrupted_supplies_are_fine"
+msgstr "Slightly Corrupted Supplies Are Fine"
+
+msgid "lng_ocr_stable_containment"
+msgstr "Stable Containment"
+
+msgid "lng_ocr_ultimate_shining_holy_sword"
+msgstr "Ultimate Shining Holy Sword"
+
+msgid "lng_ocr_aerial_guardian"
+msgstr "Aerial Guardian"
+
+msgid "lng_ocr_bubble_mocha"
+msgstr "Bubble Mocha"
+
+msgid "lng_ocr_bubble_mocha_light"
+msgstr "Bubble Mocha (Light)"
+
+msgid "lng_ocr_hollow"
+msgstr "Hollow"
+
+msgid "lng_ocr_hollow_symphony"
+msgstr "Hollow Symphony"
+
+msgid "lng_ocr_hollow_melinoe_entrance"
+msgstr "Hollow Melinoe Entrance"
+
+msgid "lng_ocr_empty_battery"
+msgstr "Empty Battery"
+
+msgid "lng_ocr_start_sonic_rodent_repellent_immediately"
+msgstr "Start \"Sonic Rodent Repellent\" Immediately!"
+
+msgid "lng_ocr_innocent_bubble_machine"
+msgstr "Innocent Bubble Machine"
+
+msgid "lng_ocr_chapter_2_interlude"
+msgstr "Chapter 2 Interlude"
+
+msgid "lng_ocr_waiting_for_nekomata_already_used_to_it"
+msgstr "Waiting for Nekomata? Already Used To It."
+
+msgid "lng_ocr_level_rewards"
+msgstr "Level Rewards"
+
+msgid "lng_ocr_ask_for_help_when_theres_a_big_problem"
+msgstr "Ask For Help When There's A Big Problem."
+
+msgid "lng_ocr_token_bills"
+msgstr "Token Bills"
+
+msgid "lng_ocr_jane"
+msgstr "Jane"
+
+msgid "lng_ocr_simple_recovery"
+msgstr "Simple Recovery"
+
+msgid "lng_ocr_minimalist"
+msgstr "Minimalist"
+
+msgid "lng_ocr_never_mind"
+msgstr "Never Mind"
+
+msgid "lng_ocr_campfires_warmth"
+msgstr "Campfire's Warmth"
+
+msgid "lng_ocr_basketball_playbook"
+msgstr "Basketball Playbook"
+
+msgid "lng_ocr_temporary_supply_point"
+msgstr "Temporary Supply Point"
+
+msgid "lng_ocr_precision_strike_seal"
+msgstr "Precision Strike Seal"
+
+msgid "lng_ocr_selected_blind_box"
+msgstr "Selected Blind Box"
+
+msgid "lng_ocr_elite_bangboo_assistant_cbceeb"
+msgstr "Elite Bangboo Assistant"
+
+msgid "lng_ocr_messy_accounting"
+msgstr "Messy Accounting"
+
+msgid "lng_ocr_disorder_anesthesia_bullet"
+msgstr "Disorder Anesthesia Bullet"
+
+msgid "lng_ocr_thorn_district"
+msgstr "Thorn District"
+
+msgid "lng_ocr_emergency_evacuation_point_1ee6c5"
+msgstr "Emergency Evacuation Point"
+
+msgid "lng_ocr_emergency_evasion"
+msgstr "Emergency Evasion"
+
+msgid "lng_ocr_red_baron_lime_flavor"
+msgstr "Red Baron - Lime Flavor"
+
+msgid "lng_ocr_red_baron_hidden_edition"
+msgstr "Red Baron Hidden Edition"
+
+msgid "lng_ocr_black_tea_latte"
+msgstr "Black Tea Latte"
+
+msgid "lng_ocr_black_tea_latte_strong"
+msgstr "Black Tea Latte (Strong)"
+
+msgid "lng_ocr_black_tea_latte_light"
+msgstr "Black Tea Latte (Light)"
+
+msgid "lng_ocr_cardboard_cloth"
+msgstr "Cardboard Cloth"
+
+msgid "lng_ocr_paper_bag_cloth"
+msgstr "Paper Bag Cloth"
+
+msgid "lng_ocr_paper_airplane"
+msgstr "Paper Airplane"
+
+msgid "lng_ocr_brocade_sachet"
+msgstr "Brocade Sachet"
+
+msgid "lng_ocr_end"
+msgstr "End"
+
+msgid "lng_ocr_determination_to_end"
+msgstr "Determination to End"
+
+msgid "lng_ocr_manage"
+msgstr "Manage"
+
+msgid "lng_ocr_business_status"
+msgstr "Business Status"
+
+msgid "lng_ocr_ill_treat_you_after_its_over"
+msgstr "I'll treat you after it's over"
+
+msgid "lng_ocr_end_the_pain"
+msgstr "End the Pain"
+
+msgid "lng_ocr_give_1_concentrated_medical"
+msgstr "Give 1 Concentrated Medical"
+
+msgid "lng_ocr_give_1_concentrated_medical_type_ii"
+msgstr "Give 1 Concentrated Medical Type II"
+
+msgid "lng_ocr_grant_1_integrated_supply_or_integrated_supply_t"
+msgstr "Grant 1 Integrated Supply or Integrated Supply Type II"
+
+msgid "lng_ocr_give_them_some_supplies"
+msgstr "Give them some supplies"
+
+msgid "lng_ocr_desperate"
+msgstr "Desperate"
+
+msgid "lng_ocr_absolutely_no"
+msgstr "Absolutely No"
+
+msgid "lng_ocr_kill_shot_paddle"
+msgstr "Kill Shot Paddle"
+
+msgid "lng_ocr_dream_resort"
+msgstr "Dream Resort"
+
+msgid "lng_ocr_crimson_drumbeat"
+msgstr "Crimson Drumbeat"
+
+msgid "lng_ocr_crimson_drumbeat_a"
+msgstr "Crimson Drumbeat-a"
+
+msgid "lng_ocr_crimson_drumbeat_b"
+msgstr "Crimson Drumbeat-b"
+
+msgid "lng_ocr_proxy_legend"
+msgstr "Proxy Legend"
+
+msgid "lng_ocr_rope_art"
+msgstr "Rope Art"
+
+msgid "lng_ocr_inter_knot"
+msgstr "Inter-Knot"
+
+msgid "lng_ocr_inter_knot_credits"
+msgstr "Inter-Knot Credits"
+
+msgid "lng_ocr_extended_flute"
+msgstr "Extended Flute"
+
+msgid "lng_ocr_the_mystery_of_the_green_earphones"
+msgstr "The Mystery of the Green Earphones"
+
+msgid "lng_ocr_cable_car_chenghui_station"
+msgstr "Cable Car - Chenghui Station"
+
+msgid "lng_ocr_patchwork_defense"
+msgstr "Patchwork Defense"
+
+msgid "lng_ocr_submit_blood_sample"
+msgstr "Submit Blood Sample"
+
+msgid "lng_ocr_submit_gear_coins"
+msgstr "Submit Gear Coins"
+
+msgid "lng_ocr_tennis_racket"
+msgstr "Tennis Racket"
+
+msgid "lng_ocr_utility_knife"
+msgstr "Utility Knife"
+
+msgid "lng_ocr_shuttlecock"
+msgstr "Shuttlecock"
+
+msgid "lng_ocr_feather_cat_teaser"
+msgstr "Feather Cat Teaser"
+
+msgid "lng_ocr_fluttering_divine_music"
+msgstr "Fluttering Divine Music"
+
+msgid "lng_ocr_yao_jiayin"
+msgstr "Yao Jiayin"
+
+msgid "lng_ocr_old_matchbox"
+msgstr "Old Matchbox"
+
+msgid "lng_ocr_veteran_investigator"
+msgstr "Veteran Investigator"
+
+msgid "lng_ocr_hire"
+msgstr "Hire"
+
+msgid "lng_ocr_convergence_badge"
+msgstr "Convergence Badge"
+
+msgid "lng_ocr_convergence_resonia"
+msgstr "Convergence Resonia"
+
+msgid "lng_ocr_muscle_carnival"
+msgstr "Muscle Carnival"
+
+msgid "lng_ocr_inventory"
+msgstr "Inventory"
+
+msgid "lng_ocr_inventory_full"
+msgstr "Inventory Full"
+
+msgid "lng_ocr_pepper_latte"
+msgstr "Pepper Latte"
+
+msgid "lng_ocr_pepper_latte_mild"
+msgstr "Pepper Latte (Mild)"
+
+msgid "lng_ocr_misty_moonlight"
+msgstr "Misty Moonlight"
+
+msgid "lng_ocr_misty_moonlight_a"
+msgstr "Misty Moonlight - A"
+
+msgid "lng_ocr_misty_moonlight_b"
+msgstr "Misty Moonlight - B"
+
+msgid "lng_ocr_can_i_exchange_for_supplies"
+msgstr "Can I exchange for supplies?"
+
+msgid "lng_ocr_energy"
+msgstr "Energy"
+
+msgid "lng_ocr_energy_recovery_device_i"
+msgstr "Energy Recovery Device I"
+
+msgid "lng_ocr_energy_recovery_device_ii"
+msgstr "Energy Recovery Device II"
+
+msgid "lng_ocr_energy_sacrifice_seal"
+msgstr "Energy Sacrifice Seal"
+
+msgid "lng_ocr_pulse_igniter"
+msgstr "Pulse Igniter"
+
+msgid "lng_ocr_unstuck"
+msgstr "Unstuck"
+
+msgid "lng_ocr_homemade_spiked_club"
+msgstr "Homemade Spiked Club"
+
+msgid "lng_ocr_auto"
+msgstr "Auto"
+
+msgid "lng_ocr_self_service_claim"
+msgstr "Self-Service Claim"
+
+msgid "lng_ocr_custom_deck_1"
+msgstr "Custom Deck 1"
+
+msgid "lng_ocr_custom_deck_2"
+msgstr "Custom Deck 2"
+
+msgid "lng_ocr_custom_deck_3"
+msgstr "Custom Deck 3"
+
+msgid "lng_ocr_custom_deck_4"
+msgstr "Custom Deck 4"
+
+msgid "lng_ocr_custom_deck_5"
+msgstr "Custom Deck 5"
+
+msgid "lng_ocr_custom_template"
+msgstr "Custom Template"
+
+msgid "lng_ocr_freedom_blues_polar_metal"
+msgstr "Freedom Blues Polar Metal"
+
+msgid "lng_ocr_is_there_anything_else_around_the_bicycle"
+msgstr "Is there anything else around the bicycle?"
+
+msgid "lng_ocr_deadly_ritual"
+msgstr "Deadly Ritual"
+
+msgid "lng_ocr_deadly_ritual_a"
+msgstr "Deadly Ritual - A"
+
+msgid "lng_ocr_deadly_ritual_b"
+msgstr "Deadly Ritual - B"
+
+msgid "lng_ocr_deadly_counter_seal"
+msgstr "Deadly Counter Seal"
+
+msgid "lng_ocr_wildfire_town"
+msgstr "Wildfire Town"
+
+msgid "lng_ocr_banyue"
+msgstr "Banyue"
+
+msgid "lng_ocr_thracian"
+msgstr "Thracian"
+
+msgid "lng_ocr_emilian"
+msgstr "Emilian"
+
+msgid "lng_ocr_ellen_joe"
+msgstr "Ellen Joe"
+
+msgid "lng_ocr_ellen_time_to_go"
+msgstr "Ellen? Time to go!"
+
+msgid "lng_ocr_energy_saving_vehicle"
+msgstr "Energy-Saving Vehicle"
+
+msgid "lng_ocr_cheetopia_restaurant"
+msgstr "Cheetopia Restaurant"
+
+msgid "lng_ocr_bale_building_front"
+msgstr "Bale Building Front"
+
+msgid "lng_ocr_flower_shop"
+msgstr "Flower Shop"
+
+msgid "lng_ocr_beg_for_1_supply_crate"
+msgstr "Beg for 1 Supply Crate"
+
+msgid "lng_ocr_resting_bee"
+msgstr "Resting Bee"
+
+msgid "lng_ocr_sparrow_among_flowers"
+msgstr "Sparrow Among Flowers"
+
+msgid "lng_ocr_soukaku"
+msgstr "Soukaku"
+
+msgid "lng_ocr_soukaku_lets_have_a_snack"
+msgstr "Soukaku, let's have a snack?"
+
+msgid "lng_ocr_tea_break_time"
+msgstr "Tea Break Time!"
+
+msgid "lng_ocr_tea_break_time_a"
+msgstr "Tea Break Time - A"
+
+msgid "lng_ocr_tea_break_time_b"
+msgstr "Tea Break Time - B"
+
+msgid "lng_ocr_mark_of_thorn_shackles"
+msgstr "Mark of Thorn Shackles"
+
+msgid "lng_ocr_wilderness_map"
+msgstr "Wilderness Map"
+
+msgid "lng_ocr_glory_together"
+msgstr "Glory Together"
+
+msgid "lng_ocr_lycaon"
+msgstr "Lycaon"
+
+msgid "lng_ocr_lemnian_hollow"
+msgstr "Lemnian Hollow"
+
+msgid "lng_ocr_in_lighters_pocket"
+msgstr "In Lighter's Pocket"
+
+msgid "lng_ocr_obtain_large_amount_of_corrupted_supplies"
+msgstr "Obtain Large Amount of Corrupted Supplies"
+
+msgid "lng_ocr_obtain_small_amount_of_supplies"
+msgstr "Obtain Small Amount of Supplies"
+
+msgid "lng_ocr_obtain"
+msgstr "Obtain"
+
+msgid "lng_ocr_obtain_basic_gift_pack"
+msgstr "Obtain Basic Gift Pack"
+
+msgid "lng_ocr_obtain_gear_supplies"
+msgstr "Obtain Gear Supplies"
+
+msgid "lng_ocr_obtain_resonia"
+msgstr "Obtain Resonia"
+
+msgid "lng_ocr_reckless_warrior"
+msgstr "Reckless Warrior"
+
+msgid "lng_ocr_menu"
+msgstr "Menu"
+
+msgid "lng_ocr_menu_more_functions"
+msgstr "Menu - More Functions"
+
+msgid "lng_ocr_grape_flavored_stress_reliever"
+msgstr "Grape-Flavored Stress Reliever"
+
+msgid "lng_ocr_charging_drum_kit"
+msgstr "Charging Drum Kit"
+
+msgid "lng_ocr_charged_baton"
+msgstr "Charged Baton"
+
+msgid "lng_ocr_peppermint_black_coffee"
+msgstr "Peppermint Black Coffee"
+
+msgid "lng_ocr_collectibles"
+msgstr "Collectibles"
+
+msgid "lng_ocr_bully_brute"
+msgstr "Bully Brute"
+
+msgid "lng_ocr_melon"
+msgstr "Melon"
+
+msgid "lng_ocr_blood_sample"
+msgstr "Blood Sample"
+
+msgid "lng_ocr_block"
+msgstr "Block"
+
+msgid "lng_ocr_street_skateboard"
+msgstr "Street Skateboard"
+
+msgid "lng_ocr_quick_blade"
+msgstr "Quick Blade"
+
+msgid "lng_ocr_jacketed_bullet"
+msgstr "Jacketed Bullet"
+
+msgid "lng_ocr_fractured_drive"
+msgstr "Fractured Drive"
+
+msgid "lng_ocr_fissure_51419a"
+msgstr "Fissure"
+
+msgid "lng_ocr_what_would_you_like_to_investigate"
+msgstr "What would you like to investigate?"
+
+msgid "lng_ocr_audience_bench"
+msgstr "Audience Bench"
+
+msgid "lng_ocr_lanhai_road"
+msgstr "Lanhai Road"
+
+msgid "lng_ocr_fix_it_up_properly"
+msgstr "Fix It Up Properly"
+
+msgid "lng_ocr_let_team_member_1_rest"
+msgstr "Let team member 1 rest"
+
+msgid "lng_ocr_let_team_member_2_rest"
+msgstr "Let team member 2 rest"
+
+msgid "lng_ocr_let_team_member_3_rest"
+msgstr "Let team member 3 rest"
+
+msgid "lng_ocr_training"
+msgstr "Training"
+
+msgid "lng_ocr_remember_the_names_of_classmates_in_the_graduati"
+msgstr "Remember the Names of Classmates in the Graduation Photo"
+
+msgid "lng_ocr_lip_of_the_resounding_ode"
+msgstr "Lip of the Resounding Ode"
+
+msgid "lng_ocr_settings"
+msgstr "Settings"
+
+msgid "lng_ocr_shadow_swift_assault"
+msgstr "Shadow Swift Assault"
+
+msgid "lng_ocr_shadow_swift_assault_a"
+msgstr "Shadow Swift Assault - A"
+
+msgid "lng_ocr_shadow_swift_assault_b"
+msgstr "Shadow Swift Assault - B"
+
+msgid "lng_ocr_deception"
+msgstr "Deception"
+
+msgid "lng_ocr_deft_steps_and_heavy_walls"
+msgstr "Deft Steps and Heavy Walls"
+
+msgid "lng_ocr_light_armor_of_deft_steps"
+msgstr "Light Armor of Deft Steps"
+
+msgid "lng_ocr_deceptive_chips"
+msgstr "Deceptive Chips"
+
+msgid "lng_ocr_ask_about_special_service"
+msgstr "Ask About Special Service"
+
+msgid "lng_ocr_details"
+msgstr "Details"
+
+msgid "lng_ocr_special_investigation_27d131"
+msgstr "Special Investigation"
+
+msgid "lng_ocr_investigation_association_supply_station_eefa63"
+msgstr "Investigation Association Supply Station"
+
+msgid "lng_ocr_investigator"
+msgstr "Investigator"
+
+msgid "lng_ocr_investigator_training_course"
+msgstr "Investigator Training Course"
+
+msgid "lng_ocr_teasing_chase"
+msgstr "Teasing Chase"
+
+msgid "lng_ocr_teasing_chase_a"
+msgstr "Teasing Chase-a"
+
+msgid "lng_ocr_teasing_chase_b"
+msgstr "Teasing Chase-b"
+
+msgid "lng_ocr_thanks_for_the_offer_next_time_for_sure"
+msgstr "Thanks for the offer, next time for sure."
+
+msgid "lng_ocr_thanks_corin_not_this_time"
+msgstr "Thanks, Corin, not this time."
+
+msgid "lng_ocr_thanks_lucy_but_i_can_handle_it"
+msgstr "Thanks, Lucy, but I can handle it."
+
+msgid "lng_ocr_luxury_service_my_treat"
+msgstr "Luxury service, my treat."
+
+msgid "lng_ocr_account_password"
+msgstr "Account Password"
+
+msgid "lng_ocr_ledger_screen_seal_of_knowledge"
+msgstr "Ledger Screen Seal of Knowledge"
+
+msgid "lng_ocr_purchase"
+msgstr "Purchase"
+
+msgid "lng_ocr_vip_treatment"
+msgstr "VIP Treatment"
+
+msgid "lng_ocr_resource_recovery_team_42cfea"
+msgstr "Resource Recovery Team"
+
+msgid "lng_ocr_resource_exchange"
+msgstr "Resource Exchange"
+
+msgid "lng_ocr_bounty_special"
+msgstr "Bounty Special"
+
+msgid "lng_ocr_crimson_moccus"
+msgstr "Crimson Moccus"
+
+msgid "lng_ocr_super_supplies"
+msgstr "Super Supplies"
+
+msgid "lng_ocr_will_to_transcend_despair"
+msgstr "Will to Transcend Despair"
+
+msgid "lng_ocr_overclocked_agile_mode"
+msgstr "Overclocked Agile Mode"
+
+msgid "lng_ocr_communicate_with_other_independent_investigators"
+msgstr "Communicate with other independent investigators."
+
+msgid "lng_ocr_follow_him_forward"
+msgstr "Follow him forward."
+
+msgid "lng_ocr_skip"
+msgstr "Skip"
+
+msgid "lng_ocr_identity_check"
+msgstr "Identity Check"
+
+msgid "lng_ocr_physical_rehab_training"
+msgstr "Physical Rehab Training"
+
+msgid "lng_ocr_garage"
+msgstr "Garage"
+
+msgid "lng_ocr_turn_and_run"
+msgstr "Turn and Run"
+
+msgid "lng_ocr_light_wrench"
+msgstr "Light Wrench"
+
+msgid "lng_ocr_light_foil"
+msgstr "Light Foil"
+
+msgid "lng_ocr_light_stock"
+msgstr "Light Stock"
+
+msgid "lng_ocr_floating_supply_box"
+msgstr "Floating Supply Box"
+
+msgid "lng_ocr_enter_password"
+msgstr "Enter Password"
+
+msgid "lng_ocr_thanks_bro_next_time"
+msgstr "Thanks, bro. Next time."
+
+msgid "lng_ocr_swift_blade_spin"
+msgstr "Swift Blade Spin"
+
+msgid "lng_ocr_swift_blade_spin_a"
+msgstr "Swift Blade Spin-a"
+
+msgid "lng_ocr_swift_blade_spin_b"
+msgstr "Swift Blade Spin-b"
+
+msgid "lng_ocr_expired_membership_card"
+msgstr "Expired Membership Card"
+
+msgid "lng_ocr_overload_shunt"
+msgstr "Overload Shunt"
+
+msgid "lng_ocr_overload_drive"
+msgstr "Overload Drive"
+
+msgid "lng_ocr_sports_goggles"
+msgstr "Sports Goggles"
+
+msgid "lng_ocr_offshore_reef"
+msgstr "Offshore Reef"
+
+msgid "lng_ocr_close_range_thrust"
+msgstr "Close Range Thrust"
+
+msgid "lng_ocr_return"
+msgstr "Return"
+
+msgid "lng_ocr_encore"
+msgstr "Encore"
+
+msgid "lng_ocr_its_not_time_for_the_ever_victorious_champion_to"
+msgstr "It's not time for the Ever-Victorious Champion to step in."
+
+msgid "lng_ocr_no_need_to_call_in_belobog_heavy_industries"
+msgstr "No need to call in Belobog Heavy Industries."
+
+msgid "lng_ocr_leave_bd612a"
+msgstr "Leave"
+
+msgid "lng_ocr_never_mind_58d2b5"
+msgstr "Never mind."
+
+msgid "lng_ocr_any_other_supplies"
+msgstr "Any other supplies?"
+
+msgid "lng_ocr_not_time_to_slack_off_yet"
+msgstr "Not time to slack off yet."
+
+msgid "lng_ocr_are_these_anbys_friends"
+msgstr "Are these Anby's friends?"
+
+msgid "lng_ocr_these_guys_must_have_the_wrong_person"
+msgstr "These guys must have the wrong person."
+
+msgid "lng_ocr_no_need_to_rush_back_for_dinner_this_time"
+msgstr "No need to rush back for dinner this time."
+
+msgid "lng_ocr_no_chance_to_research_this_time"
+msgstr "No chance to research this time."
+
+msgid "lng_ocr_this_little_thing_doesnt_need_an_expert"
+msgstr "This little thing doesn't need an expert."
+
+msgid "lng_ocr_enter_game"
+msgstr "Enter Game"
+
+msgid "lng_ocr_conduct_signal_source_analysis"
+msgstr "Conduct Signal Source Analysis"
+
+msgid "lng_ocr_deep_sea_fishing"
+msgstr "Deep Sea Fishing"
+
+msgid "lng_ocr_mini_sandbag"
+msgstr "Mini Sandbag"
+
+msgid "lng_ocr_mini_sled"
+msgstr "Mini Sled"
+
+msgid "lng_ocr_lost_void"
+msgstr "Lost Void"
+
+msgid "lng_ocr_lost_void_entrance"
+msgstr "Lost Void - Entrance"
+
+msgid "lng_ocr_track"
+msgstr "Track"
+
+msgid "lng_ocr_exit"
+msgstr "Exit"
+
+msgid "lng_ocr_exit_battle"
+msgstr "Exit Battle"
+
+msgid "lng_ocr_logout"
+msgstr "Logout"
+
+msgid "lng_ocr_spend_moderately"
+msgstr "Spend Moderately"
+
+msgid "lng_ocr_choose_the_cheapest"
+msgstr "Choose the Cheapest"
+
+msgid "lng_ocr_choose_the_luxury_service"
+msgstr "Choose the Luxury Service"
+
+msgid "lng_ocr_select"
+msgstr "Select"
+
+msgid "lng_ocr_select_1_trick_resonia"
+msgstr "Select 1 Trick Resonia"
+
+msgid "lng_ocr_select_promoter"
+msgstr "Select Promoter"
+
+msgid "lng_ocr_general"
+msgstr "General"
+
+msgid "lng_ocr_exit_through_the_crevice"
+msgstr "Exit Through the Crevice"
+
+msgid "lng_ocr_passage_e4f52e"
+msgstr "Passage"
+
+msgid "lng_ocr_speed_and_family"
+msgstr "Speed and Family"
+
+msgid "lng_ocr_encounter"
+msgstr "Encounter"
+
+msgid "lng_ocr_then_ill_leave_it_to_you"
+msgstr "Then I'll leave it to you."
+
+msgid "lng_ocr_thatll_get_you_noticed_quickly"
+msgstr "That'll get you noticed quickly!"
+
+msgid "lng_ocr_what_about_the_owner_of_the_bicycle"
+msgstr "What about the owner of the bicycle?"
+
+msgid "lng_ocr_bangboo_cabinet"
+msgstr "Bangboo Cabinet"
+
+msgid "lng_ocr_bangboo"
+msgstr "Bangboo"
+
+msgid "lng_ocr_bangboo_pillow"
+msgstr "Bangboo Pillow"
+
+msgid "lng_ocr_bangboo_plug"
+msgstr "Bangboo Plug"
+
+msgid "lng_ocr_bangboo_plug_pack"
+msgstr "Bangboo Plug Pack"
+
+msgid "lng_ocr_bangboos_secret_treasure"
+msgstr "Bangboo's Secret Treasure"
+
+msgid "lng_ocr_bangboo_grant_me_strength"
+msgstr "Bangboo Grant Me Strength"
+
+msgid "lng_ocr_mail"
+msgstr "Mail"
+
+msgid "lng_ocr_neighborhood_wishes"
+msgstr "Neighborhood Wishes"
+
+msgid "lng_ocr_neighborhood"
+msgstr "Neighborhood"
+
+msgid "lng_ocr_wake_up_ellen"
+msgstr "Wake Up! Ellen!!!"
+
+msgid "lng_ocr_mining_zone"
+msgstr "Mining Zone"
+
+msgid "lng_ocr_shock_gloves"
+msgstr "Shock Gloves"
+
+msgid "lng_ocr_whats_in_that_tasty_drink"
+msgstr "What's in that tasty drink?"
+
+msgid "lng_ocr_heavy_drumstick"
+msgstr "Heavy Drumstick"
+
+msgid "lng_ocr_replay"
+msgstr "Replay"
+
+msgid "lng_ocr_replay_synthesizer"
+msgstr "Replay Synthesizer"
+
+msgid "lng_ocr_restart"
+msgstr "Restart"
+
+msgid "lng_ocr_retry"
+msgstr "Retry"
+
+msgid "lng_ocr_gold_medal_mediator"
+msgstr "Gold Medal Mediator"
+
+msgid "lng_ocr_money_offensive"
+msgstr "Money Offensive"
+
+msgid "lng_ocr_money_offensive_enhanced"
+msgstr "Money Offensive: Enhanced"
+
+msgid "lng_ocr_goldfish_dodge_house"
+msgstr "Goldfish Dodge House"
+
+msgid "lng_ocr_gilded_spinblade"
+msgstr "Gilded Spinblade"
+
+msgid "lng_ocr_gilded_spinblade_a"
+msgstr "Gilded Spinblade-a"
+
+msgid "lng_ocr_gilded_spinblade_b"
+msgstr "Gilded Spinblade-b"
+
+msgid "lng_ocr_steel_saw"
+msgstr "Steel Saw"
+
+msgid "lng_ocr_drill_into_the_crevice_passage"
+msgstr "Drill into the Crevice Passage"
+
+msgid "lng_ocr_iron_law_and_the_rogue"
+msgstr "Iron Law and the Rogue"
+
+msgid "lng_ocr_silver_hearts_blast"
+msgstr "Silver Heart's Blast"
+
+msgid "lng_ocr_rusty_w_engine"
+msgstr "Rusty W-Engine"
+
+msgid "lng_ocr_sharp_teeth_and_blunt_axes"
+msgstr "Sharp Teeth and Blunt Axes"
+
+msgid "lng_ocr_sawblade"
+msgstr "Sawblade"
+
+msgid "lng_ocr_blade_driving_guide"
+msgstr "Blade Driving Guide"
+
+msgid "lng_ocr_clang_and_bang"
+msgstr "Clang and Bang"
+
+msgid "lng_ocr_clang_and_bang_a"
+msgstr "Clang and Bang-a"
+
+msgid "lng_ocr_clang_and_bang_b"
+msgstr "Clang and Bang-b"
+
+msgid "lng_ocr_plating_special"
+msgstr "Plating Special"
+
+msgid "lng_ocr_windbreak_ground"
+msgstr "Windbreak Ground"
+
+msgid "lng_ocr_mirror_flower_hidden_shadow"
+msgstr "Mirror Flower Hidden Shadow"
+
+msgid "lng_ocr_mirror_flower_hidden_shadow_a"
+msgstr "Mirror Flower Hidden Shadow-a"
+
+msgid "lng_ocr_mirror_flower_hidden_shadow_b"
+msgstr "Mirror Flower Hidden Shadow-b"
+
+msgid "lng_ocr_long_handled_pitchfork"
+msgstr "Long-handled Pitchfork"
+
+msgid "lng_ocr_door_lockdown_erosion"
+msgstr "Door Lockdown - Erosion"
+
+msgid "lng_ocr_door_lockdown_combat"
+msgstr "Door Lockdown - Combat"
+
+msgid "lng_ocr_door_lockdown_wealth"
+msgstr "Door Lockdown - Wealth"
+
+msgid "lng_ocr_dodge"
+msgstr "Dodge"
+
+msgid "lng_ocr_cut_resistant_gloves"
+msgstr "Cut-resistant Gloves"
+
+msgid "lng_ocr_defense_force_logistics_station_58955e"
+msgstr "Defense Force Logistics Station"
+
+msgid "lng_ocr_defense_forces_method"
+msgstr "Defense Force's Method"
+
+msgid "lng_ocr_cold_weather_sleeping_bag"
+msgstr "Cold-weather Sleeping Bag"
+
+msgid "lng_ocr_protection"
+msgstr "Protection"
+
+msgid "lng_ocr_protective_helmet"
+msgstr "Protective Helmet"
+
+msgid "lng_ocr_safety_harness"
+msgstr "Safety Harness"
+
+msgid "lng_ocr_protective_tactical_exchange"
+msgstr "Protective Tactical Exchange"
+
+msgid "lng_ocr_protective_drill"
+msgstr "Protective Drill"
+
+msgid "lng_ocr_protective_voice_coil_test"
+msgstr "Protective Voice Coil Test"
+
+msgid "lng_ocr_riot_fork"
+msgstr "Riot Fork"
+
+msgid "lng_ocr_riot_helmet"
+msgstr "Riot Helmet"
+
+msgid "lng_ocr_blast_shield"
+msgstr "Blast Shield"
+
+msgid "lng_ocr_self_defense_stunner"
+msgstr "Self-defense Stunner"
+
+msgid "lng_ocr_contraction_hormone"
+msgstr "Contraction Hormone"
+
+msgid "lng_ocr_a_quan"
+msgstr "A Quan"
+
+msgid "lng_ocr_officer_cuis_patrol"
+msgstr "Officer Cui's Patrol"
+
+msgid "lng_ocr_ashuo"
+msgstr "Ashuo"
+
+msgid "lng_ocr_bonus_cd"
+msgstr "Bonus CD"
+
+msgid "lng_ocr_depressurization_clause"
+msgstr "Depressurization Clause"
+
+msgid "lng_ocr_timed_battle_399f86"
+msgstr "Timed Battle"
+
+msgid "lng_ocr_ceramic_vase"
+msgstr "Ceramic Vase"
+
+msgid "lng_ocr_suibian_temple"
+msgstr "Suibian Temple"
+
+msgid "lng_ocr_suibian_temple_entrance"
+msgstr "Suibian Temple - Entrance"
+
+msgid "lng_ocr_suibian_temple_outer_courtyard"
+msgstr "Suibian Temple Outer Courtyard"
+
+msgid "lng_ocr_casual_inquiry"
+msgstr "Casual Inquiry"
+
+msgid "lng_ocr_random_exchange"
+msgstr "Random Exchange"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_ether_resonia"
+msgstr "Randomly obtain one S or A rank Ether Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_duel_resonia"
+msgstr "Randomly obtain one S or A rank Duel Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_freeze_resonia"
+msgstr "Randomly obtain one S or A rank Freeze Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_burn_resonia"
+msgstr "Randomly obtain one S or A rank Burn Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_assault_resonia"
+msgstr "Randomly obtain one S or A rank Assault Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_shock_resonia"
+msgstr "Randomly obtain one S or A rank Shock Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_shield_resonia"
+msgstr "Randomly obtain one S or A rank Shield Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_support_resonia"
+msgstr "Randomly obtain one S or A rank Support Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_crit_resonia"
+msgstr "Randomly obtain one S or A rank Crit Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_energy_resonia"
+msgstr "Randomly obtain one S or A rank Energy Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_universal_resoni"
+msgstr "Randomly obtain one S or A rank Universal Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_dodge_resonia"
+msgstr "Randomly obtain one S or A rank Dodge Resonia"
+
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_fortitude_resoni"
+msgstr "Randomly obtain one S or A rank Fortitude Resonia"
+
+msgid "lng_ocr_difficulty"
+msgstr "Difficulty"
+
+msgid "lng_ocr_janus_zone"
+msgstr "Janus Zone"
+
+msgid "lng_ocr_snow_hares_wonderland_prisoners_notes"
+msgstr "Snow Hare's Wonderland: Prisoner's Notes"
+
+msgid "lng_ocr_snowstorm_pruning_method"
+msgstr "Snowstorm Pruning Method"
+
+msgid "lng_ocr_zero_performance"
+msgstr "Zero Performance"
+
+msgid "lng_ocr_hollow_zero"
+msgstr "Hollow Zero"
+
+msgid "lng_ocr_zero_bank_766192"
+msgstr "Zero Bank"
+
+msgid "lng_ocr_thunderbolt_halberd"
+msgstr "Thunderbolt Halberd"
+
+msgid "lng_ocr_mist_tide_reflux"
+msgstr "Mist Tide Reflux"
+
+msgid "lng_ocr_mist_tide_reflux_a"
+msgstr "Mist Tide Reflux - a"
+
+msgid "lng_ocr_mist_tide_reflux_b"
+msgstr "Mist Tide Reflux - b"
+
+msgid "lng_ocr_supplies_needed_to_alleviate_corrosion_symptoms"
+msgstr "Supplies Needed to Alleviate Corrosion Symptoms"
+
+msgid "lng_ocr_shockstar_disco_thunderstorm_heavy_metal"
+msgstr "Shockstar Disco: Thunderstorm Heavy Metal"
+
+msgid "lng_ocr_shock_gloves_19f158"
+msgstr "Shock Gloves"
+
+msgid "lng_ocr_neon_concerto"
+msgstr "Neon Concerto"
+
+msgid "lng_ocr_neon_concerto_a"
+msgstr "Neon Concerto - a"
+
+msgid "lng_ocr_neon_concerto_b"
+msgstr "Neon Concerto - b"
+
+msgid "lng_ocr_neon_cola"
+msgstr "Neon Cola"
+
+msgid "lng_ocr_frost_moons_remnant_snow"
+msgstr "Frost Moon's Remnant Snow"
+
+msgid "lng_ocr_frostfire_blaze"
+msgstr "Frostfire Blaze"
+
+msgid "lng_ocr_frostfire_blaze_a"
+msgstr "Frostfire Blaze - a"
+
+msgid "lng_ocr_frostfire_blaze_b"
+msgstr "Frostfire Blaze - b"
+
+msgid "lng_ocr_frostlight_reprise"
+msgstr "Frostlight Reprise"
+
+msgid "lng_ocr_frostlight_reprise_a"
+msgstr "Frostlight Reprise - a"
+
+msgid "lng_ocr_frostlight_reprise_b"
+msgstr "Frostlight Reprise - b"
+
+msgid "lng_ocr_frost_blade_bind"
+msgstr "Frost Blade Bind"
+
+msgid "lng_ocr_frost_blade_bind_a"
+msgstr "Frost Blade Bind - a"
+
+msgid "lng_ocr_frost_blade_bind_b"
+msgstr "Frost Blade Bind - b"
+
+msgid "lng_ocr_lucy"
+msgstr "Lucy"
+
+msgid "lng_ocr_overlords_company"
+msgstr "Overlord's Company"
+
+msgid "lng_ocr_azure_phoenix_piercing_shadow"
+msgstr "Azure Phoenix Piercing Shadow"
+
+msgid "lng_ocr_azure_phoenix_piercing_shadow_a"
+msgstr "Azure Phoenix Piercing Shadow - a"
+
+msgid "lng_ocr_azure_phoenix_piercing_shadow_b"
+msgstr "Azure Phoenix Piercing Shadow - b"
+
+msgid "lng_ocr_static_phenomenon"
+msgstr "Static Phenomenon"
+
+msgid "lng_ocr_counting_on_you_anton"
+msgstr "Counting on You, Anton"
+
+msgid "lng_ocr_the_power_of_face"
+msgstr "The Power of Face"
+
+msgid "lng_ocr_targeted_antibody"
+msgstr "Targeted Antibody"
+
+msgid "lng_ocr_random_play_7496fb"
+msgstr "Random Play"
+
+msgid "lng_ocr_w_engine_special"
+msgstr "W-Engine Special"
+
+msgid "lng_ocr_w_engine_warehouse_edc760"
+msgstr "W-Engine Warehouse"
+
+msgid "lng_ocr_w_engine_modification"
+msgstr "W-Engine Modification"
+
+msgid "lng_ocr_w_engine_exp"
+msgstr "W-Engine EXP"
+
+msgid "lng_ocr_rooftop"
+msgstr "Rooftop"
+
+msgid "lng_ocr_vicious_pursuit"
+msgstr "Vicious Pursuit"
+
+msgid "lng_ocr_tenacity"
+msgstr "Tenacity"
+
+msgid "lng_ocr_prepare_for_battle"
+msgstr "Prepare for Battle"
+
+msgid "lng_ocr_prepare_team"
+msgstr "Prepare Team"
+
+msgid "lng_ocr_claim"
+msgstr "Claim"
+
+msgid "lng_ocr_claim_deposit_rebate"
+msgstr "Claim Deposit Rebate"
+
+msgid "lng_ocr_wind_shear_test"
+msgstr "Wind Shear Test"
+
+msgid "lng_ocr_wind"
+msgstr "Wind"
+
+msgid "lng_ocr_hurricane_chair"
+msgstr "Hurricane Chair"
+
+msgid "lng_ocr_speed_bangboo"
+msgstr "Speed Bangboo"
+
+msgid "lng_ocr_target_bangboo"
+msgstr "Target Bangboo"
+
+msgid "lng_ocr_exercise_before_meals"
+msgstr "Exercise Before Meals"
+
+msgid "lng_ocr_tea_master"
+msgstr "Tea Master"
+
+msgid "lng_ocr_tea_master_banquet_hall"
+msgstr "Tea Master Banquet Hall"
+
+msgid "lng_ocr_pies_from_heaven"
+msgstr "Pies from Heaven"
+
+msgid "lng_ocr_scented_candle"
+msgstr "Scented Candle"
+
+msgid "lng_ocr_drive_disc_storage"
+msgstr "Drive Disc Storage"
+
+msgid "lng_ocr_dismantle_drive_discs"
+msgstr "Dismantle Drive Discs"
+
+msgid "lng_ocr_drive_disc_count_has_reached_the_maximum_limit"
+msgstr "Drive Disc count has reached the maximum limit"
+
+msgid "lng_ocr_drive_disc_exp"
+msgstr "Drive Disc EXP"
+
+msgid "lng_ocr_knight_bangboo"
+msgstr "Knight Bangboo"
+
+msgid "lng_ocr_high_voltage_insulated_boots"
+msgstr "High-Voltage Insulated Boots"
+
+msgid "lng_ocr_high_voltage_risk"
+msgstr "High-Voltage Risk"
+
+msgid "lng_ocr_kousaka"
+msgstr "Kousaka"
+
+msgid "lng_ocr_the_tower_and_the_cannon"
+msgstr "The Tower and the Cannon"
+
+msgid "lng_ocr_efficient_bumper"
+msgstr "Efficient Bumper"
+
+msgid "lng_ocr_efficient_moment"
+msgstr "Efficient Moment"
+
+msgid "lng_ocr_efficient_cleaning_method"
+msgstr "Efficient Cleaning Method"
+
+msgid "lng_ocr_efficient_cleaning_method_a"
+msgstr "Efficient Cleaning Method-A"
+
+msgid "lng_ocr_efficient_cleaning_method_b"
+msgstr "Efficient Cleaning Method-B"
+
+msgid "lng_ocr_premium_ice_bucket"
+msgstr "Premium Ice Bucket"
+
+msgid "lng_ocr_explosion_amid_thunder"
+msgstr "Explosion Amid Thunder"
+
+msgid "lng_ocr_high_frequency_communicator"
+msgstr "High-Frequency Communicator"
+
+msgid "lng_ocr_sneaky_scholar"
+msgstr "Sneaky Scholar"
+
+msgid "lng_ocr_yanfuzhe_ye_shiyuan"
+msgstr "Yanfuzhe: Ye Shiyuan"
+
+msgid "lng_ocr_magic_gloves"
+msgstr "Magic Gloves"
+
+msgid "lng_ocr_shark_tooth_cloth"
+msgstr "Shark Tooth Cloth"
+
+msgid "lng_ocr_resonia_set_portable"
+msgstr "Resonia Set: Portable"
+
+msgid "lng_ocr_resonia_set_deluxe"
+msgstr "Resonia Set: Deluxe"
+
+msgid "lng_ocr_resonia_set_mini"
+msgstr "Resonia Set: Mini"
+
+msgid "lng_ocr_wheatgrass_latte"
+msgstr "Wheatgrass Latte"
+
+msgid "lng_ocr_wheatgrass_latte_strong"
+msgstr "Wheatgrass Latte (Strong)"
+
+msgid "lng_ocr_wheatgrass_latte_mild"
+msgstr "Wheatgrass Latte (Mild)"
+
+msgid "lng_ocr_brass_paperweight"
+msgstr "Brass Paperweight"
+
+msgid "lng_ocr_black_goose_construction_site_ruins"
+msgstr "Black Goose Construction Site Ruins"
+
+msgid "lng_ocr_gear_coin"
+msgstr "Gear Coin"
+
+msgid "lng_ocr_discard_resonia"
+msgstr "Discard Resonia"
+
+msgid "lng_ocr_swap_resonia"
+msgstr "Swap Resonia"
+
+msgid "lng_ocr_key_progress"
+msgstr "Key Progress"
+
+msgid "lng_ocr_craft"
+msgstr "Craft"
+
+msgid "lng_ocr_timely_supply"
+msgstr "Timely Supply"
+
+msgid "lng_ocr_selected"
+msgstr "Selected"
+
+msgid "lng_ocr_notorious_hunt_battle"
+msgstr "Notorious Hunt Battle"
+
+msgid "lng_ocr_has_same_faction_gear"
+msgstr "Has Same Faction Gear"
+
+msgid "lng_ocr_press_button_at_correct_timing_to_catch_fish"
+msgstr "Press button at correct timing to catch fish"
+
+msgid "lng_ocr_clear_corruption_symptoms"
+msgstr "Clear Corruption Symptoms"
+
+msgid "lng_ocr_press_button_to_cast"
+msgstr "Press button to cast"
+
+msgid "lng_ocr_confirm_resonia"
+msgstr "Confirm Resonia"
+
+msgid "lng_ocr_leave_hollow"
+msgstr "Leave Hollow"
+
+msgid "lng_ocr_hollow_operator"
+msgstr "Hollow Operator"
+
+msgid "lng_ocr_wait_for_fish_to_bite"
+msgstr "Wait for fish to bite"
+
+msgid "lng_ocr_auto_mode"
+msgstr "Auto Mode"
+
+msgid "lng_ocr_rapid_tap"
+msgstr "Rapid Tap"
+
+msgid "lng_ocr_bangboo_nest"
+msgstr "Bangboo Nest"
+
+msgid "lng_ocr_bangboo_merchant"
+msgstr "Bangboo Merchant"
+
+msgid "lng_ocr_hold"
+msgstr "Hold"
+
+msgid "lng_ocr_suibian_temple_expedition"
+msgstr "Suibian Temple - Expedition"
+
+msgid "lng_ocr_insufficient_gear_coins"
+msgstr "Insufficient Gear Coins"

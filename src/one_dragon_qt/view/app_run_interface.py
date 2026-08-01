@@ -6,13 +6,13 @@ from qfluentwidgets import (
     FluentIconBase,
     PrimaryPushButton,
     PushButton,
+    SingleDirectionScrollArea,
     SubtitleLabel,
 )
 
 from one_dragon.base.operation.application import application_const
 from one_dragon.base.operation.application.application_run_context import (
     ApplicationRunContextStateEventEnum,
-    ApplicationRunResult,
 )
 from one_dragon.base.operation.context_event_bus import ContextEventItem
 from one_dragon.base.operation.one_dragon_context import (
@@ -20,10 +20,11 @@ from one_dragon.base.operation.one_dragon_context import (
     OneDragonContext,
 )
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
-from one_dragon_qt.widgets.fast_scroll_area import FastScrollArea
 from one_dragon_qt.widgets.log_display_card import LogDisplayCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class AppRunner(QThread):
@@ -34,11 +35,10 @@ class AppRunner(QThread):
         QThread.__init__(self)
         self.ctx: OneDragonContext = ctx
         self.app_id: str = ''
-        self.run_result: ApplicationRunResult | None = None
 
     def run(self):
         """
-        运行 最后发送结束信号
+        Run and finally send end signal
         :return:
         """
         self.ctx.run_context.event_bus.listen_event(ApplicationRunContextStateEventEnum.START, self._on_state_changed)
@@ -46,7 +46,7 @@ class AppRunner(QThread):
         self.ctx.run_context.event_bus.listen_event(ApplicationRunContextStateEventEnum.STOP, self._on_state_changed)
         self.ctx.run_context.event_bus.listen_event(ApplicationRunContextStateEventEnum.RESUME, self._on_state_changed)
 
-        self.run_result = self.ctx.run_context.run_application(
+        self.ctx.run_context.run_application(
             app_id=self.app_id,
             instance_idx=self.ctx.current_instance_idx,
             group_id=application_const.DEFAULT_GROUP_ID,
@@ -56,7 +56,7 @@ class AppRunner(QThread):
 
     def _on_state_changed(self, ignored) -> None:
         """
-        运行状态改变
+        Run state changed
         :return:
         """
         self.state_changed.emit()
@@ -95,25 +95,25 @@ class AppRunInterface(VerticalScrollInterface):
             content_layout.addWidget(widget_at_top)
 
         self.state_text = SubtitleLabel()
-        self.state_text.setText(f"{gt('当前状态')} {self.ctx.run_context.run_status_text}")
+        self.state_text.setText(f"{gt(Lng.UI_K_6BF1F392C0)} {self.ctx.run_context.run_status_text}")
         self.state_text.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         content_layout.addWidget(self.state_text)
 
-        # 按钮行
+        # See code.
         btn_row_widget = QWidget()
         btn_row_layout = QHBoxLayout(btn_row_widget)
         btn_row_layout.setContentsMargins(0, 0, 0, 0)
         content_layout.addWidget(btn_row_widget)
 
         self.start_btn = PrimaryPushButton(
-            text=f"{gt('开始')} {self.ctx.key_start_running.upper()}",
+            text=f"{gt(Lng.OP_K_A3E3B88377)} {self.ctx.key_start_running.upper()}",
             icon=FluentIcon.PLAY,
         )
         self.start_btn.clicked.connect(self._on_start_clicked)
         btn_row_layout.addWidget(self.start_btn)
 
         self.stop_btn = PushButton(
-            text=f"{gt('停止')} {self.ctx.key_stop_running.upper()}",
+            text=f"{gt(Lng.UI_K_095E938E2A)} {self.ctx.key_stop_running.upper()}",
             icon=FluentIcon.CLOSE
         )
         self.stop_btn.clicked.connect(self._on_stop_clicked)
@@ -149,7 +149,7 @@ class AppRunInterface(VerticalScrollInterface):
 
     def _on_key_press(self, event: ContextEventItem) -> None:
         """
-        按键监听
+        Key press listener
         """
         key: str = event.data
         if key == self.ctx.key_start_running and self.ctx.run_context.is_context_stop:
@@ -157,35 +157,35 @@ class AppRunInterface(VerticalScrollInterface):
 
     def run_app(self) -> None:
         """
-        运行应用
+        Run application
         """
         if self.app_runner.isRunning():
-            log.error('已有应用在运行中')
+            log.error(*log_nt('Another application is already running'))
             return
         self.app_runner.app_id = self.app_id
         self.app_runner.start()
 
     def on_context_state_changed(self) -> None:
         """
-        按运行状态更新显示
+        Update display based on run state
         :return:
         """
         if self.ctx.run_context.is_context_running:
-            text = gt('暂停')
+            text = gt(Lng.UI_K_8D63EF388E)
             icon = FluentIcon.PAUSE
-            self.log_card.start()  # 开始日志更新
+            self.log_card.start()  # See code.
         elif self.ctx.run_context.is_context_pause:
-            text = gt('继续')
+            text = gt(Lng.UI_K_27CA568BE2)
             icon = FluentIcon.PLAY
-            self.log_card.pause()  # 暂停日志更新
+            self.log_card.pause()  # See code.
         else:
-            text = gt('开始')
+            text = gt(Lng.OP_K_A3E3B88377)
             icon = FluentIcon.PLAY
-            self.log_card.stop()  # 停止日志更新
+            self.log_card.stop()  # See code.
 
         self.start_btn.setText(f"{text} {self.ctx.key_start_running.upper()}")
         self.start_btn.setIcon(icon)
-        self.state_text.setText(f"{gt('当前状态')} {self.ctx.run_context.run_status_text}")
+        self.state_text.setText(f"{gt(Lng.UI_K_6BF1F392C0)} {self.ctx.run_context.run_status_text}")
 
     def _on_start_clicked(self) -> None:
         if self.ctx.run_context.is_context_stop:
@@ -198,13 +198,14 @@ class AppRunInterface(VerticalScrollInterface):
 
 
 class SplitAppRunInterface(AppRunInterface):
-    """左右分栏的 AppRunInterface。
+    """
+    SplitAppRunInterface with left and right panels.
 
-    左侧为可滚动的自定义内容，右侧由 AppRunInterface.get_content_widget() 生成
-    运行控件（状态文字 / 启停按钮 / 日志卡 / AppRunner）。
+    Left side is a scrollable custom content, right side is generated by AppRunInterface.get_content_widget()
+    Run controls (status text / start-stop button / log card / AppRunner).
 
-    子类需实现 ``get_left_widget()`` 返回左侧内容控件。
-    可选覆盖 ``get_widget_at_top()`` 为右侧运行控件区上方增加卡片。
+    Subclasses must implement ``get_left_widget()`` to return the left content widget.
+    Optionally override ``get_widget_at_top()`` to add a card above the right run control area.
     """
 
     def __init__(
@@ -239,18 +240,20 @@ class SplitAppRunInterface(AppRunInterface):
         outer_layout.setContentsMargins(11, 11, 11, 0)
         outer_layout.setSpacing(10)
 
-        # 左侧：滚动区域（无底边距）
-        scroll_area = FastScrollArea(orient=Qt.Orientation.Vertical)
+        # ：（）
+        scroll_area = SingleDirectionScrollArea(orient=Qt.Orientation.Vertical)
         left_widget = self.get_left_widget()
         left_widget.setStyleSheet("QWidget { background-color: transparent; }")
         scroll_area.setWidget(left_widget)
+        scroll_area.setWidgetResizable(True)
+        scroll_area.setStyleSheet("QScrollArea { background-color: transparent; border: none; }")
         outer_layout.addWidget(scroll_area, stretch=self._left_stretch)
 
-        # 右侧：运行控件（由 AppRunInterface.get_content_widget 创建）
+        # ：（ AppRunInterface.get_content_widget ）
         right_widget = self.get_content_widget()
         right_widget.layout().setContentsMargins(0, 0, 0, 11)
         outer_layout.addWidget(right_widget, stretch=self._right_stretch)
 
     def get_left_widget(self) -> QWidget:
-        """返回左侧内容控件，由子类实现。"""
+        """Return the left content widget, implemented by subclasses."""
         raise NotImplementedError

@@ -31,7 +31,6 @@ class DmgTypeEnum(Enum):
     FIRE = '火属性'
     ICE = '冰属性'
     WIND = '风属性'
-    LUMIFLUX = '流明属性'
     UNKNOWN = '未知'
 
     @classmethod
@@ -67,15 +66,15 @@ class RareTypeEnum(Enum):
 
 class AgentStateCheckWay(Enum):
 
-    COLOR_RANGE_CONNECT = 1  # 根据颜色 在特定范围里匹配找连通块的数量
-    BACKGROUND_GRAY_RANGE_LENGTH = 2  # 根据背景的灰度颜色 在特定范围里反推横条的长度
-    COLOR_RANGE_EXIST = 3  # 根据颜色 在特定范围里匹配是否出现
-    FOREGROUND_COLOR_RANGE_LENGTH = 4  # 根据前景颜色 在特定范围里计算横条的长度
-    FOREGROUND_GRAY_RANGE_LENGTH = 5  # 根据前景的灰度颜色 在特定范围里计算横条的长度
-    TEMPLATE_FOUND = 6  # 根据模板识别是否存在
-    TEMPLATE_NOT_FOUND = 7  # 根据模板识别不存在
-    COLOR_CHANNEL_MAX_RANGE_EXIST = 8  # 根据颜色通道的最大值 在特定范围里匹配是否出现
-    COLOR_CHANNEL_EQUAL_RANGE_CONNECT = 9  # 在特定范围里匹配找三色相等的像素点数量
+    COLOR_RANGE_CONNECT = 1  # See code.
+    BACKGROUND_GRAY_RANGE_LENGTH = 2  # See code.
+    COLOR_RANGE_EXIST = 3  # See code.
+    FOREGROUND_COLOR_RANGE_LENGTH = 4  # See code.
+    FOREGROUND_GRAY_RANGE_LENGTH = 5  # See code.
+    TEMPLATE_FOUND = 6  # See code.
+    TEMPLATE_NOT_FOUND = 7  # See code.
+    COLOR_CHANNEL_MAX_RANGE_EXIST = 8  # See code.
+    COLOR_CHANNEL_EQUAL_RANGE_CONNECT = 9  # See code.
 
 
 class AgentStateDef:
@@ -92,38 +91,38 @@ class AgentStateDef:
                  max_length: int = 100,
                  min_value_trigger_state: int | None = None,
                  template_threshold: float | None = None,
-                 clear_on_zero: bool = False,  # 新增属性，当检测值为0时，是否清除状态
+                 clear_on_zero: bool = False,  # ，0，
                  ):
         self.state_name: str = state_name
         self.template_id: str = template_id
         self.check_way: AgentStateCheckWay = check_way
 
-        # 需要匹配的颜色范围RGB
+        # RGB
         self.lower_color: MatLike | int = lower_color
         self.upper_color: MatLike | int = upper_color
 
-        # 需要匹配的颜色范围HVS
+        # HVS
         self.hsv_color: MatLike | int = hsv_color
         self.hsv_color_diff: MatLike | int = hsv_color_diff
 
-        # 匹配用于分割的颜色范围 类似能量条的中间有空白时使用
+        # See code.
         self.split_color_range: list[MatLike | int] | None = split_color_range
 
-        # 判断连通块时 所需的最小像素点数量
+        # See code.
         self.connect_cnt: int | None = connect_cnt
 
-        # 判断长度时 用于调整最大长度 例如能量最大值是120
+        # 120
         self.max_length: int = max_length
 
-        # 触发这个状态的最小状态值
-        self.min_value_trigger_state: int = 0  # 默认为0 即有识别就触发
+        # See code.
+        self.min_value_trigger_state: int = 0  # 0
         if min_value_trigger_state is not None:
             self.min_value_trigger_state = min_value_trigger_state
         elif self.check_way == AgentStateCheckWay.COLOR_RANGE_EXIST:
-            # 判断存在与否的话 默认为1 即只有存在的时候才触发记录
+            # 1
             self.min_value_trigger_state = 1
 
-        # 模板匹配
+        # See code.
         self.template_threshold: float = template_threshold
 
 
@@ -149,32 +148,32 @@ class CommonAgentStateEnum(Enum):
                                template_id='special_3_1', hsv_color=(0, 0, 255), hsv_color_diff=(90, 255, 50),
                                      connect_cnt=200)
     SPECIAL_32 = AgentStateDef('后台-1-特殊技可用', AgentStateCheckWay.COLOR_CHANNEL_MAX_RANGE_EXIST,
-                               template_id='energy_3_2', min_value_trigger_state=0,  # 不存在的时候 也需要触发一个清除
+                               template_id='energy_3_2', min_value_trigger_state=0,  # See code.
                                lower_color=150, upper_color=255, connect_cnt=10)
     SPECIAL_33 = AgentStateDef('后台-2-特殊技可用', AgentStateCheckWay.COLOR_CHANNEL_MAX_RANGE_EXIST,
-                               template_id = 'energy_3_3', min_value_trigger_state=0,  # 不存在的时候 也需要触发一个清除
+                               template_id = 'energy_3_3', min_value_trigger_state=0,  # See code.
                                lower_color=150, upper_color=255, connect_cnt=10)
     SPECIAL_21 = AgentStateDef('前台-特殊技可用', AgentStateCheckWay.COLOR_RANGE_CONNECT,
                                template_id='special_3_1', hsv_color=(0, 0, 255), hsv_color_diff=(90, 255, 50),
                                      connect_cnt=200)
     SPECIAL_22 = AgentStateDef('后台-1-特殊技可用', AgentStateCheckWay.COLOR_CHANNEL_MAX_RANGE_EXIST,
-                               template_id='energy_2_2', min_value_trigger_state=0,  # 不存在的时候 也需要触发一个清除
+                               template_id='energy_2_2', min_value_trigger_state=0,  # See code.
                                lower_color=150, upper_color=255, connect_cnt=10)
 
     ULTIMATE_31 = AgentStateDef('前台-终结技可用', AgentStateCheckWay.COLOR_RANGE_CONNECT,
                                 template_id='ultimate_3_1', hsv_color=(0, 0, 255), hsv_color_diff=(90, 255, 50),
                                      connect_cnt=1000)
     ULTIMATE_32 = AgentStateDef('后台-1-终结技可用', AgentStateCheckWay.COLOR_RANGE_EXIST,
-                                template_id='ultimate_3_2', min_value_trigger_state=0,  # 不存在的时候 也需要触发一个清除
+                                template_id='ultimate_3_2', min_value_trigger_state=0,  # See code.
                                 lower_color=(250, 150, 20), upper_color=(255, 255, 70), connect_cnt=5)
     ULTIMATE_33 = AgentStateDef('后台-2-终结技可用', AgentStateCheckWay.COLOR_RANGE_EXIST,
-                                template_id='ultimate_3_3', min_value_trigger_state=0,  # 不存在的时候 也需要触发一个清除
+                                template_id='ultimate_3_3', min_value_trigger_state=0,  # See code.
                                 lower_color=(250, 150, 20), upper_color=(255, 255, 70), connect_cnt=5)
     ULTIMATE_21 = AgentStateDef('前台-终结技可用', AgentStateCheckWay.COLOR_RANGE_CONNECT,
                                 template_id='ultimate_3_1', hsv_color=(0, 0, 255), hsv_color_diff=(90, 255, 50),
                                      connect_cnt=1000)
     ULTIMATE_22 = AgentStateDef('后台-1-终结技可用', AgentStateCheckWay.COLOR_RANGE_EXIST,
-                                template_id='ultimate_2_2', min_value_trigger_state=0,  # 不存在的时候 也需要触发一个清除
+                                template_id='ultimate_2_2', min_value_trigger_state=0,  # See code.
                                 lower_color=(250, 150, 20), upper_color=(255, 255, 70), connect_cnt=5)
 
     LIFE_DEDUCTION_31 = AgentStateDef('前台-血量扣减', AgentStateCheckWay.FOREGROUND_COLOR_RANGE_LENGTH,
@@ -186,7 +185,7 @@ class CommonAgentStateEnum(Enum):
 
     GUARD_BREAK = AgentStateDef('格挡-破碎', AgentStateCheckWay.COLOR_CHANNEL_EQUAL_RANGE_CONNECT,
                               template_id='guard_break', min_value_trigger_state=0,
-                              lower_color=0, upper_color=255, connect_cnt=10000)  # 需要足够多的面积保证不会误判
+                              lower_color=0, upper_color=255, connect_cnt=10000)  # See code.
 
     SWITCH_BAN = AgentStateDef('切人-冷却', AgentStateCheckWay.COLOR_RANGE_EXIST,
                               template_id='switch_ban', min_value_trigger_state=0,
@@ -204,20 +203,20 @@ class Agent:
                  state_list: list[AgentStateDef] | None = None,
                  ):
         """
-        代理人
+        Agent
         """
-        self.agent_id: str = agent_id  # 代理人的英文名称
-        # 代理人头像的模板ID 不同皮肤的头像会不一样 在启动时由context根据配置写入正确的皮肤
-        # 这里没有简单地用template_id_list去遍历可能的头像，主要是效率癖 + 对python运行效率的担忧
+        self.agent_id: str = agent_id  # See code.
+        # ID  context
+        # template_id_list， + python
         self.template_id: str = agent_id
-        self.agent_name: str = agent_name  # 代理人的中文名称
-        self.rare_type: RareTypeEnum = rare_type  # 稀有等级
+        self.agent_name: str = agent_name  # See code.
+        self.rare_type: RareTypeEnum = rare_type  # See code.
 
-        self.agent_type: AgentTypeEnum = agent_type  # 角色类型
-        self.dmg_type: DmgTypeEnum = dmg_type  # 伤害类型
+        self.agent_type: AgentTypeEnum = agent_type  # See code.
+        self.dmg_type: DmgTypeEnum = dmg_type  # See code.
 
-        self.template_id_list: list[str] = template_id_list  # 代理人的头像模板ID列表
-        self.state_list: list[AgentStateDef] = state_list  # 可能有的状态
+        self.template_id_list: list[str] = template_id_list  # ID
+        self.state_list: list[AgentStateDef] = state_list  # See code.
 
     @property
     def agent_type_str(self) -> str:
@@ -275,7 +274,7 @@ class AgentEnum(Enum):
     BURNICE_WHITE = Agent('burnice_white', '柏妮思', RareTypeEnum.S, AgentTypeEnum.ANOMALY, DmgTypeEnum.FIRE, ['burnice_white'],
                           state_list=[AgentStateDef('柏妮思-燃点', AgentStateCheckWay.FOREGROUND_COLOR_RANGE_LENGTH,
                                                     template_id='burnice_white',
-                                                    hsv_color=(20, 255, 255), hsv_color_diff=(20, 200, 100),
+                                                    hsv_color=(0, 255, 255), hsv_color_diff=(90, 200, 100),
                                                     max_length=100)
                                       ])
 
@@ -334,11 +333,11 @@ class AgentEnum(Enum):
                                      connect_cnt=10, min_value_trigger_state=0),
                        AgentStateDef('仪玄-术法值全满', AgentStateCheckWay.COLOR_RANGE_EXIST,
                                      template_id='yixuan_technique',
-                                     hsv_color=(30, 0, 245), hsv_color_diff=(15, 245, 255),
+                                     hsv_color=(20, 0, 245), hsv_color_diff=(7, 240, 17),
                                      connect_cnt=10, min_value_trigger_state=0),
                        AgentStateDef('仪玄-术法值', AgentStateCheckWay.FOREGROUND_COLOR_RANGE_LENGTH,
                                      template_id='yixuan_technique',
-                                     hsv_color=(0, 255, 255), hsv_color_diff=(90, 220, 200),
+                                     hsv_color=(30, 255, 255), hsv_color_diff=(20, 175, 50),
                                      max_length=120)
                    ])
 
@@ -466,10 +465,12 @@ class AgentEnum(Enum):
                 max_length=120,
             ),
             AgentStateDef(
-                "叶瞬光-常态",
-                AgentStateCheckWay.TEMPLATE_FOUND,
-                template_id="yeshunguang_normal",
-                template_threshold=0.7,
+                "叶瞬光-明心境-标志",
+                AgentStateCheckWay.COLOR_RANGE_CONNECT,
+                template_id="yeshunguang_mingxinjing_sign",
+                hsv_color=(113, 75, 255),
+                hsv_color_diff=(30, 50, 50),
+                connect_cnt=2,
             ),
             AgentStateDef(
                 "叶瞬光-青溟剑势-红",
@@ -484,8 +485,8 @@ class AgentEnum(Enum):
                 AgentStateCheckWay.COLOR_RANGE_CONNECT,
                 template_id="yeshunguang_qingming_ex",
                 hsv_color=(0, 0, 255),
-                hsv_color_diff=(0, 0, 0),
-                connect_cnt=10,
+                hsv_color_diff=(10, 10, 10),
+                connect_cnt=2,
             ),
         ],
     )
@@ -511,7 +512,7 @@ class AgentEnum(Enum):
                     state_list=[AgentStateDef('普罗米娅-霜刑', AgentStateCheckWay.COLOR_RANGE_CONNECT, 'promeia_ss',
                                               hsv_color=(0,255,255), hsv_color_diff=(90, 255, 50), connect_cnt=2)])
 
-    VELINA = Agent('velina', '维琳娜', RareTypeEnum.S, AgentTypeEnum.ANOMALY, DmgTypeEnum.WIND, ['velina', 'velina_shade_of_leisure'],
+    VELINA = Agent('velina', '维琳娜', RareTypeEnum.S, AgentTypeEnum.ANOMALY, DmgTypeEnum.WIND, ['velina'],
                     state_list=[AgentStateDef('维琳娜-风华', AgentStateCheckWay.FOREGROUND_COLOR_RANGE_LENGTH, 'velina',
                                         hsv_color=(0, 255, 255), hsv_color_diff=(90, 220, 200),
                                         max_length=135)
@@ -530,36 +531,3 @@ class AgentEnum(Enum):
                                                           template_id='starlight_billy_kid',
                                                           hsv_color=(0, 255, 255), hsv_color_diff=(90, 220, 200),
                                                           max_length=120)])
-
-    NORMA = Agent('norma', '诺姆', RareTypeEnum.S, AgentTypeEnum.STUN, DmgTypeEnum.FIRE, ['norma'],
-                  state_list=[AgentStateDef('诺姆-预热', AgentStateCheckWay.FOREGROUND_COLOR_RANGE_LENGTH,
-                                            template_id='norma',
-                                            hsv_color=(0, 255, 255), hsv_color_diff=(90, 220, 200),
-                                            max_length=100)])
-
-    REMIELLE = Agent(
-        'remielle',
-        '蕾米埃尔',
-        RareTypeEnum.S,
-        AgentTypeEnum.ANOMALY,
-        DmgTypeEnum.LUMIFLUX,
-        ['remielle', 'remielle_dark'],
-        state_list=[
-            AgentStateDef(
-                '蕾米埃尔-浮晖',
-                AgentStateCheckWay.FOREGROUND_COLOR_RANGE_LENGTH,
-                template_id='remielle_floating_radiance',
-                hsv_color=(150, 255, 255),
-                hsv_color_diff=(30, 255, 200),
-                max_length=100,
-            ),
-            AgentStateDef(
-                '蕾米埃尔-虚曜',
-                AgentStateCheckWay.COLOR_RANGE_CONNECT,
-                template_id='remielle_voidflare',
-                hsv_color=(150, 255, 255),
-                hsv_color_diff=(30, 255, 200),
-                connect_cnt=1,
-            ),
-        ],
-    )

@@ -5,7 +5,7 @@ from zzz_od.context.zzz_context import ZContext
 
 
 class ZApplicationLauncher(ApplicationLauncher):
-    """绝区零应用启动器"""
+    """Zenless Zone Zero application launcher"""
 
     def __init__(self):
         ApplicationLauncher.__init__(self)

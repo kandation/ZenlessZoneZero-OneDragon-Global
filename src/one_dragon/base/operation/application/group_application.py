@@ -9,13 +9,16 @@ from one_dragon.base.operation.operation import Operation
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.i18n import Lng
+from one_dragon.i18n.display_text import resolve_display_text
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import format_log_message
 
 
 class GroupApplication(Application):
 
-    STATUS_ALL_DONE: ClassVar[str] = '全部结束'
-    STATUS_NEXT: ClassVar[str] = '下一个'
+    STATUS_ALL_DONE: ClassVar[str] = Lng.STATUS_K_FE0CC2A89A
+    STATUS_NEXT: ClassVar[str] = Lng.STATUS_K_23D0EED8B1
 
     def __init__(
         self,
@@ -27,36 +30,39 @@ class GroupApplication(Application):
             self,
             ctx=ctx,
             app_id=f'group_{group_id}',
-            op_name='%s %s' % (gt('执行应用组'), group_id),
+            op_name='%s %s' % (gt(Lng.OP_K_2A726A32B6), group_id),
             op_to_enter_game=op_to_enter_game,
         )
         self._group_id: str = group_id
 
         self._group_config: Optional[ApplicationGroupConfig] = None
-        self._current_app_idx: int = 0  # 当前运行的app 下标
-        self._fail_app_idx_list: list[int] = []  # 失败的app下标 未实现重试功能
+        self._current_app_idx: int = 0  # app
+        self._fail_app_idx_list: list[int] = []  # app
 
-    @operation_node(name='获取应用组配置', is_start_node=True)
+    @operation_node(Lng.OP_K_721512CD6A, is_start_node=True)
     def get_group_config(self) -> OperationRoundResult:
         """
-        找出需要运行的app
+        app
         """
         self._group_config = self.ctx.app_group_manager.get_group_config(
             instance_idx=self.ctx.current_instance_idx,
             group_id=self._group_id,
         )
         if self._group_config is None:
-            return self.round_fail(status=f"未找到应用组 {self._group_id}")
+            return self.round_fail(status=format_log_message(
+                'Application group not found: %(group_id)s',
+                group_id=self._group_id,
+            ))
 
         self._current_app_idx = 0
         return self.round_success()
 
-    @node_from(from_name='获取应用组配置')
-    @node_from(from_name='执行应用')  # STATUS_ALL_DONE 以外的情况，都需要继续循环
-    @operation_node(name='执行应用')
+    @node_from(from_name=Lng.OP_K_721512CD6A)
+    @node_from(from_name=Lng.OP_K_8185B85CAB)  # STATUS_ALL_DONE ，
+    @operation_node(Lng.OP_K_8185B85CAB)
     def run_app(self) -> OperationRoundResult:
         """
-        运行任务
+        Run the task
         :return:
         """
 
@@ -71,9 +77,15 @@ class GroupApplication(Application):
         )
         self._current_app_idx += 1
         if app is None:
-            return self.round_fail(status=f"未找到应用 {config_item.app_id}")
+            return self.round_fail(status=format_log_message(
+                'Application not found: %(app_id)s',
+                app_id=config_item.app_id,
+            ))
         if not config_item.enabled:
-            return self.round_success(status=f'应用未启用 {app.op_name}')
+            return self.round_success(status=format_log_message(
+                'Application disabled: %(name)s',
+                name=resolve_display_text(app.op_name),
+            ))
         run_record = self.ctx.run_context.get_run_record(
             app_id=app.app_id,
             instance_idx=self.ctx.current_instance_idx,
@@ -81,7 +93,10 @@ class GroupApplication(Application):
         if run_record is not None:
             run_record.check_and_update_status()
             if run_record.is_done:
-                return self.round_success(status=f'应用已完成 {app.op_name}')
+                return self.round_success(status=format_log_message(
+                    'Application completed: %(name)s',
+                    name=resolve_display_text(app.op_name),
+                ))
 
         old_group_id = self.ctx.run_context.current_group_id
         old_app_id = self.ctx.run_context.current_app_id
@@ -98,7 +113,7 @@ class GroupApplication(Application):
 
         return self.round_success(status=GroupApplication.STATUS_NEXT)
 
-    @node_from(from_name='执行应用', status=STATUS_ALL_DONE)
-    @operation_node(name='所有应用完成后')
+    @node_from(from_name=Lng.OP_K_8185B85CAB, status=STATUS_ALL_DONE)
+    @operation_node(Lng.OP_K_4593B8661F)
     def after_all_done(self) -> OperationRoundResult:
         return self.round_success(status=GroupApplication.STATUS_ALL_DONE)

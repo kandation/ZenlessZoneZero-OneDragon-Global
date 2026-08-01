@@ -24,8 +24,7 @@ class LifeOnLineConfig(ApplicationConfig):
     @property
     def predefined_team_idx(self) -> int:
         """
-        预备编队
-        -1 = 游戏内配队
+        -1 = 
         :return:
         """
         return self.get('predefined_team_idx', -1)

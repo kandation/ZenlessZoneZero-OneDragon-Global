@@ -11,6 +11,7 @@ from one_dragon.base.conditional_operation.loader import ConditionalOperatorLoad
 from one_dragon.base.conditional_operation.operation_def import OperationDef
 from one_dragon.base.conditional_operation.operator import ConditionalOperator
 from one_dragon.utils import thread_utils
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.auto_battle.atomic_op.btn_lock import AtomicBtnLock
 from zzz_od.auto_battle.atomic_op.turn import AtomicTurn
@@ -21,7 +22,7 @@ if TYPE_CHECKING:
 
 _auto_battle_operator_executor = ThreadPoolExecutor(thread_name_prefix='_auto_battle_operator_executor', max_workers=2)
 
-# 自动战斗配置的默认回退模板名
+# See code.
 FALLBACK_TEMPLATE_NAME = '全配队通用'
 
 
@@ -40,7 +41,7 @@ class AutoBattleOperator(ConditionalOperator):
             read_from_merged=read_from_merged,
         )
         if not os.path.exists(original_file_path):
-            log.warning(f'自动战斗配置 {original_file_path} 不存在，回退到 {FALLBACK_TEMPLATE_NAME}')
+            log.warning(*log_pt('Auto combat config %(p0)s not found, fallback to %(p1)s', original_file_path, FALLBACK_TEMPLATE_NAME))
             template_name = FALLBACK_TEMPLATE_NAME
 
         ConditionalOperator.__init__(
@@ -53,40 +54,38 @@ class AutoBattleOperator(ConditionalOperator):
             state_record_service=ctx.state_record_service,
         )
 
-        # 配置文件的zzz定制内容
-        self.author: str = ''  #  作者
+        # zzz
+        self.author: str = ''  # See code.
         self.homepage: str = ''
         self.thanks: str = ''
         self.version: str = ''
         self.introduction: str = ''
-        self.team_list: list[list[str]] = []  # 配队信息
+        self.team_list: list[list[str]] = []  # See code.
 
-        self.check_dodge_interval: float = 0.02  # 检测闪避的间隔
-        self.check_agent_interval: float = 0.5  # 检测代理人的间隔
-        self.check_chain_interval: float = 1  # 检测连携技的间隔
-        self.check_quick_interval: float = 0.5  # 检测快速支援的间隔
-        self.check_end_interval: float = 5  # 检测战斗结束的间隔
-        self.target_lock_interval: float = 1  # 检测锁定目标的间隔
-        self.abnormal_status_interval: float = 0  # 检测异常状态的间隔
-        self.auto_lock_interval = 1  # 自动锁定的间隔
-        self.auto_turn_interval = 2  # 自动转向的间隔
+        self.check_dodge_interval: float = 0.02  # See code.
+        self.check_agent_interval: float = 0.5  # See code.
+        self.check_chain_interval: float = 1  # See code.
+        self.check_quick_interval: float = 0.5  # See code.
+        self.check_end_interval: float = 5  # See code.
+        self.target_lock_interval: float = 1  # See code.
+        self.abnormal_status_interval: float = 0  # See code.
+        self.auto_lock_interval = 1  # See code.
+        self.auto_turn_interval = 2  # See code.
 
         self.ctx: AutoBattleContext = ctx
 
-        # 自动周期
-        self.last_lock_time: float = 0  # 上一次锁定的时间
-        self.last_turn_time: float = 0  # 上一次转动视角的时间
+        # See code.
+        self.last_lock_time: float = 0  # See code.
+        self.last_turn_time: float = 0  # See code.
 
-        # 停止事件
+        # See code.
         self._stop_event = Event()
-        self._periodic_generation: int = 0  # 会话代际计数器
+        self._periodic_generation: int = 0  # See code.
 
     def load_other_info(self, data: dict[str, Any]) -> None:
         """
-        加载其他所需的信息
-
         Args:
-            data: 配置文件内容
+            data:
         """
         self.author = data.get('author', '')
         self.homepage = data.get('homepage', 'https://qm.qq.com/q/wuVRYuZzkA')
@@ -107,32 +106,30 @@ class AutoBattleOperator(ConditionalOperator):
 
     def init_before_running(self) -> tuple[bool, str]:
         """
-        运行前进行初始化
+        Initialize before running
         :return:
         """
         try:
             ConditionalOperator.init(self)
-            log.info(f'自动战斗配置加载成功 {self.get_template_name()}')
+            log.info(*log_pt('Auto combat config loaded: %(p0)s', self.get_template_name()))
             return True, ''
         except Exception:
-            log.error('自动战斗初始化失败 如果是共享配队文件请在群内提醒对应作者修复', exc_info=True)
+            log.error(*log_nt('Auto combat init failed; if shared formation, notify author'), exc_info=True)
             return False, '初始化失败'
 
     def get_atomic_op(self, op_def: OperationDef) -> AtomicOp:
         """
-        获取一个原子操作
-
         Args:
-            op_def: 操作定义
+            op_def: 
 
         Returns:
-            AtomicOp: 原子操作
+            AtomicOp:
         """
         return self.ctx.atomic_op_factory.get_atomic_op(op_def)
 
     def dispose(self) -> None:
         """
-        销毁 注意要解绑各种事件监听
+        Dispose. Note: unbind all event listeners.
         :return:
         """
         ConditionalOperator.dispose(self)
@@ -150,20 +147,20 @@ class AutoBattleOperator(ConditionalOperator):
 
     def operate_periodically(self, generation: int) -> None:
         """
-        周期性完成动作
+        Periodically perform actions
 
-        1. 锁定敌人
-        2. 转向 - 有机会找到后方太远的敌人；迷失之地可以转动下层入口
+        1. Lock onto enemy
+        2. Turn - chance to find enemies too far behind; in Lost Land, can rotate lower entrance
         :return:
         """
-        if self.auto_lock_interval <= 0 and self.auto_turn_interval <= 0:  # 不开启自动锁定 和 自动转向
+        if self.auto_lock_interval <= 0 and self.auto_turn_interval <= 0:  # See code.
             return
         lock_op = AtomicBtnLock(self.ctx)
         turn_op = AtomicTurn(self.ctx, 100)
         while self.is_running and self._periodic_generation == generation:
             now = time.time()
 
-            if not self.ctx.last_check_in_battle:  # 当前画面不是战斗画面 就不运行了
+            if not self.ctx.last_check_in_battle:  # See code.
                 if self._stop_event.wait(timeout=0.2):
                     break
                 continue
@@ -188,7 +185,7 @@ class AutoBattleOperator(ConditionalOperator):
 
     def stop_running(self) -> None:
         """
-        停止执行
+        Stop execution
         """
         self._stop_event.set()
         ConditionalOperator.stop_running(self)
@@ -196,7 +193,7 @@ class AutoBattleOperator(ConditionalOperator):
     @staticmethod
     def after_app_shutdown() -> None:
         """
-        整个脚本运行结束后的清理
+        Cleanup after the entire script finishes running
         """
         _auto_battle_operator_executor.shutdown(wait=False, cancel_futures=True)
 

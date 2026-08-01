@@ -4,13 +4,14 @@ from typing import Optional
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.base.operation.application.application_config import ApplicationConfig
+from one_dragon.i18n import Lng
 
 
 class DismantleLevelEnum(Enum):
 
     LEVEL_B = ConfigItem('B')
-    LEVEL_A = ConfigItem('A及以下')
-    LEVEL_S = ConfigItem('S及以下')
+    LEVEL_A = ConfigItem(Lng.UI_K_EF4C316231)
+    LEVEL_S = ConfigItem(Lng.UI_K_36E2817C1A)
 
 
 class DriveDiscDismantleConfig(ApplicationConfig):
@@ -34,8 +35,8 @@ class DriveDiscDismantleConfig(ApplicationConfig):
     @property
     def dismantle_abandon(self) -> bool:
         """
-        全选已弃置
-        :return:
+        Select all abandoned
+:return:
         """
         return self.get('dismantle_abandon', False)
 

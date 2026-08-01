@@ -7,6 +7,7 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class KeySimRunner(ZOperation):
@@ -14,13 +15,13 @@ class KeySimRunner(ZOperation):
     def __init__(self, ctx: ZContext, config_name: str):
         ZOperation.__init__(self, ctx,
                             op_name='%s %s' % (
-                                gt('模拟按键'),
+                                gt(Lng.OP_SIMULATE_KEY),
                                 config_name
                             ))
         self.config_name: str = config_name
         self.ops: list[AtomicOp] = []
 
-    @operation_node(name='加载配置', is_start_node=True)
+    @operation_node(Lng.OP_K_95BA855290, is_start_node=True)
     def load_config(self) -> OperationRoundResult:
         config = YamlConfig(self.config_name, sub_dir=['key_sim'], sample=True, copy_from_sample=False)
         op_def_list = [
@@ -34,8 +35,8 @@ class KeySimRunner(ZOperation):
 
         return self.round_success()
 
-    @node_from(from_name='加载配置')
-    @operation_node(name='执行按键')
+    @node_from(from_name=Lng.OP_K_95BA855290)
+    @operation_node(Lng.OP_K_8EFB38D910)
     def run_key_sim(self) -> OperationRoundResult:
         for op in self.ops:
             op.execute()

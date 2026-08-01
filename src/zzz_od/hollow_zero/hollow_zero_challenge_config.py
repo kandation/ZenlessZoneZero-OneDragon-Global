@@ -5,14 +5,16 @@ from typing import List
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
 from one_dragon.utils import os_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class HollowZeroChallengePathFinding(Enum):
 
-    DEFAULT = ConfigItem('默认', desc='默认的寻路方式')
-    ONLY_BOSS = ConfigItem('速通', desc='途经呼叫增援和业绩考察点 避免战斗')
-    CUSTOM = ConfigItem('自定义', desc='自己在下边填吧 名称可以看游戏图鉴')
+    DEFAULT = ConfigItem(Lng.UI_K_18C63459A2, desc='默认的寻路方式')
+    ONLY_BOSS = ConfigItem(Lng.UI_K_7BA23881ED, desc='途经呼叫增援和业绩考察点 避免战斗')
+    CUSTOM = ConfigItem(Lng.UI_K_F1D4FF50F3, desc='自己在下边填吧 名称可以看游戏图鉴')
 
 
 class HollowZeroChallengeConfig(YamlConfig):
@@ -30,7 +32,7 @@ class HollowZeroChallengeConfig(YamlConfig):
 
     def copy_new(self) -> None:
         """
-        复制变成一个新的
+        Copy to create a new one
         :return:
         """
         self.module_name = self.module_name + '_copy'
@@ -39,7 +41,7 @@ class HollowZeroChallengeConfig(YamlConfig):
 
     def remove_sample(self) -> None:
         """
-        设置为不是sample
+        sample
         :return:
         """
         self._sample = False
@@ -47,8 +49,7 @@ class HollowZeroChallengeConfig(YamlConfig):
 
     def update_module_name(self, value: str) -> None:
         """
-        更新模块名称
-        :param value: 新名字
+        :param value:
         """
         self.module_name = value
         self._sample = False
@@ -57,7 +58,7 @@ class HollowZeroChallengeConfig(YamlConfig):
 
     def save(self) -> None:
         if self.old_module_name != self.module_name:
-            # 删除旧文件
+            # See code.
             os.remove(self.old_file_path)
             self.file_path = self._get_yaml_file_path()
 
@@ -116,7 +117,7 @@ class HollowZeroChallengeConfig(YamlConfig):
     @property
     def go_in_1_step(self) -> List[str]:
         """
-        一步可达时前往
+        Go when reachable in one step.
         :return:
         """
         return self.get('go_in_1_step', [])
@@ -128,7 +129,7 @@ class HollowZeroChallengeConfig(YamlConfig):
     @property
     def waypoint(self) -> List[str]:
         """
-        途经点
+        Waypoint.
         :return:
         """
         return self.get('waypoint', [])
@@ -140,7 +141,7 @@ class HollowZeroChallengeConfig(YamlConfig):
     @property
     def avoid(self) -> List[str]:
         """
-        避免
+        Avoid
         :return:
         """
         return self.get('avoid', [])
@@ -152,7 +153,7 @@ class HollowZeroChallengeConfig(YamlConfig):
     @property
     def buy_only_priority(self) -> bool:
         """
-        只购买优先级中的内容
+        Only purchase content from the priority list
         :return:
         """
         return self.get('buy_only_priority', True)
@@ -186,14 +187,14 @@ def get_all_hollow_zero_challenge_config(with_sample: bool = True) -> List[Hollo
             config = HollowZeroChallengeConfig(module_name)
             config_list.append(config)
         except Exception:
-            log.error('配置文件读取错误 跳过 %s', config_name)
+            log.error(*log_nt('Config file read error, skip %(p0)s', p0=config_name))
     return config_list
 
 
 def get_hollow_zero_challenge_new_name() -> str:
     """
-    获取新的配置文件的命名
-    :return:
+    Get the name for the new configuration file
+:return:
     """
     prefix: str = '自定义-'
     max_idx: int = 0

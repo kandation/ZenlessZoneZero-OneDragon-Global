@@ -26,6 +26,8 @@ from zzz_od.application.devtools.operation_debug.operation_debug_config import (
 )
 from zzz_od.config.game_config import ControlMethodEnum
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class OperationDebugInterface(AppRunInterface):
@@ -41,7 +43,7 @@ class OperationDebugInterface(AppRunInterface):
             ctx=ctx,
             app_id=operation_debug_const.APP_ID,
             object_name='operation_debug_interface',
-            nav_text_cn='指令调试',
+            nav_text_cn=Lng.UI_K_5D289074E5,
             nav_icon=FluentIcon.GAME,
             parent=parent,
         )
@@ -50,8 +52,8 @@ class OperationDebugInterface(AppRunInterface):
         top_widget = Column()
 
         self.config_opt = EditableComboBoxSettingCard(
-            icon=FluentIcon.GAME, title='指令配置',
-            content='在 config/auto_battle_operation 文件夹')
+            icon=FluentIcon.GAME, title=gt(Lng.UI_COMMAND_CONFIGURATION),
+            content=gt(Lng.UI_K_21EBF167E8))
         self.config_opt.value_changed.connect(self._on_config_changed)
         top_widget.add_widget(self.config_opt)
 
@@ -61,15 +63,15 @@ class OperationDebugInterface(AppRunInterface):
         self.del_btn.clicked.connect(self._on_del_clicked)
 
         self.repeat_opt = SwitchSettingCard(
-            icon=FluentIcon.GAME, title='循环指令',
-            content='不断重复指令 确保可以连贯执行'
+            icon=FluentIcon.GAME, title=gt(Lng.UI_LOOP_COMMANDS),
+            content=gt(Lng.UI_K_909034F917)
         )
         self.repeat_opt.value_changed.connect(self._on_repeat_changed)
         top_widget.add_widget(self.repeat_opt)
 
         self.gamepad_type_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GAME, title='操作方式',
-            content='仅影响自动战斗。如需使用手柄，请先安装虚拟手柄依赖。',
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_C67333E921),
+            content=gt(Lng.UI_K_87B89D2662),
             options_enum=ControlMethodEnum
         )
         self.gamepad_type_opt.value_changed.connect(self._on_gamepad_type_changed)
@@ -79,7 +81,7 @@ class OperationDebugInterface(AppRunInterface):
 
     def on_interface_shown(self) -> None:
         """
-        界面显示时 进行初始化
+        Initialize when the interface is shown.
         :return:
         """
         AppRunInterface.on_interface_shown(self)
@@ -95,14 +97,14 @@ class OperationDebugInterface(AppRunInterface):
 
     def _update_auto_battle_config_opts(self) -> None:
         """
-        更新闪避指令，支持子目录中的模板文件
+        Update dodge commands, support template files in subdirectories.
         :return:
         """
         self.config_opt.blockSignals(True)
-        # 获取模板列表（包含子目录路径）
+        # （）
         config_list = get_operation_template_config_list()
 
-        # 设置下拉选项
+        # See code.
         self.config_opt.set_options_by_list(config_list)
 
         self.config_opt.blockSignals(False)
@@ -117,7 +119,7 @@ class OperationDebugInterface(AppRunInterface):
 
     def _on_del_clicked(self) -> None:
         """
-        删除配置 只删除非 sample 的
+        sample 
         :return:
         """
         item: str = self.config_opt.getValue()

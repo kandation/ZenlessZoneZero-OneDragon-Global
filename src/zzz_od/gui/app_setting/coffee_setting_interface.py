@@ -22,6 +22,8 @@ from zzz_od.application.coffee.coffee_config import (
     CoffeeTransportPoint,
 )
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class CoffeeSettingInterface(VerticalScrollInterface, GroupIdMixin):
@@ -33,7 +35,7 @@ class CoffeeSettingInterface(VerticalScrollInterface, GroupIdMixin):
             self,
             object_name='zzz_coffee_plan_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='咖啡计划'
+            nav_text_cn=Lng.UI_COFFEE_PLAN
         )
 
         self.config: CoffeeConfig | None = None
@@ -41,27 +43,27 @@ class CoffeeSettingInterface(VerticalScrollInterface, GroupIdMixin):
     def get_content_widget(self) -> QWidget:
         content_widget = Column()
 
-        self.transport_point_opt = ComboBoxSettingCard(icon=FluentIcon.SEND, title='传送地点', options_enum=CoffeeTransportPoint)
+        self.transport_point_opt = ComboBoxSettingCard(icon=FluentIcon.SEND, title=gt(Lng.UI_K_6BED3DC501), options_enum=CoffeeTransportPoint)
         content_widget.add_widget(self.transport_point_opt)
 
-        self.choose_way_opt = ComboBoxSettingCard(icon=FluentIcon.CALENDAR, title='咖啡选择', options_enum=CoffeeChooseWay)
+        self.choose_way_opt = ComboBoxSettingCard(icon=FluentIcon.CALENDAR, title=gt(Lng.UI_COFFEE_SELECTION), options_enum=CoffeeChooseWay)
         content_widget.add_widget(self.choose_way_opt)
 
-        self.challenge_way_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='喝后挑战', options_enum=CoffeeChallengeWay)
+        self.challenge_way_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_CHALLENGE_AFTER_DRINKING), options_enum=CoffeeChallengeWay)
         content_widget.add_widget(self.challenge_way_opt)
 
-        self.card_num_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='体力计划外的数量', options_enum=CoffeeCardNumEnum)
+        self.card_num_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_AMOUNT_OUTSIDE_ENERGY_PLAN), options_enum=CoffeeCardNumEnum)
         content_widget.add_widget(self.card_num_opt)
 
-        self.predefined_team_opt = ComboBoxSettingCard(icon=FluentIcon.PEOPLE, title='预备编队')
+        self.predefined_team_opt = ComboBoxSettingCard(icon=FluentIcon.PEOPLE, title=gt(Lng.UI_PREDEFINED_TEAM))
         self.predefined_team_opt.value_changed.connect(self.on_predefined_team_changed)
         content_widget.add_widget(self.predefined_team_opt)
 
-        self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='自动战斗')
+        self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_AUTO_BATTLE))
         content_widget.add_widget(self.auto_battle_opt)
 
         self.run_charge_plan_afterwards_opt = SwitchSettingCard(
-            icon=FluentIcon.CALENDAR, title='结束后运行体力计划', content='咖啡店在体力计划后运行可开启'
+            icon=FluentIcon.CALENDAR, title=gt(Lng.OP_RUN_ENERGY_PLAN_AFTER_COMPLETION), content=gt(Lng.UI_K_F53A544AF4)
         )
         content_widget.add_widget(self.run_charge_plan_afterwards_opt)
 
@@ -83,7 +85,7 @@ class CoffeeSettingInterface(VerticalScrollInterface, GroupIdMixin):
         self.challenge_way_opt.init_with_adapter(get_prop_adapter(self.config, 'challenge_way'))
         self.card_num_opt.init_with_adapter(get_prop_adapter(self.config, 'card_num'))
 
-        config_list = ([ConfigItem('游戏内配队', -1)] +
+        config_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                        [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])
         self.predefined_team_opt.set_options_by_list(config_list)
         self.predefined_team_opt.init_with_adapter(get_prop_adapter(self.config, 'predefined_team_idx'))

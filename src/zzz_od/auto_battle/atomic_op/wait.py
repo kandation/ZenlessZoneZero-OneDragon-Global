@@ -15,13 +15,13 @@ class AtomicWait(AtomicOp):
             wait_seconds = float(op_def.data[0])
         AtomicOp.__init__(self, op_name=f'{AtomicWait.OP_NAME} {wait_seconds:.2f}')
         self.wait_seconds: float = wait_seconds
-        self._stop_event = threading.Event()  # 用于中断的Event
+        self._stop_event = threading.Event()  # Event
 
     def execute(self):
         self._stop_event.clear()
-        # 使用 wait() 而不是 sleep()，这样可以被 stop() 中断
+        # wait()  sleep()， stop()
         self._stop_event.wait(timeout=self.wait_seconds)
 
     def stop(self):
-        # 中断等待
+        # See code.
         self._stop_event.set()

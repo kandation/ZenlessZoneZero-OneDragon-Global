@@ -5,7 +5,7 @@ from pathlib import Path
 from one_dragon.launcher.runtime_launcher import RuntimeLauncher
 from one_dragon.version import __version__
 
-# src/ 目录检查
+# src/
 _SRC_DIR = Path(sys.executable).parent / "src"
 if not _SRC_DIR.is_dir():
     ctypes.windll.user32.MessageBoxW(
@@ -18,7 +18,7 @@ if not _SRC_DIR.is_dir():
 
 
 class ZLauncher(RuntimeLauncher):
-    """绝区零启动器"""
+    """Zenless Zone Zero Launcher"""
 
     def __init__(self) -> None:
         RuntimeLauncher.__init__(self, "绝区零 一条龙 启动器", __version__)

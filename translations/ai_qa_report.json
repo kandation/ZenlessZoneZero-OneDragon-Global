@@ -1,0 +1,142 @@
+[
+  {
+    "module": "ui",
+    "zh": "周二",
+    "th": "อังคาร",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "路线保存失败",
+    "th": "บันทึกเส้นทางล้มเหลว",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "无法切到键鼠模式，后台拖拽失败",
+    "th": "ไม่สามารถเปลี่ยนเป็นโหมดคีย์บอร์ดเมาส์ ลากพื้นหลังล้มเหลว",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "所需主题 {self._need_video_themes}",
+    "th": "ธีมที่ต้องการ {self._need_video_themes}",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "组合选择 优先级层无可点击候选 需选={target_num} 已选={chosen_cnt} ",
+    "th": "เลือกชุด ไม่มีตัวเลือกที่คลิกได้ในเลเยอร์ลำดับความสำคัญ ต้องเลือก={target_num} เลือกแล้ว={chosen_cnt}",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "ui",
+    "zh": "设备码",
+    "th": "รหัสอุปกรณ์",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "未找到初始坐标，请检查路线配置",
+    "th": "ไม่พบพิกัดเริ่มต้น โปรดตรวจสอบการกำหนดค่าเส้นทาง",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "企业微信机器人图片推送成功！",
+    "th": "การส่งรูปภาพของบอท WeCom สำเร็จ!",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "未找到可用的 ctx，无法打开帮助文档",
+    "th": "ไม่พบ ctx ที่ใช้งานได้ ไม่สามารถเปิดเอกสารช่วยเหลือ",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "紧凑化 JSON 失败",
+    "th": "บีบอัด JSON ล้มเหลว",
+    "score": 4,
+    "issue": "过度直译: '紧凑化' 译为 'บีบอัด' (compress) 而非 'กระชับ'"
+  },
+  {
+    "module": "log",
+    "zh": "获取企业微信应用 Access Token 请求异常",
+    "th": "รับโทเค็นการเข้าถึงแอป WeChat องค์กร คำขอผิดปกติ",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "ui",
+    "zh": "结束后",
+    "th": "หลังจากสิ้นสุด",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "开始创建OCR ONNX Runtime会话 %s providers=%s",
+    "th": "เริ่มสร้างเซสชัน OCR ONNX Runtime %s providers=%s",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "加载成功",
+    "th": "โหลดสำเร็จ",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "请先新建路线",
+    "th": "โปรดสร้างเส้นทางก่อน",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "ui",
+    "zh": "添加应用",
+    "th": "เพิ่มแอปพลิเคชัน",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "阶段 %d",
+    "th": "ขั้นตอน %d",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "ui",
+    "zh": "后台模式不可用",
+    "th": "โหมดพื้นหลังไม่พร้อมใช้งาน",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "module": "log",
+    "zh": "缓存目录已确保存在: {DataFetcher.CACHE_DIR}",
+    "th": "ไดเรกทอรีแคชมีอยู่แล้ว: {DataFetcher.CACHE_DIR}",
+    "score": 4,
+    "issue": "意思偏差: '已确保存在' 译为 'มีอยู่แล้ว' (already exists) 而非 'รับประกันว่ามีอยู่'"
+  },
+  {
+    "module": "log",
+    "zh": "当前可购买藏品 {display_text}",
+    "th": "คอลเลกชันที่ซื้อได้ปัจจุบัน {display_text}",
+    "score": 5,
+    "issue": ""
+  }
+]

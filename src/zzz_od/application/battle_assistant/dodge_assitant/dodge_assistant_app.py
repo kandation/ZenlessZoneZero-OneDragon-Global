@@ -10,15 +10,14 @@ from zzz_od.application.zzz_application import ZApplication
 from zzz_od.auto_battle import auto_battle_utils
 from zzz_od.config.game_config import ControlMethodEnum
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class DodgeAssistantApp(ZApplication):
 
-    """闪避助手:辅助工具,战斗中自动闪避。非玩法、无独立消耗。"""
-
     def __init__(self, ctx: ZContext):
         """
-        识别后进行闪避
+        Dodge after recognition
         """
         ZApplication.__init__(
             self,
@@ -29,36 +28,36 @@ class DodgeAssistantApp(ZApplication):
 
     def handle_init(self) -> None:
         """
-        执行前的初始化 由子类实现
-        注意初始化要全面 方便一个指令重复使用
+        Initialization before execution, implemented by subclasses
+        Note that initialization should be comprehensive for easy reuse of a command
         """
         pass
 
-    @operation_node(name='手柄检测', is_start_node=True)
+    @operation_node(Lng.OP_K_32D63583BB, is_start_node=True)
     def check_gamepad(self) -> OperationRoundResult:
         """
-        检测手柄
+        Detect gamepad
         :return:
         """
         if self.ctx.battle_assistant_config.control_method == ControlMethodEnum.KEYBOARD.value.value:
             self.ctx.controller.enable_keyboard()
-            return self.round_success(status='无需手柄')
+            return self.round_success(status=Lng.STATUS_K_8420739F62)
         elif not pc_button_utils.is_vgamepad_installed():
             self.ctx.controller.enable_keyboard()
-            return self.round_fail(status='未安装虚拟手柄依赖')
+            return self.round_fail(status=Lng.STATUS_K_29931D1379)
         elif self.ctx.battle_assistant_config.control_method == ControlMethodEnum.XBOX.value.value:
             self.ctx.controller.enable_xbox()
             self.ctx.controller.btn_controller.set_key_press_time(self.ctx.game_config.xbox_key_press_time)
         elif self.ctx.battle_assistant_config.control_method == ControlMethodEnum.DS4.value.value:
             self.ctx.controller.enable_ds4()
             self.ctx.controller.btn_controller.set_key_press_time(self.ctx.game_config.ds4_key_press_time)
-        return self.round_success(status='已安装虚拟手柄依赖')
+        return self.round_success(status=Lng.STATUS_K_5CE8A3EACB)
 
-    @node_from(from_name='手柄检测')
-    @operation_node(name='加载自动战斗指令')
+    @node_from(from_name=Lng.OP_K_32D63583BB)
+    @operation_node(Lng.OP_K_F7FF5E031D)
     def load_op(self) -> OperationRoundResult:
         """
-        加载战斗指令
+        Load battle commands
         :return:
         """
         try:
@@ -77,11 +76,11 @@ class DodgeAssistantApp(ZApplication):
 
         return self.round_success()
 
-    @node_from(from_name='加载自动战斗指令')
-    @operation_node(name='闪避判断', mute=True)
+    @node_from(from_name=Lng.OP_K_F7FF5E031D)
+    @operation_node(Lng.OP_K_DDFB7D7E47, mute=True)
     def check_dodge(self) -> OperationRoundResult:
         """
-        识别当前画面 并进行点击
+        Recognize current screen and perform clicks
         :return:
         """
         self.ctx.auto_battle_context.check_battle_state(self.last_screenshot, self.last_screenshot_time)

@@ -41,18 +41,16 @@ class YamlConfig(YamlOperator):
         self._read_sample_only: bool = read_sample_only
         """是否只读取sample文件（即使.yml文件存在也只读sample）"""
 
-        file_path, write_file_path, copy_on_write_source_path = self._get_yaml_file_paths()
-        YamlOperator.__init__(self, file_path)
-        self._write_file_path = write_file_path
-        self._copy_on_write_source_path = copy_on_write_source_path
+        YamlOperator.__init__(self, self._get_yaml_file_path())
 
-    def _get_yaml_file_paths(self) -> tuple[str | None, str | None, str | None]:
+    def _get_yaml_file_path(self) -> str | None:
         """
-        获取配置文件的读取路径、写入路径
+        Get the path of the configuration file
+        If only the sample file exists, copy one to the instance folder
         :return:
         """
         if self.is_mock:
-            return None, None, None
+            return None
         sub_dir = ['config']
         if self.instance_idx is not None:
             sub_dir.append('%02d' % self.instance_idx)
@@ -64,45 +62,38 @@ class YamlConfig(YamlOperator):
         yml_path = os.path.join(dir_path, f'{self.module_name}.yml')
         sample_yml_path = os.path.join(dir_path, f'{self.module_name}.sample.yml')
 
-        # 只读sample文件模式
+        # sample
         if self._read_sample_only and os.path.exists(sample_yml_path):
-            return sample_yml_path, sample_yml_path, None
+            return sample_yml_path
 
-        # 指定文件存在时 直接使用
+        # See code.
         if os.path.exists(yml_path):
-            return yml_path, yml_path, None
+            return yml_path
 
-        # 备用文件存在时 复制使用
+        # See code.
         if self.backup_module_name is not None:
             backup_yml_path = os.path.join(dir_path, f'{self.backup_module_name}.yml')
             if os.path.exists(backup_yml_path):
                 shutil.copyfile(backup_yml_path, yml_path)
-                return yml_path, yml_path, None
+                return yml_path
 
-        # 最后看是否有示例文件
+        # See code.
         if self._sample and os.path.exists(sample_yml_path):
             if self._copy_from_sample:
                 shutil.copyfile(sample_yml_path, yml_path)
-                return yml_path, yml_path, None
-            return sample_yml_path, yml_path, sample_yml_path
+            return sample_yml_path
 
-        # 冻结环境回退到 MEIPASS/resources
+        # MEIPASS/resources
         frozen_path = os_utils.get_resource_path(*sub_dir, f'{self.module_name}.yml')
         if os.path.exists(frozen_path):
-            return frozen_path, yml_path, frozen_path
+            return frozen_path
 
-        return yml_path, yml_path, None
-
-    def _get_yaml_file_path(self) -> str | None:
-        file_path, write_file_path, copy_on_write_source_path = self._get_yaml_file_paths()
-        self._write_file_path = write_file_path
-        self._copy_on_write_source_path = copy_on_write_source_path
-        return file_path
+        return yml_path
 
     @property
     def is_sample(self) -> bool:
         """
-        是否样例文件
+        Whether it is a sample file
         :return:
         """
         if self.file_path is None:
@@ -113,10 +104,9 @@ class YamlConfig(YamlOperator):
                          getter_convert: str | None = None,
                          setter_convert: str | None = None):
         """
-        获取一个配置适配器
-        :param prop: 配置字段
-        :param getter_convert: 获取时的转换器
-        :param setter_convert: 设置时的转换器
+        :param prop: 
+        :param getter_convert: 
+        :param setter_convert: 
         :return:
         """
         from one_dragon_qt.widgets.setting_card.yaml_config_adapter import (

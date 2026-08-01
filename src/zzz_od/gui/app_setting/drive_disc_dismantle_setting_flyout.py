@@ -12,21 +12,23 @@ from zzz_od.application.drive_disc_dismantle import drive_disc_dismantle_const
 from zzz_od.application.drive_disc_dismantle.drive_disc_dismantle_config import (
     DismantleLevelEnum,
 )
+from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class DriveDiscDismantleSettingFlyout(AppSettingFlyout):
-    """驱动盘拆解配置弹出框"""
+    """Drive disc dismantle configuration popup"""
 
     def _setup_ui(self, layout: QVBoxLayout) -> None:
         self.level_opt = ComboBoxSettingCard(
-            icon='', title='拆解等级',
+            icon='', title=gt(Lng.UI_K_800125C147),
             options_enum=DismantleLevelEnum,
             margins=self.card_margins,
         )
         layout.addWidget(self.level_opt)
 
         self.abandon_switch = SwitchSettingCard(
-            icon='', title='全部已弃置',
+            icon='', title=gt(Lng.UI_ALL_DISCARDED),
             margins=self.card_margins,
         )
         layout.addWidget(self.abandon_switch)

@@ -26,6 +26,8 @@ from zzz_od.application.commission_assistant.commission_assistant_config import 
 )
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
+from one_dragon.utils.i18_utils import gt
 
 
 class CommissionAssistantRunInterface(AppRunInterface):
@@ -41,7 +43,7 @@ class CommissionAssistantRunInterface(AppRunInterface):
             ctx=ctx,
             app_id=commission_assistant_const.APP_ID,
             object_name='commission_assistant_run_interface',
-            nav_text_cn='委托助手',
+            nav_text_cn=Lng.OP_K_48087C7540,
             parent=parent,
         )
         self.config: CommissionAssistantConfig | None = None
@@ -55,41 +57,41 @@ class CommissionAssistantRunInterface(AppRunInterface):
         content.h_layout.addLayout(right_layout)
         layout.add_widget(content)
 
-        self.help_opt = HelpCard(url='https://one-dragon.com/zzz/zh/feat/feat_game_assistant.html')
+        self.help_opt = HelpCard(url='https://one-dragon.com/zzz/zh/feat_game_assistant.html')
         left_layout.addWidget(self.help_opt)
 
         self.pause_in_background_opt = SwitchSettingCard(
-            icon=FluentIcon.GAME, title='游戏在后台时暂停'
+            icon=FluentIcon.GAME, title=gt(Lng.UI_K_E5A5A9AE7F)
         )
         right_layout.addWidget(self.pause_in_background_opt)
 
         self.dialog_option_opt = ComboBoxSettingCard(
-            icon=FluentIcon.CHAT, title='对话选项优先级', options_enum=DialogOptionEnum,
+            icon=FluentIcon.CHAT, title=gt(Lng.UI_K_38EC61C725), options_enum=DialogOptionEnum,
         )
         right_layout.addWidget(self.dialog_option_opt)
 
-        self.dialog_click_interval_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.DATE_TIME, title='对话点击间隔(秒)')
+        self.dialog_click_interval_opt = DoubleSpinBoxSettingCard(icon=FluentIcon.DATE_TIME, title=gt(Lng.UI_K_A175D12D29))
         self.dialog_click_interval_opt.spin_box.setSingleStep(0.05)
         left_layout.addWidget(self.dialog_click_interval_opt)
 
-        self.story_mode_opt = ComboBoxSettingCard(icon=FluentIcon.PLAY, title='剧情模式', options_enum=StoryMode)
+        self.story_mode_opt = ComboBoxSettingCard(icon=FluentIcon.PLAY, title=gt(Lng.OP_K_39EE129A50), options_enum=StoryMode)
         right_layout.addWidget(self.story_mode_opt)
 
         self.sleep_after_empty_screen_opt = DoubleSpinBoxSettingCard(
-            icon=FluentIcon.DATE_TIME, title='无内容时等待时间(秒)', content='当画面检测不到任何内容时, 开启下一轮检测的等待时间')
+            icon=FluentIcon.DATE_TIME, title=gt(Lng.UI_K_CBA73C8EDC), content=gt(Lng.UI_K_221968CBB6))
         self.sleep_after_empty_screen_opt.spin_box.setSingleStep(0.5)
         left_layout.addWidget(self.sleep_after_empty_screen_opt)
 
-        self.dodge_config_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='自动闪避')
+        self.dodge_config_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_E2EAF029B8))
         left_layout.addWidget(self.dodge_config_opt)
 
-        self.dodge_switch_opt = KeySettingCard(icon=FluentIcon.GAME, title='自动闪避开关', content='按键后，进入/退出自动闪避')
+        self.dodge_switch_opt = KeySettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_FFD468B317), content=gt(Lng.UI_K_BF46F1B88D))
         right_layout.addWidget(self.dodge_switch_opt)
 
-        self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='自动战斗')
+        self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_AUTO_BATTLE))
         left_layout.addWidget(self.auto_battle_opt)
 
-        self.auto_battle_switch_opt = KeySettingCard(icon=FluentIcon.GAME, title='自动战斗开关', content='按键后，进入/退出自动战斗')
+        self.auto_battle_switch_opt = KeySettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_113DC1A25E), content=gt(Lng.UI_K_91AFB586EC))
         right_layout.addWidget(self.auto_battle_switch_opt)
 
         return layout
@@ -103,7 +105,7 @@ class CommissionAssistantRunInterface(AppRunInterface):
         )
 
         self.pause_in_background_opt.init_with_adapter(get_prop_adapter(self.config, 'pause_in_background'))
-
+        
         self.dialog_click_interval_opt.init_with_adapter(get_prop_adapter(self.config, 'dialog_click_interval'))
         self.dialog_option_opt.init_with_adapter(get_prop_adapter(self.config, 'dialog_option'))
         self.story_mode_opt.init_with_adapter(get_prop_adapter(self.config, 'story_mode'))

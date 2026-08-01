@@ -7,10 +7,12 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.game_data.compendium import CompendiumMissionType
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class MissionTypeTargetWrapper:
@@ -23,25 +25,25 @@ class CompendiumChooseMissionType(ZOperation):
 
     def __init__(self, ctx: ZContext, mission_type: CompendiumMissionType):
         """
-        已经打开了快捷手册了 选择了 Tab 和 分类
-        目标是 选择一个关卡传送 点击传送后 不会等待画面加载
+        Tab  
+           
         :param ctx:
         """
         ZOperation.__init__(
             self, ctx,
             op_name='{} {} {}'.format(
-                gt('快捷手册', 'game'),
-                gt('选择副本类型', 'game'),
+                gt(Lng.UI_K_F9AC8D4741, 'game'),
+                gt(Lng.OP_K_7CBC7FC245, 'game'),
                 gt(mission_type.mission_type_name, 'game')
             )
         )
 
         self.mission_type: CompendiumMissionType = mission_type
 
-    @operation_node(name='选择副本', is_start_node=True, node_max_retry_times=20)
+    @operation_node(Lng.OP_K_98C426B4C2, is_start_node=True, node_max_retry_times=20)
     def choose_mission_type(self) -> OperationRoundResult:
         if self.mission_type.is_agent_plan:
-            return self.round_success(status='代理人方案培养')
+            return self.round_success(status=Lng.STATUS_K_B66F11B868)
 
         area = self.ctx.screen_loader.get_area('快捷手册', '副本列表')
 
@@ -49,17 +51,17 @@ class CompendiumChooseMissionType(ZOperation):
         if mission_type_list is None:
             return self.round_fail(f'非法的副本分类 {self.mission_type.mission_type_name}')
 
-        before_target_cnt: int = 0  # 在目标副本前面的数量
+        before_target_cnt: int = 0  # See code.
         target_idx: int = -1
         target_list = []
-        name_to_idx = {}  # 名称到索引的映射，包含别名
+        name_to_idx = {}  # ，
         for idx, mission_type in enumerate(mission_type_list):
             if mission_type.mission_type_name == self.mission_type.mission_type_name:
                 target_idx = idx
             name = gt(mission_type.mission_type_name, 'game')
             target_list.append(name)
             name_to_idx[name] = idx
-            # 添加别名到映射
+            # See code.
             for alias in mission_type.alias_list:
                 alias_name = gt(alias, 'game')
                 target_list.append(alias_name)
@@ -91,14 +93,14 @@ class CompendiumChooseMissionType(ZOperation):
 
         return self.handle_go_button(self.last_screenshot, target_point)
 
-    @node_from(from_name='选择副本', status='代理人方案培养')
-    @operation_node(name='选择代理人方案', node_max_retry_times=10)
+    @node_from(from_name=Lng.OP_K_98C426B4C2, status=Lng.STATUS_K_B66F11B868)
+    @operation_node(Lng.OP_K_E2BAD34E32, node_max_retry_times=10)
     def choose_mission_type_by_agent(self) -> OperationRoundResult:
         """
-        专门处理"代理人方案培养"的方法
+        Method specifically for handling "Agent Plan Training".
         """
         tab_name = self.mission_type.category.tab.tab_name
-        # 快捷手册-训练-恶名狩猎页顶部有暗色分层条会干扰头像识别，使用收窄后的专用取景区域
+        # --，
         if self.mission_type.category.category_name == '恶名狩猎':
             area = self.ctx.screen_loader.get_area("快捷手册", "目标列表-训练-恶名狩猎")
         else:
@@ -108,24 +110,24 @@ class CompendiumChooseMissionType(ZOperation):
         click_pos = cv2_utils.find_character_avatar_center_with_offset(
             part,
             area_offset=(area.left_top.x, area.left_top.y),
-            click_offset=(0, -80),  # 向上偏移80像素，确保能找到前往按钮
+            click_offset=(0, -80),  # 80，
             min_area=800
         )
 
         if click_pos is None:
-            log.debug("未找到有效的代理人头像，执行滑动操作")
+            log.debug(*log_nt('No valid agent avatar found, performing swipe operation'))
             return self.handle_scroll(area.rect)
 
         target_point = Point(click_pos[0], click_pos[1])
-        log.debug(f"找到代理人目标，最终目标点: {target_point}")
+        log.debug(*log_pt('Found agent target, final point: %(p0)s', target_point))
         return self.handle_go_button(self.last_screenshot, target_point)
 
     def handle_scroll(self, area: Rect) -> OperationRoundResult:
         """
-        处理滑动操作
-        目前看只需要往下滚动即可
+        Handle scroll operation
+        Currently only need to scroll down
         """
-        # 滑动
+        # See code.
         start = area.center + Point(-100, 0)
         end = start + Point(0, 300 * -1)
         self.ctx.controller.drag_to(start=start, end=end)
@@ -133,7 +135,7 @@ class CompendiumChooseMissionType(ZOperation):
 
     def handle_go_button(self, screen, target_point: Point) -> OperationRoundResult:
         """
-        处理前往按钮点击逻辑
+        Handle the go button click logic
         """
         area = self.ctx.screen_loader.get_area('快捷手册', '前往列表')
         go_rect = area.rect
@@ -143,7 +145,7 @@ class CompendiumChooseMissionType(ZOperation):
         for ocr_result, mrl in ocr_results.items():
             if mrl.max is None:
                 continue
-            if not str_utils.find_by_lcs(gt('前往', 'game'), ocr_result, percent=0.5):
+            if not str_utils.find_by_lcs(gt(Lng.UI_K_60233828B6, 'game'), ocr_result, percent=0.5):
                 continue
             for mr in mrl:
                 go_point = go_rect.left_top + mr.center
@@ -153,18 +155,18 @@ class CompendiumChooseMissionType(ZOperation):
                     target_go_point = go_point
 
         if target_go_point is None:
-            # 出现了副本名称 但没有出现前往 前往一定在下方 固定往下滑动即可
+            # See code.
             start = area.center
             end = start + Point(0, -200)
             self.ctx.controller.drag_to(start=start, end=end)
-            return self.round_retry(status='找不到 前往', wait=1)
+            return self.round_retry(status=Lng.STATUS_K_D9E9D5B13A, wait=1)
 
         self.ctx.controller.click(target_go_point)
         return self.round_success(wait=1)
 
-    @node_from(from_name='选择副本')
-    @node_from(from_name='选择代理人方案')
-    @operation_node(name='确认')
+    @node_from(from_name=Lng.OP_K_98C426B4C2)
+    @node_from(from_name=Lng.OP_K_E2BAD34E32)
+    @operation_node(Lng.OP_CONFIRM)
     def confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '快捷手册', '传送确认',
                                                  success_wait=5, retry_wait=1)

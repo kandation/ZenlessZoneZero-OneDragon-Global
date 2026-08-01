@@ -9,18 +9,17 @@ from zzz_od.application.engagement_reward import engagement_reward_const
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
+from one_dragon.i18n import Lng
 
 
 class EngagementRewardApp(ZApplication):
-
-    """活跃度奖励:领取快捷手册-日常的活跃度奖励。日刷新、无消耗。"""
 
     STATUS_NO_REWARD: ClassVar[str] = '无奖励可领取'
     STATUS_CLAIM_SUCCESS: ClassVar[str] = '日常奖励领取成功'
 
     def __init__(self, ctx: ZContext):
         """
-        领取活跃度奖励
+        Claim engagement rewards
         """
         ZApplication.__init__(
             self,
@@ -29,24 +28,24 @@ class EngagementRewardApp(ZApplication):
             op_name=engagement_reward_const.APP_NAME,
         )
 
-    @operation_node(name='返回大世界', is_start_node=True)
+    @operation_node(Lng.OP_RETURN_TO_WORLD, is_start_node=True)
     def back_at_first(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='返回大世界')
-    @operation_node(name='快捷手册-日常')
+    @node_from(from_name=Lng.OP_RETURN_TO_WORLD)
+    @operation_node(Lng.OP_K_9B9D683FDE)
     def goto_compendium_daily(self) -> OperationRoundResult:
         return self.round_by_goto_screen(screen_name='快捷手册-日常')
 
-    @node_from(from_name='快捷手册-日常')
-    @node_from(from_name='查看奖励结果', success=False)
-    @operation_node(name='点击奖励')
+    @node_from(from_name=Lng.OP_K_9B9D683FDE)
+    @node_from(from_name=Lng.OP_K_5B66B3368A, success=False)
+    @operation_node(Lng.OP_K_FFD2D7EF1B)
     def click_reward(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '快捷手册', '今日最大活跃度', success_wait=1, retry_wait=1)
 
-    @node_from(from_name='点击奖励')
-    @operation_node(name='查看奖励结果')
+    @node_from(from_name=Lng.OP_K_FFD2D7EF1B)
+    @operation_node(Lng.OP_K_5B66B3368A)
     def check_reward(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '快捷手册', '活跃度奖励-确认', success_wait=1, retry_wait=1)
         if result.is_success:
@@ -60,16 +59,16 @@ class EngagementRewardApp(ZApplication):
 
         return self.round_fail('未找到确认按钮或奖励预览')
 
-    @node_from(from_name='查看奖励结果')
+    @node_from(from_name=Lng.OP_K_5B66B3368A)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='识别活跃度')
+    @operation_node(Lng.OP_K_FEA95B5F8A)
     def check_engagement(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '快捷手册', '活跃度奖励-4')
         return self.round_success('活跃度已满') if result.is_success else self.round_fail('活跃度未满')
 
-    @node_from(from_name='识别活跃度')
-    @node_from(from_name='识别活跃度', success=False)
-    @operation_node(name='完成后返回大世界')
+    @node_from(from_name=Lng.OP_K_FEA95B5F8A)
+    @node_from(from_name=Lng.OP_K_FEA95B5F8A, success=False)
+    @operation_node(Lng.OP_K_96D7A076C4)
     def back_afterwards(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         op.execute()

@@ -1,11 +1,10 @@
-import difflib
-
 import os
 from typing import List, Optional
 
 from one_dragon.base.config.config_item import ConfigItem
+from one_dragon.i18n.ocr_match import match_ocr_line_to_index
 from one_dragon.utils import os_utils, yaml_utils
-from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 
@@ -13,9 +12,9 @@ class TransportPoint(ConfigItem):
 
     def __init__(self, area_name: str, tp_name: str):
         """
-        传送点配置项 用于 enum 选项
-        :param area_name: 区域名
-        :param tp_name: 传送点名
+        enum 
+        :param area_name: 
+        :param tp_name:
         """
         ConfigItem.__init__(self, label=f'{area_name} - {tp_name}')
         self.area_name: str = area_name
@@ -26,9 +25,8 @@ class MapArea:
 
     def __init__(self, area_name: str, tp_list: List[str]):
         """
-        一个地图区域
-        :param area_name: 区域名称
-        :param tp_list: 传送点名称 有序
+        :param area_name: 
+        :param tp_list:
         """
         self.area_name: str = area_name
         self.tp_list: List[str] = tp_list
@@ -38,14 +36,14 @@ class MapAreaService:
 
     def __init__(self):
         """
-        地图区域
+        Map area
         """
         self.area_list: List[MapArea] = []
         self.area_name_map: dict[str, MapArea] = {}
 
     def reload(self) -> None:
         """
-        重新加载数据
+        Reload data
         :return:
         """
         file_path = os.path.join(
@@ -62,55 +60,55 @@ class MapAreaService:
                     self.area_list.append(area)
                     self.area_name_map[area.area_name] = area
         except Exception:
-            log.error(f'文件读取失败 {file_path}', exc_info=True)
+            log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
-    def get_best_match_area(self, ocr_result: str) -> Optional[MapArea]:
+    def get_best_match_area(self, ocr_result: str, *, lcs_percent: float = 0.5) -> Optional[MapArea]:
         """
-        根据OCR结果 匹配最接近的区域
-        :param ocr_result: OCR结果
+        OCR 
+        :param ocr_result: OCR
         :return:
         """
-        target_list = [gt(area.area_name, 'game') for area in self.area_list]
-        results = difflib.get_close_matches(ocr_result, target_list, n=1)
-
-        if results is not None and len(results) > 0:
-            idx = target_list.index(results[0])
-            return self.area_list[idx]
-        else:
+        msgids = [area.area_name for area in self.area_list]
+        idx = match_ocr_line_to_index(ocr_result, msgids, lcs_percent=lcs_percent)
+        if idx is None:
             return None
+        return self.area_list[idx]
 
     def get_direction_to_target_area(self, current_area: MapArea, target_area: MapArea) -> int:
         """
-        获取 从当前区域 到 目标区域 需要往哪个方向点击多少次可到达
-        :param current_area: 当前区域
-        :param target_area: 目标区域
-        :return: 正数向右 负数向左
+        :param current_area: 
+        :param target_area: 
+        :return:
         """
         current_idx = self.area_list.index(current_area)
         target_idx = self.area_list.index(target_area)
 
         result = target_idx - current_idx
         length = len(self.area_list)
-        if result > 0 and length - result < result:  # 右边走太远了 走左边
+        if result > 0 and length - result < result:  # See code.
             result = -(length - result)
-        elif result < 0 and length - (-result) < (-result):  # 左边走太远了 走右边
+        elif result < 0 and length - (-result) < (-result):  # See code.
             result = length - (-result)
 
         return result
 
-    def get_best_match_tp(self, area_name: str, ocr_result: str) -> Optional[str]:
+    def get_best_match_tp(
+        self,
+        area_name: str,
+        ocr_result: str,
+        *,
+        lcs_percent: float = 0.5,
+    ) -> Optional[str]:
         """
-        根据OCR结果 匹配最接近的区域
-        :param area_name: 所在区域名称
-        :param ocr_result: OCR结果
+        OCR 
+        :param area_name: 
+        :param ocr_result: OCR
         :return:
         """
-        area = self.area_name_map[area_name]
-        target_list = [gt(tp, 'game') for tp in area.tp_list]
-        results = difflib.get_close_matches(ocr_result, target_list, n=1)
-
-        if results is not None and len(results) > 0:
-            idx = target_list.index(results[0])
-            return area.tp_list[idx]
-        else:
+        area = self.area_name_map.get(area_name)
+        if area is None or not ocr_result:
             return None
+        idx = match_ocr_line_to_index(ocr_result, area.tp_list, lcs_percent=lcs_percent)
+        if idx is None:
+            return None
+        return area.tp_list[idx]

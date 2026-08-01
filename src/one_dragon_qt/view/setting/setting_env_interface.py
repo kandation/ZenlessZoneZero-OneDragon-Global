@@ -12,12 +12,17 @@ from qfluentwidgets import (
 )
 
 from one_dragon.base.operation.one_dragon_context import OneDragonContext
-from one_dragon.envs.env_config import ProxyTypeEnum, ScreenshotMethodEnum
+from one_dragon.envs.env_config import (
+    CpythonSourceEnum,
+    PipSourceEnum,
+    ProxyTypeEnum,
+    RepositoryTypeEnum,
+    ScreenshotMethodEnum,
+)
 from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.widgets.setting_card.combo_box_setting_card import (
     ComboBoxSettingCard,
 )
-from one_dragon_qt.widgets.setting_card.help_card import HelpCard
 from one_dragon_qt.widgets.setting_card.key_setting_card import KeySettingCard
 from one_dragon_qt.widgets.setting_card.password_switch_setting_card import (
     PasswordSwitchSettingCard,
@@ -25,6 +30,7 @@ from one_dragon_qt.widgets.setting_card.password_switch_setting_card import (
 from one_dragon_qt.widgets.setting_card.switch_setting_card import SwitchSettingCard
 from one_dragon_qt.widgets.setting_card.text_setting_card import TextSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from one_dragon.i18n import Lng
 
 
 class SettingEnvInterface(VerticalScrollInterface):
@@ -36,7 +42,7 @@ class SettingEnvInterface(VerticalScrollInterface):
             self,
             object_name='setting_env_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='脚本环境'
+            nav_text_cn=Lng.UI_K_4CAD5AA7D2
         )
 
     def get_content_widget(self) -> QWidget:
@@ -45,11 +51,6 @@ class SettingEnvInterface(VerticalScrollInterface):
         content_layout.setContentsMargins(0, 0, 0, 0)
         content_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
-        self.help_opt = HelpCard(
-            title='设置说明',
-            content='不清楚用途时建议保持默认，下载失败或无法截图时再按说明调整',
-        )
-        content_layout.addWidget(self.help_opt)
         content_layout.addWidget(self._init_basic_group())
         content_layout.addWidget(self._init_code_group())
         content_layout.addWidget(self._init_python_group())
@@ -59,75 +60,65 @@ class SettingEnvInterface(VerticalScrollInterface):
         return content_widget
 
     def _init_basic_group(self) -> SettingCardGroup:
-        basic_group = SettingCardGroup(gt('基础'))
+        basic_group = SettingCardGroup(gt(Lng.UI_BASIC))
 
         self.screenshot_method_opt = ComboBoxSettingCard(
-            icon=FluentIcon.CAMERA, title='截图方法',
+            icon=FluentIcon.CAMERA, title=gt(Lng.UI_K_4AB4FB95FB),
             options_enum=ScreenshotMethodEnum
         )
         self.screenshot_method_opt.value_changed.connect(lambda: self.ctx.init_controller())
         basic_group.addSettingCard(self.screenshot_method_opt)
 
         self.debug_opt = SwitchSettingCard(
-            icon=FluentIcon.SEARCH, title='调试模式', content='正常无需开启'
+            icon=FluentIcon.SEARCH, title=gt(Lng.UI_DEBUG_MODE), content=gt(Lng.UI_NORMALLY_NO_NEED_TO_ENABLE)
         )
         self.debug_opt.value_changed.connect(lambda: self.ctx.init_async())
         basic_group.addSettingCard(self.debug_opt)
 
         self.copy_screenshot_opt = SwitchSettingCard(
-            icon=FluentIcon.CAMERA, title='复制截图到剪贴板',
-            content='按下截图按键时，自动将截图复制到剪贴板'
+            icon=FluentIcon.CAMERA, title=gt(Lng.UI_COPY_SCREENSHOT_TO_CLIPBOARD),
+            content=gt(Lng.UI_AUTOMATICALLY_COPY_SCREENSHOT_TO_CLIPBOARD_WHEN_)
         )
         basic_group.addSettingCard(self.copy_screenshot_opt)
 
         return basic_group
 
     def _init_code_group(self) -> SettingCardGroup:
-        code_group = SettingCardGroup(gt('Git相关'))
+        code_group = SettingCardGroup(gt(Lng.UI_GIT_RELATED))
 
-        self.repository_url_opt = ComboBoxSettingCard(
-            icon=FluentIcon.APPLICATION,
-            title='代码源',
-            content='自动模式优先使用上次成功源，失败或超时后继续尝试其他代码源',
-            options_list=self.ctx.repo_config.repository_options,
+        self.repository_type_opt = ComboBoxSettingCard(
+            icon=FluentIcon.APPLICATION, title=gt(Lng.UI_K_17BD5731ED), content=gt(Lng.UI_K_CC02F63F65),
+            options_enum=RepositoryTypeEnum
         )
-        self.repository_url_opt.value_changed.connect(lambda: self.ctx.git_service.update_remote())
-        code_group.addSettingCard(self.repository_url_opt)
+        self.repository_type_opt.value_changed.connect(lambda: self.ctx.git_service.update_remote())
+        code_group.addSettingCard(self.repository_type_opt)
 
         self.auto_update_code_opt = PasswordSwitchSettingCard(
-            icon=FluentIcon.SYNC, title='自动更新', content='使用exe启动时，自动检测并更新代码',
+            icon=FluentIcon.SYNC, title=gt(Lng.UI_K_6697E4F93D), content=gt(Lng.UI_K_D056C5F199),
             password_hash='69fec7ebc9c57ba044c55deb4e30aa1a6d6788f1da67b824ef96a590f526d20a',
             reverse_mode=True
         )
         code_group.addSettingCard(self.auto_update_code_opt)
 
         self.force_update_opt = SwitchSettingCard(
-            icon=FluentIcon.SYNC, title='强制更新', content='不懂代码请开启，会将脚本更新到最新并将你的改动覆盖，不会使你的配置失效',
+            icon=FluentIcon.SYNC, title=gt(Lng.UI_K_E83A014E26), content=gt(Lng.UI_K_16B8F9E40F),
         )
         code_group.addSettingCard(self.force_update_opt)
 
         return code_group
 
     def _init_python_group(self) -> SettingCardGroup:
-        python_group = SettingCardGroup(gt('Python相关'))
+        python_group = SettingCardGroup(gt(Lng.UI_K_0E82895B9F))
 
-        self.cpython_source_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GLOBE,
-            title='Python下载源',
-            options_list=self.ctx.repo_config.get_source_options('cpython_source'),
-        )
-        self.cpython_build_choose_best_btn = PushButton(gt('自动测速选择'), self)
+        self.cpython_source_opt = ComboBoxSettingCard(icon=FluentIcon.GLOBE, title=gt(Lng.UI_PYTHON_DOWNLOAD_SOURCE), options_enum=CpythonSourceEnum)
+        self.cpython_build_choose_best_btn = PushButton(gt(Lng.UI_K_713EF4E0E7), self)
         self.cpython_build_choose_best_btn.clicked.connect(self.on_cpython_build_choose_best_clicked)
         self.cpython_source_opt.hBoxLayout.addWidget(self.cpython_build_choose_best_btn, 0, Qt.AlignmentFlag.AlignRight)
         self.cpython_source_opt.hBoxLayout.addSpacing(16)
         python_group.addSettingCard(self.cpython_source_opt)
 
-        self.pip_source_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GLOBE,
-            title='Pip源',
-            options_list=self.ctx.repo_config.get_source_options('pip_source'),
-        )
-        self.pip_choose_best_btn = PushButton(gt('自动测速选择'), self)
+        self.pip_source_opt = ComboBoxSettingCard(icon=FluentIcon.GLOBE, title=gt(Lng.UI_PIP_SOURCE), options_enum=PipSourceEnum)
+        self.pip_choose_best_btn = PushButton(gt(Lng.UI_K_713EF4E0E7), self)
         self.pip_choose_best_btn.clicked.connect(self.on_pip_choose_best_clicked)
         self.pip_source_opt.hBoxLayout.addWidget(self.pip_choose_best_btn, 0, Qt.AlignmentFlag.AlignRight)
         self.pip_source_opt.hBoxLayout.addSpacing(16)
@@ -136,36 +127,36 @@ class SettingEnvInterface(VerticalScrollInterface):
         return python_group
 
     def _init_web_group(self) -> SettingCardGroup:
-        web_group = SettingCardGroup(gt('网络相关'))
+        web_group = SettingCardGroup(gt(Lng.UI_K_BFB948674F))
 
         self.proxy_type_opt = ComboBoxSettingCard(
-            icon=FluentIcon.GLOBE, title='网络代理', content='免费代理仅能加速工具和模型下载，无法加速代码同步',
+            icon=FluentIcon.GLOBE, title=gt(Lng.UI_K_D3EC501021), content=gt(Lng.UI_K_61432E8511),
             options_enum=ProxyTypeEnum
         )
         self.proxy_type_opt.value_changed.connect(self._on_proxy_type_changed)
         web_group.addSettingCard(self.proxy_type_opt)
 
         self.personal_proxy_input = TextSettingCard(
-            icon=FluentIcon.WIFI, title='个人代理',
-            input_placeholder='http://127.0.0.1:7890'
+            icon=FluentIcon.WIFI, title=gt(Lng.UI_K_D0F2813620),
+            input_placeholder='http://127.0.0.1:8080'
         )
         self.personal_proxy_input.value_changed.connect(lambda: self._on_proxy_changed())
         web_group.addSettingCard(self.personal_proxy_input)
 
         self.gh_proxy_url_opt = TextSettingCard(
-            icon=FluentIcon.GLOBE, title='免费代理'
+            icon=FluentIcon.GLOBE, title=gt(Lng.UI_K_B5EA0B30C6)
         )
         web_group.addSettingCard(self.gh_proxy_url_opt)
 
         self.auto_fetch_gh_proxy_url_opt = SwitchSettingCard(
-            icon=FluentIcon.SYNC, title='自动获取免费代理地址', content='获取失败时 可前往 https://ghproxy.link/ 查看自行更新'
+            icon=FluentIcon.SYNC, title=gt(Lng.UI_K_E9EB4ED196), content=gt(Lng.UI_K_4CF1864CFB)
         )
-        self.fetch_gh_proxy_url_btn = PushButton(gt('获取'), self)
+        self.fetch_gh_proxy_url_btn = PushButton(gt(Lng.UI_K_8DC09EBE97), self)
         self.fetch_gh_proxy_url_btn.clicked.connect(self.on_fetch_gh_proxy_url_clicked)
         self.auto_fetch_gh_proxy_url_opt.hBoxLayout.addWidget(self.fetch_gh_proxy_url_btn, 0, Qt.AlignmentFlag.AlignRight)
         self.auto_fetch_gh_proxy_url_opt.hBoxLayout.addSpacing(16)
 
-        self.goto_gh_proxy_link_btn = HyperlinkButton('https://ghproxy.link', gt('前往'), self)
+        self.goto_gh_proxy_link_btn = HyperlinkButton('https://ghproxy.link', gt(Lng.UI_K_60233828B6), self)
         self.auto_fetch_gh_proxy_url_opt.hBoxLayout.addWidget(self.goto_gh_proxy_link_btn, 0, Qt.AlignmentFlag.AlignRight)
         self.auto_fetch_gh_proxy_url_opt.hBoxLayout.addSpacing(16)
 
@@ -174,25 +165,25 @@ class SettingEnvInterface(VerticalScrollInterface):
         return web_group
 
     def _init_key_group(self) -> SettingCardGroup:
-        key_group = SettingCardGroup(gt('脚本按键'))
+        key_group = SettingCardGroup(gt(Lng.UI_SCRIPT_KEYS))
 
         self.key_start_running_input = KeySettingCard(
-            icon=FluentIcon.PLAY, title='开始运行', content='开始、暂停、恢复某个应用',
+            icon=FluentIcon.PLAY, title=gt(Lng.UI_START_RUNNING), content=gt(Lng.UI_K_251D95059C),
         )
         key_group.addSettingCard(self.key_start_running_input)
 
         self.key_stop_running_input = KeySettingCard(
-            icon=FluentIcon.CLOSE, title='停止运行', content='停止正在运行的应用，不能恢复'
+            icon=FluentIcon.CLOSE, title=gt(Lng.UI_K_1D4EA00630), content=gt(Lng.UI_K_F9544656C6)
         )
         key_group.addSettingCard(self.key_stop_running_input)
 
         self.key_screenshot_input = KeySettingCard(
-            icon=FluentIcon.CAMERA, title='游戏截图', content='用于开发、提交bug。会自动对UID打码，保存在 .debug/images/ 文件夹中'
+            icon=FluentIcon.CAMERA, title=gt(Lng.UI_GAME_SCREENSHOT), content=gt(Lng.UI_K_BA4EE66E7C)
         )
         key_group.addSettingCard(self.key_screenshot_input)
 
         self.key_debug_input = KeySettingCard(
-            icon=FluentIcon.MOVE, title='调试按钮', content='用于开发，部分应用开始调试'
+            icon=FluentIcon.MOVE, title=gt(Lng.UI_K_D568B83C5F), content=gt(Lng.UI_K_623724750F)
         )
         key_group.addSettingCard(self.key_debug_input)
 
@@ -200,7 +191,7 @@ class SettingEnvInterface(VerticalScrollInterface):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         VerticalScrollInterface.on_interface_shown(self)
@@ -214,7 +205,7 @@ class SettingEnvInterface(VerticalScrollInterface):
         self.key_screenshot_input.init_with_adapter(self.ctx.env_config.get_prop_adapter('key_screenshot'))
         self.key_debug_input.init_with_adapter(self.ctx.env_config.get_prop_adapter('key_debug'))
 
-        self.repository_url_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('repository_url'))
+        self.repository_type_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('repository_type'))
 
         self.force_update_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('force_update'))
         self.auto_update_code_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('auto_update_code'))
@@ -233,7 +224,7 @@ class SettingEnvInterface(VerticalScrollInterface):
 
     def _on_proxy_changed(self) -> None:
         """
-        代理发生改变
+        Proxy changed
         :return:
         """
         self.ctx.env_config.init_system_proxy()
@@ -243,7 +234,7 @@ class SettingEnvInterface(VerticalScrollInterface):
         self.gh_proxy_url_opt.init_with_adapter(self.ctx.env_config.get_prop_adapter('gh_proxy_url'))
 
     def _show_info_bar(self, title: str, content: str, duration: int = 20000):
-        """显示信息条"""
+        """Show info bar"""
         InfoBar.success(
             title=title,
             content=content,
@@ -255,7 +246,7 @@ class SettingEnvInterface(VerticalScrollInterface):
         ).setCustomBackgroundColor("white", "#202020")
 
     def on_pip_choose_best_clicked(self) -> None:
-        # 异步测速pip源，toast显示日志和结果
+        # pip，toast
         self._pip_speed_thread = PipSourceSpeedTestThread(self.ctx)
         self._pip_speed_thread.log_signal.connect(lambda label, ms: self._show_info_bar(
             title=f"测速：{label}",
@@ -266,7 +257,7 @@ class SettingEnvInterface(VerticalScrollInterface):
             self.ctx.env_config.pip_source = value
             self.pip_source_opt.setValue(value)
             self._show_info_bar(
-                title="测速结果",
+                title=gt(Lng.UI_K_27F9298782),
                 content=f"已选择最快的Pip源：{label}（{ms}ms）",
                 duration=3000
             )
@@ -274,7 +265,7 @@ class SettingEnvInterface(VerticalScrollInterface):
         self._pip_speed_thread.start()
 
     def on_cpython_build_choose_best_clicked(self) -> None:
-        # 异步测速python-build镜像源，toast显示日志和结果
+        # python-build，toast
         self._python_speed_thread = PythonSourceSpeedTestThread(self.ctx)
         self._python_speed_thread.log_signal.connect(lambda label, ms: self._show_info_bar(
             title=f"测速：{label}",
@@ -285,7 +276,7 @@ class SettingEnvInterface(VerticalScrollInterface):
             self.ctx.env_config.cpython_source = value
             self.cpython_source_opt.setValue(value)
             self._show_info_bar(
-                title="测速结果",
+                title=gt(Lng.UI_K_27F9298782),
                 content=f"已选择最快的Python下载源：{label}（{ms}ms）",
                 duration=3000
             )
@@ -294,7 +285,7 @@ class SettingEnvInterface(VerticalScrollInterface):
 
     def update_proxy_ui(self) -> None:
         """
-        更新代理设置的UI
+        UI
         :return:
         """
         if self.ctx.env_config.proxy_type == ProxyTypeEnum.GHPROXY.value.value:

@@ -5,12 +5,12 @@ from zzz_od.game_data.agent import Agent
 class PredefinedTeamInfo:
 
     def __init__(self, idx: int, name: str, auto_battle: str, agent_id_list: list[str]):
-        self.idx: int = idx  # 在编队数组里的下标
-        self.name: str = name  # 编队名称
-        self.agent_id_list: list[str] = list(agent_id_list)  # 代理人ID列表
+        self.idx: int = idx  # See code.
+        self.name: str = name  # See code.
+        self.agent_id_list: list[str] = list(agent_id_list)  # ID
         while len(self.agent_id_list) < 3:
             self.agent_id_list.append('unknown')
-        self.auto_battle: str = auto_battle  # 对应的自动战斗配置
+        self.auto_battle: str = auto_battle  # See code.
 
 
 class TeamConfig(YamlConfig):
@@ -40,7 +40,7 @@ class TeamConfig(YamlConfig):
 
     def update_team(self, team_info: PredefinedTeamInfo) -> None:
         """
-        更新一个配队
+        Update a team
         """
         team_list = self.team_list
         if team_info.idx >= len(self.team_list):
@@ -59,7 +59,6 @@ class TeamConfig(YamlConfig):
 
     def get_team_by_idx(self, team_idx: int) -> PredefinedTeamInfo | None:
         """
-        根据下标获取预备配队
         @param team_idx:
         @return:
         """
@@ -70,9 +69,8 @@ class TeamConfig(YamlConfig):
 
     def update_team_members(self, team_name: str, members: list[Agent]) -> None:
         """
-        更新某个配队的代理人
-        @param team_name: 配队名称
-        @param members: 代理人列表
+        @param team_name: 
+        @param members: 
         @return:
         """
         for team in self.team_list:

@@ -4,30 +4,31 @@ from one_dragon.base.operation.operation_round_result import OperationRoundResul
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class OpenCompendium(ZOperation):
 
     def __init__(self, ctx: ZContext):
         """
-        打开快捷手册
-        使用了打开菜单 会包含返回大世界的操作
+        Open the quick compendium
+        Uses open menu, which includes returning to the main world
         """
         ZOperation.__init__(
             self,
             ctx=ctx,
-            op_name=gt('打开快捷手册'),
+            op_name=gt(Lng.OP_OPEN_QUICK_MANUAL),
         )
 
-    @operation_node(name='打开菜单', is_start_node=True)
+    @operation_node(Lng.OP_K_5BF7867E33, is_start_node=True)
     def open_menu(self) -> OperationRoundResult:
         return self.round_by_goto_screen(screen_name='菜单')
 
-    @node_from(from_name='打开菜单')
-    @operation_node(name='点击更多')
+    @node_from(from_name=Lng.OP_K_5BF7867E33)
+    @operation_node(Lng.OP_K_D308EC249F)
     def click_more(self) -> OperationRoundResult:
         """
-        点击更多
+        Click more
         """
         area = self.ctx.screen_loader.get_area('菜单', '底部列表')
         return self.round_by_ocr_and_click(self.last_screenshot, '快捷手册', area=area,

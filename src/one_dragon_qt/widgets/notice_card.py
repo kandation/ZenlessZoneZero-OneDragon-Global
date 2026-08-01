@@ -19,7 +19,6 @@ from PySide6.QtCore import (
 )
 from PySide6.QtGui import (
     QColor,
-    QFont,
     QImage,
     QPainter,
     QPainterPath,
@@ -47,21 +46,25 @@ from qfluentwidgets import (
 )
 
 from one_dragon.utils import os_utils
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
+from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.services.styles_manager import OdQtStyleSheet
+from one_dragon_qt.utils.ui_font import make_ui_font
 from one_dragon_qt.utils.image_utils import scale_pixmap_for_high_dpi
 from one_dragon_qt.widgets.pivot import PhosPivot
 
 
 def get_notice_theme_palette():
-    """返回与主题相关的颜色配置。
+    """
+    Returns the theme-related color configuration.
 
-    返回:
+    Returns:
         dict: {
-            'tint': QColor,           # 背景半透明色
-            'title': str,             # 标题文本颜色
-            'date': str,              # 日期文本颜色
-            'shadow': QColor          # 外部阴影颜色
+            'tint': QColor,           # Background semi-transparent color
+            'title': str,             # Title text color
+            'date': str,              # Date text color
+            'shadow': QColor          # Outer shadow color
         }
     """
     if qconfig.theme == Theme.DARK:
@@ -71,7 +74,7 @@ def get_notice_theme_palette():
             'date': '#dddddd',
             'shadow': QColor(0, 0, 0, 170),
         }
-    # 主页公告卡统一使用深色玻璃风，避免亮底在浅色主题下影响可读性
+    # ，
     return {
         'tint': QColor(22, 24, 35, 190),
         'title': '#ffffff',
@@ -80,7 +83,7 @@ def get_notice_theme_palette():
     }
 
 class BannerImageLoader(QThread):
-    """异步banner图片加载器"""
+    """Asynchronous banner image loader"""
     image_loaded = Signal(QImage, str)  # image, url
     all_images_loaded = Signal()
 
@@ -92,78 +95,78 @@ class BannerImageLoader(QThread):
         self.total_count = len(banners)
 
     def run(self):
-        """异步加载所有banner图片"""
+        """Asynchronously load all banner images"""
         for banner in self.banners:
             try:
-                # 尝试从缓存加载图片
+                # See code.
                 cached_image = self._load_from_cache(banner["image"]["url"])
                 if cached_image:
                     self.image_loaded.emit(cached_image, banner["image"]["link"])
                 else:
-                    # 从网络下载图片
+                    # See code.
                     response = requests.get(banner["image"]["url"], timeout=5)
                     if response.status_code == 200:
                         image = QImage.fromData(response.content)
-                        # 保存到缓存
+                        # See code.
                         self._save_to_cache(banner["image"]["url"], response.content)
                         self.image_loaded.emit(image, banner["image"]["link"])
             except Exception as e:
-                log.error(f"加载banner图片失败: {e}")
+                log.error(*log_pt('Load banner image failed: %(p0)s', e))
 
             self.loaded_count += 1
 
         self.all_images_loaded.emit()
 
     def _get_cache_filename(self, url: str) -> str:
-        """根据URL生成缓存文件名"""
+        """Generate cache filename based on URL"""
         import hashlib
-        # 使用URL的MD5哈希作为文件名，保留原始扩展名
+        # URLMD5，
         url_hash = hashlib.md5(url.encode()).hexdigest()
-        # 尝试从URL获取扩展名
+        # URL
         ext = url.split('.')[-1].lower()
         if ext in ['png', 'jpg', 'jpeg', 'webp', 'gif']:
             return f"{url_hash}.{ext}"
         else:
-            return f"{url_hash}.png"  # 默认使用png扩展名
+            return f"{url_hash}.png"  # png
 
     def _get_cache_path(self, url: str) -> str:
-        """获取缓存文件的完整路径"""
+        """Get the full path of the cache file"""
         cache_filename = self._get_cache_filename(url)
         return os.path.join(DataFetcher.CACHE_DIR, cache_filename)
 
     def _load_from_cache(self, url: str) -> QImage | None:
-        """从缓存加载图片"""
+        """Load image from cache"""
         cache_path = self._get_cache_path(url)
         if os.path.exists(cache_path):
-            # 检查缓存是否过期（使用与JSON缓存相同的过期时间）
+            # （JSON）
             cache_mtime = os.path.getmtime(cache_path)
             if time.time() - cache_mtime < DataFetcher.CACHE_DURATION:
                 try:
                     image = QImage(cache_path)
                     if not image.isNull():
-                        log.debug(f"从缓存加载banner图片: {cache_path}")
+                        log.debug(*log_pt('Loaded banner image from cache: %(p0)s', cache_path))
                         return image
                 except Exception as e:
-                    log.error(f"从缓存加载图片失败: {e}")
+                    log.error(*log_pt('Failed to load image from cache: %(p0)s', e))
         return None
 
     def _save_to_cache(self, url: str, image_data: bytes):
-        """保存图片到缓存"""
+        """Save image to cache"""
         try:
             os.makedirs(DataFetcher.CACHE_DIR, exist_ok=True)
             cache_path = self._get_cache_path(url)
-            # 使用临时文件确保原子性写入
+            # See code.
             temp_path = cache_path + '.tmp'
             with open(temp_path, "wb") as f:
                 f.write(image_data)
-            # 原子性重命名
+            # See code.
             if os.path.exists(cache_path):
                 os.remove(cache_path)
             os.rename(temp_path, cache_path)
-            log.debug(f"banner图片已缓存: {cache_path}")
+            log.debug(*log_pt('Banner image cached: %(p0)s', cache_path))
         except Exception as e:
-            log.error(f"保存banner图片到缓存失败: {e}")
-            # 清理临时文件
+            log.error(*log_pt('Save banner image to cache failed: %(p0)s', e))
+            # See code.
             temp_path = self._get_cache_path(url) + '.tmp'
             if os.path.exists(temp_path):
                 with contextlib.suppress(builtins.BaseException):
@@ -171,7 +174,7 @@ class BannerImageLoader(QThread):
 
 
 class LeftRoundedClipEffect(QGraphicsEffect):
-    """QGraphicsEffect: 参照 PipWindow 的 clipPath 绘制方式裁剪左侧圆角。"""
+    """QGraphicsEffect: Clip the left rounded corners referring to the clipPath drawing method of PipWindow."""
 
     def __init__(self, radius: float, parent: QWidget | None = None):
         super().__init__(parent)
@@ -206,7 +209,7 @@ class LeftRoundedClipEffect(QGraphicsEffect):
 
 
 class RoundedBannerView(HorizontalFlipView):
-    """只保留左侧圆角的 Banner 视图"""
+    """Banner view that only keeps the left rounded corners"""
 
     def __init__(self, radius: int = 4, parent=None):
         super().__init__(parent)
@@ -215,22 +218,22 @@ class RoundedBannerView(HorizontalFlipView):
         self.setGraphicsEffect(LeftRoundedClipEffect(radius, self))
 
 
-# 增加了缓存机制, 有效期为3天, 避免每次都请求数据
-# 调整了超时时间, 避免网络问题导致程序启动缓慢
+# , 3,
+# ,
 class DataFetcher(QThread):
     data_fetched = Signal(dict)
 
     CACHE_DIR = os_utils.get_path_under_work_dir("notice_cache")
     CACHE_FILE = os.path.join(CACHE_DIR, "notice_cache.json")
-    CACHE_DURATION = 259200  # 缓存时间为3天
-    TIMEOUTNUM = 3  # 超时时间
+    CACHE_DURATION = 259200  # 3
+    TIMEOUTNUM = 3  # See code.
 
     def __init__(self, url, parent=None):
         super().__init__(parent)
         self.url = url
 
     def run(self):
-        # 确保缓存目录存在
+        # See code.
         self.ensure_cache_dir()
 
         try:
@@ -247,18 +250,18 @@ class DataFetcher(QThread):
                         cached_data = json.load(cache_file)
                         self.data_fetched.emit(cached_data)
                 except (FileNotFoundError, json.JSONDecodeError) as cache_error:
-                    log.error(f"读取缓存文件失败: {cache_error}")
+                    log.error(*log_pt('Failed to read cache file: %(p0)s', cache_error))
                     self.data_fetched.emit({"error": str(e)})
             else:
                 self.data_fetched.emit({"error": str(e)})
 
     def ensure_cache_dir(self):
-        """确保缓存目录存在"""
+        """Ensure the cache directory exists"""
         try:
             os.makedirs(DataFetcher.CACHE_DIR, exist_ok=True)
-            log.debug(f"缓存目录已确保存在: {DataFetcher.CACHE_DIR}")
+            log.debug(*log_pt('Cache directory ensured: %(p0)s', DataFetcher.CACHE_DIR))
         except Exception as e:
-            log.error(f"创建缓存目录失败: {e}")
+            log.error(*log_pt('Create cache directory failed: %(p0)s', e))
 
     def is_cache_valid(self):
         if not os.path.exists(DataFetcher.CACHE_FILE):
@@ -267,7 +270,7 @@ class DataFetcher(QThread):
             cache_mtime = os.path.getmtime(DataFetcher.CACHE_FILE)
             return time.time() - cache_mtime < DataFetcher.CACHE_DURATION
         except OSError as e:
-            log.error(f"检查缓存文件时间失败: {e}")
+            log.error(*log_pt('Failed to check cache file time: %(p0)s', e))
             return False
 
     def save_cache(self, data):
@@ -275,9 +278,9 @@ class DataFetcher(QThread):
             self.ensure_cache_dir()
             with open(DataFetcher.CACHE_FILE, "w", encoding="utf-8") as cache_file:
                 json.dump(data, cache_file, ensure_ascii=False, indent=2)
-            log.debug(f"JSON缓存已保存: {DataFetcher.CACHE_FILE}")
+            log.debug(*log_pt('JSON cache saved: %(p0)s', DataFetcher.CACHE_FILE))
         except Exception as e:
-            log.error(f"保存JSON缓存失败: {e}")
+            log.error(*log_pt('Save JSON cache failed: %(p0)s', e))
 
     def download_related_files(self, data):
         for file_url in data.get("related_files", []):
@@ -288,15 +291,15 @@ class DataFetcher(QThread):
                 response.raise_for_status()
                 with open(file_path, "wb") as file:
                     file.write(response.content)
-                log.debug(f"相关文件已下载: {file_path}")
+                log.debug(*log_pt('Related files downloaded: %(p0)s', file_path))
             except requests.RequestException as e:
-                log.error(f"下载相关文件失败: {e}")
+                log.error(*log_pt('Failed to download related file: %(p0)s', e))
             except Exception as e:
-                log.error(f"保存相关文件失败: {e}")
+                log.error(*log_pt('Save related files failed: %(p0)s', e))
 
 
 class AcrylicBackground(QWidget):
-    """“虚化”背景：半透明底色 + 轻噪声 + 细描边"""
+    """"Blur" background: semi-transparent base color + light noise + thin stroke"""
 
     def __init__(self, parent=None, radius: int = 4, tint: QColor | None = None):
         super().__init__(parent)
@@ -322,17 +325,17 @@ class AcrylicBackground(QWidget):
         path = QPainterPath()
         path.addRoundedRect(rectF, self.radius, self.radius)
 
-        # 半透明底色
+        # See code.
         painter.fillPath(path, self.tint)
 
-        # 轻度噪声覆盖
+        # See code.
         painter.save()
         painter.setClipPath(path)
         painter.setOpacity(0.05)
         painter.drawTiledPixmap(self.rect(), self._noise_tile)
         painter.restore()
 
-        # 细描边
+        # See code.
         painter.setPen(QColor(255, 255, 255, 36))
         painter.drawPath(path)
 
@@ -343,8 +346,8 @@ class NoticeCard(SimpleCardWidget):
         self._acrylic = None
         self.fetcher = None
         self.setBorderRadius(8)
-        self.setFixedSize(589, 150)  # 左右布局：Banner 225x150 (3:2) + 新闻区 364x150
-        self.mainLayout = QHBoxLayout(self)  # 改为水平布局
+        self.setFixedSize(589, 150)  # ：Banner 225x150 (3:2) +  364x150
+        self.mainLayout = QHBoxLayout(self)  # See code.
         self.mainLayout.setContentsMargins(0, 0, 0, 0)
         self.mainLayout.setSpacing(0)
 
@@ -353,30 +356,30 @@ class NoticeCard(SimpleCardWidget):
         self._banner_loader = None
         self._is_loading_banners = False
 
-        # 自动滚动定时器
+        # See code.
         self.auto_scroll_timer = QTimer()
         self.auto_scroll_timer.timeout.connect(self.scrollNext)
-        self.auto_scroll_interval = 5000  # 5秒滚动一次
+        self.auto_scroll_interval = 5000  # 5
         self.auto_scroll_enabled = True
 
-        # 显示/隐藏状态
+        # /
         self._notice_enabled = True
 
-        # 应用样式
+        # See code.
         OdQtStyleSheet.NOTICE_CARD.apply(self)
 
-        # 初始化和显示
+        # See code.
         self._create_components()
         self.setup_ui()
         self.fetch_data()
 
-        # 主题设置
+        # See code.
         qconfig.themeChanged.connect(self._on_theme_changed)
         self.apply_theme_colors()
         self.update()
 
     def set_notice_enabled(self, enabled: bool):
-        """设置公告是否启用"""
+        """Set whether the notice is enabled"""
         if self._notice_enabled == enabled:
             return
 
@@ -384,15 +387,15 @@ class NoticeCard(SimpleCardWidget):
         self._apply_visibility_state()
 
     def _apply_visibility_state(self):
-        """应用可见性状态"""
+        """Apply visibility state"""
         if self._notice_enabled:
             self.show()
         else:
             self.hide()
 
     def _create_components(self):
-        """创建组件"""
-        # 亚克力背景层
+        """Create components"""
+        # See code.
         palette = get_notice_theme_palette()
         self._acrylic = AcrylicBackground(self, radius=8, tint=palette['tint'])
         self._acrylic.stackUnder(self)
@@ -401,7 +404,7 @@ class NoticeCard(SimpleCardWidget):
         return QColor(0, 0, 0, 24)
 
     def fetch_data(self):
-        # 如果已有fetcher在运行，先停止它
+        # fetcher，
         if self.fetcher is not None:
             if self.fetcher.isRunning():
                 self.fetcher.quit()
@@ -409,7 +412,7 @@ class NoticeCard(SimpleCardWidget):
             self.fetcher.deleteLater()
 
         self.fetcher = DataFetcher(url=self.notice_url, parent=self)
-        # 使用队列连接确保线程安全
+        # See code.
         self.fetcher.data_fetched.connect(
             self.handle_data,
             Qt.ConnectionType.QueuedConnection
@@ -426,12 +429,12 @@ class NoticeCard(SimpleCardWidget):
 
     def load_banners_async(self, banners):
         """
-        异步加载banner图片
+        Asynchronously load banner images
         """
         if self._is_loading_banners or not banners:
             return
 
-        # 清空现有的banners，准备加载新的
+        # banners，
         self.banners.clear()
         self.banner_urls.clear()
 
@@ -445,7 +448,7 @@ class NoticeCard(SimpleCardWidget):
         self._banner_loader.start()
 
     def _on_banner_image_loaded(self, image: QImage, url: str):
-        """单个banner图片加载完成的回调"""
+        """Callback for a single banner image loaded"""
         pixmap = QPixmap.fromImage(image)
         pixmap = scale_pixmap_for_high_dpi(
             pixmap,
@@ -456,15 +459,15 @@ class NoticeCard(SimpleCardWidget):
         self.banners.append(pixmap)
         self.banner_urls.append(url)
 
-        # 实时更新UI显示新加载的图片
+        # UI
         self.flipView.addImages([pixmap])
 
     def _on_all_banners_loaded(self):
-        """所有banner图片加载完成的回调"""
+        """Callback when all banner images have been loaded"""
         self.update_ui()
 
     def _on_banner_loading_finished(self):
-        """banner加载线程结束的回调"""
+        """Callback when banner loading thread finishes"""
         self._is_loading_banners = False
         if self._banner_loader:
             self._banner_loader.deleteLater()
@@ -485,23 +488,23 @@ class NoticeCard(SimpleCardWidget):
                 })
 
     def setup_ui(self):
-        # 创建左右布局容器
+        # See code.
         content_widget = QWidget()
         h_layout = QHBoxLayout(content_widget)
         h_layout.setContentsMargins(0, 0, 0, 0)
         h_layout.setSpacing(0)
 
-        # 左侧 Banner - 宽度 225px，高度 150px (3:2)
+        # Banner -  225px， 150px (3:2)
         self.banner_wrapper = QWidget()
         self.banner_wrapper.setFixedSize(QSize(225, 150))
-        # 使其可追踪鼠标进入离开事件
+        # See code.
         self.banner_wrapper.setAttribute(Qt.WidgetAttribute.WA_Hover, True)
         self.banner_wrapper.installEventFilter(self)
         banner_layout = QVBoxLayout(self.banner_wrapper)
         banner_layout.setContentsMargins(0, 0, 0, 0)
         banner_layout.setSpacing(0)
 
-        # Banner 视图
+        # Banner
         self.flipView = RoundedBannerView(radius=8)
         self.flipView.addImages(self.banners)
         self.flipView.setItemSize(QSize(225, 150))
@@ -509,10 +512,10 @@ class NoticeCard(SimpleCardWidget):
         self.flipView.itemClicked.connect(self.open_banner_link)
         banner_layout.addWidget(self.flipView)
 
-        # 监听 FlipView 的页面变化，用于同步 PipsPager
+        # FlipView ， PipsPager
         self.flipView.currentIndexChanged.connect(self._on_banner_index_changed)
 
-        # PipsPager - 页面指示器
+        # PipsPager -
         self.pipsPager = PipsPager(self.banner_wrapper)
         self.pipsPager.setPageNumber(len(self.banners) if self.banners else 1)
         self.pipsPager.setVisibleNumber(min(8, len(self.banners) if self.banners else 1))
@@ -521,7 +524,7 @@ class NoticeCard(SimpleCardWidget):
         self.pipsPager.setCurrentIndex(0)
         self.pipsPager.currentIndexChanged.connect(self._on_pips_index_changed)
 
-        # 外壳（带半透明背景与圆角）
+        # （）
         self.pipsHolder = QWidget(self.banner_wrapper)
         self.pipsHolder.setObjectName("pipsHolder")
         holder_layout = QHBoxLayout(self.pipsHolder)
@@ -532,49 +535,49 @@ class NoticeCard(SimpleCardWidget):
         self.pipsHolder.installEventFilter(self)
         self.pipsHolder.raise_()
 
-        # 悬停显示/自动隐藏 定时器
+        # /
         self._pips_hide_timer = QTimer(self)
         self._pips_hide_timer.setSingleShot(True)
         self._pips_hide_timer.timeout.connect(lambda: self.pipsHolder.hide())
 
-        # 样式
+        # See code.
         self._apply_pips_theme_style()
-        # 初始默认隐藏 pips
+        # pips
         self.pipsHolder.hide()
 
-        # 将左侧 Banner 添加到水平布局
+        # Banner
         h_layout.addWidget(self.banner_wrapper)
 
-        # 启动自动滚动（延迟5秒开始）
+        # （5）
         if len(self.banners) > 1:
             QTimer.singleShot(5000, self._start_auto_scroll)
 
-        # 右侧新闻区域
+        # See code.
         right_area = QWidget()
         right_layout = QVBoxLayout(right_area)
         right_layout.setContentsMargins(8, 8, 8, 8)
         right_layout.setSpacing(8)
 
-        # 上方标题 - Pivot 标签页
+        # - Pivot
         self.pivot = PhosPivot()
         self.pivot.setFixedHeight(36)
-        # 与下方列表项左侧文本起点对齐：右侧区域左边距 8 + 列表文本内边距 12 = 20
+        # ： 8 +  12 = 20
         self.pivot.hBoxLayout.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         self.pivot.hBoxLayout.setContentsMargins(12, 0, 0, 0)
         right_layout.addWidget(self.pivot)
 
-        # 下方链接列表
+        # See code.
         self.stackedWidget = QStackedWidget(self)
         self.stackedWidget.setContentsMargins(0, 0, 0, 0)
-        # 占据剩余空间
+        # See code.
         self.stackedWidget.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
-        # 创建三个列表组件
+        # See code.
         widgets = [ListWidget() for _ in range(3)]
         self.announcementsWidget, self.softwareResearchWidget, self.gameGuidesWidget = widgets
 
         types = ["announcements", "software_research", "game_guides"]
-        type_names = ["公告要闻", "软件科研", "游戏攻略"]
+        type_names = [gt('Announcements'), gt('Software Research'), gt('Game Guide')]
 
         for widget, post_type, name in zip(widgets, types, type_names, strict=False):
             widget.setSpacing(0)
@@ -591,42 +594,42 @@ class NoticeCard(SimpleCardWidget):
         self.pivot.setCurrentItem(self.announcementsWidget.objectName())
         right_layout.addWidget(self.stackedWidget)
 
-        # 将右侧区域添加到水平布局，占据剩余宽度
+        # ，
         h_layout.addWidget(right_area, stretch=1)
 
-        # 将整个内容区域添加到主布局
+        # See code.
         self.mainLayout.addWidget(content_widget)
 
     def eventFilter(self, obj, e):
         if obj is getattr(self, 'banner_wrapper', None):
             et = e.type()
-            # 悬停控制 pips 显示/隐藏
+            # pips /
             if et in (QEvent.Type.Enter, QEvent.Type.HoverEnter):
                 self.pipsHolder.show()
                 self._pips_hide_timer.stop()
             elif et in (QEvent.Type.Leave, QEvent.Type.HoverLeave):
-                self._pips_hide_timer.start(2000)  # 2s 后隐藏
-        # pipsHolder 尺寸变化时自动重新定位（底部居中）
+                self._pips_hide_timer.start(2000)  # 2s
+        # pipsHolder （）
         elif obj is getattr(self, 'pipsHolder', None):
             if e.type() == QEvent.Type.Resize:
                 self._update_pips_position()
         return super().eventFilter(obj, e)
 
     def update_ui(self):
-        # 清空现有内容，避免重复添加
+        # ，
         self.flipView.clear()
         self.flipView.addImages(self.banners)
 
-        # 更新PipsPager
+        # PipsPager
         self.pipsPager.setPageNumber(len(self.banners) if self.banners else 1)
         self.pipsPager.setVisibleNumber(min(8, len(self.banners) if self.banners else 1))
         self.pipsPager.setCurrentIndex(0)
 
-        # 启动自动滚动
+        # See code.
         if len(self.banners) > 1 and self.auto_scroll_enabled:
             self._start_auto_scroll()
 
-        # 清空并重新添加posts
+        # posts
         widgets = [self.announcementsWidget, self.softwareResearchWidget, self.gameGuidesWidget]
         types = ["announcements", "software_research", "game_guides"]
 
@@ -635,7 +638,7 @@ class NoticeCard(SimpleCardWidget):
             self.add_posts_to_widget(widget, post_type)
 
     def apply_theme_colors(self):
-        """在现有样式后附加文本颜色规则，确保覆盖资源 QSS。"""
+        """Append text color rules after existing styles to override resource QSS."""
         palette = get_notice_theme_palette()
         extra = (
             f"\nQWidget#title, QLabel#title{{color:{palette['title']} !important;}}"
@@ -651,17 +654,17 @@ class NoticeCard(SimpleCardWidget):
         self._apply_pips_theme_style()
 
     def _apply_pips_theme_style(self):
-        """根据当前主题应用 pipsHolder 样式（浅色白底+阴影，深色黑半透明）"""
+        """Apply pipsHolder style based on current theme (light: white background + shadow, dark: black semi-transparent)"""
         is_dark = qconfig.theme == Theme.DARK
         if is_dark:
             bg = 'rgba(0,0,0,110)'
-            shadow = '0 0 0 0 rgba(0,0,0,0)'  # 不额外加
+            shadow = '0 0 0 0 rgba(0,0,0,0)'  # See code.
         else:
-            # 白色半透明 + 轻投影增强可见性
+            # +
             bg = 'rgba(255,255,255,180)'
-            # 使用自定义阴影（通过盒阴影模拟，Qt 样式对 box-shadow 支持有限，退化为边框方案）
+            # （，Qt  box-shadow ，）
             shadow = "1px solid rgba(0,0,0,35)"
-        # 采用边框方式模拟浅色模式下的描边
+        # See code.
         self.pipsHolder.setStyleSheet(f"""
             QWidget#pipsHolder {{
                 background: {bg};
@@ -679,32 +682,32 @@ class NoticeCard(SimpleCardWidget):
             self.flipView.blockSignals(False)
 
     def _start_auto_scroll(self):
-        """启动自动滚动"""
+        """Start auto scroll"""
         if self.auto_scroll_enabled and len(self.banners) > 1:
             self.auto_scroll_timer.start(self.auto_scroll_interval)
 
     def _stop_auto_scroll(self):
-        """停止自动滚动"""
+        """Stop auto scroll"""
         self.auto_scroll_timer.stop()
 
     def _pause_auto_scroll(self, duration=10000):
-        """暂停自动滚动一段时间（用户交互时）"""
+        """Pause auto-scroll for a period (user interaction)"""
         self._stop_auto_scroll()
         if self.auto_scroll_enabled:
             QTimer.singleShot(duration, self._start_auto_scroll)
 
     def _on_banner_index_changed(self, index):
-        """Banner页面改变时同步PipsPager"""
+        """BannerPipsPager"""
         self.pipsPager.setCurrentIndex(index)
 
     def _on_pips_index_changed(self, index):
-        """PipsPager点击时切换Banner并暂停自动滚动"""
+        """PipsPagerBanner"""
         if index < len(self.banners):
             self.flipView.setCurrentIndex(index)
-            self._pause_auto_scroll()  # 用户手动操作时暂停自动滚动
+            self._pause_auto_scroll()  # See code.
 
     def _update_pips_position(self):
-        """在 banner 内部重新定位 pips 位置 (底部居中)"""
+        """banner  pips  ()"""
         bw = self.banner_wrapper.width()
         bh = self.banner_wrapper.height()
         hw = self.pipsHolder.width()
@@ -714,7 +717,7 @@ class NoticeCard(SimpleCardWidget):
         self.pipsHolder.raise_()
 
     def set_auto_scroll_enabled(self, enabled: bool):
-        """设置自动滚动开关"""
+        """Set auto scroll enabled"""
         self.auto_scroll_enabled = enabled
         if enabled and len(self.banners) > 1:
             self._start_auto_scroll()
@@ -722,7 +725,7 @@ class NoticeCard(SimpleCardWidget):
             self._stop_auto_scroll()
 
     def set_auto_scroll_interval(self, interval: int):
-        """设置自动滚动间隔（毫秒）"""
+        """Set auto-scroll interval (milliseconds)"""
         self.auto_scroll_interval = interval
         if self.auto_scroll_timer.isActive():
             self._stop_auto_scroll()
@@ -742,7 +745,7 @@ class NoticeCard(SimpleCardWidget):
         self.pivot.setCurrentItem(widget.objectName())
 
     def resizeEvent(self, event):
-        # 背景层充满圆角卡片
+        # See code.
         if self._acrylic:
             self._acrylic.setGeometry(self.rect())
         return SimpleCardWidget.resizeEvent(self, event)
@@ -764,39 +767,39 @@ class NoticeCard(SimpleCardWidget):
 
 
 class NoticePostDelegate(QStyledItemDelegate):
-    """公告列表项代理 - 直接绘制，避免创建 widget"""
+    """Notice list item delegate - draw directly, avoid creating widgets"""
 
     def __init__(self, parent=None):
         QStyledItemDelegate.__init__(self, parent)
-        self.title_font = QFont("Microsoft YaHei", 10)
-        self.date_font = QFont("Microsoft YaHei", 10)
+        self.title_font = make_ui_font(10)
+        self.date_font = make_ui_font(10)
         self._hover_row = -1
 
     def setHoverRow(self, row: int):
-        """设置悬停行号（兼容 qfluentwidgets ListWidget）"""
+        """Set hover row index (compatible with qfluentwidgets ListWidget)"""
         self._hover_row = row
 
     def setPressedRow(self, row: int):
-        """兼容 qfluentwidgets ListWidget"""
+        """qfluentwidgets ListWidget"""
         pass
 
     def setSelectedRows(self, indexes):
-        """兼容 qfluentwidgets ListWidget"""
+        """qfluentwidgets ListWidget"""
         pass
 
     def paint(self, painter: QPainter, option, index):
-        # 初始化绘制选项
+        # See code.
         painter.save()
 
-        # 设置背景透明
+        # See code.
         painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
 
-        # 获取数据
+        # See code.
         palette = get_notice_theme_palette()
         title = index.data(Qt.ItemDataRole.DisplayRole)
         date = index.data(Qt.ItemDataRole.UserRole)
 
-        # 计算布局
+        # See code.
         rect = option.rect
         left_padding = 12
         right_padding = 12
@@ -813,17 +816,17 @@ class NoticePostDelegate(QStyledItemDelegate):
         title_rect = QRect(title_left, top, title_width, height)
         date_rect = QRect(date_left, top, date_width, height)
 
-        # 绘制标题（不使用省略号，让标题自然延伸）
+        # （，）
         painter.setFont(self.title_font)
         painter.setPen(QColor(palette['title']))
         painter.drawText(title_rect, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, title)
 
-        # 绘制日期（后绘制，会覆盖延伸过来的标题文本）
+        # （，）
         painter.setFont(self.date_font)
         painter.setPen(QColor(palette['date']))
         painter.drawText(date_rect, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, date)
 
-        # 悬停效果
+        # See code.
         if option.state & QStyle.StateFlag.State_MouseOver or index.row() == self._hover_row:
             painter.fillRect(rect, QColor(255, 255, 255, 20))
 

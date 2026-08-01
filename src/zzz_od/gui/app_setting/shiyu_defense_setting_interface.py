@@ -16,6 +16,7 @@ from zzz_od.application.shiyu_defense.shiyu_defense_run_record import (
     ShiyuDefenseRunRecord,
 )
 from zzz_od.game_data.agent import DmgTypeEnum
+from one_dragon.i18n import Lng
 
 if TYPE_CHECKING:
     from zzz_od.context.zzz_context import ZContext
@@ -30,7 +31,7 @@ class ShiyuDefenseSettingInterface(VerticalScrollInterface, GroupIdMixin):
             self,
             object_name='zzz_shiyu_defense_setting_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='式舆防卫战'
+            nav_text_cn=Lng.GAME_SHIYU_DEFENSE
         )
 
         self.config: ShiyuDefenseConfig | None = None
@@ -40,8 +41,8 @@ class ShiyuDefenseSettingInterface(VerticalScrollInterface, GroupIdMixin):
         content_widget = Column()
 
         self.critical_reset_opt = PushSettingCard(
-            icon=FluentIcon.SYNC, title='剧变节点 重置运行记录',
-            text='重置'
+            icon=FluentIcon.SYNC, title=gt(Lng.UI_CRITICAL_NODE_RESET_RUN_RECORDS),
+            text=gt('Reset')
         )
         self.critical_reset_opt.clicked.connect(self._on_critical_reset_clicked)
         content_widget.add_widget(self.critical_reset_opt)

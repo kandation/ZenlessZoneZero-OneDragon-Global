@@ -1,7 +1,9 @@
 from enum import Enum
+from typing import Optional
 
 from one_dragon.base.config.config_item import ConfigItem
 from one_dragon.base.config.yaml_config import YamlConfig
+from one_dragon.i18n import Lng
 
 
 class GamePlatformEnum(Enum):
@@ -11,33 +13,25 @@ class GamePlatformEnum(Enum):
 
 class GameLanguageEnum(Enum):
 
-    CN = ConfigItem('简体中文', 'cn')
+    CN = ConfigItem(Lng.UI_K_D688A3A4D0, 'cn')
     EN = ConfigItem('English', 'en')
+    TH = ConfigItem('Thai', 'th')
 
 
 class GameRegionEnum(Enum):
 
-    CN = ConfigItem('国服', 'cn')
-    CNB = ConfigItem('B服', 'cn_b')
-    AMERICA = ConfigItem('美服', 'us')
-    EUROPE = ConfigItem('欧服', 'eu')
-    ASIA = ConfigItem('亚服', 'asia')
-    TWHKMO = ConfigItem('港澳台服', 'twhkmo')
+    CN = ConfigItem(Lng.UI_K_1527BC689D, 'cn')
+    CNB = ConfigItem(Lng.UI_K_A90228706B, 'cn_b')
+    AMERICA = ConfigItem(Lng.UI_K_FF72C5A9C3, 'us')
+    EUROPE = ConfigItem(Lng.UI_K_2096AA233D, 'eu')
+    ASIA = ConfigItem(Lng.UI_K_0287A01467, 'asia')
+    TWHKMO = ConfigItem(Lng.UI_K_008477F7F0, 'twhkmo')
 
 
 class GameAccountConfig(YamlConfig):
 
     def __init__(self, instance_idx: int):
         YamlConfig.__init__(self, 'game_account', instance_idx=instance_idx)
-
-    @classmethod
-    def is_different_game_path(cls, current_idx: int, next_idx: int) -> bool:
-        """
-        判断两个实例配置的游戏路径是否不同
-        """
-        current_game_path = cls(current_idx).game_path
-        next_game_path = cls(next_idx).game_path
-        return bool(current_game_path and next_game_path and current_game_path != next_game_path)
 
     @property
     def platform(self) -> str:
@@ -110,12 +104,6 @@ class GameAccountConfig(YamlConfig):
     @bilibili_account_name.setter
     def bilibili_account_name(self, new_value: str) -> None:
         self.update('bilibili_account_name', new_value)
-
-    @property
-    def has_login_info(self) -> bool:
-        if self.game_region == GameRegionEnum.CNB.value.value:
-            return bool(self.bilibili_account_name.strip())
-        return bool(self.account.strip() and self.password.strip())
 
     @property
     def game_refresh_hour_offset(self) -> int:

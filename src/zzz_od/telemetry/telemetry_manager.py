@@ -1,6 +1,6 @@
 """
-遥测管理器
-仅上报日活（app_launched）和应用关闭（app_shutdown），附带版本信息。
+Telemetry manager
+Only reports daily active users (app_launched) and application shutdown (app_shutdown), with version info.
 """
 import platform
 import time
@@ -8,6 +8,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
+from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
 from .aliyun_web_tracking import AliyunWebTrackingClient
@@ -19,7 +20,7 @@ ALIYUN_WEB_TRACKING_ENDPOINT = (
 
 
 class TelemetryManager:
-    """遥测管理器"""
+    """Telemetry manager"""
 
     def __init__(self, context) -> None:
         self.ctx = context
@@ -33,10 +34,10 @@ class TelemetryManager:
         self._launcher_version: str = ""
         self._aliyun_client: AliyunWebTrackingClient | None = None
 
-    # ---- 公开接口 ----
+    # ----  ----
 
     def initialize(self) -> bool:
-        """初始化遥测，发送 app_launched"""
+        """Initialize telemetry, send app_launched"""
         try:
             self._user_id = self._generate_user_id()
             self._app_version = self._get_app_version()
@@ -54,11 +55,11 @@ class TelemetryManager:
             log.debug("Telemetry initialized")
             return True
         except Exception as e:
-            log.debug(f"Telemetry init failed: {e}")
+            log.debug(*log_pt('Telemetry init failed: %(p0)s', e))
             return False
 
     def shutdown(self) -> None:
-        """关闭遥测，发送 app_shutdown"""
+        """Shutdown telemetry, send app_shutdown"""
         if not self._initialized:
             return
         try:
@@ -68,14 +69,14 @@ class TelemetryManager:
             })
             log.debug("Telemetry shutdown")
         except Exception as e:
-            log.debug(f"Telemetry shutdown failed: {e}")
+            log.debug(*log_pt('Telemetry shutdown failed: %(p0)s', e))
         finally:
             self._initialized = False
 
     def is_enabled(self) -> bool:
         return self._initialized
 
-    # ---- 内部方法 ----
+    # ----  ----
 
     def _send_event(self, event_name: str, extra: dict[str, Any]) -> None:
         if not self._aliyun_client:
@@ -106,7 +107,7 @@ class TelemetryManager:
         return "unknown"
 
     def _get_commit_version(self) -> str:
-        """通过 git_service 获取当前 HEAD 的短 commit hash"""
+        """git_service  HEAD  commit hash"""
         return self.ctx.git_service.get_head_commit_id(short=True) or "unknown"
 
     @staticmethod

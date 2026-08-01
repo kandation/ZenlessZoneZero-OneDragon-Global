@@ -6,6 +6,7 @@ from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cv2_utils, str_utils
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.charge_plan import charge_plan_const
 from zzz_od.application.charge_plan.charge_plan_config import (
@@ -14,11 +15,12 @@ from zzz_od.application.charge_plan.charge_plan_config import (
 )
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class Coupon(ZOperation):
     """
-    处理家政券使用的操作
+    Handle coupon usage operations
     """
 
     STATUS_COUPON_AVAILABLE: ClassVar[str] = '可以使用家政券'
@@ -36,21 +38,21 @@ class Coupon(ZOperation):
         self.coupon_num: Optional[int] = None
         self.can_use_times: int = 0
 
-    # 识别数量有问题，直接使用
-    # @operation_node(name='识别家政券数量', is_start_node=True)
+    # ，
+    # @operation_node(Lng.OP_K_A2B3B3B014, is_start_node=True)
     def check_coupon_num(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('家政券', '数量')
         part = cv2_utils.crop_image_only(self.last_screenshot, area.rect)
         ocr_result = self.ctx.ocr.run_ocr_single_line(part)
         self.coupon_num = str_utils.get_positive_digits(ocr_result, None)
         if self.coupon_num is None:
-            log.error('未识别到家政券数量')
+            log.error(*log_nt('Failed to recognize household coupon count'))
             return self.round_success(Coupon.STATUS_CONTINUE_RUN_WITH_CHARGE)
         if self.coupon_num == 0:
-            log.info('家政券数量为 0')
+            log.info(*log_nt('Housekeeping vouchers count is 0'))
             return self.round_success(Coupon.STATUS_CONTINUE_RUN_WITH_CHARGE)
 
-        log.info('家政券数量 %d', self.coupon_num)
+        log.info(*log_nt('Housekeeping vouchers count: %(p0)d', p0=self.coupon_num))
 
         max_need_use_times = self.plan.plan_times - self.plan.run_times
 
@@ -61,9 +63,9 @@ class Coupon(ZOperation):
 
         return self.round_success(Coupon.STATUS_COUPON_AVAILABLE)
 
-    # @node_from(from_name='识别家政券数量', status=STATUS_COUPON_AVAILABLE)
-    @node_from(from_name='关闭弹窗', status=STATUS_COUPON_AVAILABLE)
-    @operation_node(name='使用', is_start_node=True)
+    # @node_from(from_name=Lng.OP_K_A2B3B3B014, status=STATUS_COUPON_AVAILABLE)
+    @node_from(from_name=Lng.OP_K_3B02248CA3, status=STATUS_COUPON_AVAILABLE)
+    @operation_node(Lng.OP_K_ECFF77A8D4, is_start_node=True)
     def use_coupon(self) -> OperationRoundResult:
         result = self.round_by_click_area('家政券', '使用')
         if result.is_success:
@@ -71,8 +73,8 @@ class Coupon(ZOperation):
 
         return self.round_retry(result.status, wait=1)
 
-    @node_from(from_name='使用')
-    @operation_node(name='确认')
+    @node_from(from_name=Lng.OP_K_ECFF77A8D4)
+    @operation_node(Lng.OP_CONFIRM)
     def confirm_use_coupon(self) -> OperationRoundResult:
         result = self.round_by_find_and_click_area(self.last_screenshot, '家政券', '确认')
         if result.is_success:
@@ -85,8 +87,8 @@ class Coupon(ZOperation):
             else:
                 return self.round_success()
 
-    @node_from(from_name='确认', status=STATUS_COUPON_AVAILABLE)
-    @operation_node(name='关闭弹窗')
+    @node_from(from_name=Lng.OP_CONFIRM, status=STATUS_COUPON_AVAILABLE)
+    @operation_node(Lng.OP_K_3B02248CA3)
     def close_coupon_window(self) -> OperationRoundResult:
         result = self.round_by_find_area(self.last_screenshot, '家政券', '绳网信用')
         if result.is_success:
@@ -102,7 +104,6 @@ class Coupon(ZOperation):
 
 def __debug_charge():
     """
-    测试电量识别
     @return:
     """
     ctx = ZContext()

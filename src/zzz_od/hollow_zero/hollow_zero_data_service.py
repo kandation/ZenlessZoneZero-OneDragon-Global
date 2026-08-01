@@ -4,6 +4,7 @@ from typing import List, Optional, Tuple
 
 from one_dragon.utils import os_utils, yaml_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.hollow_zero.game_data.hollow_zero_event import HallowZeroEvent, HollowZeroEntry
 from zzz_od.hollow_zero.game_data.hollow_zero_resonium import Resonium
@@ -12,12 +13,12 @@ from zzz_od.hollow_zero.game_data.hollow_zero_resonium import Resonium
 class HallowZeroDataService:
 
     def __init__(self):
-        # 事件
+        # See code.
         self.normal_events: List[HallowZeroEvent] = []
         self.entry_list: List[HollowZeroEntry] = []
         self.name_2_entry: dict[str, HollowZeroEntry] = {}
 
-        # 鸣徽
+        # See code.
         self.resonium_list: List[Resonium] = []
         self.resonium_cate_list: List[str] = []
         self.cate_2_resonium: dict[str, List[Resonium]] = {}
@@ -44,11 +45,11 @@ class HallowZeroDataService:
                         e.on_the_right = True
                     self.normal_events = self.normal_events + events
             except Exception:
-                log.error(f'文件读取失败 {file_path}', exc_info=True)
+                log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def get_normal_event_by_name(self, event_name: str) -> Optional[HallowZeroEvent]:
         """
-        通过事件名称获取事件
+        Get event by event name
         """
         for event in self.normal_events:
             if event.event_name == event_name:
@@ -70,7 +71,7 @@ class HallowZeroDataService:
                     self.entry_list.append(entry)
                     self.name_2_entry[entry.entry_name] = entry
         except Exception:
-            log.error(f'文件读取失败 {file_path}', exc_info=True)
+            log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def get_entry_by_name(self, entry_name: str) -> Optional[HollowZeroEntry]:
         return self.name_2_entry.get(entry_name, None)
@@ -96,18 +97,18 @@ class HallowZeroDataService:
                     else:
                         self.cate_2_resonium[item.category].append(item)
         except Exception:
-            log.error(f'文件读取失败 {file_path}', exc_info=True)
+            log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
     def match_resonium_by_ocr(self, cate_ocr: str, name_ocr: str) -> Optional[Resonium]:
-        log.info('当前识别 %s %s', cate_ocr, name_ocr)
+        log.info(*log_nt('Current recognition %(p0)s %(p1)s', p0=cate_ocr, p1=name_ocr))
         category_list = [gt(i, 'game') for i in self.resonium_cate_list]
         results = difflib.get_close_matches(cate_ocr, category_list, n=2, cutoff=0.5)
 
         if results is None or len(results) == 0:
-            log.info('匹配结果 无')
+            log.info(*log_nt('Match result: none'))
             return None
 
-        # 强x会同时匹配到强袭和顽强 这里用字符顺序顺序额外判断一下
+        # x
         if len(results) == 2:
             if len(cate_ocr) > 1 and cate_ocr[1] == '_':
                 if results[0].startswith(cate_ocr[0]):
@@ -130,19 +131,19 @@ class HallowZeroDataService:
         results = difflib.get_close_matches(name_ocr, resonium_name_list, n=1)
 
         if results is None or len(results) == 0:
-            log.info('匹配结果 无')
+            log.info(*log_nt('Match result: none'))
             return None
 
         resonium_idx = resonium_name_list.index(results[0])
         r = resonium_list[resonium_idx]
-        log.info('匹配结果 %s %s', r.category, r.name)
+        log.info(*log_nt('Match result %(p0)s %(p1)s', p0=r.category, p1=r.name))
         return r
 
     def match_resonium_by_ocr_full(self, name_full_str: str) -> Optional[Resonium]:
         """
-        使用 [类型]名称 的文本匹配鸣徽
-        :param name_full_str: 识别的文本 [类型]名称
-        :return 鸣徽
+        [] 
+        :param name_full_str:  []
+        :return
         """
         name_full_str = name_full_str.strip()
         name_full_str = name_full_str.replace('[', '')
@@ -158,14 +159,14 @@ class HallowZeroDataService:
             if len(name_full_str) < 2:
                 return None
 
-            # 没有分隔符的情况 大概率是第二个字识别失败
+            # See code.
             cate_str = name_full_str[:1] + '_'
             name_str = name_full_str[1:]
             result = self.match_resonium_by_ocr(cate_str, name_str)
             if result is not None:
                 return result
 
-            # 尝试看看是不是第一个字识别失败
+            # See code.
             cate_str = '_' + name_full_str[:1]
             name_str = name_full_str[1:]
 
@@ -173,10 +174,10 @@ class HallowZeroDataService:
             if result is not None:
                 return result
 
-            if len(name_full_str) == 2:  # 已经没法匹配到了
+            if len(name_full_str) == 2:  # See code.
                 return None
 
-            # 尝试看前两个字
+            # See code.
             cate_str = name_full_str[:2]
             name_str = name_full_str[2:]
 
@@ -199,10 +200,8 @@ class HallowZeroDataService:
 
     def check_resonium_priority(self, input_str: str) -> Tuple[List[str], str]:
         """
-        校验优先级的文本输入
-        错误的输入会被过滤掉
         :param input_str:
-        :return: 匹配的鸣徽和错误信息
+        :return:
         """
         if input_str is None or len(input_str) == 0:
             return [], ''
@@ -224,7 +223,7 @@ class HallowZeroDataService:
             is_valid: bool = False
 
             for cate in self.resonium_cate_list:
-                if item_name != '':  # 不可能是分类
+                if item_name != '':  # See code.
                     break
                 if cate_name == cate:
                     resonium_list.append(i)
@@ -264,21 +263,21 @@ class HallowZeroDataService:
 
     def get_default_go_in_1_step_entry_list(self) -> List[str]:
         """
-        默认的一步可达前往的格子类型
+        Default one-step reachable grid types
         :return:
         """
         return [entry.entry_name for entry in self.entry_list if entry.is_benefit]
 
     def get_only_boss_go_in_1_step_entry_list(self) -> List[str]:
         """
-        速通模式的一步可达前往的格子类型
+        Speedrun mode one-step reachable grid types
         :return:
         """
         return []
 
     def get_default_waypoint_entry_list(self) -> List[str]:
         """
-        默认的途径点类型
+        Default waypoint entry type
         :return:
         """
         return [
@@ -291,7 +290,7 @@ class HallowZeroDataService:
 
     def get_only_boss_waypoint_entry_list(self) -> List[str]:
         """
-        速通模式的途径点类型
+        Speedrun mode waypoint entry type
         :return:
         """
         return [
@@ -302,14 +301,13 @@ class HallowZeroDataService:
 
     def get_default_avoid_entry_list(self) -> List[str]:
         """
-        默认的避免途经点类型
+        Default avoid waypoint entry type
         :return:
         """
         return ['危机', '双重危机', '限时战斗']
 
     def get_no_battle_list(self) -> List[str]:
         """
-        不包含战斗的类型
         @return:
         """
         return [

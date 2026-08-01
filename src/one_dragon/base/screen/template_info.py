@@ -12,6 +12,7 @@ from one_dragon.base.config.yaml_operator import YamlOperator
 from one_dragon.base.geometry.point import Point
 from one_dragon.base.geometry.rectangle import Rect
 from one_dragon.utils import os_utils, cal_utils, cv2_utils
+from one_dragon.utils.i18_utils import gt
 
 TEMPLATE_RAW_FILE_NAME = 'raw.png'
 TEMPLATE_MASK_FILE_NAME = 'mask.png'
@@ -21,17 +22,17 @@ TEMPLATE_FEATURES_FILE_NAME = 'features.xml'
 
 class TemplateShapeEnum(Enum):
 
-    RECTANGLE = ConfigItem(label='矩形', value='rectangle')
-    CIRCLE = ConfigItem(label='圆形', value='circle')
-    QUADRILATERAL = ConfigItem(label='四边形', value='quadrilateral')
-    POLYGON = ConfigItem(label='多边形', value='polygon')
-    MULTI_RECT = ConfigItem(label='多个矩形', value='multi_rect')
+    RECTANGLE = ConfigItem(label=gt('Rectangle'), value='rectangle')
+    CIRCLE = ConfigItem(label=gt('Circle'), value='circle')
+    QUADRILATERAL = ConfigItem(label=gt('Quadrilateral'), value='quadrilateral')
+    POLYGON = ConfigItem(label=gt('Polygon'), value='polygon')
+    MULTI_RECT = ConfigItem(label=gt('Multiple rectangles'), value='multi_rect')
 
 
 class TemplateInfo(YamlOperator):
 
     def __init__(self, sub_dir: str, template_id: str):
-        # 旧的模板ID 在开发工具中使用 方便更改后迁移文件
+        # ID
         self.old_sub_dir: str = sub_dir
         self.old_template_id: str = template_id
 
@@ -50,22 +51,21 @@ class TemplateInfo(YamlOperator):
             point_arr = point_str.split(',')
             self.point_list.append(Point(int(point_arr[0]), int(point_arr[1])))
         self.auto_mask: bool = self.get('auto_mask', True)
-        self.point_updated: bool = False  # 点位是否更改过 开发工具中用
+        self.point_updated: bool = False  # See code.
 
-        self.raw: MatLike = cv2_utils.read_image(get_template_raw_path(self.sub_dir, self.template_id))  # 原图
-        self.mask: MatLike = cv2_utils.read_image(get_template_mask_path(self.sub_dir, self.template_id))  # 掩码
+        self.raw: MatLike = cv2_utils.read_image(get_template_raw_path(self.sub_dir, self.template_id))  # See code.
+        self.mask: MatLike = cv2_utils.read_image(get_template_mask_path(self.sub_dir, self.template_id))  # See code.
 
-        # 运算后保存在内存的
-        self._gray: MatLike = None  # 灰度图
-        self._kps: List[cv2.KeyPoint] = None  # 关键点
-        self._desc: MatLike = None  # 描述
+        # See code.
+        self._gray: MatLike = None  # See code.
+        self._kps: List[cv2.KeyPoint] = None  # See code.
+        self._desc: MatLike = None  # See code.
 
     def get_yml_file_path(self) -> str:
         return get_template_config_path(self.sub_dir, self.template_id)
 
     def remove_point_by_idx(self, idx: int) -> None:
         """
-        移除坐标
         :param idx:
         :return:
         """
@@ -75,7 +75,6 @@ class TemplateInfo(YamlOperator):
 
     def add_point(self, point: Point) -> None:
         """
-        增加一个点 会根据图形不一样替换
         :param point:
         :return:
         """
@@ -136,8 +135,7 @@ class TemplateInfo(YamlOperator):
 
     def make_template_dir(self) -> None:
         """
-        创建模板的文件夹
-        如果模板分类或者id变了 移动文件夹
+        id 
         :return:
         """
         move_old: bool = True
@@ -166,7 +164,7 @@ class TemplateInfo(YamlOperator):
 
     def save_config(self) -> None:
         """
-        保存模板配置
+        Save template config
         :return:
         """
         self.make_template_dir()
@@ -179,13 +177,13 @@ class TemplateInfo(YamlOperator):
         data['auto_mask'] = self.auto_mask
         data['point_list'] = [f'{p.x}, {p.y}' for p in self.point_list]
 
-        self.file_path = self.get_yml_file_path()  # 更新路径
+        self.file_path = self.get_yml_file_path()  # See code.
         self.data = data
         YamlOperator.save(self)
 
     def save_raw(self) -> None:
         """
-        保存模板原图
+        Save template original image
         :return:
         """
         self.make_template_dir()
@@ -195,7 +193,7 @@ class TemplateInfo(YamlOperator):
 
     def save_mask(self) -> None:
         """
-        保存模板掩码
+        Save template mask
         :return:
         """
         self.make_template_dir()
@@ -208,7 +206,7 @@ class TemplateInfo(YamlOperator):
 
     def get_template_rect_by_point(self) -> Optional[Rect]:
         """
-        根据点位 得到模板在游戏画面的位置矩阵
+        Get template position matrix on game screen based on point
         :return:
         """
         point_list: List[Point] = []
@@ -248,7 +246,7 @@ class TemplateInfo(YamlOperator):
 
     def get_template_raw_by_screen_point(self) -> Optional[MatLike]:
         """
-        根据配置和画面 扣出模板原图
+        Extract template original image based on config and screen
         :return:
         """
         if self.screen_image is None:
@@ -258,7 +256,7 @@ class TemplateInfo(YamlOperator):
 
     def get_template_raw_to_display(self) -> Optional[MatLike]:
         """
-        获取用于开发工具显示的模板原图
+        Get template original image for display in development tools
         :return:
         """
         if self.point_updated or self.raw is None:
@@ -268,7 +266,7 @@ class TemplateInfo(YamlOperator):
 
     def get_template_mask_by_screen_point(self) -> Optional[MatLike]:
         """
-        根据配置和画面 扣出模板掩码
+        Extract template mask based on config and screen
         :return:
         """
         if self.screen_image is None:
@@ -313,7 +311,7 @@ class TemplateInfo(YamlOperator):
 
     def get_template_mask_to_display(self) -> Optional[MatLike]:
         """
-        获取用于开发工具显示的模板掩码
+        Get template mask for display in development tools
         :return:
         """
         if not self.point_updated and self.mask is not None:
@@ -323,7 +321,7 @@ class TemplateInfo(YamlOperator):
 
     def get_template_merge_to_display(self) -> Optional[MatLike]:
         """
-        获取用于开发工具显示的模板抠图
+        Get the template cutout for display in development tools
         :return:
         """
         raw = self.get_template_raw_to_display()
@@ -332,7 +330,7 @@ class TemplateInfo(YamlOperator):
 
     def get_template_reversed_merge_to_display(self) -> Optional[MatLike]:
         """
-        获取用于开发工具显示的反向抠图
+        Get the reversed cutout for display in development tools
         :return:
         """
         raw = self.get_template_raw_to_display()
@@ -343,7 +341,7 @@ class TemplateInfo(YamlOperator):
 
     def get_screen_image_to_display(self) -> Optional[MatLike]:
         """
-        获取用于开发工具显示的图片
+        Get the screen image for display in development tools
         :return:
         """
         if self.screen_image is None:
@@ -355,7 +353,7 @@ class TemplateInfo(YamlOperator):
             left_top = self.point_list[0]
             right_bottom = self.point_list[1]
 
-            # 将框绘制在区域外侧，避免遮挡内容
+            # ，
             thickness = 2
             half_thickness = thickness // 2
             outer_x1 = left_top.x - half_thickness
@@ -363,7 +361,7 @@ class TemplateInfo(YamlOperator):
             outer_x2 = right_bottom.x + half_thickness
             outer_y2 = right_bottom.y + half_thickness
 
-            # 确保调整后的坐标在图像范围内
+            # See code.
             img_height, img_width = image_to_show.shape[:2]
             outer_x1 = max(0, outer_x1)
             outer_y1 = max(0, outer_y1)
@@ -395,7 +393,7 @@ class TemplateInfo(YamlOperator):
                 left_top = self.point_list[i]
                 right_bottom = self.point_list[i + 1]
 
-                # 将框绘制在区域外侧，避免遮挡内容
+                # ，
                 thickness = 2
                 half_thickness = thickness // 2
                 outer_x1 = left_top.x - half_thickness
@@ -403,7 +401,7 @@ class TemplateInfo(YamlOperator):
                 outer_x2 = right_bottom.x + half_thickness
                 outer_y2 = right_bottom.y + half_thickness
 
-                # 确保调整后的坐标在图像范围内
+                # See code.
                 img_height, img_width = image_to_show.shape[:2]
                 outer_x1 = max(0, outer_x1)
                 outer_y1 = max(0, outer_y1)
@@ -420,47 +418,46 @@ class TemplateInfo(YamlOperator):
 
     def update_template_shape(self, new_value: str) -> None:
         """
-        更改模板形状 会尽量做一些转化
         :param new_value:
         :return:
         """
         if new_value == self.template_shape:
             return
 
-        if new_value == TemplateShapeEnum.RECTANGLE.value.value:  # 矩形
-            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # 圆形 -> 矩形
+        if new_value == TemplateShapeEnum.RECTANGLE.value.value:  # See code.
+            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # ->
                 self._update_points_circle_2_rect()
-            else:  # 其它 -> 矩形
+            else:  # ->
                 self._update_points_polygon_2_rect()
-        elif new_value == TemplateShapeEnum.QUADRILATERAL.value.value:  # 四边形
-            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # 圆形 -> 四边形
-                self._update_points_circle_2_rect()  # 先转矩形
-                self._update_points_rect_2_polygon()  # 再转多边形
-            elif self.template_shape == TemplateShapeEnum.RECTANGLE.value.value:  # 矩形 -> 四边形
+        elif new_value == TemplateShapeEnum.QUADRILATERAL.value.value:  # See code.
+            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # ->
+                self._update_points_circle_2_rect()  # See code.
+                self._update_points_rect_2_polygon()  # See code.
+            elif self.template_shape == TemplateShapeEnum.RECTANGLE.value.value:  # ->
                 self._update_points_rect_2_polygon()
-        elif new_value == TemplateShapeEnum.CIRCLE.value.value:  # 圆形
+        elif new_value == TemplateShapeEnum.CIRCLE.value.value:  # See code.
             self._update_points_polygon_2_circle()
-        elif new_value == TemplateShapeEnum.POLYGON.value.value:  # 多边形
-            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # 圆形 -> 多边形
-                self._update_points_circle_2_rect()  # 先转矩形
-                self._update_points_rect_2_polygon()  # 再转多边形
-            elif self.template_shape == TemplateShapeEnum.RECTANGLE.value.value:  # 矩形 -> 多边形
+        elif new_value == TemplateShapeEnum.POLYGON.value.value:  # See code.
+            if self.template_shape == TemplateShapeEnum.CIRCLE.value.value:  # ->
+                self._update_points_circle_2_rect()  # See code.
+                self._update_points_rect_2_polygon()  # See code.
+            elif self.template_shape == TemplateShapeEnum.RECTANGLE.value.value:  # ->
                 self._update_points_rect_2_polygon()
 
         self.template_shape = new_value
 
     def _update_points_polygon_2_circle(self) -> None:
         """
-        多边形转成圆形
+        Convert polygon to circle
         :return:
         """
         if len(self.point_list) >= 2:
-            # 圆心
+            # See code.
             avg_x = int(sum([p.x for p in self.point_list]) * 1.0 / len(self.point_list))
             avg_y = int(sum([p.y for p in self.point_list]) * 1.0 / len(self.point_list))
             center = Point(avg_x, avg_y)
 
-            # 最远的点
+            # See code.
             farthest = None
             for p in self.point_list:
                 if (farthest is None or
@@ -472,7 +469,7 @@ class TemplateInfo(YamlOperator):
 
     def _update_points_polygon_2_rect(self) -> None:
         """
-        多边形转成矩形
+        Convert polygon to rectangle
         :return:
         """
         if len(self.point_list) >= 2:
@@ -489,7 +486,7 @@ class TemplateInfo(YamlOperator):
 
     def _update_points_circle_2_rect(self) -> None:
         """
-        圆形转成矩形
+        Convert circle to rectangle
         :return:
         """
         if len(self.point_list) >= 2:
@@ -502,7 +499,7 @@ class TemplateInfo(YamlOperator):
 
     def _update_points_rect_2_polygon(self) -> None:
         """
-        矩形换成多边形
+        Convert rectangle to polygon
         :return:
         """
         min_x = min([p.x for p in self.point_list])
@@ -520,26 +517,26 @@ class TemplateInfo(YamlOperator):
     @lru_cache
     def get_template_features(self):
         """
-        获取特征
+        Get features
         :return:
         """
         return cv2_utils.feature_detect_and_compute(self.raw, self.mask)
 
     def copy_new(self) -> None:
         """
-        复制变成一个新的
+        Copy to create a new one
         :return:
         """
         self.template_id = self.template_id + '_copy'
 
-        self.old_sub_dir = self.sub_dir  # 无需删除
+        self.old_sub_dir = self.sub_dir  # See code.
         self.old_template_id = self.template_id
 
         self.file_path = self.get_yml_file_path()
 
     def update_all_points(self, dx: int, dy: int) -> None:
         """
-        所有坐标移动
+        Move all coordinates.
         """
         for point in self.point_list:
             point.x = point.x + dx
@@ -550,7 +547,7 @@ class TemplateInfo(YamlOperator):
 @lru_cache
 def get_template_root_dir_path() -> str:
     """
-    模板文件夹的根目录
+    Root directory of template folder
     :return:
     """
     return os_utils.get_path_under_work_dir('assets', 'template')
@@ -559,7 +556,7 @@ def get_template_root_dir_path() -> str:
 @lru_cache
 def get_template_sub_dir_path(sub_dir: str) -> str:
     """
-    模板文件夹的分类目录
+    Category directory of template folder
     :return:
     """
     return os.path.join(os_utils.get_path_under_work_dir('assets', 'template'), sub_dir)
@@ -567,10 +564,9 @@ def get_template_sub_dir_path(sub_dir: str) -> str:
 
 def get_template_dir_path(sub_dir: str, template_id: str, make_dir: bool = False) -> str:
     """
-    获取具体的模板文件夹位置
-    :param sub_dir: 分类文件夹
-    :param template_id: 模板ID
-    :param make_dir: 创建文件夹
+    :param sub_dir: 
+    :param template_id: ID
+    :param make_dir: 
     :return:
     """
     if make_dir:
@@ -584,25 +580,18 @@ def get_template_dir_path(sub_dir: str, template_id: str, make_dir: bool = False
 
 def is_template_existed(sub_dir: str, template_id: str, need_raw: bool = True, need_config: bool = False) -> bool:
     """
-    模板是否存在
     :param sub_dir:
     :param template_id:
-    :param need_raw: 需要原图
-    :param need_config: 需要配置文件
+    :param need_raw: 
+    :param need_config: 
     :return:
     """
     template_dir = get_template_dir_path(sub_dir, template_id)
     if not os.path.exists(template_dir) or not os.path.isdir(template_dir):
         return False
-    # raw.png / mask.png / config.yml 三者至少有一个
-    has_raw = os.path.exists(os.path.join(template_dir, TEMPLATE_RAW_FILE_NAME))
-    has_mask = os.path.exists(os.path.join(template_dir, TEMPLATE_MASK_FILE_NAME))
-    has_config = os.path.exists(os.path.join(template_dir, TEMPLATE_CONFIG_FILE_NAME))
-    if not has_raw and not has_mask and not has_config:
+    if need_raw and not os.path.exists(os.path.join(template_dir, TEMPLATE_RAW_FILE_NAME)):
         return False
-    if need_raw and not has_raw:
-        return False
-    if need_config and not has_config:
+    if need_config and not os.path.exists(os.path.join(template_dir, TEMPLATE_CONFIG_FILE_NAME)):
         return False
     return True
 
@@ -610,9 +599,8 @@ def is_template_existed(sub_dir: str, template_id: str, need_raw: bool = True, n
 @lru_cache
 def get_template_raw_path(sub_dir: str, template_id: str) -> str:
     """
-    模板原图的路径
-    :param sub_dir: 模板分类
-    :param template_id: 模板id
+    :param sub_dir: 
+    :param template_id: id
     :return:
     """
     return os.path.join(get_template_dir_path(sub_dir, template_id), TEMPLATE_RAW_FILE_NAME)
@@ -621,9 +609,8 @@ def get_template_raw_path(sub_dir: str, template_id: str) -> str:
 @lru_cache
 def get_template_mask_path(sub_dir: str, template_id: str) -> str:
     """
-    模板掩码的路径
-    :param sub_dir: 模板分类
-    :param template_id: 模板id
+    :param sub_dir: 
+    :param template_id: id
     :return:
     """
     return os.path.join(get_template_dir_path(sub_dir, template_id), TEMPLATE_MASK_FILE_NAME)
@@ -632,9 +619,8 @@ def get_template_mask_path(sub_dir: str, template_id: str) -> str:
 @lru_cache
 def get_template_config_path(sub_dir: str, template_id: str) -> str:
     """
-    模板配置文件的路径
-    :param sub_dir: 模板分类
-    :param template_id: 模板id
+    :param sub_dir: 
+    :param template_id: id
     :return:
     """
     return os.path.join(get_template_dir_path(sub_dir, template_id), TEMPLATE_CONFIG_FILE_NAME)
@@ -642,9 +628,8 @@ def get_template_config_path(sub_dir: str, template_id: str) -> str:
 
 def is_template_config_existed(sub_dir: str, template_id: str) -> bool:
     """
-    模板是否存在
-    :param sub_dir: 模板分类
-    :param template_id: 模板id
+    :param sub_dir: 
+    :param template_id: id
     :return:
     """
     template_dir = get_template_dir_path(sub_dir, template_id)
@@ -654,9 +639,8 @@ def is_template_config_existed(sub_dir: str, template_id: str) -> bool:
 @lru_cache
 def get_template_features_path(sub_dir: str, template_id: str) -> str:
     """
-    模板特征文件的路径
-    :param sub_dir: 模板分类
-    :param template_id: 模板id
+    :param sub_dir: 
+    :param template_id: id
     :return:
     """
     return os.path.join(get_template_dir_path(sub_dir, template_id), TEMPLATE_FEATURES_FILE_NAME)

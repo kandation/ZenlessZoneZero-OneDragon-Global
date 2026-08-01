@@ -4,7 +4,6 @@ import shutil
 import time
 import urllib.parse
 from collections.abc import Callable
-from pathlib import Path
 
 from one_dragon.envs.download_service import DownloadService
 from one_dragon.envs.env_config import (
@@ -14,12 +13,15 @@ from one_dragon.envs.env_config import (
     DEFAULT_VENV_DIR_PATH,
     DEFAULT_VENV_PYTHON_PATH,
     DEFAULT_WHEELS_DIR_PATH,
+    CpythonSourceEnum,
     EnvConfig,
+    PipSourceEnum,
 )
 from one_dragon.envs.project_config import ProjectConfig
-from one_dragon.utils import cmd_utils, file_utils, os_utils
+from one_dragon.utils import cmd_utils, file_utils
 from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
+from one_dragon.i18n import Lng
 
 
 class PythonService:
@@ -31,16 +33,16 @@ class PythonService:
 
     def install_default_uv(self, progress_callback: Callable[[float, str], None] | None) -> tuple[bool, str]:
         """
-        使用通用下载服务安装 UV
+        UV
         :param progress_callback:
         :return:
         """
         if self.get_uv_version() is not None:
-            msg = gt('已经安装了 UV')
+            msg = gt(Lng.UI_K_021173ADB6)
             log.info(msg)
             return True, msg
 
-        msg = gt('正在安装 UV...')
+        msg = gt(Lng.UI_K_F0FE0322D0)
         if progress_callback is not None:
             progress_callback(-1, msg)
         log.info(msg)
@@ -51,13 +53,13 @@ class PythonService:
         )
 
         if success:
-            return True, gt('安装 UV 成功')
+            return True, gt(Lng.UI_K_6556055B6A)
         else:
-            return False, gt('安装 UV 失败')
+            return False, gt(Lng.UI_K_8F5420AE77)
 
     def install_standalone_python(self, progress_callback: Callable[[float, str], None] | None) -> bool:
         """
-        使用通用下载服务安装 Python
+        Python
         :param progress_callback:
         :return:
         """
@@ -66,7 +68,7 @@ class PythonService:
             zip_file_name, DEFAULT_ENV_PATH, DEFAULT_PYTHON_DIR_PATH, progress_callback
         )
 
-        msg = gt('Python 安装成功') if success else gt('Python 安装失败')
+        msg = gt(Lng.UI_K_C08DF2320B) if success else gt(Lng.UI_K_196A92942F)
         log.info(msg)
         if progress_callback is not None:
             progress_callback(1 if success else 0, msg)
@@ -75,11 +77,11 @@ class PythonService:
 
     def uv_create_venv(self, progress_callback: Callable[[float, str], None] | None) -> bool:
         """
-        使用uv创建虚拟环境
+        uv
         :param progress_callback:
         :return:
         """
-        msg = gt('正在使用 UV 创建虚拟环境...')
+        msg = gt(Lng.UI_K_795DA1E3C2)
         if progress_callback is not None:
             progress_callback(-1, msg)
         log.info(msg)
@@ -90,17 +92,12 @@ class PythonService:
                                         f'--python={self.project_config.python_version}',
                                         '--no-python-downloads'])
         success = result is not None
-        msg = gt('创建虚拟环境成功') if success else gt('创建虚拟环境失败')
+        msg = gt(Lng.UI_K_F86FCD5793) if success else gt(Lng.UI_K_0D6703D9C1)
         log.info(msg)
         if progress_callback is not None:
             progress_callback(1 if success else 0, msg)
 
         return success
-
-    def _configure_uv_environment(self) -> None:
-        """配置 UV 使用的 Python 与虚拟环境路径。"""
-        os.environ["UV_PYTHON_INSTALL_DIR"] = DEFAULT_PYTHON_DIR_PATH
-        os.environ["VIRTUAL_ENV"] = DEFAULT_VENV_DIR_PATH
 
     def uv_sync(
         self,
@@ -108,26 +105,28 @@ class PythonService:
         groups: list[str] | None = None
     ) -> tuple[bool, str]:
         """
-        使用uv安装环境和依赖
+        uv
         :return:
         """
-        msg = gt('正在使用 UV 安装依赖...')
+        msg = gt(Lng.UI_K_4A035DCE9E)
         if progress_callback is not None:
             progress_callback(-1, msg)
         log.info(msg)
 
-        env_zip_path = os.path.join(DEFAULT_ENV_PATH, self.project_config.env_archive_name)
+        env_zip_path = os.path.join(DEFAULT_ENV_PATH, 'ZenlessZoneZero-OneDragon-Environment.zip')
         if os.path.exists(env_zip_path):
-            msg = gt('检测到已存在的环境压缩包，正在解压...')
+            msg = gt(Lng.UI_K_0F7E989140)
             log.info(msg)
 
             success = file_utils.unzip_file(env_zip_path, DEFAULT_WHEELS_DIR_PATH)
             if success:
-                msg = gt('解压环境包成功，正在安装运行依赖...')
+                msg = gt(Lng.UI_K_C6CC4A59D9)
                 log.info(msg)
 
         os.makedirs(DEFAULT_WHEELS_DIR_PATH, exist_ok=True)
-        self._configure_uv_environment()
+
+        os.environ["UV_PYTHON_INSTALL_DIR"] = DEFAULT_PYTHON_DIR_PATH
+        os.environ["VIRTUAL_ENV"] = DEFAULT_VENV_DIR_PATH
 
         command = [
             self.env_config.uv_path,
@@ -144,64 +143,11 @@ class PythonService:
 
         result = cmd_utils.run_command(command)
         success = result is not None
-        msg = gt('运行依赖安装成功') if success else gt('运行依赖安装失败')
+        msg = gt(Lng.UI_K_2BA0A3956C) if success else gt(Lng.UI_K_81E3DEA063)
         log.info(msg)
         if progress_callback is not None:
             progress_callback(1, msg)
         return success, msg
-
-    def _uv_runtime_environment_synced(self) -> bool:
-        """检查运行环境是否满足仓库锁文件，并保留额外依赖。"""
-        self._configure_uv_environment()
-        return_code = cmd_utils.run_command_with_code(
-            [
-                self.env_config.uv_path,
-                'sync',
-                '--frozen',
-                '--inexact',
-                '--check',
-            ],
-            quiet=True,
-            mute=True,
-        )
-        return return_code == 0
-
-    def uv_sync_runtime_dependencies(self) -> tuple[bool, str]:
-        """按需同步运行依赖，并恢复同步前的仓库锁文件。"""
-        self._configure_uv_environment()
-        if self._uv_runtime_environment_synced():
-            return True, gt('运行环境已同步')
-
-        lock_path = Path(os_utils.get_work_dir()) / 'uv.lock'
-        if not lock_path.is_file():
-            return False, gt('找不到 uv.lock，无法同步运行环境')
-
-        try:
-            lock_content = lock_path.read_bytes()
-        except OSError:
-            log.error('读取 uv.lock 失败', exc_info=True)
-            return False, gt('读取 uv.lock 失败')
-        try:
-            cmd_utils.run_command_with_code(
-                [
-                    self.env_config.uv_path,
-                    'sync',
-                    '--inexact',
-                    '--default-index',
-                    self.env_config.pip_source,
-                ],
-                mute=True,
-            )
-        finally:
-            try:
-                lock_path.write_bytes(lock_content)
-            except OSError:
-                log.error('恢复 uv.lock 失败', exc_info=True)
-
-        if not self._uv_runtime_environment_synced():
-            return False, gt('运行环境同步失败')
-
-        return True, gt('运行环境同步完成')
 
     def uv_check_sync_status(
         self,
@@ -209,16 +155,16 @@ class PythonService:
         groups: list[str] | None = None
     ) -> bool:
         """
-        检查环境是否与项目同步
-        :param progress_callback: 进度回调
+        :param progress_callback: 
         :return:
         """
-        msg = gt('正在检查环境同步状态...')
+        msg = gt(Lng.UI_K_5BEDD4DA6F)
         if progress_callback is not None:
             progress_callback(-1, msg)
         log.info(msg)
 
-        self._configure_uv_environment()
+        os.environ["UV_PYTHON_INSTALL_DIR"] = DEFAULT_PYTHON_DIR_PATH
+        os.environ["VIRTUAL_ENV"] = DEFAULT_VENV_DIR_PATH
 
         command = [self.env_config.uv_path, 'sync', '--check']
 
@@ -233,10 +179,10 @@ class PythonService:
 
     def get_os_uv_path(self) -> str | None:
         """
-        获取当前系统环境变量中的uv路径
+        uv
         :return:
         """
-        log.debug(gt('获取系统环境变量中的 UV'))
+        log.debug(gt(Lng.UI_K_EB9B1B7E79))
         message = cmd_utils.run_command(['where', 'uv'])
         if message is not None and message.endswith('.exe'):
             return message
@@ -245,9 +191,9 @@ class PythonService:
 
     def get_uv_version(self) -> str | None:
         """
-        :return: 当前使用的uv版本
+        :return: uv
         """
-        log.debug(gt('检测当前 UV 版本'))
+        log.debug(gt(Lng.UI_K_D17352B2D3))
         uv_path = self.env_config.uv_path
         if uv_path == '' or not os.path.exists(uv_path):
             return None
@@ -260,9 +206,9 @@ class PythonService:
 
     def get_python_version(self) -> str | None:
         """
-        :return: 当前使用的python版本
+        :return: python
         """
-        log.debug(gt('检测当前 Python 版本'))
+        log.debug(gt(Lng.UI_K_C02800327F))
         python_path = self.env_config.python_path
         if python_path == '' or not os.path.exists(python_path):
             return None
@@ -275,41 +221,40 @@ class PythonService:
 
     def uv_install_python_venv(self, progress_callback: Callable[[float, str], None] | None) -> tuple[bool, str]:
         """
-        完整流程安装python环境
+        python
         :param progress_callback:
         :return:
         """
-        # 清理旧环境
+        # See code.
         if progress_callback is not None:
-            progress_callback(-1, gt('正在清理旧文件'))
+            progress_callback(-1, gt(Lng.UI_K_028F36435A))
 
         self.env_config.python_path = ''
         if os.path.exists(DEFAULT_VENV_DIR_PATH):
             shutil.rmtree(DEFAULT_VENV_DIR_PATH)
 
         if not self.install_standalone_python(progress_callback):
-            return False, gt('安装 Python 失败 请尝试到「设置」更改 Python 下载源')
+            return False, gt(Lng.UI_K_15873765C3)
 
         if not self.uv_create_venv(progress_callback):
-            return False, gt('创建环境失败')
+            return False, gt(Lng.UI_K_4149C0A277)
         self.env_config.python_path = DEFAULT_VENV_PYTHON_PATH
 
         return True, ''
 
     def _choose_best_source_by_ping(
         self,
-        source_name: str,
+        source_enum_cls,
         log_prefix: str,
         config_attr_name: str,
         progress_callback: Callable[[float, str], None] | None = None
     ) -> tuple[str, int] | None:
         """
-        对指定类型的源进行测速并选择最佳一个。
-        :param source_name: repository.yml 中的下载源名称
-        :param log_prefix: 日志前缀
-        :param config_attr_name: self.env_config 中要更新的属性名
-        :param progress_callback: 进度回调
-        :return: (最佳源的标签, 延迟ms) or None if no sources or all fail
+        :param source_enum_cls:  ( PipSourceEnum, CpythonSourceEnum)
+        :param log_prefix:  ( "pip", "Python")
+        :param config_attr_name: self.env_config  ( "pip_source", "cpython_source")
+        :param progress_callback: 
+        :return: (, ms) or None if no sources or all fail
         """
         msg = gt(f'正在进行{log_prefix}测速...')
         if progress_callback is not None:
@@ -317,15 +262,16 @@ class PythonService:
         log.info(msg)
 
         ping_result_list = []
-        sources_to_test = self.env_config.repo_config.get_source_values(source_name)
+        sources_to_test = list(source_enum_cls)
         if not sources_to_test:
-            msg = f"{gt('找不到')}{log_prefix}{gt('进行测速')}"
+            msg = f"{gt(Lng.UI_K_0D70CFE998)}{log_prefix}{gt(Lng.UI_K_59E26FBBDC)}"
             log.warning(msg)
             if progress_callback is not None:
                 progress_callback(-1, msg)
             return None
 
-        for source in sources_to_test:
+        for source_enum_member in sources_to_test:
+            source = source_enum_member.value
             source_url = source.value
             parsed_url = urllib.parse.urlparse(source_url)
             domain = parsed_url.netloc
@@ -351,7 +297,7 @@ class PythonService:
             ping_result_list.append((source, ms))
 
         if not ping_result_list:
-            msg = f"{log_prefix}{gt('测速失败')}"
+            msg = f"{log_prefix}{gt(Lng.UI_K_A65C9C8721)}"
             log.warning(msg)
             if progress_callback is not None:
                 progress_callback(-1, msg)
@@ -362,7 +308,7 @@ class PythonService:
         best_source_obj = ping_result_list[0][0]
         best_source_ms = ping_result_list[0][1]
 
-        final_log_msg = gt(f"{gt('选择最优')}{log_prefix} {best_source_obj.label}")
+        final_log_msg = gt(f"{gt(Lng.UI_K_10648EC668)}{log_prefix} {best_source_obj.label}")
         log.info(final_log_msg)
         if progress_callback is not None:
             progress_callback(-1, final_log_msg)
@@ -372,24 +318,24 @@ class PythonService:
 
     def choose_best_pip_source(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[str, int] | None:
         """
-        对pip源进行测速 并选择最佳一个
-        :return: (最佳源的标签, 延迟ms) or None if no sources
+        pip 
+        :return: (, ms) or None if no sources
         """
         return self._choose_best_source_by_ping(
-            'pip_source',
-            gt('pip源'),
-            'pip_source',
+            PipSourceEnum,
+            gt(Lng.UI_K_855B76BEA4),
+            "pip_source",
             progress_callback
         )
 
     def choose_best_cpython_source(self, progress_callback: Callable[[float, str], None] | None = None) -> tuple[str, int] | None:
         """
-        对Python下载源进行测速 并选择最佳一个
-        :return: (最佳源的标签, 延迟ms) or None if no sources
+        Python 
+        :return: (, ms) or None if no sources
         """
         return self._choose_best_source_by_ping(
-            'cpython_source',
-            gt('Python下载源'),
-            'cpython_source',
+            CpythonSourceEnum,
+            gt(Lng.UI_PYTHON_DOWNLOAD_SOURCE),
+            "cpython_source",
             progress_callback
         )

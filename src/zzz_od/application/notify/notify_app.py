@@ -7,11 +7,10 @@ from zzz_od.application.charge_plan.charge_plan_run_record import ChargePlanRunR
 from zzz_od.application.notify import notify_const
 from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class NotifyApp(ZApplication):
-
-    """通知服务:应用运行结果通知发送(非玩法,无消耗)。"""
 
     def __init__(self, ctx: ZContext):
         ZApplication.__init__(
@@ -22,10 +21,10 @@ class NotifyApp(ZApplication):
             need_check_game_win=True,
         )
 
-    @operation_node(name='发送通知', is_start_node=True)
+    @operation_node(Lng.OP_K_FD6D4C582B, is_start_node=True)
     def notify(self) -> OperationRoundResult:
         """
-        发送通知
+        Send notification
         :return:
         """
         self.exist_failure = False
@@ -43,7 +42,7 @@ class NotifyApp(ZApplication):
         else:
             return self.round_success(wait=5)
 
-    # 消息格式化
+    # See code.
     def format_message(self) -> str:
         success = []
         failure = []
@@ -92,24 +91,24 @@ class NotifyApp(ZApplication):
     def is_within_time(self, time_str: str) -> bool:
         end_time = datetime.now()
         try:
-            # 解析输入的时间字符串，格式为月-日 时:分
+            # ，- :
             parsed_time = datetime.strptime(time_str, "%m-%d %H:%M")
         except ValueError:
-            # 时间格式不正确
+            # See code.
             return False
 
         candidates = []
-        # 生成当前年份和前一年的候选时间
+        # See code.
         for year in [end_time.year, end_time.year - 1]:
             try:
                 candidate = parsed_time.replace(year=year)
                 candidates.append(candidate)
             except ValueError:
-                # 处理无效日期（如闰年的2月29日）
+                # （229）
                 continue
 
         start_time = end_time - timedelta(hours=3)
-        # 检查候选时间是否在最近三小时内且不超过当前时间
+        # See code.
         return any(start_time <= candidate <= end_time for candidate in candidates)
 
 

@@ -18,7 +18,6 @@ from zzz_od.auto_battle.atomic_op.btn_normal_attack import AtomicBtnNormalAttack
 from zzz_od.auto_battle.atomic_op.btn_quick_assist import AtomicBtnQuickAssist
 from zzz_od.auto_battle.atomic_op.btn_special_attack import AtomicBtnSpecialAttack
 from zzz_od.auto_battle.atomic_op.btn_switch_agent import AtomicBtnSwitchAgent
-from zzz_od.auto_battle.atomic_op.btn_switch_backup import AtomicBtnSwitchBackup
 from zzz_od.auto_battle.atomic_op.btn_switch_next import AtomicBtnSwitchNext
 from zzz_od.auto_battle.atomic_op.btn_switch_prev import AtomicBtnSwitchPrev
 from zzz_od.auto_battle.atomic_op.btn_ultimate import AtomicBtnUltimate
@@ -32,18 +31,18 @@ if TYPE_CHECKING:
 
 
 class AtomicOpFactory:
-
+    
     def __init__(self, auto_battle_context: AutoBattleContext):
         self.auto_battle_context = auto_battle_context
 
     def get_atomic_op(self, op_def: OperationDef) -> AtomicOp:
         """
-        获取一个原子操作
+        Get an atomic operation.
         :return:
         """
         op_name = op_def.op_name
         op_data = op_def.data
-        # 有几个特殊参数 在这里统一提取
+        # See code.
         press: bool = op_name.endswith('-按下')
         release: bool = op_name.endswith('-松开')
         press_time = None
@@ -54,7 +53,7 @@ class AtomicOpFactory:
                 press_time = float(op_data[0])
 
         if op_name == AtomicBtnSwitchAgent.OP_NAME or op_name == '切换角色':
-            # 切换角色 只是一个兼容 后续删掉
+            # See code.
             return AtomicBtnSwitchAgent(self.auto_battle_context, op_def)
         elif op_name == AtomicBtnQuickAssist.OP_NAME:
             return AtomicBtnQuickAssist(self.auto_battle_context, op_def)
@@ -66,8 +65,6 @@ class AtomicOpFactory:
             return AtomicBtnSwitchNext(self.auto_battle_context, press=press, press_time=press_time, release=release)
         elif op_name.startswith(BattleStateEnum.BTN_SWITCH_PREV.value):
             return AtomicBtnSwitchPrev(self.auto_battle_context, press=press, press_time=press_time, release=release)
-        elif op_name.startswith(BattleStateEnum.BTN_SWITCH_BACKUP.value):
-            return AtomicBtnSwitchBackup(self.auto_battle_context, press=press, press_time=press_time, release=release)
         elif op_name.startswith(BattleStateEnum.BTN_SWITCH_NORMAL_ATTACK.value):
             return AtomicBtnNormalAttack(self.auto_battle_context, press=press, press_time=press_time, release=release)
         elif op_name.startswith(BattleStateEnum.BTN_SWITCH_SPECIAL_ATTACK.value):
@@ -97,4 +94,4 @@ class AtomicOpFactory:
         elif op_name == AtomicClearState.OP_NAME:
             return AtomicClearState(self.auto_battle_context.custom_context, op_def)
         else:
-            raise ValueError(f'非法的指令 {op_name}')
+            raise ValueError('非法的指令 %s' % op_name)

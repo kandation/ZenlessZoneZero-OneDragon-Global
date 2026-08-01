@@ -10,10 +10,9 @@ from zzz_od.hollow_zero.game_data.hollow_zero_resonium import Resonium
 
 def get_to_choose_list(ctx: ZContext, screen: MatLike, target_cn: str, target_lcs_percent: float = 1) -> List[MatchResult]:
     """
-    识别画面上的鸣徽
     :param screen:
     :param target_cn:
-    :return: 按钮的位置 + data=对应鸣徽
+    :return:  + data=
     """
     result_list: List[MatchResult] = []
 
@@ -44,16 +43,15 @@ def get_to_choose_list(ctx: ZContext, screen: MatLike, target_cn: str, target_lc
 
 def choose_resonium_by_priority(item_list: List[Resonium], priority_list: List[str], only_priority: bool = False):
     """
-    按优先级 找出第一个
     :param item_list:
     :param priority_list:
-    :param only_priority: 结果只保留优先级的
+    :param only_priority: 
     :return:
     """
-    idx_list: List[int] = []  # 最终的下标排序结果
+    idx_list: List[int] = []  # See code.
 
-    # 按优先级顺序 将匹配的鸣徽下标加入
-    # 同时 优先考虑等级高的
+    # See code.
+    # See code.
     for target_level in ['S', 'A', 'B', '']:
         for priority_item in priority_list:
             split_idx = priority_item.find(' ')
@@ -65,27 +63,27 @@ def choose_resonium_by_priority(item_list: List[Resonium], priority_list: List[s
                 item_name = ''
 
             for i in range(len(item_list)):
-                if i in idx_list:  # 已经加入过了
+                if i in idx_list:  # See code.
                     continue
                 item = item_list[i]
 
                 if item.level != target_level:
                     continue
 
-                if item.category != cate_name:  # 不符合分类
+                if item.category != cate_name:  # See code.
                     continue
 
-                if item_name == '':  # 不需要匹配名称
+                if item_name == '':  # See code.
                     idx_list.append(i)
                     continue
 
-                if item.name == priority_item:  # 符合名称
+                if item.name == priority_item:  # See code.
                     idx_list.append(i)
 
     if only_priority:
         return idx_list
 
-    # 不符合优先级的
+    # See code.
     for level in ['S', 'A', 'B', '']:
         for i in range(len(item_list)):
             if item_list[i].level != level:

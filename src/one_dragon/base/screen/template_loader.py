@@ -13,12 +13,12 @@ class TemplateLoader:
 
     def get_all_template_info_from_disk(self, need_raw: bool = True, need_config: bool = False) -> List[TemplateInfo]:
         """
-        从硬盘加载模板信息
-        模板存放在 assets/template 中，再按二级目录区分，例如 assets/template/x/y/
-        x = 页面或者类别
-        y = 具体的模板文件夹
-        :param need_raw: 至少需要有扣出来的原图 开发工具中使用=False
-        :param need_config: 是否需要有模板的配置文件 开发工具中使用=True
+        Load template information from disk
+        Templates are stored in assets/template, further divided by second-level directories, e.g., assets/template/x/y/
+        x = page or category
+        y = specific template folder
+        :param need_raw: At least the cropped original image is required. Used in development tools = False.
+        :param need_config: Whether the template configuration file is required. Used in development tools = True.
         :return:
         """
         info_list: List[TemplateInfo] = []
@@ -44,13 +44,12 @@ class TemplateLoader:
 
     def load_template(self, sub_dir: str, template_id: str, only_mask: bool = False) -> Optional[TemplateInfo]:
         """
-        加载某个模板到内存
-        :param sub_dir: 子文件夹
-        :param template_id: 模板id
+        :param sub_dir: 
+        :param template_id: id
         :param only_mask:
-        :return: 模板图片
+        :return:
         """
-        if not is_template_existed(sub_dir, template_id, need_raw=False):
+        if not is_template_existed(sub_dir, template_id, need_raw=not only_mask):
             return None
         template: TemplateInfo = TemplateInfo(sub_dir, template_id)
 
@@ -60,10 +59,9 @@ class TemplateLoader:
 
     def get_template(self, sub_dir: str, template_id: str) -> TemplateInfo:
         """
-        获取某个模板 会存在内容
-        :param sub_dir: 子文件夹
-        :param template_id: 模板id
-        :return: 模板图片
+        :param sub_dir: 
+        :param template_id: id
+        :return:
         """
         key = '%s:%s' % (sub_dir, template_id)
         if key in self.template:
@@ -73,10 +71,9 @@ class TemplateLoader:
 
     def get_template_mask(self, sub_dir: str, template_id: str) -> MatLike:
         """
-        获取某个模板的掩码
-        :param sub_dir: 子文件夹
-        :param template_id: 模板id
-        :return: 模板图片
+        :param sub_dir: 
+        :param template_id: id
+        :return:
         """
         key = '%s:%s' % (sub_dir, template_id)
         if key in self.template:

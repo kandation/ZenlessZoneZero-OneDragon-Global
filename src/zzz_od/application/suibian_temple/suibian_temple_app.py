@@ -28,11 +28,10 @@ from zzz_od.application.zzz_application import ZApplication
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.transport import Transport
+from one_dragon.i18n import Lng
 
 
 class SuibianTempleApp(ZApplication):
-
-    """随便观:澄辉坪经营玩法自动化(游历/制造/售卖/派驻等)。消耗玩法自有资源(开物秘卷/云纹徽/丁尼等)。"""
 
     def __init__(self, ctx: ZContext):
         ZApplication.__init__(
@@ -47,24 +46,24 @@ class SuibianTempleApp(ZApplication):
             group_id=application_const.DEFAULT_GROUP_ID,
         )
 
-    @operation_node(name='识别初始画面', is_start_node=True)
+    @operation_node(Lng.OP_K_9AC16F1573, is_start_node=True)
     def check_initial_screen(self) -> OperationRoundResult:
-        # 特殊兼容 在入口区域开始
+        # See code.
         screen_name, _ = self.check_screen_with_can_go(self.last_screenshot, '随便观-入口')
 
         if screen_name == '随便观-入口':
-            return self.round_success(status='随便观-入口')
+            return self.round_success(status=Lng.STATUS_K_5900862798)
 
         return self.round_success('不在随便观')
 
-    @node_from(from_name='识别初始画面', status='不在随便观')
-    @operation_node(name='传送')
+    @node_from(from_name=Lng.OP_K_9AC16F1573, status=Lng.STATUS_K_EAAEC21A66)
+    @operation_node(Lng.OP_TELEPORT)
     def goto_category(self) -> OperationRoundResult:
         op = Transport(self.ctx, '澄辉坪', '随便观', wait_at_last=False)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='传送')
-    @operation_node(name='前往随便观', timeout_seconds=60, node_max_retry_times=999)
+    @node_from(from_name=Lng.OP_TELEPORT)
+    @operation_node(Lng.OP_K_3ACF98E63F, timeout_seconds=60, node_max_retry_times=999)
     def goto_suibian_temple(self) -> OperationRoundResult:
         target_cn_list: list[str] = [
             '前往随便观',
@@ -75,16 +74,16 @@ class SuibianTempleApp(ZApplication):
         if result.is_success:
             return self.round_wait(status=result.status, wait=1)
 
-        # 再检查是否已进入入口
+        # See code.
         current_screen_name = self.check_and_update_current_screen(
             self.last_screenshot, screen_name_list=['随便观-入口']
         )
         if current_screen_name is not None:
             return self.round_success(status=current_screen_name)
 
-        # 领取收益 -> 确认 -> 开始托管
+        # ->  ->
         if self.config.auto_manage_enabled:
-            # 注意需要和 "经营日志" 下的 "自动托管" 区分
+            # ""  ""
             result = self.round_by_ocr(self.last_screenshot, target_cn='开始托管', lcs_percent=0.75)
             if result.is_success:
                 return self.round_success(status=result.status)
@@ -93,92 +92,92 @@ class SuibianTempleApp(ZApplication):
         if result.is_success:
             return self.round_wait(status=result.status, wait=1)
 
-        return self.round_retry(status='未识别当前画面', wait=1)
+        return self.round_retry(status=Lng.STATUS_K_5D77797D30, wait=1)
 
-    @node_from(from_name='识别初始画面', status='随便观-入口')
-    @node_from(from_name='前往随便观')
+    @node_from(from_name=Lng.OP_K_9AC16F1573, status=Lng.STATUS_K_5900862798)
+    @node_from(from_name=Lng.OP_K_3ACF98E63F)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='处理自动托管')
+    @operation_node(Lng.OP_K_3BEE16A481)
     def handle_auto_manage(self) -> OperationRoundResult:
         if self.config.auto_manage_enabled:
             op = SuibianTempleAutoManage(self.ctx)
             return self.round_by_op_result(op.execute())
         else:
-            return self.round_success(status='未开启自动托管')
+            return self.round_success(status=Lng.STATUS_K_50ED297C4F)
 
-    @node_from(from_name='处理自动托管', status='未开启自动托管')
+    @node_from(from_name=Lng.OP_K_3BEE16A481, status=Lng.STATUS_K_50ED297C4F)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='处理游历')
+    @operation_node(Lng.OP_K_9F78760E80)
     def handle_adventure_squad(self) -> OperationRoundResult:
         op = SuibianTempleAdventureSquad(
             self.ctx,
             claim=True,
-            dispatch=not self.config.yum_cha_sin,  # 开启饮茶仙就不收获
+            dispatch=not self.config.yum_cha_sin,  # See code.
         )
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='处理游历')
+    @node_from(from_name=Lng.OP_K_9F78760E80)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='处理饮茶仙')
+    @operation_node(Lng.OP_K_5A56E74805)
     def handle_yum_cha_sin_submit(self) -> OperationRoundResult:
         if self.config.yum_cha_sin:
             op = SuibianTempleYumChaSin(self.ctx)
             return self.round_by_op_result(op.execute())
         else:
-            return self.round_success(status='未开启')
+            return self.round_success(status=Lng.STATUS_K_EA4A363D8F)
 
-    @node_from(from_name='处理饮茶仙')  # 只有开启了饮茶仙 才需要在饮茶仙之后再进一次游历
+    @node_from(from_name=Lng.OP_K_5A56E74805)  # See code.
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='饮茶仙后处理游历')
+    @operation_node(Lng.OP_K_20086C5DA7)
     def handle_adventure_squad_2(self) -> OperationRoundResult:
         op = SuibianTempleAdventureSquad(self.ctx, claim=False, dispatch=True)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='处理饮茶仙', status='未开启')
-    @node_from(from_name='饮茶仙后处理游历')
+    @node_from(from_name=Lng.OP_K_5A56E74805, status=Lng.STATUS_K_EA4A363D8F)
+    @node_from(from_name=Lng.OP_K_20086C5DA7)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='处理制造坊')
+    @operation_node(Lng.OP_K_DD5AAD23CA)
     def handle_craft(self) -> OperationRoundResult:
         op = SuibianTempleCraft(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='处理制造坊')
+    @node_from(from_name=Lng.OP_K_DD5AAD23CA)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='处理售卖铺')
+    @operation_node(Lng.OP_K_84FEEBF53C)
     def handle_sales_stall(self) -> OperationRoundResult:
         op = SuibianTempleSalesStall(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='处理售卖铺')
-    @node_from(from_name='处理自动托管')
+    @node_from(from_name=Lng.OP_K_84FEEBF53C)
+    @node_from(from_name=Lng.OP_K_3BEE16A481)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='处理好物铺')
+    @operation_node(Lng.OP_K_2FEA5B29A3)
     def handle_good_goods(self) -> OperationRoundResult:
         if self.config.good_goods_purchase_enabled:
             op = SuibianTempleGoodGoods(self.ctx)
             return self.round_by_op_result(op.execute())
         else:
-            return self.round_success(status='未开启')
+            return self.round_success(status=Lng.STATUS_K_EA4A363D8F)
 
-    @node_from(from_name='处理好物铺')
+    @node_from(from_name=Lng.OP_K_2FEA5B29A3)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='处理邦巢')
+    @operation_node(Lng.OP_K_367870ED5F)
     def handle_boo_box(self) -> OperationRoundResult:
-        """检查是否启用邦巢购买功能，决定后续流程"""
+        """Check if Boo Nest purchase feature is enabled, determine next steps"""
         if self.config.boo_box_purchase_enabled:
             op = SuibianTempleBooBox(self.ctx)
             return self.round_by_op_result(op.execute())
         else:
-            return self.round_success(status='未开启')
+            return self.round_success(status=Lng.STATUS_K_EA4A363D8F)
 
-    @node_from(from_name='处理邦巢')
+    @node_from(from_name=Lng.OP_K_367870ED5F)
     @node_notify(when=NotifyTiming.CURRENT_DONE, detail=True)
-    @operation_node(name='处理德丰大押')
+    @operation_node(Lng.OP_K_34BC183EA7)
     def handle_pawnshop(self) -> OperationRoundResult:
-        return self.round_success(status='未开启')
+        return self.round_success(status=Lng.STATUS_K_EA4A363D8F)
 
-    @node_from(from_name='处理德丰大押')
-    @operation_node(name='完成后返回')
+    @node_from(from_name=Lng.OP_K_34BC183EA7)
+    @operation_node(Lng.OP_K_728FF4FC2F)
     def back_at_last(self) -> OperationRoundResult:
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())

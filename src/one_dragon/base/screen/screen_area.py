@@ -28,11 +28,11 @@ class ScreenArea:
         self.template_id: str = template_id or ''
         self.template_sub_dir: str = template_sub_dir or ''
         self.template_match_threshold: float = template_match_threshold
-        self.pc_alt: bool = pc_alt  # PC端需要使用ALT后才能点击
-        self.id_mark: bool = id_mark  # 是否用于画面的唯一标识
-        self.goto_list: list[str] = [] if goto_list is None else goto_list  # 交互后 可能会跳转的画面名称列表
-        self.color_range: list[list[int]] | None = color_range  # 识别时候的筛选的颜色范围 文本时候有效
-        self.gamepad_key: str | None = gamepad_key  # GamepadActionEnum 动作名 如 'menu', 'compendium'
+        self.pc_alt: bool = pc_alt  # PCALT
+        self.id_mark: bool = id_mark  # See code.
+        self.goto_list: list[str] = [] if goto_list is None else goto_list  # See code.
+        self.color_range: list[list[int]] | None = color_range  # See code.
+        self.gamepad_key: str | None = gamepad_key  # GamepadActionEnum   'menu', 'compendium'
 
     @property
     def rect(self) -> Rect:
@@ -77,16 +77,16 @@ class ScreenArea:
     @property
     def is_text_area(self) -> bool:
         """
-        是否文本区域
-        :return:
+        Whether it is a text area
+:return:
         """
         return len(self.text) > 0
 
     @property
     def is_template_area(self) -> bool:
         """
-        是否模板区域
-        :return:
+        Whether it is a template area
+:return:
         """
         return len(self.template_id) > 0
 
@@ -105,26 +105,17 @@ class ScreenArea:
             return np.array(self.color_range[1], dtype=np.uint8)
 
     def to_dict(self) -> dict:
-        """转为可序列化字典，跳过与默认值一致的字段以精简 YAML。"""
-        order_dict: dict = {}
+        order_dict = {}
         order_dict['area_name'] = self.area_name
+        order_dict['id_mark'] = self.id_mark
         order_dict['pc_rect'] = [self.pc_rect.x1, self.pc_rect.y1, self.pc_rect.x2, self.pc_rect.y2]
-        if self.id_mark:
-            order_dict['id_mark'] = self.id_mark
-        if self.text:
-            order_dict['text'] = self.text
-        if self.lcs_percent != 0.5:
-            order_dict['lcs_percent'] = self.lcs_percent
-        if self.template_sub_dir:
-            order_dict['template_sub_dir'] = self.template_sub_dir
-        if self.template_id:
-            order_dict['template_id'] = self.template_id
-        if self.template_match_threshold != 0.7:
-            order_dict['template_match_threshold'] = self.template_match_threshold
-        if self.color_range:
-            order_dict['color_range'] = self.color_range
-        if self.goto_list:
-            order_dict['goto_list'] = self.goto_list
+        order_dict['text'] = self.text
+        order_dict['lcs_percent'] = self.lcs_percent
+        order_dict['template_sub_dir'] = self.template_sub_dir
+        order_dict['template_id'] = self.template_id
+        order_dict['template_match_threshold'] = self.template_match_threshold
+        order_dict['color_range'] = self.color_range
+        order_dict['goto_list'] = self.goto_list
         if self.gamepad_key:
             order_dict['gamepad_key'] = self.gamepad_key
 

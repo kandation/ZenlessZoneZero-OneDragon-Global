@@ -19,6 +19,7 @@ from qfluentwidgets import (
     InfoBarIcon,
     LineEdit,
     PushButton,
+    SingleDirectionScrollArea,
     TableWidget,
     TeachingTipTailPosition,
     ToolButton,
@@ -30,13 +31,13 @@ from one_dragon.base.operation.one_dragon_context import OneDragonContext
 from one_dragon.base.screen.template_info import TemplateInfo, TemplateShapeEnum
 from one_dragon.utils import cv2_utils, os_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt
 from one_dragon.utils.log_utils import log
 from one_dragon_qt.mixins.history_mixin import HistoryMixin
 from one_dragon_qt.utils.layout_utils import Margins
 from one_dragon_qt.widgets.combo_box import ComboBox
 from one_dragon_qt.widgets.cv2_image import Cv2Image
 from one_dragon_qt.widgets.editable_combo_box import EditableComboBox
-from one_dragon_qt.widgets.fast_scroll_area import FastScrollArea
 from one_dragon_qt.widgets.fixed_size_image_label import FixedSizeImageLabel
 from one_dragon_qt.widgets.row import Row
 from one_dragon_qt.widgets.setting_card.multi_push_setting_card import (
@@ -47,6 +48,7 @@ from one_dragon_qt.widgets.setting_card.text_setting_card import TextSettingCard
 from one_dragon_qt.widgets.teaching_tip import TeachingTip
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
 from one_dragon_qt.widgets.zoomable_image_label import ZoomableClickImageLabel
+from one_dragon.i18n import Lng
 
 
 class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
@@ -57,13 +59,13 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
             object_name='devtools_template_helper_interface',
             parent=parent,
             content_widget=None,
-            nav_text_cn='模板管理'
+            nav_text_cn=Lng.UI_K_F19BC87366
         )
-        self._init_history()  # 初始化历史记录功能
+        self._init_history()  # See code.
 
         self.ctx: OneDragonContext = ctx
         self.chosen_template: TemplateInfo | None = None
-        self.last_screen_dir: str | None = None  # 上一次选择的图片路径
+        self.last_screen_dir: str | None = None  # See code.
 
 
     def get_content_widget(self) -> QWidget:
@@ -83,7 +85,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         return main_widget
 
     def _init_left_part(self) -> QWidget:
-        scroll_area = FastScrollArea()
+        scroll_area = SingleDirectionScrollArea()
 
         control_widget = QWidget()
         control_layout = QVBoxLayout(control_widget)
@@ -94,15 +96,15 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         control_layout.addWidget(btn_row)
 
         self.existed_yml_btn = EditableComboBox()
-        self.existed_yml_btn.setPlaceholderText(gt('选择已有'))
+        self.existed_yml_btn.setPlaceholderText(gt(Lng.UI_K_02ED03D509))
         self.existed_yml_btn.currentIndexChanged.connect(self._on_choose_existed_yml)
         btn_row.add_widget(self.existed_yml_btn, stretch=1)
 
-        self.create_btn = PushButton(text=gt('新建'))
+        self.create_btn = PushButton(text=gt(Lng.UI_K_26BB841878))
         self.create_btn.clicked.connect(self._on_create_clicked)
         btn_row.add_widget(self.create_btn)
 
-        self.copy_btn = PushButton(text=gt('复制'))
+        self.copy_btn = PushButton(text=gt(Lng.UI_K_79D3ABE929))
         self.copy_btn.clicked.connect(self._on_copy_clicked)
         btn_row.add_widget(self.copy_btn)
 
@@ -110,7 +112,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         self.delete_btn.clicked.connect(self._on_delete_clicked)
         btn_row.add_widget(self.delete_btn)
 
-        self.cancel_btn = PushButton(text=gt('取消'))
+        self.cancel_btn = PushButton(text=gt(Lng.UI_CANCEL))
         self.cancel_btn.clicked.connect(self._on_cancel_clicked)
         btn_row.add_widget(self.cancel_btn)
 
@@ -119,55 +121,55 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
         save_row.add_stretch(1)
 
-        self.choose_image_btn = PushButton(text=gt('选择图片'))
+        self.choose_image_btn = PushButton(text=gt(Lng.UI_K_BA9FC45DD9))
         self.choose_image_btn.clicked.connect(self.choose_existed_image)
         save_row.add_widget(self.choose_image_btn)
 
-        self.screenshot_btn = PushButton(text=gt('截图'))
+        self.screenshot_btn = PushButton(text=gt(Lng.UI_K_369ABFF3BC))
         self.screenshot_btn.clicked.connect(self._on_screenshot_clicked)
         save_row.add_widget(self.screenshot_btn)
 
-        self.save_config_btn = PushButton(text=gt('保存配置'))
+        self.save_config_btn = PushButton(text=gt(Lng.UI_K_ED752639F1))
         self.save_config_btn.clicked.connect(self._on_save_config_clicked)
         save_row.add_widget(self.save_config_btn)
 
-        self.save_raw_btn = PushButton(text=gt('保存模板'))
+        self.save_raw_btn = PushButton(text=gt(Lng.UI_K_BAC205A626))
         self.save_raw_btn.clicked.connect(self._on_save_raw_clicked)
         save_row.add_widget(self.save_raw_btn)
 
-        self.save_mask_btn = PushButton(text=gt('保存掩码'))
+        self.save_mask_btn = PushButton(text=gt(Lng.UI_K_20E5D84518))
         self.save_mask_btn.clicked.connect(self._on_save_mask_clicked)
         save_row.add_widget(self.save_mask_btn)
 
-        self.template_sub_dir_opt = TextSettingCard(icon=FluentIcon.HOME, title='画面')
+        self.template_sub_dir_opt = TextSettingCard(icon=FluentIcon.HOME, title=gt(Lng.UI_K_239E76F147))
         self.template_sub_dir_opt.line_edit.setFixedWidth(240)
         self.template_sub_dir_opt.value_changed.connect(self._on_template_sub_dir_changed)
         control_layout.addWidget(self.template_sub_dir_opt)
 
-        self.template_id_opt = TextSettingCard(icon=FluentIcon.HOME, title='模板ID')
+        self.template_id_opt = TextSettingCard(icon=FluentIcon.HOME, title=gt(Lng.UI_K_5CB2526873))
         self.template_id_opt.line_edit.setFixedWidth(240)
         self.template_id_opt.value_changed.connect(self._on_template_id_changed)
         control_layout.addWidget(self.template_id_opt)
 
-        self.template_name_opt = TextSettingCard(icon=FluentIcon.HOME, title='模板名称')
+        self.template_name_opt = TextSettingCard(icon=FluentIcon.HOME, title=gt(Lng.UI_K_A5D1C511D7))
         self.template_name_opt.line_edit.setFixedWidth(240)
         self.template_name_opt.value_changed.connect(self._on_template_name_changed)
         control_layout.addWidget(self.template_name_opt)
 
         self.h_move_input = LineEdit()
-        self.h_move_input.setPlaceholderText(gt('横'))
+        self.h_move_input.setPlaceholderText(gt(Lng.UI_K_8CAC9E056A))
         self.h_move_input.setClearButtonEnabled(True)
         self.h_move_input.setFixedWidth(90)
 
         self.v_move_input = LineEdit()
-        self.v_move_input.setPlaceholderText(gt('纵'))
+        self.v_move_input.setPlaceholderText(gt(Lng.UI_K_35D82A3965))
         self.v_move_input.setClearButtonEnabled(True)
         self.v_move_input.setFixedWidth(90)
 
-        self.move_btn = PushButton(text=gt('移动'))
+        self.move_btn = PushButton(text=gt(Lng.UI_K_68D982A1CC))
         self.move_btn.clicked.connect(self._on_move_clicked)
 
-        self.move_opt = MultiPushSettingCard(icon=FluentIcon.MOVE, title='微调',
+        self.move_opt = MultiPushSettingCard(icon=FluentIcon.MOVE, title=gt(Lng.UI_K_58FD75C1B6),
                                              btn_list=[self.h_move_input, self.v_move_input, self.move_btn])
         control_layout.addWidget(self.move_opt)
 
@@ -182,13 +184,13 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
         self.template_shape_help_opt = MultiPushSettingCard(
             icon=FluentIcon.FIT_PAGE,
-            title='形状',
+            title=gt(Lng.UI_K_79B34E4687),
             btn_list=[self.template_shape_opt, self.shape_help_btn]
         )
 
         control_layout.addWidget(self.template_shape_help_opt)
 
-        self.auto_mask_opt = SwitchSettingCard(icon=FluentIcon.HOME, title='自动生成掩码')
+        self.auto_mask_opt = SwitchSettingCard(icon=FluentIcon.HOME, title=gt(Lng.UI_K_20AE1C61F4))
         self.auto_mask_opt.value_changed.connect(self._on_auto_mask_changed)
         control_layout.addWidget(self.auto_mask_opt)
 
@@ -197,13 +199,13 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         self.point_table.setBorderRadius(8)
         self.point_table.setWordWrap(True)
         self.point_table.setColumnCount(2)
-        self.point_table.setColumnWidth(0, 40)  # 操作
-        # 设置最后一列占用剩余空间
+        self.point_table.setColumnWidth(0, 40)  # See code.
+        # See code.
         self.point_table.horizontalHeader().setStretchLastSection(True)
         self.point_table.verticalHeader().hide()
         self.point_table.setHorizontalHeaderLabels([
-            gt('操作'),
-            gt('点位'),
+            gt(Lng.UI_K_2B6BC0F293),
+            gt(Lng.UI_K_76E00616C4),
         ])
         self.point_table.cellChanged.connect(self._on_point_table_cell_changed)
         self.point_table.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
@@ -212,35 +214,37 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         control_layout.addStretch(1)
 
         scroll_area.setWidget(control_widget)
+        scroll_area.setWidgetResizable(True)
+
         return scroll_area
 
     def _init_mid_part(self) -> QWidget:
-        scroll_area = FastScrollArea()
+        scroll_area = SingleDirectionScrollArea()
 
         control_widget = QWidget()
         control_layout = QVBoxLayout(control_widget)
         control_layout.setContentsMargins(0, 0, 0, 0)
         control_layout.setSpacing(2)
 
-        raw_label = CaptionLabel(text=gt('模板原图'))
+        raw_label = CaptionLabel(text=gt(Lng.UI_K_8A66A14347))
         control_layout.addWidget(raw_label)
 
         self.template_raw_label = FixedSizeImageLabel(140)
         control_layout.addWidget(self.template_raw_label)
 
-        mask_label = CaptionLabel(text=gt('模板掩码'))
+        mask_label = CaptionLabel(text=gt(Lng.UI_K_8E7C6C3197))
         control_layout.addWidget(mask_label)
 
         self.template_mask_label = FixedSizeImageLabel(140)
         control_layout.addWidget(self.template_mask_label)
 
-        merge_label = CaptionLabel(text=gt('模板抠图'))
+        merge_label = CaptionLabel(text=gt(Lng.UI_K_ABA46DA9B4))
         control_layout.addWidget(merge_label)
 
         self.template_merge_label = FixedSizeImageLabel(140)
         control_layout.addWidget(self.template_merge_label)
 
-        reversed_label = CaptionLabel(text=gt('反向抠图'))
+        reversed_label = CaptionLabel(text=gt(Lng.UI_K_E616B3C3C7))
         control_layout.addWidget(reversed_label)
 
         self.template_reversed_label = FixedSizeImageLabel(140)
@@ -249,6 +253,8 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         control_layout.addStretch(1)
 
         scroll_area.setWidget(control_widget)
+        scroll_area.setWidgetResizable(True)
+
         return scroll_area
 
     def _init_right_part(self) -> QWidget:
@@ -259,21 +265,21 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
         self.x_pos_label = LineEdit()
         self.x_pos_label.setReadOnly(True)
-        self.x_pos_label.setPlaceholderText(gt('横'))
+        self.x_pos_label.setPlaceholderText(gt(Lng.UI_K_8CAC9E056A))
 
         self.y_pos_label = LineEdit()
         self.y_pos_label.setReadOnly(True)
-        self.y_pos_label.setPlaceholderText(gt('纵'))
+        self.y_pos_label.setPlaceholderText(gt(Lng.UI_K_35D82A3965))
 
-        self.clear_points_btn = PushButton(text=gt('清除点位'))
+        self.clear_points_btn = PushButton(text=gt(Lng.UI_K_D71BF04549))
         self.clear_points_btn.clicked.connect(self._on_clear_points_clicked)
 
-        self.image_click_pos_opt = MultiPushSettingCard(icon=FluentIcon.MOVE, title='鼠标点击坐标',
-                                                        content='图片左上角为(0, 0)',
+        self.image_click_pos_opt = MultiPushSettingCard(icon=FluentIcon.MOVE, title=gt(Lng.UI_K_E0E052B066),
+                                                        content=gt(Lng.UI_K_674CE4A8BE),
                                                         btn_list=[self.x_pos_label, self.y_pos_label, self.clear_points_btn])
         layout.addWidget(self.image_click_pos_opt)
 
-        # 使用Mixin创建历史记录UI
+        # MixinUI
         history_ui = self._create_history_ui()
         layout.addWidget(history_ui)
 
@@ -288,17 +294,17 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def on_interface_shown(self) -> None:
         """
-        子界面显示时 进行初始化
+        Initialize when sub-interface is shown
         :return:
         """
         VerticalScrollInterface.on_interface_shown(self)
         self._update_whole_display()
-        # 设置焦点以便键盘快捷键能正常工作
+        # See code.
         self.setFocus()
 
     def _update_whole_display(self) -> None:
         """
-        根据画面图片，统一更新界面的显示
+        Update the overall display based on the screen image.
         :return:
         """
         chosen = self.chosen_template is not None
@@ -326,7 +332,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         self.template_shape_help_opt.setDisabled(not chosen)
         self.auto_mask_opt.setDisabled(not chosen)
 
-        if not chosen:  # 清除一些值
+        if not chosen:  # See code.
             self.template_sub_dir_opt.setValue('')
             self.template_id_opt.setValue('')
             self.template_name_opt.setValue('')
@@ -348,7 +354,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_existed_yml_options(self) -> None:
         """
-        更新已有的yml选项
+        yml
         :return:
         """
         template_info_list: list[TemplateInfo] = self.ctx.template_loader.get_all_template_info_from_disk(need_raw=False, need_config=True)
@@ -360,7 +366,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_point_table_display(self):
         """
-        更新区域表格的显示
+        Update the display of the area table.
         :return:
         """
         self.point_table.blockSignals(True)
@@ -368,7 +374,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         point_cnt = len(point_list)
         self.point_table.setRowCount(point_cnt)
 
-        # 如果没有数据行，隐藏表格；否则显示表格
+        # ，；
         if point_cnt == 0:
             self.point_table.hide()
         else:
@@ -383,25 +389,25 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
                 self.point_table.setCellWidget(idx, 0, del_btn)
                 self.point_table.setItem(idx, 1, QTableWidgetItem(f'{point_item.x}, {point_item.y}'))
 
-            # 根据行数调整表格高度
+            # See code.
             row_height = self.point_table.rowHeight(0) if self.point_table.rowCount() > 0 else 32
             header_height = self.point_table.horizontalHeader().height()
-            total_height = header_height + point_cnt * row_height + 4  # 4像素的边距
+            total_height = header_height + point_cnt * row_height + 4  # 4
             self.point_table.setFixedHeight(total_height)
 
         self.point_table.blockSignals(False)
 
     def _show_template_shape_help(self) -> None:
         """
-        显示模板形状帮助的TeachingTip
+        TeachingTip
         :return:
         """
         if self.chosen_template is None:
             TeachingTip.create(
                 target=self.template_shape_opt,
                 icon=InfoBarIcon.WARNING,
-                title='温馨提示',
-                content="请先选择或创建模板",
+                title=gt(Lng.UI_K_947D983961),
+                content=gt(Lng.UI_K_CD02694DCC),
                 isClosable=True,
                 tailPosition=TeachingTipTailPosition.RIGHT,
                 duration=3000,
@@ -430,17 +436,17 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
         TeachingTip.create(
             target=self.template_shape_opt,
             icon=InfoBarIcon.SUCCESS,
-            title='形状使用说明',
+            title=gt(Lng.UI_K_C7E142141F),
             content=help_text,
             isClosable=True,
             tailPosition=TeachingTipTailPosition.RIGHT,
-            duration=-1,  # 不自动消失
+            duration=-1,  # See code.
             parent=self
         )
 
     def _update_all_image_display(self) -> None:
         """
-        更新所有图片的显示
+        Update the display of all images.
         :return:
         """
         self._update_screen_image_display()
@@ -451,7 +457,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_screen_image_display(self):
         """
-        更新游戏画面图片的显示
+        Update the display of the game screen image.
         :return:
         """
         image_to_show = self.chosen_template.get_screen_image_to_display() if self.chosen_template is not None else None
@@ -464,7 +470,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_template_raw_display(self) -> None:
         """
-        更新模板原图的显示
+        Update the display of the template original image.
         :return:
         """
         image_to_show = self.chosen_template.get_template_raw_to_display() if self.chosen_template is not None else None
@@ -476,7 +482,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_template_mask_display(self) -> None:
         """
-        更新模板掩码的显示
+        Update the display of the template mask.
         :return:
         """
         image_to_show = self.chosen_template.get_template_mask_to_display() if self.chosen_template is not None else None
@@ -489,7 +495,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_template_merge_display(self) -> None:
         """
-        更新模板抠图的显示
+        Update the display of the template cutout.
         :return:
         """
         image_to_show = self.chosen_template.get_template_merge_to_display() if self.chosen_template is not None else None
@@ -502,7 +508,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _update_template_reversed_merge_display(self) -> None:
         """
-        更新反向抠图的显示
+        Update the display of reversed compositing
         :return:
         """
         image_to_show = self.chosen_template.get_template_reversed_merge_to_display() if self.chosen_template is not None else None
@@ -515,7 +521,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_choose_existed_yml(self, idx: int):
         """
-        选择了已有的yml
+        yml
         :param idx:
         :return:
         """
@@ -524,7 +530,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_create_clicked(self):
         """
-        创建一个新的
+        Create a new one
         :return:
         """
         if self.chosen_template is not None:
@@ -535,7 +541,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_copy_clicked(self):
         """
-        复制一个
+        Copy one
         :return:
         """
         if self.chosen_template is None:
@@ -546,7 +552,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_save_config_clicked(self) -> None:
         """
-        保存配置
+        Save configuration
         :return:
         """
         if self.chosen_template is None:
@@ -557,7 +563,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_save_raw_clicked(self) -> None:
         """
-        保存配置
+        Save configuration
         :return:
         """
         if self.chosen_template is None:
@@ -568,7 +574,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_save_mask_clicked(self) -> None:
         """
-        保存掩码
+        Save mask
         :return:
         """
         if self.chosen_template is None:
@@ -579,7 +585,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_clear_points_clicked(self) -> None:
         """
-        清除所有点位
+        Clear all points
         :return:
         """
         if self.chosen_template is None:
@@ -594,7 +600,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_delete_clicked(self) -> None:
         """
-        删除
+        Delete
         :return:
         """
         if self.chosen_template is None:
@@ -605,7 +611,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_cancel_clicked(self) -> None:
         """
-        取消编辑
+        Cancel editing
         :return:
         """
         if self.chosen_template is None:
@@ -616,7 +622,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def choose_existed_image(self) -> None:
         """
-        选择已有的环图片
+        Select an existing ring image
         :return:
         """
         if self.last_screen_dir is not None:
@@ -626,19 +632,18 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
         file_path, _ = QFileDialog.getOpenFileName(
             self,
-            gt('选择图片'),
+            gt(Lng.UI_K_BA9FC45DD9),
             dir=default_dir,
             filter="PNG (*.png)",
         )
         if file_path is not None and file_path.endswith('.png'):
             fix_file_path = os.path.normpath(file_path)
-            log.info('选择路径 %s', fix_file_path)
+            log.info(*log_nt('Select path %(p0)s', p0=fix_file_path))
             self.last_screen_dir = os.path.dirname(fix_file_path)
             self._on_image_chosen(fix_file_path)
 
     def _on_image_chosen(self, image_file_path: str) -> None:
         """
-        选择图片之后的回调
         :param image_file_path:
         :return:
         """
@@ -651,7 +656,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_screenshot_clicked(self) -> None:
         """
-        截图按钮点击
+        Screenshot button clicked.
         :return:
         """
         _, screen = self.ctx.controller.screenshot()
@@ -659,7 +664,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
             return
 
         if self.chosen_template is None:
-            # 没有选中模板时，自动创建一个新的
+            # ，
             self.chosen_template = TemplateInfo('', '')
             self._update_whole_display()
 
@@ -669,8 +674,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_pasted(self, image_data) -> None:
         """
-        通过拖放或粘贴加载图片后的回调
-        :param image_data: 文件路径 (str) 或 numpy 数组 (RGB 格式)
+        :param image_data:  (str)  numpy  (RGB )
         :return:
         """
         if self.chosen_template is None:
@@ -720,7 +724,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_row_delete_clicked(self):
         """
-        删除一行
+        Delete row
         :return:
         """
         if self.chosen_template is None:
@@ -743,7 +747,6 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_point_table_cell_changed(self, row: int, column: int) -> None:
         """
-        表格内容改变
         :param row:
         :param column:
         :return:
@@ -771,13 +774,13 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_left_clicked(self, x1: int, y1: int) -> None:
         """
-        图片上点击后显示坐标
+        Display coordinates when clicking on the image
         :return:
         """
         if self.chosen_template is None or self.chosen_template.screen_image is None:
             return
 
-        # 显示坐标
+        # See code.
         self.x_pos_label.setText(str(x1))
         self.y_pos_label.setText(str(y1))
 
@@ -794,11 +797,10 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_rect_selected(self, left: int, top: int, right: int, bottom: int) -> None:
         """
-        图片上矩形选择后的处理
-        :param left: 左上角x坐标
-        :param top: 左上角y坐标
-        :param right: 右下角x坐标
-        :param bottom: 右下角y坐标
+        :param left: x
+        :param top: y
+        :param right: x
+        :param bottom: y
         :return:
         """
         if self.chosen_template is None or self.chosen_template.screen_image is None:
@@ -811,38 +813,38 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
             'old_points': old_points
         })
 
-        # 根据模板形状处理矩形选择
+        # See code.
         if self.chosen_template.template_shape == TemplateShapeEnum.RECTANGLE.value.value:
-            # 矩形模板：使用矩形的左上角和右下角
+            # ：
             self.chosen_template.point_list = [Point(left, top), Point(right, bottom)]
             self.chosen_template.point_updated = True
         elif self.chosen_template.template_shape == TemplateShapeEnum.CIRCLE.value.value:
-            # 圆形模板：使用矩形的中心点和边界计算半径
+            # ：
             center_x = (left + right) // 2
             center_y = (top + bottom) // 2
             radius = max(abs(right - left), abs(bottom - top)) // 2
             self.chosen_template.point_list = [Point(center_x, center_y), Point(center_x + radius, center_y)]
             self.chosen_template.point_updated = True
         elif self.chosen_template.template_shape == TemplateShapeEnum.QUADRILATERAL.value.value:
-            # 四边形模板：使用矩形的四个角点
+            # ：
             self.chosen_template.point_list = [
-                Point(left, top),      # 左上角
-                Point(right, top),     # 右上角
-                Point(right, bottom),  # 右下角
-                Point(left, bottom)    # 左下角
+                Point(left, top),      # See code.
+                Point(right, top),     # See code.
+                Point(right, bottom),  # See code.
+                Point(left, bottom)    # See code.
             ]
             self.chosen_template.point_updated = True
         elif self.chosen_template.template_shape == TemplateShapeEnum.MULTI_RECT.value.value:
-            # 多矩形模板：添加矩形的左上角和右下角作为新的矩形
+            # ：
             self.chosen_template.point_list.extend([Point(left, top), Point(right, bottom)])
             self.chosen_template.point_updated = True
         elif self.chosen_template.template_shape == TemplateShapeEnum.POLYGON.value.value:
-            # 多边形模板：添加矩形的四个角点
+            # ：
             self.chosen_template.point_list.extend([
-                Point(left, top),      # 左上角
-                Point(right, top),     # 右上角
-                Point(right, bottom),  # 右下角
-                Point(left, bottom)    # 左下角
+                Point(left, top),      # See code.
+                Point(right, top),     # See code.
+                Point(right, bottom),  # See code.
+                Point(left, bottom)    # See code.
             ])
             self.chosen_template.point_updated = True
 
@@ -851,7 +853,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_move_clicked(self) -> None:
         """
-        同时移动所有点位的横纵坐标
+        Move all points' x and y coordinates simultaneously
         """
         if self.chosen_template is None:
             return
@@ -879,16 +881,16 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _on_image_right_clicked(self, x: int, y: int) -> None:
         """
-        右键点击图片时，弹窗显示点击位置的 HSV 颜色
+        Right-click on the image, popup shows HSV color at click position
         """
         if self.chosen_template is None or self.chosen_template.screen_image is None:
             QMessageBox.warning(self, "错误", "未选择图片")
             return
 
-        # 获取 RGB 颜色值
+        # RGB
         rgb_color = self.chosen_template.screen_image[y, x]
 
-        # 将 RGB 转换为 HSV
+        # RGB  HSV
         hsv_color = cv2.cvtColor(rgb_color.reshape(1, 1, 3), cv2.COLOR_RGB2HSV)[0, 0]
 
         message = (f"点击位置: ({x}, {y})\n"
@@ -899,9 +901,9 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         """
-        处理键盘快捷键
+        Handle keyboard shortcuts
         """
-        # 使用Mixin处理历史记录快捷键
+        # Mixin
         if self.history_key_press_event(event):
             return
 
@@ -909,12 +911,12 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
     def _handle_specific_keys(self, event: QKeyEvent) -> bool:
         """
-        处理模板助手特定的键盘快捷键
+        Handle template helper specific keyboard shortcuts
         """
         if self.chosen_template is None:
             return False
 
-        # Delete 或 Backspace 清除所有点位
+        # Delete  Backspace
         if event.key() in [Qt.Key.Key_Delete, Qt.Key.Key_Backspace]:
             if len(self.chosen_template.point_list) > 0:
                 self._add_history_record({'type': 'clear_points', 'old_points': [Point(p.x, p.y) for p in self.chosen_template.point_list]})
@@ -927,24 +929,24 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
 
         return False
 
-    # HistoryMixin 抽象方法实现
+    # HistoryMixin
     def _has_valid_context(self) -> bool:
-        """检查是否有有效的操作上下文"""
+        """Check if there is a valid operation context"""
         return self.chosen_template is not None
 
     def _apply_undo(self, change_record: dict[str, Any]) -> None:
-        """应用撤回操作"""
+        """Apply undo operation"""
         if self.chosen_template is None:
             return
 
-        # 恢复到记录的旧状态
+        # See code.
         self.chosen_template.point_list = [Point(p.x, p.y) for p in change_record['old_points']]
         self.chosen_template.point_updated = True
         self._update_point_table_display()
         self._update_all_image_display()
 
     def _apply_redo(self, change_record: dict[str, Any]) -> None:
-        """应用恢复操作"""
+        """Apply redo operation"""
         if self.chosen_template is None:
             return
 
@@ -964,7 +966,7 @@ class DevtoolsTemplateHelperInterface(VerticalScrollInterface, HistoryMixin):
                 self.chosen_template.point_list[row_idx] = change_record['new_point']
         elif change_type == 'rect_selected':
             left, top, right, bottom = change_record['rect_area']
-            # 根据模板形状处理矩形选择
+            # See code.
             if self.chosen_template.template_shape == TemplateShapeEnum.RECTANGLE.value.value:
                 self.chosen_template.point_list = [Point(left, top), Point(right, bottom)]
             elif self.chosen_template.template_shape == TemplateShapeEnum.CIRCLE.value.value:

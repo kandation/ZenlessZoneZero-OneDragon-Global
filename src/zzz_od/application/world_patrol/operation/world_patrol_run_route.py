@@ -9,6 +9,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import cal_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_i18n import log_nt, log_pt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.world_patrol import world_patrol_const
 from zzz_od.application.world_patrol.mini_map_wrapper import MiniMapWrapper
@@ -27,41 +28,40 @@ from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.turning.turn_compensation import AngleTurnCompensator
 from zzz_od.operation.zzz_operation import ZOperation
+from one_dragon.i18n import Lng
 
 
 class WorldPatrolRunRoute(ZOperation):
     """
-    执行锄大地的一条路线。
+    Execute a route for world patrol.
 
-    整体流程：
-    1. 从大世界开始，按路线配置传送到起点，并记录当前路线起点。
-    2. 按路线指令循环移动：裁剪小地图、计算当前坐标、过滤异常跳变和方向偏离的候选、
-       折算并下发转向，到达途径点后点刹校准并继续前进，到达终点推进指令下标。
-    3. 小地图被战斗遮挡时进入自动战斗；战斗结束后切回行走位，校准视角并继续路线。
-    4. 全部指令完成后交回上层应用，由上层记录完成路线或处理失败重试。
+    Overall flow:
+    1. Start from the overworld, teleport to the starting point according to route config, and record the current route start.
+    2. Loop through route commands: crop the minimap, compute current coordinates, filter out abnormal jumps and direction deviations, convert and issue steering, perform micro-braking at waypoints and continue, advance command index upon reaching the endpoint.
+    3. When the minimap is obstructed by combat, enter auto-battle; after combat, switch back to walking stance, recalibrate the camera, and continue the route.
+    4. After all commands are complete, hand back to the upper application to record completion or handle retry on failure.
 
-    异常处理：
-    - 坐标计算失败：分时间档处理，先停盲走，再尝试脱困，仍未恢复则返回路线重试状态。
-    - 有坐标但原地卡住：优先回溯到上一个路线点；回溯不可用或超时后再执行脱困动作。
-    - 重试同一路线时若再次卡住：可跳过该路线、不再脱困（由用户配置决定），避免在同一处反复重启。
-    - 战斗阶段若既没有战斗信号、交互按键提示，也没有小地图，则累积为界面消失卡死并交给上层处理。
+    Exception handling:
+    - Failed coordinate computation: handle by time brackets, first stop blind movement, then attempt unstuck, if still not recovered return route retry state.
+    - Stuck in place with coordinates: prioritize backtracking to previous route point; if backtracking is unavailable or timeout, execute unstuck actions.
+    - If stuck again when retrying same route: can skip the route without unstuck (user configurable) to avoid repeated restarts at the same spot.
+    - During combat, if there is no combat signal, interaction prompt, or minimap, accumulate as UI disappearance deadlock and hand to upper layer.
 
-    定位与转向：
-    - 候选过滤先按本轮合理位移上限拒绝异常跳变；长时间 no-pos 后该上限会随搜索窗口放宽，
-      再检查移动方向是否落在上一帧朝向加上一次转向指令的允许范围内。
-    - 转向补偿器只用上一轮的转向样本校准本轮下发幅度；战斗打断后清理样本，不重置学到的比例。
+    Positioning and steering:
+    - Candidate filtering first rejects abnormal jumps based on the reasonable displacement limit for the current round; after prolonged no-pos, the limit is relaxed with the search window, then check if the movement direction falls within the allowed range from the previous heading plus the last steering command.
+    - The steering compensator uses only the previous round's steering samples to calibrate the current round's amplitude; after combat interruption, samples are cleared without resetting the learned ratio.
     """
 
     STATUS_UI_DISAPPEARED: str = '疑似界面消失卡死'
 
     def __init__(
         self,
-        ctx: ZContext,  # 游戏环境上下文，包含控制器、配置等
-        route: WorldPatrolRoute,  # 巡逻路线数据，包含移动点位和操作指令
-        start_idx: int = 0,  # 从第几个指令开始执行（断点续传用）
-        is_restarted: bool = False,  # 是否重启模式（影响容错策略）
+        ctx: ZContext,  # ，、
+        route: WorldPatrolRoute,  # ，
+        start_idx: int = 0,  # （）
+        is_restarted: bool = False,  # （）
     ):
-        ZOperation.__init__(self, ctx, op_name=gt('运行路线'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.OP_K_AA98466B20))
 
         self.config: WorldPatrolConfig = self.ctx.run_context.get_config(
             app_id=world_patrol_const.APP_ID,
@@ -70,90 +70,89 @@ class WorldPatrolRunRoute(ZOperation):
         )
 
         self.route: WorldPatrolRoute = route
-        self.is_restarted: bool = is_restarted  # 是否为重启的路线
+        self.is_restarted: bool = is_restarted  # See code.
         self.current_large_map: WorldPatrolLargeMap | None = self.ctx.world_patrol_service.get_route_large_map(route)
         self.current_idx: int = start_idx
         self.current_pos: Point = Point(0, 0)
 
-        # 智能回溯状态变量
-        self.backtrack_active: bool = False  # 是否正在回溯到上一个点位
-        self.backtrack_target: Point | None = None  # 回溯目标点
-        self.backtrack_deadline: float = 0  # 回溯超时时间
-        self.last_backtrack_target: Point | None = None  # 上一个目标点（可作为回溯点）
-        self.route_start_pos: Point | None = None  # 起点（可作为初始回溯点）
+        # See code.
+        self.backtrack_active: bool = False  # See code.
+        self.backtrack_target: Point | None = None  # See code.
+        self.backtrack_deadline: float = 0  # See code.
+        self.last_backtrack_target: Point | None = None  # （）
+        self.route_start_pos: Point | None = None  # （）
 
-        # 执行脱困状态变量
-        self.stuck_move_direction: int = 0  # 脱困使用的方向
-        self.route_op_start_time: float = 0  # 某个指令的开始时间
-        self.no_pos_start_time: float = 0  # 计算坐标失败的开始时间
-        self.stuck_pos: Point = self.current_pos  # 被困的坐标
-        self.stuck_pos_start_time: float = 0  # 被困坐标的开始时间
-        self.pos_stuck_attempts: int = 0  # 有坐标但卡住的连续脱困尝试次数
+        # See code.
+        self.stuck_move_direction: int = 0  # See code.
+        self.route_op_start_time: float = 0  # See code.
+        self.no_pos_start_time: float = 0  # See code.
+        self.stuck_pos: Point = self.current_pos  # See code.
+        self.stuck_pos_start_time: float = 0  # See code.
+        self.pos_stuck_attempts: int = 0  # See code.
 
-        # 自动战斗状态变量
-        self.in_battle: bool = False  # 是否在战斗中
-        self.last_check_battle_time: float = 0  # 上一次检测是否还在战斗的时间
-        self.ui_disappear_start_time: float = 0  # 疑似界面消失的开始时间
+        # See code.
+        self.in_battle: bool = False  # See code.
+        self.last_check_battle_time: float = 0  # See code.
+        self.ui_disappear_start_time: float = 0  # See code.
 
-        # 自适应转向算法状态变量
+        # See code.
         self.turn_compensator = AngleTurnCompensator(self.ctx.controller)
-        self.last_angle: float | None = None  # 上一次获取到的人物朝向
-        self.last_angle_diff_command: float | None = None  # 上一次下发的转向指令
+        self.last_angle: float | None = None  # See code.
+        self.last_angle_diff_command: float | None = None  # See code.
 
-    # 距离判定阈值（用于到达/回溯成功/卡住判定的统一半径）
+    # （//）
     REACH_DISTANCE: int = 10
 
-    @operation_node(name='初始回到大世界', is_start_node=True)
+    @operation_node(Lng.OP_K_606FBC0F06, is_start_node=True)
     def back_at_first(self) -> OperationRoundResult:
-        """运行路线前：确保当前在大世界画面，再进行后续传送"""
+        """Before running the route: ensure currently in the overworld screen, then proceed with teleportation"""
         if self.current_idx != 0:
             return self.round_success(status='DEBUG')
 
         op = BackToNormalWorld(self.ctx)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='初始回到大世界')
-    @operation_node(name='传送')
+    @node_from(from_name=Lng.OP_K_606FBC0F06)
+    @operation_node(Lng.OP_TELEPORT)
     def transport(self) -> OperationRoundResult:
-        """传送到目标点：内部最后一步(等待画面加载)也会调用 BackToNormalWorld 等待传送加载完成"""
+        """Teleport to the target point: internally, the final step (waiting for screen loading) also calls BackToNormalWorld to wait for teleport load completion"""
         op = TransportBy3dMap(self.ctx, self.route.tp_area, self.route.tp_name)
         return self.round_by_op_result(op.execute())
 
-    @node_from(from_name='初始回到大世界', status='DEBUG')
-    @node_from(from_name='传送')
-    @operation_node(name='设置起始坐标')
+    @node_from(from_name=Lng.OP_K_606FBC0F06, status='DEBUG')
+    @node_from(from_name=Lng.OP_TELEPORT)
+    @operation_node(Lng.OP_K_C221CA9CB1)
     def set_start_idx(self) -> OperationRoundResult:
-        # 根据路线与当前指令下标，计算起点坐标（先用局部变量避免给字段赋 None）
+        # ，（ None）
         start_pos = self.ctx.world_patrol_service.get_route_pos_before_op_idx(self.route, self.current_idx)
         if start_pos is None:
-            # 起点坐标缺失，视为配置错误
-            log.error('未找到初始坐标，请检查路线配置')
-            return self.round_fail(status='路线或开始下标有误')
-        # 静止切人会让角色向前冲一小段，先切完最佳行走位，再记录路线起点
+            # ，
+            log.error(*log_nt('Initial coordinates not found, please check route configuration'))
+            return self.round_fail(status=Lng.STATUS_K_5C45C72102)
+        # ，，
         self.ctx.controller.stop_moving_forward()
         auto_battle_utils.switch_to_best_agent_for_moving(self.ctx)
         self.current_pos = start_pos
-        self.route_start_pos = start_pos  # 记录起点
+        self.route_start_pos = start_pos  # See code.
         self.ctx.controller.turn_vertical_by_distance(300)
         return self.round_success(wait=1)
 
-    @node_from(from_name='设置起始坐标')
-    @node_from(from_name='自动战斗结束')
-    @operation_node(name='运行指令')
+    @node_from(from_name=Lng.OP_K_C221CA9CB1)
+    @node_from(from_name=Lng.OP_K_82A3087679)
+    @operation_node(Lng.OP_K_0B2400CE14)
     def run_op(self) -> OperationRoundResult:
         """
-        执行一个个的指令
         Returns:
         """
         if self.current_idx >= len(self.route.op_list):
-            return self.round_success(status='全部指令已完成')
+            return self.round_success(status=Lng.STATUS_K_7A86F8D20E)
 
         op = self.route.op_list[self.current_idx]
         next_op = self.route.op_list[self.current_idx + 1] if self.current_idx + 1 < len(self.route.op_list) else None
         mini_map = self.ctx.world_patrol_service.cut_mini_map(self.last_screenshot)
 
         if not mini_map.play_mask_found:
-            return self.round_success(status='进入战斗')
+            return self.round_success(status=Lng.STATUS_K_C8458E2D28)
 
         if op.op_type == WorldPatrolOpType.MOVE:
             is_next_move = next_op is not None and next_op.op_type == WorldPatrolOpType.MOVE
@@ -168,18 +167,18 @@ class WorldPatrolRunRoute(ZOperation):
         is_next_move: bool,
     ) -> OperationRoundResult:
         """
-        处理移动指令的核心逻辑
+        Core logic for handling move commands
         """
-        # 1. 更新当前位置，并处理无法计算坐标/卡住超限的情况
+        # 1. ，/
         result = self._update_current_pos(mini_map)
         if result is not None:
             return result
 
-        # 回溯态维护与目标点选择
+        # See code.
         if self.backtrack_active and self._backtrack_step(self.current_pos, emit_log=True) == 'reached':
             return self.round_wait(status='回溯成功，已到达回溯点')
 
-        # 2. 执行转向和移动
+        # 2.
         target_pos = (
             self.backtrack_target
             if (self.backtrack_active and self.backtrack_target is not None)
@@ -187,41 +186,41 @@ class WorldPatrolRunRoute(ZOperation):
         )
         self._turn_and_move(target_pos, mini_map)
 
-        # 3. 判断是否到达目标点
-        # 到达目标点距离阈值
+        # 3.
+        # See code.
         if (not self.backtrack_active) and cal_utils.distance_between(self.current_pos, target_pos) < self.REACH_DISTANCE:
             self.current_idx += 1
             if is_next_move:
-                # 到达途径点后，点刹，用于校准
+                # ，，
                 self.ctx.controller.stop_moving_forward()
                 time.sleep(0.01)
                 self.ctx.controller.start_moving_forward()
-            # 到达目标点后，重置脱困计数
+            # ，
             if self.pos_stuck_attempts > 0:
-                log.info('已到达目标点，重置脱困计数')
+                log.info(*log_nt('Reached target point, reset escape count'))
                 self.pos_stuck_attempts = 0
             return self.round_wait(status=f'已到达目标点 {target_pos}')
 
         return self.round_wait(status=f'当前坐标 {self.current_pos} 角度 {mini_map.view_angle} 目标点 {target_pos}',
-                       wait_round_time=0.3,  # 这个时间设置太小的话，会出现转向之后方向判断不准
+                       wait_round_time=0.3,  # ，
                        )
 
     def _update_current_pos(self, mini_map: MiniMapWrapper) -> Point | OperationRoundResult | None:
         """
-        更新当前位置，并处理无法计算坐标的情况
-        :param mini_map: 小地图信息
-        :return: 成功则返回新的坐标点，失败则返回 OperationRoundResult
+        Update the current position, and handle the case where coordinates cannot be computed.
+        :param mini_map: minimap information
+        :return: new coordinate point on success, OperationRoundResult on failure
         """
         if self.current_large_map is None:
-            log.error('缺少大地图数据，无法计算坐标')
+            log.error(*log_nt('Missing map data, cannot compute coordinates'))
             raise RuntimeError('缺少大地图数据，路线配置错误')
-        # 基于上一次的已知位置，估算本次可能出现的搜索范围矩形，搜索范围再加上小地图尺寸
+        # ，，
         if self.no_pos_start_time == 0:
             move_seconds = 0
         else:
             move_seconds = self.last_screenshot_time - self.no_pos_start_time
-        move_seconds += 1  # 给出一个保守的前移估计
-        move_distance = move_seconds * 50  # 移动速度估值
+        move_seconds += 1  # See code.
+        move_distance = move_seconds * 50  # See code.
         mini_map_d = mini_map.rgb.shape[0]
         possible_rect = Rect(
             int(self.current_pos.x - move_distance - mini_map_d),
@@ -230,7 +229,7 @@ class WorldPatrolRunRoute(ZOperation):
             int(self.current_pos.y + move_distance + mini_map_d),
         )
 
-        # 尝试计算当前位置（在估算范围内匹配）
+        # （）
         next_pos = self.ctx.world_patrol_service.cal_pos(
             self.current_large_map,
             mini_map,
@@ -240,21 +239,21 @@ class WorldPatrolRunRoute(ZOperation):
             next_pos = None
 
         if next_pos is None:
-            # 处理无法计算坐标的情况
+            # See code.
             no_pos_seconds = 0 if self.no_pos_start_time == 0 else self.last_screenshot_time - self.no_pos_start_time
             if self.no_pos_start_time == 0:
-                # 首次进入无坐标态，记录起始时间
+                # ，
                 self.no_pos_start_time = self.last_screenshot_time
-            # 达到重启阈值：请求重启
+            # ：
             elif no_pos_seconds > 13.5:
-                return self.round_fail(status='坐标计算失败，重启当前路线')
-            # 达到脱困阈值：执行脱困（不计数）
+                return self.round_fail(status=Lng.STATUS_K_A50FB4BA5D)
+            # ：（）
             elif no_pos_seconds > 4.5:
-                # 如果是重启后的路线，再次卡住时直接跳过，不再尝试脱困
+                # ，，
                 if self.is_restarted:
-                    return self.round_fail(status='坐标计算失败，重启当前路线')
+                    return self.round_fail(status=Lng.STATUS_K_A50FB4BA5D)
                 self._do_unstuck_move('no-pos')
-            # 达到停止阈值：停止前进，避免盲走
+            # ：，
             elif no_pos_seconds > 1.5:
                 self.ctx.controller.stop_moving_forward()
 
@@ -262,73 +261,73 @@ class WorldPatrolRunRoute(ZOperation):
 
             return self.round_wait(status=f'坐标计算失败 持续 {no_pos_seconds:.2f} 秒')
         else:
-            self.no_pos_start_time = 0  # 成功获取坐标，重置计时器
+            self.no_pos_start_time = 0  # ，
 
             if self._process_stuck_with_pos(next_pos):
-                return self.round_fail(status='有坐标但卡住，重启当前路线')
+                return self.round_fail(status=Lng.STATUS_K_E62A7245D6)
 
             self.current_pos = next_pos
             return None
 
     def _is_next_pos_valid(self, next_pos: Point, move_distance: float) -> bool:
         """
-        判断匹配的下一个坐标是否合法
-        1. 距离检查：防止基准点错误导致的大幅跳跃
-        2. 角度检查：根据上一坐标、朝向、转向等判断方向是否合理
+        Check whether the matched next coordinate is valid.
+        1. Distance check: prevent large jumps due to incorrect reference point.
+        2. Angle check: determine if direction is reasonable based on previous coordinate, heading, steering, etc.
         Args:
-            next_pos: 匹配的坐标
-            move_distance: 本帧允许的合理位移上限
+            next_pos: matched coordinate
+            move_distance: reasonable displacement limit for the current frame
         Returns:
-            bool: True 表示坐标合法，False 表示坐标非法
+            bool: True if coordinate is valid, False otherwise
         """
         pos_distance = cal_utils.distance_between(self.current_pos, next_pos)
         if pos_distance > move_distance:
-            log.info(f'坐标跳变过大 舍弃 {next_pos} 距离 {pos_distance:.1f} 允许 {move_distance:.1f}')
+            log.info(*log_pt('Coordinate jump too large, discarded %(p0)s distance %(p1)s allowed %(p2)s', next_pos, pos_distance, move_distance))
             return False
         if not self._is_next_pos_in_angle_range(next_pos):
-            log.info(f'坐标方向偏离 舍弃 {next_pos}')
+            log.info(*log_pt('Coordinate deviation discarded %(p0)s', next_pos))
             return False
         return True
 
     def _is_next_pos_in_angle_range(self, next_pos: Point) -> bool:
         """
-        根据上一坐标、朝向、转向等 判断当前坐标计算结果是否偏离方向
+        Based on previous coordinate, heading, steering, etc., determine whether the current coordinate calculation deviates from the direction.
         Args:
-            next_pos: 匹配的坐标
+            next_pos: matched coordinate
         Returns:
-            bool: True 表示坐标合法，False 表示坐标非法
+            bool: True if coordinate is valid, False otherwise
         """
         if self.last_angle is None or self.last_angle_diff_command is None:
             return True
 
-        # 只有和上一个距离较远时进行判断 距离较近的计算移动朝向误差大 不进行判断
-        # 阈值从20提升到50像素，避免短距离时OCR抖动导致角度计算误差过大
+        # See code.
+        # 2050，OCR
         if cal_utils.distance_between(self.current_pos, next_pos) < 50:
             return True
 
-        # 从上一个坐标 到当前坐标的方向 正右为0 逆时针为正
+        # 0
         move_angle = cal_utils.calculate_direction_angle(self.current_pos, next_pos)
 
         if self.last_angle_diff_command < 0:
-            # 上一次选择了顺时针旋转 要计算角度减少了多少
+            # See code.
             if move_angle <= self.last_angle:
-                # 假设上一次朝向=45度 转向=-90度 当前移动朝向=5度 则移动转向=5-45
+                # =45 =-90 =5 =5-45
                 move_angle_diff = move_angle - self.last_angle
             else:
-                # 假设上一次朝向=45度 转向=-90度 当前移动朝向=355度 则移动转向=355-360-45
+                # =45 =-90 =355 =355-360-45
                 move_angle_diff = move_angle - 360 - self.last_angle
         else:
-            # 上一次选择了逆时针旋转 要计算角度增加了多少
+            # See code.
             if move_angle >= self.last_angle:
-                # 假设上一次朝向=300度 转向=90度 当前朝向=350度 则移动转向=350-300
+                # =300 =90 =350 =350-300
                 move_angle_diff = move_angle - self.last_angle
             else:
-                # 假设上一次朝向=300度 转向=90度 当前朝向=40度 则移动转向=40+360-300
+                # =300 =90 =40 =40+360-300
                 move_angle_diff = move_angle + 360 - self.last_angle
 
-        # 当前移动朝向 应该在上一次的朝向和转向的限定范围内
-        # 允许一定范围的转向转过了
-        # 从10度提升到30度，大幅提升对OCR坐标抖动的容错能力
+        # See code.
+        # See code.
+        # 1030，OCR
         allow_angle_diff = 30
 
         if self.last_angle_diff_command < 0:
@@ -338,33 +337,33 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _process_stuck_with_pos(self, next_pos: Point) -> bool:
         """
-        处理有坐标但卡住的情况
+        Handle the case of being stuck while having a position.
         Returns:
-            bool: True 表示达到脱困上限，重启当前路线；False 表示已处理或无需处理
+            bool: True if unstuck limit reached, restart current route; False if handled or not needed
         """
-        # 疑似卡住的阈值（若当时移动较慢或转向未完成，过小可能误判，过大转悠太久）
+        # （，，）
         if cal_utils.distance_between(next_pos, self.stuck_pos) < self.REACH_DISTANCE:
             if self.stuck_pos_start_time == 0:
                 self.stuck_pos_start_time = self.last_screenshot_time
             elif self.last_screenshot_time - self.stuck_pos_start_time > 2:
                 self.ctx.controller.stop_moving_forward()
-                # 如果是重启后的路线，再次卡住时直接跳过
+                # ，
                 if self.is_restarted:
-                    log.error('[with-pos]再次卡住，跳过当前路线')
+                    log.error(*log_nt('[with-pos] Stuck again, skip current route'))
                     return True
-                # 先尝试智能回溯
+                # See code.
                 status = self._backtrack_step(next_pos, emit_log=True)
                 if status in ('unavailable', 'expired'):
-                    # 回溯超时/跳过，则尝试执行脱困（计数）
+                    # /，（）
                     self._do_unstuck_move('with-pos')
                     self.pos_stuck_attempts += 1
-                    if self.pos_stuck_attempts >= 6:  # 脱困最大尝试次数
-                        log.info('[with-pos]卡住，重启当前路线')
+                    if self.pos_stuck_attempts >= 6:  # See code.
+                        log.info(*log_nt('[with-pos] Stuck, restart current route'))
                         self.pos_stuck_attempts = 0
                         return True
                 elif status == 'started':
                     pass
-                # 成功执行一次脱困后，重置卡点计时，避免连续触发
+                # ，，
                 self.stuck_pos = Point(0, 0)
                 self.stuck_pos_start_time = 0
         else:
@@ -374,53 +373,53 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _turn_and_move(self, target_pos: Point, mini_map: MiniMapWrapper):
         """
-        根据目标点执行转向和移动
+        Execute turning and movement according to the target point
         """
         current_angle = mini_map.view_angle
         if current_angle is None:
-            # 重置自适应状态，避免使用过时数据
+            # ，
             self.last_angle = None
             self.last_angle_diff_command = None
-            self.ctx.controller.start_moving_forward()  # 没有角度信息时，先往前走
+            self.ctx.controller.start_moving_forward()  # ，
             return
 
         target_angle = cal_utils.calculate_direction_angle(self.current_pos, target_pos)
         angle_diff = cal_utils.angle_delta(current_angle, target_angle)
 
         if self.last_angle is not None and self.last_angle_diff_command is not None:
-            # 用上一轮转向前后的朝向变化，更新本次运行期的转向补偿比例
+            # ，
             self.turn_compensator.learn(self.last_angle, self.last_angle_diff_command, current_angle)
 
         effective_angle_diff = angle_diff * self.turn_compensator.scale
         if abs(effective_angle_diff) > 90:
-            # 大角度先停下，避免移动中急转
+            # ，
             self.ctx.controller.stop_moving_forward()
 
         if abs(effective_angle_diff) < 2:
-            # 小角度不转，避免在目标方向附近左右晃动
+            # ，
             calibrated_angle_diff = 0
         else:
-            # 实际单轮下发最多 45 度
+            # 45
             calibrated_angle_diff = self.turn_compensator.turn(angle_diff, max_abs_angle_diff=45)
 
-        # 记录本次数据
+        # See code.
         self.last_angle = current_angle
         self.last_angle_diff_command = calibrated_angle_diff
 
-        # 开始移动
+        # See code.
         self.ctx.controller.start_moving_forward()
 
     def _backtrack_step(self, next_pos: Point, emit_log: bool = False) -> str:
         """
-        智能回溯：推进一次“折返到上一个目标点”的状态机
-        :param next_pos: 当前计算出的角色坐标
-        :param emit_log: 是否输出通用日志
-        :return:状态字符串：'started'（开始回溯）、'ongoing'（正在回溯）、'reached'（回溯成功）、
-                           'expired'（回溯超时）、'unavailable'（回溯跳过）
+        Intelligent backtrack: advance the state machine for "return to the previous target point" by one step.
+        :param next_pos: current computed character position
+        :param emit_log: whether to output general log
+        :return: status string: 'started' (backtrack started), 'ongoing' (backtrack in progress), 'reached' (backtrack success),
+                           'expired' (backtrack timeout), 'unavailable' (backtrack skipped)
         """
         now = self.last_screenshot_time
 
-        # 尝试启动回溯：决定 unavailable 或 started
+        # ： unavailable  started
         if not self.backtrack_active or self.backtrack_target is None:
             prev_pos = self.ctx.world_patrol_service.get_route_pos_before_op_idx(self.route, self.current_idx)
             if prev_pos is None and self.route_start_pos is not None:
@@ -434,33 +433,33 @@ class WorldPatrolRunRoute(ZOperation):
             )
             if prev_pos is None or same_as_last:
                 if emit_log and same_as_last:
-                    log.info('回溯跳过，回溯点与上次相同')
+                    log.info(*log_nt('Backtrack skipped, point same as last'))
                 return 'unavailable'
 
             if emit_log:
-                log.info(f'尝试回溯到上一个目标点 {prev_pos}')
+                log.info(*log_pt('Attempting to backtrack to previous target %(p0)s', prev_pos))
             self.backtrack_active = True
             self.backtrack_target = prev_pos
             self.backtrack_deadline = now + 15.0
             self.ctx.controller.start_moving_forward()
             return 'started'
 
-        # 维护进行中的回溯：先返回 ongoing，再处理 reached / expired
+        # ： ongoing， reached / expired
         distance = cal_utils.distance_between(next_pos, self.backtrack_target)
         reached = distance < self.REACH_DISTANCE
         expired = now >= self.backtrack_deadline
         if not reached and not expired:
             if emit_log:
-                log.debug(f'回溯进行中，当前距离目标 {distance:.2f}，剩余时间 {self.backtrack_deadline - now:.1f}秒')
+                log.debug(*log_pt('Backtracking, distance to target %(p0)s, remaining %(p1)s seconds', distance, self.backtrack_deadline - now))
             return 'ongoing'
         target = self.backtrack_target
         if reached:
             self.ctx.controller.stop_moving_forward()
             if emit_log:
-                log.info(f'回溯成功，已到达 {target}')
+                log.info(*log_pt('Backtrack succeeded, reached %(p0)s', target))
         elif emit_log:
-            log.info('回溯超时')
-        # 清理状态
+            log.info(*log_nt('Backtrack timeout'))
+        # See code.
         self.last_backtrack_target = self.backtrack_target
         self.backtrack_active = False
         self.backtrack_target = None
@@ -469,32 +468,32 @@ class WorldPatrolRunRoute(ZOperation):
 
     def _do_unstuck_move(self, tag: str):
         """
-        执行一次脱困动作，自动切换角色并按 stuck_move_direction 选择方向
-        tag: 日志标记（如 'with-pos' 或 'no-pos')
+        Execute one unstuck action, automatically switch character and choose direction according to stuck_move_direction.
+        tag: log tag (e.g., 'with-pos' or 'no-pos')
         """
-        # 脱困前，切换到下一位（利用不同角色体型/站位尝试摆脱卡点）
+        # ，（/）
         self.ctx.auto_battle_context.switch_next()
         if tag == 'with-pos':
-            log.info(f'[{tag}] 脱困尝试 {self.pos_stuck_attempts + 1}/6，方向 {self.stuck_move_direction}')
+            log.info(*log_pt('[%(p0)s] Escape attempt %(p1)s/6, direction %(p2)s', tag, self.pos_stuck_attempts + 1, self.stuck_move_direction))
         else:
-            log.info(f'[{tag}] 本次脱困方向 {self.stuck_move_direction}')
-        if self.stuck_move_direction == 0:  # 向左走
+            log.info(*log_pt('[%(p0)s] Current escape direction %(p1)s', tag, self.stuck_move_direction))
+        if self.stuck_move_direction == 0:  # See code.
             self.ctx.controller.move_a(press=True, press_time=1, release=True)
-        elif self.stuck_move_direction == 1:  # 向右走
+        elif self.stuck_move_direction == 1:  # See code.
             self.ctx.controller.move_d(press=True, press_time=1, release=True)
-        elif self.stuck_move_direction == 2:  # 后左前 1秒
+        elif self.stuck_move_direction == 2:  # 1
             self.ctx.controller.move_s(press=True, press_time=1, release=True)
             self.ctx.controller.move_a(press=True, press_time=1, release=True)
             self.ctx.controller.move_w(press=True, press_time=1, release=True)
-        elif self.stuck_move_direction == 3:  # 后右前 1秒
+        elif self.stuck_move_direction == 3:  # 1
             self.ctx.controller.move_s(press=True, press_time=1, release=True)
             self.ctx.controller.move_d(press=True, press_time=1, release=True)
             self.ctx.controller.move_w(press=True, press_time=1, release=True)
-        elif self.stuck_move_direction == 4:  # 后左前 2秒
+        elif self.stuck_move_direction == 4:  # 2
             self.ctx.controller.move_s(press=True, press_time=2, release=True)
             self.ctx.controller.move_a(press=True, press_time=2, release=True)
             self.ctx.controller.move_w(press=True, press_time=2, release=True)
-        elif self.stuck_move_direction == 5:  # 后右前 2秒
+        elif self.stuck_move_direction == 5:  # 2
             self.ctx.controller.move_s(press=True, press_time=2, release=True)
             self.ctx.controller.move_d(press=True, press_time=2, release=True)
             self.ctx.controller.move_w(press=True, press_time=2, release=True)
@@ -502,12 +501,12 @@ class WorldPatrolRunRoute(ZOperation):
         if self.stuck_move_direction > 5:
             self.stuck_move_direction = 0
 
-    @node_from(from_name='运行指令', status='进入战斗')
-    @operation_node(name='初始化自动战斗')
+    @node_from(from_name=Lng.OP_K_0B2400CE14, status=Lng.STATUS_K_C8458E2D28)
+    @operation_node(Lng.OP_K_5C3AFC4137)
     def init_auto_battle(self) -> OperationRoundResult:
         self.ctx.controller.stop_moving_forward()
         if self.ctx.auto_battle_context.auto_op is None:
-            # 只是个兜底 正常情况下 WorldPatrolApp 会做这个初始化
+            # WorldPatrolApp
             self.ctx.auto_battle_context.init_auto_op(self.config.auto_battle)
 
         self.in_battle = True
@@ -515,8 +514,8 @@ class WorldPatrolRunRoute(ZOperation):
         self.ctx.auto_battle_context.start_auto_battle()
         return self.round_success()
 
-    @node_from(from_name='初始化自动战斗')
-    @operation_node(name='自动战斗', mute=True)
+    @node_from(from_name=Lng.OP_K_5C3AFC4137)
+    @operation_node(Lng.UI_AUTO_BATTLE, mute=True)
     def auto_battle(self) -> OperationRoundResult:
         if self.ctx.auto_battle_context.last_check_end_result is not None:
             self.ctx.auto_battle_context.stop_auto_battle()
@@ -526,16 +525,16 @@ class WorldPatrolRunRoute(ZOperation):
             self.last_screenshot, self.last_screenshot_time,
             check_battle_end_normal_result=True)
 
-        # 每秒检测1次是否退出了战斗
+        # 1
         if self.last_screenshot_time - self.last_check_battle_time > 1:
             self.last_check_battle_time = self.last_screenshot_time
             if self.ctx.auto_battle_context.last_check_in_battle:
                 self._reset_ui_disappear_stuck()
                 mini_map = self.ctx.world_patrol_service.cut_mini_map(self.last_screenshot)
                 if mini_map.play_mask_found:
-                    return self.round_success(status='发现地图')
+                    return self.round_success(status=Lng.STATUS_K_7BEF03E0F1)
             else:
-                # 当前不在战斗画面(没有攻击按钮) 但有可能是战斗结束靠近了可交互物 变成了交互按键
+                # ()
                 result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-交互')
                 if result.is_success:
                     self._reset_ui_disappear_stuck()
@@ -544,7 +543,7 @@ class WorldPatrolRunRoute(ZOperation):
                 mini_map = self.ctx.world_patrol_service.cut_mini_map(self.last_screenshot)
                 if mini_map.play_mask_found:
                     self._reset_ui_disappear_stuck()
-                    return self.round_success(status='发现地图')
+                    return self.round_success(status=Lng.STATUS_K_7BEF03E0F1)
 
                 result = self._check_ui_disappear_stuck()
                 if result is not None:
@@ -565,18 +564,18 @@ class WorldPatrolRunRoute(ZOperation):
 
         return self.round_wait(status=f'疑似界面消失 持续 {stuck_seconds:.2f} 秒')
 
-    @node_from(from_name='自动战斗')
-    @operation_node(name='自动战斗结束')
+    @node_from(from_name=Lng.UI_AUTO_BATTLE)
+    @operation_node(Lng.OP_K_82A3087679)
     def after_auto_battle(self) -> OperationRoundResult:
         self.in_battle = False
         self.ctx.auto_battle_context.stop_auto_battle()
-        time.sleep(5)  # 等待一会 自动战斗停止需要松开按键
-        # 战斗后，切换到最佳行走位
+        time.sleep(5)  # See code.
+        # ，
         if self.ctx.auto_battle_context.auto_op is not None:
             auto_battle_utils.switch_to_best_agent_for_moving(self.ctx)
         self.ctx.controller.turn_vertical_by_distance(300)
 
-        # 战斗会打断路线转向样本，但不影响已学到的转向补偿比例
+        # ，
         self.last_angle = None
         self.last_angle_diff_command = None
 
@@ -612,7 +611,7 @@ def __debug(area_full_id: str, route_idx: int):
                 break
 
     if target_route is None:
-        log.error('未找到指定路线')
+        log.error(*log_nt('Specified route not found'))
         return
 
     op = WorldPatrolRunRoute(ctx, target_route)

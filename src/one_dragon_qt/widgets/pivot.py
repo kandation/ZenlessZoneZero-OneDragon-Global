@@ -15,6 +15,7 @@ from qfluentwidgets.common.animation import ScaleSlideAnimation
 from qfluentwidgets.components.navigation.pivot import PivotItem
 
 from one_dragon_qt.services.styles_manager import OdQtStyleSheet
+from one_dragon_qt.utils.ui_font import make_ui_font
 
 
 class PhosPivot(Pivot):
@@ -34,7 +35,7 @@ class PhosPivot(Pivot):
 
         OdQtStyleSheet.PIVOT.apply(self)
 
-        self.hBoxLayout.setSpacing(20)  # 设置统一间距，替代手动添加spacer
+        self.hBoxLayout.setSpacing(20)  # ，spacer
         self.hBoxLayout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
         self.hBoxLayout.setSizeConstraint(QHBoxLayout.SizeConstraint.SetMinimumSize)
@@ -49,8 +50,7 @@ class PhosPivot(Pivot):
         item = PhosPivotItem(text, self)
         if icon:
             item.setIcon(icon)
-        font = QFont("Microsoft YaHei", 12)
-        font.setWeight(QFont.Weight.Bold)
+        font = make_ui_font(12, QFont.Weight.Bold)
         font.setHintingPreference(QFont.HintingPreference.PreferFullHinting)
         item.setFont(font)
         self.insertWidget(index, routeKey, item, onClick)
@@ -68,7 +68,7 @@ class PhosPivot(Pivot):
         existing_count = len(self.items)
         self.items[routeKey] = widget
 
-        # 使用setSpacing统一管理间距，无需手动添加spacer
+        # setSpacing，spacer
         if index <= 0:
             self.hBoxLayout.insertWidget(0, widget, 0)
         elif index >= existing_count:

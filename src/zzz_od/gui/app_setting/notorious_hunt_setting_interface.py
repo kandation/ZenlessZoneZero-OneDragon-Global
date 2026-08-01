@@ -40,6 +40,7 @@ from zzz_od.application.notorious_hunt.notorious_hunt_config import (
     NotoriousHuntWeekdayEnum,
 )
 from zzz_od.context.zzz_context import ZContext
+from one_dragon.i18n import Lng
 
 
 class NotoriousHuntCard(DraggableListItem):
@@ -68,11 +69,11 @@ class NotoriousHuntCard(DraggableListItem):
         self.buff_opt = ComboBox()
         self.buff_opt.currentIndexChanged.connect(self.on_buff_changed)
 
-        run_times_label = CaptionLabel(text=gt('已运行次数'))
+        run_times_label = CaptionLabel(text=gt(Lng.UI_RUNS_COMPLETED))
         self.run_times_input = LineEdit()
         self.run_times_input.textChanged.connect(self._on_run_times_changed)
 
-        plan_times_label = CaptionLabel(text=gt('计划次数'))
+        plan_times_label = CaptionLabel(text=gt(Lng.UI_PLANNED_RUNS))
         self.plan_times_input = LineEdit()
         self.plan_times_input.textChanged.connect(self._on_plan_times_changed)
 
@@ -124,7 +125,7 @@ class NotoriousHuntCard(DraggableListItem):
 
     def init_with_plan(self, plan: ChargePlanItem) -> None:
         """
-        以一个体力计划进行初始化
+        Initialize with a stamina plan
         """
         self.plan = plan
 
@@ -156,9 +157,9 @@ class NotoriousHuntCard(DraggableListItem):
 
     def init_predefined_team_opt(self) -> None:
         """
-        初始化预备编队的下拉框
+        Initialize the predefined team dropdown
         """
-        config_list = ([ConfigItem('游戏内配队', -1)] +
+        config_list = ([ConfigItem(Lng.UI_K_200793F9FE, -1)] +
                        [ConfigItem(team.name, team.idx) for team in self.ctx.team_config.team_list])
         self.predefined_team_opt.set_items(config_list, self.plan.predefined_team_idx)
 
@@ -220,7 +221,7 @@ class NotoriousHuntSettingInterface(VerticalScrollInterface, GroupIdMixin):
             self,
             object_name='zzz_notorious_hunt_setting_interface',
             content_widget=None, parent=parent,
-            nav_text_cn='恶名狩猎计划'
+            nav_text_cn=Lng.UI_NOTORIOUS_HUNT
         )
 
         self.config: NotoriousHuntConfig | None = None
@@ -230,15 +231,15 @@ class NotoriousHuntSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.weekly_challenge_start_weekday_opt = ComboBoxSettingCard(
             icon=FluentIcon.CALENDAR,
-            title='恶名狩猎（周期挑战）开始日',
-            content='从开始日起才会自动运行。当日未完成会顺延到次日，直到当周完成/结束',
+            title=gt(Lng.UI_K_650AFA9CD9),
+            content=gt(Lng.UI_AUTO_RUN_FROM_START_DATE),
             options_enum=NotoriousHuntWeekdayEnum,
         )
 
         self.loop_opt = SwitchSettingCard(
             icon=FluentIcon.SYNC,
-            title='循环执行',
-            content='开启后，全部计划均达到计划次数后，已运行次数会清零并开始下一轮',
+            title=gt(Lng.UI_K_77E5B6821D),
+            content=gt(Lng.UI_K_34A686F996),
         )
 
         self.content_widget.add_widget(
@@ -254,7 +255,7 @@ class NotoriousHuntSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.card_list: list[NotoriousHuntCard] = []
 
-        self.plus_btn = PrimaryPushButton(text=gt('新增'))
+        self.plus_btn = PrimaryPushButton(text=gt(Lng.UI_ADD_NEW))
         self.plus_btn.clicked.connect(self._on_add_clicked)
         self.content_widget.add_widget(self.plus_btn, stretch=1)
 
@@ -263,7 +264,7 @@ class NotoriousHuntSettingInterface(VerticalScrollInterface, GroupIdMixin):
     def update_plan_list_display(self) -> None:
         plan_list = self.config.plan_list
 
-        # 清空原来的卡片再创建新的卡片, 以防止部分信息未更新
+        # ,
         self.drag_list.clear()
         self.card_list.clear()
         idx = 0
@@ -339,10 +340,10 @@ class NotoriousHuntDialog(MessageBoxBase):
 
         MessageBoxBase.__init__(self, parent)
 
-        self.yesButton.setText(gt('确定'))
-        self.cancelButton.setText(gt('取消'))
+        self.yesButton.setText(gt(Lng.UI_OK))
+        self.cancelButton.setText(gt(Lng.UI_CANCEL))
 
-        self.titleLabel = SubtitleLabel(text=gt('新增恶名狩猎计划'))
+        self.titleLabel = SubtitleLabel(text=gt(Lng.UI_K_F397E2DD2E))
         self.viewLayout.addWidget(self.titleLabel)
 
         self.plan = ChargePlanItem(
@@ -357,7 +358,7 @@ class NotoriousHuntDialog(MessageBoxBase):
             predefined_team_idx=-1,
         )
         self.card = NotoriousHuntCard(self.ctx, idx=-1, plan=self.plan)
-        # 对话框内仅配置计划，隐藏置顶与删除控件
+        # ，
         self.card.move_top_btn.hide()
         self.card.del_btn.hide()
         self.viewLayout.addWidget(self.card)
