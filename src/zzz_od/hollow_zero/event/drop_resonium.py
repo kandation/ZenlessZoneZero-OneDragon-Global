@@ -18,7 +18,7 @@ class DropResoniumBase(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_D08D1D4C89, 'game')
+            op_name=gt(Lng.OP_DISCARD_EMBLEM, 'game')
         )
 
         self.drop_cn: str = drop_cn

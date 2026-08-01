@@ -5,8 +5,8 @@ from cv2.typing import MatLike
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
-from one_dragon.utils import str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n.ocr_match import match_ocr_line_to_index
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.back_to_normal_world import BackToNormalWorld
 from zzz_od.operation.map_transport import MapTransport
@@ -93,23 +93,20 @@ class Transport(ZOperation):
         :param screen: 
         :return:
         """
-        area_name_list: list[str] = []
-        tp_name_list: list[str] = []
-
+        area_msgids = [area.area_name for area in self.ctx.map_service.area_list]
+        tp_msgids: list[str] = []
         for area in self.ctx.map_service.area_list:
-            area_name_list.append(gt(area.area_name, 'game'))
-            for tp in area.tp_list:
-                tp_name_list.append(gt(tp, 'game'))
+            tp_msgids.extend(area.tp_list)
 
         area_name_cnt: int = 0
         tp_name_cnt: int = 0
         ocr_result_map = self.ctx.ocr.run_ocr(screen)
         for ocr_result, mrl in ocr_result_map.items():
-            area_idx: int = str_utils.find_best_match_by_difflib(ocr_result, area_name_list)
-            if area_idx is not None and area_idx >= 0:
+            area_idx = match_ocr_line_to_index(ocr_result, area_msgids, lcs_percent=0.5)
+            if area_idx is not None:
                 area_name_cnt += 1
-            tp_idx: int = str_utils.find_best_match_by_difflib(ocr_result, tp_name_list)
-            if tp_idx is not None and tp_idx >= 0:
+            tp_idx = match_ocr_line_to_index(ocr_result, tp_msgids, lcs_percent=0.5)
+            if tp_idx is not None:
                 tp_name_cnt += 1
 
         # ，

@@ -9,6 +9,7 @@ try:
     from one_dragon.base.operation.one_dragon_context import ContextInstanceEventEnum
     from one_dragon.utils import app_utils
     from one_dragon.utils.i18_utils import gt, init_ui_language
+    from one_dragon_qt.utils.ui_font import apply_ui_fonts
     from one_dragon_qt.overlay.overlay_manager import OverlayManager
     from one_dragon_qt.services.styles_manager import OdQtStyleSheet
     from one_dragon_qt.view.context_event_signal import ContextEventSignal
@@ -266,7 +267,8 @@ def main() -> None:
     app.setAttribute(Qt.ApplicationAttribute.AA_DontCreateNativeWidgetSiblings)
 
     _ctx = ZContext()
-    init_ui_language(_ctx.custom_config.ui_language)
+    lang = init_ui_language(_ctx.custom_config.ui_language)
+    apply_ui_fonts(lang)
 
     # See code.
     setTheme(Theme[_ctx.custom_config.theme.upper()])

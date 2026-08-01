@@ -340,9 +340,9 @@ class LostVoidContext:
         """
         # See code.
         title_word_list = [
-            gt(Lng.GAME_K_1B3969E363, 'game'),
-            gt(Lng.GAME_K_F08AFD1F82, 'game'),
-            gt(Lng.GAME_K_96D0694EDB, 'game'),
+            gt(Lng.GAME_SAME_SCHOOL_WEAPON, 'game'),
+            gt(Lng.STATUS_SELECTED, 'game'),
+            gt(Lng.STATUS_GEAR_COIN_INSUFFICIENT, 'game'),
             gt('NEW!', 'game')
         ]
 

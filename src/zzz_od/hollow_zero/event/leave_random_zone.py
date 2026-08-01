@@ -12,7 +12,7 @@ class LeaveRandomZone(ZOperation):
     def __init__(self, ctx: ZContext):
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_733F796445, 'game')
+            op_name=gt(Lng.GAME_DO_NOT_STAY_LONG, 'game')
         )
 
     @operation_node(Lng.OP_K_0508FF47CA, is_start_node=True)

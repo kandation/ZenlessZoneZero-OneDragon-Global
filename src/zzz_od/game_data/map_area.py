@@ -1,11 +1,9 @@
-import difflib
-
 import os
 from typing import List, Optional
 
 from one_dragon.base.config.config_item import ConfigItem
+from one_dragon.i18n.ocr_match import match_ocr_line_to_index
 from one_dragon.utils import os_utils, yaml_utils
-from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_i18n import log_pt
 from one_dragon.utils.log_utils import log
 
@@ -64,20 +62,17 @@ class MapAreaService:
         except Exception:
             log.error(*log_pt('File read failed %(p0)s', file_path), exc_info=True)
 
-    def get_best_match_area(self, ocr_result: str) -> Optional[MapArea]:
+    def get_best_match_area(self, ocr_result: str, *, lcs_percent: float = 0.5) -> Optional[MapArea]:
         """
         OCR 
         :param ocr_result: OCR
         :return:
         """
-        target_list = [gt(area.area_name, 'game') for area in self.area_list]
-        results = difflib.get_close_matches(ocr_result, target_list, n=1)
-
-        if results is not None and len(results) > 0:
-            idx = target_list.index(results[0])
-            return self.area_list[idx]
-        else:
+        msgids = [area.area_name for area in self.area_list]
+        idx = match_ocr_line_to_index(ocr_result, msgids, lcs_percent=lcs_percent)
+        if idx is None:
             return None
+        return self.area_list[idx]
 
     def get_direction_to_target_area(self, current_area: MapArea, target_area: MapArea) -> int:
         """
@@ -97,19 +92,23 @@ class MapAreaService:
 
         return result
 
-    def get_best_match_tp(self, area_name: str, ocr_result: str) -> Optional[str]:
+    def get_best_match_tp(
+        self,
+        area_name: str,
+        ocr_result: str,
+        *,
+        lcs_percent: float = 0.5,
+    ) -> Optional[str]:
         """
         OCR 
         :param area_name: 
         :param ocr_result: OCR
         :return:
         """
-        area = self.area_name_map[area_name]
-        target_list = [gt(tp, 'game') for tp in area.tp_list]
-        results = difflib.get_close_matches(ocr_result, target_list, n=1)
-
-        if results is not None and len(results) > 0:
-            idx = target_list.index(results[0])
-            return area.tp_list[idx]
-        else:
+        area = self.area_name_map.get(area_name)
+        if area is None or not ocr_result:
             return None
+        idx = match_ocr_line_to_index(ocr_result, area.tp_list, lcs_percent=lcs_percent)
+        if idx is None:
+            return None
+        return area.tp_list[idx]

@@ -19,7 +19,7 @@ class SuibianTempleAutoManage(ZOperation):
             ctx: context
         """
         ZOperation.__init__(self, ctx,
-                            op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_2D8662F77A, "game")}')
+                            op_name=f'{gt(Lng.GAME_CASUAL_VIEW, "game")} {gt(Lng.GAME_AUTO_MODE, "game")}')
 
     @operation_node(Lng.OP_K_6D8C409652, is_start_node=True)
     def check_and_stop_hosting(self) -> OperationRoundResult:

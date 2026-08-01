@@ -48,7 +48,7 @@ class SuibianTempleAdventureSquad(ZOperation):
             ctx: context
         """
         ZOperation.__init__(
-            self, ctx, op_name=f"{gt(Lng.GAME_K_4FF67D888A, 'game')} {gt(Lng.GAME_K_292BCA4D66, 'game')}"
+            self, ctx, op_name=f"{gt(Lng.GAME_CASUAL_VIEW, 'game')} {gt(Lng.GAME_TRAVEL, 'game')}"
         )
 
         self.claim: bool = claim  # See code.

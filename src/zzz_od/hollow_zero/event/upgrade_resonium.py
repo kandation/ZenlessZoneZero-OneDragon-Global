@@ -18,7 +18,7 @@ class UpgradeResonium(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_5C6D3364C9, 'game')
+            op_name=gt(Lng.GAME_CONFIRM_EMBLEM, 'game')
         )
 
     @operation_node(Lng.UI_SELECT, is_start_node=True)

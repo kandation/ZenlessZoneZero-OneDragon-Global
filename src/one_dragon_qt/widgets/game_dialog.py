@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QLabel, QHBoxLayout
 from qfluentwidgets import MaskDialogBase, SimpleCardWidget
 
 from one_dragon_qt.services.styles_manager import OdQtStyleSheet
+from one_dragon_qt.utils.ui_font import make_ui_font
 
 
 class GameDialog(MaskDialogBase):
@@ -29,7 +30,7 @@ class GameDialog(MaskDialogBase):
 
         for char in self.text:
             label = QLabel(char, self)
-            label.setFont(QFont("Microsoft YaHei", 12, QFont.Weight.Bold))
+            label.setFont(make_ui_font(12, QFont.Weight.Bold))
             label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self.viewLayout.addWidget(label)
             self.labels.append(label)

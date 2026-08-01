@@ -189,7 +189,7 @@ msgid "lng_op_k_263edab14b"
 msgstr "选择后移动"
 
 msgid "lng_op_k_26a5c575c2"
-msgstr "点击传送"
+msgstr "คลิกเทเลพอร์ต"
 
 msgid "lng_op_k_27de27b8c1"
 msgstr "结束处理"
@@ -822,7 +822,7 @@ msgid "lng_op_k_9650794ba8"
 msgstr "点单后确认"
 
 msgid "lng_op_k_96865157b1"
-msgstr "执行传送"
+msgstr "ดำเนินการเทเลพอร์ต"
 
 msgid "lng_op_k_96d7a076c4"
 msgstr "完成后返回大世界"
@@ -894,7 +894,7 @@ msgid "lng_op_k_a38480dc57"
 msgstr "战斗中"
 
 msgid "lng_op_k_a39d077168"
-msgstr "选择传送点"
+msgstr "เลือกจุดเทเลพอร์ต"
 
 msgid "lng_op_k_a3e3b88377"
 msgstr "เริ่ม"
@@ -963,7 +963,7 @@ msgid "lng_op_k_b27e27406e"
 msgstr "返回界面"
 
 msgid "lng_op_k_b2a1945b69"
-msgstr "打开地图"
+msgstr "เปิดแผนที่"
 
 msgid "lng_op_k_b2c8fad7a3"
 msgstr "等待入口加载"
@@ -1523,7 +1523,7 @@ msgid "lng_status_k_2333169eef"
 msgstr "无剩余次数"
 
 msgid "lng_status_k_23d0eed8b1"
-msgstr "下一个"
+msgstr "ถัดไป"
 
 msgid "lng_status_k_242cfc5f9e"
 msgstr "识别朝向失败"
@@ -3875,6 +3875,8 @@ msgstr "Tinman\\'s Blend"
 
 msgid "lng_ui_k_93a37a521c"
 msgstr ""
+"ปิดเมื่อต้องการกวาดเร็วโดยไม่ซื้อของ หรือเมื่อกำลังทำความสำเร็จ: 'Hollow "
+"Financial Tycoon'"
 
 msgid "lng_ui_k_93a422508a"
 msgstr "กำลังยกเลิก"
@@ -3995,6 +3997,8 @@ msgstr "ระยะห่างการคลิกโต้ตอบ (วิ�
 
 msgid "lng_ui_k_a1c0119659"
 msgstr ""
+"ต้องกำหนดค่า Agents ในช่องด้านล่าง สามารถใช้ตัวละครทดลอง (Matrix Action "
+"ไม่สามารถบันทึกทีมเริ่มต้นได้)"
 
 msgid "lng_ui_k_a1c72315e1"
 msgstr "ปรับลำดับ"
@@ -4105,7 +4109,10 @@ msgid "lng_ui_k_a9f5cdd203"
 msgstr "การตั้งค่าในเครื่อง"
 
 msgid "lng_ui_k_aa05fd09a6"
-msgstr "通用"
+msgstr "ทั่วไป"
+
+msgid "lng_ui_k_back_nav"
+msgstr "กลับ"
 
 msgid "lng_ui_k_aa0ba2bb3c"
 msgstr "บันทึกเทมเพลตล้มเหลว"
@@ -4427,6 +4434,8 @@ msgstr "โปรดเลือกสีธีม"
 
 msgid "lng_ui_k_c91f01b8af"
 msgstr ""
+"สามารถเลือกเริ่มจากขั้นตอนที่เท่าไหร่ 0 หมายถึงต้องเดินทาง 1 "
+"หมายถึงทำขั้นตอนที่ 1 เสร็จแล้ว"
 
 msgid "lng_ui_k_c946b97ee3"
 msgstr "ใช้แบตเตอรี่สำรองและแบตเตอรี่อีเทอร์พร้อมกัน"
@@ -4637,6 +4646,8 @@ msgstr "ลำดับความสำคัญแรกของคอลเ
 
 msgid "lng_ui_k_dfa4e0bbad"
 msgstr ""
+"เมื่อเปิดใช้งาน จะเลือกภารกิจที่เกี่ยวข้องกับการจัดการร้าน Random Play "
+"แบบอัตโนมัติในเกม สามารถใช้ได้หลังจาก Random Play ถึงเลเวล 35"
 
 msgid "lng_ui_k_dfb8d511c7"
 msgstr "ชื่อผู้ใช้"
@@ -4679,6 +4690,8 @@ msgstr "เลือกเส้นทาง"
 
 msgid "lng_ui_k_e3f8f93d04"
 msgstr ""
+"เลือกกลยุทธ์สำรวจที่ยังไม่ถึงระดับสูงสุดก่อน "
+"เมื่อเปิดใช้งานจะปิดการใช้งานตัวเลือกกลยุทธ์สำรวจด้านล่าง"
 
 msgid "lng_ui_k_e4090eb70c"
 msgstr "กำลังดาวน์โหลด"
@@ -4985,6 +4998,8 @@ msgstr "ภาพต้นฉบับ"
 
 msgid "lng_ui_k_fbb8705762"
 msgstr ""
+"จะทำงานอัตโนมัติตั้งแต่วันที่เริ่มต้น หากยังไม่เสร็จในวันนั้น "
+"จะเลื่อนไปวันถัดไป จนกว่าจะเสร็จหรือสิ้นสุดสัปดาห์นั้น"
 
 msgid "lng_ui_k_fbecd9e3d4"
 msgstr "บริการผิดปกติ"
@@ -6168,8 +6183,12 @@ msgstr "ยังไม่เปิดหน้าต่างเกม %(title)
 msgid "Game path not configured"
 msgstr "ยังไม่ได้ตั้งค่าเส้นทางเกม"
 
-msgid "Game path not configured. Go to [ Account Management ] -> [ Game Path ] to set manually."
-msgstr "ยังไม่ได้ตั้งค่าเส้นทางเกม ไปที่ [ จัดการบัญชี ] -> [ เส้นทางเกม ] เพื่อตั้งค่าด้วยตนเอง"
+msgid ""
+"Game path not configured. Go to [ Account Management ] -> [ Game Path ] to "
+"set manually."
+msgstr ""
+"ยังไม่ได้ตั้งค่าเส้นทางเกม ไปที่ [ จัดการบัญชี ] -> [ เส้นทางเกม ] "
+"เพื่อตั้งค่าด้วยตนเอง"
 
 msgid "Failed to set registry"
 msgstr "ตั้งค่ารีจิสทรีล้มเหลว"
@@ -6183,8 +6202,11 @@ msgstr "ไม่ได้รับภาพหน้าจอเกม"
 msgid "Account/password not configured"
 msgstr "ยังไม่ได้ตั้งค่าบัญชี/รหัสผ่าน"
 
-msgid "Bilibili username not configured; cannot switch logged-in Bilibili account"
-msgstr "ยังไม่ได้ตั้งค่าชื่อผู้ใช้ Bilibili ไม่สามารถสลับบัญชี Bilibili ที่ล็อกอินอยู่ได้"
+msgid ""
+"Bilibili username not configured; cannot switch logged-in Bilibili account"
+msgstr ""
+"ยังไม่ได้ตั้งค่าชื่อผู้ใช้ Bilibili ไม่สามารถสลับบัญชี Bilibili "
+"ที่ล็อกอินอยู่ได้"
 
 msgid "Logged-in user not found: %(name)s"
 msgstr "ไม่พบผู้ใช้ที่ล็อกอิน: %(name)s"
@@ -6224,3 +6246,96 @@ msgstr "เมนู"
 
 msgid "地图"
 msgstr "แผนที่"
+
+msgid "lng_game_k_3eab44ee9a"
+msgstr "กดปุ่มเพื่อเหวี่ยงเบ็ด"
+
+msgid "lng_game_k_633a4fb7a4"
+msgstr "รอปลากัด"
+
+msgid "lng_game_k_11e7735d0a"
+msgstr "กดปุ่มในเวลาที่ถูกต้องเพื่อดึงปลา"
+
+msgid "lng_game_k_aed1cc6d25"
+msgstr "แตะต่อเนื่อง"
+
+msgid "lng_game_k_3466d5f4db"
+msgstr "กดค้าง"
+
+msgid "lng_game_k_1b3969e363"
+msgstr "มีอาวุธสายเดียวกัน"
+
+msgid "lng_game_k_f08afd1f82"
+msgstr "เลือกแล้ว"
+
+msgid "lng_game_k_96d0694edb"
+msgstr "เหรียญเกียร์ไม่พอ"
+
+msgid "lng_game_k_bdc336339c"
+msgstr "ซื้อ"
+
+msgid "lng_game_shiyu_defense"
+msgstr "Shiyu Defense"
+
+msgid "lng_game_k_516b6b4606"
+msgstr "Random Play - การส่งเดินทาง"
+
+msgid "lng_game_k_4ff67d888a"
+msgstr "Random Play"
+
+msgid "lng_game_k_292bca4d66"
+msgstr "เดินทาง"
+
+msgid "lng_game_k_2d8662f77a"
+msgstr "ฝากอัตโนมัติ"
+
+msgid "lng_game_k_2b40493127"
+msgstr "รังบังบู"
+
+msgid "lng_game_k_184219e01b"
+msgstr "สร้าง"
+
+msgid "lng_game_k_9ce557018e"
+msgstr "ร้านของดี"
+
+msgid "lng_game_k_6fde4a2d24"
+msgstr "ร้านจำนำเต๋อเฟิง"
+
+msgid "lng_game_k_cee6c599fd"
+msgstr "ร้านขายของ"
+
+msgid "lng_game_k_a491b4e793"
+msgstr "เซียนดื่มชา"
+
+msgid "lng_game_k_01f3de6f8f"
+msgstr "พ่อค้าบังบู"
+
+msgid "lng_game_k_5c6d3364c9"
+msgstr "ยืนยัน Resonium"
+
+msgid "lng_game_k_c4590777f8"
+msgstr "ความคืบหน้าสำคัญ"
+
+msgid "lng_game_k_d08d1d4c89"
+msgstr "ทิ้ง Resonium"
+
+msgid "lng_game_k_733f796445"
+msgstr "ไม่ควรอยู่นาน"
+
+msgid "lng_game_k_d9c84462d3"
+msgstr "ล้างอาการกัดกร่อน"
+
+msgid "lng_game_k_1d410d8793"
+msgstr "จัดหาให้ทันเวลา"
+
+msgid "lng_game_k_254c9df741"
+msgstr "แลกเปลี่ยน Resonium"
+
+msgid "lng_game_k_5f67c41f8f"
+msgstr "ออกจาก Hollow"
+
+msgid "lng_game_k_f98dca8909"
+msgstr "เครื่องมือจัดการ Hollow"
+
+msgid "lng_game_k_b6b784a958"
+msgstr "การล่าสัตว์ฉาวโฉ่"

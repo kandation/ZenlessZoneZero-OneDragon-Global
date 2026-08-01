@@ -36,7 +36,7 @@ class NotoriousHuntMove(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_B6B784A958, 'game'),
+            op_name=gt(Lng.GAME_INFAMOUS_HUNT_BATTLE, 'game'),
         )
         self.buff_num: int = buff_num
         self.move_times: int = 0

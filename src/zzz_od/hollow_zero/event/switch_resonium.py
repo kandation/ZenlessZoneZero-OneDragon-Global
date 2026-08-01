@@ -18,7 +18,7 @@ class SwitchResonium(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_254C9DF741, 'game')
+            op_name=gt(Lng.GAME_EXCHANGE_EMBLEM, 'game')
         )
 
     @operation_node(Lng.UI_SELECT, is_start_node=True)

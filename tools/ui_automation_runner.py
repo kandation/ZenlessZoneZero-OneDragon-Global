@@ -530,6 +530,9 @@ def run_ui_automation(
     report.init_ctx = init_ctx
     report.step_delay_ms = step_delay_ms
     init_ui_language(lang)
+    from one_dragon_qt.utils.ui_font import apply_ui_fonts
+
+    apply_ui_fonts(lang)
 
     screenshot_dir = output_dir / 'screenshots'
     ui_errors: list[tuple[str, BaseException, str]] = []

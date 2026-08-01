@@ -232,7 +232,7 @@ class NotoriousHuntSettingInterface(VerticalScrollInterface, GroupIdMixin):
         self.weekly_challenge_start_weekday_opt = ComboBoxSettingCard(
             icon=FluentIcon.CALENDAR,
             title=gt(Lng.UI_K_650AFA9CD9),
-            content=gt(Lng.UI_K_FBB8705762),
+            content=gt(Lng.UI_AUTO_RUN_FROM_START_DATE),
             options_enum=NotoriousHuntWeekdayEnum,
         )
 

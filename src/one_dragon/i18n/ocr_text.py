@@ -15,6 +15,7 @@ import warnings
 from collections.abc import Callable
 from typing import Final
 
+from one_dragon.i18n.ocr_key_map import resolve_ocr_msgid
 from one_dragon.utils import os_utils
 
 _OCR_DOMAIN: Final[str] = 'ocr'
@@ -77,20 +78,22 @@ def _load_ocr_translations(locale: str) -> gettext.GNUTranslations | None:
 def _resolve(msgid: str, *, category: str | None, locale: str | None) -> str:
     if not msgid:
         return ''
+    canonical = resolve_ocr_msgid(msgid)
     lang = locale or _ocr_locale
     trans = _load_ocr_translations(lang)
     if trans is None:
-        resolved = msgid
+        resolved = canonical
     elif category:
-        resolved = trans.pgettext(category, msgid)
+        resolved = trans.pgettext(category, canonical)
     else:
-        resolved = trans.gettext(msgid)
+        resolved = trans.gettext(canonical)
     if _ocr_debug:
         _logger.info(
-            'ocr_text locale=%s category=%s msgid=%r -> %r',
+            'ocr_text locale=%s category=%s msgid=%r canonical=%r -> %r',
             lang,
             category or '-',
             msgid,
+            canonical,
             resolved,
         )
     return resolved

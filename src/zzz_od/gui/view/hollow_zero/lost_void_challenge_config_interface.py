@@ -104,7 +104,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         widget.add_widget(self.priority_team_opt)
 
         self.manually_choose_agent_opt = SwitchSettingCard(icon=FluentIcon.PEOPLE, title=gt(Lng.UI_K_CB3E43E3D0),
-                                                           content=gt(Lng.UI_K_A1C0119659))
+                                                           content=gt(Lng.UI_AGENT_CONFIG_REQUIRED))
         self.manually_choose_agent_opt.value_changed.connect(self.on_manually_choose_agent_changed)
         widget.add_widget(self.manually_choose_agent_opt)
 
@@ -118,7 +118,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         widget.add_widget(self.auto_battle_opt)
 
         self.chase_new_mode_opt = SwitchSettingCard(icon=FluentIcon.TAG, title=gt(Lng.UI_K_BD8000E2E2),
-                                                      content=gt(Lng.UI_K_E3F8F93D04))
+                                                      content=gt(Lng.UI_PRIORIZE_UNMAXED_STRATEGY))
         self.chase_new_mode_opt.value_changed.connect(self._on_chase_new_mode_toggled)
         widget.add_widget(self.chase_new_mode_opt)
 
@@ -131,7 +131,7 @@ class LostVoidChallengeConfigInterface(VerticalScrollInterface):
         widget.add_widget(self.period_buff_no_opt)
 
         self.store_gold_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_9BC58F2A7B),
-                                                content=gt(Lng.UI_K_93A37A521C))
+                                                content=gt(Lng.UI_DISABLE_FOR_FAST_FARM))
         widget.add_widget(self.store_gold_opt)
 
         self.store_blood_opt = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_6C5AACBB1B),

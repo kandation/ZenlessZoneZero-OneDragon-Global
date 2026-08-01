@@ -17,7 +17,7 @@ class HollowExitByMenu(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_5F67C41F8F, 'game')
+            op_name=gt(Lng.GAME_LEAVE_HOLLOW, 'game')
         )
 
     @operation_node(Lng.OP_K_7D1C5A0DE3, is_start_node=True)

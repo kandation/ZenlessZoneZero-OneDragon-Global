@@ -14,7 +14,7 @@ class RemoveCorruption(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_D9C84462D3, 'game')
+            op_name=gt(Lng.OP_CLEAR_EROSION_SYMPTOMS, 'game')
         )
 
     @operation_node(Lng.UI_SELECT, is_start_node=True)

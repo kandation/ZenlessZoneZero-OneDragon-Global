@@ -38,7 +38,7 @@ class SuibianTempleBooBox(ZOperation):
             ctx: context
         """
         ZOperation.__init__(self, ctx,
-                            op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_2B40493127, "game")}')
+                            op_name=f'{gt(Lng.GAME_CASUAL_VIEW, "game")} {gt(Lng.GAME_BANG_NEST, "game")}')
 
         self.config: SuibianTempleConfig = self.ctx.run_context.get_config(
             app_id='suibian_temple',

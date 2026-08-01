@@ -29,7 +29,7 @@ Args:
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_CEE6C599FD, "game")}'
+            op_name=f'{gt(Lng.GAME_CASUAL_VIEW, "game")} {gt(Lng.GAME_SELL_SHOP, "game")}'
         )
 
     @operation_node(Lng.OP_K_2CB046F4F4, is_start_node=True)

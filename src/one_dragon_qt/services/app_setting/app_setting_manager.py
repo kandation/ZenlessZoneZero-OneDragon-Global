@@ -38,6 +38,7 @@ if TYPE_CHECKING:
         NotifySettingInterface,
     )
     from one_dragon_qt.widgets.base_interface import BaseInterface
+    from one_dragon_qt.widgets.page_stack_wrapper import PageStackWrapper
     from one_dragon_qt.widgets.pivot_navi_interface import PivotNavigatorInterface
 
 
@@ -93,7 +94,7 @@ class AppSettingManager(QObject):
             self._notify_interface_cache[cache_key] = NotifySettingInterface(self.ctx)
 
         instance = self._notify_interface_cache[cache_key]
-        pivot_navi.push_setting_interface(instance.nav_text, instance)
+        self._push_setting_interface(pivot_navi, instance, parent)
 
     def show_app_notify_setting(
         self,
@@ -242,7 +243,36 @@ class AppSettingManager(QObject):
         for iface in getattr(instance, 'sub_interfaces', []):
             if isinstance(iface, GroupIdMixin):
                 iface.group_id = group_id
-        pivot_navi.push_setting_interface(instance.nav_text, instance)
+        self._push_setting_interface(pivot_navi, instance, parent)
+
+    def _push_setting_interface(
+        self,
+        pivot_navi: PivotNavigatorInterface,
+        instance: BaseInterface,
+        parent: QWidget,
+    ) -> None:
+        wrapper = self._find_page_stack_wrapper(parent)
+        pivot_navi.push_setting_interface(instance.nav_text, instance, target_wrapper=wrapper)
+        self._sync_back_navigation(parent)
+
+    @staticmethod
+    def _find_page_stack_wrapper(widget: QWidget) -> PageStackWrapper | None:
+        from one_dragon_qt.widgets.page_stack_wrapper import PageStackWrapper
+
+        current: QWidget | None = widget
+        while current is not None:
+            if isinstance(current, PageStackWrapper):
+                return current
+            current = current.parent()
+        return None
+
+    @staticmethod
+    def _sync_back_navigation(widget: QWidget) -> None:
+        from one_dragon_qt.windows.main_app_window_base import MainAppWindowBase
+
+        window = widget.window()
+        if isinstance(window, MainAppWindowBase):
+            window.sync_back_navigation_state()
 
     def _show_flyout(
         self,

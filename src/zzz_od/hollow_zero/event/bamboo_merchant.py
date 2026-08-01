@@ -29,7 +29,7 @@ class BambooMerchant(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_01F3DE6F8F, 'game')
+            op_name=gt(Lng.GAME_BANGBOO_MERCHANT, 'game')
         )
 
     @node_from(from_name=Lng.OP_K_2B795B81F3)
@@ -193,11 +193,11 @@ class BambooMerchant(ZOperation):
         return ocr_result_map
 
     @node_from(from_name=Lng.OP_K_199AB82C5A)
-    @operation_node(Lng.GAME_K_BDC336339C)
+    @operation_node(Lng.OP_BUY)
     def buy(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-商店', '商品购买区域')
 
-    @node_from(from_name=Lng.GAME_K_BDC336339C)
+    @node_from(from_name=Lng.OP_BUY)
     @operation_node(Lng.OP_K_2B795B81F3)
     def confirm(self) -> OperationRoundResult:
         return self.round_by_find_and_click_area(self.last_screenshot, '零号空洞-商店', '购买后确定',

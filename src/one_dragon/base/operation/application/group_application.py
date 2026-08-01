@@ -18,7 +18,7 @@ from one_dragon.utils.log_i18n import format_log_message
 class GroupApplication(Application):
 
     STATUS_ALL_DONE: ClassVar[str] = Lng.STATUS_K_FE0CC2A89A
-    STATUS_NEXT: ClassVar[str] = '下一个'
+    STATUS_NEXT: ClassVar[str] = Lng.STATUS_K_23D0EED8B1
 
     def __init__(
         self,

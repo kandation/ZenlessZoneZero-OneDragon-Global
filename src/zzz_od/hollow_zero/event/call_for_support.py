@@ -173,7 +173,7 @@ class CallForSupport(ZOperation):
         return agent.agent_id == target or agent.agent_type.value == target
 
     @node_from(from_name=Lng.OP_K_0508FF47CA, status=STATUS_ACCEPT)
-    @operation_node(name=STATUS_ACCEPT)
+    @operation_node(STATUS_ACCEPT)
     def accept_backup(self) -> OperationRoundResult:
         area = hollow_event_utils.get_event_text_area(self.ctx)
         result = self.round_by_ocr_and_click(self.last_screenshot, CallForSupport.STATUS_ACCEPT, area=area)

@@ -57,7 +57,7 @@ class HollowRunner(ZOperation):
     def __init__(self, ctx: ZContext):
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_F98DCA8909, 'game')
+            op_name=gt(Lng.GAME_HOLLOW_OPERATOR, 'game')
         )
 
         self.config: WitheredDomainConfig = self.ctx.run_context.get_config(
@@ -361,7 +361,7 @@ class HollowRunner(ZOperation):
         debug_utils.save_debug_image(screen, prefix='pathfinding_fail')
 
     @node_from(from_name=Lng.OP_K_0508FF47CA, status=STATUS_LEAVE)
-    @operation_node(Lng.GAME_K_5F67C41F8F)
+    @operation_node(Lng.GAME_LEAVE_HOLLOW)
     def exit_hollow(self) -> OperationRoundResult:
         op = HollowExitByMenu(self.ctx)
         result = op.execute()

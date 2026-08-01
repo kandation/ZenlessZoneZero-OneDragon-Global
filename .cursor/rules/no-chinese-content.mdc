@@ -13,8 +13,9 @@ When editing or creating files in this workspace:
 
 ## Exceptions (data keys, not prose)
 
-- **i18n msgids** in `.po` files and translation dict **keys** may stay as upstream Chinese literals — they are lookup keys tied to `gt('...')` in source, not author prose.
-- Do not rewrite upstream Chinese `gt()` msgids or YAML game-data identifiers unless explicitly requested.
+- **YAML routing keys** (`screen_name`, `area_name`, `template_id`) stay upstream Chinese — internal IDs, not gettext msgids.
+- **OCR gettext msgids** use English `lng_ocr_*` keys in `assets/text/ocr/*.po`; Chinese on-screen text lives in **msgstr** (`zh.po`) or `translations/ocr_key_map.json`.
+- Do not rewrite upstream Chinese YAML identifiers unless explicitly requested.
 
 ## When touching existing upstream files
 

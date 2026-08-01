@@ -2257,6 +2257,7 @@
   "咖啡店": {
     "zh": "咖啡店",
     "en": "Coffee Shop",
+    "th": "รานกาแฟ",
     "kind": "location"
   },
   "哨站区域": {
@@ -4372,11 +4373,18 @@
   "更多": {
     "zh": "更多",
     "en": "More",
+    "th": "เพิ่มเติม",
     "kind": "screen_ui"
   },
   "更多功能": {
     "zh": "更多功能",
     "en": "More Features",
+    "kind": "screen_ui"
+  },
+  "登出": {
+    "zh": "登出",
+    "en": "Log Out",
+    "th": "ลงชื่อออก",
     "kind": "screen_ui"
   },
   "最佳对称拍档": {
@@ -5917,6 +5925,7 @@
   "确认": {
     "zh": "确认",
     "en": "Confirm",
+    "th": "ยืนยัน",
     "kind": "screen_ui"
   },
   "确认派驻": {

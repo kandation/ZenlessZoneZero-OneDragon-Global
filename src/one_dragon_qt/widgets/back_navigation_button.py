@@ -2,6 +2,7 @@ from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QPainter
 from qfluentwidgets import FluentIcon, FluentIconBase, drawIcon, themeColor
 
+from one_dragon.utils.i18_utils import gt
 from one_dragon_qt.widgets.navigation_button import NavigationToggleButton
 
 
@@ -14,8 +15,8 @@ class BackNavigationButton(NavigationToggleButton):
             text='',
             icon_off=FluentIcon.RETURN,
             icon_on=FluentIcon.RETURN,
-            tooltip_off='',
-            tooltip_on='返回',
+            tooltip_off=gt('lng_ui_k_back_nav'),
+            tooltip_on=gt('lng_ui_k_back_nav'),
             on_click=on_click,
             parent=parent,
         )

@@ -364,7 +364,7 @@ class CommissionAssistantApp(ZApplication):
             rect=area.rect
         )
         ocr_word_list = [i.data for i in ocr_result_list]
-        if str_utils.find_best_match_by_difflib(gt(Lng.GAME_K_3EAB44EE9A, 'game'), ocr_word_list) is None:
+        if str_utils.find_best_match_by_difflib(gt(Lng.OP_CLICK_CAST_ROD, 'game'), ocr_word_list) is None:
             return None
 
         self.fishing_done = False
@@ -495,11 +495,11 @@ class CommissionAssistantApp(ZApplication):
         ocr_result_list = list(ocr_result_map.keys())
 
         target_command_list = [
-            gt(Lng.GAME_K_3EAB44EE9A, 'game'),
-            gt(Lng.GAME_K_633A4FB7A4, 'game'),
-            gt(Lng.GAME_K_11E7735D0A, 'game'),
-            gt(Lng.GAME_K_AED1CC6D25, 'game'),
-            gt(Lng.GAME_K_3466D5F4DB, 'game'),
+            gt(Lng.OP_CLICK_CAST_ROD, 'game'),
+            gt(Lng.GAME_WAIT_FOR_FISH, 'game'),
+            gt(Lng.GAME_FISHING_TIMING_CLICK, 'game'),
+            gt(Lng.OP_CONTINUOUS_CLICK, 'game'),
+            gt(Lng.OP_LONG_PRESS, 'game'),
         ]
         command_idx, _ = str_utils.find_most_similar(target_command_list, ocr_result_list)
 

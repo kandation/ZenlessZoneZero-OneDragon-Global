@@ -34,7 +34,7 @@ class SuibianTempleAdventureDispatch(ZOperation):
     STATUS_CANT_DISPATCH: str = '无法完成派遣'
 
     def __init__(self, ctx: ZContext, duration: SuibianTempleAdventureDispatchDuration):
-        ZOperation.__init__(self, ctx, op_name=gt(Lng.GAME_K_516B6B4606, 'game'))
+        ZOperation.__init__(self, ctx, op_name=gt(Lng.GAME_CASUAL_VIEW_DISPATCH, 'game'))
 
         self.duration: SuibianTempleAdventureDispatchDuration = duration
         self.chosen_duration: bool = False

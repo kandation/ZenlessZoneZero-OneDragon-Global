@@ -4,6 +4,7 @@ from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
 from one_dragon.utils import str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.i18n.ocr_text import ocr_text
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.game_data.map_area import MapArea
 from zzz_od.operation.zzz_operation import ZOperation
@@ -30,10 +31,10 @@ class MapTransport(ZOperation):
 
         area_name_list: list[str] = []
         for area in self.ctx.map_service.area_list:
-            area_name_list.append(gt(area.area_name, 'game'))
+            area_name_list.append(ocr_text(area.area_name))
 
         target_area: MapArea = self.ctx.map_service.area_name_map[self.area_name]
-        target_area_idx: int = str_utils.find_best_match_by_difflib(gt(target_area.area_name, 'game'), area_name_list)
+        target_area_idx: int = str_utils.find_best_match_by_difflib(ocr_text(target_area.area_name), area_name_list)
 
         ocr_result_map = self.ctx.ocr.run_ocr(self.last_screenshot)
         max_current_area_idx: int = -1
@@ -59,21 +60,24 @@ class MapTransport(ZOperation):
     @operation_node(Lng.OP_K_A39D077168, node_max_retry_times=10)
     def choose_tp(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('地图', '传送点名称')
-        ocr_map = self.ctx.ocr.run_ocr(self.last_screenshot)
+        ocr_map = self.ctx.ocr.crop_and_run_ocr(self.last_screenshot, area.rect)
         if len(ocr_map) == 0:
             return self.round_retry('未识别到传送点', wait_round_time=1)
 
-        target_ocr_str = None
+        target_point = None
         display_tp_list: list[str] = []
-        for ocr_str in ocr_map:
+        for ocr_str, mrl in ocr_map.items():
+            if mrl.max is None:
+                continue
             ocr_tp_name = self.ctx.map_service.get_best_match_tp(self.area_name, ocr_str)
+            if ocr_tp_name is None:
+                continue
             display_tp_list.append(ocr_tp_name)
             if self.tp_name == ocr_tp_name:
-                target_ocr_str = ocr_str
+                target_point = area.left_top + mrl.max.center
 
-        if target_ocr_str is not None:
-            mrl = ocr_map[target_ocr_str]
-            self.ctx.controller.click(mrl.max.center)
+        if target_point is not None:
+            self.ctx.controller.click(target_point)
             return self.round_success(wait=1)
 
         area_tp_list: list[str] = self.ctx.map_service.area_name_map[self.area_name].tp_list
@@ -97,4 +101,6 @@ class MapTransport(ZOperation):
     @node_from(from_name=Lng.OP_K_A39D077168)
     @operation_node(Lng.OP_K_26A5C575C2)
     def click_tp(self) -> OperationRoundResult:
-        return self.round_by_find_and_click_area(self.last_screenshot, '地图', '确认', success_wait=1, retry_wait=1)
+        return self.round_by_find_and_click_area(
+            self.last_screenshot, '地图', '确认', success_wait=1, retry_wait=1,
+        )

@@ -24,7 +24,7 @@ if "%path_check%" neq "%path_check: =%" echo [WARN] Install path contains spaces
 echo -------------------------------
 echo Running with administrator privileges...
 echo -------------------------------
-echo.&echo 1. Configure Python environment&echo 2. Add Git safe directory&echo 3. Reinstall PyAutoGUI libraries&echo 4. Check PowerShell PATH&echo 5. Recreate virtual environment&echo 6. Install onnxruntime&echo 7. Configure Git SSL backend&echo 8. Run OneDragon in DEBUG mode&echo 9. Check supported version&echo 10. Delete logs and cache files&echo 11. Build i18n translations (.po / .mo)&echo 12. Run Qt UI automation test&echo 13. Exit
+echo.&echo 1. Configure Python environment&echo 2. Add Git safe directory&echo 3. Reinstall PyAutoGUI libraries&echo 4. Check PowerShell PATH&echo 5. Recreate virtual environment&echo 6. Install onnxruntime&echo 7. Configure Git SSL backend&echo 8. Run OneDragon in DEBUG mode&echo 9. Check supported version&echo 10. Delete logs and cache files&echo 11. Build i18n translations (.po / .mo)&echo 12. Run Qt UI automation test&echo 13. Game OCR i18n (YAML / th.po / ocr.mo)&echo 14. Exit
 
 echo.
 set /p choice=Enter option number and press Enter:
@@ -41,7 +41,8 @@ if "%choice%"=="9" goto :CHECK_VERSION
 if "%choice%"=="10" goto :CLEAN_FILES
 if "%choice%"=="11" goto :I18N_BUILD
 if "%choice%"=="12" goto :UI_AUTOMATION
-if "%choice%"=="13" exit /b
+if "%choice%"=="13" goto :GAME_OCR_I18N
+if "%choice%"=="14" exit /b
 echo [ERROR] Invalid option. Please try again.
 
 goto :MENU
@@ -457,6 +458,14 @@ if %errorlevel% equ 0 (
     echo [FAIL] See .debug\ui_automation\latest_report.txt
 )
 pause
+goto :MENU
+
+:GAME_OCR_I18N
+echo -------------------------------
+echo Game OCR i18n (in-game text matching)
+echo -------------------------------
+echo.
+call "%~dp0tools\game_ocr_i18n.bat"
 goto :MENU
 
 :END

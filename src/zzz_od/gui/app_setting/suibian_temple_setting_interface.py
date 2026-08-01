@@ -39,7 +39,7 @@ class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):
             self,
             object_name='zzz_suibian_temple_setting_interface',
             content_widget=None, parent=parent,
-            nav_text_cn=Lng.GAME_K_4FF67D888A
+            nav_text_cn=Lng.GAME_CASUAL_VIEW
         )
 
         self.config: SuibianTempleConfig | None = None
@@ -49,13 +49,13 @@ class SuibianTempleSettingInterface(VerticalScrollInterface, GroupIdMixin):
 
         self.auto_manage_switch = SwitchSettingCard(
             icon=FluentIcon.GAME,
-            title=gt(Lng.GAME_K_2D8662F77A),
-            content=gt(Lng.UI_K_DFA4E0BBAD)
+            title=gt(Lng.GAME_AUTO_MODE),
+            content=gt(Lng.UI_AUTO_ENTRUST_TASK)
         )
         self.auto_manage_switch.value_changed.connect(self._on_auto_manage_toggled)
         content_widget.add_widget(self.auto_manage_switch)
 
-        self.yum_cha_sin_switch = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.GAME_K_A491B4E793))
+        self.yum_cha_sin_switch = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.GAME_TEA_IMMORTAL))
         content_widget.add_widget(self.yum_cha_sin_switch)
 
         self.yum_cha_sin_refresh_switch = SwitchSettingCard(icon=FluentIcon.GAME, title=gt(Lng.UI_K_1580A77649))

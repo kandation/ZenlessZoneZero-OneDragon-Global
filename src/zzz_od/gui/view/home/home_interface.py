@@ -31,6 +31,7 @@ from one_dragon.utils.log_utils import log
 from one_dragon_qt.services.theme_manager import ThemeManager
 from one_dragon_qt.utils.color_utils import get_foreground_color
 from one_dragon_qt.utils.layout_utils import apply_shadow
+from one_dragon_qt.utils.ui_font import make_ui_font
 from one_dragon_qt.widgets.banner import Banner
 from one_dragon_qt.widgets.base_interface import BaseInterface
 from one_dragon_qt.widgets.icon_button import IconButton
@@ -400,7 +401,7 @@ class HomeInterface(BaseInterface):
         # See code.
         self.start_button = PillPushButton(FluentIcon.PLAY_SOLID, gt(Lng.UI_LAUNCH_ONEDRAGON))
         self.start_button.setObjectName("start_button")
-        self.start_button.setFont(QFont("Microsoft YaHei", 16, QFont.Weight.Bold))
+        self.start_button.setFont(make_ui_font(16, QFont.Weight.Bold))
         self.start_button.setFixedHeight(48)
         self.start_button.setMinimumWidth(180)
         self.start_button.clicked.connect(self._on_start_game)

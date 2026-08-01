@@ -96,16 +96,36 @@ class PivotNavigatorInterface(BaseInterface):
         if isinstance(current_widget, PageStackWrapper | BaseInterface):
             current_widget.on_interface_hidden()
 
-    def push_setting_interface(self, title: str, content: QWidget) -> None:
-        """Push a secondary settings interface into the PageStackWrapper of the current sub-page."""
-        current_widget = self.stacked_widget.currentWidget()
-        if isinstance(current_widget, PageStackWrapper):
-            current_widget.push_setting(title, content)
+    def push_setting_interface(
+        self,
+        title: str,
+        content: QWidget,
+        target_wrapper: PageStackWrapper | None = None,
+    ) -> None:
+        """Push a secondary settings interface into a PageStackWrapper."""
+        wrapper = target_wrapper
+        if wrapper is None:
+            current_widget = self.stacked_widget.currentWidget()
+            if isinstance(current_widget, PageStackWrapper):
+                wrapper = current_widget
+        if wrapper is not None:
+            wrapper.push_setting(title, content)
             self.secondary_state_changed.emit(True)
 
     def pop_setting_interface(self) -> None:
-        """Reset the PageStackWrapper of the current sub-page to the root page."""
-        current_widget = self.stacked_widget.currentWidget()
-        if isinstance(current_widget, PageStackWrapper):
-            current_widget.reset_to_root()
+        """Reset any PageStackWrapper on this pivot that is showing secondary settings."""
+        popped = False
+        for index in range(self.stacked_widget.count()):
+            widget = self.stacked_widget.widget(index)
+            if isinstance(widget, PageStackWrapper) and widget.is_secondary_shown:
+                widget.reset_to_root()
+                popped = True
+        if popped:
             self.secondary_state_changed.emit(False)
+
+    def has_secondary_setting(self) -> bool:
+        for index in range(self.stacked_widget.count()):
+            widget = self.stacked_widget.widget(index)
+            if isinstance(widget, PageStackWrapper) and widget.is_secondary_shown:
+                return True
+        return False

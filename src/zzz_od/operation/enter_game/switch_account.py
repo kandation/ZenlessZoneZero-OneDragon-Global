@@ -1,11 +1,11 @@
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.i18n import Lng
 from one_dragon.utils.i18_utils import gt
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.operation.enter_game.enter_game import EnterGame
 from zzz_od.operation.zzz_operation import ZOperation
-from one_dragon.i18n import Lng
 
 
 class SwitchAccount(ZOperation):
@@ -22,14 +22,14 @@ class SwitchAccount(ZOperation):
     @operation_node(Lng.OP_K_D308EC249F)
     def click_more(self) -> OperationRoundResult:
         area = self.ctx.screen_loader.get_area('菜单', '底部列表')
-        return self.round_by_ocr_and_click(self.last_screenshot, '更多', area=area,
+        return self.round_by_ocr_and_click(self.last_screenshot, Lng.OCR_MORE, area=area,
                                            success_wait=1, retry_wait=1)
 
     @node_from(from_name=Lng.OP_K_D308EC249F)
     @operation_node(Lng.OP_K_FDA947AE04)
     def more_click_logout(self) -> OperationRoundResult:
-        area = self.ctx.screen_loader.get_area('菜单', '更多功能')
-        return self.round_by_ocr_and_click(self.last_screenshot, '登出', area=area,
+        area = self.ctx.screen_loader.get_area('菜单', '更多功能区域')
+        return self.round_by_ocr_and_click(self.last_screenshot, Lng.OCR_LOG_OUT, area=area,
                                            success_wait=1, retry_wait=1)
 
     @node_from(from_name=Lng.OP_K_FDA947AE04)

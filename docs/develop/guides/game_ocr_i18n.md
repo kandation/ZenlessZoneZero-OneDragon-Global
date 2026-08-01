@@ -77,16 +77,26 @@ Thai app UI + Chinese game client: UI = Thai, `ocr_text()` still uses `zh` catal
 ## Catalog files
 
 ```
-assets/text/ocr/zh.po   # msgstr = on-screen text for CN client
-assets/text/ocr/en.po   # msgstr = on-screen text for EN client
-assets/text/ocr/th.po   # reserved (ZZZ has no TH client)
+assets/text/ocr/zh.po   # msgstr = CN client on-screen text
+assets/text/ocr/en.po   # msgstr = EN client on-screen text
+assets/text/ocr/th.po   # msgstr = TH client on-screen text
 ```
+
+**msgid** = stable English key `lng_ocr_<slug>` (e.g. `lng_ocr_more`, `lng_ocr_coffee_shop`), **not** Chinese literals.
+
+| Layer | Example |
+|-------|---------|
+| Python | `ocr_text(Lng.OCR_MORE)` |
+| YAML `text` | stays `更多` — `ocr_text(area.text)` resolves via `translations/ocr_key_map.json` |
+| `zh.po` | `msgid "lng_ocr_more"` → `msgstr "更多"` |
+| `th.po` | `msgid "lng_ocr_more"` → `msgstr "เพิ่มเติม"` |
+
+Registry: `translations/ocr_key_map.json` (rebuild with `tools/ocr_key_registry.py build`).
 
 Compiled domain: `ocr.mo` (not `game.mo`).
 
-Legacy `assets/text/game/` is kept for compatibility; prefer editing `assets/text/ocr/`.
-
 ```shell
+uv run python tools/ocr_key_registry.py run    # build registry + migrate .po + compile
 uv run python src/one_dragon/devtools/compile_po.py
 ```
 
@@ -137,9 +147,10 @@ uv run --env-file .env.local python tools/translate_game_yaml.py compile
 uv run --env-file .env.local python tools/translate_game_yaml.py run --summary
 ```
 
-- **msgid** = Chinese literal from YAML (CN client) or `lng_game_k_*` key (Python)
+- **msgid** = `lng_ocr_<slug>` from `tools/ocr_key_registry.py` (readable English, not Chinese)
+- **zh msgstr** = CN client on-screen text (from YAML literal)
 - **en msgstr** = exact global client on-screen English (character names stay Latin; spelling must match game UI)
-- **th msgstr** = same as en (ZZZ has no Thai client; reserved for tooling)
+- **th msgstr** = TH client on-screen text when `game_language: th`
 - Cache: `translations/game_ocr_cache.json`
 - Report: `.debug/i18n/game_yaml_catalog.json`
 

@@ -37,7 +37,7 @@ Steps:
 3. Click 'Start Crafting', handle subsequent popup confirmations.
         """
         ZOperation.__init__(
-            self, ctx, op_name=f"{gt(Lng.GAME_K_4FF67D888A, 'game')} {gt(Lng.OP_K_C102373506, 'game')}"
+            self, ctx, op_name=f"{gt(Lng.GAME_CASUAL_VIEW, 'game')} {gt(Lng.OP_K_C102373506, 'game')}"
         )
         self.config: SuibianTempleConfig = self.ctx.run_context.get_config(
             app_id="suibian_temple",

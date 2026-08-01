@@ -14,7 +14,7 @@ class SwiftSupply(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_1D410D8793, 'game')
+            op_name=gt(Lng.GAME_TIMELY_SUPPLY, 'game')
         )
 
     @operation_node(Lng.UI_SELECT, is_start_node=True)

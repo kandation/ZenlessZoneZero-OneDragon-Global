@@ -184,7 +184,7 @@ class WorldPatrolRouteRecorderInterface(VerticalScrollInterface):
         self.debug_route_btn.clicked.connect(self.on_debug_route_btn_clicked)
         self.debug_row = MultiPushSettingCard(
             icon=FluentIcon.ROBOT, title=gt(Lng.UI_DEBUG),
-            content=gt(Lng.UI_K_C91F01B8AF),
+            content=gt(Lng.UI_START_STEP_SELECTION),
             btn_list=[
                 self.debug_start_input,
                 self.debug_route_btn,

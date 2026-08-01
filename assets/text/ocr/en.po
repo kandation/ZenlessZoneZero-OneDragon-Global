@@ -98,5003 +98,5003 @@ msgstr "Hollow Operator"
 msgid "lng_game_shiyu_defense"
 msgstr "Shiyu Defense"
 
-msgid "0001-起点"
+msgid "lng_ocr_0001_start"
 msgstr "0001-Start"
 
-msgid "0002-齿轮硬币箱"
+msgid "lng_ocr_0002_gear_coin_box"
 msgstr "0002-Gear Coin Box"
 
-msgid "0003-危机"
+msgid "lng_ocr_0003_crisis"
 msgstr "0003-Crisis"
 
-msgid "0004-业绩考察点"
+msgid "lng_ocr_0004_performance_checkpoint"
 msgstr "0004-Performance Checkpoint"
 
-msgid "0006-及时补给"
+msgid "lng_ocr_0006_timely_supply"
 msgstr "0006-Timely Supply"
 
-msgid "0007-插件获取"
+msgid "lng_ocr_0007_plugin_acquisition"
 msgstr "0007-Plugin Acquisition"
 
-msgid "0008-扭蛋机"
+msgid "lng_ocr_0008_gachapon_machine"
 msgstr "0008-Gachapon Machine"
 
-msgid "0009-呼叫增援"
+msgid "lng_ocr_0009_call_for_backup"
 msgstr "0009-Call for Backup"
 
-msgid "0010-秘径"
+msgid "lng_ocr_0010_secret_path"
 msgstr "0010-Secret Path"
 
-msgid "0011-操纵杆"
+msgid "lng_ocr_0011_joystick"
 msgstr "0011-Joystick"
 
-msgid "0012-邂逅"
+msgid "lng_ocr_0012_encounter"
 msgstr "0012-Encounter"
 
-msgid "0013-侵蚀扭蛋机"
+msgid "lng_ocr_0013_corrupted_gachapon_machine"
 msgstr "0013-Corrupted Gachapon Machine"
 
-msgid "0014-临时拍档"
+msgid "lng_ocr_0014_temporary_partner"
 msgstr "0014-Temporary Partner"
 
-msgid "0015-假面研究者"
+msgid "lng_ocr_0015_masked_researcher"
 msgstr "0015-Masked Researcher"
 
-msgid "0016-鸣徽催化剂"
+msgid "lng_ocr_0016_resonia_catalyst"
 msgstr "0016-Resonia Catalyst"
 
-msgid "0017-调查员"
+msgid "lng_ocr_0017_investigator"
 msgstr "0017-Investigator"
 
-msgid "0018-盗洞客"
+msgid "lng_ocr_0018_tunnel_digger"
 msgstr "0018-Tunnel Digger"
 
-msgid "0019-邦布商人"
+msgid "lng_ocr_0019_bangboo_merchant"
 msgstr "0019-Bangboo Merchant"
 
-msgid "0020-门扉禁闭-财富"
+msgid "lng_ocr_0020_door_closed_wealth"
 msgstr "0020-Door Closed - Wealth"
 
-msgid "0021-顽固的障碍物"
+msgid "lng_ocr_0021_stubborn_obstacle"
 msgstr "0021-Stubborn Obstacle"
 
-msgid "0022-门扉禁闭-侵蚀"
+msgid "lng_ocr_0022_door_closed_erosion"
 msgstr "0022-Door Closed - Erosion"
 
-msgid "0023-残破的障碍物"
+msgid "lng_ocr_0023_broken_obstacle"
 msgstr "0023-Broken Obstacle"
 
-msgid "0024-双重危机"
+msgid "lng_ocr_0024_double_crisis"
 msgstr "0024-Double Crisis"
 
-msgid "0025-门扉禁闭-善战"
+msgid "lng_ocr_0025_door_closed_combat"
 msgstr "0025-Door Closed - Combat"
 
-msgid "0026-开启的门"
+msgid "lng_ocr_0026_open_door"
 msgstr "0026-Open Door"
 
-msgid "0027-安全区"
+msgid "lng_ocr_0027_safe_zone"
 msgstr "0027-Safe Zone"
 
-msgid "0028-休息区"
+msgid "lng_ocr_0028_rest_area"
 msgstr "0028-Rest Area"
 
-msgid "0029-失联"
+msgid "lng_ocr_0029_lost_contact"
 msgstr "0029-Lost Contact"
 
-msgid "0030-侵蚀"
+msgid "lng_ocr_0030_erosion"
 msgstr "0030-Erosion"
 
-msgid "0031-净化室"
+msgid "lng_ocr_0031_purification_room"
 msgstr "0031-Purification Room"
 
-msgid "0032-传送点"
+msgid "lng_ocr_transfer_point"
 msgstr "Transfer Point"
 
-msgid "0033-真相"
+msgid "lng_ocr_truth"
 msgstr "Truth"
 
-msgid "0034-通道"
+msgid "lng_ocr_passage"
 msgstr "Passage"
 
-msgid "0035-巨兽"
+msgid "lng_ocr_behemoth"
 msgstr "Behemoth"
 
-msgid "0036-奇货"
+msgid "lng_ocr_rare_goods"
 msgstr "Rare Goods"
 
-msgid "0037-盲盒区域"
+msgid "lng_ocr_blind_box_area"
 msgstr "Blind Box Area"
 
-msgid "0038-不宜久留"
+msgid "lng_ocr_dont_linger"
 msgstr "Don't Linger"
 
-msgid "0039-奇怪的侦探"
+msgid "lng_ocr_strange_detective"
 msgstr "Strange Detective"
 
-msgid "0040-求救的信号"
+msgid "lng_ocr_distress_signal"
 msgstr "Distress Signal"
 
-msgid "0041-调查协会补给站"
+msgid "lng_ocr_investigation_association_supply_station"
 msgstr "Investigation Association Supply Station"
 
-msgid "0042-精锐邦布助手"
+msgid "lng_ocr_elite_bangboo_assistant"
 msgstr "Elite Bangboo Assistant"
 
-msgid "0043-治安官小队"
+msgid "lng_ocr_officer_squad"
 msgstr "Officer Squad"
 
-msgid "0044-有偿休息站"
+msgid "lng_ocr_paid_rest_stop"
 msgstr "Paid Rest Stop"
 
-msgid "0045-馅饼天降"
+msgid "lng_ocr_pie_from_the_sky"
 msgstr "Pie from the Sky"
 
-msgid "0046-怀斯塔学会研究站"
+msgid "lng_ocr_wista_society_research_station"
 msgstr "Wista Society Research Station"
 
-msgid "0047-活化结晶"
+msgid "lng_ocr_activated_crystal"
 msgstr "Activated Crystal"
 
-msgid "0048-守门人"
+msgid "lng_ocr_gatekeeper"
 msgstr "Gatekeeper"
 
-msgid "0049-裂隙"
+msgid "lng_ocr_fissure"
 msgstr "Fissure"
 
-msgid "0051-紧急撤离点"
+msgid "lng_ocr_emergency_evacuation_point"
 msgstr "Emergency Evacuation Point"
 
-msgid "0052-防卫军后勤站"
+msgid "lng_ocr_defense_force_logistics_station"
 msgstr "Defense Force Logistics Station"
 
-msgid "0053-王牌邦布助手"
+msgid "lng_ocr_ace_bangboo_assistant"
 msgstr "Ace Bangboo Assistant"
 
-msgid "0054-未知区域"
+msgid "lng_ocr_unknown_area"
 msgstr "Unknown Area"
 
-msgid "0055-奇怪的学生"
+msgid "lng_ocr_strange_student"
 msgstr "Strange Student"
 
-msgid "0056-零号银行"
+msgid "lng_ocr_zero_bank"
 msgstr "Zero Bank"
 
-msgid "0057-失效节点"
+msgid "lng_ocr_failed_node"
 msgstr "Failed Node"
 
-msgid "0058-资源回收小组"
+msgid "lng_ocr_resource_recovery_team"
 msgstr "Resource Recovery Team"
 
-msgid "0059-按压式开关"
+msgid "lng_ocr_press_switch"
 msgstr "Press Switch"
 
-msgid "0060-弹射-上"
+msgid "lng_ocr_launch_up"
 msgstr "Launch - Up"
 
-msgid "0061-轨道-上"
+msgid "lng_ocr_orbit_up"
 msgstr "Orbit - Up"
 
-msgid "0062-同伴"
+msgid "lng_ocr_companion"
 msgstr "Companion"
 
-msgid "0063-弹射-下"
+msgid "lng_ocr_warp_down"
 msgstr "Warp - Down"
 
-msgid "0064-弹射-左"
+msgid "lng_ocr_warp_left"
 msgstr "Warp - Left"
 
-msgid "0065-弹射-右"
+msgid "lng_ocr_warp_right"
 msgstr "Warp - Right"
 
-msgid "0066-轨道-下"
+msgid "lng_ocr_rail_down"
 msgstr "Rail - Down"
 
-msgid "0067-轨道-左"
+msgid "lng_ocr_rail_left"
 msgstr "Rail - Left"
 
-msgid "0068-轨道-右"
+msgid "lng_ocr_rail_right"
 msgstr "Rail - Right"
 
-msgid "0069-房屋残骸"
+msgid "lng_ocr_house_ruins"
 msgstr "House Ruins"
 
-msgid "0070-投机客"
+msgid "lng_ocr_speculator"
 msgstr "Speculator"
 
-msgid "0071-诡雾"
+msgid "lng_ocr_mist"
 msgstr "Mist"
 
-msgid "0072-限时战斗"
+msgid "lng_ocr_timed_battle"
 msgstr "Timed Battle"
 
-msgid "0073-业绩考察点空"
+msgid "lng_ocr_performance_review_empty"
 msgstr "Performance Review (Empty)"
 
-msgid "0074-秘医"
+msgid "lng_ocr_mysterious_doctor"
 msgstr "Mysterious Doctor"
 
-msgid "0075-全自动医疗仓"
+msgid "lng_ocr_medical_pod"
 msgstr "Medical Pod"
 
-msgid "0076-危险目标"
+msgid "lng_ocr_dangerous_target"
 msgstr "Dangerous Target"
 
-msgid "11号"
+msgid "lng_ocr_soldier_11"
 msgstr "Soldier 11"
 
-msgid "404入口"
+msgid "lng_ocr_404_entrance"
 msgstr "404 Entrance"
 
-msgid "404演播厅"
+msgid "lng_ocr_404_studio"
 msgstr "404 Studio"
 
-msgid "8000-电视底座绿"
+msgid "lng_ocr_green_tv_base"
 msgstr "Green TV Base"
 
-msgid "8001-电视底座红"
+msgid "lng_ocr_red_tv_base"
 msgstr "Red TV Base"
 
-msgid "8002-电视底座大"
+msgid "lng_ocr_large_tv_base"
 msgstr "Large TV Base"
 
-msgid "9000-当前"
+msgid "lng_ocr_current"
 msgstr "Current"
 
-msgid "9001-空白未通行"
+msgid "lng_ocr_blank_not_passed"
 msgstr "Blank (Not Passed)"
 
-msgid "9002-空白已通行"
+msgid "lng_ocr_blank_passed"
 msgstr "Blank (Passed)"
 
-msgid "9003-空白无法通行"
+msgid "lng_ocr_blank_impassable"
 msgstr "Blank (Impassable)"
 
-msgid "9005-空白未通行红"
+msgid "lng_ocr_blank_not_passed_red"
 msgstr "Blank (Not Passed) Red"
 
-msgid "9999-未知"
+msgid "lng_ocr_unknown"
 msgstr "Unknown"
 
-msgid "A及以下"
+msgid "lng_ocr_a_and_below"
 msgstr "A and below"
 
-msgid "BUG盾"
+msgid "lng_ocr_bug_shield"
 msgstr "BUG Shield"
 
-msgid "EMP手雷"
+msgid "lng_ocr_emp_grenade"
 msgstr "EMP Grenade"
 
-msgid "Fairy智能介入"
+msgid "lng_ocr_fairy_intervention"
 msgstr "Fairy Intervention"
 
-msgid "Fairy转播中"
+msgid "lng_ocr_fairy_broadcasting"
 msgstr "Fairy Broadcasting"
 
-msgid "HAND广场入口"
+msgid "lng_ocr_hand_plaza_entrance"
 msgstr "HAND Plaza Entrance"
 
-msgid "HAND总部"
+msgid "lng_ocr_hand_headquarters"
 msgstr "HAND Headquarters"
 
-msgid "HIA俱乐部"
+msgid "lng_ocr_hia_club"
 msgstr "HIA Club"
 
-msgid "RPG弹头"
+msgid "lng_ocr_rpg_warhead"
 msgstr "RPG Warhead"
 
-msgid "S及以下"
+msgid "lng_ocr_s_and_below"
 msgstr "S and Below"
 
-msgid "T型拐"
+msgid "lng_ocr_t_shaped_crowbar"
 msgstr "T-Shaped Crowbar"
 
-msgid "[材料]游历-"
+msgid "lng_ocr_mat_adventure"
 msgstr "[Mat.] Adventure-"
 
-msgid "[空洞]中央制造区"
+msgid "lng_ocr_hollow_central_manufacturing_zone"
 msgstr "[Hollow] Central Manufacturing Zone"
 
-msgid "[空洞]旧建筑群"
+msgid "lng_ocr_hollow_old_building_complex"
 msgstr "[Hollow] Old Building Complex"
 
-msgid "[空洞]昔丘"
+msgid "lng_ocr_hollow_former_hill"
 msgstr "[Hollow] Former Hill"
 
-msgid "[空洞]港口工厂旧址"
+msgid "lng_ocr_hollow_old_port_factory"
 msgstr "[Hollow] Old Port Factory"
 
-msgid "[空洞]社区储运站"
+msgid "lng_ocr_hollow_community_storage_station"
 msgstr "[Hollow] Community Storage Station"
 
-msgid "[空洞]科研院旧址"
+msgid "lng_ocr_hollow_old_research_institute"
 msgstr "[Hollow] Old Research Institute"
 
-msgid "[空洞]粗加工中心"
+msgid "lng_ocr_hollow_rough_processing_center"
 msgstr "[Hollow] Rough Processing Center"
 
-msgid "[空洞]职工社区旧址"
+msgid "lng_ocr_hollow_old_worker_community"
 msgstr "[Hollow] Old Worker Community"
 
-msgid "[空洞]航天城"
+msgid "lng_ocr_hollow_aerospace_city"
 msgstr "[Hollow] Aerospace City"
 
-msgid "[空洞]航天科学站"
+msgid "lng_ocr_hollow_aerospace_science_station"
 msgstr "[Hollow] Aerospace Science Station"
 
-msgid "[空洞]轻松公寓"
+msgid "lng_ocr_hollow_relaxed_apartments"
 msgstr "[Hollow] Relaxed Apartments"
 
-msgid "[空洞]辉岭石矿场"
+msgid "lng_ocr_hollow_huiling_stone_quarry"
 msgstr "[Hollow] Huiling Stone Quarry"
 
-msgid "[空洞]辉瓷加工基地"
+msgid "lng_ocr_hollow_huici_processing_base"
 msgstr "[Hollow] Huici Processing Base"
 
-msgid "[空洞]青溟秘境"
+msgid "lng_ocr_hollow_qingming_secret_realm"
 msgstr "[Hollow] Qingming Secret Realm"
 
-msgid "[获取]经营-制造"
+msgid "lng_ocr_acquire_business_manufacturing"
 msgstr "[Acquire] Business - Manufacturing"
 
-msgid "bilibili游戏隐私政策提示"
+msgid "lng_ocr_bilibili_game_privacy_policy_notice"
 msgstr "bilibili Game Privacy Policy Notice"
 
-msgid "「不动如山」马拉松"
+msgid "lng_ocr_immovable_mountainmarathon"
 msgstr "「Immovable Mountain」Marathon"
 
-msgid "「共犯」的默契"
+msgid "lng_ocr_accomplicetacit_understanding"
 msgstr "「Accomplice」Tacit Understanding"
 
-msgid "「凡人之躯」马拉松"
+msgid "lng_ocr_mortal_bodymarathon"
 msgstr "「Mortal Body」Marathon"
 
-msgid "「强风吹拂」马拉松"
+msgid "lng_ocr_strong_windmarathon"
 msgstr "「Strong Wind」Marathon"
 
-msgid "「悭吝人」马拉松"
+msgid "lng_ocr_misermarathon"
 msgstr "「Miser」Marathon"
 
-msgid "「挥金如土」马拉松"
+msgid "lng_ocr_spendthriftmarathon"
 msgstr "「Spendthrift」Marathon"
 
-msgid "「提丰·重击者型」"
+msgid "lng_ocr_typhon_heavy_striker_type"
 msgstr "「Typhon - Heavy Striker Type」"
 
-msgid "「符号学原理」马拉松"
+msgid "lng_ocr_semiotics_marathon"
 msgstr "「Semiotics Marathon」"
 
-msgid "「霸主侵蚀体·庞培」"
+msgid "lng_ocr_corrupted_overlord_pompeii"
 msgstr "「Corrupted Overlord - Pompeii」"
 
-msgid "「风雷」之音"
+msgid "lng_ocr_sound_of_wind_and_thunder"
 msgstr "「Sound of Wind and Thunder」"
 
-msgid "「风雷」之音-a"
+msgid "lng_ocr_sound_of_wind_and_thunder_a"
 msgstr "「Sound of Wind and Thunder-a」"
 
-msgid "「风雷」之音-b"
+msgid "lng_ocr_sound_of_wind_and_thunder_b"
 msgstr "「Sound of Wind and Thunder-b」"
 
-msgid "一个医药箱"
+msgid "lng_ocr_a_medical_kit"
 msgstr "A Medical Kit"
 
-msgid "一个破损的邦布插件"
+msgid "lng_ocr_a_damaged_bangboo_plug_in"
 msgstr "A Damaged Bangboo Plug-in"
 
-msgid "一串狗牌"
+msgid "lng_ocr_a_string_of_dog_tags"
 msgstr "A String of Dog Tags"
 
-msgid "一手交钱一手拿货"
+msgid "lng_ocr_cash_on_delivery"
 msgstr "Cash on Delivery"
 
-msgid "一支精神放松剂"
+msgid "lng_ocr_a_mental_relaxant"
 msgstr "A Mental Relaxant"
 
-msgid "一次性手套"
+msgid "lng_ocr_disposable_gloves"
 msgstr "Disposable Gloves"
 
-msgid "一毛不拔"
+msgid "lng_ocr_stingy"
 msgstr "Stingy"
 
-msgid "丁尼"
+msgid "lng_ocr_dennies"
 msgstr "Dennies"
 
-msgid "万能催化剂"
+msgid "lng_ocr_universal_catalyst"
 msgstr "Universal Catalyst"
 
-msgid "三Z设计工作室"
+msgid "lng_ocr_3z_design_studio"
 msgstr "3Z Design Studio"
 
-msgid "三个火枪手"
+msgid "lng_ocr_the_three_musketeers"
 msgstr "The Three Musketeers"
 
-msgid "三只小猪"
+msgid "lng_ocr_the_three_little_pigs"
 msgstr "The Three Little Pigs"
 
-msgid "三头玩具听诊器"
+msgid "lng_ocr_three_headed_toy_stethoscope"
 msgstr "Three-headed Toy Stethoscope"
 
-msgid "三枚玻璃弹珠"
+msgid "lng_ocr_three_glass_marbles"
 msgstr "Three Glass Marbles"
 
-msgid "三相战斗陀螺"
+msgid "lng_ocr_tri_phase_battle_top"
 msgstr "Tri-Phase Battle Top"
 
-msgid "上层区域"
+msgid "lng_ocr_upper_zone"
 msgstr "Upper Zone"
 
-msgid "上架"
+msgid "lng_ocr_list"
 msgstr "List"
 
-msgid "上架筛选"
+msgid "lng_ocr_list_filter"
 msgstr "List Filter"
 
-msgid "下一次一起玩"
+msgid "lng_ocr_play_together_next_time"
 msgstr "Play Together Next Time"
 
-msgid "下一步"
+msgid "lng_ocr_next"
 msgstr "Next"
 
-msgid "下一防线"
+msgid "lng_ocr_next_defense"
 msgstr "Next Defense"
 
-msgid "下不为例哦"
+msgid "lng_ocr_no_more_next_time"
 msgstr "No More Next Time"
 
-msgid "下层区域"
+msgid "lng_ocr_lower_zone"
 msgstr "Lower Zone"
 
-msgid "下架"
+msgid "lng_ocr_delist"
 msgstr "Delist"
 
-msgid "下次再一起找灵感吧"
+msgid "lng_ocr_lets_find_inspiration_together_next_time"
 msgstr "Let's find inspiration together next time"
 
-msgid "下次再依靠你"
+msgid "lng_ocr_ill_rely_on_you_next_time"
 msgstr "I'll rely on you next time"
 
-msgid "下次再雇你"
+msgid "lng_ocr_ill_hire_you_next_time"
 msgstr "I'll hire you next time"
 
-msgid "下次指名你"
+msgid "lng_ocr_ill_request_you_next_time"
 msgstr "I'll request you next time"
 
-msgid "不付费直接使用"
+msgid "lng_ocr_use_for_free"
 msgstr "Use for free"
 
-msgid "不使用"
+msgid "lng_ocr_do_not_use"
 msgstr "Do Not Use"
 
-msgid "不存了"
+msgid "lng_ocr_dont_save"
 msgstr "Don't Save"
 
-msgid "不宜久留"
+msgid "lng_ocr_dont_linger_733f79"
 msgstr "Don't Linger"
 
-msgid "不幸的撕裂伤"
+msgid "lng_ocr_unfortunate_laceration"
 msgstr "Unfortunate Laceration"
 
-msgid "不得不听了…"
+msgid "lng_ocr_i_have_to_listen"
 msgstr "I have to listen..."
 
-msgid "不打扰你工作了"
+msgid "lng_ocr_i_wont_disturb_your_work"
 msgstr "I won't disturb your work"
 
-msgid "不掩小铺"
+msgid "lng_ocr_bunnys_shop"
 msgstr "Bunny's Shop"
 
-msgid "不玩了"
+msgid "lng_ocr_im_not_playing_anymore"
 msgstr "I'm not playing anymore"
 
-msgid "不用了"
+msgid "lng_ocr_no_thanks"
 msgstr "No, thanks"
 
-msgid "不用领取了"
+msgid "lng_ocr_no_need_to_claim"
 msgstr "No Need to Claim"
 
-msgid "不能被小瞧"
+msgid "lng_ocr_not_to_be_underestimated"
 msgstr "Not to be underestimated"
 
-msgid "不良布"
+msgid "lng_ocr_bad_bangboo"
 msgstr "Bad Bangboo"
 
-msgid "不要白不要"
+msgid "lng_ocr_dont_pass_up_a_freebie"
 msgstr "Don't Pass Up a Freebie"
 
-msgid "不需要"
+msgid "lng_ocr_not_needed"
 msgstr "Not Needed"
 
-msgid "不需要借款"
+msgid "lng_ocr_no_need_to_borrow"
 msgstr "No Need to Borrow"
 
-msgid "不需要按下按钮"
+msgid "lng_ocr_no_need_to_press_the_button"
 msgstr "No Need to Press the Button"
 
-msgid "与你的旋律"
+msgid "lng_ocr_your_melody"
 msgstr "Your Melody"
 
-msgid "专业挑战室"
+msgid "lng_ocr_professional_challenge_room"
 msgstr "Professional Challenge Room"
 
-msgid "严正拒绝！"
+msgid "lng_ocr_i_refuse"
 msgstr "I Refuse!"
 
-msgid "临界推演"
+msgid "lng_ocr_critical_deduction"
 msgstr "Critical Deduction"
 
-msgid "为妮可打灯照明"
+msgid "lng_ocr_light_the_way_for_nicole"
 msgstr "Light the Way for Nicole"
 
-msgid "丽娜"
+msgid "lng_ocr_rina"
 msgstr "Rina"
 
-msgid "丽都周纪"
+msgid "lng_ocr_eridu_weekly"
 msgstr "Eridu Weekly"
 
-msgid "举手之劳"
+msgid "lng_ocr_a_small_favor"
 msgstr "A Small Favor"
 
-msgid "之后有机会再一起玩吧"
+msgid "lng_ocr_lets_play_together_again_sometime"
 msgstr "Let's play together again sometime"
 
-msgid "买1个物资箱"
+msgid "lng_ocr_buy_1_supply_box"
 msgstr "Buy 1 Supply Box"
 
-msgid "事件人工自动贩卖机"
+msgid "lng_ocr_event_automatic_vending_machine"
 msgstr "Event: Automatic Vending Machine"
 
-msgid "事件协会支援站"
+msgid "lng_ocr_event_association_support_station"
 msgstr "Event: Association Support Station"
 
-msgid "事件坍塌的房屋"
+msgid "lng_ocr_event_collapsed_house"
 msgstr "Event: Collapsed House"
 
-msgid "事件埋伏"
+msgid "lng_ocr_event_ambush"
 msgstr "Event: Ambush"
 
-msgid "事件安全车厢"
+msgid "lng_ocr_event_safe_carriage"
 msgstr "Event: Safe Carriage"
 
-msgid "事件对空部特遣队"
+msgid "lng_ocr_event_hollow_raiders_task_force"
 msgstr "Event: Hollow Raiders Task Force"
 
-msgid "事件应急撒离点"
+msgid "lng_ocr_event_emergency_evacuation_point"
 msgstr "Event: Emergency Evacuation Point"
 
-msgid "事件怀斯塔学会研究站"
+msgid "lng_ocr_event_hia_research_station"
 msgstr "Event: H.I.A. Research Station"
 
-msgid "事件搏命盗洞客"
+msgid "lng_ocr_event_desperate_digger"
 msgstr "Event: Desperate Digger"
 
-msgid "事件有偿休息站"
+msgid "lng_ocr_event_paid_rest_stop"
 msgstr "Event: Paid Rest Stop"
 
-msgid "事件求救信号"
+msgid "lng_ocr_event_distress_signal"
 msgstr "Event: Distress Signal"
 
-msgid "事件精锐邦布助手"
+msgid "lng_ocr_event_elite_bangboo_assistant"
 msgstr "Event: Elite Bangboo Assistant"
 
-msgid "事件药剂说明书"
+msgid "lng_ocr_event_potion_instructions"
 msgstr "Event: Potion Instructions"
 
-msgid "事件裂隙"
+msgid "lng_ocr_event_fissure"
 msgstr "Event: Fissure"
 
-msgid "云岿如我 山大王"
+msgid "lng_ocr_clouds_like_me_mountain_king"
 msgstr "Clouds Like Me, Mountain King"
 
-msgid "云纹徽-周期"
+msgid "lng_ocr_cloud_emblem_cycle"
 msgstr "Cloud Emblem - Cycle"
 
-msgid "互通有无"
+msgid "lng_ocr_reciprocity"
 msgstr "Reciprocity"
 
-msgid "五界天符"
+msgid "lng_ocr_five_realms_talisman"
 msgstr "Five Realms Talisman"
 
-msgid "亡者拨盘"
+msgid "lng_ocr_dead_mans_dial"
 msgstr "Dead Man's Dial"
 
-msgid "亡语惊铃"
+msgid "lng_ocr_death_knell"
 msgstr "Death Knell"
 
-msgid "亡语惊铃-a"
+msgid "lng_ocr_death_knell_a"
 msgstr "Death Knell - A"
 
-msgid "亡语惊铃-b"
+msgid "lng_ocr_death_knell_b"
 msgstr "Death Knell - B"
 
-msgid "交换"
+msgid "lng_ocr_exchange"
 msgstr "Exchange"
 
-msgid "享受更多帮助"
+msgid "lng_ocr_enjoy_more_help"
 msgstr "Enjoy More Help"
 
-msgid "人为财死邦布也是"
+msgid "lng_ocr_humans_die_for_wealth_bangboo_too"
 msgstr "Humans Die for Wealth, Bangboo Too"
 
-msgid "今日最大活跃度"
+msgid "lng_ocr_daily_max_activity"
 msgstr "Daily Max Activity"
 
-msgid "从坍塌处离开"
+msgid "lng_ocr_leave_from_the_collapse"
 msgstr "Leave from the Collapse"
 
-msgid "仓储区"
+msgid "lng_ocr_storage_area"
 msgstr "Storage Area"
 
-msgid "仓库"
+msgid "lng_ocr_warehouse"
 msgstr "Warehouse"
 
-msgid "仓库-音擎仓库"
+msgid "lng_ocr_w_engine_warehouse"
 msgstr "W-Engine Warehouse"
 
-msgid "仓库-驱动仓库"
+msgid "lng_ocr_drive_disc_warehouse"
 msgstr "Drive Disc Warehouse"
 
-msgid "仓库-驱动仓库-驱动盘拆解"
+msgid "lng_ocr_drive_disc_disassembly"
 msgstr "Drive Disc Disassembly"
 
-msgid "付费道路"
+msgid "lng_ocr_toll_road"
 msgstr "Toll Road"
 
-msgid "代理人技能"
+msgid "lng_ocr_agent_skills"
 msgstr "Agent Skills"
 
-msgid "代理人方案培养"
+msgid "lng_ocr_agent_training"
 msgstr "Agent Training"
 
-msgid "代理人晋升"
+msgid "lng_ocr_agent_promotion"
 msgstr "Agent Promotion"
 
-msgid "代理人经验"
+msgid "lng_ocr_agent_experience"
 msgstr "Agent Experience"
 
-msgid "以太"
+msgid "lng_ocr_ether"
 msgstr "Ether"
 
-msgid "以太反应装置"
+msgid "lng_ocr_ether_reactor"
 msgstr "Ether Reactor"
 
-msgid "以太露滴"
+msgid "lng_ocr_ether_dewdrops"
 msgstr "Ether Dewdrops"
 
-msgid "以血还血"
+msgid "lng_ocr_blood_for_blood"
 msgstr "Blood for Blood"
 
-msgid "仪玄"
+msgid "lng_ocr_yixuan"
 msgstr "Yixuan"
 
-msgid "企鹅布"
+msgid "lng_ocr_penguinboo"
 msgstr "Penguinboo"
 
-msgid "伊德海莉"
+msgid "lng_ocr_idythe"
 msgstr "Idythe"
 
-msgid "伊芙琳"
+msgid "lng_ocr_evelyn"
 msgstr "Evelyn"
 
-msgid "伏龙与战车"
+msgid "lng_ocr_the_dragon_and_the_chariot"
 msgstr "The Dragon and the Chariot"
 
-msgid "伐木斧"
+msgid "lng_ocr_lumber_axe"
 msgstr "Lumber Axe"
 
-msgid "伐木机"
+msgid "lng_ocr_the_lumberjack"
 msgstr "The Lumberjack"
 
-msgid "休息是为了更好地工作"
+msgid "lng_ocr_rest_to_work_better"
 msgstr "Rest to Work Better"
 
-msgid "休闲区域"
+msgid "lng_ocr_leisure_area"
 msgstr "Leisure Area"
 
-msgid "优厚分红"
+msgid "lng_ocr_generous_dividends"
 msgstr "Generous Dividends"
 
-msgid "优厚分红·强化版"
+msgid "lng_ocr_generous_dividends_enhanced"
 msgstr "Generous Dividends (Enhanced)"
 
-msgid "伤害风险"
+msgid "lng_ocr_damage_risk"
 msgstr "Damage Risk"
 
-msgid "伴郎领结"
+msgid "lng_ocr_best_man_bow_tie"
 msgstr "Best Man Bow Tie"
 
-msgid "低燃点涂装"
+msgid "lng_ocr_low_flash_point_coating"
 msgstr "Low Flash Point Coating"
 
-msgid "体系的力量"
+msgid "lng_ocr_strength_of_the_system"
 msgstr "Strength of the System"
 
-msgid "余响跹环"
+msgid "lng_ocr_echoing_dance_ring"
 msgstr "Echoing Dance Ring"
 
-msgid "余响跹环-a"
+msgid "lng_ocr_echoing_dance_ring_a"
 msgstr "Echoing Dance Ring A"
 
-msgid "余响跹环-b"
+msgid "lng_ocr_echoing_dance_ring_b"
 msgstr "Echoing Dance Ring B"
 
-msgid "余音古筝"
+msgid "lng_ocr_echoing_guzheng"
 msgstr "Echoing Guzheng"
 
-msgid "作战"
+msgid "lng_ocr_combat"
 msgstr "Combat"
 
-msgid "作战靴"
+msgid "lng_ocr_combat_boots"
 msgstr "Combat Boots"
 
-msgid "你们想玩什么呢？"
+msgid "lng_ocr_what_do_you_want_to_play"
 msgstr "What do you want to play?"
 
-msgid "你先放下锯子"
+msgid "lng_ocr_put_down_the_saw_first"
 msgstr "Put down the saw first."
 
-msgid "使用"
+msgid "lng_ocr_use"
 msgstr "Use"
 
-msgid "使用共犯的钥匙扣"
+msgid "lng_ocr_use_accomplices_keychain"
 msgstr "Use Accomplice's Keychain"
 
-msgid "使用抗侵蚀剂"
+msgid "lng_ocr_use_anti_corruption_agent"
 msgstr "Use Anti-Corruption Agent"
 
-msgid "侵蚀扭蛋机"
+msgid "lng_ocr_corruption_capsule_machine"
 msgstr "Corruption Capsule Machine"
 
-msgid "侵蚀钱袋"
+msgid "lng_ocr_corruption_money_bag"
 msgstr "Corruption Money Bag"
 
-msgid "便携制冰机"
+msgid "lng_ocr_portable_ice_maker"
 msgstr "Portable Ice Maker"
 
-msgid "便携医药箱"
+msgid "lng_ocr_portable_medical_kit"
 msgstr "Portable Medical Kit"
 
-msgid "便携式雷管"
+msgid "lng_ocr_portable_detonator"
 msgstr "Portable Detonator"
 
-msgid "保养佩刀"
+msgid "lng_ocr_maintain_saber"
 msgstr "Maintain Saber"
 
-msgid "保存方案"
+msgid "lng_ocr_save_plan"
 msgstr "Save Plan"
 
-msgid "保暖护腕"
+msgid "lng_ocr_thermal_wristband"
 msgstr "Thermal Wristband"
 
-msgid "保湿面膜"
+msgid "lng_ocr_moisturizing_mask"
 msgstr "Moisturizing Mask"
 
-msgid "修罗道"
+msgid "lng_ocr_shura_path"
 msgstr "Shura Path"
 
-msgid "修罗道-a"
+msgid "lng_ocr_shura_path_a"
 msgstr "Shura Path-a"
 
-msgid "修罗道-b"
+msgid "lng_ocr_shura_path_b"
 msgstr "Shura Path-b"
 
-msgid "修者纪行"
+msgid "lng_ocr_cultivators_chronicle"
 msgstr "Cultivator's Chronicle"
 
-msgid "俳句剑法"
+msgid "lng_ocr_haiku_swordplay"
 msgstr "Haiku Swordplay"
 
-msgid "倒带"
+msgid "lng_ocr_rewind"
 msgstr "Rewind"
 
-msgid "借1688齿轮硬币"
+msgid "lng_ocr_borrow_1688_gear_coins"
 msgstr "Borrow 1688 Gear Coins"
 
-msgid "借1899齿轮硬币"
+msgid "lng_ocr_borrow_1899_gear_coins"
 msgstr "Borrow 1899 Gear Coins"
 
-msgid "借2488齿轮硬币"
+msgid "lng_ocr_borrow_2488_gear_coins"
 msgstr "Borrow 2488 Gear Coins"
 
-msgid "借2699齿轮硬币"
+msgid "lng_ocr_borrow_2699_gear_coins"
 msgstr "Borrow 2699 Gear Coins"
 
-msgid "借888齿轮硬币"
+msgid "lng_ocr_borrow_888_gear_coins"
 msgstr "Borrow 888 Gear Coins"
 
-msgid "借999齿轮硬币"
+msgid "lng_ocr_borrow_999_gear_coins"
 msgstr "Borrow 999 Gear Coins"
 
-msgid "倾听潮汐"
+msgid "lng_ocr_listen_to_the_tide"
 msgstr "Listen to the Tide"
 
-msgid "倾心筑梦"
+msgid "lng_ocr_heartfelt_dream"
 msgstr "Heartfelt Dream"
 
-msgid "倾心筑梦-a"
+msgid "lng_ocr_heartfelt_dream_a"
 msgstr "Heartfelt Dream - A"
 
-msgid "倾心筑梦-b"
+msgid "lng_ocr_heartfelt_dream_b"
 msgstr "Heartfelt Dream - B"
 
-msgid "假面研究者"
+msgid "lng_ocr_masked_researcher"
 msgstr "Masked Researcher"
 
-msgid "停止追踪"
+msgid "lng_ocr_stop_tracking"
 msgstr "Stop Tracking"
 
-msgid "停滞限时器"
+msgid "lng_ocr_limiter_stagnation"
 msgstr "Limiter Stagnation"
 
-msgid "催化剂"
+msgid "lng_ocr_catalyst"
 msgstr "Catalyst"
 
-msgid "催眠怀表"
+msgid "lng_ocr_hypnotic_pocket_watch"
 msgstr "Hypnotic Pocket Watch"
 
-msgid "儿童餐盒"
+msgid "lng_ocr_childrens_lunchbox"
 msgstr "Children's Lunchbox"
 
-msgid "充气游泳圈"
+msgid "lng_ocr_inflatable_swim_ring"
 msgstr "Inflatable Swim Ring"
 
-msgid "充气背甲"
+msgid "lng_ocr_inflatable_carapace"
 msgstr "Inflatable Carapace"
 
-msgid "充气锤"
+msgid "lng_ocr_inflatable_hammer"
 msgstr "Inflatable Hammer"
 
-msgid "充盈电鸣"
+msgid "lng_ocr_resounding_thunder"
 msgstr "Resounding Thunder"
 
-msgid "先不劳烦青衣了"
+msgid "lng_ocr_i_wont_trouble_qing_yi_for_now"
 msgstr "I won't trouble Qing Yi for now."
 
-msgid "先礼后兵"
+msgid "lng_ocr_diplomacy_before_force"
 msgstr "Diplomacy Before Force"
 
-msgid "先进底盘"
+msgid "lng_ocr_advanced_chassis"
 msgstr "Advanced Chassis"
 
-msgid "光映广场"
+msgid "lng_ocr_lumina_square"
 msgstr "Lumina Square"
 
-msgid "光映站"
+msgid "lng_ocr_lumina_station"
 msgstr "Lumina Station"
 
-msgid "兑换"
+msgid "lng_ocr_exchange_774e17"
 msgstr "Exchange"
 
-msgid "兑换码"
+msgid "lng_ocr_redeem_code"
 msgstr "Redeem Code"
 
-msgid "兔兔不倒翁"
+msgid "lng_ocr_bunny_roly_poly"
 msgstr "Bunny Roly-Poly"
 
-msgid "入口通道"
+msgid "lng_ocr_entrance_passage"
 msgstr "Entrance Passage"
 
-msgid "全息诱饵"
+msgid "lng_ocr_holographic_decoy"
 msgstr "Holographic Decoy"
 
-msgid "全自动医疗仓"
+msgid "lng_ocr_fully_automatic_medical_pod"
 msgstr "Fully Automatic Medical Pod"
 
-msgid "全选已弃置"
+msgid "lng_ocr_select_all_discarded"
 msgstr "Select All Discarded"
 
-msgid "全部催化"
+msgid "lng_ocr_catalyze_all"
 msgstr "Catalyze All"
 
-msgid "全部还款"
+msgid "lng_ocr_repay_all"
 msgstr "Repay All"
 
-msgid "全部领取"
+msgid "lng_ocr_claim_all"
 msgstr "Claim All"
 
-msgid "公平交易"
+msgid "lng_ocr_fair_trade"
 msgstr "Fair Trade"
 
-msgid "六分街"
+msgid "lng_ocr_sixth_street"
 msgstr "Sixth Street"
 
-msgid "六分街站"
+msgid "lng_ocr_sixth_street_station"
 msgstr "Sixth Street Station"
 
-msgid "共鸣布"
+msgid "lng_ocr_resonance_cloth"
 msgstr "Resonance Cloth"
 
-msgid "共鸣测试"
+msgid "lng_ocr_resonance_test"
 msgstr "Resonance Test"
 
-msgid "关窍显绽之印"
+msgid "lng_ocr_seal_of_revealed_apertures"
 msgstr "Seal of Revealed Apertures"
 
-msgid "典藏版卡包"
+msgid "lng_ocr_collectors_edition_card_pack"
 msgstr "Collector's Edition Card Pack"
 
-msgid "养气香囊"
+msgid "lng_ocr_qi_nourishing_sachet"
 msgstr "Qi-Nourishing Sachet"
 
-msgid "再多要一些"
+msgid "lng_ocr_give_me_more"
 msgstr "Give me more"
 
-msgid "再来一次"
+msgid "lng_ocr_try_again"
 msgstr "Try Again"
 
-msgid "冒风险才有收益"
+msgid "lng_ocr_risk_for_reward"
 msgstr "Risk for Reward"
 
-msgid "军用水壶"
+msgid "lng_ocr_military_canteen"
 msgstr "Military Canteen"
 
-msgid "冥宁芙·双子"
+msgid "lng_ocr_ming_nymph_gemini"
 msgstr "Ming Nymph · Gemini"
 
-msgid "冰冷逐客令"
+msgid "lng_ocr_cold_expulsion_order"
 msgstr "Cold Expulsion Order"
 
-msgid "冰屑枪"
+msgid "lng_ocr_ice_shard_gun"
 msgstr "Ice Shard Gun"
 
-msgid "冰属性"
+msgid "lng_ocr_ice"
 msgstr "Ice"
 
-msgid "冰柱发射器"
+msgid "lng_ocr_icicle_launcher"
 msgstr "Icicle Launcher"
 
-msgid "冰渊巡猎"
+msgid "lng_ocr_frozen_depths_hunt"
 msgstr "Frozen Depths Hunt"
 
-msgid "冰渊巡猎-a"
+msgid "lng_ocr_frozen_depths_hunt_a"
 msgstr "Frozen Depths Hunt-A"
 
-msgid "冰渊巡猎-b"
+msgid "lng_ocr_frozen_depths_hunt_b"
 msgstr "Frozen Depths Hunt-B"
 
-msgid "冰温瓶"
+msgid "lng_ocr_ice_flask"
 msgstr "Ice Flask"
 
-msgid "冰球格"
+msgid "lng_ocr_ice_ball_cell"
 msgstr "Ice Ball Cell"
 
-msgid "冰结测试"
+msgid "lng_ocr_freeze_test"
 msgstr "Freeze Test"
 
-msgid "冰袋"
+msgid "lng_ocr_ice_pack"
 msgstr "Ice Pack"
 
-msgid "冰触手套"
+msgid "lng_ocr_ice_touch_gloves"
 msgstr "Ice Touch Gloves"
 
-msgid "冲击电钻"
+msgid "lng_ocr_impact_drill"
 msgstr "Impact Drill"
 
-msgid "冲击钻"
+msgid "lng_ocr_impact_drill_57d484"
 msgstr "Impact Drill"
 
-msgid "冲刺隧道"
+msgid "lng_ocr_sprint_tunnel"
 msgstr "Sprint Tunnel"
 
-msgid "冲力反馈装置"
+msgid "lng_ocr_impact_feedback_device"
 msgstr "Impact Feedback Device"
 
-msgid "决斗"
+msgid "lng_ocr_duel"
 msgstr "Duel"
 
-msgid "决斗礼仪"
+msgid "lng_ocr_duel_etiquette"
 msgstr "Duel Etiquette"
 
-msgid "决斗礼仪-a"
+msgid "lng_ocr_duel_etiquette_a"
 msgstr "Duel Etiquette-A"
 
-msgid "决斗礼仪-b"
+msgid "lng_ocr_duelling_etiquette_b"
 msgstr "Duelling Etiquette-b"
 
-msgid "决斗邀请函"
+msgid "lng_ocr_duelling_invitation"
 msgstr "Duelling Invitation"
 
-msgid "冷藏箱"
+msgid "lng_ocr_cooler"
 msgstr "Cooler"
 
-msgid "冻炎不灭"
+msgid "lng_ocr_frostfire"
 msgstr "Frostfire"
 
-msgid "冻结"
+msgid "lng_ocr_freeze"
 msgstr "Freeze"
 
-msgid "冻霜刀刃"
+msgid "lng_ocr_frostblade"
 msgstr "Frostblade"
 
-msgid "冽光傍身"
+msgid "lng_ocr_chilling_glow"
 msgstr "Chilling Glow"
 
-msgid "冽光傍身-a"
+msgid "lng_ocr_chilling_glow_a"
 msgstr "Chilling Glow-a"
 
-msgid "冽光傍身-b"
+msgid "lng_ocr_chilling_glow_b"
 msgstr "Chilling Glow-b"
 
-msgid "净化侵蚀"
+msgid "lng_ocr_purify_corruption"
 msgstr "Purify Corruption"
 
-msgid "凌空月华"
+msgid "lng_ocr_moonlight"
 msgstr "Moonlight"
 
-msgid "减缓侵蚀"
+msgid "lng_ocr_slow_corruption"
 msgstr "Slow Corruption"
 
-msgid "凛霜彻骨"
+msgid "lng_ocr_biting_frost"
 msgstr "Biting Frost"
 
-msgid "凛霜彻骨-a"
+msgid "lng_ocr_biting_frost_a"
 msgstr "Biting Frost-a"
 
-msgid "凛霜彻骨-b"
+msgid "lng_ocr_biting_frost_b"
 msgstr "Biting Frost-b"
 
-msgid "凯撒！不好了！有人来砸卡吕冬之子的场"
+msgid "lng_ocr_caesar_oh_no_someone_is_here_to_mess_with_the_so"
 msgstr "Caesar! Oh no! Someone is here to mess with the Sons of Calydon"
 
-msgid "凶险轴承"
+msgid "lng_ocr_dangerous_bearing"
 msgstr "Dangerous Bearing"
 
-msgid "出刃刀"
+msgid "lng_ocr_blade"
 msgstr "Blade"
 
-msgid "出战"
+msgid "lng_ocr_set_out"
 msgstr "Set Out"
 
-msgid "击破"
+msgid "lng_ocr_stun"
 msgstr "Stun"
 
-msgid "击破战术交流"
+msgid "lng_ocr_stun_tactical_communication"
 msgstr "Stun Tactical Communication"
 
-msgid "击破振膜试验"
+msgid "lng_ocr_stun_resonator_test"
 msgstr "Stun Resonator Test"
 
-msgid "击破演练"
+msgid "lng_ocr_stun_drill"
 msgstr "Stun Drill"
 
-msgid "分析"
+msgid "lng_ocr_analysis"
 msgstr "Analysis"
 
-msgid "切，你很懂邦布吗？"
+msgid "lng_ocr_hmph_you_think_you_know_bangboo"
 msgstr "Hmph, you think you know Bangboo?"
 
-msgid "刚性测试"
+msgid "lng_ocr_rigidity_test"
 msgstr "Rigidity Test"
 
-msgid "初生死路屠夫"
+msgid "lng_ocr_rookie_dead_end_butcher"
 msgstr "Rookie Dead End Butcher"
 
-msgid "刮刮卡"
+msgid "lng_ocr_scratch_card"
 msgstr "Scratch Card"
 
-msgid "制作为治疗喷雾"
+msgid "lng_ocr_make_into_healing_spray"
 msgstr "Make Into Healing Spray"
 
-msgid "制冰机"
+msgid "lng_ocr_ice_maker"
 msgstr "Ice Maker"
 
-msgid "制造坊"
+msgid "lng_ocr_workshop"
 msgstr "Workshop"
 
-msgid "刷新"
+msgid "lng_ocr_refresh"
 msgstr "Refresh"
 
-msgid "前人藏宝，后人生财"
+msgid "lng_ocr_previous_generations_treasure_future_generations"
 msgstr "Previous Generations' Treasure, Future Generations' Wealth"
 
-msgid "前哨区域"
+msgid "lng_ocr_outpost_area"
 msgstr "Outpost Area"
 
-msgid "前哨档案"
+msgid "lng_ocr_outpost_archives"
 msgstr "Outpost Archives"
 
-msgid "前往"
+msgid "lng_ocr_go"
 msgstr "Go"
 
-msgid "前往挑战"
+msgid "lng_ocr_challenge"
 msgstr "Challenge"
 
-msgid "前次行动最佳记录"
+msgid "lng_ocr_previous_best_record"
 msgstr "Previous Best Record"
 
-msgid "剑引青霜"
+msgid "lng_ocr_sword_of_azure_frost"
 msgstr "Sword of Azure Frost"
 
-msgid "剑引青霜-a"
+msgid "lng_ocr_sword_of_azure_frost_a"
 msgstr "Sword of Azure Frost - A"
 
-msgid "剑引青霜-b"
+msgid "lng_ocr_sword_of_azure_frost_b"
 msgstr "Sword of Azure Frost - B"
 
-msgid "剑映孤心"
+msgid "lng_ocr_sword_of_the_lonely_heart"
 msgstr "Sword of the Lonely Heart"
 
-msgid "剧变节点"
+msgid "lng_ocr_cataclysm_node"
 msgstr "Cataclysm Node"
 
-msgid "剧变节点奖励领取"
+msgid "lng_ocr_cataclysm_node_reward_claim"
 msgstr "Cataclysm Node Reward Claim"
 
-msgid "剩余奖励次数"
+msgid "lng_ocr_remaining_reward_attempts"
 msgstr "Remaining Reward Attempts"
 
-msgid "剪子"
+msgid "lng_ocr_scissors"
 msgstr "Scissors"
 
-msgid "加工为回复药剂"
+msgid "lng_ocr_craft_into_recovery_potion"
 msgstr "Craft into Recovery Potion"
 
-msgid "加工为战斗物资"
+msgid "lng_ocr_craft_into_combat_supplies"
 msgstr "Craft into Combat Supplies"
 
-msgid "加工为放松神经的物品"
+msgid "lng_ocr_craft_into_relaxation_items"
 msgstr "Craft into Relaxation Items"
 
-msgid "加特林机枪"
+msgid "lng_ocr_gatling_gun"
 msgstr "Gatling Gun"
 
-msgid "动态传感器"
+msgid "lng_ocr_dynamic_sensor"
 msgstr "Dynamic Sensor"
 
-msgid "动态校准装置"
+msgid "lng_ocr_dynamic_calibration_device"
 msgstr "Dynamic Calibration Device"
 
-msgid "动感电击枪"
+msgid "lng_ocr_dynamic_stun_gun"
 msgstr "Dynamic Stun Gun"
 
-msgid "劳逸结合"
+msgid "lng_ocr_balance_work_and_rest"
 msgstr "Balance Work and Rest"
 
-msgid "勇者披风"
+msgid "lng_ocr_heros_cape"
 msgstr "Hero's Cape"
 
-msgid "包扎一下伤口吧？疼不疼？"
+msgid "lng_ocr_let_me_bandage_your_wound_does_it_hurt"
 msgstr "Let me bandage your wound? Does it hurt?"
 
-msgid "化合刺激剂"
+msgid "lng_ocr_chemical_stimulant"
 msgstr "Chemical Stimulant"
 
-msgid "匣珥瞬光"
+msgid "lng_ocr_box_and_ear_flash"
 msgstr "Box and Ear Flash"
 
-msgid "匣珥瞬光-a"
+msgid "lng_ocr_box_and_ear_flash_a"
 msgstr "Box and Ear Flash - A"
 
-msgid "匣珥瞬光-b"
+msgid "lng_ocr_box_and_ear_flash_b"
 msgstr "Box and Ear Flash - B"
 
-msgid "区域巡防"
+msgid "lng_ocr_zone_patrol"
 msgstr "Zone Patrol"
 
-msgid "医疗条款"
+msgid "lng_ocr_medical_clause"
 msgstr "Medical Clause"
 
-msgid "医疗资金"
+msgid "lng_ocr_medical_fund"
 msgstr "Medical Fund"
 
-msgid "十七项检查"
+msgid "lng_ocr_seventeen_checks"
 msgstr "Seventeen Checks"
 
-msgid "升温测试"
+msgid "lng_ocr_heating_test"
 msgstr "Heating Test"
 
-msgid "升级可购买物资礼包"
+msgid "lng_ocr_upgradeable_supply_pack"
 msgstr "Upgradeable Supply Pack"
 
-msgid "升级武备"
+msgid "lng_ocr_upgrade_gear"
 msgstr "Upgrade Gear"
 
-msgid "半指手套"
+msgid "lng_ocr_half_finger_gloves"
 msgstr "Half Finger Gloves"
 
-msgid "华丽手杖"
+msgid "lng_ocr_ornate_staff"
 msgstr "Ornate Staff"
 
-msgid "协助"
+msgid "lng_ocr_assist"
 msgstr "Assist"
 
-msgid "卡式炉"
+msgid "lng_ocr_portable_stove"
 msgstr "Portable Stove"
 
-msgid "卡牌"
+msgid "lng_ocr_card"
 msgstr "Card"
 
-msgid "卢西娅"
+msgid "lng_ocr_lucia"
 msgstr "Lucia"
 
-msgid "卫非地"
+msgid "lng_ocr_safe_ground"
 msgstr "Safe Ground"
 
-msgid "危局强袭战"
+msgid "lng_ocr_deadly_assault"
 msgstr "Deadly Assault"
 
-msgid "厄匹斯港"
+msgid "lng_ocr_epis_port"
 msgstr "Epis Port"
 
-msgid "厄运破伤风"
+msgid "lng_ocr_misfortune_tetanus"
 msgstr "Misfortune Tetanus"
 
-msgid "压缩饼干盒红豆包"
+msgid "lng_ocr_compressed_biscuit_and_red_bean_bun"
 msgstr "Compressed Biscuit and Red Bean Bun"
 
-msgid "参汤黑咖"
+msgid "lng_ocr_ginseng_black_coffee"
 msgstr "Ginseng Black Coffee"
 
-msgid "双倍幸运兔耳"
+msgid "lng_ocr_double_lucky_rabbit_ears"
 msgstr "Double Lucky Rabbit Ears"
 
-msgid "双节棍"
+msgid "lng_ocr_nunchucks"
 msgstr "Nunchucks"
 
-msgid "双面注射器"
+msgid "lng_ocr_double_sided_syringe"
 msgstr "Double-Sided Syringe"
 
-msgid "双面荆甲"
+msgid "lng_ocr_double_sided_thorn_armor"
 msgstr "Double-Sided Thorn Armor"
 
-msgid "反将匪帮一军"
+msgid "lng_ocr_checkmate_the_bandits"
 msgstr "Checkmate the Bandits"
 
-msgid "发声铃"
+msgid "lng_ocr_ringing_bell"
 msgstr "Ringing Bell"
 
-msgid "发起偷袭"
+msgid "lng_ocr_launch_ambush"
 msgstr "Launch Ambush"
 
-msgid "取消"
+msgid "lng_ocr_cancel"
 msgstr "Cancel"
 
-msgid "变焦镜头"
+msgid "lng_ocr_zoom_lens"
 msgstr "Zoom Lens"
 
-msgid "口舌与刀兵"
+msgid "lng_ocr_words_and_arms"
 msgstr "Words and Arms"
 
-msgid "古怪装置"
+msgid "lng_ocr_strange_device"
 msgstr "Strange Device"
 
-msgid "古旧怀表"
+msgid "lng_ocr_antique_pocket_watch"
 msgstr "Antique Pocket Watch"
 
-msgid "叫醒他"
+msgid "lng_ocr_wake_up"
 msgstr "Wake Up"
 
-msgid "叫醒嗷呜"
+msgid "lng_ocr_wake_up_awu"
 msgstr "Wake Up Awu"
 
-msgid "可再次触发事件"
+msgid "lng_ocr_repeatable_event"
 msgstr "Repeatable Event"
 
-msgid "可爱冰垫"
+msgid "lng_ocr_cute_ice_cushion"
 msgstr "Cute Ice Cushion"
 
-msgid "可琳"
+msgid "lng_ocr_corin"
 msgstr "Corin"
 
-msgid "叶瞬光"
+msgid "lng_ocr_ye_shun_guang"
 msgstr "Ye Shun Guang"
 
-msgid "合金指虎"
+msgid "lng_ocr_alloy_knuckles"
 msgstr "Alloy Knuckles"
 
-msgid "同伴"
+msgid "lng_ocr_companion_e3d8a5"
 msgstr "Companion"
 
-msgid "同意"
+msgid "lng_ocr_agree"
 msgstr "Agree"
 
-msgid "同意秘医抽取充足血液"
+msgid "lng_ocr_agree_to_the_secret_doctor_drawing_sufficient_bl"
 msgstr "Agree to the Secret Doctor drawing sufficient blood"
 
-msgid "同意秘医抽取微量血液"
+msgid "lng_ocr_agree_to_the_secret_doctor_drawing_a_small_amoun"
 msgstr "Agree to the Secret Doctor drawing a small amount of blood"
 
-msgid "名刀图册"
+msgid "lng_ocr_famous_sword_album"
 msgstr "Famous Sword Album"
 
-msgid "后勤商店"
+msgid "lng_ocr_logistics_store"
 msgstr "Logistics Store"
 
-msgid "向敌人撒火吧"
+msgid "lng_ocr_rain_fire_on_the_enemy"
 msgstr "Rain fire on the enemy"
 
-msgid "吓我一大跳！"
+msgid "lng_ocr_you_scared_me"
 msgstr "You scared me!"
 
-msgid "听从安比的建议，休息一会儿"
+msgid "lng_ocr_follow_anbys_advice_and_rest_a_while"
 msgstr "Follow Anby's advice and rest a while"
 
-msgid "启动医疗仓"
+msgid "lng_ocr_activate_medical_pod"
 msgstr "Activate Medical Pod"
 
-msgid "呃··可以不要风险么？"
+msgid "lng_ocr_uh_can_we_do_this_without_risk"
 msgstr "Uh... can we do this without risk?"
 
-msgid "告知凯撒残酷的事实"
+msgid "lng_ocr_tell_caesar_the_cruel_truth"
 msgstr "Tell Caesar the cruel truth"
 
-msgid "告知实情"
+msgid "lng_ocr_tell_the_truth"
 msgstr "Tell the truth"
 
-msgid "周期"
+msgid "lng_ocr_cycle"
 msgstr "Cycle"
 
-msgid "呼叫增援"
+msgid "lng_ocr_call_for_reinforcements"
 msgstr "Call for Reinforcements"
 
-msgid "呼叫帮手"
+msgid "lng_ocr_call_for_backup"
 msgstr "Call for Backup"
 
-msgid "呼叫邦布"
+msgid "lng_ocr_call_bangboo"
 msgstr "Call Bangboo"
 
-msgid "呼啸沙龙 拂晓行纪"
+msgid "lng_ocr_howling_salon_dawn_chronicle"
 msgstr "Howling Salon: Dawn Chronicle"
 
-msgid "命破"
+msgid "lng_ocr_fate_break"
 msgstr "Fate Break"
 
-msgid "命破共鸣试验"
+msgid "lng_ocr_fate_break_resonance_test"
 msgstr "Fate Break Resonance Test"
 
-msgid "命破战术交流"
+msgid "lng_ocr_fate_break_tactical_exchange"
 msgstr "Fate Break Tactical Exchange"
 
-msgid "命破演练"
+msgid "lng_ocr_fate_break_drill"
 msgstr "Fate Break Drill"
 
-msgid "和声回响"
+msgid "lng_ocr_echo_of_harmony"
 msgstr "Echo of Harmony"
 
-msgid "咖啡店"
+msgid "lng_ocr_coffee_shop"
 msgstr "Coffee Shop"
 
-msgid "哨站区域"
+msgid "lng_ocr_outpost_area_aa23d7"
 msgstr "Outpost Area"
 
-msgid "售卖铺"
+msgid "lng_ocr_vendor"
 msgstr "Vendor"
 
-msgid "啄木鸟电音 灵魂摇滚"
+msgid "lng_ocr_woodpecker_electro_soul_rock"
 msgstr "Woodpecker Electro: Soul Rock"
 
-msgid "商业街"
+msgid "lng_ocr_commercial_street"
 msgstr "Commercial Street"
 
-msgid "喵吉长官"
+msgid "lng_ocr_officer_mewmew"
 msgstr "Officer Mewmew"
 
-msgid "喷水枪"
+msgid "lng_ocr_water_blaster"
 msgstr "Water Blaster"
 
-msgid "嗷呜"
+msgid "lng_ocr_rawr"
 msgstr "Rawr"
 
-msgid "嗷呜睡得很香甜要不要惊动它呢"
+msgid "lng_ocr_rawr_is_sleeping_soundly_should_we_wake_it"
 msgstr "Rawr is sleeping soundly. Should we wake it?"
 
-msgid "嗷呜被你叫醒了"
+msgid "lng_ocr_rawr_was_awakened_by_you"
 msgstr "Rawr was awakened by you."
 
-msgid "噪点水吧"
+msgid "lng_ocr_pixel_bar"
 msgstr "Pixel Bar"
 
-msgid "回声室"
+msgid "lng_ocr_echo_chamber"
 msgstr "Echo Chamber"
 
-msgid "回复生命值"
+msgid "lng_ocr_restore_hp"
 msgstr "Restore HP"
 
-msgid "回收"
+msgid "lng_ocr_recycle"
 msgstr "Recycle"
 
-msgid "回答正确"
+msgid "lng_ocr_correct"
 msgstr "Correct"
 
-msgid "回答错误"
+msgid "lng_ocr_incorrect"
 msgstr "Incorrect"
 
-msgid "因缘再会"
+msgid "lng_ocr_fated_reunion"
 msgstr "Fated Reunion"
 
-msgid "因缘际会"
+msgid "lng_ocr_fated_encounter"
 msgstr "Fated Encounter"
 
-msgid "园艺剪"
+msgid "lng_ocr_garden_shears"
 msgstr "Garden Shears"
 
-msgid "围猎时间"
+msgid "lng_ocr_encircling_hunt"
 msgstr "Encircling Hunt"
 
-msgid "围猎时间-a"
+msgid "lng_ocr_encircling_hunt_a"
 msgstr "Encircling Hunt-a"
 
-msgid "围猎时间-b"
+msgid "lng_ocr_encircling_hunt_b"
 msgstr "Encircling Hunt-b"
 
-msgid "固体酒精"
+msgid "lng_ocr_solid_alcohol"
 msgstr "Solid Alcohol"
 
-msgid "图例详情"
+msgid "lng_ocr_legend_details"
 msgstr "Legend Details"
 
-msgid "在列车中歇一歇"
+msgid "lng_ocr_rest_in_the_train"
 msgstr "Rest in the Train"
 
-msgid "在我的BGM里"
+msgid "lng_ocr_in_my_bgm"
 msgstr "In My BGM"
 
-msgid "基地内部"
+msgid "lng_ocr_base_interior"
 msgstr "Base Interior"
 
-msgid "基地外围"
+msgid "lng_ocr_base_perimeter"
 msgstr "Base Perimeter"
 
-msgid "基塔布鲁"
+msgid "lng_ocr_kitaburu"
 msgstr "Kitaburu"
 
-msgid "基础材料"
+msgid "lng_ocr_basic_material"
 msgstr "Basic Material"
 
-msgid "塞牙罐头"
+msgid "lng_ocr_canned_food"
 msgstr "Canned Food"
 
-msgid "增幅手环"
+msgid "lng_ocr_amplifying_bracelet"
 msgstr "Amplifying Bracelet"
 
-msgid "处决指令"
+msgid "lng_ocr_execution_command"
 msgstr "Execution Command"
 
-msgid "备用弹夹"
+msgid "lng_ocr_spare_magazine"
 msgstr "Spare Magazine"
 
-msgid "备用护盾发生器"
+msgid "lng_ocr_spare_shield_generator"
 msgstr "Spare Shield Generator"
 
-msgid "外环人的优质睡眠"
+msgid "lng_ocr_quality_sleep_of_the_outer_ring"
 msgstr "Quality Sleep of the Outer Ring"
 
-msgid "外环地带"
+msgid "lng_ocr_outer_ring_zone"
 msgstr "Outer Ring Zone"
 
-msgid "外骨骼臂甲"
+msgid "lng_ocr_exoskeleton_arm_guard"
 msgstr "Exoskeleton Arm Guard"
 
-msgid "多佩冈亚·简"
+msgid "lng_ocr_doppelganger_jane"
 msgstr "Doppelganger Jane"
 
-msgid "多功能军刀"
+msgid "lng_ocr_multi_purpose_knife"
 msgstr "Multi-purpose Knife"
 
-msgid "多彩手电"
+msgid "lng_ocr_multicolor_flashlight"
 msgstr "Multicolor Flashlight"
 
-msgid "夜籁盈生"
+msgid "lng_ocr_nights_whisper"
 msgstr "Night's Whisper"
 
-msgid "夜籁盈生-a"
+msgid "lng_ocr_nights_whisper_a"
 msgstr "Night's Whisper-a"
 
-msgid "夜籁盈生-b"
+msgid "lng_ocr_nights_whisper_b"
 msgstr "Night's Whisper-b"
 
-msgid "大世界"
+msgid "lng_ocr_overworld"
 msgstr "Overworld"
 
-msgid "大世界-普通"
+msgid "lng_ocr_overworld_normal"
 msgstr "Overworld - Normal"
 
-msgid "大垄断家"
+msgid "lng_ocr_grand_monopolist"
 msgstr "Grand Monopolist"
 
-msgid "大小姐冲锋"
+msgid "lng_ocr_young_ladys_charge"
 msgstr "Young Lady's Charge"
 
-msgid "大楼东侧"
+msgid "lng_ocr_east_side_of_the_building"
 msgstr "East Side of the Building"
 
-msgid "大楼西侧"
+msgid "lng_ocr_west_side_of_the_building"
 msgstr "West Side of the Building"
 
-msgid "大袋食盐"
+msgid "lng_ocr_large_bag_of_salt"
 msgstr "Large Bag of Salt"
 
-msgid "大量催化"
+msgid "lng_ocr_mass_catalysis"
 msgstr "Mass Catalysis"
 
-msgid "大量投币"
+msgid "lng_ocr_large_coin_insertion"
 msgstr "Large Coin Insertion"
 
-msgid "大额交易"
+msgid "lng_ocr_big_transaction"
 msgstr "Big Transaction"
 
-msgid "大魔头法厄同"
+msgid "lng_ocr_great_demon_phaethon"
 msgstr "Great Demon Phaethon"
 
-msgid "天琴座"
+msgid "lng_ocr_lyra"
 msgstr "Lyra"
 
-msgid "天衣无缝"
+msgid "lng_ocr_seamless"
 msgstr "Seamless"
 
-msgid "天降馅饼"
+msgid "lng_ocr_windfall"
 msgstr "Windfall"
 
-msgid "失去1 枚B级鸣徽，获得1枚A级鸣徽"
+msgid "lng_ocr_lose_1_b_rank_resonia_gain_1_a_rank_resonia"
 msgstr "Lose 1 B-Rank Resonia, gain 1 A-Rank Resonia"
 
-msgid "失去1枚A级鸣徽，获得1枚S级鸣徽"
+msgid "lng_ocr_lose_1_a_rank_resonia_gain_1_s_rank_resonia"
 msgstr "Lose 1 A-Rank Resonia, gain 1 S-Rank Resonia"
 
-msgid "失控焰影"
+msgid "lng_ocr_rampant_flame"
 msgstr "Rampant Flame"
 
-msgid "失控焰影-a"
+msgid "lng_ocr_rampant_flame_a"
 msgstr "Rampant Flame-a"
 
-msgid "失控焰影-b"
+msgid "lng_ocr_rampant_flame_b"
 msgstr "Rampant Flame-b"
 
-msgid "失眠女仆"
+msgid "lng_ocr_sleepless_maid"
 msgstr "Sleepless Maid"
 
-msgid "失落的机动要塞"
+msgid "lng_ocr_lost_mobile_fortress"
 msgstr "Lost Mobile Fortress"
 
-msgid "失衡猎杀之印"
+msgid "lng_ocr_mark_of_the_unbalanced_hunt"
 msgstr "Mark of the Unbalanced Hunt"
 
-msgid "奇怪的侦探"
+msgid "lng_ocr_the_strange_detective"
 msgstr "The Strange Detective"
 
-msgid "奇怪的学生"
+msgid "lng_ocr_the_strange_student"
 msgstr "The Strange Student"
 
-msgid "奇货"
+msgid "lng_ocr_rare_goods_d40cb7"
 msgstr "Rare Goods"
 
-msgid "奇迹星辉"
+msgid "lng_ocr_miracle_starshine"
 msgstr "Miracle Starshine"
 
-msgid "契合"
+msgid "lng_ocr_synergy"
 msgstr "Synergy"
 
-msgid "奖励"
+msgid "lng_ocr_rewards"
 msgstr "Rewards"
 
-msgid "奖励预览"
+msgid "lng_ocr_rewards_preview"
 msgstr "Rewards Preview"
 
-msgid "奢华火机"
+msgid "lng_ocr_luxury_lighter"
 msgstr "Luxury Lighter"
 
-msgid "女仆小碎步"
+msgid "lng_ocr_maids_light_steps"
 msgstr "Maid's Light Steps"
 
-msgid "奶牛大尉"
+msgid "lng_ocr_dairy_captain"
 msgstr "Dairy Captain"
 
-msgid "好吧我带你去个没人的安全区域"
+msgid "lng_ocr_alright_ill_take_you_to_a_safe_area_with_no_one_"
 msgstr "Alright, I'll take you to a safe area with no one around."
 
-msgid "好吧那休息一会儿"
+msgid "lng_ocr_alright_lets_rest_for_a_bit"
 msgstr "Alright, let's rest for a bit."
 
-msgid "好吧，「驱鼠绝招」启动！"
+msgid "lng_ocr_alright_activating_mouse_repelling_ultimate"
 msgstr "Alright, activating 'Mouse Repelling Ultimate'!"
 
-msgid "好大威风"
+msgid "lng_ocr_overwhelming_awe"
 msgstr "Overwhelming Awe"
 
-msgid "好物铺"
+msgid "lng_ocr_goods_shop"
 msgstr "Goods Shop"
 
-msgid "如影相随 法厄同之歌"
+msgid "lng_ocr_like_shadow_follow_song_of_phaethon"
 msgstr "Like Shadow, Follow: Song of Phaethon"
 
-msgid "如鱼得水"
+msgid "lng_ocr_like_a_fish_in_water"
 msgstr "Like a Fish in Water"
 
-msgid "妮可"
+msgid "lng_ocr_nicole"
 msgstr "Nicole"
 
-msgid "威猛拳拳"
+msgid "lng_ocr_mighty_fists"
 msgstr "Mighty Fists"
 
-msgid "存入齿轮硬币"
+msgid "lng_ocr_deposit_gear_coins"
 msgstr "Deposit Gear Coins"
 
-msgid "存款"
+msgid "lng_ocr_deposit"
 msgstr "Deposit"
 
-msgid "守花照寂"
+msgid "lng_ocr_guarding_the_solitary_flower"
 msgstr "Guarding the Solitary Flower"
 
-msgid "安东"
+msgid "lng_ocr_anton"
 msgstr "Anton"
 
-msgid "安全气囊"
+msgid "lng_ocr_airbag"
 msgstr "Airbag"
 
-msgid "安比"
+msgid "lng_ocr_anby_demara"
 msgstr "Anby Demara"
 
-msgid "完全看不出来呢"
+msgid "lng_ocr_i_cant_tell_at_all"
 msgstr "I can't tell at all."
 
-msgid "完成"
+msgid "lng_ocr_complete"
 msgstr "Complete"
 
-msgid "完美救场"
+msgid "lng_ocr_perfect_save"
 msgstr "Perfect Save"
 
-msgid "定位卡-力战"
+msgid "lng_ocr_fate_card_combat"
 msgstr "Fate Card: Combat"
 
-msgid "定位卡-奇遇"
+msgid "lng_ocr_fate_card_adventure"
 msgstr "Fate Card: Adventure"
 
-msgid "定位卡-恶咒"
+msgid "lng_ocr_fate_card_curse"
 msgstr "Fate Card: Curse"
 
-msgid "定位卡-捷径"
+msgid "lng_ocr_fate_card_shortcut"
 msgstr "Fate Card: Shortcut"
 
-msgid "定位卡-理财"
+msgid "lng_ocr_fate_card_wealth"
 msgstr "Fate Card: Wealth"
 
-msgid "定位卡-破雾"
+msgid "lng_ocr_fate_card_fog"
 msgstr "Fate Card: Fog"
 
-msgid "定位卡-索引"
+msgid "lng_ocr_fate_card_index"
 msgstr "Fate Card: Index"
 
-msgid "定期采办"
+msgid "lng_ocr_regular_procurement"
 msgstr "Regular Procurement"
 
-msgid "宝贝丢了"
+msgid "lng_ocr_lost_baby"
 msgstr "Lost Baby"
 
-msgid "实战模拟室"
+msgid "lng_ocr_combat_simulation_room"
 msgstr "Combat Simulation Room"
 
-msgid "实验「副」产物"
+msgid "lng_ocr_experimental_byproduct"
 msgstr "Experimental \"Byproduct\""
 
-msgid "审判时刻"
+msgid "lng_ocr_judgment_hour"
 msgstr "Judgment Hour"
 
-msgid "密开"
+msgid "lng_ocr_secret_open"
 msgstr "Secret Open"
 
-msgid "密齿锉刀"
+msgid "lng_ocr_fine_toothed_file"
 msgstr "Fine-toothed File"
 
-msgid "对对不起"
+msgid "lng_ocr_sorry_sorry"
 msgstr "Sorry, sorry"
 
-msgid "对敌型起床气"
+msgid "lng_ocr_hostile_wake_up"
 msgstr "Hostile Wake-up"
 
-msgid "对空六课办公室"
+msgid "lng_ocr_section_6_office"
 msgstr "Section 6 Office"
 
-msgid "对空部特遣队"
+msgid "lng_ocr_hollow_special_operations_task_force"
 msgstr "Hollow Special Operations Task Force"
 
-msgid "寻宝布"
+msgid "lng_ocr_treasure_cloth"
 msgstr "Treasure Cloth"
 
-msgid "寻找幸存者"
+msgid "lng_ocr_search_for_survivors"
 msgstr "Search for Survivors"
 
-msgid "寻血厉齿"
+msgid "lng_ocr_bloodthirsty_fangs"
 msgstr "Bloodthirsty Fangs"
 
-msgid "导游旗"
+msgid "lng_ocr_guide_flag"
 msgstr "Guide Flag"
 
-msgid "导电线圈"
+msgid "lng_ocr_conductive_coil"
 msgstr "Conductive Coil"
 
-msgid "导航数据组"
+msgid "lng_ocr_navigation_data_set"
 msgstr "Navigation Data Set"
 
-msgid "射吸式焊炬"
+msgid "lng_ocr_injection_welding_torch"
 msgstr "Injection Welding Torch"
 
-msgid "将以太露滴收集储存"
+msgid "lng_ocr_ether_dewdrop_storage"
 msgstr "Ether Dewdrop Storage"
 
-msgid "少女的阳伞"
+msgid "lng_ocr_maidens_parasol"
 msgstr "Maiden's Parasol"
 
-msgid "少量催化"
+msgid "lng_ocr_minor_catalysis"
 msgstr "Minor Catalysis"
 
-msgid "少量齿轮硬币"
+msgid "lng_ocr_small_gear_coins"
 msgstr "Small Gear Coins"
 
-msgid "尖头铁锹"
+msgid "lng_ocr_pointed_spade"
 msgstr "Pointed Spade"
 
-msgid "尖峰毒獠"
+msgid "lng_ocr_spike_poison_fang"
 msgstr "Spike Poison Fang"
 
-msgid "尖笑"
+msgid "lng_ocr_piercing_laugh"
 msgstr "Piercing Laugh"
 
-msgid "就修一下大门吧"
+msgid "lng_ocr_just_repair_the_gate"
 msgstr "Just Repair the Gate"
 
-msgid "山君破煞"
+msgid "lng_ocr_mountain_lords_exorcism"
 msgstr "Mountain Lord's Exorcism"
 
-msgid "山君破煞-a"
+msgid "lng_ocr_mountain_lords_exorcism_a"
 msgstr "Mountain Lord's Exorcism - A"
 
-msgid "山君破煞-b"
+msgid "lng_ocr_mountain_lords_exorcism_b"
 msgstr "Mountain Lord's Exorcism - B"
 
-msgid "岚霜扑朔"
+msgid "lng_ocr_mist_frost_pounce"
 msgstr "Mist Frost Pounce"
 
-msgid "岚霜扑朔-a"
+msgid "lng_ocr_mist_frost_pounce_a"
 msgstr "Mist Frost Pounce - A"
 
-msgid "岚霜扑朔-b"
+msgid "lng_ocr_mist_frost_pounce_b"
 msgstr "Mist Frost Pounce - B"
 
-msgid "巅峰猎手"
+msgid "lng_ocr_peak_hunter"
 msgstr "Peak Hunter"
 
-msgid "工业级干劲"
+msgid "lng_ocr_industrial_drive"
 msgstr "Industrial Drive"
 
-msgid "工业级自律"
+msgid "lng_ocr_industrial_discipline"
 msgstr "Industrial Discipline"
 
-msgid "左轮布"
+msgid "lng_ocr_revolver_boo"
 msgstr "Revolver Boo"
 
-msgid "巨厦遗骸"
+msgid "lng_ocr_grand_mansion_remains"
 msgstr "Grand Mansion Remains"
 
-msgid "巨厦遗骸-内部"
+msgid "lng_ocr_grand_mansion_remains_interior"
 msgstr "Grand Mansion Remains - Interior"
 
-msgid "巨厦遗骸-核心"
+msgid "lng_ocr_grand_mansion_remains_core"
 msgstr "Grand Mansion Remains - Core"
 
-msgid "巨厦遗骸-腹地"
+msgid "lng_ocr_grand_mansion_remains_hinterland"
 msgstr "Grand Mansion Remains - Hinterland"
 
-msgid "已达成"
+msgid "lng_ocr_completed"
 msgstr "Completed"
 
-msgid "巴特勒"
+msgid "lng_ocr_butler"
 msgstr "Butler"
 
-msgid "市民更需要你"
+msgid "lng_ocr_the_citizens_need_you_more"
 msgstr "The Citizens Need You More"
 
-msgid "布"
+msgid "lng_ocr_boo"
 msgstr "Boo"
 
-msgid "希望的力量"
+msgid "lng_ocr_power_of_hope"
 msgstr "Power of Hope"
 
-msgid "常规"
+msgid "lng_ocr_normal"
 msgstr "Normal"
 
-msgid "干票大的"
+msgid "lng_ocr_go_big"
 msgstr "Go Big"
 
-msgid "干纸鹤"
+msgid "lng_ocr_paper_crane"
 msgstr "Paper Crane"
 
-msgid "幽魄凝心"
+msgid "lng_ocr_ethereal_coagulation"
 msgstr "Ethereal Coagulation"
 
-msgid "幽魄凝心-a"
+msgid "lng_ocr_ethereal_coagulation_a"
 msgstr "Ethereal Coagulation-a"
 
-msgid "幽魄凝心-b"
+msgid "lng_ocr_ethereal_coagulation_b"
 msgstr "Ethereal Coagulation-b"
 
-msgid "广场步道"
+msgid "lng_ocr_plaza_walkway"
 msgstr "Plaza Walkway"
 
-msgid "庆典锣"
+msgid "lng_ocr_celebration_gong"
 msgstr "Celebration Gong"
 
-msgid "应急强化装置"
+msgid "lng_ocr_emergency_reinforcement_device"
 msgstr "Emergency Reinforcement Device"
 
-msgid "应急手电"
+msgid "lng_ocr_emergency_flashlight"
 msgstr "Emergency Flashlight"
 
-msgid "应急挡板"
+msgid "lng_ocr_emergency_barrier"
 msgstr "Emergency Barrier"
 
-msgid "废墟上的花"
+msgid "lng_ocr_flower_on_the_ruins"
 msgstr "Flower on the Ruins"
 
-msgid "废旧増幅器"
+msgid "lng_ocr_scrap_amplifier"
 msgstr "Scrap Amplifier"
 
-msgid "废旧鱼叉枪"
+msgid "lng_ocr_scrap_harpoon_gun"
 msgstr "Scrap Harpoon Gun"
 
-msgid "度假村接待处"
+msgid "lng_ocr_resort_reception"
 msgstr "Resort Reception"
 
-msgid "开启丽都城募"
+msgid "lng_ocr_start_lidu_city_recruitment"
 msgstr "Start Lidu City Recruitment"
 
-msgid "开始"
+msgid "lng_ocr_start"
 msgstr "Start"
 
-msgid "开始吧安东"
+msgid "lng_ocr_lets_go_anton"
 msgstr "Let's Go, Anton"
 
-msgid "开始挑战"
+msgid "lng_ocr_start_challenge"
 msgstr "Start Challenge"
 
-msgid "开始游戏"
+msgid "lng_ocr_start_game"
 msgstr "Start Game"
 
-msgid "开始营业"
+msgid "lng_ocr_start_business"
 msgstr "Start Business"
 
-msgid "异化检疫门"
+msgid "lng_ocr_alienation_quarantine_gate"
 msgstr "Alienation Quarantine Gate"
 
-msgid "异常"
+msgid "lng_ocr_anomaly"
 msgstr "Anomaly"
 
-msgid "异常·击破"
+msgid "lng_ocr_anomalybreak"
 msgstr "Anomaly·Break"
 
-msgid "异常封掩之印"
+msgid "lng_ocr_anomaly_sealing_stamp"
 msgstr "Anomaly Sealing Stamp"
 
-msgid "异常战术交流"
+msgid "lng_ocr_anomaly_tactical_exchange"
 msgstr "Anomaly Tactical Exchange"
 
-msgid "异常演练"
+msgid "lng_ocr_anomaly_drill"
 msgstr "Anomaly Drill"
 
-msgid "异常磁体试验"
+msgid "lng_ocr_anomaly_magnet_test"
 msgstr "Anomaly Magnet Test"
 
-msgid "异常突破之印"
+msgid "lng_ocr_anomaly_breakthrough_seal"
 msgstr "Anomaly Breakthrough Seal"
 
-msgid "式舆防卫战"
+msgid "lng_ocr_shiyu_defense"
 msgstr "Shiyu Defense"
 
-msgid "引燃"
+msgid "lng_ocr_ignite"
 msgstr "Ignite"
 
-msgid "引路明灯"
+msgid "lng_ocr_guiding_light"
 msgstr "Guiding Light"
 
-msgid "引雷针"
+msgid "lng_ocr_lightning_rod"
 msgstr "Lightning Rod"
 
-msgid "张驰有度，收放自如"
+msgid "lng_ocr_bending_but_not_breaking"
 msgstr "Bending but Not Breaking"
 
-msgid "弹性护膝"
+msgid "lng_ocr_knee_pads"
 msgstr "Knee Pads"
 
-msgid "强力恢复"
+msgid "lng_ocr_powerful_recovery"
 msgstr "Powerful Recovery"
 
-msgid "强攻"
+msgid "lng_ocr_assault"
 msgstr "Assault"
 
-msgid "强攻战术交流"
+msgid "lng_ocr_assault_tactical_exchange"
 msgstr "Assault Tactical Exchange"
 
-msgid "强攻极片试验"
+msgid "lng_ocr_assault_extreme_test"
 msgstr "Assault Extreme Test"
 
-msgid "强攻演练"
+msgid "lng_ocr_assault_drill"
 msgstr "Assault Drill"
 
-msgid "强效杀虫剂"
+msgid "lng_ocr_potent_insecticide"
 msgstr "Potent Insecticide"
 
-msgid "强效透析仪"
+msgid "lng_ocr_potent_dialyzer"
 msgstr "Potent Dialyzer"
 
-msgid "强行拜访"
+msgid "lng_ocr_forced_visit"
 msgstr "Forced Visit"
 
-msgid "强行闯入通道"
+msgid "lng_ocr_forced_entry_passage"
 msgstr "Forced Entry Passage"
 
-msgid "强袭"
+msgid "lng_ocr_assault_8b71af"
 msgstr "Assault"
 
-msgid "当期剩余奖励次数"
+msgid "lng_ocr_remaining_reward_attempts_53f49d"
 msgstr "Remaining Reward Attempts"
 
-msgid "录像店"
+msgid "lng_ocr_random_play"
 msgstr "Random Play"
 
-msgid "录像店营业点"
+msgid "lng_ocr_video_store_business_point"
 msgstr "Video Store Business Point"
 
-msgid "彩弹环节"
+msgid "lng_ocr_paintball_round"
 msgstr "Paintball Round"
 
-msgid "彩弹环节-a"
+msgid "lng_ocr_paintball_round_a"
 msgstr "Paintball Round-a"
 
-msgid "彩弹环节-b"
+msgid "lng_ocr_paintball_round_b"
 msgstr "Paintball Round-b"
 
-msgid "影像档案架"
+msgid "lng_ocr_image_archive"
 msgstr "Image Archive"
 
-msgid "彷徨猎手"
+msgid "lng_ocr_wandering_hunter"
 msgstr "Wandering Hunter"
 
-msgid "往日手感"
+msgid "lng_ocr_familiar_touch"
 msgstr "Familiar Touch"
 
-msgid "律动节能器"
+msgid "lng_ocr_rhythm_energy_saver"
 msgstr "Rhythm Energy Saver"
 
-msgid "德丰大押"
+msgid "lng_ocr_dew_feng_pawnshop"
 msgstr "Dew Feng Pawnshop"
 
-msgid "心灵充电"
+msgid "lng_ocr_spiritual_charging"
 msgstr "Spiritual Charging"
 
-msgid "心灵复兴之印"
+msgid "lng_ocr_seal_of_spiritual_revival"
 msgstr "Seal of Spiritual Revival"
 
-msgid "心间舞雀"
+msgid "lng_ocr_heartbeat_sparrow"
 msgstr "Heartbeat Sparrow"
 
-msgid "忍了买吧"
+msgid "lng_ocr_just_buy_it"
 msgstr "Just Buy It"
 
-msgid "快乐转盘"
+msgid "lng_ocr_happy_wheel"
 msgstr "Happy Wheel"
 
-msgid "快捷使用"
+msgid "lng_ocr_quick_use"
 msgstr "Quick Use"
 
-msgid "快捷导航"
+msgid "lng_ocr_quick_navigation"
 msgstr "Quick Navigation"
 
-msgid "快捷手册-作战"
+msgid "lng_ocr_quick_handbook_combat"
 msgstr "Quick Handbook - Combat"
 
-msgid "快捷手册-战术"
+msgid "lng_ocr_quick_handbook_tactics"
 msgstr "Quick Handbook - Tactics"
 
-msgid "快捷手册-日常"
+msgid "lng_ocr_quick_handbook_daily"
 msgstr "Quick Handbook - Daily"
 
-msgid "快捷手册-目标"
+msgid "lng_ocr_quick_handbook_goals"
 msgstr "Quick Handbook - Goals"
 
-msgid "快捷手册-训练"
+msgid "lng_ocr_quick_handbook_training"
 msgstr "Quick Handbook - Training"
 
-msgid "快速选择"
+msgid "lng_ocr_quick_select"
 msgstr "Quick Select"
 
-msgid "怀斯塔学会的前线补给据点"
+msgid "lng_ocr_hia_frontline_supply_point"
 msgstr "HIA Frontline Supply Point"
 
-msgid "怀斯塔学会的援助"
+msgid "lng_ocr_hia_assistance"
 msgstr "HIA Assistance"
 
-msgid "怀斯塔学会研究站"
+msgid "lng_ocr_hia_research_station"
 msgstr "HIA Research Station"
 
-msgid "怎么可能还有！不就你俩吗！"
+msgid "lng_ocr_how_could_there_be_more_isnt_it_just_the_two_of_"
 msgstr "How could there be more! Isn't it just the two of you!"
 
-msgid "怎么能让你加班呢"
+msgid "lng_ocr_how_could_i_let_you_work_overtime"
 msgstr "How could I let you work overtime!"
 
-msgid "怒火报价"
+msgid "lng_ocr_fury_quotation"
 msgstr "Fury Quotation"
 
-msgid "怒焰喷射器"
+msgid "lng_ocr_fury_flame_sprayer"
 msgstr "Fury Flame Sprayer"
 
-msgid "急冷冻喷雾"
+msgid "lng_ocr_quick_freeze_spray"
 msgstr "Quick Freeze Spray"
 
-msgid "怪兽与怪客"
+msgid "lng_ocr_monsters_and_freaks"
 msgstr "Monsters and Freaks"
 
-msgid "怪兽二重奏"
+msgid "lng_ocr_monster_duet"
 msgstr "Monster Duet"
 
-msgid "怪盗的魔法"
+msgid "lng_ocr_phantom_thiefs_magic"
 msgstr "Phantom Thief's Magic"
 
-msgid "总之先烧成灰"
+msgid "lng_ocr_anyway_burn_it_to_ashes_first"
 msgstr "Anyway, burn it to ashes first."
 
-msgid "恐吓贩卖机"
+msgid "lng_ocr_scare_vending_machine"
 msgstr "Scare Vending Machine"
 
-msgid "恐慌雷管"
+msgid "lng_ocr_panic_detonator"
 msgstr "Panic Detonator"
 
-msgid "恢复电量"
+msgid "lng_ocr_restore_battery"
 msgstr "Restore Battery"
 
-msgid "恢复身体"
+msgid "lng_ocr_restore_body"
 msgstr "Restore Body"
 
-msgid "恭敬不如从命"
+msgid "lng_ocr_better_to_obey_than_to_be_polite"
 msgstr "Better to obey than to be polite."
 
-msgid "恶名·杜拉罕"
+msgid "lng_ocr_notorious_dullahan"
 msgstr "Notorious Dullahan"
 
-msgid "恶名·装甲哈提"
+msgid "lng_ocr_notorious_armored_hati"
 msgstr "Notorious Armored Hati"
 
-msgid "恶名狩猎"
+msgid "lng_ocr_notorious_hunt"
 msgstr "Notorious Hunt"
 
-msgid "恶害追打之印"
+msgid "lng_ocr_malicious_pursuit_mark"
 msgstr "Malicious Pursuit Mark"
 
-msgid "恶拳与凶枪"
+msgid "lng_ocr_evil_fist_and_fierce_gun"
 msgstr "Evil Fist and Fierce Gun"
 
-msgid "恶魔布"
+msgid "lng_ocr_demon_cloth"
 msgstr "Demon Cloth"
 
-msgid "悬赏委托"
+msgid "lng_ocr_bounty_commissions"
 msgstr "Bounty Commissions"
 
-msgid "惊蟄月华"
+msgid "lng_ocr_thunderous_moonlight"
 msgstr "Thunderous Moonlight"
 
-msgid "惊蟄月华-a"
+msgid "lng_ocr_thunderous_moonlight_a"
 msgstr "Thunderous Moonlight-a"
 
-msgid "惊蟄月华-b"
+msgid "lng_ocr_thunderous_moonlight_b"
 msgstr "Thunderous Moonlight-b"
 
-msgid "想要催化剂"
+msgid "lng_ocr_i_want_a_catalyst"
 msgstr "I want a Catalyst."
 
-msgid "想要复制齿轮硬币"
+msgid "lng_ocr_i_want_to_copy_gear_coins"
 msgstr "I want to copy Gear Coins."
 
-msgid "想要点武装物资"
+msgid "lng_ocr_i_want_some_armament_supplies"
 msgstr "I want some Armament Supplies."
 
-msgid "意外之伤"
+msgid "lng_ocr_accidental_injury"
 msgstr "Accidental Injury"
 
-msgid "感应扑克"
+msgid "lng_ocr_psychic_poker"
 msgstr "Psychic Poker"
 
-msgid "感电"
+msgid "lng_ocr_shock"
 msgstr "Shock"
 
-msgid "感谢安比"
+msgid "lng_ocr_thank_anby"
 msgstr "Thank Anby"
 
-msgid "成长任务"
+msgid "lng_ocr_growth_tasks"
 msgstr "Growth Tasks"
 
-msgid "成长培养基"
+msgid "lng_ocr_growth_medium"
 msgstr "Growth Medium"
 
-msgid "我一定要珍惜地使用"
+msgid "lng_ocr_ill_use_it_carefully"
 msgstr "I'll use it carefully."
 
-msgid "我不喜欢合作"
+msgid "lng_ocr_i_dont_like_cooperating"
 msgstr "I don't like cooperating."
 
-msgid "我也来帮忙分担吧！"
+msgid "lng_ocr_ill_help_share_the_burden"
 msgstr "I'll help share the burden!"
 
-msgid "我只能还齿轮硬币"
+msgid "lng_ocr_i_can_only_repay_with_gear_coins"
 msgstr "I can only repay with Gear Coins."
 
-msgid "我很期待"
+msgid "lng_ocr_im_looking_forward_to_it"
 msgstr "I'm looking forward to it."
 
-msgid "我我记住了马马上会去喝的"
+msgid "lng_ocr_i_i_remember_ill_go_drink_it_right_away"
 msgstr "I-I remember. I'll go drink it right away."
 
-msgid "我是法厄同，送我！"
+msgid "lng_ocr_im_phaethon_send_me"
 msgstr "I'm Phaethon, send me!"
 
-msgid "我最会保守秘密了！"
+msgid "lng_ocr_im_the_best_at_keeping_secrets"
 msgstr "I'm the best at keeping secrets!"
 
-msgid "我相信你格莉丝"
+msgid "lng_ocr_i_believe_you_grace"
 msgstr "I believe you, Grace."
 
-msgid "我要购物"
+msgid "lng_ocr_i_want_to_shop"
 msgstr "I want to shop."
 
-msgid "我陪你去"
+msgid "lng_ocr_ill_go_with_you"
 msgstr "I'll go with you."
 
-msgid "我陪你找找吧"
+msgid "lng_ocr_ill_help_you_look"
 msgstr "I'll help you look."
 
-msgid "战况"
+msgid "lng_ocr_battle_status"
 msgstr "Battle Status"
 
-msgid "战斗物资"
+msgid "lng_ocr_combat_supplies"
 msgstr "Combat Supplies"
 
-msgid "战斗维生包"
+msgid "lng_ocr_combat_survival_pack"
 msgstr "Combat Survival Pack"
 
-msgid "战斗陀螺"
+msgid "lng_ocr_battle_top"
 msgstr "Battle Top"
 
-msgid "战术"
+msgid "lng_ocr_tactics"
 msgstr "Tactics"
 
-msgid "战术分析仪"
+msgid "lng_ocr_tactical_analyzer"
 msgstr "Tactical Analyzer"
 
-msgid "战术口罩"
+msgid "lng_ocr_tactical_mask"
 msgstr "Tactical Mask"
 
-msgid "战术目镜"
+msgid "lng_ocr_tactical_goggles"
 msgstr "Tactical Goggles"
 
-msgid "战术背包"
+msgid "lng_ocr_tactical_backpack"
 msgstr "Tactical Backpack"
 
-msgid "战线肃清"
+msgid "lng_ocr_frontline_clear"
 msgstr "Frontline Clear"
 
-msgid "户外蓄电池"
+msgid "lng_ocr_outdoor_battery"
 msgstr "Outdoor Battery"
 
-msgid "房屋残骸"
+msgid "lng_ocr_house_ruins_f3d7f5"
 msgstr "House Ruins"
 
-msgid "房间"
+msgid "lng_ocr_room"
 msgstr "Room"
 
-msgid "手动发电器"
+msgid "lng_ocr_hand_generator"
 msgstr "Hand Generator"
 
-msgid "手摇刨冰机"
+msgid "lng_ocr_hand_cranked_ice_machine"
 msgstr "Hand-Cranked Ice Machine"
 
-msgid "手摇发电机"
+msgid "lng_ocr_hand_cranked_generator"
 msgstr "Hand-Cranked Generator"
 
-msgid "扑击布"
+msgid "lng_ocr_pounce_cloth"
 msgstr "Pounce Cloth"
 
-msgid "打开哦1】"
+msgid "lng_ocr_open_1"
 msgstr "Open [1]"
 
-msgid "打开阀门"
+msgid "lng_ocr_open_valve"
 msgstr "Open Valve"
 
-msgid "把次数兑换为补给品"
+msgid "lng_ocr_exchange_attempts_for_supplies"
 msgstr "Exchange Attempts for Supplies"
 
-msgid "抑制手环"
+msgid "lng_ocr_suppression_bracelet"
 msgstr "Suppression Bracelet"
 
-msgid "投机客"
+msgid "lng_ocr_speculator_f099de"
 msgstr "Speculator"
 
-msgid "投机客的提醒"
+msgid "lng_ocr_speculators_reminder"
 msgstr "Speculator's Reminder"
 
-msgid "折枝剑歌 静听嘉音"
+msgid "lng_ocr_broken_branch_sword_song_listen_to_the_melody"
 msgstr "Broken Branch Sword Song: Listen to the Melody"
 
-msgid "护盾"
+msgid "lng_ocr_shield"
 msgstr "Shield"
 
-msgid "报刊亭"
+msgid "lng_ocr_newsstand"
 msgstr "Newsstand"
 
-msgid "抱歉下次一定"
+msgid "lng_ocr_sorry_next_time"
 msgstr "Sorry, Next Time"
 
-msgid "拂晓生花 月光骑士颂"
+msgid "lng_ocr_dawn_blossom_ode_to_the_moon_knight"
 msgstr "Dawn Blossom: Ode to the Moon Knight"
 
-msgid "拆开贩卖机一探究竞"
+msgid "lng_ocr_open_the_vending_machine_to_investigate"
 msgstr "Open the Vending Machine to Investigate"
 
-msgid "拆弹器"
+msgid "lng_ocr_defuser"
 msgstr "Defuser"
 
-msgid "拆解"
+msgid "lng_ocr_dismantle"
 msgstr "Dismantle"
 
-msgid "拉一下"
+msgid "lng_ocr_pull_once"
 msgstr "Pull Once"
 
-msgid "拉四下"
+msgid "lng_ocr_pull_four_times"
 msgstr "Pull Four Times"
 
-msgid "拉面店"
+msgid "lng_ocr_ramen_shop"
 msgstr "Ramen Shop"
 
-msgid "拒绝他的好意"
+msgid "lng_ocr_decline_his_kindness"
 msgstr "Decline His Kindness"
 
-msgid "拒绝邀请"
+msgid "lng_ocr_decline_invitation"
 msgstr "Decline Invitation"
 
-msgid "拔钉钳"
+msgid "lng_ocr_nail_puller"
 msgstr "Nail Puller"
 
-msgid "招呼小队成员休息"
+msgid "lng_ocr_rest_with_squad"
 msgstr "Rest with Squad"
 
-msgid "招财布"
+msgid "lng_ocr_lucky_cloth"
 msgstr "Lucky Cloth"
 
-msgid "招财猫"
+msgid "lng_ocr_lucky_cat"
 msgstr "Lucky Cat"
 
-msgid "拜托1号队员"
+msgid "lng_ocr_ask_no_1"
 msgstr "Ask No. 1"
 
-msgid "拜托2号队员"
+msgid "lng_ocr_ask_no_2"
 msgstr "Ask No. 2"
 
-msgid "拜托3号队员"
+msgid "lng_ocr_ask_no_3"
 msgstr "Ask No. 3"
 
-msgid "拜托你了可琳"
+msgid "lng_ocr_please_corin"
 msgstr "Please, Corin!"
 
-msgid "拜托你了本"
+msgid "lng_ocr_please_ben"
 msgstr "Please, Ben!"
 
-msgid "拟真鏖战试炼"
+msgid "lng_ocr_simulated_battle_trial"
 msgstr "Simulated Battle Trial"
 
-msgid "拳法：综合果味"
+msgid "lng_ocr_punch_mixed_fruit"
 msgstr "Punch: Mixed Fruit"
 
-msgid "拿大袋子"
+msgid "lng_ocr_take_the_big_bag"
 msgstr "Take the Big Bag"
 
-msgid "拿小袋子"
+msgid "lng_ocr_take_the_small_bag"
 msgstr "Take the Small Bag"
 
-msgid "拿点垃圾物资"
+msgid "lng_ocr_take_some_junk_supplies"
 msgstr "Take Some Junk Supplies"
 
-msgid "拿走一大筐炸弹"
+msgid "lng_ocr_take_a_large_basket_of_bombs"
 msgstr "Take a Large Basket of Bombs"
 
-msgid "指南针"
+msgid "lng_ocr_compass"
 msgstr "Compass"
 
-msgid "按自己的步调度过这一天"
+msgid "lng_ocr_spend_the_day_at_your_own_pace"
 msgstr "Spend the Day at Your Own Pace"
 
-msgid "挑战奖励"
+msgid "lng_ocr_challenge_rewards"
 msgstr "Challenge Rewards"
 
-msgid "挑战等级"
+msgid "lng_ocr_challenge_level"
 msgstr "Challenge Level"
 
-msgid "挑战结果"
+msgid "lng_ocr_challenge_results"
 msgstr "Challenge Results"
 
-msgid "捕捉网发射器"
+msgid "lng_ocr_capture_net_launcher"
 msgstr "Capture Net Launcher"
 
-msgid "捕猎收获"
+msgid "lng_ocr_hunting_harvest"
 msgstr "Hunting Harvest"
 
-msgid "捕猎游戏高分段位"
+msgid "lng_ocr_hunting_game_high_score_tier"
 msgstr "Hunting Game High Score Tier"
 
-msgid "换下"
+msgid "lng_ocr_swap_out"
 msgstr "Swap Out"
 
-msgid "换人"
+msgid "lng_ocr_swap"
 msgstr "Swap"
 
-msgid "掠血夺心之印"
+msgid "lng_ocr_seal_of_blood_and_heart"
 msgstr "Seal of Blood and Heart"
 
-msgid "探查物资"
+msgid "lng_ocr_search_supplies"
 msgstr "Search Supplies"
 
-msgid "探查路线"
+msgid "lng_ocr_scout_route"
 msgstr "Scout Route"
 
-msgid "接受他的好意"
+msgid "lng_ocr_accept_his_kindness"
 msgstr "Accept His Kindness"
 
-msgid "接受压力债务"
+msgid "lng_ocr_accept_pressure_debt"
 msgstr "Accept Pressure Debt"
 
-msgid "接受压力实验"
+msgid "lng_ocr_submit_to_stress_test"
 msgstr "Submit to Stress Test"
 
-msgid "接受学会的好意"
+msgid "lng_ocr_accept_the_institutes_kindness"
 msgstr "Accept the Institute's Kindness"
 
-msgid "接受有代价的馈赠"
+msgid "lng_ocr_accept_the_costly_gift"
 msgstr "Accept the Costly Gift"
 
-msgid "接受检疫扫描"
+msgid "lng_ocr_accept_the_quarantine_scan"
 msgstr "Accept the Quarantine Scan"
 
-msgid "接受补给包"
+msgid "lng_ocr_accept_the_supply_package"
 msgstr "Accept the Supply Package"
 
-msgid "接受邀请"
+msgid "lng_ocr_accept_invitation"
 msgstr "Accept Invitation"
 
-msgid "推荐上架"
+msgid "lng_ocr_recommend_for_sale"
 msgstr "Recommend for Sale"
 
-msgid "提供充足的血液样本"
+msgid "lng_ocr_provide_sufficient_blood_sample"
 msgstr "Provide Sufficient Blood Sample"
 
-msgid "提供少量的血液样本"
+msgid "lng_ocr_provide_a_small_blood_sample"
 msgstr "Provide a Small Blood Sample"
 
-msgid "提醒喝水小助手"
+msgid "lng_ocr_hydration_reminder"
 msgstr "Hydration Reminder"
 
-msgid "插头布"
+msgid "lng_ocr_plugboo"
 msgstr "Plugboo"
 
-msgid "搜刮此处齿轮硬币"
+msgid "lng_ocr_loot_gear_coins_here"
 msgstr "Loot Gear Coins Here"
 
-msgid "搜集浓缩医疗"
+msgid "lng_ocr_collect_medical_concentrate"
 msgstr "Collect Medical Concentrate"
 
-msgid "搞怪闹钟"
+msgid "lng_ocr_funny_alarm_clock"
 msgstr "Funny Alarm Clock"
 
-msgid "携带"
+msgid "lng_ocr_equip"
 msgstr "Equip"
 
-msgid "携游"
+msgid "lng_ocr_hang_out"
 msgstr "Hang Out"
 
-msgid "摇摆爵士 混沌重金属"
+msgid "lng_ocr_swing_jazz_chaotic_heavy_metal"
 msgstr "Swing Jazz, Chaotic Heavy Metal"
 
-msgid "摧毁面前的危楼"
+msgid "lng_ocr_destroy_the_dilapidated_building"
 msgstr "Destroy the Dilapidated Building"
 
-msgid "撤退"
+msgid "lng_ocr_retreat"
 msgstr "Retreat"
 
-msgid "支付500齿轮硬币"
+msgid "lng_ocr_pay_500_gear_coins"
 msgstr "Pay 500 Gear Coins"
 
-msgid "支援"
+msgid "lng_ocr_support"
 msgstr "Support"
 
-msgid "支援分频试验"
+msgid "lng_ocr_support_the_crossover_test"
 msgstr "Support the Crossover Test"
 
-msgid "支援战术交流"
+msgid "lng_ocr_support_tactical_exchange"
 msgstr "Support Tactical Exchange"
 
-msgid "支援演练"
+msgid "lng_ocr_support_drill"
 msgstr "Support Drill"
 
-msgid "改装店"
+msgid "lng_ocr_mod_shop"
 msgstr "Mod Shop"
 
-msgid "攻击以骸"
+msgid "lng_ocr_attack_the_ethereal"
 msgstr "Attack the Ethereal"
 
-msgid "放弃"
+msgid "lng_ocr_give_up"
 msgstr "Give Up"
 
-msgid "放弃挣扎，拥抱深渊"
+msgid "lng_ocr_cease_struggling_embrace_the_abyss"
 msgstr "Cease Struggling, Embrace the Abyss"
 
-msgid "放弃治疗"
+msgid "lng_ocr_give_up_on_treatment"
 msgstr "Give Up on Treatment"
 
-msgid "放心去照顾嘉音吧，我没问题的"
+msgid "lng_ocr_go_ahead_and_take_care_of_jia_yin_ill_be_fine"
 msgstr "Go ahead and take care of Jia Yin, I'll be fine."
 
-msgid "故友之踪迹"
+msgid "lng_ocr_traces_of_an_old_friend"
 msgstr "Traces of an Old Friend"
 
-msgid "故障干扰器"
+msgid "lng_ocr_glitch_jammer"
 msgstr "Glitch Jammer"
 
-msgid "敌步稳健之印"
+msgid "lng_ocr_seal_of_steady_footing"
 msgstr "Seal of Steady Footing"
 
-msgid "救助伤势最重的人"
+msgid "lng_ocr_treat_the_most_injured_first"
 msgstr "Treat the Most Injured First"
 
-msgid "救助伤势比较轻的人"
+msgid "lng_ocr_treat_the_less_injured_first"
 msgstr "Treat the Less Injured First"
 
-msgid "救助伤员"
+msgid "lng_ocr_treat_the_wounded"
 msgstr "Treat the Wounded"
 
-msgid "敕令玄幡"
+msgid "lng_ocr_edict_mystic_banner"
 msgstr "Edict: Mystic Banner"
 
-msgid "敛财手段"
+msgid "lng_ocr_means_of_acquiring_wealth"
 msgstr "Means of Acquiring Wealth"
 
-msgid "散落的旋律"
+msgid "lng_ocr_scattered_melody"
 msgstr "Scattered Melody"
 
-msgid "文明施工"
+msgid "lng_ocr_civilized_construction"
 msgstr "Civilized Construction"
 
-msgid "断层之谜"
+msgid "lng_ocr_mystery_of_the_fault"
 msgstr "Mystery of the Fault"
 
-msgid "断我执"
+msgid "lng_ocr_severing_attachment"
 msgstr "Severing Attachment"
 
-msgid "断我执-a"
+msgid "lng_ocr_severing_attachment_a"
 msgstr "Severing Attachment-a"
 
-msgid "断我执-b"
+msgid "lng_ocr_severing_attachment_b"
 msgstr "Severing Attachment-b"
 
-msgid "斯科特哨站"
+msgid "lng_ocr_scott_outpost"
 msgstr "Scott Outpost"
 
-msgid "新艾利都特调"
+msgid "lng_ocr_new_eridu_special"
 msgstr "New Eridu Special"
 
-msgid "施工废墟"
+msgid "lng_ocr_construction_ruins"
 msgstr "Construction Ruins"
 
-msgid "施工废墟-内部"
+msgid "lng_ocr_construction_ruins_interior"
 msgstr "Construction Ruins - Interior"
 
-msgid "施工废墟-前线"
+msgid "lng_ocr_construction_ruins_frontline"
 msgstr "Construction Ruins - Frontline"
 
-msgid "施工废墟-核心"
+msgid "lng_ocr_construction_ruins_core"
 msgstr "Construction Ruins - Core"
 
-msgid "施工废墟-腹地"
+msgid "lng_ocr_construction_ruins_hinterland"
 msgstr "Construction Ruins - Hinterland"
 
-msgid "旋转传动装置"
+msgid "lng_ocr_rotating_transmission"
 msgstr "Rotating Transmission"
 
-msgid "旋转木马"
+msgid "lng_ocr_carousel"
 msgstr "Carousel"
 
-msgid "无名之书"
+msgid "lng_ocr_nameless_book"
 msgstr "Nameless Book"
 
-msgid "无报酬模式"
+msgid "lng_ocr_no_pay_mode"
 msgstr "No Pay Mode"
 
-msgid "无效转接器"
+msgid "lng_ocr_invalid_adapter"
 msgstr "Invalid Adapter"
 
-msgid "无法聘用"
+msgid "lng_ocr_cannot_hire"
 msgstr "Cannot Hire"
 
-msgid "无畏火炬"
+msgid "lng_ocr_fearless_torch"
 msgstr "Fearless Torch"
 
-msgid "无视信号"
+msgid "lng_ocr_ignore_signal"
 msgstr "Ignore Signal"
 
-msgid "无详情"
+msgid "lng_ocr_no_details"
 msgstr "No Details"
 
-msgid "无边飞雪"
+msgid "lng_ocr_endless_snowfall"
 msgstr "Endless Snowfall"
 
-msgid "无需增援"
+msgid "lng_ocr_no_reinforcements_needed"
 msgstr "No Reinforcements Needed"
 
-msgid "无需增援over"
+msgid "lng_ocr_no_reinforcements_over"
 msgstr "No Reinforcements Over"
 
-msgid "日常"
+msgid "lng_ocr_daily"
 msgstr "Daily"
 
-msgid "旧化过滤器"
+msgid "lng_ocr_aged_filter"
 msgstr "Aged Filter"
 
-msgid "旧都列车"
+msgid "lng_ocr_old_capital_train"
 msgstr "Old Capital Train"
 
-msgid "旧都列车-内部"
+msgid "lng_ocr_old_capital_train_interior"
 msgstr "Old Capital Train - Interior"
 
-msgid "旧都列车-前线"
+msgid "lng_ocr_old_capital_train_frontline"
 msgstr "Old Capital Train - Frontline"
 
-msgid "旧都列车-外围"
+msgid "lng_ocr_old_capital_train_perimeter"
 msgstr "Old Capital Train - Perimeter"
 
-msgid "旧都列车-核心"
+msgid "lng_ocr_old_capital_train_core"
 msgstr "Old Capital Train - Core"
 
-msgid "旧都列车-腹地"
+msgid "lng_ocr_old_capital_train_hinterland"
 msgstr "Old Capital Train - Hinterland"
 
-msgid "旧都失物奇怪的侦探"
+msgid "lng_ocr_strange_detective_of_old_capital_lost_items"
 msgstr "Strange Detective of Old Capital Lost Items"
 
-msgid "旧都失物奇怪的少女"
+msgid "lng_ocr_strange_girl_of_old_capital_lost_items"
 msgstr "Strange Girl of Old Capital Lost Items"
 
-msgid "昆虫图册"
+msgid "lng_ocr_insect_album"
 msgstr "Insect Album"
 
-msgid "明亮觉醒之印"
+msgid "lng_ocr_bright_awakening_seal"
 msgstr "Bright Awakening Seal"
 
-msgid "明天再来吧"
+msgid "lng_ocr_come_back_tomorrow"
 msgstr "Come Back Tomorrow"
 
-msgid "星徽骑士再见"
+msgid "lng_ocr_goodbye_star_knight"
 msgstr "Goodbye, Star Knight"
 
-msgid "星徽骑士的保养"
+msgid "lng_ocr_star_knight_maintenance"
 msgstr "Star Knight Maintenance"
 
-msgid "星徽骑士的推销"
+msgid "lng_ocr_star_knight_sales"
 msgstr "Star Knight Sales"
 
-msgid "星期"
+msgid "lng_ocr_week"
 msgstr "Week"
 
-msgid "星海陨灭铠甲"
+msgid "lng_ocr_stellar_sea_armor"
 msgstr "Stellar Sea Armor"
 
-msgid "星环"
+msgid "lng_ocr_star_ring"
 msgstr "Star Ring"
 
-msgid "星环VIP包厢"
+msgid "lng_ocr_star_ring_vip_booth"
 msgstr "Star Ring VIP Booth"
 
-msgid "星落圆舞曲"
+msgid "lng_ocr_starfall_waltz"
 msgstr "Starfall Waltz"
 
-msgid "星落圆舞曲-a"
+msgid "lng_ocr_starfall_waltz_a"
 msgstr "Starfall Waltz - A"
 
-msgid "星落圆舞曲-b"
+msgid "lng_ocr_starfall_waltz_b"
 msgstr "Starfall Waltz - B"
 
-msgid "星见雅"
+msgid "lng_ocr_star_gazer"
 msgstr "Star Gazer"
 
-msgid "昨日账本"
+msgid "lng_ocr_yesterdays_ledger"
 msgstr "Yesterday's Ledger"
 
-msgid "普通档案"
+msgid "lng_ocr_ordinary_file"
 msgstr "Ordinary File"
 
-msgid "普通版卡包"
+msgid "lng_ocr_standard_card_pack"
 msgstr "Standard Card Pack"
 
-msgid "智能缓冲器"
+msgid "lng_ocr_smart_buffer"
 msgstr "Smart Buffer"
 
-msgid "暂不需要援护"
+msgid "lng_ocr_no_support_needed"
 msgstr "No Support Needed"
 
-msgid "暂时离开"
+msgid "lng_ocr_leave_temporarily"
 msgstr "Leave Temporarily"
 
-msgid "暴击"
+msgid "lng_ocr_crit"
 msgstr "Crit"
 
-msgid "更多"
+msgid "lng_ocr_more"
 msgstr "More"
 
-msgid "更多功能"
+msgid "lng_ocr_more_features"
 msgstr "More Features"
 
-msgid "最佳对称拍档"
+msgid "lng_ocr_best_symmetrical_partner"
 msgstr "Best Symmetrical Partner"
 
-msgid "最好让小野猪们也休息一下哦"
+msgid "lng_ocr_better_let_the_little_boars_rest_too"
 msgstr "Better let the little boars rest too."
 
-msgid "最高应急预案"
+msgid "lng_ocr_maximum_emergency_plan"
 msgstr "Maximum Emergency Plan"
 
-msgid "月刃逐影"
+msgid "lng_ocr_moonblade_shadow"
 msgstr "Moonblade Shadow"
 
-msgid "月刃逐影-a"
+msgid "lng_ocr_moonblade_shadow_a"
 msgstr "Moonblade Shadow-a"
 
-msgid "月刃逐影-b"
+msgid "lng_ocr_moonblade_shadow_b"
 msgstr "Moonblade Shadow-b"
 
-msgid "月城柳"
+msgid "lng_ocr_yanagi"
 msgstr "Yanagi"
 
-msgid "月壤摩咔"
+msgid "lng_ocr_lunar_soil_mocha"
 msgstr "Lunar Soil Mocha"
 
-msgid "月壤摩咔（浓）"
+msgid "lng_ocr_lunar_soil_mocha_strong"
 msgstr "Lunar Soil Mocha (Strong)"
 
-msgid "月壤摩咔（淡）"
+msgid "lng_ocr_lunar_soil_mocha_light"
 msgstr "Lunar Soil Mocha (Light)"
 
-msgid "月夜大冒险"
+msgid "lng_ocr_moonlit_night_adventure"
 msgstr "Moonlit Night Adventure"
 
-msgid "月幻"
+msgid "lng_ocr_moon_illusion"
 msgstr "Moon Illusion"
 
-msgid "月转天华"
+msgid "lng_ocr_moonlit_sky"
 msgstr "Moonlit Sky"
 
-msgid "月魄凛光"
+msgid "lng_ocr_lunar_gloom"
 msgstr "Lunar Gloom"
 
-msgid "月魄凛光-a"
+msgid "lng_ocr_lunar_gloom_a"
 msgstr "Lunar Gloom-a"
 
-msgid "月魄凛光-b"
+msgid "lng_ocr_lunar_gloom_b"
 msgstr "Lunar Gloom-b"
 
-msgid "有代价的齿轮硬币"
+msgid "lng_ocr_costly_gear_coin"
 msgstr "Costly Gear Coin"
 
-msgid "有偿休息站"
+msgid "lng_ocr_paid_rest_stop_308751"
 msgstr "Paid Rest Stop"
 
-msgid "有偿实验"
+msgid "lng_ocr_paid_experiment"
 msgstr "Paid Experiment"
 
-msgid "有回报的损失生命值"
+msgid "lng_ocr_rewarding_hp_loss"
 msgstr "Rewarding HP Loss"
 
-msgid "有备无患"
+msgid "lng_ocr_preparedness"
 msgstr "Preparedness"
 
-msgid "朋克皮带"
+msgid "lng_ocr_punk_belt"
 msgstr "Punk Belt"
 
-msgid "木天蓼球"
+msgid "lng_ocr_catnip_ball"
 msgstr "Catnip Ball"
 
-msgid "木工小锤"
+msgid "lng_ocr_carpenters_hammer"
 msgstr "Carpenter's Hammer"
 
-msgid "未凌绝顶"
+msgid "lng_ocr_not_yet_at_the_summit"
 msgstr "Not Yet at the Summit"
 
-msgid "未完成"
+msgid "lng_ocr_incomplete"
 msgstr "Incomplete"
 
-msgid "未知复合侵蚀体"
+msgid "lng_ocr_unknown_composite_erosion"
 msgstr "Unknown Composite Erosion"
 
-msgid "本"
+msgid "lng_ocr_ben"
 msgstr "Ben"
 
-msgid "本能激发"
+msgid "lng_ocr_instinct_activation"
 msgstr "Instinct Activation"
 
-msgid "朱鸢"
+msgid "lng_ocr_zhu_yuan"
 msgstr "Zhu Yuan"
 
-msgid "机关鸽子"
+msgid "lng_ocr_clockwork_pigeon"
 msgstr "Clockwork Pigeon"
 
-msgid "机师与叛甲"
+msgid "lng_ocr_pilot_and_the_traitor_armor"
 msgstr "Pilot and the Traitor Armor"
 
-msgid "机敏"
+msgid "lng_ocr_agile"
 msgstr "Agile"
 
-msgid "机敏档位"
+msgid "lng_ocr_agile_shift"
 msgstr "Agile Shift"
 
-msgid "机敏蓄能盾"
+msgid "lng_ocr_agile_charged_shield"
 msgstr "Agile Charged Shield"
 
-msgid "机械维修区"
+msgid "lng_ocr_mechanical_repair_area"
 msgstr "Mechanical Repair Area"
 
-msgid "机械马杀鸡"
+msgid "lng_ocr_mechanical_massage"
 msgstr "Mechanical Massage"
 
-msgid "杀以骸焉用艾莲"
+msgid "lng_ocr_kill_the_hollow_use_ellen"
 msgstr "Kill the Hollow, Use Ellen"
 
-msgid "杂货店"
+msgid "lng_ocr_grocery_store"
 msgstr "Grocery Store"
 
-msgid "杰佩托"
+msgid "lng_ocr_geppetto"
 msgstr "Geppetto"
 
-msgid "果木炭"
+msgid "lng_ocr_fruitwood_charcoal"
 msgstr "Fruitwood Charcoal"
 
-msgid "果核布"
+msgid "lng_ocr_fruitcore_cloth"
 msgstr "Fruitcore Cloth"
 
-msgid "果泡拿提"
+msgid "lng_ocr_fruity_bubble_latte"
 msgstr "Fruity Bubble Latte"
 
-msgid "果泡拿提（淡）"
+msgid "lng_ocr_fruity_bubble_latte_light"
 msgstr "Fruity Bubble Latte (Light)"
 
-msgid "果蔬刨皮器"
+msgid "lng_ocr_fruit_and_vegetable_peeler"
 msgstr "Fruit and Vegetable Peeler"
 
-msgid "枪口补偿器"
+msgid "lng_ocr_muzzle_compensator"
 msgstr "Muzzle Compensator"
 
-msgid "枪手时间"
+msgid "lng_ocr_gunner_time"
 msgstr "Gunner Time"
 
-msgid "枯枝弹弓"
+msgid "lng_ocr_dead_branch_slingshot"
 msgstr "Dead Branch Slingshot"
 
-msgid "枯萎之都"
+msgid "lng_ocr_the_withered_capital"
 msgstr "The Withered Capital"
 
-msgid "柚叶"
+msgid "lng_ocr_pomelo_leaf"
 msgstr "Pomelo Leaf"
 
-msgid "柜台"
+msgid "lng_ocr_counter"
 msgstr "Counter"
 
-msgid "柠猛小子"
+msgid "lng_ocr_lemon_punch_kid"
 msgstr "Lemon Punch Kid"
 
-msgid "标识点筛选"
+msgid "lng_ocr_marker_filter"
 msgstr "Marker Filter"
 
-msgid "格斗技巧"
+msgid "lng_ocr_fighting_technique"
 msgstr "Fighting Technique"
 
-msgid "格莉丝"
+msgid "lng_ocr_grace"
 msgstr "Grace"
 
-msgid "桌面礼仪"
+msgid "lng_ocr_table_manners"
 msgstr "Table Manners"
 
-msgid "桶之贤者"
+msgid "lng_ocr_barrel_sage"
 msgstr "Barrel Sage"
 
-msgid "棒球棍"
+msgid "lng_ocr_baseball_bat"
 msgstr "Baseball Bat"
 
-msgid "植物图册"
+msgid "lng_ocr_plant_album"
 msgstr "Plant Album"
 
-msgid "植物标本册"
+msgid "lng_ocr_plant_specimen_book"
 msgstr "Plant Specimen Book"
 
-msgid "橄榄球"
+msgid "lng_ocr_rugby"
 msgstr "Rugby"
 
-msgid "橘福福"
+msgid "lng_ocr_orange_fufu"
 msgstr "Orange Fufu"
 
-msgid "橙苏鲁"
+msgid "lng_ocr_orange_cthulhu"
 msgstr "Orange Cthulhu"
 
-msgid "次数用尽"
+msgid "lng_ocr_attempts_exhausted"
 msgstr "Attempts Exhausted"
 
-msgid "正在营业"
+msgid "lng_ocr_open_for_business"
 msgstr "Open for Business"
 
-msgid "正常投币"
+msgid "lng_ocr_normal_coin"
 msgstr "Normal Coin"
 
-msgid "正常治疗"
+msgid "lng_ocr_normal_treatment"
 msgstr "Normal Treatment"
 
-msgid "步行区域"
+msgid "lng_ocr_pedestrian_zone"
 msgstr "Pedestrian Zone"
 
-msgid "武器箱"
+msgid "lng_ocr_weapon_box"
 msgstr "Weapon Box"
 
-msgid "武装升级"
+msgid "lng_ocr_armament_upgrade"
 msgstr "Armament Upgrade"
 
-msgid "殁相坠裁"
+msgid "lng_ocr_mortal_fall"
 msgstr "Mortal Fall"
 
-msgid "殁相坠裁-a"
+msgid "lng_ocr_mortal_fall_a"
 msgstr "Mortal Fall-a"
 
-msgid "殁相坠裁-b"
+msgid "lng_ocr_mortal_fall_b"
 msgstr "Mortal Fall-b"
 
-msgid "殷红之杯"
+msgid "lng_ocr_crimson_cup"
 msgstr "Crimson Cup"
 
-msgid "每日可刮取一次"
+msgid "lng_ocr_scratch_once_per_day"
 msgstr "Scratch Once Per Day"
 
-msgid "每日怪物卡双倍掉落次数"
+msgid "lng_ocr_daily_monster_card_double_drop_count"
 msgstr "Daily Monster Card Double Drop Count"
 
-msgid "比利"
+msgid "lng_ocr_billy"
 msgstr "Billy"
 
-msgid "气压布"
+msgid "lng_ocr_pressure_cloth"
 msgstr "Pressure Cloth"
 
-msgid "气垫运动鞋"
+msgid "lng_ocr_cushioned_sneakers"
 msgstr "Cushioned Sneakers"
 
-msgid "水色幻影水族馆"
+msgid "lng_ocr_aqua_phantom_aquarium"
 msgstr "Aqua Phantom Aquarium"
 
-msgid "永冬风迹"
+msgid "lng_ocr_eternal_winter_wind"
 msgstr "Eternal Winter Wind"
 
-msgid "汀曼咖啡"
+msgid "lng_ocr_coffee_shop_5e73c8"
 msgstr "Coffee Shop"
 
-msgid "汀曼大师"
+msgid "lng_ocr_master_tingman"
 msgstr "Master Tingman"
 
-msgid "汀曼特调"
+msgid "lng_ocr_tingmans_special"
 msgstr "Tingman's Special"
 
-msgid "汀曼精选咖啡"
+msgid "lng_ocr_dingmans_select_coffee"
 msgstr "Dingman's Select Coffee"
 
-msgid "求救信号"
+msgid "lng_ocr_distress_signal_507b0a"
 msgstr "Distress Signal"
 
-msgid "求救对讲机"
+msgid "lng_ocr_distress_radio"
 msgstr "Distress Radio"
 
-msgid "求救箱"
+msgid "lng_ocr_distress_crate"
 msgstr "Distress Crate"
 
-msgid "求生之火"
+msgid "lng_ocr_flame_of_survival"
 msgstr "Flame of Survival"
 
-msgid "求生工具箱"
+msgid "lng_ocr_survival_toolbox"
 msgstr "Survival Toolbox"
 
-msgid "汉斯·蓄能型"
+msgid "lng_ocr_hans_energy_storage_type"
 msgstr "Hans: Energy Storage Type"
 
-msgid "沙罗特调"
+msgid "lng_ocr_saros_special"
 msgstr "Saro's Special"
 
-msgid "沙罗特调（浓）"
+msgid "lng_ocr_saros_special_strong"
 msgstr "Saro's Special (Strong)"
 
-msgid "沙罗特调（淡）"
+msgid "lng_ocr_saros_special_mild"
 msgstr "Saro's Special (Mild)"
 
-msgid "没那回事可琳的表现是全队第一名"
+msgid "lng_ocr_no_way_corins_performance_is_first_in_the_team"
 msgstr "No Way: Corin's Performance is First in the Team"
 
-msgid "沧浪行歌 流光咏叹"
+msgid "lng_ocr_the_roaming_tide_the_rhapsody_of_flowing_light"
 msgstr "The Roaming Tide & The Rhapsody of Flowing Light"
 
-msgid "河豚电音 炎狱重金属"
+msgid "lng_ocr_pufferfish_electronica_inferno_heavy_metal"
 msgstr "Pufferfish Electronica & Inferno Heavy Metal"
 
-msgid "沸腾猎意"
+msgid "lng_ocr_boiling_hunt"
 msgstr "Boiling Hunt"
 
-msgid "治安官小队"
+msgid "lng_ocr_peacekeeper_squad"
 msgstr "Peacekeeper Squad"
 
-msgid "治安局办事处"
+msgid "lng_ocr_public_security_office"
 msgstr "Public Security Office"
 
-msgid "治安局预备队"
+msgid "lng_ocr_public_security_reserve"
 msgstr "Public Security Reserve"
 
-msgid "泅珑围"
+msgid "lng_ocr_qiulong_wey"
 msgstr "Qiulong Wey"
 
-msgid "泡泡枪"
+msgid "lng_ocr_bubble_gun"
 msgstr "Bubble Gun"
 
-msgid "波浪抓板"
+msgid "lng_ocr_wave_catch_board"
 msgstr "Wave Catch Board"
 
-msgid "泪眼布"
+msgid "lng_ocr_tear_stained_cloth"
 msgstr "Tear-stained Cloth"
 
-msgid "洒金墨锭"
+msgid "lng_ocr_gold_flecked_ink_stick"
 msgstr "Gold-flecked Ink Stick"
 
-msgid "活化结晶"
+msgid "lng_ocr_activated_crystal_df6b48"
 msgstr "Activated Crystal"
 
-msgid "活性传递装置"
+msgid "lng_ocr_active_transfer_device"
 msgstr "Active Transfer Device"
 
-msgid "派派"
+msgid "lng_ocr_piper"
 msgstr "Piper"
 
-msgid "派驻邦布"
+msgid "lng_ocr_deploy_bangboo"
 msgstr "Deploy Bangboo"
 
-msgid "流光大厅"
+msgid "lng_ocr_hall_of_flowing_light"
 msgstr "Hall of Flowing Light"
 
-msgid "流转映镜"
+msgid "lng_ocr_flowing_mirror"
 msgstr "Flowing Mirror"
 
-msgid "流转自如"
+msgid "lng_ocr_unhindered_flow"
 msgstr "Unhindered Flow"
 
-msgid "浓缩咖啡"
+msgid "lng_ocr_espresso"
 msgstr "Espresso"
 
-msgid "浩劫令牌"
+msgid "lng_ocr_calamity_token"
 msgstr "Calamity Token"
 
-msgid "涂鸦喷漆"
+msgid "lng_ocr_graffiti_spray"
 msgstr "Graffiti Spray"
 
-msgid "消费返利"
+msgid "lng_ocr_cashback"
 msgstr "Cashback"
 
-msgid "液压缓冲器"
+msgid "lng_ocr_hydraulic_buffer"
 msgstr "Hydraulic Buffer"
 
-msgid "混元丹"
+msgid "lng_ocr_hunyuan_pill"
 msgstr "Hunyuan Pill"
 
-msgid "混沌异常之面"
+msgid "lng_ocr_chaos_anomaly_visage"
 msgstr "Chaos Anomaly Visage"
 
-msgid "混沌爵士 原始朋克"
+msgid "lng_ocr_chaos_jazz_original_punk"
 msgstr "Chaos Jazz: Original Punk"
 
-msgid "混沌量杯"
+msgid "lng_ocr_chaos_measuring_cup"
 msgstr "Chaos Measuring Cup"
 
-msgid "清场裁决"
+msgid "lng_ocr_clearance_verdict"
 msgstr "Clearance Verdict"
 
-msgid "清算使者"
+msgid "lng_ocr_clearing_envoy"
 msgstr "Clearing Envoy"
 
-msgid "清除压力"
+msgid "lng_ocr_clear_pressure"
 msgstr "Clear Pressure"
 
-msgid "清风之咏叹"
+msgid "lng_ocr_ode_to_the_clear_wind"
 msgstr "Ode to the Clear Wind"
 
-msgid "港口步道"
+msgid "lng_ocr_harbor_boardwalk"
 msgstr "Harbor Boardwalk"
 
-msgid "游侠与守卫"
+msgid "lng_ocr_ranger_and_guard"
 msgstr "Ranger and Guard"
 
-msgid "游刃有余"
+msgid "lng_ocr_handle_with_ease"
 msgstr "Handle with Ease"
 
-msgid "游历"
+msgid "lng_ocr_travel"
 msgstr "Travel"
 
-msgid "游历小队"
+msgid "lng_ocr_travel_squad"
 msgstr "Travel Squad"
 
-msgid "游戏奖励"
+msgid "lng_ocr_game_rewards"
 msgstr "Game Rewards"
 
-msgid "游戏数据已更新"
+msgid "lng_ocr_game_data_updated"
 msgstr "Game Data Updated"
 
-msgid "游戏时间"
+msgid "lng_ocr_game_time"
 msgstr "Game Time"
 
-msgid "溜冰鞋"
+msgid "lng_ocr_roller_skates"
 msgstr "Roller Skates"
 
-msgid "溯梦涌流"
+msgid "lng_ocr_dream_surge"
 msgstr "Dream Surge"
 
-msgid "溯梦涌流-a"
+msgid "lng_ocr_dream_surge_a"
 msgstr "Dream Surge-a"
 
-msgid "溯梦涌流-b"
+msgid "lng_ocr_dream_surge_b"
 msgstr "Dream Surge-b"
 
-msgid "溶剂弹射枪"
+msgid "lng_ocr_solvent_launcher"
 msgstr "Solvent Launcher"
 
-msgid "滑雪板"
+msgid "lng_ocr_snowboard"
 msgstr "Snowboard"
 
-msgid "滚筒刷"
+msgid "lng_ocr_roller_brush"
 msgstr "Roller Brush"
 
-msgid "漆黑斗篷"
+msgid "lng_ocr_pitch_black_cloak"
 msgstr "Pitch-Black Cloak"
 
-msgid "潮汐规律"
+msgid "lng_ocr_tidal_pattern"
 msgstr "Tidal Pattern"
 
-msgid "澄辉坪"
+msgid "lng_ocr_clear_glow_plateau"
 msgstr "Clear Glow Plateau"
 
-msgid "激光瞄具"
+msgid "lng_ocr_laser_sight"
 msgstr "Laser Sight"
 
-msgid "激光笔"
+msgid "lng_ocr_laser_pointer"
 msgstr "Laser Pointer"
 
-msgid "激素朋克 獠牙重金属"
+msgid "lng_ocr_hormone_punk_fanged_heavy_metal"
 msgstr "Hormone Punk: Fanged Heavy Metal"
 
-msgid "激进治疗"
+msgid "lng_ocr_radical_treatment"
 msgstr "Radical Treatment"
 
-msgid "火力全开"
+msgid "lng_ocr_full_firepower"
 msgstr "Full Firepower"
 
-msgid "火力压制"
+msgid "lng_ocr_suppressive_fire"
 msgstr "Suppressive Fire"
 
-msgid "火属性"
+msgid "lng_ocr_fire_attribute"
 msgstr "Fire Attribute"
 
-msgid "火枪喷灯"
+msgid "lng_ocr_flame_gun_blowtorch"
 msgstr "Flame Gun Blowtorch"
 
-msgid "灵巫御守"
+msgid "lng_ocr_spirit_shamans_charm"
 msgstr "Spirit Shaman's Charm"
 
-msgid "灵巫御守-a"
+msgid "lng_ocr_spirit_shamans_charm_a"
 msgstr "Spirit Shaman's Charm-a"
 
-msgid "灵巫御守-b"
+msgid "lng_ocr_spirit_shamans_charm_b"
 msgstr "Spirit Shaman's Charm-b"
 
-msgid "灵符虎魄"
+msgid "lng_ocr_spirit_talisman_tiger_soul"
 msgstr "Spirit Talisman: Tiger Soul"
 
-msgid "灵符虎魄-a"
+msgid "lng_ocr_spirit_talisman_tiger_soul_a"
 msgstr "Spirit Talisman: Tiger Soul-a"
 
-msgid "灵符虎魄-b"
+msgid "lng_ocr_spirit_talisman_tiger_soul_b"
 msgstr "Spirit Talisman: Tiger Soul-b"
 
-msgid "灵铢和鸣"
+msgid "lng_ocr_spirit_bead_harmony"
 msgstr "Spirit Bead Harmony"
 
-msgid "灵铢和鸣-a"
+msgid "lng_ocr_spirit_bead_harmony_a"
 msgstr "Spirit Bead Harmony-a"
 
-msgid "灵铢和鸣-b"
+msgid "lng_ocr_spirit_bead_harmony_b"
 msgstr "Spirit Bead Harmony-b"
 
-msgid "灼业身"
+msgid "lng_ocr_scorching_body"
 msgstr "Scorching Body"
 
-msgid "灼业身-a"
+msgid "lng_ocr_scorching_body_a"
 msgstr "Scorching Body-a"
 
-msgid "灼业身-b"
+msgid "lng_ocr_scorching_body_b"
 msgstr "Scorching Body-b"
 
-msgid "炸弹可乐"
+msgid "lng_ocr_bomb_cola"
 msgstr "Bomb Cola"
 
-msgid "炸毛牛磺酸"
+msgid "lng_ocr_frizzy_taurine"
 msgstr "Frizzy Taurine"
 
-msgid "点击登录"
+msgid "lng_ocr_click_to_login"
 msgstr "Click to Login"
 
-msgid "点击空白处关闭"
+msgid "lng_ocr_click_blank_to_close"
 msgstr "Click Blank to Close"
 
-msgid "点击空白处继续"
+msgid "lng_ocr_click_blank_to_continue"
 msgstr "Click Blank to Continue"
 
-msgid "点击进入游戏"
+msgid "lng_ocr_click_to_enter_game"
 msgstr "Click to Enter Game"
 
-msgid "点单"
+msgid "lng_ocr_order"
 msgstr "Order"
 
-msgid "点数兑换"
+msgid "lng_ocr_point_exchange"
 msgstr "Point Exchange"
 
-msgid "点赞枪"
+msgid "lng_ocr_like_gun"
 msgstr "Like Gun"
 
-msgid "烈锤火花"
+msgid "lng_ocr_fierce_hammer_sparks"
 msgstr "Fierce Hammer Sparks"
 
-msgid "热情大扫除"
+msgid "lng_ocr_passionate_cleanup"
 msgstr "Passionate Cleanup"
 
-msgid "热情夸赞他们空手套物资"
+msgid "lng_ocr_passionately_praise_them_for_their_empty_handed_"
 msgstr "Passionately praise them for their empty-handed supplies"
 
-msgid "热望角"
+msgid "lng_ocr_heatwish_corner"
 msgstr "Heatwish Corner"
 
-msgid "热水壶"
+msgid "lng_ocr_hot_water_bottle"
 msgstr "Hot Water Bottle"
 
-msgid "热焰冲浪"
+msgid "lng_ocr_blazing_surf"
 msgstr "Blazing Surf"
 
-msgid "热闹的休息站"
+msgid "lng_ocr_lively_rest_stop"
 msgstr "Lively Rest Stop"
 
-msgid "煤油灯"
+msgid "lng_ocr_kerosene_lamp"
 msgstr "Kerosene Lamp"
 
-msgid "照"
+msgid "lng_ocr_shine"
 msgstr "Shine"
 
-msgid "煮釜火锅店"
+msgid "lng_ocr_boiling_pot_hotpot"
 msgstr "Boiling Pot Hotpot"
 
-msgid "煲汤为盟"
+msgid "lng_ocr_soup_alliance"
 msgstr "Soup Alliance"
 
-msgid "熊熊怒火"
+msgid "lng_ocr_blazing_rage"
 msgstr "Blazing Rage"
 
-msgid "熔火手套"
+msgid "lng_ocr_molten_gloves"
 msgstr "Molten Gloves"
 
-msgid "燃油饮分享装"
+msgid "lng_ocr_fuel_drink_sharing_pack"
 msgstr "Fuel Drink Sharing Pack"
 
-msgid "燃油饮欢宴"
+msgid "lng_ocr_fuel_drink_feast"
 msgstr "Fuel Drink Feast"
 
-msgid "燃烧玫瑰"
+msgid "lng_ocr_burning_rose"
 msgstr "Burning Rose"
 
-msgid "燃烧瓶"
+msgid "lng_ocr_molotov_cocktail"
 msgstr "Molotov Cocktail"
 
-msgid "爆裂子弹"
+msgid "lng_ocr_explosive_bullets"
 msgstr "Explosive Bullets"
 
-msgid "爆裂子弹-a"
+msgid "lng_ocr_explosive_bullets_a"
 msgstr "Explosive Bullets-A"
 
-msgid "爆裂子弹-b"
+msgid "lng_ocr_explosive_bullets_b"
 msgstr "Explosive Bullets-B"
 
-msgid "爆裂试管"
+msgid "lng_ocr_explosive_test_tube"
 msgstr "Explosive Test Tube"
 
-msgid "爱丽丝"
+msgid "lng_ocr_alice"
 msgstr "Alice"
 
-msgid "物品遗失"
+msgid "lng_ocr_lost_item"
 msgstr "Lost Item"
 
-msgid "物流仓储区"
+msgid "lng_ocr_logistics_storage_area"
 msgstr "Logistics Storage Area"
 
-msgid "物理"
+msgid "lng_ocr_physical"
 msgstr "Physical"
 
-msgid "物资大礼包"
+msgid "lng_ocr_supply_gift_pack"
 msgstr "Supply Gift Pack"
 
-msgid "牲鬼·凶魁愚者"
+msgid "lng_ocr_sacrificial_beast_fierce_fool"
 msgstr "Sacrificial Beast: Fierce Fool"
 
-msgid "牲鬼·卫律使者"
+msgid "lng_ocr_sacrificial_beast_weilu_envoy"
 msgstr "Sacrificial Beast: Weilu Envoy"
 
-msgid "牲鬼·布林格"
+msgid "lng_ocr_sacrificial_beast_bringer"
 msgstr "Sacrificial Beast: Bringer"
 
-msgid "特别对策"
+msgid "lng_ocr_special_countermeasure"
 msgstr "Special Countermeasure"
 
-msgid "特别援助"
+msgid "lng_ocr_special_assistance"
 msgstr "Special Assistance"
 
-msgid "特型鼓风机"
+msgid "lng_ocr_special_blower"
 msgstr "Special Blower"
 
-msgid "特斯拉球"
+msgid "lng_ocr_tesla_ball"
 msgstr "Tesla Ball"
 
-msgid "特殊区域"
+msgid "lng_ocr_special_area"
 msgstr "Special Area"
 
-msgid "特殊区域播报"
+msgid "lng_ocr_special_area_report"
 msgstr "Special Area Report"
 
-msgid "特训目标"
+msgid "lng_ocr_special_training_objective"
 msgstr "Special Training Objective"
 
-msgid "特调能量饮料"
+msgid "lng_ocr_special_blend_energy_drink"
 msgstr "Special Blend Energy Drink"
 
-msgid "特遣任务"
+msgid "lng_ocr_special_commission"
 msgstr "Special Commission"
 
-msgid "特遣调查"
+msgid "lng_ocr_special_investigation"
 msgstr "Special Investigation"
 
-msgid "狗狗飞盘"
+msgid "lng_ocr_dog_frisbee"
 msgstr "Dog Frisbee"
 
-msgid "狙击镜"
+msgid "lng_ocr_sniper_scope"
 msgstr "Sniper Scope"
 
-msgid "狡兔屋的代理人前去谈判"
+msgid "lng_ocr_cunning_hares_agent_negotiates"
 msgstr "Cunning Hares Agent Negotiates"
 
-msgid "狡兔的生意经"
+msgid "lng_ocr_cunning_hares_business"
 msgstr "Cunning Hares' Business"
 
-msgid "狡兔的逆鳞"
+msgid "lng_ocr_cunning_hares_reverse_scale"
 msgstr "Cunning Hares' Reverse Scale"
 
-msgid "狩猎背鳍"
+msgid "lng_ocr_hunting_dorsal_fin"
 msgstr "Hunting Dorsal Fin"
 
-msgid "狸影重重"
+msgid "lng_ocr_fox_shadows"
 msgstr "Fox Shadows"
 
-msgid "狸影重重-a"
+msgid "lng_ocr_fox_shadows_a"
 msgstr "Fox Shadows-a"
 
-msgid "狸影重重-b"
+msgid "lng_ocr_fox_shadows_b"
 msgstr "Fox Shadows-b"
 
-msgid "猎人与忠犬"
+msgid "lng_ocr_hunter_and_loyal_dog"
 msgstr "Hunter and Loyal Dog"
 
-msgid "猎手与凶兽"
+msgid "lng_ocr_hunter_and_beast"
 msgstr "Hunter and Beast"
 
-msgid "猎血清道夫"
+msgid "lng_ocr_blood_hunter_scavenger"
 msgstr "Blood Hunter Scavenger"
 
-msgid "猪猪存钱罐"
+msgid "lng_ocr_piggy_bank"
 msgstr "Piggy Bank"
 
-msgid "猫又"
+msgid "lng_ocr_nekomata"
 msgstr "Nekomata"
 
-msgid "猫毛针梳"
+msgid "lng_ocr_cat_hair_comb"
 msgstr "Cat Hair Comb"
 
-msgid "猫耳耳机"
+msgid "lng_ocr_cat_ear_headphones"
 msgstr "Cat Ear Headphones"
 
-msgid "玄翎金箓"
+msgid "lng_ocr_darkfeather_gold_talisman"
 msgstr "Darkfeather Gold Talisman"
 
-msgid "玄翎金箓-a"
+msgid "lng_ocr_darkfeather_gold_talisman_a"
 msgstr "Darkfeather Gold Talisman-a"
 
-msgid "玄翎金箓-b"
+msgid "lng_ocr_darkfeather_gold_talisman_b"
 msgstr "Darkfeather Gold Talisman-b"
 
-msgid "玉轮轧露"
+msgid "lng_ocr_jade_wheels_dew"
 msgstr "Jade Wheel's Dew"
 
-msgid "玉轮轧露-a"
+msgid "lng_ocr_jade_wheels_dew_a"
 msgstr "Jade Wheel's Dew-a"
 
-msgid "玉轮轧露-b"
+msgid "lng_ocr_jade_wheels_dew_b"
 msgstr "Jade Wheel's Dew-b"
 
-msgid "玩具光剑"
+msgid "lng_ocr_toy_lightsaber"
 msgstr "Toy Lightsaber"
 
-msgid "玩具听诊器"
+msgid "lng_ocr_toy_stethoscope"
 msgstr "Toy Stethoscope"
 
-msgid "玩具店"
+msgid "lng_ocr_toy_store"
 msgstr "Toy Store"
 
-msgid "玩具救护车"
+msgid "lng_ocr_toy_ambulance"
 msgstr "Toy Ambulance"
 
-msgid "玩石头剪子布"
+msgid "lng_ocr_rock_paper_scissors"
 msgstr "Rock Paper Scissors"
 
-msgid "环岛射击"
+msgid "lng_ocr_ring_shooting"
 msgstr "Ring Shooting"
 
-msgid "环链重锤"
+msgid "lng_ocr_chain_hammer"
 msgstr "Chain Hammer"
 
-msgid "玻璃弹珠"
+msgid "lng_ocr_glass_marble"
 msgstr "Glass Marble"
 
-msgid "珂蕾妞的破拆锤"
+msgid "lng_ocr_koledas_demolition_hammer"
 msgstr "Koleda's Demolition Hammer"
 
-msgid "珂蕾妲"
+msgid "lng_ocr_koleda"
 msgstr "Koleda"
 
-msgid "理财条款"
+msgid "lng_ocr_financial_terms"
 msgstr "Financial Terms"
 
-msgid "琉音"
+msgid "lng_ocr_ryūin"
 msgstr "Ryūin"
 
-msgid "瑜伽球"
+msgid "lng_ocr_yoga_ball"
 msgstr "Yoga Ball"
 
-msgid "璀璨时刻"
+msgid "lng_ocr_brilliant_moment"
 msgstr "Brilliant Moment"
 
-msgid "瓶中幸运星"
+msgid "lng_ocr_lucky_star_in_a_bottle"
 msgstr "Lucky Star in a Bottle"
 
-msgid "生命值降低至1点并进入战斗"
+msgid "lng_ocr_reduce_hp_to_1_and_enter_combat"
 msgstr "Reduce HP to 1 and enter combat"
 
-msgid "生命起搏器"
+msgid "lng_ocr_life_pacemaker"
 msgstr "Life Pacemaker"
 
-msgid "用1枚S级鸣徽更换3个随机鸣徽"
+msgid "lng_ocr_exchange_1_s_rank_resonia_for_3_random_resonia"
 msgstr "Exchange 1 S-Rank Resonia for 3 Random Resonia"
 
-msgid "用所有鸣徽，交换等量鸣徽"
+msgid "lng_ocr_exchange_all_resonia_for_an_equal_number_of_reso"
 msgstr "Exchange all Resonia for an equal number of Resonia"
 
-msgid "电击布"
+msgid "lng_ocr_electro_cloth"
 msgstr "Electro Cloth"
 
-msgid "电子火炬"
+msgid "lng_ocr_electronic_torch"
 msgstr "Electronic Torch"
 
-msgid "电子烧烤架"
+msgid "lng_ocr_electronic_grill"
 msgstr "Electronic Grill"
 
-msgid "电属性"
+msgid "lng_ocr_electric"
 msgstr "Electric"
 
-msgid "电影院"
+msgid "lng_ocr_cinema"
 msgstr "Cinema"
 
-msgid "电流测试"
+msgid "lng_ocr_current_test"
 msgstr "Current Test"
 
-msgid "电瀑"
+msgid "lng_ocr_electric_waterfall"
 msgstr "Electric Waterfall"
 
-msgid "电玩店"
+msgid "lng_ocr_arcade"
 msgstr "Arcade"
 
-msgid "电蚊拍"
+msgid "lng_ocr_electric_flyswatter"
 msgstr "Electric Flyswatter"
 
-msgid "电霆鞭"
+msgid "lng_ocr_thunder_whip"
 msgstr "Thunder Whip"
 
-msgid "画饼充饥"
+msgid "lng_ocr_drawing_a_cake_to_satisfy_hunger"
 msgstr "Drawing a Cake to Satisfy Hunger"
 
-msgid "疗愈竖琴"
+msgid "lng_ocr_healing_harp"
 msgstr "Healing Harp"
 
-msgid "疯子与追随者"
+msgid "lng_ocr_the_madman_and_the_follower"
 msgstr "The Madman and the Follower"
 
-msgid "疯跑滚轮"
+msgid "lng_ocr_mad_run_wheel"
 msgstr "Mad Run Wheel"
 
-msgid "登录"
+msgid "lng_ocr_login"
 msgstr "Login"
 
-msgid "登录/注册"
+msgid "lng_ocr_login_register"
 msgstr "Login / Register"
 
-msgid "登录记录"
+msgid "lng_ocr_login_records"
 msgstr "Login Records"
 
-msgid "登陆其他账号"
+msgid "lng_ocr_login_with_another_account"
 msgstr "Login with Another Account"
 
-msgid "白仔益生菌"
+msgid "lng_ocr_white_probiotics"
 msgstr "White Probiotics"
 
-msgid "白抵重工的代理人擅长挑选物资"
+msgid "lng_ocr_belobog_heavy_industries_agents_excel_at_picking"
 msgstr "Belobog Heavy Industries' Agents Excel at Picking Supplies"
 
-msgid "百炼重刃"
+msgid "lng_ocr_tempered_heavy_blade"
 msgstr "Tempered Heavy Blade"
 
-msgid "百通宝-周期"
+msgid "lng_ocr_baitong_bao_cycle"
 msgstr "Baitong Bao - Cycle"
 
-msgid "盗洞客"
+msgid "lng_ocr_hollow_raiders"
 msgstr "Hollow Raiders"
 
-msgid "盗洞客集会"
+msgid "lng_ocr_hollow_raiders_gathering"
 msgstr "Hollow Raiders Gathering"
 
-msgid "目前不需要支援"
+msgid "lng_ocr_no_support_needed_right_now"
 msgstr "No Support Needed Right Now"
 
-msgid "目标"
+msgid "lng_ocr_objective"
 msgstr "Objective"
 
-msgid "盲盒区域"
+msgid "lng_ocr_blind_box_area_acca97"
 msgstr "Blind Box Area"
 
-msgid "直接使用一点点"
+msgid "lng_ocr_use_a_little"
 msgstr "Use a Little"
 
-msgid "直接抢一个物资箱"
+msgid "lng_ocr_grab_a_supply_crate"
 msgstr "Grab a Supply Crate"
 
-msgid "直接离开"
+msgid "lng_ocr_leave_directly"
 msgstr "Leave Directly"
 
-msgid "直接购买物资"
+msgid "lng_ocr_buy_supplies_directly"
 msgstr "Buy Supplies Directly"
 
-msgid "直接进入"
+msgid "lng_ocr_enter_directly"
 msgstr "Enter Directly"
 
-msgid "直面恐惧"
+msgid "lng_ocr_face_the_fear"
 msgstr "Face the Fear"
 
-msgid "看向妮可"
+msgid "lng_ocr_look_at_nicole"
 msgstr "Look at Nicole"
 
-msgid "真心话与大冒险"
+msgid "lng_ocr_truth_or_dare"
 msgstr "Truth or Dare"
 
-msgid "真相"
+msgid "lng_ocr_truth_ec99a1"
 msgstr "Truth"
 
-msgid "真诚的赠品"
+msgid "lng_ocr_sincere_gift"
 msgstr "Sincere Gift"
 
-msgid "矩阵行动"
+msgid "lng_ocr_matrix_operation"
 msgstr "Matrix Operation"
 
-msgid "短锯霰弹枪"
+msgid "lng_ocr_short_saw_shotgun"
 msgstr "Short Saw Shotgun"
 
-msgid "石头"
+msgid "lng_ocr_rock"
 msgstr "Rock"
 
-msgid "石头剪子布高手"
+msgid "lng_ocr_rock_paper_scissors_master"
 msgstr "Rock Paper Scissors Master"
 
-msgid "矿石集运区"
+msgid "lng_ocr_ore_collection_zone"
 msgstr "Ore Collection Zone"
 
-msgid "矿脉旧墟"
+msgid "lng_ocr_old_ore_ruins"
 msgstr "Old Ore Ruins"
 
-msgid "研究"
+msgid "lng_ocr_research"
 msgstr "Research"
 
-msgid "研究显微镜"
+msgid "lng_ocr_study_microscope"
 msgstr "Study Microscope"
 
-msgid "砥砺同行"
+msgid "lng_ocr_through_thick_and_thin"
 msgstr "Through Thick and Thin"
 
-msgid "破产风险"
+msgid "lng_ocr_bankruptcy_risk"
 msgstr "Bankruptcy Risk"
 
-msgid "破军鸣铎"
+msgid "lng_ocr_pojuns_bell"
 msgstr "Pojun's Bell"
 
-msgid "破拆锤"
+msgid "lng_ocr_sledgehammer"
 msgstr "Sledgehammer"
 
-msgid "破损芯片"
+msgid "lng_ocr_damaged_chip"
 msgstr "Damaged Chip"
 
-msgid "破窗锤"
+msgid "lng_ocr_window_breaker"
 msgstr "Window Breaker"
 
-msgid "破门器"
+msgid "lng_ocr_door_breacher"
 msgstr "Door Breacher"
 
-msgid "确定"
+msgid "lng_ocr_confirm"
 msgstr "Confirm"
 
-msgid "确定并出战"
+msgid "lng_ocr_confirm_and_deploy"
 msgstr "Confirm and Deploy"
 
-msgid "确认"
+msgid "lng_ocr_confirm_e83a25"
 msgstr "Confirm"
 
-msgid "确认派驻"
+msgid "lng_ocr_confirm_assignment"
 msgstr "Confirm Assignment"
 
-msgid "确认继续"
+msgid "lng_ocr_confirm_to_continue"
 msgstr "Confirm to Continue"
 
-msgid "碳卡烤肉味"
+msgid "lng_ocr_carbon_card_bbq_flavor"
 msgstr "Carbon Card BBQ Flavor"
 
-msgid "磁力布"
+msgid "lng_ocr_magnetic_cloth"
 msgstr "Magnetic Cloth"
 
-msgid "磁吸飞镖"
+msgid "lng_ocr_magnetic_shuriken"
 msgstr "Magnetic Shuriken"
 
-msgid "磨牙玩具"
+msgid "lng_ocr_chew_toy"
 msgstr "Chew Toy"
 
-msgid "神奇礼帽"
+msgid "lng_ocr_magic_hat"
 msgstr "Magic Hat"
 
-msgid "神秘变身器"
+msgid "lng_ocr_mysterious_transmogrifier"
 msgstr "Mysterious Transmogrifier"
 
-msgid "祸首·通缉打手"
+msgid "lng_ocr_culprit_wanted_thug"
 msgstr "Culprit: Wanted Thug"
 
-msgid "福来梅饼"
+msgid "lng_ocr_fortunate_plum_cake"
 msgstr "Fortunate Plum Cake"
 
-msgid "离开"
+msgid "lng_ocr_leave"
 msgstr "Leave"
 
-msgid "私闯民宅是违反规定的吧"
+msgid "lng_ocr_trespassing_is_against_the_rules_right"
 msgstr "Trespassing is against the rules, right?"
 
-msgid "秋水洄鸣"
+msgid "lng_ocr_autumn_water_echo"
 msgstr "Autumn Water Echo"
 
-msgid "秋水洄鸣-a"
+msgid "lng_ocr_autumn_water_echo_a"
 msgstr "Autumn Water Echo-a"
 
-msgid "秋水洄鸣-b"
+msgid "lng_ocr_autumn_water_echo_b"
 msgstr "Autumn Water Echo-b"
 
-msgid "秘医"
+msgid "lng_ocr_mystic_doctor"
 msgstr "Mystic Doctor"
 
-msgid "秘密档案"
+msgid "lng_ocr_secret_files"
 msgstr "Secret Files"
 
-msgid "秘技·伞槌！"
+msgid "lng_ocr_secret_skill_umbrella_hammer"
 msgstr "Secret Skill: Umbrella Hammer!"
 
-msgid "秘技·伞槌！-a"
+msgid "lng_ocr_secret_skill_umbrella_hammer_a"
 msgstr "Secret Skill: Umbrella Hammer! - A"
 
-msgid "秘技·伞槌！-b"
+msgid "lng_ocr_secret_skill_umbrella_hammer_b"
 msgstr "Secret Skill: Umbrella Hammer! - B"
 
-msgid "积木城堡"
+msgid "lng_ocr_block_castle"
 msgstr "Block Castle"
 
-msgid "称手板砖"
+msgid "lng_ocr_handy_brick"
 msgstr "Handy Brick"
 
-msgid "秽息司祭"
+msgid "lng_ocr_defiled_priest"
 msgstr "Defiled Priest"
 
-msgid "秽息蚀者·阿瓦鲁斯"
+msgid "lng_ocr_defiled_eroder_avarus"
 msgstr "Defiled Eroder Avarus"
 
-msgid "秽息行者·蝎骸"
+msgid "lng_ocr_defiled_walker_scorpion_remains"
 msgstr "Defiled Walker: Scorpion Remains"
 
-msgid "秽蚀·狛野真斗"
+msgid "lng_ocr_corrupted_komano_masato"
 msgstr "Corrupted Komano Masato"
 
-msgid "稍作休息"
+msgid "lng_ocr_take_a_break"
 msgstr "Take a Break"
 
-msgid "稍微被侵蚀的物资也可以"
+msgid "lng_ocr_slightly_corrupted_supplies_are_fine"
 msgstr "Slightly Corrupted Supplies Are Fine"
 
-msgid "稳定牵制"
+msgid "lng_ocr_stable_containment"
 msgstr "Stable Containment"
 
-msgid "究极光耀圣剑"
+msgid "lng_ocr_ultimate_shining_holy_sword"
 msgstr "Ultimate Shining Holy Sword"
 
-msgid "空域戒戍者"
+msgid "lng_ocr_aerial_guardian"
 msgstr "Aerial Guardian"
 
-msgid "空泡摩咔"
+msgid "lng_ocr_bubble_mocha"
 msgstr "Bubble Mocha"
 
-msgid "空泡摩咔（淡）"
+msgid "lng_ocr_bubble_mocha_light"
 msgstr "Bubble Mocha (Light)"
 
-msgid "空洞"
+msgid "lng_ocr_hollow"
 msgstr "Hollow"
 
-msgid "空洞交响曲"
+msgid "lng_ocr_hollow_symphony"
 msgstr "Hollow Symphony"
 
-msgid "空洞墨利诺厄入口"
+msgid "lng_ocr_hollow_melinoe_entrance"
 msgstr "Hollow Melinoe Entrance"
 
-msgid "空电池"
+msgid "lng_ocr_empty_battery"
 msgstr "Empty Battery"
 
-msgid "立即启动「声波驱鼠程序」！"
+msgid "lng_ocr_start_sonic_rodent_repellent_immediately"
 msgstr "Start \"Sonic Rodent Repellent\" Immediately!"
 
-msgid "童真泡泡机"
+msgid "lng_ocr_innocent_bubble_machine"
 msgstr "Innocent Bubble Machine"
 
-msgid "第二章间章"
+msgid "lng_ocr_chapter_2_interlude"
 msgstr "Chapter 2 Interlude"
 
-msgid "等待猫又吧已经习惯了"
+msgid "lng_ocr_waiting_for_nekomata_already_used_to_it"
 msgstr "Waiting for Nekomata? Already Used To It."
 
-msgid "等级回馈"
+msgid "lng_ocr_level_rewards"
 msgstr "Level Rewards"
 
-msgid "等遇到大问题再找你帮忙"
+msgid "lng_ocr_ask_for_help_when_theres_a_big_problem"
 msgstr "Ask For Help When There's A Big Problem."
 
-msgid "筹码纸币"
+msgid "lng_ocr_token_bills"
 msgstr "Token Bills"
 
-msgid "简"
+msgid "lng_ocr_jane"
 msgstr "Jane"
 
-msgid "简单恢复"
+msgid "lng_ocr_simple_recovery"
 msgstr "Simple Recovery"
 
-msgid "简约低调"
+msgid "lng_ocr_minimalist"
 msgstr "Minimalist"
 
-msgid "算了算了"
+msgid "lng_ocr_never_mind"
 msgstr "Never Mind"
 
-msgid "篝火如家般温暖"
+msgid "lng_ocr_campfires_warmth"
 msgstr "Campfire's Warmth"
 
-msgid "篮球战术板"
+msgid "lng_ocr_basketball_playbook"
 msgstr "Basketball Playbook"
 
-msgid "篷搭建的临时补给点"
+msgid "lng_ocr_temporary_supply_point"
 msgstr "Temporary Supply Point"
 
-msgid "精准打击之印"
+msgid "lng_ocr_precision_strike_seal"
 msgstr "Precision Strike Seal"
 
-msgid "精选盲盒"
+msgid "lng_ocr_selected_blind_box"
 msgstr "Selected Blind Box"
 
-msgid "精锐邦布助手"
+msgid "lng_ocr_elite_bangboo_assistant_cbceeb"
 msgstr "Elite Bangboo Assistant"
 
-msgid "糊涂记账法"
+msgid "lng_ocr_messy_accounting"
 msgstr "Messy Accounting"
 
-msgid "紊乱麻醉弹"
+msgid "lng_ocr_disorder_anesthesia_bullet"
 msgstr "Disorder Anesthesia Bullet"
 
-msgid "索恩区"
+msgid "lng_ocr_thorn_district"
 msgstr "Thorn District"
 
-msgid "紧急撤离点"
+msgid "lng_ocr_emergency_evacuation_point_1ee6c5"
 msgstr "Emergency Evacuation Point"
 
-msgid "紧急避险"
+msgid "lng_ocr_emergency_evasion"
 msgstr "Emergency Evasion"
 
-msgid "红男爵-青柠味"
+msgid "lng_ocr_red_baron_lime_flavor"
 msgstr "Red Baron - Lime Flavor"
 
-msgid "红男爵隐藏款"
+msgid "lng_ocr_red_baron_hidden_edition"
 msgstr "Red Baron Hidden Edition"
 
-msgid "红茶拿提"
+msgid "lng_ocr_black_tea_latte"
 msgstr "Black Tea Latte"
 
-msgid "红茶拿提（浓）"
+msgid "lng_ocr_black_tea_latte_strong"
 msgstr "Black Tea Latte (Strong)"
 
-msgid "红茶拿提（淡）"
+msgid "lng_ocr_black_tea_latte_light"
 msgstr "Black Tea Latte (Light)"
 
-msgid "纸壳布"
+msgid "lng_ocr_cardboard_cloth"
 msgstr "Cardboard Cloth"
 
-msgid "纸袋布"
+msgid "lng_ocr_paper_bag_cloth"
 msgstr "Paper Bag Cloth"
 
-msgid "纸飞机"
+msgid "lng_ocr_paper_airplane"
 msgstr "Paper Airplane"
 
-msgid "织锦香囊"
+msgid "lng_ocr_brocade_sachet"
 msgstr "Brocade Sachet"
 
-msgid "终结"
+msgid "lng_ocr_end"
 msgstr "End"
 
-msgid "终结的决心"
+msgid "lng_ocr_determination_to_end"
 msgstr "Determination to End"
 
-msgid "经营"
+msgid "lng_ocr_manage"
 msgstr "Manage"
 
-msgid "经营状况"
+msgid "lng_ocr_business_status"
 msgstr "Business Status"
 
-msgid "结束后一定请你吃"
+msgid "lng_ocr_ill_treat_you_after_its_over"
 msgstr "I'll treat you after it's over"
 
-msgid "结束痛苦"
+msgid "lng_ocr_end_the_pain"
 msgstr "End the Pain"
 
-msgid "给与1个浓缩医疗"
+msgid "lng_ocr_give_1_concentrated_medical"
 msgstr "Give 1 Concentrated Medical"
 
-msgid "给与1个浓缩医疗Ⅱ型"
+msgid "lng_ocr_give_1_concentrated_medical_type_ii"
 msgstr "Give 1 Concentrated Medical Type II"
 
-msgid "给与1个集成补给或集成补给Ⅱ型"
+msgid "lng_ocr_grant_1_integrated_supply_or_integrated_supply_t"
 msgstr "Grant 1 Integrated Supply or Integrated Supply Type II"
 
-msgid "给他们一些物资"
+msgid "lng_ocr_give_them_some_supplies"
 msgstr "Give them some supplies"
 
-msgid "绝境"
+msgid "lng_ocr_desperate"
 msgstr "Desperate"
 
-msgid "绝对不要"
+msgid "lng_ocr_absolutely_no"
 msgstr "Absolutely No"
 
-msgid "绝杀球板"
+msgid "lng_ocr_kill_shot_paddle"
 msgstr "Kill Shot Paddle"
 
-msgid "绮梦度假村"
+msgid "lng_ocr_dream_resort"
 msgstr "Dream Resort"
 
-msgid "绯色鼓点"
+msgid "lng_ocr_crimson_drumbeat"
 msgstr "Crimson Drumbeat"
 
-msgid "绯色鼓点-a"
+msgid "lng_ocr_crimson_drumbeat_a"
 msgstr "Crimson Drumbeat-a"
 
-msgid "绯色鼓点-b"
+msgid "lng_ocr_crimson_drumbeat_b"
 msgstr "Crimson Drumbeat-b"
 
-msgid "绳匠传奇"
+msgid "lng_ocr_proxy_legend"
 msgstr "Proxy Legend"
 
-msgid "绳缚艺术"
+msgid "lng_ocr_rope_art"
 msgstr "Rope Art"
 
-msgid "绳网"
+msgid "lng_ocr_inter_knot"
 msgstr "Inter-Knot"
 
-msgid "绳网信用"
+msgid "lng_ocr_inter_knot_credits"
 msgstr "Inter-Knot Credits"
 
-msgid "绵延长笛"
+msgid "lng_ocr_extended_flute"
 msgstr "Extended Flute"
 
-msgid "绿耳机之谜"
+msgid "lng_ocr_the_mystery_of_the_green_earphones"
 msgstr "The Mystery of the Green Earphones"
 
-msgid "缆车-澄辉坪站"
+msgid "lng_ocr_cable_car_chenghui_station"
 msgstr "Cable Car - Chenghui Station"
 
-msgid "缝缝补补防御术"
+msgid "lng_ocr_patchwork_defense"
 msgstr "Patchwork Defense"
 
-msgid "缴纳血样"
+msgid "lng_ocr_submit_blood_sample"
 msgstr "Submit Blood Sample"
 
-msgid "缴纳齿轮硬币"
+msgid "lng_ocr_submit_gear_coins"
 msgstr "Submit Gear Coins"
 
-msgid "网球拍"
+msgid "lng_ocr_tennis_racket"
 msgstr "Tennis Racket"
 
-msgid "美工刀"
+msgid "lng_ocr_utility_knife"
 msgstr "Utility Knife"
 
-msgid "羽毛球"
+msgid "lng_ocr_shuttlecock"
 msgstr "Shuttlecock"
 
-msgid "羽毛逗猫棒"
+msgid "lng_ocr_feather_cat_teaser"
 msgstr "Feather Cat Teaser"
 
-msgid "翩飞神乐"
+msgid "lng_ocr_fluttering_divine_music"
 msgstr "Fluttering Divine Music"
 
-msgid "耀嘉音"
+msgid "lng_ocr_yao_jiayin"
 msgstr "Yao Jiayin"
 
-msgid "老式火柴盒"
+msgid "lng_ocr_old_matchbox"
 msgstr "Old Matchbox"
 
-msgid "老练的调查员"
+msgid "lng_ocr_veteran_investigator"
 msgstr "Veteran Investigator"
 
-msgid "聘用"
+msgid "lng_ocr_hire"
 msgstr "Hire"
 
-msgid "聚合徽标"
+msgid "lng_ocr_convergence_badge"
 msgstr "Convergence Badge"
 
-msgid "聚合鸣徽"
+msgid "lng_ocr_convergence_resonia"
 msgstr "Convergence Resonia"
 
-msgid "肌肉狂欢"
+msgid "lng_ocr_muscle_carnival"
 msgstr "Muscle Carnival"
 
-msgid "背包"
+msgid "lng_ocr_inventory"
 msgstr "Inventory"
 
-msgid "背包已满"
+msgid "lng_ocr_inventory_full"
 msgstr "Inventory Full"
 
-msgid "胡椒拿提"
+msgid "lng_ocr_pepper_latte"
 msgstr "Pepper Latte"
 
-msgid "胡椒拿提（淡）"
+msgid "lng_ocr_pepper_latte_mild"
 msgstr "Pepper Latte (Mild)"
 
-msgid "胧月清辉"
+msgid "lng_ocr_misty_moonlight"
 msgstr "Misty Moonlight"
 
-msgid "胧月清辉-a"
+msgid "lng_ocr_misty_moonlight_a"
 msgstr "Misty Moonlight - A"
 
-msgid "胧月清辉-b"
+msgid "lng_ocr_misty_moonlight_b"
 msgstr "Misty Moonlight - B"
 
-msgid "能换成补给物资援助吗"
+msgid "lng_ocr_can_i_exchange_for_supplies"
 msgstr "Can I exchange for supplies?"
 
-msgid "能量"
+msgid "lng_ocr_energy"
 msgstr "Energy"
 
-msgid "能量恢复器Ⅰ型"
+msgid "lng_ocr_energy_recovery_device_i"
 msgstr "Energy Recovery Device I"
 
-msgid "能量恢复器Ⅱ型"
+msgid "lng_ocr_energy_recovery_device_ii"
 msgstr "Energy Recovery Device II"
 
-msgid "能量献祭之印"
+msgid "lng_ocr_energy_sacrifice_seal"
 msgstr "Energy Sacrifice Seal"
 
-msgid "脉冲点火器"
+msgid "lng_ocr_pulse_igniter"
 msgstr "Pulse Igniter"
 
-msgid "脱离卡死"
+msgid "lng_ocr_unstuck"
 msgstr "Unstuck"
 
-msgid "自制狼牙棒"
+msgid "lng_ocr_homemade_spiked_club"
 msgstr "Homemade Spiked Club"
 
-msgid "自动"
+msgid "lng_ocr_auto"
 msgstr "Auto"
 
-msgid "自助索赔"
+msgid "lng_ocr_self_service_claim"
 msgstr "Self-Service Claim"
 
-msgid "自定义卡组1"
+msgid "lng_ocr_custom_deck_1"
 msgstr "Custom Deck 1"
 
-msgid "自定义卡组2"
+msgid "lng_ocr_custom_deck_2"
 msgstr "Custom Deck 2"
 
-msgid "自定义卡组3"
+msgid "lng_ocr_custom_deck_3"
 msgstr "Custom Deck 3"
 
-msgid "自定义卡组4"
+msgid "lng_ocr_custom_deck_4"
 msgstr "Custom Deck 4"
 
-msgid "自定义卡组5"
+msgid "lng_ocr_custom_deck_5"
 msgstr "Custom Deck 5"
 
-msgid "自定义模板"
+msgid "lng_ocr_custom_template"
 msgstr "Custom Template"
 
-msgid "自由蓝调 极地重金属"
+msgid "lng_ocr_freedom_blues_polar_metal"
 msgstr "Freedom Blues Polar Metal"
 
-msgid "自行车周围还有别的吗？"
+msgid "lng_ocr_is_there_anything_else_around_the_bicycle"
 msgstr "Is there anything else around the bicycle?"
 
-msgid "致命仪式"
+msgid "lng_ocr_deadly_ritual"
 msgstr "Deadly Ritual"
 
-msgid "致命仪式-a"
+msgid "lng_ocr_deadly_ritual_a"
 msgstr "Deadly Ritual - A"
 
-msgid "致命仪式-b"
+msgid "lng_ocr_deadly_ritual_b"
 msgstr "Deadly Ritual - B"
 
-msgid "致命回击之印"
+msgid "lng_ocr_deadly_counter_seal"
 msgstr "Deadly Counter Seal"
 
-msgid "野火镇"
+msgid "lng_ocr_wildfire_town"
 msgstr "Wildfire Town"
 
-msgid "般岳"
+msgid "lng_ocr_banyue"
 msgstr "Banyue"
 
-msgid "色雷斯人"
+msgid "lng_ocr_thracian"
 msgstr "Thracian"
 
-msgid "艾米莉安"
+msgid "lng_ocr_emilian"
 msgstr "Emilian"
 
-msgid "艾莲"
+msgid "lng_ocr_ellen_joe"
 msgstr "Ellen Joe"
 
-msgid "艾莲？该出发了！"
+msgid "lng_ocr_ellen_time_to_go"
 msgstr "Ellen? Time to go!"
 
-msgid "节能载具"
+msgid "lng_ocr_energy_saving_vehicle"
 msgstr "Energy-Saving Vehicle"
 
-msgid "芝托邦餐厅"
+msgid "lng_ocr_cheetopia_restaurant"
 msgstr "Cheetopia Restaurant"
 
-msgid "芭莱大厦前"
+msgid "lng_ocr_bale_building_front"
 msgstr "Bale Building Front"
 
-msgid "花店"
+msgid "lng_ocr_flower_shop"
 msgstr "Flower Shop"
 
-msgid "花费时间求情拿1个物资箱"
+msgid "lng_ocr_beg_for_1_supply_crate"
 msgstr "Beg for 1 Supply Crate"
 
-msgid "花间憩蜂"
+msgid "lng_ocr_resting_bee"
 msgstr "Resting Bee"
 
-msgid "花间雀"
+msgid "lng_ocr_sparrow_among_flowers"
 msgstr "Sparrow Among Flowers"
 
-msgid "苍角"
+msgid "lng_ocr_soukaku"
 msgstr "Soukaku"
 
-msgid "苍角，先垫垫肚子吧？"
+msgid "lng_ocr_soukaku_lets_have_a_snack"
 msgstr "Soukaku, let's have a snack?"
 
-msgid "茶歇时间到"
+msgid "lng_ocr_tea_break_time"
 msgstr "Tea Break Time!"
 
-msgid "茶歇时间到-a"
+msgid "lng_ocr_tea_break_time_a"
 msgstr "Tea Break Time - A"
 
-msgid "茶歇时间到-b"
+msgid "lng_ocr_tea_break_time_b"
 msgstr "Tea Break Time - B"
 
-msgid "荆刺镣铐之印"
+msgid "lng_ocr_mark_of_thorn_shackles"
 msgstr "Mark of Thorn Shackles"
 
-msgid "荒野地图"
+msgid "lng_ocr_wilderness_map"
 msgstr "Wilderness Map"
 
-msgid "荣耀同路"
+msgid "lng_ocr_glory_together"
 msgstr "Glory Together"
 
-msgid "莱卡恩"
+msgid "lng_ocr_lycaon"
 msgstr "Lycaon"
 
-msgid "莱姆尼安空洞"
+msgid "lng_ocr_lemnian_hollow"
 msgstr "Lemnian Hollow"
 
-msgid "莱特的口袋里"
+msgid "lng_ocr_in_lighters_pocket"
 msgstr "In Lighter's Pocket"
 
-msgid "获取大量受侵蚀的补给品"
+msgid "lng_ocr_obtain_large_amount_of_corrupted_supplies"
 msgstr "Obtain Large Amount of Corrupted Supplies"
 
-msgid "获取少量补给品"
+msgid "lng_ocr_obtain_small_amount_of_supplies"
 msgstr "Obtain Small Amount of Supplies"
 
-msgid "获得"
+msgid "lng_ocr_obtain"
 msgstr "Obtain"
 
-msgid "获得基础礼包"
+msgid "lng_ocr_obtain_basic_gift_pack"
 msgstr "Obtain Basic Gift Pack"
 
-msgid "获得武装物资"
+msgid "lng_ocr_obtain_gear_supplies"
 msgstr "Obtain Gear Supplies"
 
-msgid "获得鸣徽"
+msgid "lng_ocr_obtain_resonia"
 msgstr "Obtain Resonia"
 
-msgid "莽撞的勇士"
+msgid "lng_ocr_reckless_warrior"
 msgstr "Reckless Warrior"
 
-msgid "菜单"
+msgid "lng_ocr_menu"
 msgstr "Menu"
 
-msgid "菜单-更多功能"
+msgid "lng_ocr_menu_more_functions"
 msgstr "Menu - More Functions"
 
-msgid "葡萄味的压力对策"
+msgid "lng_ocr_grape_flavored_stress_reliever"
 msgstr "Grape-Flavored Stress Reliever"
 
-msgid "蓄势架子鼓"
+msgid "lng_ocr_charging_drum_kit"
 msgstr "Charging Drum Kit"
 
-msgid "蓄电甩棍"
+msgid "lng_ocr_charged_baton"
 msgstr "Charged Baton"
 
-msgid "薄荷黑咖"
+msgid "lng_ocr_peppermint_black_coffee"
 msgstr "Peppermint Black Coffee"
 
-msgid "藏品"
+msgid "lng_ocr_collectibles"
 msgstr "Collectibles"
 
-msgid "蛮横力士"
+msgid "lng_ocr_bully_brute"
 msgstr "Bully Brute"
 
-msgid "蜜瓜"
+msgid "lng_ocr_melon"
 msgstr "Melon"
 
-msgid "血样"
+msgid "lng_ocr_blood_sample"
 msgstr "Blood Sample"
 
-msgid "街区"
+msgid "lng_ocr_block"
 msgstr "Block"
 
-msgid "街头滑板"
+msgid "lng_ocr_street_skateboard"
 msgstr "Street Skateboard"
 
-msgid "袖中捷刃"
+msgid "lng_ocr_quick_blade"
 msgstr "Quick Blade"
 
-msgid "被甲弹头"
+msgid "lng_ocr_jacketed_bullet"
 msgstr "Jacketed Bullet"
 
-msgid "裂损驱动"
+msgid "lng_ocr_fractured_drive"
 msgstr "Fractured Drive"
 
-msgid "裂隙"
+msgid "lng_ocr_fissure_51419a"
 msgstr "Fissure"
 
-msgid "要调查什么呢"
+msgid "lng_ocr_what_would_you_like_to_investigate"
 msgstr "What would you like to investigate?"
 
-msgid "观众席板凳"
+msgid "lng_ocr_audience_bench"
 msgstr "Audience Bench"
 
-msgid "览海道"
+msgid "lng_ocr_lanhai_road"
 msgstr "Lanhai Road"
 
-msgid "认真修理一番"
+msgid "lng_ocr_fix_it_up_properly"
 msgstr "Fix It Up Properly"
 
-msgid "让1号队员离队体整"
+msgid "lng_ocr_let_team_member_1_rest"
 msgstr "Let team member 1 rest"
 
-msgid "让2号队员离队体整"
+msgid "lng_ocr_let_team_member_2_rest"
 msgstr "Let team member 2 rest"
 
-msgid "让3号队员离队体整"
+msgid "lng_ocr_let_team_member_3_rest"
 msgstr "Let team member 3 rest"
 
-msgid "训练"
+msgid "lng_ocr_training"
 msgstr "Training"
 
-msgid "记住毕业照上同学的名字"
+msgid "lng_ocr_remember_the_names_of_classmates_in_the_graduati"
 msgstr "Remember the Names of Classmates in the Graduation Photo"
 
-msgid "讴歌喧响之唇"
+msgid "lng_ocr_lip_of_the_resounding_ode"
 msgstr "Lip of the Resounding Ode"
 
-msgid "设置"
+msgid "lng_ocr_settings"
 msgstr "Settings"
 
-msgid "诡影疾袭"
+msgid "lng_ocr_shadow_swift_assault"
 msgstr "Shadow Swift Assault"
 
-msgid "诡影疾袭-a"
+msgid "lng_ocr_shadow_swift_assault_a"
 msgstr "Shadow Swift Assault - A"
 
-msgid "诡影疾袭-b"
+msgid "lng_ocr_shadow_swift_assault_b"
 msgstr "Shadow Swift Assault - B"
 
-msgid "诡术"
+msgid "lng_ocr_deception"
 msgstr "Deception"
 
-msgid "诡步与重壁"
+msgid "lng_ocr_deft_steps_and_heavy_walls"
 msgstr "Deft Steps and Heavy Walls"
 
-msgid "诡步轻甲"
+msgid "lng_ocr_light_armor_of_deft_steps"
 msgstr "Light Armor of Deft Steps"
 
-msgid "诡诈筹码"
+msgid "lng_ocr_deceptive_chips"
 msgstr "Deceptive Chips"
 
-msgid "询问特殊服务"
+msgid "lng_ocr_ask_about_special_service"
 msgstr "Ask About Special Service"
 
-msgid "详情"
+msgid "lng_ocr_details"
 msgstr "Details"
 
-msgid "调查专项"
+msgid "lng_ocr_special_investigation_27d131"
 msgstr "Special Investigation"
 
-msgid "调查协会补给站"
+msgid "lng_ocr_investigation_association_supply_station_eefa63"
 msgstr "Investigation Association Supply Station"
 
-msgid "调查员"
+msgid "lng_ocr_investigator"
 msgstr "Investigator"
 
-msgid "调查员培训课"
+msgid "lng_ocr_investigator_training_course"
 msgstr "Investigator Training Course"
 
-msgid "谑笑追戏"
+msgid "lng_ocr_teasing_chase"
 msgstr "Teasing Chase"
 
-msgid "谑笑追戏-a"
+msgid "lng_ocr_teasing_chase_a"
 msgstr "Teasing Chase-a"
 
-msgid "谑笑追戏-b"
+msgid "lng_ocr_teasing_chase_b"
 msgstr "Teasing Chase-b"
 
-msgid "谢谢你的好意下次一定"
+msgid "lng_ocr_thanks_for_the_offer_next_time_for_sure"
 msgstr "Thanks for the offer, next time for sure."
 
-msgid "谢谢可琳这次不用"
+msgid "lng_ocr_thanks_corin_not_this_time"
 msgstr "Thanks, Corin, not this time."
 
-msgid "谢谢露西但我能搞定"
+msgid "lng_ocr_thanks_lucy_but_i_can_handle_it"
 msgstr "Thanks, Lucy, but I can handle it."
 
-msgid "豪华服务我请你们"
+msgid "lng_ocr_luxury_service_my_treat"
 msgstr "Luxury service, my treat."
 
-msgid "账号密码"
+msgid "lng_ocr_account_password"
 msgstr "Account Password"
 
-msgid "账目屏知之印"
+msgid "lng_ocr_ledger_screen_seal_of_knowledge"
 msgstr "Ledger Screen Seal of Knowledge"
 
-msgid "购买"
+msgid "lng_ocr_purchase"
 msgstr "Purchase"
 
-msgid "贵宾的礼遇"
+msgid "lng_ocr_vip_treatment"
 msgstr "VIP Treatment"
 
-msgid "资源回收小组"
+msgid "lng_ocr_resource_recovery_team_42cfea"
 msgstr "Resource Recovery Team"
 
-msgid "资源置换"
+msgid "lng_ocr_resource_exchange"
 msgstr "Resource Exchange"
 
-msgid "赏金专项"
+msgid "lng_ocr_bounty_special"
 msgstr "Bounty Special"
 
-msgid "赤红莫库斯"
+msgid "lng_ocr_crimson_moccus"
 msgstr "Crimson Moccus"
 
-msgid "超级物资"
+msgid "lng_ocr_super_supplies"
 msgstr "Super Supplies"
 
-msgid "超越绝境之志"
+msgid "lng_ocr_will_to_transcend_despair"
 msgstr "Will to Transcend Despair"
 
-msgid "超频机敏模式"
+msgid "lng_ocr_overclocked_agile_mode"
 msgstr "Overclocked Agile Mode"
 
-msgid "跟其他独立调查员沟通"
+msgid "lng_ocr_communicate_with_other_independent_investigators"
 msgstr "Communicate with other independent investigators."
 
-msgid "跟随他前进"
+msgid "lng_ocr_follow_him_forward"
 msgstr "Follow him forward."
 
-msgid "跳过"
+msgid "lng_ocr_skip"
 msgstr "Skip"
 
-msgid "身份检查"
+msgid "lng_ocr_identity_check"
 msgstr "Identity Check"
 
-msgid "身体康复训练"
+msgid "lng_ocr_physical_rehab_training"
 msgstr "Physical Rehab Training"
 
-msgid "车库"
+msgid "lng_ocr_garage"
 msgstr "Garage"
 
-msgid "转身就跑"
+msgid "lng_ocr_turn_and_run"
 msgstr "Turn and Run"
 
-msgid "轻型扳手"
+msgid "lng_ocr_light_wrench"
 msgstr "Light Wrench"
 
-msgid "轻盈花剑"
+msgid "lng_ocr_light_foil"
 msgstr "Light Foil"
 
-msgid "轻质枪托"
+msgid "lng_ocr_light_stock"
 msgstr "Light Stock"
 
-msgid "轻飘飘的物资箱"
+msgid "lng_ocr_floating_supply_box"
 msgstr "Floating Supply Box"
 
-msgid "输入密码"
+msgid "lng_ocr_enter_password"
 msgstr "Enter Password"
 
-msgid "辛苦了兄弟下次一起"
+msgid "lng_ocr_thanks_bro_next_time"
 msgstr "Thanks, bro. Next time."
 
-msgid "迅刃回旋"
+msgid "lng_ocr_swift_blade_spin"
 msgstr "Swift Blade Spin"
 
-msgid "迅刃回旋-a"
+msgid "lng_ocr_swift_blade_spin_a"
 msgstr "Swift Blade Spin-a"
 
-msgid "迅刃回旋-b"
+msgid "lng_ocr_swift_blade_spin_b"
 msgstr "Swift Blade Spin-b"
 
-msgid "过期会员卡"
+msgid "lng_ocr_expired_membership_card"
 msgstr "Expired Membership Card"
 
-msgid "过载分流"
+msgid "lng_ocr_overload_shunt"
 msgstr "Overload Shunt"
 
-msgid "过载驱动"
+msgid "lng_ocr_overload_drive"
 msgstr "Overload Drive"
 
-msgid "运动护目镜"
+msgid "lng_ocr_sports_goggles"
 msgstr "Sports Goggles"
 
-msgid "近海石礁"
+msgid "lng_ocr_offshore_reef"
 msgstr "Offshore Reef"
 
-msgid "近身突刺"
+msgid "lng_ocr_close_range_thrust"
 msgstr "Close Range Thrust"
 
-msgid "返回"
+msgid "lng_ocr_return"
 msgstr "Return"
 
-msgid "返场时刻"
+msgid "lng_ocr_encore"
 msgstr "Encore"
 
-msgid "还不到常胜冠军出马的时候"
+msgid "lng_ocr_its_not_time_for_the_ever_victorious_champion_to"
 msgstr "It's not time for the Ever-Victorious Champion to step in."
 
-msgid "还不用请出白祇重工"
+msgid "lng_ocr_no_need_to_call_in_belobog_heavy_industries"
 msgstr "No need to call in Belobog Heavy Industries."
 
-msgid "还是离开吧"
+msgid "lng_ocr_leave_bd612a"
 msgstr "Leave"
 
-msgid "还是算了"
+msgid "lng_ocr_never_mind_58d2b5"
 msgstr "Never mind."
 
-msgid "还有别的物资吗"
+msgid "lng_ocr_any_other_supplies"
 msgstr "Any other supplies?"
 
-msgid "还没到偷懒的时间"
+msgid "lng_ocr_not_time_to_slack_off_yet"
 msgstr "Not time to slack off yet."
 
-msgid "这些人是安比的朋友？"
+msgid "lng_ocr_are_these_anbys_friends"
 msgstr "Are these Anby's friends?"
 
-msgid "这些家伙绝对认错人了吧？"
+msgid "lng_ocr_these_guys_must_have_the_wrong_person"
 msgstr "These guys must have the wrong person."
 
-msgid "这次不用快回去吃饭吧"
+msgid "lng_ocr_no_need_to_rush_back_for_dinner_this_time"
 msgstr "No need to rush back for dinner this time."
 
-msgid "这次没有研究的机会"
+msgid "lng_ocr_no_chance_to_research_this_time"
 msgstr "No chance to research this time."
 
-msgid "这点小事不用专家出马"
+msgid "lng_ocr_this_little_thing_doesnt_need_an_expert"
 msgstr "This little thing doesn't need an expert."
 
-msgid "进入游戏"
+msgid "lng_ocr_enter_game"
 msgstr "Enter Game"
 
-msgid "进行信号源分析"
+msgid "lng_ocr_conduct_signal_source_analysis"
 msgstr "Conduct Signal Source Analysis"
 
-msgid "远海极钓"
+msgid "lng_ocr_deep_sea_fishing"
 msgstr "Deep Sea Fishing"
 
-msgid "迷你沙袋"
+msgid "lng_ocr_mini_sandbag"
 msgstr "Mini Sandbag"
 
-msgid "迷你雪橇"
+msgid "lng_ocr_mini_sled"
 msgstr "Mini Sled"
 
-msgid "迷失之地"
+msgid "lng_ocr_lost_void"
 msgstr "Lost Void"
 
-msgid "迷失之地-入口"
+msgid "lng_ocr_lost_void_entrance"
 msgstr "Lost Void - Entrance"
 
-msgid "追踪"
+msgid "lng_ocr_track"
 msgstr "Track"
 
-msgid "退出"
+msgid "lng_ocr_exit"
 msgstr "Exit"
 
-msgid "退出战斗"
+msgid "lng_ocr_exit_battle"
 msgstr "Exit Battle"
 
-msgid "退出登录"
+msgid "lng_ocr_logout"
 msgstr "Logout"
 
-msgid "适度消费"
+msgid "lng_ocr_spend_moderately"
 msgstr "Spend Moderately"
 
-msgid "选个最便宜的"
+msgid "lng_ocr_choose_the_cheapest"
 msgstr "Choose the Cheapest"
 
-msgid "选个豪华服务"
+msgid "lng_ocr_choose_the_luxury_service"
 msgstr "Choose the Luxury Service"
 
-msgid "选择"
+msgid "lng_ocr_select"
 msgstr "Select"
 
-msgid "选择1枚诡术鸣徽"
+msgid "lng_ocr_select_1_trick_resonia"
 msgstr "Select 1 Trick Resonia"
 
-msgid "选择宣传员"
+msgid "lng_ocr_select_promoter"
 msgstr "Select Promoter"
 
-msgid "通用"
+msgid "lng_ocr_general"
 msgstr "General"
 
-msgid "通过夹缝离开"
+msgid "lng_ocr_exit_through_the_crevice"
 msgstr "Exit Through the Crevice"
 
-msgid "通道"
+msgid "lng_ocr_passage_e4f52e"
 msgstr "Passage"
 
-msgid "速度与亲情"
+msgid "lng_ocr_speed_and_family"
 msgstr "Speed and Family"
 
-msgid "邂逅"
+msgid "lng_ocr_encounter"
 msgstr "Encounter"
 
-msgid "那就拜托你了"
+msgid "lng_ocr_then_ill_leave_it_to_you"
 msgstr "Then I'll leave it to you."
 
-msgid "那样很快会被盯上的！"
+msgid "lng_ocr_thatll_get_you_noticed_quickly"
 msgstr "That'll get you noticed quickly!"
 
-msgid "那自行车的主人呢？"
+msgid "lng_ocr_what_about_the_owner_of_the_bicycle"
 msgstr "What about the owner of the bicycle?"
 
-msgid "邦巢柜"
+msgid "lng_ocr_bangboo_cabinet"
 msgstr "Bangboo Cabinet"
 
-msgid "邦布"
+msgid "lng_ocr_bangboo"
 msgstr "Bangboo"
 
-msgid "邦布抱枕"
+msgid "lng_ocr_bangboo_pillow"
 msgstr "Bangboo Pillow"
 
-msgid "邦布插件"
+msgid "lng_ocr_bangboo_plug"
 msgstr "Bangboo Plug"
 
-msgid "邦布插件包"
+msgid "lng_ocr_bangboo_plug_pack"
 msgstr "Bangboo Plug Pack"
 
-msgid "邦布的秘宝"
+msgid "lng_ocr_bangboos_secret_treasure"
 msgstr "Bangboo's Secret Treasure"
 
-msgid "邦布赐予我力量"
+msgid "lng_ocr_bangboo_grant_me_strength"
 msgstr "Bangboo Grant Me Strength"
 
-msgid "邮件"
+msgid "lng_ocr_mail"
 msgstr "Mail"
 
-msgid "邻里心愿"
+msgid "lng_ocr_neighborhood_wishes"
 msgstr "Neighborhood Wishes"
 
-msgid "邻里街坊"
+msgid "lng_ocr_neighborhood"
 msgstr "Neighborhood"
 
-msgid "醒醒！艾莲！！！"
+msgid "lng_ocr_wake_up_ellen"
 msgstr "Wake Up! Ellen!!!"
 
-msgid "采矿作业区"
+msgid "lng_ocr_mining_zone"
 msgstr "Mining Zone"
 
-msgid "释电手套"
+msgid "lng_ocr_shock_gloves"
 msgstr "Shock Gloves"
 
-msgid "里面装了什么好喝的"
+msgid "lng_ocr_whats_in_that_tasty_drink"
 msgstr "What's in that tasty drink?"
 
-msgid "重击鼓槌"
+msgid "lng_ocr_heavy_drumstick"
 msgstr "Heavy Drumstick"
 
-msgid "重播"
+msgid "lng_ocr_replay"
 msgstr "Replay"
 
-msgid "重播合成器"
+msgid "lng_ocr_replay_synthesizer"
 msgstr "Replay Synthesizer"
 
-msgid "重新开始"
+msgid "lng_ocr_restart"
 msgstr "Restart"
 
-msgid "重试"
+msgid "lng_ocr_retry"
 msgstr "Retry"
 
-msgid "金牌调解师"
+msgid "lng_ocr_gold_medal_mediator"
 msgstr "Gold Medal Mediator"
 
-msgid "金钱攻势"
+msgid "lng_ocr_money_offensive"
 msgstr "Money Offensive"
 
-msgid "金钱攻势·强化版"
+msgid "lng_ocr_money_offensive_enhanced"
 msgstr "Money Offensive: Enhanced"
 
-msgid "金鱼躲避屋"
+msgid "lng_ocr_goldfish_dodge_house"
 msgstr "Goldfish Dodge House"
 
-msgid "鎏金旋刃"
+msgid "lng_ocr_gilded_spinblade"
 msgstr "Gilded Spinblade"
 
-msgid "鎏金旋刃-a"
+msgid "lng_ocr_gilded_spinblade_a"
 msgstr "Gilded Spinblade-a"
 
-msgid "鎏金旋刃-b"
+msgid "lng_ocr_gilded_spinblade_b"
 msgstr "Gilded Spinblade-b"
 
-msgid "钢制于锯"
+msgid "lng_ocr_steel_saw"
 msgstr "Steel Saw"
 
-msgid "钻入狭缝通道"
+msgid "lng_ocr_drill_into_the_crevice_passage"
 msgstr "Drill into the Crevice Passage"
 
-msgid "铁律与狂徒"
+msgid "lng_ocr_iron_law_and_the_rogue"
 msgstr "Iron Law and the Rogue"
 
-msgid "银心的鸣破"
+msgid "lng_ocr_silver_hearts_blast"
 msgstr "Silver Heart's Blast"
 
-msgid "锈蚀音擎"
+msgid "lng_ocr_rusty_w_engine"
 msgstr "Rusty W-Engine"
 
-msgid "锐牙与钝斧"
+msgid "lng_ocr_sharp_teeth_and_blunt_axes"
 msgstr "Sharp Teeth and Blunt Axes"
 
-msgid "锯木盘"
+msgid "lng_ocr_sawblade"
 msgstr "Sawblade"
 
-msgid "锯片驾驶指南"
+msgid "lng_ocr_blade_driving_guide"
 msgstr "Blade Driving Guide"
 
-msgid "锵鸣琳琅"
+msgid "lng_ocr_clang_and_bang"
 msgstr "Clang and Bang"
 
-msgid "锵鸣琳琅-a"
+msgid "lng_ocr_clang_and_bang_a"
 msgstr "Clang and Bang-a"
 
-msgid "锵鸣琳琅-b"
+msgid "lng_ocr_clang_and_bang_b"
 msgstr "Clang and Bang-b"
 
-msgid "镀剂专项"
+msgid "lng_ocr_plating_special"
 msgstr "Plating Special"
 
-msgid "镇风地"
+msgid "lng_ocr_windbreak_ground"
 msgstr "Windbreak Ground"
 
-msgid "镜花匿影"
+msgid "lng_ocr_mirror_flower_hidden_shadow"
 msgstr "Mirror Flower Hidden Shadow"
 
-msgid "镜花匿影-a"
+msgid "lng_ocr_mirror_flower_hidden_shadow_a"
 msgstr "Mirror Flower Hidden Shadow-a"
 
-msgid "镜花匿影-b"
+msgid "lng_ocr_mirror_flower_hidden_shadow_b"
 msgstr "Mirror Flower Hidden Shadow-b"
 
-msgid "长柄草叉"
+msgid "lng_ocr_long_handled_pitchfork"
 msgstr "Long-handled Pitchfork"
 
-msgid "门扉禁闭-侵蚀"
+msgid "lng_ocr_door_lockdown_erosion"
 msgstr "Door Lockdown - Erosion"
 
-msgid "门扉禁闭-善战"
+msgid "lng_ocr_door_lockdown_combat"
 msgstr "Door Lockdown - Combat"
 
-msgid "门扉禁闭-财富"
+msgid "lng_ocr_door_lockdown_wealth"
 msgstr "Door Lockdown - Wealth"
 
-msgid "闪避"
+msgid "lng_ocr_dodge"
 msgstr "Dodge"
 
-msgid "防切割手套"
+msgid "lng_ocr_cut_resistant_gloves"
 msgstr "Cut-resistant Gloves"
 
-msgid "防卫军后勤站"
+msgid "lng_ocr_defense_force_logistics_station_58955e"
 msgstr "Defense Force Logistics Station"
 
-msgid "防卫军的做法"
+msgid "lng_ocr_defense_forces_method"
 msgstr "Defense Force's Method"
 
-msgid "防寒睡袋"
+msgid "lng_ocr_cold_weather_sleeping_bag"
 msgstr "Cold-weather Sleeping Bag"
 
-msgid "防护"
+msgid "lng_ocr_protection"
 msgstr "Protection"
 
-msgid "防护头盔"
+msgid "lng_ocr_protective_helmet"
 msgstr "Protective Helmet"
 
-msgid "防护安全带"
+msgid "lng_ocr_safety_harness"
 msgstr "Safety Harness"
 
-msgid "防护战术交流"
+msgid "lng_ocr_protective_tactical_exchange"
 msgstr "Protective Tactical Exchange"
 
-msgid "防护演练"
+msgid "lng_ocr_protective_drill"
 msgstr "Protective Drill"
 
-msgid "防护音圈试验"
+msgid "lng_ocr_protective_voice_coil_test"
 msgstr "Protective Voice Coil Test"
 
-msgid "防暴叉"
+msgid "lng_ocr_riot_fork"
 msgstr "Riot Fork"
 
-msgid "防暴头盔"
+msgid "lng_ocr_riot_helmet"
 msgstr "Riot Helmet"
 
-msgid "防爆盾"
+msgid "lng_ocr_blast_shield"
 msgstr "Blast Shield"
 
-msgid "防身电击器"
+msgid "lng_ocr_self_defense_stunner"
 msgstr "Self-defense Stunner"
 
-msgid "阵痛激素"
+msgid "lng_ocr_contraction_hormone"
 msgstr "Contraction Hormone"
 
-msgid "阿全"
+msgid "lng_ocr_a_quan"
 msgstr "A Quan"
 
-msgid "阿崔巡查"
+msgid "lng_ocr_officer_cuis_patrol"
 msgstr "Officer Cui's Patrol"
 
-msgid "阿朔"
+msgid "lng_ocr_ashuo"
 msgstr "Ashuo"
 
-msgid "附赠CD"
+msgid "lng_ocr_bonus_cd"
 msgstr "Bonus CD"
 
-msgid "降压条款"
+msgid "lng_ocr_depressurization_clause"
 msgstr "Depressurization Clause"
 
-msgid "限时战斗"
+msgid "lng_ocr_timed_battle_399f86"
 msgstr "Timed Battle"
 
-msgid "陶瓷花瓶"
+msgid "lng_ocr_ceramic_vase"
 msgstr "Ceramic Vase"
 
-msgid "随便观"
+msgid "lng_ocr_suibian_temple"
 msgstr "Suibian Temple"
 
-msgid "随便观-入口"
+msgid "lng_ocr_suibian_temple_entrance"
 msgstr "Suibian Temple - Entrance"
 
-msgid "随便观外庭"
+msgid "lng_ocr_suibian_temple_outer_courtyard"
 msgstr "Suibian Temple Outer Courtyard"
 
-msgid "随性的打听消息"
+msgid "lng_ocr_casual_inquiry"
 msgstr "Casual Inquiry"
 
-msgid "随机交换"
+msgid "lng_ocr_random_exchange"
 msgstr "Random Exchange"
 
-msgid "随机获得一枚S级或A级以太类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_ether_resonia"
 msgstr "Randomly obtain one S or A rank Ether Resonia"
 
-msgid "随机获得一枚S级或A级决斗类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_duel_resonia"
 msgstr "Randomly obtain one S or A rank Duel Resonia"
 
-msgid "随机获得一枚S级或A级冻结类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_freeze_resonia"
 msgstr "Randomly obtain one S or A rank Freeze Resonia"
 
-msgid "随机获得一枚S级或A级引燃类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_burn_resonia"
 msgstr "Randomly obtain one S or A rank Burn Resonia"
 
-msgid "随机获得一枚S级或A级强袭类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_assault_resonia"
 msgstr "Randomly obtain one S or A rank Assault Resonia"
 
-msgid "随机获得一枚S级或A级感电类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_shock_resonia"
 msgstr "Randomly obtain one S or A rank Shock Resonia"
 
-msgid "随机获得一枚S级或A级护盾类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_shield_resonia"
 msgstr "Randomly obtain one S or A rank Shield Resonia"
 
-msgid "随机获得一枚S级或A级支援类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_support_resonia"
 msgstr "Randomly obtain one S or A rank Support Resonia"
 
-msgid "随机获得一枚S级或A级暴击类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_crit_resonia"
 msgstr "Randomly obtain one S or A rank Crit Resonia"
 
-msgid "随机获得一枚S级或A级能量类型鸣微"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_energy_resonia"
 msgstr "Randomly obtain one S or A rank Energy Resonia"
 
-msgid "随机获得一枚S级或A级通用类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_universal_resoni"
 msgstr "Randomly obtain one S or A rank Universal Resonia"
 
-msgid "随机获得一枚S级或A级闪避类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_dodge_resonia"
 msgstr "Randomly obtain one S or A rank Dodge Resonia"
 
-msgid "随机获得一枚S级或A级顽强类型鸣徽"
+msgid "lng_ocr_randomly_obtain_one_s_or_a_rank_fortitude_resoni"
 msgstr "Randomly obtain one S or A rank Fortitude Resonia"
 
-msgid "难度"
+msgid "lng_ocr_difficulty"
 msgstr "Difficulty"
 
-msgid "雅努斯区"
+msgid "lng_ocr_janus_zone"
 msgstr "Janus Zone"
 
-msgid "雪兔梦游仙境 囚徒手记"
+msgid "lng_ocr_snow_hares_wonderland_prisoners_notes"
 msgstr "Snow Hare's Wonderland: Prisoner's Notes"
 
-msgid "雪暴修剪法"
+msgid "lng_ocr_snowstorm_pruning_method"
 msgstr "Snowstorm Pruning Method"
 
-msgid "零号业绩"
+msgid "lng_ocr_zero_performance"
 msgstr "Zero Performance"
 
-msgid "零号空洞"
+msgid "lng_ocr_hollow_zero"
 msgstr "Hollow Zero"
 
-msgid "零号银行"
+msgid "lng_ocr_zero_bank_766192"
 msgstr "Zero Bank"
 
-msgid "雷光电戟"
+msgid "lng_ocr_thunderbolt_halberd"
 msgstr "Thunderbolt Halberd"
 
-msgid "雾汐回涌"
+msgid "lng_ocr_mist_tide_reflux"
 msgstr "Mist Tide Reflux"
 
-msgid "雾汐回涌-a"
+msgid "lng_ocr_mist_tide_reflux_a"
 msgstr "Mist Tide Reflux - a"
 
-msgid "雾汐回涌-b"
+msgid "lng_ocr_mist_tide_reflux_b"
 msgstr "Mist Tide Reflux - b"
 
-msgid "需要缓解侵蚀症状的物资"
+msgid "lng_ocr_supplies_needed_to_alleviate_corrosion_symptoms"
 msgstr "Supplies Needed to Alleviate Corrosion Symptoms"
 
-msgid "震星迪斯科 雷暴重金属"
+msgid "lng_ocr_shockstar_disco_thunderstorm_heavy_metal"
 msgstr "Shockstar Disco: Thunderstorm Heavy Metal"
 
-msgid "震荡拳套"
+msgid "lng_ocr_shock_gloves_19f158"
 msgstr "Shock Gloves"
 
-msgid "霓虹协奏"
+msgid "lng_ocr_neon_concerto"
 msgstr "Neon Concerto"
 
-msgid "霓虹协奏-a"
+msgid "lng_ocr_neon_concerto_a"
 msgstr "Neon Concerto - a"
 
-msgid "霓虹协奏-b"
+msgid "lng_ocr_neon_concerto_b"
 msgstr "Neon Concerto - b"
 
-msgid "霓虹可乐"
+msgid "lng_ocr_neon_cola"
 msgstr "Neon Cola"
 
-msgid "霜月残雪"
+msgid "lng_ocr_frost_moons_remnant_snow"
 msgstr "Frost Moon's Remnant Snow"
 
-msgid "霜炎烈灼"
+msgid "lng_ocr_frostfire_blaze"
 msgstr "Frostfire Blaze"
 
-msgid "霜炎烈灼-a"
+msgid "lng_ocr_frostfire_blaze_a"
 msgstr "Frostfire Blaze - a"
 
-msgid "霜炎烈灼-b"
+msgid "lng_ocr_frostfire_blaze_b"
 msgstr "Frostfire Blaze - b"
 
-msgid "霜芒重奏"
+msgid "lng_ocr_frostlight_reprise"
 msgstr "Frostlight Reprise"
 
-msgid "霜芒重奏-a"
+msgid "lng_ocr_frostlight_reprise_a"
 msgstr "Frostlight Reprise - a"
 
-msgid "霜芒重奏-b"
+msgid "lng_ocr_frostlight_reprise_b"
 msgstr "Frostlight Reprise - b"
 
-msgid "霜锋缚杀"
+msgid "lng_ocr_frost_blade_bind"
 msgstr "Frost Blade Bind"
 
-msgid "霜锋缚杀-a"
+msgid "lng_ocr_frost_blade_bind_a"
 msgstr "Frost Blade Bind - a"
 
-msgid "霜锋缚杀-b"
+msgid "lng_ocr_frost_blade_bind_b"
 msgstr "Frost Blade Bind - b"
 
-msgid "露西"
+msgid "lng_ocr_lucy"
 msgstr "Lucy"
 
-msgid "霸主同行"
+msgid "lng_ocr_overlords_company"
 msgstr "Overlord's Company"
 
-msgid "青鸾贯影"
+msgid "lng_ocr_azure_phoenix_piercing_shadow"
 msgstr "Azure Phoenix Piercing Shadow"
 
-msgid "青鸾贯影-a"
+msgid "lng_ocr_azure_phoenix_piercing_shadow_a"
 msgstr "Azure Phoenix Piercing Shadow - a"
 
-msgid "青鸾贯影-b"
+msgid "lng_ocr_azure_phoenix_piercing_shadow_b"
 msgstr "Azure Phoenix Piercing Shadow - b"
 
-msgid "静电现象"
+msgid "lng_ocr_static_phenomenon"
 msgstr "Static Phenomenon"
 
-msgid "靠你了安东"
+msgid "lng_ocr_counting_on_you_anton"
 msgstr "Counting on You, Anton"
 
-msgid "面子的力量"
+msgid "lng_ocr_the_power_of_face"
 msgstr "The Power of Face"
 
-msgid "靶向抗体"
+msgid "lng_ocr_targeted_antibody"
 msgstr "Targeted Antibody"
 
-msgid "音像店"
+msgid "lng_ocr_random_play_7496fb"
 msgstr "Random Play"
 
-msgid "音擎专项"
+msgid "lng_ocr_w_engine_special"
 msgstr "W-Engine Special"
 
-msgid "音擎仓库"
+msgid "lng_ocr_w_engine_warehouse_edc760"
 msgstr "W-Engine Warehouse"
 
-msgid "音擎改装"
+msgid "lng_ocr_w_engine_modification"
 msgstr "W-Engine Modification"
 
-msgid "音擎经验"
+msgid "lng_ocr_w_engine_exp"
 msgstr "W-Engine EXP"
 
-msgid "顶楼"
+msgid "lng_ocr_rooftop"
 msgstr "Rooftop"
 
-msgid "顽劣追袭"
+msgid "lng_ocr_vicious_pursuit"
 msgstr "Vicious Pursuit"
 
-msgid "顽强"
+msgid "lng_ocr_tenacity"
 msgstr "Tenacity"
 
-msgid "预备出战"
+msgid "lng_ocr_prepare_for_battle"
 msgstr "Prepare for Battle"
 
-msgid "预备编队"
+msgid "lng_ocr_prepare_team"
 msgstr "Prepare Team"
 
-msgid "领取"
+msgid "lng_ocr_claim"
 msgstr "Claim"
 
-msgid "领取存款返利"
+msgid "lng_ocr_claim_deposit_rebate"
 msgstr "Claim Deposit Rebate"
 
-msgid "风切测试"
+msgid "lng_ocr_wind_shear_test"
 msgstr "Wind Shear Test"
 
-msgid "风属性"
+msgid "lng_ocr_wind"
 msgstr "Wind"
 
-msgid "飓风飞椅"
+msgid "lng_ocr_hurricane_chair"
 msgstr "Hurricane Chair"
 
-msgid "飙速布"
+msgid "lng_ocr_speed_bangboo"
 msgstr "Speed Bangboo"
 
-msgid "飞靶布"
+msgid "lng_ocr_target_bangboo"
 msgstr "Target Bangboo"
 
-msgid "饭前运动"
+msgid "lng_ocr_exercise_before_meals"
 msgstr "Exercise Before Meals"
 
-msgid "饮茶仙"
+msgid "lng_ocr_tea_master"
 msgstr "Tea Master"
 
-msgid "饮茶仙宴会厅"
+msgid "lng_ocr_tea_master_banquet_hall"
 msgstr "Tea Master Banquet Hall"
 
-msgid "馅饼天降"
+msgid "lng_ocr_pies_from_heaven"
 msgstr "Pies from Heaven"
 
-msgid "香氛蜡烛"
+msgid "lng_ocr_scented_candle"
 msgstr "Scented Candle"
 
-msgid "驱动仓库"
+msgid "lng_ocr_drive_disc_storage"
 msgstr "Drive Disc Storage"
 
-msgid "驱动盘拆解"
+msgid "lng_ocr_dismantle_drive_discs"
 msgstr "Dismantle Drive Discs"
 
-msgid "驱动盘数量已达到可拥有上限"
+msgid "lng_ocr_drive_disc_count_has_reached_the_maximum_limit"
 msgstr "Drive Disc count has reached the maximum limit"
 
-msgid "驱动盘经验"
+msgid "lng_ocr_drive_disc_exp"
 msgstr "Drive Disc EXP"
 
-msgid "骑士布"
+msgid "lng_ocr_knight_bangboo"
 msgstr "Knight Bangboo"
 
-msgid "高压绝缘靴"
+msgid "lng_ocr_high_voltage_insulated_boots"
 msgstr "High-Voltage Insulated Boots"
 
-msgid "高压风险"
+msgid "lng_ocr_high_voltage_risk"
 msgstr "High-Voltage Risk"
 
-msgid "高坂"
+msgid "lng_ocr_kousaka"
 msgstr "Kousaka"
 
-msgid "高塔与巨炮"
+msgid "lng_ocr_the_tower_and_the_cannon"
 msgstr "The Tower and the Cannon"
 
-msgid "高效保险杠"
+msgid "lng_ocr_efficient_bumper"
 msgstr "Efficient Bumper"
 
-msgid "高效时刻"
+msgid "lng_ocr_efficient_moment"
 msgstr "Efficient Moment"
 
-msgid "高效清洁法"
+msgid "lng_ocr_efficient_cleaning_method"
 msgstr "Efficient Cleaning Method"
 
-msgid "高效清洁法-a"
+msgid "lng_ocr_efficient_cleaning_method_a"
 msgstr "Efficient Cleaning Method-A"
 
-msgid "高效清洁法-b"
+msgid "lng_ocr_efficient_cleaning_method_b"
 msgstr "Efficient Cleaning Method-B"
 
-msgid "高档冰桶"
+msgid "lng_ocr_premium_ice_bucket"
 msgstr "Premium Ice Bucket"
 
-msgid "高爆于雷"
+msgid "lng_ocr_explosion_amid_thunder"
 msgstr "Explosion Amid Thunder"
 
-msgid "高频通讯器"
+msgid "lng_ocr_high_frequency_communicator"
 msgstr "High-Frequency Communicator"
 
-msgid "鬼鬼祟祟的学者"
+msgid "lng_ocr_sneaky_scholar"
 msgstr "Sneaky Scholar"
 
-msgid "魇缚者·叶释渊"
+msgid "lng_ocr_yanfuzhe_ye_shiyuan"
 msgstr "Yanfuzhe: Ye Shiyuan"
 
-msgid "魔术手套"
+msgid "lng_ocr_magic_gloves"
 msgstr "Magic Gloves"
 
-msgid "鲨牙布"
+msgid "lng_ocr_shark_tooth_cloth"
 msgstr "Shark Tooth Cloth"
 
-msgid "鸣徽组合-便携装"
+msgid "lng_ocr_resonia_set_portable"
 msgstr "Resonia Set: Portable"
 
-msgid "鸣徽组合-畅享装"
+msgid "lng_ocr_resonia_set_deluxe"
 msgstr "Resonia Set: Deluxe"
 
-msgid "鸣徽组合-迷你装"
+msgid "lng_ocr_resonia_set_mini"
 msgstr "Resonia Set: Mini"
 
-msgid "麦草拿提"
+msgid "lng_ocr_wheatgrass_latte"
 msgstr "Wheatgrass Latte"
 
-msgid "麦草拿提（浓）"
+msgid "lng_ocr_wheatgrass_latte_strong"
 msgstr "Wheatgrass Latte (Strong)"
 
-msgid "麦草拿提（淡）"
+msgid "lng_ocr_wheatgrass_latte_mild"
 msgstr "Wheatgrass Latte (Mild)"
 
-msgid "黄铜镇纸"
+msgid "lng_ocr_brass_paperweight"
 msgstr "Brass Paperweight"
 
-msgid "黑雁工地旧址"
+msgid "lng_ocr_black_goose_construction_site_ruins"
 msgstr "Black Goose Construction Site Ruins"
 
-msgid "齿轮硬币"
+msgid "lng_ocr_gear_coin"
 msgstr "Gear Coin"
 
-msgid "丢弃鸣徽"
+msgid "lng_ocr_discard_resonia"
 msgstr "Discard Resonia"
 
-msgid "交换鸣徽"
+msgid "lng_ocr_swap_resonia"
 msgstr "Swap Resonia"
 
-msgid "关键进展"
+msgid "lng_ocr_key_progress"
 msgstr "Key Progress"
 
-msgid "制造"
+msgid "lng_ocr_craft"
 msgstr "Craft"
 
-msgid "及时补给"
+msgid "lng_ocr_timely_supply"
 msgstr "Timely Supply"
 
-msgid "已选择"
+msgid "lng_ocr_selected"
 msgstr "Selected"
 
-msgid "恶名狩猎战斗"
+msgid "lng_ocr_notorious_hunt_battle"
 msgstr "Notorious Hunt Battle"
 
-msgid "有同流派武备"
+msgid "lng_ocr_has_same_faction_gear"
 msgstr "Has Same Faction Gear"
 
-msgid "正确时机点击按键上鱼"
+msgid "lng_ocr_press_button_at_correct_timing_to_catch_fish"
 msgstr "Press button at correct timing to catch fish"
 
-msgid "清除侵蚀症状"
+msgid "lng_ocr_clear_corruption_symptoms"
 msgstr "Clear Corruption Symptoms"
 
-msgid "点击按键抛竿"
+msgid "lng_ocr_press_button_to_cast"
 msgstr "Press button to cast"
 
-msgid "确认鸣徽"
+msgid "lng_ocr_confirm_resonia"
 msgstr "Confirm Resonia"
 
-msgid "离开空洞"
+msgid "lng_ocr_leave_hollow"
 msgstr "Leave Hollow"
 
-msgid "空洞操作器"
+msgid "lng_ocr_hollow_operator"
 msgstr "Hollow Operator"
 
-msgid "等待上鱼"
+msgid "lng_ocr_wait_for_fish_to_bite"
 msgstr "Wait for fish to bite"
 
-msgid "自动托管"
+msgid "lng_ocr_auto_mode"
 msgstr "Auto Mode"
 
-msgid "连点"
+msgid "lng_ocr_rapid_tap"
 msgstr "Rapid Tap"
 
-msgid "邦巢"
+msgid "lng_ocr_bangboo_nest"
 msgstr "Bangboo Nest"
 
-msgid "邦布商人"
+msgid "lng_ocr_bangboo_merchant"
 msgstr "Bangboo Merchant"
 
-msgid "长按"
+msgid "lng_ocr_hold"
 msgstr "Hold"
 
-msgid "随便观-游历派遣"
+msgid "lng_ocr_suibian_temple_expedition"
 msgstr "Suibian Temple - Expedition"
 
-msgid "齿轮硬币不足"
+msgid "lng_ocr_insufficient_gear_coins"
 msgstr "Insufficient Gear Coins"

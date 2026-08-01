@@ -232,6 +232,10 @@ def _is_usable_en(en: str, zh: str) -> bool:
     return bool(en and en.strip() and en.strip() != zh.strip())
 
 
+def _is_usable_th(th: str, zh: str) -> bool:
+    return bool(th and th.strip() and th.strip() != zh.strip())
+
+
 _SYSTEM = (
     'You translate Simplified Chinese strings from Zenless Zone Zero (绝区零) '
     'into the EXACT on-screen English text used by the global/NA game client. '
@@ -294,19 +298,22 @@ def translate_cache(
 def sync_po(cache: dict[str, dict[str, str]]) -> None:
     import polib
 
-    # Chinese msgids from YAML / Python
-    zh_entries: dict[str, str] = {}
-    for zh, row in cache.items():
-        en = row.get('en', '')
-        if _is_usable_en(en, zh):
-            zh_entries[zh] = en
+    if str(_ROOT) not in sys.path:
+        sys.path.insert(0, str(_ROOT))
+    from tools.ocr_key_registry import build_registry
 
-    # lng_game_k_* msgids
+    registry = build_registry(cache)
+    keys: dict[str, dict[str, str]] = registry['keys']
+
+    # lng_game_k_* msgids (legacy Python keys — migrate to lng_ocr_* over time)
     lng_entries: dict[str, tuple[str, str]] = {}
     for lng_key, cn in _load_lng_game_keys().items():
+        ocr_key = registry['zh_to_key'].get(cn)
+        if ocr_key:
+            meta = keys[ocr_key]
+            lng_entries[lng_key] = (str(meta.get('zh', cn)), str(meta.get('en', cn)))
+            continue
         en = cache.get(cn, {}).get('en', '')
-        if not _is_usable_en(en, cn):
-            en = zh_entries.get(cn, cn)
         lng_entries[lng_key] = (cn, en if _is_usable_en(en, cn) else cn)
 
     for lang in ('zh', 'en', 'th'):
@@ -314,17 +321,20 @@ def sync_po(cache: dict[str, dict[str, str]]) -> None:
         po = polib.pofile(str(po_path)) if po_path.is_file() else polib.POFile()
         existing = {e.msgid: e for e in po}
 
-        for msgid, en_text in sorted(zh_entries.items()):
+        for ocr_key, meta in sorted(keys.items()):
+            zh = str(meta.get('zh', ''))
+            en = str(meta.get('en', ''))
+            th = str(meta.get('th', ''))
             if lang == 'zh':
-                msgstr = msgid
-            elif lang == 'en':
-                msgstr = en_text
+                msgstr = zh
+            elif lang == 'th':
+                msgstr = th if _is_usable_th(th, zh) else en
             else:
-                msgstr = en_text
-            if msgid in existing:
-                existing[msgid].msgstr = msgstr
+                msgstr = en
+            if ocr_key in existing:
+                existing[ocr_key].msgstr = msgstr
             else:
-                po.append(polib.POEntry(msgid=msgid, msgstr=msgstr))
+                po.append(polib.POEntry(msgid=ocr_key, msgstr=msgstr))
 
         for lng_key, (cn, en_text) in sorted(lng_entries.items()):
             msgstr = cn if lang == 'zh' else en_text
@@ -334,7 +344,7 @@ def sync_po(cache: dict[str, dict[str, str]]) -> None:
                 po.append(polib.POEntry(msgid=lng_key, msgstr=msgstr))
 
         po.save(str(po_path))
-        print(f'[PASS] sync-po {po_path.name}: {len(zh_entries)} zh + {len(lng_entries)} lng keys')
+        print(f'[PASS] sync-po {po_path.name}: {len(keys)} lng_ocr + {len(lng_entries)} lng_game keys')
 
 
 def compile_po() -> None:

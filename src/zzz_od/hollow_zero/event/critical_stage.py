@@ -23,7 +23,7 @@ class CriticalStage(ZOperation):
         """
         ZOperation.__init__(
             self, ctx,
-            op_name=gt(Lng.GAME_K_C4590777F8, 'game')
+            op_name=gt(Lng.STATUS_KEY_PROGRESS, 'game')
         )
 
         self.run_record: Optional[WitheredDomainRunRecord] = self.ctx.run_context.get_run_record(

@@ -1,4 +1,6 @@
 import logging
+import sys
+import time
 from contextlib import suppress
 from dataclasses import dataclass
 from logging.handlers import TimedRotatingFileHandler
@@ -8,6 +10,30 @@ from one_dragon.utils import os_utils
 
 LOGGER_NAME = 'OneDragon'
 _HANDLER_OWNER_ATTR = '_one_dragon_logger_owner'
+_ROLLOVER_SKIP_WARNED: set[str] = set()
+
+
+class SafeTimedRotatingFileHandler(TimedRotatingFileHandler):
+    """Skip rollover when another process locks the log file (common on Windows)."""
+
+    def doRollover(self) -> None:
+        try:
+            super().doRollover()
+        except (PermissionError, OSError) as exc:
+            winerror = getattr(exc, 'winerror', None)
+            if not isinstance(exc, PermissionError) and winerror != 32:
+                raise
+            if self.stream is None:
+                self.stream = self._open()
+            current_time = int(time.time())
+            self.rolloverAt = self.computeRollover(current_time)
+            log_path = self.baseFilename
+            if log_path not in _ROLLOVER_SKIP_WARNED:
+                _ROLLOVER_SKIP_WARNED.add(log_path)
+                with suppress(Exception):
+                    sys.stderr.write(
+                        f'[OneDragon] log rollover skipped (file in use): {log_path}\n'
+                    )
 
 
 @dataclass(slots=True)
@@ -200,7 +226,7 @@ def _handler_belongs_to_logger(handler: logging.Handler, logger: logging.Logger)
 
 
 def _build_file_handler(logger: logging.Logger, config: LoggerConfig) -> logging.Handler:
-    handler = TimedRotatingFileHandler(
+    handler = SafeTimedRotatingFileHandler(
         get_log_file_path(config.log_file_path, default_name=config.default_name),
         when='midnight',
         interval=1,

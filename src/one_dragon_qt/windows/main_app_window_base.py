@@ -59,10 +59,19 @@ class MainAppWindowBase(AppWindowBase):
         current = self.stackedWidget.currentWidget()
         if isinstance(current, PivotNavigatorInterface):
             current.pop_setting_interface()
+        self.sync_back_navigation_state()
+
+    def sync_back_navigation_state(self) -> None:
+        """Activate the back button when any pivot child shows secondary settings."""
+        current = self.stackedWidget.currentWidget()
+        has_secondary = False
+        if isinstance(current, PivotNavigatorInterface):
+            has_secondary = current.has_secondary_setting()
+        self._back_nav_btn.set_active(has_secondary)
 
     def _on_secondary_state_changed(self, has_secondary: bool) -> None:
         """Update the back button when the secondary page state changes."""
-        self._back_nav_btn.set_active(has_secondary)
+        self.sync_back_navigation_state()
 
     def _update_back_btn_for_interface(self, interface: BaseInterface) -> None:
         """When switching interfaces, reconnect signals and update back button state."""
@@ -74,10 +83,7 @@ class MainAppWindowBase(AppWindowBase):
         if isinstance(interface, PivotNavigatorInterface):
             interface.secondary_state_changed.connect(self._on_secondary_state_changed)
             self._connected_pivot_navi = interface
-            from one_dragon_qt.widgets.page_stack_wrapper import PageStackWrapper
-            current_widget = interface.stacked_widget.currentWidget()
-            has_secondary = isinstance(current_widget, PageStackWrapper) and current_widget.is_secondary_shown
-            self._back_nav_btn.set_active(has_secondary)
+            self.sync_back_navigation_state()
         else:
             self._back_nav_btn.set_active(False)
 

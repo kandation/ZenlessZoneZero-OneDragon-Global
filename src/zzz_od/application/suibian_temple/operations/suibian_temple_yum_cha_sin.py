@@ -52,7 +52,7 @@ Args:
     ctx: context
         """
         ZOperation.__init__(self, ctx,
-                            op_name=f'{gt(Lng.GAME_K_4FF67D888A, "game")} {gt(Lng.GAME_K_A491B4E793, "game")}')
+                            op_name=f'{gt(Lng.GAME_CASUAL_VIEW, "game")} {gt(Lng.GAME_TEA_IMMORTAL, "game")}')
 
         self.config: SuibianTempleConfig = self.ctx.run_context.get_config(
             app_id='suibian_temple',
